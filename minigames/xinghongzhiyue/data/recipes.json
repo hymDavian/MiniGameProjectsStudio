@@ -1,0 +1,38 @@
+[
+  {
+    "id": "r_steel",
+    "name": "精钢长剑",
+    "needs": [
+      "rusty_sword",
+      "iron_ore"
+    ],
+    "out": "steel_sword"
+  },
+  {
+    "id": "r_mshield",
+    "name": "魔法护盾",
+    "needs": [
+      "wood_shield",
+      "mystic_gem"
+    ],
+    "out": "magic_shield"
+  },
+  {
+    "id": "r_wind",
+    "name": "疾风靴",
+    "needs": [
+      "cloth_boots",
+      "speed_rune"
+    ],
+    "out": "wind_boots"
+  },
+  {
+    "id": "r_iarmor",
+    "name": "铁甲",
+    "needs": [
+      "leather",
+      "iron_ore"
+    ],
+    "out": "iron_armor"
+  }
+]

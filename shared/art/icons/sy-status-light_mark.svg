@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="">
+  <circle cx="128" cy="128" r="112" fill="#0d1117" fill-opacity=".9" stroke="#ffe0a0" stroke-opacity=".45" stroke-width="4"/>
+  <g fill="none" stroke="#ffe0a0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="128" cy="128" r="30" fill="#ffe0a02e" stroke="#ffe0a0" stroke-width="10"/><line x1="160.0" y1="128.0" x2="178.0" y2="128.0" stroke="#ffe0a0" stroke-width="9" stroke-linecap="round"/><line x1="150.6" y1="150.6" x2="163.4" y2="163.4" stroke="#ffe0a0" stroke-width="9" stroke-linecap="round"/><line x1="128.0" y1="160.0" x2="128.0" y2="178.0" stroke="#ffe0a0" stroke-width="9" stroke-linecap="round"/><line x1="105.4" y1="150.6" x2="92.6" y2="163.4" stroke="#ffe0a0" stroke-width="9" stroke-linecap="round"/><line x1="96.0" y1="128.0" x2="78.0" y2="128.0" stroke="#ffe0a0" stroke-width="9" stroke-linecap="round"/><line x1="105.4" y1="105.4" x2="92.6" y2="92.6" stroke="#ffe0a0" stroke-width="9" stroke-linecap="round"/><line x1="128.0" y1="96.0" x2="128.0" y2="78.0" stroke="#ffe0a0" stroke-width="9" stroke-linecap="round"/><line x1="150.6" y1="105.4" x2="163.4" y2="92.6" stroke="#ffe0a0" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

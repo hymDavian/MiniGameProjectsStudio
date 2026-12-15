@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猩红之约 · 体素角色预览</title>
+<style>
+  :root { color-scheme: dark; --bg:#12161c; --card:#1b222c; --ink:#e8eef6; --muted:#8b98a8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", "PingFang SC", sans-serif; background:
+    radial-gradient(1200px 600px at 10% -10%, #2a3a4a 0%, transparent 55%),
+    linear-gradient(160deg, #0e1218, #18202a 50%, #10151c); color: var(--ink); }
+  header.page { padding: 28px 24px 8px; max-width: 1200px; margin: 0 auto; }
+  header.page h1 { margin:0 0 6px; font-size: 1.6rem; letter-spacing: .04em; }
+  header.page p { margin:0; color: var(--muted); max-width: 62ch; line-height: 1.5; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap:16px;
+    padding: 20px 24px 48px; max-width: 1200px; margin: 0 auto; }
+  .card { background: color-mix(in srgb, var(--card) 92%, #000); border:1px solid #2c3744;
+    border-radius: 14px; padding: 14px; box-shadow: 0 10px 28px rgba(0,0,0,.28); }
+  .card header { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .card h2 { margin:0; font-size:1.05rem; }
+  .card code { color: var(--muted); font-size:.75rem; }
+  canvas { width:100%; height:auto; display:block; border-radius:10px; background:#0b0f14;
+    margin: 10px 0; image-rendering: auto; }
+  .meta { margin:0; color:var(--muted); font-size:.82rem; }
+  .swatches { display:flex; gap:6px; margin:10px 0 6px; flex-wrap:wrap; }
+  .sw { width:16px; height:16px; border-radius:4px; border:1px solid #0006; }
+  .anim-btns { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  .anim-btns button { font: inherit; font-size:.72rem; padding:4px 7px; border-radius:6px;
+    border:1px solid #3a4656; background:#243041; color:#dce6f2; cursor:pointer; }
+  .anim-btns button:hover { background:#314257; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>猩红之约 · 程序化体素角色</h1>
+  <p>由 character-specs.json 驱动 VoxelChibiKit 运行时生成。生成时间 2026-12-10T23:29:19.522Z。思路参考 Douglath voxel-chibi 技能包，几何为本项目原创。</p>
+</header>
+<main class="grid">
+<article class="card" data-id="lin">
+  <header><h2>林川</h2><code>lin</code></header>
+  <canvas width="240" height="280" data-spec="lin"></canvas>
+  <p class="meta">biped_melee · scale 1</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#e8c4a0"></span><span class="sw" title="hair" style="background:#1e2a38"></span><span class="sw" title="cloth" style="background:#4fc3f7"></span><span class="sw" title="accent" style="background:#1565c0"></span><span class="sw" title="boot" style="background:#37474f"></span><span class="sw" title="iris" style="background:#42a5f5"></span><span class="sw" title="trim" style="background:#eceff1"></span></div>
+  <div class="anim-btns" data-spec="lin">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="kane">
+  <header><h2>凯恩</h2><code>kane</code></header>
+  <canvas width="240" height="280" data-spec="kane"></canvas>
+  <p class="meta">biped_melee · scale 1.08</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#d7a07a"></span><span class="sw" title="hair" style="background:#3e2723"></span><span class="sw" title="cloth" style="background:#ff8a65"></span><span class="sw" title="accent" style="background:#bf360c"></span><span class="sw" title="boot" style="background:#4e342e"></span><span class="sw" title="iris" style="background:#ff7043"></span><span class="sw" title="trim" style="background:#ffcc80"></span></div>
+  <div class="anim-btns" data-spec="kane">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="orin">
+  <header><h2>奥林</h2><code>orin</code></header>
+  <canvas width="240" height="280" data-spec="orin"></canvas>
+  <p class="meta">biped_caster · scale 0.98</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#f0d2b8"></span><span class="sw" title="hair" style="background:#7e57c2"></span><span class="sw" title="cloth" style="background:#ce93d8"></span><span class="sw" title="accent" style="background:#6a1b9a"></span><span class="sw" title="boot" style="background:#4527a0"></span><span class="sw" title="iris" style="background:#b39ddb"></span><span class="sw" title="trim" style="background:#e1bee7"></span></div>
+  <div class="anim-btns" data-spec="orin">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="priest">
+  <header><h2>村庄牧师</h2><code>priest</code></header>
+  <canvas width="240" height="280" data-spec="priest"></canvas>
+  <p class="meta">biped_caster · scale 0.96</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#e0b896"></span><span class="sw" title="hair" style="background:#efebe9"></span><span class="sw" title="cloth" style="background:#81c784"></span><span class="sw" title="accent" style="background:#2e7d32"></span><span class="sw" title="boot" style="background:#5d4037"></span><span class="sw" title="iris" style="background:#66bb6a"></span><span class="sw" title="trim" style="background:#c8e6c9"></span></div>
+  <div class="anim-btns" data-spec="priest">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="mayor">
+  <header><h2>村长</h2><code>mayor</code></header>
+  <canvas width="240" height="280" data-spec="mayor"></canvas>
+  <p class="meta">biped_melee · scale 1</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#d4a574"></span><span class="sw" title="hair" style="background:#5d4037"></span><span class="sw" title="cloth" style="background:#6d4c41"></span><span class="sw" title="accent" style="background:#c9a45c"></span><span class="sw" title="boot" style="background:#3e2723"></span><span class="sw" title="iris" style="background:#8d6e63"></span><span class="sw" title="trim" style="background:#ffe082"></span></div>
+  <div class="anim-btns" data-spec="mayor">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="forge">
+  <header><h2>铁匠</h2><code>forge</code></header>
+  <canvas width="240" height="280" data-spec="forge"></canvas>
+  <p class="meta">biped_melee · scale 1.05</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#c49a6c"></span><span class="sw" title="hair" style="background:#212121"></span><span class="sw" title="cloth" style="background:#ff7043"></span><span class="sw" title="accent" style="background:#bf360c"></span><span class="sw" title="boot" style="background:#4e342e"></span><span class="sw" title="iris" style="background:#ff8a65"></span><span class="sw" title="trim" style="background:#90a4ae"></span></div>
+  <div class="anim-btns" data-spec="forge">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="shop">
+  <header><h2>补给商</h2><code>shop</code></header>
+  <canvas width="240" height="280" data-spec="shop"></canvas>
+  <p class="meta">biped_melee · scale 0.98</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#e8c4a0"></span><span class="sw" title="hair" style="background:#795548"></span><span class="sw" title="cloth" style="background:#26a69a"></span><span class="sw" title="accent" style="background:#00897b"></span><span class="sw" title="boot" style="background:#455a64"></span><span class="sw" title="iris" style="background:#4db6ac"></span><span class="sw" title="trim" style="background:#b2dfdb"></span></div>
+  <div class="anim-btns" data-spec="shop">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="wolf">
+  <header><h2>狼</h2><code>wolf</code></header>
+  <canvas width="240" height="280" data-spec="wolf"></canvas>
+  <p class="meta">quadruped · scale 0.85</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#8d6e63"></span><span class="sw" title="hair" style="background:#5d4037"></span><span class="sw" title="cloth" style="background:#6d4c41"></span><span class="sw" title="accent" style="background:#3e2723"></span><span class="sw" title="boot" style="background:#4e342e"></span><span class="sw" title="iris" style="background:#ffcc80"></span><span class="sw" title="trim" style="background:#a1887f"></span></div>
+  <div class="anim-btns" data-spec="wolf">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="gnoll">
+  <header><h2>豺狼人</h2><code>gnoll</code></header>
+  <canvas width="240" height="280" data-spec="gnoll"></canvas>
+  <p class="meta">biped_melee · scale 1.02</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#a1887f"></span><span class="sw" title="hair" style="background:#5d4037"></span><span class="sw" title="cloth" style="background:#8d6e63"></span><span class="sw" title="accent" style="background:#bf360c"></span><span class="sw" title="boot" style="background:#3e2723"></span><span class="sw" title="iris" style="background:#ffab91"></span><span class="sw" title="trim" style="background:#bcaaa4"></span></div>
+  <div class="anim-btns" data-spec="gnoll">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="ogre">
+  <header><h2>食人魔</h2><code>ogre</code></header>
+  <canvas width="240" height="280" data-spec="ogre"></canvas>
+  <p class="meta">biped_melee · scale 1.22</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#9ccc65"></span><span class="sw" title="hair" style="background:#33691e"></span><span class="sw" title="cloth" style="background:#558b2f"></span><span class="sw" title="accent" style="background:#827717"></span><span class="sw" title="boot" style="background:#33691e"></span><span class="sw" title="iris" style="background:#c0ca33"></span><span class="sw" title="trim" style="background:#dcedc8"></span></div>
+  <div class="anim-btns" data-spec="ogre">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="boss1">
+  <header><h2>血色头目</h2><code>boss1</code></header>
+  <canvas width="240" height="280" data-spec="boss1"></canvas>
+  <p class="meta">biped_melee · scale 1.35 · boss</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#c62828"></span><span class="sw" title="hair" style="background:#212121"></span><span class="sw" title="cloth" style="background:#b71c1c"></span><span class="sw" title="accent" style="background:#ff1744"></span><span class="sw" title="boot" style="background:#3e2723"></span><span class="sw" title="iris" style="background:#ff5252"></span><span class="sw" title="trim" style="background:#ff8a80"></span></div>
+  <div class="anim-btns" data-spec="boss1">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="boss2">
+  <header><h2>峡谷领主</h2><code>boss2</code></header>
+  <canvas width="240" height="280" data-spec="boss2"></canvas>
+  <p class="meta">biped_melee · scale 1.4 · boss</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#6d4c41"></span><span class="sw" title="hair" style="background:#1a237e"></span><span class="sw" title="cloth" style="background:#4527a0"></span><span class="sw" title="accent" style="background:#ff6f00"></span><span class="sw" title="boot" style="background:#212121"></span><span class="sw" title="iris" style="background:#ffab40"></span><span class="sw" title="trim" style="background:#ffcc80"></span></div>
+  <div class="anim-btns" data-spec="boss2">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="isle_boss">
+  <header><h2>孤岛守卫</h2><code>isle_boss</code></header>
+  <canvas width="240" height="280" data-spec="isle_boss"></canvas>
+  <p class="meta">biped_melee · scale 1.28 · boss</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#78909c"></span><span class="sw" title="hair" style="background:#263238"></span><span class="sw" title="cloth" style="background:#455a64"></span><span class="sw" title="accent" style="background:#00acc1"></span><span class="sw" title="boot" style="background:#212121"></span><span class="sw" title="iris" style="background:#4dd0e1"></span><span class="sw" title="trim" style="background:#b0bec5"></span></div>
+  <div class="anim-btns" data-spec="isle_boss">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="vis_melee">
+  <header><h2>测·战士</h2><code>vis_melee</code></header>
+  <canvas width="240" height="280" data-spec="vis_melee"></canvas>
+  <p class="meta">biped_melee · scale 1.05</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#e8c4a0"></span><span class="sw" title="hair" style="background:#263238"></span><span class="sw" title="cloth" style="background:#42a5f5"></span><span class="sw" title="accent" style="background:#1565c0"></span><span class="sw" title="boot" style="background:#37474f"></span><span class="sw" title="iris" style="background:#90caf9"></span><span class="sw" title="trim" style="background:#eceff1"></span></div>
+  <div class="anim-btns" data-spec="vis_melee">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="vis_caster">
+  <header><h2>测·法师</h2><code>vis_caster</code></header>
+  <canvas width="240" height="280" data-spec="vis_caster"></canvas>
+  <p class="meta">biped_caster · scale 1</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#f0d2b8"></span><span class="sw" title="hair" style="background:#7e57c2"></span><span class="sw" title="cloth" style="background:#ab47bc"></span><span class="sw" title="accent" style="background:#6a1b9a"></span><span class="sw" title="boot" style="background:#4527a0"></span><span class="sw" title="iris" style="background:#ce93d8"></span><span class="sw" title="trim" style="background:#e1bee7"></span></div>
+  <div class="anim-btns" data-spec="vis_caster">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="vis_quad">
+  <header><h2>测·多足</h2><code>vis_quad</code></header>
+  <canvas width="240" height="280" data-spec="vis_quad"></canvas>
+  <p class="meta">quadruped · scale 0.95</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#a1887f"></span><span class="sw" title="hair" style="background:#5d4037"></span><span class="sw" title="cloth" style="background:#6d4c41"></span><span class="sw" title="accent" style="background:#3e2723"></span><span class="sw" title="boot" style="background:#4e342e"></span><span class="sw" title="iris" style="background:#ffe082"></span><span class="sw" title="trim" style="background:#bcaaa4"></span></div>
+  <div class="anim-btns" data-spec="vis_quad">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="vis_soft">
+  <header><h2>测·软体</h2><code>vis_soft</code></header>
+  <canvas width="240" height="280" data-spec="vis_soft"></canvas>
+  <p class="meta">softbody · scale 1.05</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#e8f5e9"></span><span class="sw" title="hair" style="background:#81c784"></span><span class="sw" title="cloth" style="background:#66bb6a"></span><span class="sw" title="accent" style="background:#43a047"></span><span class="sw" title="boot" style="background:#2e7d32"></span><span class="sw" title="iris" style="background:#a5d6a7"></span><span class="sw" title="trim" style="background:#c8e6c9"></span></div>
+  <div class="anim-btns" data-spec="vis_soft">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="vis_wolf_melee">
+  <header><h2>测·狼骑近战</h2><code>vis_wolf_melee</code></header>
+  <canvas width="240" height="280" data-spec="vis_wolf_melee"></canvas>
+  <p class="meta">mounted_melee · scale 1.05</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#e0b090"></span><span class="sw" title="hair" style="background:#1a237e"></span><span class="sw" title="cloth" style="background:#c62828"></span><span class="sw" title="accent" style="background:#b71c1c"></span><span class="sw" title="boot" style="background:#3e2723"></span><span class="sw" title="iris" style="background:#90caf9"></span><span class="sw" title="trim" style="background:#ffcdd2"></span><span class="sw" title="mountSkin" style="background:#8d6e63"></span><span class="sw" title="mountHair" style="background:#4e342e"></span><span class="sw" title="mountCloth" style="background:#6d4c41"></span><span class="sw" title="mountIris" style="background:#ffe082"></span></div>
+  <div class="anim-btns" data-spec="vis_wolf_melee">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+<article class="card" data-id="vis_wolf_caster">
+  <header><h2>测·狼骑法师</h2><code>vis_wolf_caster</code></header>
+  <canvas width="240" height="280" data-spec="vis_wolf_caster"></canvas>
+  <p class="meta">mounted_caster · scale 1.05</p>
+  <div class="swatches"><span class="sw" title="skin" style="background:#f0d2b8"></span><span class="sw" title="hair" style="background:#7e57c2"></span><span class="sw" title="cloth" style="background:#7e57c2"></span><span class="sw" title="accent" style="background:#4527a0"></span><span class="sw" title="boot" style="background:#311b92"></span><span class="sw" title="iris" style="background:#ce93d8"></span><span class="sw" title="trim" style="background:#e1bee7"></span><span class="sw" title="mountSkin" style="background:#78909c"></span><span class="sw" title="mountHair" style="background:#37474f"></span><span class="sw" title="mountCloth" style="background:#546e7a"></span><span class="sw" title="mountIris" style="background:#80deea"></span></div>
+  <div class="anim-btns" data-spec="vis_wolf_caster">
+    <button type="button" data-clip="idle">idle</button>
+    <button type="button" data-clip="walk">walk</button>
+    <button type="button" data-clip="attack1">atk1</button>
+    <button type="button" data-clip="crit">crit</button>
+    <button type="button" data-clip="cast">cast</button>
+  </div>
+</article>
+</main>
+<script type="module">
+import * as THREE from '../../vendor/three.module.min.js';
+import { CHARACTER_SPECS } from '../../data/characterSpecs.js';
+import { buildVoxelChibi } from '../../kits/VoxelChibiKit.js';
+import { createAnimator } from '../../kits/VoxelAnimKit.js';
+
+const controllers = new Map();
+for (const canvas of document.querySelectorAll('canvas[data-spec]')) {
+  const id = canvas.dataset.spec;
+  const spec = CHARACTER_SPECS[id];
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(240, 280, false);
+  renderer.setClearColor(0x0b0f14, 1);
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xddeeff, 0x2a2018, 1.05));
+  const sun = new THREE.DirectionalLight(0xffe6c0, 1.15);
+  sun.position.set(2.5, 5, 3);
+  scene.add(sun);
+  const cam = new THREE.PerspectiveCamera(32, 240 / 280, 0.1, 40);
+  cam.position.set(1.6, 1.55, 2.6);
+  cam.lookAt(0, 0.75, 0);
+  const model = buildVoxelChibi(THREE, spec);
+  const ring = model.getObjectByName('selectRing');
+  if (ring) ring.visible = false;
+  const bar = model.getObjectByName('hpBar');
+  if (bar) bar.visible = false;
+  scene.add(model);
+  const animator = createAnimator(model, model.userData.animClass || spec.animClass);
+  animator.play('walk');
+  controllers.set(id, { renderer, scene, cam, model, animator, last: performance.now() });
+}
+document.querySelectorAll('.anim-btns button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.parentElement.dataset.spec;
+    const c = controllers.get(id);
+    if (!c) return;
+    c.animator.play(btn.dataset.clip, { force: true });
+  });
+});
+function frame(now) {
+  for (const c of controllers.values()) {
+    const dt = Math.min(0.05, (now - c.last) / 1000);
+    c.last = now;
+    c.animator.update(dt);
+    if (c.animator.clip === 'idle' || c.animator.clip === 'walk') c.model.rotation.y += dt * 0.5;
+    c.renderer.render(c.scene, c.cam);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+---
+description: 总集根目录下只按指定子游戏开发，平台走软链接，美术走复制
+alwaysApply: true
+---
+
+# 指定子游戏
+
+根目录是总集，不是一款游戏。完整步骤见根目录 `AGENTS.md`。
+
+- 只改用户点名的 `minigames/<id>/`。没有点名且 `pipeline.json` 的 `activeGame` 为空时，先问是哪一款。
+- 广告、存档、排行、成就、埋点、内购只调用已经软链接的 `shared/platform`。激励视频只有成功才发奖。Maker 没有内购。
+- 公共美术从 `shared/art` 复制到该子游戏 `art/`。可复用的新资源用 `node tools/pipeline.mjs promote-art` 入库。不要把美术目录软链接进包体。
+- 233 工具链只安装在该 H5 子游戏目录。Maker 的预览和构建带该子游戏的 `target_dir`。不要对总集根目录安装 233 或发起构建。

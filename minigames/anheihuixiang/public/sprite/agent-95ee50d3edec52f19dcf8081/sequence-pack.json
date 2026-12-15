@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "agent-95ee50d3edec52f19dcf8081",
+  "purpose_zh": "德鲁伊动作包",
+  "source_video_count": 1,
+  "shared_timeline": true,
+  "grid": {
+    "columns": 2,
+    "rows": 2,
+    "padding_percent": 12
+  },
+  "sequences": [
+    {
+      "content_id": "idle",
+      "label": "待机",
+      "animation_id": "agent-95ee50d3edec52f19dcf8081",
+      "manifest_slot_id": "agent-95ee50d3edec52f19dcf8081",
+      "destination": "/data/PartyMaker/PartyMaker/server/projects/21be1ed9-6a95-49b0-8627-23d15f095779/1d85fbae-ffd5-49b1-baff-c3440e7cb43a/public/sprite/agent-95ee50d3edec52f19dcf8081",
+      "frame_count": 12,
+      "fps": 12.0,
+      "loop": true,
+      "frame_size": {
+        "width": 466,
+        "height": 466
+      }
+    },
+    {
+      "content_id": "walk",
+      "label": "行走",
+      "animation_id": "agent-95ee50d3edec52f19dcf8081-walk",
+      "manifest_slot_id": "agent-95ee50d3edec52f19dcf8081-walk",
+      "destination": "/data/PartyMaker/PartyMaker/server/projects/21be1ed9-6a95-49b0-8627-23d15f095779/1d85fbae-ffd5-49b1-baff-c3440e7cb43a/public/sprite/agent-95ee50d3edec52f19dcf8081-walk",
+      "frame_count": 12,
+      "fps": 12.0,
+      "loop": true,
+      "frame_size": {
+        "width": 466,
+        "height": 466
+      }
+    },
+    {
+      "content_id": "attack",
+      "label": "施法",
+      "animation_id": "agent-95ee50d3edec52f19dcf8081-attack",
+      "manifest_slot_id": "agent-95ee50d3edec52f19dcf8081-attack",
+      "destination": "/data/PartyMaker/PartyMaker/server/projects/21be1ed9-6a95-49b0-8627-23d15f095779/1d85fbae-ffd5-49b1-baff-c3440e7cb43a/public/sprite/agent-95ee50d3edec52f19dcf8081-attack",
+      "frame_count": 12,
+      "fps": 12.0,
+      "loop": false,
+      "frame_size": {
+        "width": 466,
+        "height": 466
+      }
+    }
+  ]
+}

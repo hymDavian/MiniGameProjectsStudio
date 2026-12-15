@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 32" role="img" aria-label="图鉴进度填充">
+  <defs>
+    <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffedbd"/>
+      <stop offset=".38" stop-color="#f3bd65"/>
+      <stop offset="1" stop-color="#a9672a"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff4d0" stop-opacity=".45"/>
+      <stop offset=".18" stop-color="#fff4d0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff4d0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="256" height="32" fill="url(#ember)"/>
+  <g fill="none" stroke="#fff2c8" stroke-opacity=".45" stroke-width="1.5">
+    <path d="M0 9 C24 4 40 13 64 8 S104 4 128 9 S168 13 192 7 S232 5 256 10"/>
+    <path d="M0 17 C28 12 44 21 72 16 S112 12 136 17 S176 21 200 15 S232 13 256 18"/>
+  </g>
+  <g fill="none" stroke="#7d4a20" stroke-opacity=".4" stroke-width="1.2">
+    <path d="M0 25 C24 21 40 28 64 24 S104 21 128 25 S168 28 192 23 S232 21 256 26"/>
+  </g>
+  <g fill="#fff8dc" fill-opacity=".75">
+    <circle cx="21" cy="12" r="1.4"/>
+    <circle cx="58" cy="23" r="1.1"/>
+    <circle cx="97" cy="10" r="1.5"/>
+    <circle cx="141" cy="21" r="1.2"/>
+    <circle cx="184" cy="11" r="1.4"/>
+    <circle cx="223" cy="24" r="1.1"/>
+  </g>
+  <rect x="0" y="0" width="256" height="32" fill="url(#fade)"/>
+</svg>

@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-01T10:42:30.822Z",
+  "quickStart": {
+    "readme": "README.md",
+    "htmlEntry": "index.html",
+    "codeEntry": "src/main.js",
+    "hostSelector": "#app",
+    "interfaces": {
+      "app": "src/core/gameApp.js",
+      "system": "src/systems/systemPort.js",
+      "renderer": "src/adapters/rendererPort.js",
+      "canvas2d": "src/adapters/canvas2dRendererAdapter.js",
+      "ui": "src/ui/componentBase.js",
+      "selfTest": "src/self-test/projectSelfTestContract.js"
+    },
+    "localBuild": "pnpm run build"
+  },
+  "modules": [
+    {
+      "path": "src/adapters/canvas2dRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "Canvas2dRendererAdapter"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/domRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "DomRendererAdapter"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/rendererPort.js",
+      "purpose": "引擎无关的渲染适配器约定。实现可使用 DOM、Canvas、Phaser 或 Three.js。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/boot.js",
+      "purpose": "Load configuration before APM, SDK wrappers and game initialization.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/config/game.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/core/eventBus.js",
+      "purpose": "",
+      "exports": [
+        "EventBus"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/gameApp.js",
+      "purpose": "GameApp:游戏统一入口与主循环(架构骨架固定件)。",
+      "exports": [
+        "GameApp"
+      ],
+      "imports": [
+        "./eventBus.js",
+        "./stateMachine.js",
+        "./store.js"
+      ]
+    },
+    {
+      "path": "src/core/save.js",
+      "purpose": "存档封装(架构骨架固定件)。",
+      "exports": [
+        "saveJson",
+        "loadJson",
+        "removeSave"
+      ],
+      "imports": [
+        "../runtime/projectId.js"
+      ]
+    },
+    {
+      "path": "src/core/stateMachine.js",
+      "purpose": "唯一状态切换入口。",
+      "exports": [
+        "StateMachine"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/store.js",
+      "purpose": "唯一写入口(仅 systems 层调用)。",
+      "exports": [
+        "Store"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/main.js",
+      "purpose": "APM 监控必须最先导入：抢在游戏引擎与业务逻辑之前启动错误/崩溃/性能采集。",
+      "exports": [],
+      "imports": [
+        "./runtime/apm.js",
+        "./config/game.js",
+        "./utils/registerManifestAssets.js",
+        "./utils/renderAsset.js",
+        "./self-test/projectSelfTestContract.js"
+      ]
+    },
+    {
+      "path": "src/runtime/apm.js",
+      "purpose": "APM 监控接入（mta-apm-aig / @ai-game-apm/sdk ^0.1.7）。",
+      "exports": [
+        "initAPM"
+      ],
+      "imports": [
+        "../config/game.js",
+        "./projectId.js"
+      ]
+    },
+    {
+      "path": "src/runtime/project-meta.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/runtime/projectId.js",
+      "purpose": "项目 ID 运行时注入。",
+      "exports": [
+        "getProjectId"
+      ],
+      "imports": [
+        "./project-meta.js"
+      ]
+    },
+    {
+      "path": "src/runtime/selfTestAdapter.js",
+      "purpose": "Register a closed-world Adapter only when the authenticated preview bridge",
+      "exports": [
+        "registerPreviewSelfTestAdapter",
+        "emitPreviewSelfTestEvent"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/self-test/projectSelfTestContract.js",
+      "purpose": "Project-owned preview test contract.",
+      "exports": [
+        "createProjectSelfTestContract",
+        "registerProjectSelfTestContract"
+      ],
+      "imports": [
+        "../runtime/selfTestAdapter.js"
+      ]
+    },
+    {
+      "path": "src/services/sensitiveWordDebugPanel.js",
+      "purpose": "敏感词诊断入口 —— 应用内轻量按钮（非独立页面）。",
+      "exports": [
+        "bootstrapSensitiveWordDebug",
+        "mountSensitiveWordDebugPanel"
+      ],
+      "imports": [
+        "./SensitiveWordService.js"
+      ]
+    },
+    {
+      "path": "src/services/sensitiveWords.js",
+      "purpose": "Opaque sensitive-word payload (v1). DO NOT Read / grep / cat this file into LLM context.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/services/SensitiveWordService.js",
+      "purpose": "敏感词校验封装 —— 直接复制到项目 src/services/ 使用。",
+      "exports": [
+        "SENSITIVE_WORD_MESSAGES",
+        "sensitiveWord",
+        "validateSensitiveWord"
+      ],
+      "imports": [
+        "./sensitiveWords.js",
+        "./SensitiveWordService"
+      ]
+    },
+    {
+      "path": "src/systems/systemPort.js",
+      "purpose": "玩法系统约定：经 store.mutate 修改世界，使用 EventBus 收发指令；不操作 DOM、画布或引擎。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/ui/componentBase.js",
+      "purpose": "UI 组件基类(架构骨架固定件,同构模式)。",
+      "exports": [
+        "UiComponent"
+      ],
+      "imports": [
+        "./uiId.js"
+      ]
+    },
+    {
+      "path": "src/ui/injectPublicImage.js",
+      "purpose": "统一把 manifest / public 下的图片挂到 DOM：支持 SVG（内联）与 PNG/WebP/JPEG 等（<img>）。",
+      "exports": [
+        "inferPublicImageKind",
+        "injectPublicSvg"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js",
+        "./publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/ui/publicAsset.js",
+      "purpose": "将 manifest / 磁盘上的 `public/...` 路径转为 Vite 预览与 dist 下的合法 URL。",
+      "exports": [
+        "manifestPathToUrl",
+        "publicAsset"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js"
+      ]
+    },
+    {
+      "path": "src/ui/uiId.js",
+      "purpose": "uiId:UI 元素稳定标识(架构骨架固定件,UI 精确定位机制核心)。",
+      "exports": [
+        "applyUiId",
+        "findByUiId",
+        "listLiveUiIds"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/asset.js",
+      "purpose": "与 assetRegistry 相同入口，便于按规范文档路径引用。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetCacheBust.js",
+      "purpose": "",
+      "exports": [
+        "pmBuildCacheToken",
+        "appendCacheBust"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetRegistry.js",
+      "purpose": "统一资源注册：业务按 id 取资源，首轮可用 svg，后续可换 PNG 不改键名。",
+      "exports": [
+        "registerAsset",
+        "getAsset",
+        "clearAssets",
+        "markAssetUsed",
+        "listUsedAssets",
+        "listRegisteredAssets",
+        "getAtlasFrameStyle"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/frameBudget.js",
+      "purpose": "单帧/存活名额。特效、飘字、命中音在伤害结算后按名额生成，禁止命中多少就创建多少。",
+      "exports": [
+        "FrameBudget"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/objectPool.js",
+      "purpose": "",
+      "exports": [
+        "ObjectPool"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/registerManifestAssets.js",
+      "purpose": "将 `public/data/asset_manifest.json` 中的文件类槽位注册到 assetRegistry，",
+      "exports": [],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/publicAsset.js",
+        "./renderAsset.js"
+      ]
+    },
+    {
+      "path": "src/utils/renderAsset.js",
+      "purpose": "资源 id 维度的统一加载入口：业务只引用 manifest id，扩展名变化由 injectPublicImage 处理。",
+      "exports": [
+        "assetsReady",
+        "markAssetsReady",
+        "assetUrl"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/injectPublicImage.js"
+      ]
+    },
+    {
+      "path": "src/utils/spatialHash.js",
+      "purpose": "均匀格子空间哈希。范围伤害只查邻格，禁止对全表算距离。",
+      "exports": [
+        "SpatialHash"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/spriteAnimation.js",
+      "purpose": "Published sprite-animation runtime.",
+      "exports": [
+        "parseSpriteAnimationManifest",
+        "getSpriteAnimationFrameIndex",
+        "getSpriteAnimationFrame",
+        "drawSpriteAnimationFrame",
+        "spriteAnimationFrameStyle"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "./renderAsset.js"
+      ]
+    }
+  ],
+  "uiRegistry": {},
+  "duplicateUiIds": [],
+  "configKeys": {
+    "src/config/game.json": [
+      "gameplay",
+      "ui"
+    ]
+  },
+  "assetIds": []
+}

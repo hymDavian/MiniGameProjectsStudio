@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>启动诊断模块受控检查</title>
+<body style="background:#111;color:#ddd;font:14px sans-serif;padding:16px"><div id="app" data-game-version="1.2.2"></div>
+<h1>启动诊断模块受控检查</h1><p>仅校验诊断与脱敏模块，不证明游戏启动或真机故障已修复。</p><div id="result">检查中</div><div id="panel"></div>
+<script src="../../vendor/dark-echo-diagnostics.js"></script>
+<script>
+(function () {
+    var d = window.__DE_DIAG__, passed = 0, failures = [];
+    function check(name, ok) { if (ok) passed++; else failures.push(name); }
+    if (!d) { document.getElementById('result').textContent = 'failed: diagnostic missing'; return; }
+    check('relative path', d.file('https://example.invalid/preview/secret-route/assets/chunk-a.js?token=private-token#frag') === 'assets/chunk-a.js');
+    var secret = d.clean('Failed https://example.invalid/preview/secret-route/src/main.js?token=private-token Authorization: Bearer private-bearer Cookie="private-cookie" userId=private-user test@example.invalid');
+    check('url privacy', secret.indexOf('example.invalid') < 0 && secret.indexOf('secret-route') < 0 && secret.indexOf('private-token') < 0);
+    check('credentials privacy', secret.indexOf('private-bearer') < 0 && secret.indexOf('private-cookie') < 0 && secret.indexOf('private-user') < 0);
+    check('email privacy', secret.indexOf('test@') < 0);
+    check('absolute path', d.clean('Failed at /data/server/private/src/main.js').indexOf('/data/server') < 0);
+    check('Basic header', d.clean('Authorization: Basic ZGVtbzpkZW1v').indexOf('ZGVtbzpkZW1v') < 0);
+    check('whole Cookie', d.clean('Cookie: theme=dark; sid=demo_sid; uid=42').indexOf('demo_sid') < 0);
+    check('other local root', d.clean('DEMO\n at start (/opt/build/demo/entry.js:12:4)').indexOf('/opt/') < 0);
+    check('query cannot become source', d.file('https://example.invalid/entry.js?next=/src/private/boot.js').charAt(0) === '[');
+    check('UUID in relative path hidden', d.file('src/11111111-2222-4333-8444-555555555555/boot.js').indexOf('11111111') < 0);
+    var error = new TypeError('Unable to resolve module specifier three');
+    error.stack = 'TypeError\n at https://example.invalid/route/src/main.js?token=secret:12:3\n at https://example.invalid/route/assets/chunk.js:7:2';
+    var info = d.errorInfo(error);
+    check('preserve error', info.name === 'TypeError' && info.message.indexOf('module specifier three') >= 0);
+    check('stack locations', info.locations.length === 2 && info.locations[0] === 'src/main.js');
+    d.stage('modules');
+    d.record('module_import', error, 'https://example.invalid/route/assets/main.js?token=secret', 12, 3);
+    d.record('config_http', new Error('HTTP 404'), 'src/config/game.json', 0, 0, 404);
+    var report = JSON.parse(d.report({stage:'modules',success:2,failed:1,total:3,pending:[],failures:['TypeError: module import']}));
+    check('report fields', report.stage === 'modules' && report.errors[0].kind === 'module_import' && report.errors[0].error.name === 'TypeError');
+    check('HTTP only observed', report.errors[0].httpStatus === null && report.errors[1].httpStatus === 404);
+    check('loading counts', report.loading.success === 2 && report.loading.failed === 1);
+    check('no raw route', JSON.stringify(report).indexOf('example.invalid') < 0 && JSON.stringify(report).indexOf('?token') < 0);
+    check('unknown object not serialized', d.errorInfo({token:'private-object'}).message.indexOf('private-object') < 0);
+    for (var i=0;i<24;i++) d.record('task_error',new Error('Controlled error '+i));
+    report = JSON.parse(d.report());
+    check('bounded and first kept', report.errors.length === 12 && report.errors[0].kind === 'module_import');
+    d.mountPanel(document.getElementById('panel'),function(){return d.report();});
+    var result = document.getElementById('result');
+    result.setAttribute('data-check-status', failures.length ? 'failed' : 'passed');
+    result.textContent = failures.length ? 'failed: '+failures.join(', ') : 'passed '+passed+' checks';
+}());
+</script></body></html>

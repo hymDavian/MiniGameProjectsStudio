@@ -1,0 +1,31 @@
+{
+  "rawPrompt": "Top-down RTS-RPG campaign inspired by Warcraft custom map style: map interactions, 6 gear slots with crafting, skills+basic attack, recruit teammates across chapters, procedural 3D visuals.",
+  "orientation": "landscape",
+  "id": "4b56ae3b-23d5-4585-9345-29b338b49074",
+  "title": "猩红之约",
+  "description": "英雄小队 RTS-RPG：四章主线 + 契约板 + 三难度 + 挑战BOSS；功绩徽章墙与战役记事。",
+  "genre": "strategy",
+  "style": "3d",
+  "setting": "fantasy",
+  "multiplayer": false,
+  "maxPlayers": 1,
+  "status": "ready",
+  "cover": "assets/cover.png",
+  "playUrl": "/api/games/4b56ae3b-23d5-4585-9345-29b338b49074/play/index.html",
+  "plays": 0,
+  "likes": 0,
+  "dislikes": 0,
+  "source": "mine",
+  "remixOf": null,
+  "controls": "Lobby 选章+难度+记事+功绩。升级+3属性点/+1技能点；角色卡头像与+角标、底部「角」开角色界面。主控经验条在功能钮上方。摇杆/QFRT。Esc 撤离。调试：__omGame.debugUnlock(5)。",
+  "createdAt": "2026-12-08T20:41:02.158Z",
+  "updatedAt": "2026-12-11T17:58:38.724Z",
+  "kit": "arcade-2d",
+  "metadataEdited": true,
+  "originSurface": "studio",
+  "selfTestVerification": {
+    "checkId": "bc0bacac-c7fa-440c-8ba9-a7f2cd93e3b1",
+    "passed": true
+  },
+  "titleCustomized": true
+}

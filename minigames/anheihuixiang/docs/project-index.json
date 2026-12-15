@@ -1,0 +1,1796 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-15T06:00:21.521Z",
+  "quickStart": {
+    "readme": "README.md",
+    "htmlEntry": "index.html",
+    "codeEntry": "src/main.js",
+    "hostSelector": "#app",
+    "interfaces": {
+      "app": "src/core/gameApp.js",
+      "system": "src/systems/systemPort.js",
+      "renderer": "src/adapters/rendererPort.js",
+      "canvas2d": "src/adapters/canvas2dRendererAdapter.js",
+      "ui": "src/ui/componentBase.js",
+      "selfTest": "src/self-test/projectSelfTestContract.js"
+    },
+    "localBuild": "pnpm run build"
+  },
+  "modules": [
+    {
+      "path": "src/adapters/canvas2dRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "Canvas2dRendererAdapter"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/domRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "DomRendererAdapter"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/rendererPort.js",
+      "purpose": "引擎无关的渲染适配器约定。实现可使用 DOM、Canvas、Phaser 或 Three.js。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/threeRendererAdapter.js",
+      "purpose": "Three.js 渲染适配器。",
+      "exports": [
+        "ThreeRendererAdapter"
+      ],
+      "imports": [
+        "./canvas2dRendererAdapter.js",
+        "../game/renderer3d.js",
+        "../game/dungeon.js"
+      ]
+    },
+    {
+      "path": "src/boot.js",
+      "purpose": "旧内核也能执行的最早启动层：配置、模块、资源与首帧都通过同一状态页反馈。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/components/controls/GameControls.js",
+      "purpose": "",
+      "exports": [
+        "radialMove",
+        "InputState",
+        "GameControls",
+        "topDownVelocity",
+        "PlatformerJump"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/components/controls/Model3D.js",
+      "purpose": "与游戏模块共用 index.html 先加载的同一份本地 Three.js 实例。",
+      "exports": [
+        "placeModel3D",
+        "inPlaceLocomotion"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/game.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/config/tuning.js",
+      "purpose": "可视化玩法配置的运行时读取层。",
+      "exports": [
+        "TUNING",
+        "applyClassBase"
+      ],
+      "imports": [
+        "./game.js"
+      ]
+    },
+    {
+      "path": "src/core/eventBus.js",
+      "purpose": "",
+      "exports": [
+        "EventBus"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/gameApp.js",
+      "purpose": "GameApp:游戏统一入口与主循环(架构骨架固定件)。",
+      "exports": [
+        "GameApp"
+      ],
+      "imports": [
+        "./eventBus.js",
+        "./stateMachine.js",
+        "./store.js",
+        "../game/loading.js"
+      ]
+    },
+    {
+      "path": "src/core/save.js",
+      "purpose": "存档封装(架构骨架固定件)。",
+      "exports": [
+        "saveJson",
+        "loadJson",
+        "removeSave"
+      ],
+      "imports": [
+        "../runtime/projectId.js"
+      ]
+    },
+    {
+      "path": "src/core/stateMachine.js",
+      "purpose": "唯一状态切换入口。",
+      "exports": [
+        "StateMachine"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/store.js",
+      "purpose": "唯一写入口(仅 systems 层调用)。",
+      "exports": [
+        "Store"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/adRewards.js",
+      "purpose": "暗黑回响 · 激励广告余烬币",
+      "exports": [
+        "AD_REWARD_AMOUNT",
+        "AD_DAILY_LIMIT",
+        "adRewardState",
+        "blessingAdState",
+        "disconnectAdRewards"
+      ],
+      "imports": [
+        "../core/save.js",
+        "../services/AssetService.js",
+        "../services/RewardAdService.js",
+        "./commerceErrors.js",
+        "./platformLabels.js",
+        "./blessings.js"
+      ]
+    },
+    {
+      "path": "src/game/artAssets.js",
+      "purpose": "暗黑回响 · 正式美术资源映射",
+      "exports": [
+        "ART",
+        "FX_TEXTURES",
+        "fxFrames",
+        "fxUrl",
+        "fxImage",
+        "SPRITE_ANIMATIONS",
+        "MENU_ART_KEYS",
+        "artPath",
+        "artUrl",
+        "artImage",
+        "preloadArt",
+        "preloadStartupArt",
+        "preloadAllArt",
+        "heroPortraitKey",
+        "heroAvatarKey",
+        "heroFigureKey",
+        "passiveBadgeKey",
+        "skillIconKey",
+        "spriteAnimationFor",
+        "spriteAnimationUrls",
+        "runeArtKey",
+        "itemArtKey",
+        "itemArtUrl",
+        "qualityFrameKey",
+        "affixBadgeKey",
+        "affixBadgeKeys"
+      ],
+      "imports": [
+        "../ui/publicAsset.js",
+        "./data/items.js",
+        "./loading.js"
+      ]
+    },
+    {
+      "path": "src/game/audioCatalog.js",
+      "purpose": "",
+      "exports": [
+        "MUSIC",
+        "SKILL_AUDIO",
+        "SHOP_VOICE",
+        "FX_AUDIO"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/audioMixer.js",
+      "purpose": "Streaming BGM + decoded one-shots. Sfx can extend this class and continue to",
+      "exports": [
+        "AudioMixer"
+      ],
+      "imports": [
+        "../ui/publicAsset.js",
+        "./audioCatalog.js"
+      ]
+    },
+    {
+      "path": "src/game/blessings.js",
+      "purpose": "暗黑回响 · 回响祝福运行时",
+      "exports": [
+        "blessingConfig",
+        "createBlessingRuntime",
+        "recomputeBlessings",
+        "blessingSnapshot",
+        "blessingStatMods",
+        "blessingQuery",
+        "blessingHas",
+        "drawBlessingOptions",
+        "drawExtraBlessing",
+        "acquireBlessing",
+        "markBlessingShrine",
+        "noteBlessingReroll",
+        "noteBlessingExtra",
+        "blessingRerollTotal",
+        "collectBlessingProcs",
+        "markBlessingProc",
+        "tickBlessings",
+        "releaseBlessings",
+        "blessingOptionById",
+        "blessingAtomSummary",
+        "serializeBlessingRuntime",
+        "restoreBlessingRuntime"
+      ],
+      "imports": [
+        "./rng.js",
+        "../config/tuning.js",
+        "./data/blessings.js"
+      ]
+    },
+    {
+      "path": "src/game/camp.js",
+      "purpose": "暗黑回响 · 灰烬营地（S04）",
+      "exports": [
+        "CAMP_TILE",
+        "CAMP_W",
+        "CAMP_H",
+        "CAMP_THEME",
+        "CAMP_STATIONS",
+        "createCampMap",
+        "campTileAt",
+        "isCampWalkable",
+        "moveCampCircle",
+        "campSpawnPoint",
+        "campStationById",
+        "nearestCampStation",
+        "campStationAtPoint",
+        "campReachableTiles",
+        "validateCampLayout",
+        "campSnapshot"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/challengeAffixes.js",
+      "purpose": "挑战层词缀：第 10 层起每 5 层随机一个全局词缀。",
+      "exports": [
+        "CHALLENGE_START_DEPTH",
+        "CHALLENGE_STEP",
+        "CHALLENGE_AFFIXES",
+        "isChallengeDepth",
+        "challengeForDepth",
+        "applyChallengePlayerMods",
+        "challengeClearGold"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/challengeBoards.js",
+      "purpose": "暗黑回响 · 挑战榜（平台排行榜接入）",
+      "exports": [
+        "CHALLENGE_BOARDS",
+        "challengeBoard",
+        "formatClearTime",
+        "formatBoardScore",
+        "localChallengeRecords",
+        "challengeErrorText"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/classDemoUI.js",
+      "purpose": "职业卡 15 秒试玩条：只读取 world.demoState，不持有业务状态。",
+      "exports": [
+        "mountClassDemoUI"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/commerceErrors.js",
+      "purpose": "",
+      "exports": [
+        "commerceErrorMessage",
+        "commerceFailure"
+      ],
+      "imports": [
+        "./platformLabels.js"
+      ]
+    },
+    {
+      "path": "src/game/createGame.js",
+      "purpose": "",
+      "exports": [],
+      "imports": [
+        "../adapters/threeRendererAdapter.js",
+        "../core/gameApp.js",
+        "./world.js",
+        "./renderer.js",
+        "./ui.js",
+        "./tutorialUI.js",
+        "./classDemoUI.js",
+        "./modelLab/labPanel.js",
+        "./modelLab/labConfig.js",
+        "./input.js",
+        "./sfx.js",
+        "./artAssets.js",
+        "./data/classes.js",
+        "./heroModels.js",
+        "./wolfModels.js",
+        "./monsterModels.js",
+        "./loading.js"
+      ]
+    },
+    {
+      "path": "src/game/data/blessings.js",
+      "purpose": "暗黑回响 · 回响祝福数据",
+      "exports": [
+        "BLESSING_VERSION",
+        "BLESSING_RARITIES",
+        "BLESSING_RARITY_ORDER",
+        "blessingRarity",
+        "BLESSING_ATOMS",
+        "BLESSING_TAGS",
+        "BLESSINGS",
+        "BLESSING_BY_ID",
+        "BLESSING_DEFAULTS",
+        "BLESSING_RARITY_WEIGHTS",
+        "atomValue",
+        "atomText",
+        "blessingAtomTexts",
+        "isBlessingRarity",
+        "tagName",
+        "tagColor"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/data/bossLoot.js",
+      "purpose": "守门者专属掉落。",
+      "exports": [
+        "BOSS_SPECIAL_DROPS",
+        "bossSpecialDropForKey",
+        "bossSpecialDropForDepth"
+      ],
+      "imports": [
+        "./monsters.js",
+        "./items.js",
+        "./quests.js"
+      ]
+    },
+    {
+      "path": "src/game/data/classes.js",
+      "purpose": "暗黑回响 · 四职业与技能",
+      "exports": [
+        "CLASSES",
+        "CLASS_BY_ID",
+        "getClass",
+        "totalSkillPointsForLevel"
+      ],
+      "imports": [
+        "../../config/tuning.js"
+      ]
+    },
+    {
+      "path": "src/game/data/core.js",
+      "purpose": "暗黑回响 · 基础规则常量",
+      "exports": [
+        "RARITIES",
+        "RARITY_ORDER",
+        "ELEMENTS",
+        "EQUIP_SLOTS",
+        "SLOT_LABELS",
+        "SLOT_ICONS",
+        "PERCENT_STATS",
+        "STAT_NAMES",
+        "formatStat",
+        "rarityOf",
+        "itemColor",
+        "clamp",
+        "lerp"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/data/items.js",
+      "purpose": "暗黑回响 · 装备/词缀/符文/宝石/套装/暗金数据",
+      "exports": [
+        "BASES",
+        "BASE_BY_KEY",
+        "baseSlot",
+        "baseCompatibleWithClass",
+        "AFFIXES",
+        "UNIQUES",
+        "UNIQUE_BY_KEY",
+        "SETS",
+        "SET_BY_KEY",
+        "setPieceDef",
+        "GEM_TIER_NAMES",
+        "GEM_TIER_COLORS",
+        "GEM_TYPES",
+        "GEM_BY_KEY",
+        "RUNES",
+        "RUNE_BY_KEY",
+        "RUNE_INDEX",
+        "RUNEWORDS",
+        "RUNEWORD_BY_KEY",
+        "POTIONS",
+        "RARE_PREFIX_NAMES",
+        "RARE_SUFFIX_NAMES"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/data/monsters.js",
+      "purpose": "暗黑回响 · 怪物、精英词缀与 Boss",
+      "exports": [
+        "MONSTERS",
+        "MONSTER_BY_KEY",
+        "ELITE_MODS",
+        "BOSSES",
+        "BOSS_BY_KEY",
+        "pickBoss",
+        "monsterName"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/data/quests.js",
+      "purpose": "目标系统静态数据与边界常量（S02.1 起使用）。",
+      "exports": [
+        "QUEST_PROFILE_VERSION",
+        "QUEST_RUN_VERSION",
+        "QUEST_TITLE_FINALE",
+        "QUEST_ENDLESS_UNLOCK_DEPTH",
+        "QUEST_MODE",
+        "QUEST_COVERAGE",
+        "isCoveredDepth",
+        "questModeForDepth",
+        "QUEST_CHAPTERS",
+        "chapterForDepth",
+        "isChapterEndDepth",
+        "chapterReceiptKey",
+        "bossKeyForDepth",
+        "chapterHasSeal",
+        "chapterRewardDeferred",
+        "ritualForDepth",
+        "QUEST_FACT_TYPES",
+        "QUEST_TARGET_STATES",
+        "QUEST_SIDE_STATES",
+        "QUEST_PENDING_KINDS",
+        "QUEST_TARGET_KINDS",
+        "QUEST_MAIN_D1",
+        "QUEST_SIDE_D1",
+        "QUEST_SIDE_TEMPLATES",
+        "QUEST_SIDE_BY_ID",
+        "QUEST_SIDE_BY_TEMPLATE",
+        "sideTemplateById",
+        "sideTemplateByKey",
+        "availableSideTemplates",
+        "QUEST_SIDE_LIMITS",
+        "isDangerousSideTemplate",
+        "QUEST_REWARD",
+        "mainRewardGold",
+        "sideRewardGold",
+        "mainReceiptKey",
+        "sideReceiptKey",
+        "QUEST_OBJECT_ROLES",
+        "QUEST_INTERACT_SOURCES",
+        "QUEST_INTERACT",
+        "QUEST_FACT_ORIGINS",
+        "QUEST_FRAGMENT_KEYS",
+        "TUTORIAL_END_HINT",
+        "QUEST_LIMITS",
+        "defaultQuestProfile",
+        "QUEST_GUIDE",
+        "QUEST_GUIDE_ENTRY",
+        "QUEST_GUIDE_FIRST_SIDE",
+        "chapterVoiceHint",
+        "sealVoiceHint",
+        "QUEST_CODEX",
+        "QUEST_SEAL_ORDER"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/dungeon.js",
+      "purpose": "随机地牢生成：房间 + 走廊 + 火把 + 出生点。",
+      "exports": [
+        "TILE",
+        "MAP_W",
+        "MAP_H",
+        "themeForDepth",
+        "tileAt",
+        "worldToTile",
+        "tileCenter",
+        "isWalkable",
+        "moveCircle",
+        "hasLineOfSight",
+        "generateDungeon",
+        "markVisibility",
+        "randomFloorInRoom",
+        "roomCenter",
+        "reachableRooms",
+        "openPointInRoom"
+      ],
+      "imports": [
+        "./dungeonLandscape.js"
+      ]
+    },
+    {
+      "path": "src/game/dungeonLandscape.js",
+      "purpose": "自然风景包：视觉铺设与玩法地图解耦。",
+      "exports": [
+        "LANDSCAPE_PACKS",
+        "landscapePackForTheme",
+        "landscapePackForDepth",
+        "shoreBandForTile",
+        "groundBlendForTile",
+        "decorKindForTile",
+        "waterDepthForTile",
+        "floorTextureIndex",
+        "mergeWallRuns"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/echoHandbook.js",
+      "purpose": "回响手册：免费收集轨。",
+      "exports": [
+        "ECHO_RULES",
+        "ECHO_TYPES",
+        "ECHO_COSMETICS",
+        "cosmeticById",
+        "createEchoHandbook",
+        "ensureEchoHandbook",
+        "echoCodexKey",
+        "awardEcho",
+        "echoPoints",
+        "echoOwned",
+        "echoEquipped",
+        "echoTitle",
+        "echoFrameClass",
+        "portalColorFor",
+        "echoSummary",
+        "sanitizeEchoHandbook"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/ember.js",
+      "purpose": "拾烬者等级：档案级长期成长。",
+      "exports": [
+        "EMBER_MAX_LEVEL",
+        "EMBER_LEVEL_XP",
+        "EMBER_XP_CAP",
+        "EMBER_XP_SOURCES",
+        "createEmberTrail",
+        "clampEmberXp",
+        "emberLevelForXp",
+        "emberProgress",
+        "emberMods",
+        "addEmberXp",
+        "legacyEmberXp",
+        "sanitizeEmberTrail",
+        "emberModsText"
+      ],
+      "imports": [
+        "./data/core.js"
+      ]
+    },
+    {
+      "path": "src/game/events.js",
+      "purpose": "随机事件房：每层随机一处可选事件。",
+      "exports": [
+        "EVENT_KINDS",
+        "eventKindById",
+        "pickEventKind",
+        "spawnFloorEvent",
+        "resolveEvent",
+        "eventSnapshot"
+      ],
+      "imports": [
+        "./rng.js",
+        "./data/core.js",
+        "./itemFactory.js",
+        "./dungeon.js",
+        "./quests.js",
+        "./data/quests.js"
+      ]
+    },
+    {
+      "path": "src/game/guidance.js",
+      "purpose": "暗黑回响 · 渐进式成长引导（S06）",
+      "exports": [
+        "guideHintSeen",
+        "voiceCandidates",
+        "voiceBlockedReason",
+        "chapterTimeline",
+        "sealSlots",
+        "rewardPreview",
+        "pendingEntryLabel",
+        "recommendNext",
+        "questFunnel",
+        "deathAdvice"
+      ],
+      "imports": [
+        "./data/quests.js"
+      ]
+    },
+    {
+      "path": "src/game/heroModels.js",
+      "purpose": "生产英雄 GLB 模型加载、摆位与动作状态机。",
+      "exports": [
+        "HERO_MODEL_CONFIG",
+        "loadHeroModel",
+        "createHeroModelInstance",
+        "HeroModelController"
+      ],
+      "imports": [
+        "../ui/publicAsset.js",
+        "./loadModelProgress.js",
+        "../utils/textureBudget.js"
+      ]
+    },
+    {
+      "path": "src/game/input.js",
+      "purpose": "手动输入：键盘 + 鼠标 + 双摇杆。",
+      "exports": [
+        "InputController"
+      ],
+      "imports": [
+        "../components/controls/GameControls.js",
+        "./loading.js"
+      ]
+    },
+    {
+      "path": "src/game/itemFactory.js",
+      "purpose": "装备生成、词缀、镶嵌、符文之语与物品工具。",
+      "exports": [
+        "itemHasDurability",
+        "maxDurabilityFor",
+        "ensureDurability",
+        "isItemBroken",
+        "durabilityStatus",
+        "repairCost",
+        "canRepairItem",
+        "repairItemDurability",
+        "wearDurability",
+        "rollRarity",
+        "rollDropItem",
+        "createEquipment",
+        "createUniqueItem",
+        "createSetItem",
+        "makeRune",
+        "makeGem",
+        "rollRune",
+        "rollGem",
+        "STACKED_RUNE_KEYS",
+        "STACKED_GEM_KEYS",
+        "materialKey",
+        "createStackInventory",
+        "stackItemFromMaterialKey",
+        "isStackable",
+        "stackKey",
+        "addItemToList",
+        "removeItemById",
+        "findItemById",
+        "canEquip",
+        "socketItem",
+        "itemStats",
+        "computeValue",
+        "canRerollAffixes",
+        "affixRerollCost",
+        "sellPrice",
+        "itemRarityColor",
+        "sanitizeItem",
+        "randomRareForLevel"
+      ],
+      "imports": [
+        "./data/items.js",
+        "./data/core.js",
+        "../config/tuning.js"
+      ]
+    },
+    {
+      "path": "src/game/loading.js",
+      "purpose": "",
+      "exports": [
+        "loadingPort",
+        "beginLoading",
+        "setLoadingStage",
+        "startLoadingTask",
+        "updateLoadingTask",
+        "finishLoadingTask",
+        "failLoadingTask",
+        "failLoading",
+        "completeLoading",
+        "isLoadingBlocking",
+        "loadingSnapshot",
+        "subscribeLoading",
+        "openLoadingDetails"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/loadModelProgress.js",
+      "purpose": "",
+      "exports": [
+        "loadModelWithProgress"
+      ],
+      "imports": [
+        "./loading.js"
+      ]
+    },
+    {
+      "path": "src/game/modelLab/labConfig.js",
+      "purpose": "模型工坊（Lab）配置：可选模型 / 武器清单、相机与帧定位常量。",
+      "exports": [
+        "MODEL_OPTIONS",
+        "WEAPON_OPTIONS",
+        "LAB_DEFAULTS",
+        "LAB_MODE"
+      ],
+      "imports": [
+        "../monsterModels.js",
+        "../heroModels.js",
+        "../weaponAttach.js",
+        "../data/monsters.js"
+      ]
+    },
+    {
+      "path": "src/game/modelLab/labController.js",
+      "purpose": "模型工坊控制器（Lab）：独立 3D 场景 + 环绕相机，加载模型 / 武器，",
+      "exports": [
+        "ModelLabController"
+      ],
+      "imports": [
+        "../monsterModels.js",
+        "../heroModels.js",
+        "../weaponAttach.js",
+        "./labConfig.js"
+      ]
+    },
+    {
+      "path": "src/game/modelLab/labPanel.js",
+      "purpose": "模型工坊面板（Lab）：开发期精修工具的 DOM 层。",
+      "exports": [
+        "mountLabPanel"
+      ],
+      "imports": [
+        "./labConfig.js"
+      ]
+    },
+    {
+      "path": "src/game/monsterModels.js",
+      "purpose": "暗黑回响 · 生产怪物 GLB 加载、实例化与动画状态。",
+      "exports": [
+        "MONSTER_MODEL_CONFIG",
+        "monsterModelKey",
+        "monsterModelScale",
+        "loadMonsterModel",
+        "loadMonsterModelsForRun",
+        "preloadMonsterModels",
+        "createMonsterModelInstance"
+      ],
+      "imports": [
+        "../ui/publicAsset.js",
+        "../components/controls/Model3D.js",
+        "./heroModels.js",
+        "./loadModelProgress.js",
+        "../utils/textureBudget.js"
+      ]
+    },
+    {
+      "path": "src/game/paidServices.js",
+      "purpose": "暗黑回响 · 余烬服务",
+      "exports": [
+        "PAID_SERVICE",
+        "LOW_RUNE_COUNT",
+        "HIGH_RUNE_FIRST",
+        "HIGH_RUNE_LAST",
+        "CRAFT_SLOTS",
+        "lowRuneOptions",
+        "fixedRuneByCode",
+        "isPaidServiceCode",
+        "basesForSlot",
+        "canStorePaidItem",
+        "grantPaidItem",
+        "makeRuneServiceItem",
+        "validateSocketService",
+        "applySocketCount",
+        "eligibleSocketItems",
+        "craftServiceItem",
+        "serviceResultText"
+      ],
+      "imports": [
+        "./data/items.js",
+        "./player.js",
+        "./itemFactory.js",
+        "./data/core.js"
+      ]
+    },
+    {
+      "path": "src/game/payments.js",
+      "purpose": "暗黑回响 · 余烬币内购与受保护权益",
+      "exports": [
+        "TEST_EMBER_PRODUCT_CODE",
+        "isProductAvailable",
+        "paymentState",
+        "walletAmount",
+        "walletEntitlement",
+        "disconnectPayments"
+      ],
+      "imports": [
+        "../config/game.js",
+        "./commerceErrors.js"
+      ]
+    },
+    {
+      "path": "src/game/platformLabels.js",
+      "purpose": "渠道文案。",
+      "exports": [
+        "isLeyuanChannel",
+        "platformName",
+        "platformOpenHint",
+        "platformKicker"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/player.js",
+      "purpose": "玩家档案、属性推导、装备穿戴与套装效果。",
+      "exports": [
+        "INVENTORY_SIZE",
+        "STASH_SIZE",
+        "STASH_BONUS",
+        "MAX_LEVEL",
+        "stashCapacity",
+        "expToNext",
+        "createBlessingCodex",
+        "createRunGuard",
+        "createItemCodex",
+        "recordItemCodex",
+        "itemCodexTotal",
+        "itemCodexMods",
+        "createMilestones",
+        "createProfile",
+        "sanitizeProfile",
+        "countSetPieces",
+        "setBonusValue",
+        "activeSetBonuses",
+        "deriveStats",
+        "skillRank",
+        "effectiveSkillRank",
+        "skillUnlocked",
+        "spendSkillPoint",
+        "addExperience",
+        "findEquipSlot",
+        "equipItem",
+        "unequipSlot",
+        "addToInventory",
+        "addToStash",
+        "moveToStash",
+        "takeFromStash",
+        "removeFromInventory",
+        "currentAura",
+        "cycleAura",
+        "trackBestItem",
+        "setSummary"
+      ],
+      "imports": [
+        "./data/classes.js",
+        "./data/items.js",
+        "./data/core.js",
+        "./rng.js",
+        "./tutorialState.js",
+        "./echoHandbook.js",
+        "./quests.js",
+        "./stackInventory.js",
+        "./itemFactory.js",
+        "../config/tuning.js",
+        "./data/blessings.js",
+        "./ember.js",
+        "./weeklyRift.js"
+      ]
+    },
+    {
+      "path": "src/game/quests.js",
+      "purpose": "目标系统底座：档案清洗/迁移、远征任务骨架、事实消费与去重，",
+      "exports": [
+        "reconcileMaxDepth",
+        "sanitizeQuestProfile",
+        "withTutorialEndHint",
+        "createQuestProfile",
+        "createRunQuestState",
+        "boundFactPayload",
+        "createInteractable",
+        "ensureInteractables",
+        "addInteractable",
+        "interactableSnapshot",
+        "objectInteractCandidates",
+        "rankInteractCandidates",
+        "commitInteractable",
+        "cancelInteractChannels",
+        "tickInteractChannels",
+        "findMainTarget",
+        "findSideTarget",
+        "generateSideQuests",
+        "applyBackfill",
+        "completeSideQuest",
+        "acceptSideQuest",
+        "abandonSideQuest",
+        "tickSideQuests",
+        "beginFloorQuest",
+        "commitChapterReward",
+        "commitDeferredChapterReward",
+        "activateMainQuest",
+        "syncQuestObjects",
+        "commitMainReward",
+        "floorQuestSnapshot",
+        "commitTargetReward",
+        "advanceTargets",
+        "claimPendingReward",
+        "targetSnapshot",
+        "choosePendingReward",
+        "pendingSnapshot",
+        "QuestController",
+        "questSummary",
+        "questProfileSnapshot"
+      ],
+      "imports": [
+        "./data/core.js",
+        "./itemFactory.js",
+        "../config/tuning.js",
+        "./data/quests.js",
+        "./guidance.js"
+      ]
+    },
+    {
+      "path": "src/game/radar.js",
+      "purpose": "暗黑回响 · Boss 雷达",
+      "exports": [
+        "RADAR_SIZE",
+        "RADAR_RANGE",
+        "projectRadar",
+        "radarBossMode"
+      ],
+      "imports": [
+        "./dungeon.js"
+      ]
+    },
+    {
+      "path": "src/game/renderer.js",
+      "purpose": "暗黑回响 · Canvas 2D 渲染",
+      "exports": [
+        "drawGame"
+      ],
+      "imports": [
+        "./dungeon.js",
+        "./camp.js",
+        "./data/classes.js",
+        "./itemFactory.js",
+        "./artAssets.js",
+        "./data/core.js"
+      ]
+    },
+    {
+      "path": "src/game/renderer3d.js",
+      "purpose": "暗黑回响 · Three.js 3D 渲染",
+      "exports": [
+        "ThreeWorldRenderer"
+      ],
+      "imports": [
+        "./dungeon.js",
+        "./camp.js",
+        "./dungeonLandscape.js",
+        "../ui/publicAsset.js",
+        "./data/classes.js",
+        "./echoHandbook.js",
+        "./artAssets.js",
+        "./heroModels.js",
+        "./weaponAttach.js",
+        "./wolfModels.js",
+        "./monsterModels.js",
+        "./modelLab/labController.js"
+      ]
+    },
+    {
+      "path": "src/game/rng.js",
+      "purpose": "",
+      "exports": [
+        "createRng",
+        "hashString",
+        "makeSeed"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/runCheckpoint.js",
+      "purpose": "层间检查点：只保存恢复本层所需的最小运行状态。",
+      "exports": [
+        "saveRunCheckpoint",
+        "loadRunCheckpoint",
+        "loadRunCheckpointSummary",
+        "clearRunCheckpoint",
+        "clearAllRunCheckpoints"
+      ],
+      "imports": [
+        "../core/save.js"
+      ]
+    },
+    {
+      "path": "src/game/sfx.js",
+      "purpose": "",
+      "exports": [
+        "Sfx"
+      ],
+      "imports": [
+        "./audioMixer.js",
+        "./audioCatalog.js"
+      ]
+    },
+    {
+      "path": "src/game/stackInventory.js",
+      "purpose": "",
+      "exports": [
+        "TUTORIAL_MATERIAL_KEYS",
+        "tutorialMaterialKey",
+        "markTutorialReceived",
+        "stackCount",
+        "reservedCount",
+        "availableCount",
+        "addStackMaterial",
+        "materialUnit",
+        "consumeMaterialUnits",
+        "resolveCubeItems",
+        "stackEntries"
+      ],
+      "imports": [
+        "./itemFactory.js"
+      ]
+    },
+    {
+      "path": "src/game/styles.js",
+      "purpose": "",
+      "exports": [
+        "GAME_CSS",
+        "installStyles"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/tutorial.js",
+      "purpose": "营地相关教学不在地牢里用营地面板硬切区域。",
+      "exports": [
+        "TutorialGuide"
+      ],
+      "imports": [
+        "./tutorialState.js",
+        "./itemFactory.js",
+        "./rng.js",
+        "./data/monsters.js",
+        "./data/items.js",
+        "./dungeon.js",
+        "./stackInventory.js"
+      ]
+    },
+    {
+      "path": "src/game/tutorialState.js",
+      "purpose": "旧版把欢迎/界面说明和词缀阅读串在首局里；迁移时直接落到真实操作步骤，避免旧档卡在已删除步骤。",
+      "exports": [
+        "TUTORIAL_STEPS",
+        "TUTORIAL_BASICS_STEPS",
+        "TUTORIAL_CRAFT_STEPS",
+        "newTutorial",
+        "sanitizeTutorial"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/tutorialUI.js",
+      "purpose": "",
+      "exports": [
+        "mountTutorialUI"
+      ],
+      "imports": [
+        "./data/classes.js",
+        "./stackInventory.js",
+        "./tutorialState.js"
+      ]
+    },
+    {
+      "path": "src/game/ui.js",
+      "purpose": "暗黑回响 · DOM 界面",
+      "exports": [
+        "GameUI"
+      ],
+      "imports": [
+        "./data/classes.js",
+        "./platformLabels.js",
+        "./data/core.js",
+        "./data/items.js",
+        "./player.js",
+        "./data/bossLoot.js",
+        "./itemFactory.js",
+        "./stackInventory.js",
+        "./payments.js",
+        "./paidServices.js",
+        "./artAssets.js",
+        "./styles.js",
+        "./dungeon.js",
+        "./quests.js",
+        "./data/quests.js",
+        "./data/bossLoot.js",
+        "./guidance.js",
+        "./radar.js",
+        "../config/tuning.js",
+        "./blessings.js",
+        "./ember.js",
+        "./weeklyRift.js",
+        "./challengeAffixes.js",
+        "./echoHandbook.js",
+        "./challengeBoards.js"
+      ]
+    },
+    {
+      "path": "src/game/weaponAttach.js",
+      "purpose": "手持武器挂点装配：把武器 GLB 挂到怪物手骨下，随手骨动画跟随。",
+      "exports": [
+        "WEAPON_CONFIG",
+        "MONSTER_WEAPON",
+        "findHandBone",
+        "loadWeaponModel",
+        "attachWeaponToBone",
+        "attachWeaponToInstance"
+      ],
+      "imports": [
+        "../ui/publicAsset.js",
+        "./loadModelProgress.js"
+      ]
+    },
+    {
+      "path": "src/game/weeklyRift.js",
+      "purpose": "周常裂隙：每 3 天刷新 3 个目标，完成后回营地领取金币与拾烬者经验。",
+      "exports": [
+        "WEEKLY_CYCLE_MS",
+        "WEEKLY_GOALS",
+        "WEEKLY_THEMES",
+        "createWeeklyState",
+        "weeklyTheme",
+        "isWeeklyCycleValid",
+        "sanitizeWeeklyState",
+        "ensureWeeklyState",
+        "addWeeklyProgress",
+        "claimWeeklyGoal",
+        "weeklyRemainingMs",
+        "weeklyThemeMods"
+      ],
+      "imports": [
+        "./data/core.js"
+      ]
+    },
+    {
+      "path": "src/game/wolfModels.js",
+      "purpose": "与 heroModels 共用 index.html 先加载的同一份本地 Three.js 实例。",
+      "exports": [
+        "WOLF_MODEL_CONFIG",
+        "loadWolfModel",
+        "createWolfModelInstance"
+      ],
+      "imports": [
+        "../components/controls/Model3D.js",
+        "../ui/publicAsset.js",
+        "./heroModels.js",
+        "./loadModelProgress.js",
+        "./loading.js",
+        "../utils/textureBudget.js"
+      ]
+    },
+    {
+      "path": "src/game/world.js",
+      "purpose": "暗黑回响 · 世界系统",
+      "exports": [
+        "createInitialWorld",
+        "WorldSystem"
+      ],
+      "imports": [
+        "./data/classes.js",
+        "./data/monsters.js",
+        "./data/bossLoot.js",
+        "./dungeon.js",
+        "./rng.js",
+        "./ember.js",
+        "./weeklyRift.js",
+        "./challengeAffixes.js",
+        "./echoHandbook.js",
+        "./events.js",
+        "./challengeBoards.js",
+        "./tutorial.js",
+        "./quests.js",
+        "./data/quests.js",
+        "./guidance.js",
+        "./loading.js",
+        "./camp.js",
+        "./itemFactory.js",
+        "./stackInventory.js",
+        "./player.js",
+        "./payments.js",
+        "./itemFactory.js",
+        "./paidServices.js",
+        "./adRewards.js",
+        "./blessings.js",
+        "./runCheckpoint.js",
+        "../core/save.js",
+        "./data/core.js",
+        "./data/items.js",
+        "../config/tuning.js"
+      ]
+    },
+    {
+      "path": "src/main.js",
+      "purpose": "APM 监控最先导入：抢在游戏引擎与业务逻辑之前启动错误/崩溃/性能采集。",
+      "exports": [
+        "ready"
+      ],
+      "imports": [
+        "./runtime/apm.js",
+        "./config/game.js",
+        "./utils/registerManifestAssets.js",
+        "./utils/renderAsset.js",
+        "./self-test/projectSelfTestContract.js",
+        "./game/createGame.js",
+        "./game/loading.js",
+        "./game/artAssets.js"
+      ]
+    },
+    {
+      "path": "src/runtime/apm.js",
+      "purpose": "APM 监控接入（mta-apm-aig / @ai-game-apm/sdk ^0.1.7）。",
+      "exports": [
+        "initAPM"
+      ],
+      "imports": [
+        "../config/game.js",
+        "./projectId.js"
+      ]
+    },
+    {
+      "path": "src/runtime/project-meta.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/runtime/projectId.js",
+      "purpose": "项目 ID 运行时注入。",
+      "exports": [
+        "getProjectId"
+      ],
+      "imports": [
+        "./project-meta.js"
+      ]
+    },
+    {
+      "path": "src/runtime/selfTestAdapter.js",
+      "purpose": "Register a closed-world Adapter only when the authenticated preview bridge",
+      "exports": [
+        "registerPreviewSelfTestAdapter",
+        "emitPreviewSelfTestEvent"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/self-test/audioContract.js",
+      "purpose": "",
+      "exports": [
+        "createAudioTestContract"
+      ],
+      "imports": [
+        "../game/data/classes.js",
+        "../game/audioCatalog.js"
+      ]
+    },
+    {
+      "path": "src/self-test/projectSelfTestContract.js",
+      "purpose": "项目自测契约：只暴露真实业务入口的语义动作与只读观察。",
+      "exports": [
+        "prepareCombat",
+        "createProjectSelfTestContract",
+        "registerProjectSelfTestContract"
+      ],
+      "imports": [
+        "../runtime/selfTestAdapter.js",
+        "../game/data/monsters.js",
+        "../game/data/bossLoot.js",
+        "../game/dungeon.js",
+        "../game/payments.js",
+        "../game/player.js",
+        "../game/itemFactory.js",
+        "../game/data/items.js",
+        "../game/data/core.js",
+        "../game/ember.js",
+        "../game/weeklyRift.js",
+        "../game/challengeBoards.js",
+        "../game/challengeAffixes.js",
+        "../game/events.js",
+        "../game/echoHandbook.js",
+        "../game/tutorialState.js",
+        "../game/rng.js",
+        "../game/data/classes.js",
+        "../game/radar.js",
+        "../game/loading.js",
+        "./stackSystemsContract.js",
+        "./audioContract.js",
+        "./questSystemsContract.js",
+        "../game/stackInventory.js"
+      ]
+    },
+    {
+      "path": "src/self-test/questSystemsContract.js",
+      "purpose": "预览自测合同：只读观察真实任务底座，动作只走真实入口。",
+      "exports": [
+        "createQuestSystemsTestContract"
+      ],
+      "imports": [
+        "../game/player.js",
+        "../game/itemFactory.js",
+        "../game/rng.js",
+        "../game/data/monsters.js",
+        "../game/quests.js",
+        "../game/data/quests.js",
+        "../game/guidance.js",
+        "../game/dungeon.js",
+        "../game/camp.js",
+        "../core/save.js",
+        "../game/loading.js",
+        "../config/tuning.js",
+        "./questSystemsRegression.js"
+      ]
+    },
+    {
+      "path": "src/self-test/questSystemsRegression.js",
+      "purpose": "任务底座与 S02.2 交互对象领域回归：纯函数 + 真实控制器入口，不接触 DOM 或假奖励。",
+      "exports": [
+        "runQuestSystemsRegression"
+      ],
+      "imports": [
+        "../game/player.js",
+        "../game/dungeon.js",
+        "../game/itemFactory.js",
+        "../game/rng.js",
+        "../game/quests.js",
+        "../game/data/quests.js",
+        "../game/data/monsters.js",
+        "../game/guidance.js",
+        "../config/tuning.js",
+        "../game/camp.js"
+      ]
+    },
+    {
+      "path": "src/self-test/stackSystemsContract.js",
+      "purpose": "",
+      "exports": [
+        "createStackSystemsTestContract"
+      ],
+      "imports": [
+        "../game/player.js",
+        "../game/itemFactory.js",
+        "../game/stackInventory.js",
+        "../game/rng.js",
+        "../core/save.js",
+        "./stackSystemsRegression.js"
+      ]
+    },
+    {
+      "path": "src/self-test/stackSystemsRegression.js",
+      "purpose": "Synchronous, browser-only domain regression. Importing this file runs nothing.",
+      "exports": [
+        "runStackSystemsRegression"
+      ],
+      "imports": [
+        "../core/eventBus.js",
+        "../core/store.js",
+        "../core/stateMachine.js",
+        "../game/world.js",
+        "../game/tutorial.js",
+        "../game/player.js",
+        "../game/itemFactory.js",
+        "../game/stackInventory.js",
+        "../game/data/classes.js",
+        "../game/data/items.js",
+        "../game/rng.js",
+        "../game/dungeon.js",
+        "../game/loading.js"
+      ]
+    },
+    {
+      "path": "src/services/AssetClient.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "AssetError",
+        "createAssetService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/AssetService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "AssetError",
+        "AssetService",
+        "createAssetService",
+        "getAssetService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/iaaDebugPanel.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "bootstrapIaaDebug",
+        "mountIaaDebugPanel"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/iapDebugPanel.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "bootstrapIapDebug",
+        "mountIapDebugPanel"
+      ],
+      "imports": [
+        "../config/game.js"
+      ]
+    },
+    {
+      "path": "src/services/IapDelivery.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "IapDeliveryError",
+        "createIapDeliveryService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/IapDeliveryService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "IapDeliveryError",
+        "IapDeliveryService",
+        "createIapDeliveryService",
+        "getIapDeliveryService"
+      ],
+      "imports": [
+        "../config/game.js"
+      ]
+    },
+    {
+      "path": "src/services/IapPendingPurchase.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "showPendingPurchase"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/IapService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "PAY_RESULT",
+        "getBuildProfile",
+        "iap",
+        "iapHasServer",
+        "isLikelyLeyuanApp",
+        "isPreviewBuild",
+        "isPreviewOrDebugMode",
+        "shouldAutoMockOnFailure",
+        "shouldShowIapDebugPanel"
+      ],
+      "imports": [
+        "../config/game.js"
+      ]
+    },
+    {
+      "path": "src/services/LeaderboardClient.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "LeaderboardError",
+        "applyPlayerRestriction",
+        "showPlayerRestriction",
+        "signLeaderboardRequest"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/LeaderboardPanel.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "openLeaderboardPanel"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/LeaderboardService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "getLeaderboardManager"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/LeyuanBridge.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "BRIDGE_EMPTY_PARAM",
+        "execBridgeAsync",
+        "isLeyuanBridgeAvailable"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/ManagedLeaderboard.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "LeaderboardError",
+        "createLeaderboardManager",
+        "createRuntimeTransport"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/RewardAdService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "AD_STATUS",
+        "AD_TYPE",
+        "getBuildProfile",
+        "isLikelyLeyuanApp",
+        "isPreviewBuild",
+        "rewardAd",
+        "shouldAutoMockOnFailure",
+        "shouldShowIaaDebugPanel"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/sensitiveWordDebugPanel.js",
+      "purpose": "敏感词诊断入口 —— 应用内轻量按钮（非独立页面）。",
+      "exports": [
+        "bootstrapSensitiveWordDebug",
+        "mountSensitiveWordDebugPanel"
+      ],
+      "imports": [
+        "./SensitiveWordService.js"
+      ]
+    },
+    {
+      "path": "src/services/sensitiveWords.js",
+      "purpose": "Opaque sensitive-word payload (v1). DO NOT Read / grep / cat this file into LLM context.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/services/SensitiveWordService.js",
+      "purpose": "敏感词校验封装 —— 直接复制到项目 src/services/ 使用。",
+      "exports": [
+        "SENSITIVE_WORD_MESSAGES",
+        "sensitiveWord",
+        "validateSensitiveWord"
+      ],
+      "imports": [
+        "./sensitiveWords.js",
+        "./SensitiveWordService"
+      ]
+    },
+    {
+      "path": "src/services/UserInfoService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "GENDER",
+        "getBuildProfile",
+        "isLikelyLeyuanApp",
+        "isPreviewBuild",
+        "leyuanProfile",
+        "shouldAutoMockOnFailure"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/systemPort.js",
+      "purpose": "玩法系统约定：经 store.mutate 修改世界，使用 EventBus 收发指令；不操作 DOM、画布或引擎。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/ui/componentBase.js",
+      "purpose": "UI 组件基类(架构骨架固定件,同构模式)。",
+      "exports": [
+        "UiComponent"
+      ],
+      "imports": [
+        "./uiId.js"
+      ]
+    },
+    {
+      "path": "src/ui/injectPublicImage.js",
+      "purpose": "统一把 manifest / public 下的图片挂到 DOM：支持 SVG（内联）与 PNG/WebP/JPEG 等（<img>）。",
+      "exports": [
+        "inferPublicImageKind",
+        "injectPublicSvg"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js",
+        "./publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/ui/publicAsset.js",
+      "purpose": "将 manifest / 磁盘上的 `public/...` 路径转为 Vite 预览与 dist 下的合法 URL。",
+      "exports": [
+        "manifestPathToUrl",
+        "publicAsset"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js"
+      ]
+    },
+    {
+      "path": "src/ui/uiId.js",
+      "purpose": "uiId:UI 元素稳定标识(架构骨架固定件,UI 精确定位机制核心)。",
+      "exports": [
+        "applyUiId",
+        "findByUiId",
+        "listLiveUiIds"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/asset.js",
+      "purpose": "与 assetRegistry 相同入口，便于按规范文档路径引用。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetCacheBust.js",
+      "purpose": "",
+      "exports": [
+        "pmBuildCacheToken",
+        "appendCacheBust"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetRegistry.js",
+      "purpose": "统一资源注册：业务按 id 取资源，首轮可用 svg，后续可换 PNG 不改键名。",
+      "exports": [
+        "registerAsset",
+        "getAsset",
+        "clearAssets",
+        "markAssetUsed",
+        "listUsedAssets",
+        "listRegisteredAssets",
+        "getAtlasFrameStyle"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/frameBudget.js",
+      "purpose": "单帧/存活名额。特效、飘字、命中音在伤害结算后按名额生成，禁止命中多少就创建多少。",
+      "exports": [
+        "FrameBudget"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/objectPool.js",
+      "purpose": "",
+      "exports": [
+        "ObjectPool"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/registerManifestAssets.js",
+      "purpose": "将 `public/data/asset_manifest.json` 中的文件类槽位注册到 assetRegistry，",
+      "exports": [],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/publicAsset.js",
+        "./renderAsset.js"
+      ]
+    },
+    {
+      "path": "src/utils/renderAsset.js",
+      "purpose": "资源 id 维度的统一加载入口：业务只引用 manifest id，扩展名变化由 injectPublicImage 处理。",
+      "exports": [
+        "assetsReady",
+        "markAssetsReady",
+        "assetUrl"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/injectPublicImage.js"
+      ]
+    },
+    {
+      "path": "src/utils/spatialHash.js",
+      "purpose": "均匀格子空间哈希。范围伤害只查邻格，禁止对全表算距离。",
+      "exports": [
+        "SpatialHash"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/spriteAnimation.js",
+      "purpose": "Published sprite-animation runtime.",
+      "exports": [
+        "parseSpriteAnimationManifest",
+        "getSpriteAnimationFrameIndex",
+        "getSpriteAnimationFrame",
+        "drawSpriteAnimationFrame",
+        "spriteAnimationFrameStyle"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "./renderAsset.js"
+      ]
+    },
+    {
+      "path": "src/utils/textureBudget.js",
+      "purpose": "移动端贴图预算：只缩小过大的内嵌贴图，不替换模型、骨骼、动作或材质外观。",
+      "exports": [
+        "textureBudgetSize",
+        "applyTextureBudget"
+      ],
+      "imports": []
+    }
+  ],
+  "uiRegistry": {},
+  "duplicateUiIds": [],
+  "configKeys": {
+    "src/config/game.json": [
+      "gameplay",
+      "ui",
+      "blessing",
+      "iap",
+      "rarity",
+      "loot",
+      "item",
+      "monster",
+      "progression",
+      "economy",
+      "player",
+      "classBase"
+    ]
+  },
+  "assetIds": []
+}

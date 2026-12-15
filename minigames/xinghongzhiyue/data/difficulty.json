@@ -1,0 +1,60 @@
+{
+  "_doc": "难度定义。order 决定顺序与解锁链路；scaling 是乘区；areaLevel 是章节基准怪物等级。新增难度只需在这里加一条并补 order。",
+  "order": ["normal", "nightmare", "hell"],
+  "difficulties": {
+    "normal": {
+      "id": "normal",
+      "name": "血契·初息",
+      "short": "初息",
+      "torch": 1,
+      "unlock": { "requires": null }
+    },
+    "nightmare": {
+      "id": "nightmare",
+      "name": "血契·噩梦",
+      "short": "噩梦",
+      "torch": 2,
+      "unlock": { "requires": "normal", "chapter": 4, "toast": "血契加深——解锁 血契·噩梦" }
+    },
+    "hell": {
+      "id": "hell",
+      "name": "血契·地狱",
+      "short": "地狱",
+      "torch": 3,
+      "unlock": { "requires": "nightmare", "chapter": 4, "toast": "血契灼烧——解锁 血契·地狱" }
+    }
+  },
+  "areaLevel": {
+    "normal": { "1": 5, "2": 12, "3": 20, "4": 28 },
+    "nightmare": { "1": 36, "2": 42, "3": 48, "4": 54 },
+    "hell": { "1": 60, "2": 68, "3": 76, "4": 85 }
+  },
+  "scaling": {
+    "normal": {
+      "hp": 1, "atk": 1, "xp": 1, "gold": 1,
+      "tcBonus": 0, "mf": 0, "fatigueStacks": 0,
+      "campCdMul": 1, "eliteBonus": 0
+    },
+    "nightmare": {
+      "hp": 2.2, "atk": 1.6, "xp": 1.4, "gold": 1.25,
+      "tcBonus": 1, "mf": 0.1, "fatigueStacks": 1,
+      "campCdMul": 0.85, "eliteBonus": 2
+    },
+    "hell": {
+      "hp": 4, "atk": 2.5, "xp": 1.8, "gold": 1.5,
+      "tcBonus": 2, "mf": 0.25, "fatigueStacks": 2,
+      "campCdMul": 0.7, "eliteBonus": 3
+    }
+  },
+  "mechanics": {
+    "_doc": "难度专属机制。eliteBlast=精英/头目死亡爆裂（伤 2.x 格内英雄）；burnOnHit=被怪命中叠灼烧（逐跳掉血，最多 max 层）。删掉某个字段即关闭该机制。",
+    "normal": {},
+    "nightmare": {
+      "eliteBlast": { "radius": 2.4, "maxHpPct": 0.12 }
+    },
+    "hell": {
+      "eliteBlast": { "radius": 2.8, "maxHpPct": 0.18 },
+      "burnOnHit": { "stacks": 1, "max": 3, "dpsPct": 0.02, "duration": 150, "tickEvery": 30 }
+    }
+  }
+}

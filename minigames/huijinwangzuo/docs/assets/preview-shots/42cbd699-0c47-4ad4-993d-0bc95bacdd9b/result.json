@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "result": "FAIL",
+  "error": "An active or unverified preview blocks validation. Stop it explicitly first.",
+  "run_id": "42cbd699-0c47-4ad4-993d-0bc95bacdd9b",
+  "evidence_directory": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\42cbd699-0c47-4ad4-993d-0bc95bacdd9b",
+  "log_path": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\42cbd699-0c47-4ad4-993d-0bc95bacdd9b\\runtime.log",
+  "invocation_path": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\42cbd699-0c47-4ad4-993d-0bc95bacdd9b\\invocation.json",
+  "started_at": "2026-11-27T13:02:50.578Z",
+  "project_realpath": "G:\\MyProjects\\taptap\\tapzhizao",
+  "finished_at": "2026-11-27T13:02:50.654Z",
+  "attempt_run_ids": [
+    "42cbd699-0c47-4ad4-993d-0bc95bacdd9b"
+  ],
+  "next_step": "AI must inspect every PNG for arbitrary in-game loading and gameplay; automatic checks only detect near-total black/transparent pixels and known bootstrap ordering.",
+  "warnings": [],
+  "source_evidence_directory": "C:\\Users\\60175\\.taptap-maker\\preview\\1e5e5e8aa427cd38b7b23370f92cae3a51ce4913190406d50e4b48d12e9219ec\\validation\\42cbd699-0c47-4ad4-993d-0bc95bacdd9b",
+  "archive_directory": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\42cbd699-0c47-4ad4-993d-0bc95bacdd9b",
+  "artifacts": []
+}

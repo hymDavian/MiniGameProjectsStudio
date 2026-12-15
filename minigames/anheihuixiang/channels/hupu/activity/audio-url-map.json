@@ -1,0 +1,21 @@
+{
+  "public/audio/bgm/dungeon-user.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/4d19f9f8-3f36-47a8-bb69-1273c276829e",
+  "public/audio/bgm/menu-loop.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/fa96352f-ef4e-4929-91c7-637474b353be",
+  "public/audio/sfx/skill-arpg-01.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/8fd75cdc-d9ab-4b2d-8b32-6732e1a3fe44",
+  "public/audio/sfx/skill-arpg-02.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/08eaddff-b6de-4ca6-965b-ebb051eb05cc",
+  "public/audio/sfx/skill-dark-01.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/4a6f5727-b2f2-4c57-bfed-518d74a7273c",
+  "public/audio/sfx/skill-dark-02.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/37657f37-dbe1-48fc-a628-5467afa7e9a6",
+  "public/audio/sfx/skill-dark-03.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/e2296a17-9412-470e-a271-2f21cf45308a",
+  "public/audio/sfx/skill-dark-04.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/634bf5d0-e10e-4d91-8803-a31f6128ba5a",
+  "public/audio/sfx/skill-dark-05.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/61c17cea-6eba-4397-90a7-4459c4398c81",
+  "public/audio/sfx/skill-dark-06.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/9b9042f1-e39b-4775-a7cc-8ebf26a29bce",
+  "public/audio/sfx/skill-dark-07.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/554670c2-9b3f-41cb-ab62-9aaec0141799",
+  "public/audio/sfx/skill-druid-01.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/f92f82d5-e0b4-4656-9793-1988940e8644",
+  "public/audio/sfx/skill-druid-02.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/9a10e367-b759-4f09-a6dc-3359f329be53",
+  "public/audio/sfx/skill-fant-01.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/d2b1e09b-9bb5-44a6-888e-8ccf068d894e",
+  "public/audio/sfx/skill-fant-02.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/004f3e82-1fa4-44d8-a537-a91e7e69fc3c",
+  "public/audio/sfx/skill-game-01.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/3873f5d2-a9e4-4655-bf9b-9268d4110fb3",
+  "public/audio/sfx/skill-game-02.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/35e48b33-fc54-423a-95ec-cf80ae25721b",
+  "public/audio/sfx/skill-game-03.wav": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/6cdba187-d1b8-4fbf-879e-4c6634ea0554",
+  "public/audio/voice/shop-welcome-01.mp3": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/5f10360e-e788-4f65-b03e-1db81465e9d2"
+}

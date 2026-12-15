@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- platform-sdk:pm-cloud-save-kv -->
+<script data-pm-sdk="pm-cloud-save-kv" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/353c0377395e831f260633a7c6d03e98047c6564f773fe72eb9fe7562fabb7af/pm-cloud-save-kv/2.0.2/runtime/sdk.js" integrity="sha256-moxuhLJthJjJsvyDn6h5Hd85Ufwbzz96vY/ZchBbbEc=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-cloud-save-kv -->
+<!-- platform-sdk:pm-leaderboard -->
+<script data-pm-sdk="pm-leaderboard" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/91c0c0a7b9c92296ef2730abad164b534a6a10ddde7988402d9c3a2c793da6d8/pm-leaderboard/2.0.2/runtime/sdk.js" integrity="sha256-tA6OzEA5UnRwe3hRFq14odWunuBtRSo2ZN4QaN8ukHs=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-leaderboard -->
+<!-- platform-sdk:pm-iaa -->
+<script data-pm-sdk="pm-iaa" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/9054808081a53f3f58df81c0052abf3ca9238084f1fbff0b4b85dbc964199f74/pm-iaa/2.1.0/runtime/sdk.js" integrity="sha256-evwP93UqQdfnSYdpndl5y88S25i9h9oa0SUgwUtOlh8=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-iaa -->
+<!-- platform-sdk:pm-iap -->
+<script data-pm-sdk="pm-iap" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/6b90d2304385b9e6200aa15e0e805d14a684ec53d246164fa5a6ed9320118ee3/pm-iap/3.0.1/runtime/sdk.js" integrity="sha256-6hUmgGk1QVN7/2ygAZOcY+jao/g4hyOlbL0b27cMA68=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-iap -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0e15">
+    <title>城堡争锋</title>
+    <!-- 本地 SystemJS：release（externalSystemJS）不依赖 CDN；乐园 WebView 弱网/离线可启动 -->
+    <script src="./vendor/system.min.js"></script>
+    <script src="//wstatic-01-ali.233leyuan.com/common/aigame-polyfill/1.0.2/polyfills.js"></script>
+    <script src="//wstatic-01-ali.233leyuan.com/common/svg-support/1.0.0/svg-support.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #05070b;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #f3ead8;
+        }
+        #app {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            background: #05070b;
+        }
+        .cg-loading {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 38%, rgba(64, 78, 108, 0.38) 0%, rgba(8, 10, 16, 0.98) 62%),
+                #05070b;
+        }
+        .cg-loading-crest {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            border: 1px solid rgba(227, 183, 95, 0.7);
+            background: radial-gradient(circle at 35% 30%, rgba(255, 236, 190, 0.3), rgba(16, 19, 27, 0.95) 68%);
+            box-shadow: 0 0 26px rgba(255, 205, 100, 0.22), inset 0 0 16px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            animation: cg-breathe 1.8s ease-in-out infinite;
+        }
+        .cg-loading-title {
+            margin-top: 16px;
+            font-family: "Songti SC", "STSong", Georgia, serif;
+            font-size: 30px;
+            letter-spacing: 5px;
+            color: #ffe3a1;
+            text-shadow: 0 2px 0 #6d4b12, 0 0 22px rgba(255, 200, 90, 0.3);
+        }
+        .cg-loading-tip {
+            margin-top: 8px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #a9a08d;
+        }
+        .cg-loading-bar {
+            width: 132px;
+            height: 4px;
+            margin-top: 18px;
+            border-radius: 3px;
+            background: rgba(255, 240, 210, 0.12);
+            overflow: hidden;
+        }
+        .cg-loading-bar span {
+            display: block;
+            width: 42%;
+            height: 100%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #b07f2b, #ffe29a);
+            animation: cg-loading-slide 1.15s ease-in-out infinite;
+        }
+        @keyframes cg-breathe {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 18px rgba(255, 205, 100, 0.16), inset 0 0 16px rgba(0, 0, 0, 0.6); }
+            50% { transform: scale(1.06); box-shadow: 0 0 30px rgba(255, 205, 100, 0.32), inset 0 0 16px rgba(0, 0, 0, 0.6); }
+        }
+        @keyframes cg-loading-slide {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(340%); }
+        }
+    </style>
+    <script type="importmap">{"imports": {"mta-apm-aig": "./vendor/mta-apm-aig.esm.js"}}</script>
+</head>
+<body>
+<div id="app">
+    <div class="cg-loading" role="status" aria-live="polite">
+        <div class="cg-loading-crest">⚔</div>
+        <div class="cg-loading-title">城堡争锋</div>
+        <div class="cg-loading-tip">正在集结三族军队…</div>
+        <div class="cg-loading-bar"><span></span></div>
+    </div>
+</div>
+<!-- 原生 ES modules；boot.js 先读取配置，再初始化游戏 -->
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>

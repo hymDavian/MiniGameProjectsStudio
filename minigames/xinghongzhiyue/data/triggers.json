@@ -1,0 +1,163 @@
+[
+  {
+    "id": "trg_boss1_drop",
+    "name": "Lab头目掉落智力之书",
+    "enabled": true,
+    "initiallyOn": true,
+    "folder": "战役/Lab",
+    "events": [
+      {
+        "type": "unitDeath",
+        "filter": {
+          "boss": true
+        }
+      }
+    ],
+    "conditions": [
+      {
+        "type": "chapterIs",
+        "chapter": "lab"
+      },
+      {
+        "type": "flagIs",
+        "key": "boss1",
+        "value": false
+      }
+    ],
+    "actions": [
+      {
+        "type": "giveItem",
+        "itemId": "int_book",
+        "count": 1,
+        "to": "partyBag"
+      },
+      {
+        "type": "setFlag",
+        "key": "boss1",
+        "value": true
+      },
+      {
+        "type": "log",
+        "text": "头目倒下，获得智力之书"
+      }
+    ]
+  },
+  {
+    "id": "trg_formal_boss_vanguard",
+    "name": "正式第一章血色先锋",
+    "enabled": true,
+    "initiallyOn": true,
+    "folder": "战役/第一章",
+    "events": [
+      {
+        "type": "unitDeath",
+        "filter": {
+          "unitId": "boss_vanguard"
+        }
+      }
+    ],
+    "conditions": [
+      {
+        "type": "chapterIs",
+        "chapter": 1
+      },
+      {
+        "type": "flagIs",
+        "key": "boss1",
+        "value": false
+      }
+    ],
+    "actions": [
+      {
+        "type": "setFlag",
+        "key": "boss1",
+        "value": true
+      },
+      {
+        "type": "log",
+        "text": "血色先锋倒下，血契残页在余烬中浮现"
+      }
+    ]
+  },
+  {
+    "id": "trg_boss2_badge",
+    "name": "领主掉落血誓徽章",
+    "enabled": true,
+    "initiallyOn": true,
+    "folder": "战役/第二章",
+    "events": [
+      {
+        "type": "unitDeath",
+        "filter": {
+          "boss": true
+        }
+      }
+    ],
+    "conditions": [
+      {
+        "type": "chapterIs",
+        "chapter": 2
+      },
+      {
+        "type": "flagIs",
+        "key": "boss2",
+        "value": false
+      }
+    ],
+    "actions": [
+      {
+        "type": "giveItem",
+        "itemId": "blood_badge",
+        "count": 1,
+        "to": "autoEquip"
+      },
+      {
+        "type": "setFlag",
+        "key": "boss2",
+        "value": true
+      },
+      {
+        "type": "log",
+        "text": "获得血誓徽章 — 终章将近"
+      }
+    ]
+  },
+  {
+    "id": "trg_gold_40",
+    "name": "凑齐40金",
+    "enabled": true,
+    "initiallyOn": true,
+    "folder": "战役/Lab",
+    "events": [
+      {
+        "type": "goldChanged"
+      }
+    ],
+    "conditions": [
+      {
+        "type": "compare",
+        "left": {
+          "var": "gold"
+        },
+        "op": ">=",
+        "right": 40
+      },
+      {
+        "type": "chapterIs",
+        "chapter": "lab"
+      },
+      {
+        "type": "flagIs",
+        "key": "goldOk",
+        "value": false
+      }
+    ],
+    "actions": [
+      {
+        "type": "setFlag",
+        "key": "goldOk",
+        "value": true
+      }
+    ]
+  }
+]

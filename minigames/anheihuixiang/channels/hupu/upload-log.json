@@ -1,0 +1,191 @@
+{
+  "public/audio/bgm/menu-loop.wav": {
+    "ok": false,
+    "size": 7488224,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"menu-lo"
+  },
+  "public/audio/bgm/dungeon-user.wav": {
+    "ok": false,
+    "size": 6162270,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"dungeon"
+  },
+  "public/models/unit-treant-elder.glb": {
+    "ok": false,
+    "size": 5027652,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"unit-tr"
+  },
+  "public/models/hero-paladin-c76c79eb.glb": {
+    "ok": false,
+    "size": 4924544,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"hero-pa"
+  },
+  "public/models/monster-skeleton-c1.glb": {
+    "ok": false,
+    "size": 4680308,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"monster"
+  },
+  "public/models/unit-goat-demon.glb": {
+    "ok": false,
+    "size": 4605064,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"unit-go"
+  },
+  "public/models/unit-giant-spider.glb": {
+    "ok": false,
+    "size": 4585668,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"unit-gi"
+  },
+  "public/models/unit-zombie-ogre.glb": {
+    "ok": false,
+    "size": 4532160,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"unit-zo"
+  },
+  "public/models/unit-gargoyle-brute.glb": {
+    "ok": false,
+    "size": 4483560,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"unit-ga"
+  },
+  "public/models/base-c76c79eb-6824-5070-97de-d8ec599f982a.glb": {
+    "ok": false,
+    "size": 4474392,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"base-c7"
+  },
+  "public/models/unit-hellhound.glb": {
+    "ok": false,
+    "size": 4254984,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"unit-he"
+  },
+  "public/models/wolf-b170b16e.glb": {
+    "ok": false,
+    "size": 4247852,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"wolf-b1"
+  },
+  "public/models/base-b170b16e-d27d-501c-9ad2-2f063ed0d234.glb": {
+    "ok": false,
+    "size": 4140104,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"base-b1"
+  },
+  "public/models/hero-berserker-d18dc3a2.glb": {
+    "ok": false,
+    "size": 3886844,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"hero-be"
+  },
+  "public/models/unit-hooded-archer.glb": {
+    "ok": false,
+    "size": 3764108,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"unit-ho"
+  },
+  "public/models/hero-druid-b2d835c3.glb": {
+    "ok": false,
+    "size": 3695696,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"hero-dr"
+  },
+  "public/models/hero-sorceress-970b3d13.glb": {
+    "ok": false,
+    "size": 3474736,
+    "error": "{\n  \"ok\": false,\n  \"message\": \"后台不可达，请检查网络或后台地址\"\n}\n"
+  },
+  "public/models/base-d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4.glb": {
+    "ok": false,
+    "size": 3436028,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"base-d1"
+  },
+  "public/models/base-b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde.glb": {
+    "ok": false,
+    "size": 3216956,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"base-b2"
+  },
+  "public/models/base-970b3d13-96f9-5d39-b382-1d65338c3ca9.glb": {
+    "ok": false,
+    "size": 2995748,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"base-97"
+  },
+  "public/audio/sfx/skill-arpg-02.wav": {
+    "ok": false,
+    "size": 353298,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-a"
+  },
+  "public/audio/sfx/skill-dark-02.wav": {
+    "ok": false,
+    "size": 353298,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-d"
+  },
+  "public/audio/sfx/skill-druid-01.wav": {
+    "ok": false,
+    "size": 353298,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-d"
+  },
+  "public/audio/sfx/skill-druid-02.wav": {
+    "ok": false,
+    "size": 353298,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-d"
+  },
+  "public/audio/sfx/skill-fant-01.wav": {
+    "ok": false,
+    "size": 353298,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-f"
+  },
+  "public/audio/sfx/skill-game-03.wav": {
+    "ok": false,
+    "size": 353298,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-g"
+  },
+  "public/audio/sfx/skill-arpg-01.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-a"
+  },
+  "public/audio/sfx/skill-dark-01.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-d"
+  },
+  "public/audio/sfx/skill-dark-03.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-d"
+  },
+  "public/audio/sfx/skill-dark-04.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-d"
+  },
+  "public/audio/sfx/skill-dark-05.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-d"
+  },
+  "public/audio/sfx/skill-dark-06.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-d"
+  },
+  "public/audio/sfx/skill-dark-07.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-d"
+  },
+  "public/audio/sfx/skill-fant-02.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-f"
+  },
+  "public/audio/sfx/skill-game-01.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-g"
+  },
+  "public/audio/sfx/skill-game-02.wav": {
+    "ok": false,
+    "size": 176898,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"skill-g"
+  },
+  "public/audio/voice/shop-welcome-01.mp3": {
+    "ok": false,
+    "size": 152731,
+    "error": "{\n  \"total\": 1,\n  \"successCount\": 1,\n  \"failureCount\": 0,\n  \"unknownCount\": 0,\n  \"items\": [\n    {\n      \"name\": \"shop-we"
+  },
+  "public/audio/README.md": {
+    "ok": false,
+    "raw": null
+  }
+}

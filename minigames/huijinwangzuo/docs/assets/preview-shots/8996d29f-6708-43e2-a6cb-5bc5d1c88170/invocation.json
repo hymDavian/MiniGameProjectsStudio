@@ -1,0 +1,10 @@
+{
+  "requested_options": {
+    "target_dir": "G:/MyProjects/taptap/tapzhizao",
+    "mode": "screenshot",
+    "screenshot_frame": "600",
+    "validate_timeout": "120",
+    "output_dir": "G:/MyProjects/taptap/tapzhizao/docs/assets/preview-shots",
+    "json": true
+  }
+}

@@ -1,0 +1,478 @@
+{
+  "slash": {
+    "id": "slash",
+    "name": "斩空波",
+    "kind": "active",
+    "category": "hero/agi",
+    "mana": 18,
+    "cd": 90,
+    "ult": false,
+    "cast": {
+      "target": "point",
+      "shape": "line",
+      "range": 3.2,
+      "width": 0.9,
+      "affects": "enemy"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 28,
+        "school": "phys",
+        "scaleStat": "int",
+        "scaleFactor": 0.4,
+        "vfx": "slash_line"
+      }
+    ]
+  },
+  "dance": {
+    "id": "dance",
+    "name": "音速剑",
+    "kind": "active",
+    "category": "hero/agi",
+    "mana": 22,
+    "cd": 160,
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "applyBuff",
+        "buffId": "buff_dance",
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 开启音速剑",
+        "scope": "once"
+      }
+    ]
+  },
+  "riposte": {
+    "id": "riposte",
+    "name": "剑反击",
+    "kind": "active",
+    "category": "hero/agi",
+    "mana": 16,
+    "cd": 140,
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "applyBuff",
+        "buffId": "buff_guard",
+        "duration": 80,
+        "defOverride": 8,
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 开启剑反击",
+        "scope": "once"
+      }
+    ]
+  },
+  "moon": {
+    "id": "moon",
+    "name": "衔月斩",
+    "kind": "active",
+    "category": "hero/agi",
+    "mana": 40,
+    "cd": 220,
+    "ult": true,
+    "cast": {
+      "target": "point",
+      "shape": "line",
+      "range": 4.2,
+      "width": 1.1,
+      "affects": "enemy"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 70,
+        "school": "pierce",
+        "scaleStat": "int",
+        "scaleFactor": 0.4,
+        "vfx": "moon_line"
+      }
+    ]
+  },
+  "quake": {
+    "id": "quake",
+    "name": "重锤震地",
+    "kind": "active",
+    "category": "hero/str",
+    "mana": 20,
+    "cd": 110,
+    "cast": {
+      "target": "self",
+      "shape": "circle",
+      "radius": 2.4,
+      "affects": "enemy"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 22,
+        "school": "phys",
+        "scaleStat": "int",
+        "scaleFactor": 0.4
+      },
+      {
+        "type": "stun",
+        "duration": 30
+      }
+    ]
+  },
+  "rally": {
+    "id": "rally",
+    "name": "鼓舞",
+    "kind": "active",
+    "category": "hero/str",
+    "mana": 16,
+    "cd": 140,
+    "cast": {
+      "target": "self",
+      "shape": "ally_circle",
+      "radius": 4,
+      "affects": "ally"
+    },
+    "effects": [
+      {
+        "type": "applyBuff",
+        "buffId": "buff_rally",
+        "scaleWithLevel": true
+      },
+      {
+        "type": "log",
+        "text": "{caster} 鼓舞全队",
+        "scope": "once"
+      }
+    ]
+  },
+  "slam": {
+    "id": "slam",
+    "name": "裂地击",
+    "kind": "active",
+    "category": "hero/str",
+    "mana": 18,
+    "cd": 100,
+    "cast": {
+      "target": "self",
+      "shape": "circle",
+      "radius": 1.8,
+      "affects": "enemy"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 26,
+        "school": "phys",
+        "scaleStat": "int",
+        "scaleFactor": 0.4
+      },
+      {
+        "type": "stun",
+        "duration": 20
+      }
+    ]
+  },
+  "avatar": {
+    "id": "avatar",
+    "name": "天神下凡",
+    "kind": "active",
+    "category": "hero/str",
+    "mana": 45,
+    "cd": 240,
+    "ult": true,
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "applyBuff",
+        "buffId": "buff_avatar",
+        "scaleWithLevel": true,
+        "scope": "once"
+      },
+      {
+        "type": "heal",
+        "amount": 50,
+        "scaleWithLevel": true,
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 天神下凡",
+        "scope": "once"
+      }
+    ]
+  },
+  "rain": {
+    "id": "rain",
+    "name": "火焰雨",
+    "kind": "active",
+    "category": "hero/int",
+    "mana": 26,
+    "cd": 120,
+    "cast": {
+      "target": "self",
+      "shape": "circle",
+      "radius": 2.2,
+      "affects": "enemy"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 34,
+        "school": "magic",
+        "scaleStat": "int",
+        "scaleFactor": 0.4
+      }
+    ]
+  },
+  "frost": {
+    "id": "frost",
+    "name": "霜环",
+    "kind": "active",
+    "category": "hero/int",
+    "mana": 18,
+    "cd": 100,
+    "cast": {
+      "target": "self",
+      "shape": "circle",
+      "radius": 2.6,
+      "affects": "enemy"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 16,
+        "school": "magic",
+        "scaleStat": "int",
+        "scaleFactor": 0.4
+      },
+      {
+        "type": "slow",
+        "mul": 0.45,
+        "duration": 60
+      }
+    ]
+  },
+  "bolt": {
+    "id": "bolt",
+    "name": "奥术弹",
+    "kind": "active",
+    "category": "hero/int",
+    "mana": 14,
+    "cd": 70,
+    "cast": {
+      "target": "point",
+      "shape": "line",
+      "range": 4,
+      "width": 0.6,
+      "affects": "enemy"
+    },
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 24,
+        "school": "magic",
+        "scaleStat": "int",
+        "scaleFactor": 0.4
+      }
+    ]
+  },
+  "barrier": {
+    "id": "barrier",
+    "name": "法力盾",
+    "kind": "active",
+    "category": "hero/int",
+    "mana": 30,
+    "cd": 180,
+    "ult": true,
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "applyBuff",
+        "buffId": "buff_barrier",
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 开启法力盾",
+        "scope": "once"
+      }
+    ]
+  },
+  "item_heal_80": {
+    "id": "item_heal_80",
+    "name": "药水治疗",
+    "kind": "item",
+    "category": "item",
+    "mana": 0,
+    "cd": 0,
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 80,
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 恢复生命",
+        "scope": "once"
+      }
+    ]
+  },
+  "item_haste": {
+    "id": "item_haste",
+    "name": "疾行药剂效果",
+    "kind": "item",
+    "category": "item",
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "applyBuff",
+        "buffId": "buff_haste",
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 获得疾行",
+        "scope": "once"
+      }
+    ]
+  },
+  "item_ward": {
+    "id": "item_ward",
+    "name": "护体药剂效果",
+    "kind": "item",
+    "category": "item",
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "applyBuff",
+        "buffId": "buff_ward",
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 获得护体",
+        "scope": "once"
+      }
+    ]
+  },
+  "item_str_book": {
+    "id": "item_str_book",
+    "name": "力量之书效果",
+    "kind": "item",
+    "category": "item",
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "permStat",
+        "str": 2,
+        "atk": 1,
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 力量提升",
+        "scope": "once"
+      }
+    ]
+  },
+  "item_agi_book": {
+    "id": "item_agi_book",
+    "name": "敏捷之书效果",
+    "kind": "item",
+    "category": "item",
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "permStat",
+        "agi": 2,
+        "asp": 1,
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 敏捷提升",
+        "scope": "once"
+      }
+    ]
+  },
+  "item_int_book": {
+    "id": "item_int_book",
+    "name": "智力之书效果",
+    "kind": "item",
+    "category": "item",
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "permStat",
+        "int": 2,
+        "maxMana": 10,
+        "fillMana": true,
+        "scope": "once"
+      },
+      {
+        "type": "log",
+        "text": "{caster} 智力提升",
+        "scope": "once"
+      }
+    ]
+  },
+  "item_torch_wave": {
+    "id": "item_torch_wave",
+    "name": "举起火把",
+    "kind": "item",
+    "category": "item",
+    "cast": {
+      "target": "self",
+      "shape": "none"
+    },
+    "effects": [
+      {
+        "type": "log",
+        "text": "{caster} 举起 营地火把",
+        "scope": "once"
+      }
+    ]
+  },
+  "pass_stat": {
+    "id": "pass_stat",
+    "name": "装备属性被动",
+    "kind": "passive",
+    "category": "passive",
+    "effects": []
+  }
+}

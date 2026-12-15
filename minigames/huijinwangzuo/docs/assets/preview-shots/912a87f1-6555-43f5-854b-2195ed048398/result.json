@@ -1,0 +1,84 @@
+{
+  "protocol_version": 1,
+  "project_realpath": "G:\\MyProjects\\taptap\\tapzhizao",
+  "session_id": "912a87f1-6555-43f5-854b-2195ed048398",
+  "reload_id": 0,
+  "ok": false,
+  "result": "FAIL",
+  "mode": "screenshot",
+  "runtime_started": true,
+  "validation_scope": "single_player",
+  "game_review_required": true,
+  "visual_check_required": true,
+  "screenshot_assessment": {
+    "status": "NOT_READY",
+    "reasons": [
+      "bootstrap_incomplete"
+    ],
+    "frame": 600,
+    "captured_frame": 600,
+    "bootstrap_at_capture": "incomplete",
+    "black_or_transparent_ratio": 0.9873252541757443,
+    "effective_visual_evidence": false,
+    "width": 1632,
+    "height": 918
+  },
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "path": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\912a87f1-6555-43f5-854b-2195ed048398\\screenshot.png",
+      "frame": 600,
+      "width": 1632,
+      "height": 918,
+      "effective_visual_evidence": false
+    },
+    {
+      "kind": "prepare-log",
+      "path": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\912a87f1-6555-43f5-854b-2195ed048398\\prepare.log"
+    }
+  ],
+  "preparation": {
+    "ok": true,
+    "source_directory": "G:\\MyProjects\\taptap\\tapzhizao\\.maker-preview\\source",
+    "log_path": "C:\\Users\\60175\\.taptap-maker\\preview\\1e5e5e8aa427cd38b7b23370f92cae3a51ce4913190406d50e4b48d12e9219ec\\validation\\912a87f1-6555-43f5-854b-2195ed048398\\prepare.log",
+    "warnings": [
+      "[WARN]   增强引用: 5 个路径未匹配到资源\r",
+      "[WARN]     LegacyArt.lua: image/legacy/misc/%s.png\r",
+      "[WARN]     LegacyArt.lua: image/legacy/%s/%s.png\r",
+      "[WARN]     LevelLayoutPreview.lua: _layout.png\r",
+      "[WARN]     SaveManager.lua: meta.json\r",
+      "[WARN]     LevelRunnerDebug.lua: _layout.png\r",
+      "[WARN]   跳过（前置条件不满足） (0.00s)\r",
+      "[WARN]   跳过（前置条件不满足） (0.00s)\r",
+      "[WARN]   跳过（前置条件不满足） (0.00s)\r",
+      "[WARN]   跳过（前置条件不满足） (0.00s)\r",
+      "[WARN]   跳过（前置条件不满足） (0.00s)\r",
+      "[WARN]   跳过（前置条件不满足） (0.00s)\r"
+    ],
+    "entry": "main.lua",
+    "manifest_path": "G:\\MyProjects\\taptap\\tapzhizao\\.maker-preview\\source\\dist\\1.0.0\\manifest-dc223da0.json",
+    "project_files": 666,
+    "public_sources": [
+      "engine-res",
+      "urhox-libs",
+      "official-res"
+    ],
+    "builder_commit": "a6a4145ac8be26d9385f3a318032cc79009f8a79"
+  },
+  "exit_code": 0,
+  "exit_signal": null,
+  "warnings": [],
+  "error": "Final Lua log collection is incomplete.\nScreenshot is not effective visual evidence: bootstrap_incomplete. Inspect the retained PNG and logs; the raw game report is unchanged.",
+  "log_path": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\912a87f1-6555-43f5-854b-2195ed048398\\runtime.log",
+  "invocation_path": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\912a87f1-6555-43f5-854b-2195ed048398\\invocation.json",
+  "evidence_directory": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\912a87f1-6555-43f5-854b-2195ed048398",
+  "started_at": "2026-11-27T13:03:54.692Z",
+  "finished_at": "2026-11-27T13:04:20.030Z",
+  "run_id": "912a87f1-6555-43f5-854b-2195ed048398",
+  "attempt_run_ids": [
+    "912a87f1-6555-43f5-854b-2195ed048398"
+  ],
+  "next_step": "AI must inspect every PNG for arbitrary in-game loading and gameplay; automatic checks only detect near-total black/transparent pixels and known bootstrap ordering. This screenshot is not effective visual evidence. Automatic retries are exhausted or unsafe. Inspect all attempt logs and the raw game report; choose a later frame or a controlled entry after resolving the cause.",
+  "source_evidence_directory": "C:\\Users\\60175\\.taptap-maker\\preview\\1e5e5e8aa427cd38b7b23370f92cae3a51ce4913190406d50e4b48d12e9219ec\\validation\\912a87f1-6555-43f5-854b-2195ed048398",
+  "archive_directory": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\912a87f1-6555-43f5-854b-2195ed048398"
+}

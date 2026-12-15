@@ -1,0 +1,85 @@
+{
+  "_doc": "敌人生成表。forms 决定随 tier 成长的基础面板，campKinds 决定侧袋群落编成，campAffixes 是精英光环。改这里等于改所有野怪，不需要动代码。",
+  "forms": {
+    "normal": {
+      "hp": { "base": 28, "perTier": 18 },
+      "atk": { "base": 5, "perTier": 2 },
+      "def": { "dec": 1 },
+      "asp": 20,
+      "gold": { "base": 8, "perTier": 4 },
+      "armorByTier": { "1": "unarmored", "2": "medium", "3": "heavy" },
+      "armorFallback": "heavy",
+      "aggro": 8
+    },
+    "boss": {
+      "hp": { "base": 140, "perTier": 40 },
+      "atk": { "base": 14, "perTier": 0 },
+      "def": { "base": 4 },
+      "asp": 18,
+      "gold": { "base": 40, "perTier": 0 },
+      "armor": "heavy",
+      "aggro": 8
+    }
+  },
+  "names": {
+    "tier": { "1": "狼", "2": "豺狼人", "3": "食人魔" },
+    "tierFallback": "食人魔",
+    "boss": "血色头目",
+    "bossById": { "boss2": "峡谷领主" }
+  },
+  "campKinds": {
+    "pack": {
+      "name": "兽群",
+      "names": ["游荡狼", "游荡豺狼", "游荡兽"],
+      "count": 2,
+      "hpMul": 1.1,
+      "atkMul": 1.15,
+      "leash": 5.5,
+      "aggro": 7.2,
+      "goldBase": 8,
+      "goldElite": 14,
+      "goldPerTier": 3,
+      "eliteHpMul": null,
+      "eliteAtkMul": null,
+      "eliteAffix": null,
+      "firstAffix": null
+    },
+    "cult": {
+      "name": "邪教",
+      "names": ["邪教徒", "血契侍僧", "锈蚀祭徒卫"],
+      "count": 3,
+      "hpMul": 1.25,
+      "atkMul": 1.15,
+      "leash": 3.2,
+      "aggro": 7.2,
+      "goldBase": 8,
+      "goldElite": 14,
+      "goldPerTier": 3,
+      "eliteHpMul": null,
+      "eliteAtkMul": null,
+      "eliteAffix": null,
+      "firstAffix": "flame"
+    },
+    "elite": {
+      "name": "精英巡队",
+      "names": ["精英巡卫", "猩红巡队", "名怪哨卫"],
+      "count": 3,
+      "hpMul": 1.1,
+      "atkMul": 1.15,
+      "leash": 3.2,
+      "aggro": 9.5,
+      "goldBase": 8,
+      "goldElite": 14,
+      "goldPerTier": 3,
+      "eliteHpMul": 1.55,
+      "eliteAtkMul": 1.35,
+      "eliteAffix": ["haste", "stone"],
+      "firstAffix": null
+    }
+  },
+  "campAffixes": {
+    "haste": { "label": "迅", "aspMul": 1.25, "suffix": "·迅" },
+    "stone": { "label": "岩", "defAdd": 3, "suffix": "·岩" },
+    "flame": { "label": "焰", "dmgKind": "magic", "atkMul": 1.1, "suffix": "·焰" }
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "public/models/base-970b3d13-96f9-5d39-b382-1d65338c3ca9.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/1cac841d-9a77-4460-bbc0-6bedcf9ce7fd",
+    "size": 2995748,
+    "id": "1cac841d-9a77-4460-bbc0-6bedcf9ce7fd",
+    "name": "base-970b3d13-96f9-5d39-b382-1d65338c3ca9 (3).glb"
+  },
+  "public/models/base-b170b16e-d27d-501c-9ad2-2f063ed0d234.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/c5d2a54d-603f-40b2-849c-048a1147f5dd",
+    "size": 4140104,
+    "id": "c5d2a54d-603f-40b2-849c-048a1147f5dd",
+    "name": "base-b170b16e-d27d-501c-9ad2-2f063ed0d234 (2).glb"
+  },
+  "public/models/base-b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/58af3c65-69ff-4933-918e-3983ba3687a8",
+    "size": 3216956,
+    "id": "58af3c65-69ff-4933-918e-3983ba3687a8",
+    "name": "base-b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde (2).glb"
+  },
+  "public/models/base-c76c79eb-6824-5070-97de-d8ec599f982a.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/9bd61d9d-8664-46ab-aec1-5cad752fabcc",
+    "size": 4474392,
+    "id": "9bd61d9d-8664-46ab-aec1-5cad752fabcc",
+    "name": "base-c76c79eb-6824-5070-97de-d8ec599f982a (2).glb"
+  },
+  "public/models/base-d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/36e4d623-59ae-4efe-8382-783640d8442b",
+    "size": 3436028,
+    "id": "36e4d623-59ae-4efe-8382-783640d8442b",
+    "name": "base-d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4 (2).glb"
+  },
+  "public/models/hero-berserker-d18dc3a2.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/3c77647c-05bc-4323-b669-ccae1c1f122c",
+    "size": 3886844,
+    "id": "3c77647c-05bc-4323-b669-ccae1c1f122c",
+    "name": "hero-berserker-d18dc3a2 (2).glb"
+  },
+  "public/models/hero-druid-b2d835c3.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/45c0c3f9-6057-40b7-a6e8-7f29d04d1cad",
+    "size": 3695696,
+    "id": "45c0c3f9-6057-40b7-a6e8-7f29d04d1cad",
+    "name": "hero-druid-b2d835c3 (2).glb"
+  },
+  "public/models/hero-paladin-c76c79eb.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/9b4371f8-9e39-4b67-97cb-27d24bb18e62",
+    "size": 4924544,
+    "id": "9b4371f8-9e39-4b67-97cb-27d24bb18e62",
+    "name": "hero-paladin-c76c79eb (1).glb"
+  },
+  "public/models/hero-sorceress-970b3d13.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/2f4acadd-f90f-465c-bf3d-cd0d62775c3e",
+    "size": 3474736,
+    "id": "2f4acadd-f90f-465c-bf3d-cd0d62775c3e",
+    "name": "hero-sorceress-970b3d13 (1).glb"
+  },
+  "public/models/monster-skeleton-c1.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/9de9e6b4-9331-4943-80d5-3168763d1b0d",
+    "size": 4680308,
+    "id": "9de9e6b4-9331-4943-80d5-3168763d1b0d",
+    "name": "monster-skeleton-c1 (2).glb"
+  },
+  "public/models/unit-gargoyle-brute.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/69a5e88e-21c5-477c-b35d-fe5e30029927",
+    "size": 4483560,
+    "id": "69a5e88e-21c5-477c-b35d-fe5e30029927",
+    "name": "unit-gargoyle-brute (2).glb"
+  },
+  "public/models/unit-giant-spider.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/4946b2ff-02cb-4d73-93ca-97ae333112cd",
+    "size": 4585668,
+    "id": "4946b2ff-02cb-4d73-93ca-97ae333112cd",
+    "name": "unit-giant-spider (2).glb"
+  },
+  "public/models/unit-goat-demon.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/a776da24-2c78-4d0a-8fdd-423bf0796ee3",
+    "size": 4605064,
+    "id": "a776da24-2c78-4d0a-8fdd-423bf0796ee3",
+    "name": "unit-goat-demon (2).glb"
+  },
+  "public/models/unit-hellhound.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/4184ed6b-40e3-4f7c-a90e-432ee1d94ff3",
+    "size": 4254984,
+    "id": "4184ed6b-40e3-4f7c-a90e-432ee1d94ff3",
+    "name": "unit-hellhound (2).glb"
+  },
+  "public/models/unit-hooded-archer.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/1e977c3f-ff3d-4a86-9634-3b178865f1e2",
+    "size": 3764108,
+    "id": "1e977c3f-ff3d-4a86-9634-3b178865f1e2",
+    "name": "unit-hooded-archer (2).glb"
+  },
+  "public/models/unit-treant-elder.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/47d7628e-23f8-4b64-a9ed-68481ff44ec5",
+    "size": 5027652,
+    "id": "47d7628e-23f8-4b64-a9ed-68481ff44ec5",
+    "name": "unit-treant-elder (2).glb"
+  },
+  "public/models/unit-zombie-ogre.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/2a021996-490d-4d82-8333-f8b292c1e407",
+    "size": 4532160,
+    "id": "2a021996-490d-4d82-8333-f8b292c1e407",
+    "name": "unit-zombie-ogre (2).glb"
+  },
+  "public/models/wolf-b170b16e.glb": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/89964790-dc55-403b-afdd-0fba885962fb",
+    "size": 4247852,
+    "id": "89964790-dc55-403b-afdd-0fba885962fb",
+    "name": "wolf-b170b16e (2).glb"
+  },
+  "public/audio/bgm/dungeon-user.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/4d19f9f8-3f36-47a8-bb69-1273c276829e",
+    "size": 6162270,
+    "id": "4d19f9f8-3f36-47a8-bb69-1273c276829e",
+    "name": "dungeon-user (2).wav"
+  },
+  "public/audio/bgm/menu-loop.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/fa96352f-ef4e-4929-91c7-637474b353be",
+    "size": 7488224,
+    "id": "fa96352f-ef4e-4929-91c7-637474b353be",
+    "name": "menu-loop (2).wav"
+  },
+  "public/audio/sfx/skill-arpg-01.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/8fd75cdc-d9ab-4b2d-8b32-6732e1a3fe44",
+    "size": 176898,
+    "id": "8fd75cdc-d9ab-4b2d-8b32-6732e1a3fe44",
+    "name": "skill-arpg-01 (4).wav"
+  },
+  "public/audio/sfx/skill-arpg-02.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/08eaddff-b6de-4ca6-965b-ebb051eb05cc",
+    "size": 353298,
+    "id": "08eaddff-b6de-4ca6-965b-ebb051eb05cc",
+    "name": "skill-arpg-02 (2).wav"
+  },
+  "public/audio/sfx/skill-dark-01.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/4a6f5727-b2f2-4c57-bfed-518d74a7273c",
+    "size": 176898,
+    "id": "4a6f5727-b2f2-4c57-bfed-518d74a7273c",
+    "name": "skill-dark-01 (2).wav"
+  },
+  "public/audio/sfx/skill-dark-02.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/37657f37-dbe1-48fc-a628-5467afa7e9a6",
+    "size": 353298,
+    "id": "37657f37-dbe1-48fc-a628-5467afa7e9a6",
+    "name": "skill-dark-02 (2).wav"
+  },
+  "public/audio/sfx/skill-dark-03.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/e2296a17-9412-470e-a271-2f21cf45308a",
+    "size": 176898,
+    "id": "e2296a17-9412-470e-a271-2f21cf45308a",
+    "name": "skill-dark-03 (2).wav"
+  },
+  "public/audio/sfx/skill-dark-04.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/634bf5d0-e10e-4d91-8803-a31f6128ba5a",
+    "size": 176898,
+    "id": "634bf5d0-e10e-4d91-8803-a31f6128ba5a",
+    "name": "skill-dark-04 (2).wav"
+  },
+  "public/audio/sfx/skill-dark-05.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/61c17cea-6eba-4397-90a7-4459c4398c81",
+    "size": 176898,
+    "id": "61c17cea-6eba-4397-90a7-4459c4398c81",
+    "name": "skill-dark-05 (2).wav"
+  },
+  "public/audio/sfx/skill-dark-06.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/9b9042f1-e39b-4775-a7cc-8ebf26a29bce",
+    "size": 176898,
+    "id": "9b9042f1-e39b-4775-a7cc-8ebf26a29bce",
+    "name": "skill-dark-06 (2).wav"
+  },
+  "public/audio/sfx/skill-dark-07.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/554670c2-9b3f-41cb-ab62-9aaec0141799",
+    "size": 176898,
+    "id": "554670c2-9b3f-41cb-ab62-9aaec0141799",
+    "name": "skill-dark-07 (2).wav"
+  },
+  "public/audio/sfx/skill-druid-01.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/f92f82d5-e0b4-4656-9793-1988940e8644",
+    "size": 353298,
+    "id": "f92f82d5-e0b4-4656-9793-1988940e8644",
+    "name": "skill-druid-01 (2).wav"
+  },
+  "public/audio/sfx/skill-druid-02.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/9a10e367-b759-4f09-a6dc-3359f329be53",
+    "size": 353298,
+    "id": "9a10e367-b759-4f09-a6dc-3359f329be53",
+    "name": "skill-druid-02 (2).wav"
+  },
+  "public/audio/sfx/skill-fant-01.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/d2b1e09b-9bb5-44a6-888e-8ccf068d894e",
+    "size": 353298,
+    "id": "d2b1e09b-9bb5-44a6-888e-8ccf068d894e",
+    "name": "skill-fant-01 (2).wav"
+  },
+  "public/audio/sfx/skill-fant-02.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/004f3e82-1fa4-44d8-a537-a91e7e69fc3c",
+    "size": 176898,
+    "id": "004f3e82-1fa4-44d8-a537-a91e7e69fc3c",
+    "name": "skill-fant-02 (1).wav"
+  },
+  "public/audio/sfx/skill-game-01.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/3873f5d2-a9e4-4655-bf9b-9268d4110fb3",
+    "size": 176898,
+    "id": "3873f5d2-a9e4-4655-bf9b-9268d4110fb3",
+    "name": "skill-game-01 (1).wav"
+  },
+  "public/audio/sfx/skill-game-02.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/35e48b33-fc54-423a-95ec-cf80ae25721b",
+    "size": 176898,
+    "id": "35e48b33-fc54-423a-95ec-cf80ae25721b",
+    "name": "skill-game-02 (1).wav"
+  },
+  "public/audio/sfx/skill-game-03.wav": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/6cdba187-d1b8-4fbf-879e-4c6634ea0554",
+    "size": 353298,
+    "id": "6cdba187-d1b8-4fbf-879e-4c6634ea0554",
+    "name": "skill-game-03 (2).wav"
+  },
+  "public/audio/voice/shop-welcome-01.mp3": {
+    "url": "https://cloudstorage.hoopchina.com.cn/public-material/sp_39464b292cd34e4cb454b0bc5f3f86f5/objects/5f10360e-e788-4f65-b03e-1db81465e9d2",
+    "size": 152731,
+    "id": "5f10360e-e788-4f65-b03e-1db81465e9d2",
+    "name": "shop-welcome-01 (1).mp3"
+  }
+}

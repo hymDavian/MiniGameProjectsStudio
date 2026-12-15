@@ -1,0 +1,98 @@
+{
+  "changes": [
+    {
+      "field_id": "icon",
+      "value": {
+        "url": "https://img-tc.tapimg.com/market/images/615ad783b82be92d5b25b830cdbe6143.png",
+        "info": {
+          "format": "png",
+          "height": 512,
+          "width": 512,
+          "size": 522922,
+          "image_ave": { "rgb": "0x000000" }
+        }
+      },
+      "expected": {
+        "url": "https://img-tc.tapimg.com/market/images/ef4719159691d7db73760cadfc67eac4.png",
+        "info": {
+          "format": "png",
+          "height": 512,
+          "width": 512,
+          "size": 73543,
+          "image_ave": { "rgb": "0xace9ed" }
+        }
+      }
+    },
+    {
+      "field_id": "description",
+      "value": "《暗黑回响》是一款暗黑风刷宝 ARPG。法师、圣骑士、狂战士、德鲁伊四个职业各有自己的战斗节奏，从第一层暮林湖岸一路往下：随机生成的地牢、需要点亮的引路火盆、守在门后的守门者，以及散落各层的回响残片。\n\n战斗是即时的，走位、技能循环、血怒与回旋斩的爆发窗口都得自己掐准。真正的主角是装备：白装、蓝装、黄装到暗金，颜色不代表强弱，一条好词缀能顶半套装备；符文之语与宝石孔位，让同一套装备在不同构筑里完全不一样。\n\n每层开始可以挑一份回响祝福，熔火之心、饮血、猎心这类碎片会越叠越强，滚出属于你这一趟的流派。没有体力条，没有每日打卡，也不卖数值——存档保存在本地，想刷就刷。\n\n四职远征，随机地牢，词缀与符文之语。好东西不会频繁掉落，但值得等。",
+      "expected": null
+    },
+    {
+      "field_id": "banner_4",
+      "value": {
+        "url": "https://img-tc.tapimg.com/market/images/63c4773beb489833b5d06f1b53670881.png",
+        "info": {
+          "format": "png",
+          "height": 1152,
+          "width": 2047,
+          "size": 3675810,
+          "image_ave": { "rgb": "0x000000" }
+        }
+      },
+      "expected": null
+    },
+    {
+      "field_id": "screenshots",
+      "op": "append",
+      "value": [
+        {
+          "url": "https://img-tc.tapimg.com/market/images/cbb50437150c19da2127523d444c174e.png",
+          "info": {
+            "format": "png",
+            "height": 1080,
+            "width": 1920,
+            "size": 1936219,
+            "image_ave": { "rgb": "0x000000" }
+          }
+        },
+        {
+          "url": "https://img-tc.tapimg.com/market/images/7025bb2a6ba80e02f5dee52b075e393b.png",
+          "info": {
+            "format": "png",
+            "height": 1080,
+            "width": 1920,
+            "size": 652122,
+            "image_ave": { "rgb": "0x000000" }
+          }
+        },
+        {
+          "url": "https://img-tc.tapimg.com/market/images/e4f642a1cc61d796a39f0b15588fb752.png",
+          "info": {
+            "format": "png",
+            "height": 1080,
+            "width": 1920,
+            "size": 181656,
+            "image_ave": { "rgb": "0x000000" }
+          }
+        }
+      ],
+      "expected": null
+    },
+    {
+      "field_id": "promotion_material_type",
+      "value": "BANNER_4",
+      "expected": null
+    },
+    {
+      "field_id": "promotion_text",
+      "value": "四职远征，随机地牢，刷词缀掉宝",
+      "expected": null
+    },
+    {
+      "field_id": "developer_message",
+      "value": "一个人做的暗黑刷宝 ARPG。\n\n没有体力，没有每日任务，也没有抽卡和卖数值。我想要的是那种「再刷一层就睡」的感觉：随机地牢、词缀装备、符文之语，掉落看运气，构筑看自己。\n\n现在版本已经能完整跑通四职业、推层、Boss 与装备词缀体系。内容和数值还会持续打磨，遇到问题或者有想法，欢迎在论坛和评价里告诉我，我会一条条看。",
+      "expected": null
+    }
+  ]
+}

@@ -1,0 +1,5844 @@
+{
+  "gameplay": {
+    "categoryName": "核心逻辑",
+    "categoryPriority": 10,
+    "gameName": {
+      "title": "游戏名称",
+      "type": "string",
+      "value": "城堡争锋"
+    }
+  },
+  "ui": {
+    "categoryName": "界面表现",
+    "categoryPriority": 20,
+    "backgroundGradient": {
+      "title": "背景渐变",
+      "type": "gradient",
+      "value": {
+        "type": "linear",
+        "angle": 155,
+        "from": "#6cd5ea",
+        "to": "#a359e3"
+      }
+    }
+  },
+  "iap": {
+    "categoryName": "内购配置",
+    "categoryPriority": 90,
+    "hasServer": {
+      "title": "是否有服务端发货",
+      "type": "boolean",
+      "value": true
+    },
+    "appKey": {
+      "title": "乐园 AppKey",
+      "type": "string",
+      "value": "10000077388"
+    },
+    "cpId": {
+      "title": "乐园 CpId",
+      "type": "string",
+      "value": "100700469"
+    }
+  },
+  "economy": {
+    "categoryName": "经济与节奏",
+    "categoryPriority": 11,
+    "startGold": {
+      "title": "开局金币",
+      "type": "number",
+      "value": 14,
+      "ui": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      },
+      "description": "双方开局拥有的金币"
+    },
+    "baseIncomePerSec": {
+      "title": "每秒基础收入",
+      "type": "float",
+      "value": 0.8,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.05
+      },
+      "description": "没有收入建筑时每秒获得的金币"
+    },
+    "handSize": {
+      "title": "手牌数量",
+      "type": "number",
+      "value": 4,
+      "ui": {
+        "min": 1,
+        "max": 12,
+        "step": 1
+      },
+      "description": "手牌栏同时持有的建筑卡数量"
+    },
+    "handRefillSeconds": {
+      "title": "手牌补充间隔（秒）",
+      "type": "float",
+      "value": 1.15,
+      "ui": {
+        "min": 0.05,
+        "max": 30,
+        "step": 0.05
+      },
+      "description": "打出一张牌后空位重新抽牌的时间"
+    },
+    "maxGold": {
+      "title": "金币上限",
+      "type": "number",
+      "value": 999,
+      "ui": {
+        "min": 0,
+        "max": 99999,
+        "step": 1
+      }
+    },
+    "maxUnits": {
+      "title": "场上单位上限",
+      "type": "number",
+      "value": 90,
+      "ui": {
+        "min": 1,
+        "max": 500,
+        "step": 1
+      },
+      "description": "双方单位总数上限"
+    },
+    "maxEffects": {
+      "title": "特效数量上限",
+      "type": "number",
+      "value": 150,
+      "ui": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      }
+    },
+    "maxProjectiles": {
+      "title": "弹道数量上限",
+      "type": "number",
+      "value": 120,
+      "ui": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      }
+    },
+    "incomeFloaterInterval": {
+      "title": "收入飘字间隔（秒）",
+      "type": "float",
+      "value": 4,
+      "ui": {
+        "min": 0.2,
+        "max": 60,
+        "step": 0.1
+      }
+    },
+    "playerCastleHpMul": {
+      "title": "我方城堡生命倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      },
+      "description": "基于地图城堡生命值再乘该倍率"
+    },
+    "enemyCastleHpMul": {
+      "title": "敌方城堡生命倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      },
+      "description": "基于地图城堡生命值再乘该倍率"
+    },
+    "buildingMaxLevel": {
+      "title": "建筑最高等级",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 1,
+        "max": 20,
+        "step": 1
+      }
+    },
+    "buildingUpgradeHpGrowth": {
+      "title": "建筑每级生命成长",
+      "type": "float",
+      "value": 0.3,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.05
+      },
+      "description": "每升一级增加的生命比例"
+    },
+    "upgradeCostBase": {
+      "title": "升级费用基础系数",
+      "type": "float",
+      "value": 0.8,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.05
+      }
+    },
+    "upgradeCostStep": {
+      "title": "升级费用递增系数",
+      "type": "float",
+      "value": 0.5,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.05
+      }
+    },
+    "basePopulation": {
+      "title": "主城基础人口",
+      "type": "number",
+      "value": 11,
+      "ui": {
+        "min": 0,
+        "max": 200,
+        "step": 1
+      },
+      "description": "主城默认提供的人口上限"
+    }
+  },
+  "combat": {
+    "categoryName": "战斗与规则",
+    "categoryPriority": 12,
+    "baseAttackRange": {
+      "title": "城堡攻击距离",
+      "type": "number",
+      "value": 152,
+      "ui": {
+        "min": 0,
+        "max": 2000,
+        "step": 1
+      }
+    },
+    "baseAttackDamage": {
+      "title": "城堡攻击力",
+      "type": "number",
+      "value": 13,
+      "ui": {
+        "min": 0,
+        "max": 5000,
+        "step": 1
+      }
+    },
+    "baseAttackInterval": {
+      "title": "城堡攻击间隔（秒）",
+      "type": "float",
+      "value": 1.55,
+      "ui": {
+        "min": 0.05,
+        "max": 60,
+        "step": 0.05
+      }
+    },
+    "aggroPadding": {
+      "title": "兵线外索敌加成",
+      "type": "number",
+      "value": 118,
+      "ui": {
+        "min": 0,
+        "max": 2000,
+        "step": 1
+      },
+      "description": "单位攻击距离之外额外寻找建筑的半径"
+    },
+    "heroAggroPadding": {
+      "title": "英雄索敌加成",
+      "type": "number",
+      "value": 6,
+      "ui": {
+        "min": 0,
+        "max": 2000,
+        "step": 1
+      }
+    },
+    "heroStartDelay": {
+      "title": "英雄登场延迟（秒）",
+      "type": "float",
+      "value": 1.4,
+      "ui": {
+        "min": 0,
+        "max": 120,
+        "step": 0.1
+      }
+    },
+    "heroRespawnDefault": {
+      "title": "英雄默认复活时间（秒）",
+      "type": "float",
+      "value": 18,
+      "ui": {
+        "min": 0,
+        "max": 300,
+        "step": 0.5
+      }
+    },
+    "heroXpRadius": {
+      "title": "英雄经验范围",
+      "type": "number",
+      "value": 320,
+      "ui": {
+        "min": 0,
+        "max": 5000,
+        "step": 10
+      },
+      "description": "英雄附近击杀可获得经验的距离"
+    },
+    "heroXpLevelGrowth": {
+      "title": "英雄经验需求成长",
+      "type": "float",
+      "value": 1.18,
+      "ui": {
+        "min": 1,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "heroXpKillBase": {
+      "title": "击杀单位基础经验",
+      "type": "number",
+      "value": 8,
+      "ui": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      }
+    },
+    "heroXpKillRadiusFactor": {
+      "title": "击杀体型经验系数",
+      "type": "float",
+      "value": 0.6,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.05
+      }
+    },
+    "heroXpBuildingRaze": {
+      "title": "拆毁建筑经验",
+      "type": "number",
+      "value": 12,
+      "ui": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      }
+    },
+    "heroXpBaseDestroy": {
+      "title": "摧毁城堡经验",
+      "type": "number",
+      "value": 30,
+      "ui": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      }
+    },
+    "heroLevelHpRecoverFrac": {
+      "title": "升级回血比例",
+      "type": "float",
+      "value": 0.25,
+      "ui": {
+        "min": 0,
+        "max": 2,
+        "step": 0.01
+      }
+    },
+    "heroLevelHpRecoverMin": {
+      "title": "升级最低回血",
+      "type": "number",
+      "value": 12,
+      "ui": {
+        "min": 0,
+        "max": 5000,
+        "step": 1
+      }
+    },
+    "heroSkillLevelGrowth": {
+      "title": "英雄技能每级增幅",
+      "type": "float",
+      "value": 0.3,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.05
+      }
+    },
+    "heroBuffAttackFactor": {
+      "title": "英雄强化攻击间隔倍率",
+      "type": "float",
+      "value": 0.78,
+      "ui": {
+        "min": 0.1,
+        "max": 2,
+        "step": 0.01
+      },
+      "description": "强化状态下攻击间隔乘数，越小攻速越快"
+    },
+    "slowMultiplier": {
+      "title": "减速效果倍率",
+      "type": "float",
+      "value": 0.62,
+      "ui": {
+        "min": 0.05,
+        "max": 1,
+        "step": 0.01
+      },
+      "description": "被减速单位移动速度乘数"
+    },
+    "frostbiteSlowDuration": {
+      "title": "霜牙减速持续（秒）",
+      "type": "float",
+      "value": 2.2,
+      "ui": {
+        "min": 0,
+        "max": 60,
+        "step": 0.1
+      }
+    },
+    "projectileSpeed": {
+      "title": "单位/塔弹道速度",
+      "type": "number",
+      "value": 430,
+      "ui": {
+        "min": 20,
+        "max": 5000,
+        "step": 10
+      }
+    },
+    "projectileSpeedBase": {
+      "title": "城堡弹道速度",
+      "type": "number",
+      "value": 360,
+      "ui": {
+        "min": 20,
+        "max": 5000,
+        "step": 10
+      }
+    },
+    "projectileLifeTime": {
+      "title": "弹道存活时间（秒）",
+      "type": "float",
+      "value": 2.4,
+      "ui": {
+        "min": 0.1,
+        "max": 60,
+        "step": 0.1
+      }
+    },
+    "auraBasePadding": {
+      "title": "光环治疗城堡额外范围",
+      "type": "number",
+      "value": 38,
+      "ui": {
+        "min": 0,
+        "max": 2000,
+        "step": 1
+      }
+    },
+    "minimumAttackInterval": {
+      "title": "最短攻击间隔（秒）",
+      "type": "float",
+      "value": 0.25,
+      "ui": {
+        "min": 0.05,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "enemyThinkInitial": {
+      "title": "敌方首次思考延迟（秒）",
+      "type": "float",
+      "value": 2.2,
+      "ui": {
+        "min": 0.2,
+        "max": 60,
+        "step": 0.1
+      }
+    },
+    "mechanicFortifiedMul": {
+      "title": "坚壁建筑生命倍率",
+      "type": "float",
+      "value": 1.4,
+      "ui": {
+        "min": 1,
+        "max": 20,
+        "step": 0.05
+      }
+    },
+    "mechanicEliteMul": {
+      "title": "精锐单位生命伤害倍率",
+      "type": "float",
+      "value": 1.1,
+      "ui": {
+        "min": 1,
+        "max": 20,
+        "step": 0.01
+      }
+    },
+    "mechanicSwarmMul": {
+      "title": "虫潮出兵间隔倍率",
+      "type": "float",
+      "value": 0.78,
+      "ui": {
+        "min": 0.05,
+        "max": 1,
+        "step": 0.01
+      },
+      "description": "越小出兵越快"
+    },
+    "mechanicBountyMul": {
+      "title": "掠夺收入倍率",
+      "type": "float",
+      "value": 1.2,
+      "ui": {
+        "min": 1,
+        "max": 20,
+        "step": 0.01
+      }
+    },
+    "meteorBaseDamage": {
+      "title": "陨火基础伤害",
+      "type": "number",
+      "value": 50,
+      "ui": {
+        "min": 0,
+        "max": 5000,
+        "step": 1
+      }
+    },
+    "meteorDamagePerLevel": {
+      "title": "陨火每关伤害加成",
+      "type": "float",
+      "value": 7,
+      "ui": {
+        "min": 0,
+        "max": 1000,
+        "step": 0.5
+      }
+    },
+    "meteorIntervalBase": {
+      "title": "陨火基础间隔（秒）",
+      "type": "float",
+      "value": 16,
+      "ui": {
+        "min": 0.5,
+        "max": 300,
+        "step": 0.5
+      }
+    },
+    "meteorIntervalPerLevel": {
+      "title": "陨火每关间隔缩短（秒）",
+      "type": "float",
+      "value": 0.15,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "meteorIntervalMin": {
+      "title": "陨火最短间隔（秒）",
+      "type": "float",
+      "value": 9,
+      "ui": {
+        "min": 0.5,
+        "max": 300,
+        "step": 0.5
+      }
+    },
+    "meteorWarningSec": {
+      "title": "陨火预警时长（秒）",
+      "type": "float",
+      "value": 1.8,
+      "ui": {
+        "min": 0,
+        "max": 6,
+        "step": 0.1
+      },
+      "description": "落点警示圈出现到伤害结算的间隔，0 表示无预警"
+    },
+    "meteorRadius": {
+      "title": "陨火落点半径",
+      "type": "number",
+      "value": 96,
+      "ui": {
+        "min": 20,
+        "max": 600,
+        "step": 2
+      },
+      "description": "范围内我方单位会受到伤害，建筑只结算一次"
+    },
+    "meteorUnitDamageScale": {
+      "title": "陨火对单位伤害倍率",
+      "type": "float",
+      "value": 0.6,
+      "ui": {
+        "min": 0,
+        "max": 5,
+        "step": 0.05
+      },
+      "description": "范围伤害作用于圈内全部单位时使用的伤害乘数"
+    },
+    "terrainWaterSlow": {
+      "title": "水洼减速比例",
+      "type": "float",
+      "value": 0.7,
+      "ui": {
+        "min": 0.2,
+        "max": 1,
+        "step": 0.05
+      },
+      "description": "单位经过地图水洼时的移动速度倍率"
+    },
+    "reinforcementIntervalSec": {
+      "title": "敌方援军间隔（秒）",
+      "type": "number",
+      "value": 45,
+      "ui": {
+        "min": 10,
+        "max": 300,
+        "step": 5
+      },
+      "description": "带「援军」机制的关卡，敌方多久增援一波"
+    },
+    "reinforcementFirstSec": {
+      "title": "首次援军延迟（秒）",
+      "type": "number",
+      "value": 70,
+      "ui": {
+        "min": 10,
+        "max": 300,
+        "step": 5
+      },
+      "description": "开局多久后才会出现第一波援军，避免前期强压"
+    },
+    "reinforcementWarnSec": {
+      "title": "援军预警时长（秒）",
+      "type": "float",
+      "value": 3,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.5
+      },
+      "description": "增援落地前的预警时间，留出撤退窗口"
+    },
+    "reinforcementCount": {
+      "title": "单波援军数量",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 1,
+        "max": 12,
+        "step": 1
+      },
+      "description": "每次增援生成的基础兵数量"
+    },
+    "supplyCartIntervalSec": {
+      "title": "补给车出现间隔（秒）",
+      "type": "number",
+      "value": 60,
+      "ui": {
+        "min": 15,
+        "max": 300,
+        "step": 5
+      },
+      "description": "中立补给车的生成间隔"
+    },
+    "supplyCartHp": {
+      "title": "补给车生命",
+      "type": "number",
+      "value": 220,
+      "ui": {
+        "min": 20,
+        "max": 5000,
+        "step": 10
+      },
+      "description": "摧毁补给车所需的总伤害"
+    },
+    "supplyCartReward": {
+      "title": "补给车金币奖励",
+      "type": "number",
+      "value": 14,
+      "ui": {
+        "min": 1,
+        "max": 200,
+        "step": 1
+      },
+      "description": "摧毁补给车一方获得的即时金币"
+    },
+    "supplyCartLifeSec": {
+      "title": "补给车停留时长（秒）",
+      "type": "number",
+      "value": 120,
+      "ui": {
+        "min": 20,
+        "max": 600,
+        "step": 10
+      },
+      "description": "超时未被摧毁时补给车自动离开"
+    }
+  },
+  "units": {
+    "categoryName": "兵种数值",
+    "categoryPriority": 13,
+    "roster": {
+      "title": "兵种列表",
+      "type": "array_object",
+      "value": [
+        {
+          "title": "人类·民兵",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human.militia",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "民兵"
+          },
+          "hp": {
+            "title": "生命值",
+            "type": "number",
+            "value": 50,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "dmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 16,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 28,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.1,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 60,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 9,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "air": {
+            "title": "是否飞行",
+            "type": "boolean",
+            "value": false,
+            "description": "飞行单位只能被对空单位攻击"
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": false,
+            "description": "远程单位会发射弹道"
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": false,
+            "description": "能否把飞行单位作为目标"
+          }
+        },
+        {
+          "title": "人类·骑士",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human.knight",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "骑士"
+          },
+          "hp": {
+            "title": "生命值",
+            "type": "number",
+            "value": 200,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "dmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 35,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 32,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.4,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 50,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 12,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "air": {
+            "title": "是否飞行",
+            "type": "boolean",
+            "value": false,
+            "description": "飞行单位只能被对空单位攻击"
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": false,
+            "description": "远程单位会发射弹道"
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": false,
+            "description": "能否把飞行单位作为目标"
+          }
+        },
+        {
+          "title": "人类·狮鹫",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human.gryphon",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "狮鹫"
+          },
+          "hp": {
+            "title": "生命值",
+            "type": "number",
+            "value": 81,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "dmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 17,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 100,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.25,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 66,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 11,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "air": {
+            "title": "是否飞行",
+            "type": "boolean",
+            "value": true,
+            "description": "飞行单位只能被对空单位攻击"
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": true,
+            "description": "远程单位会发射弹道"
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": true,
+            "description": "能否把飞行单位作为目标"
+          }
+        },
+        {
+          "title": "兽人·兽人步兵",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc.grunt",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "兽人步兵"
+          },
+          "hp": {
+            "title": "生命值",
+            "type": "number",
+            "value": 71,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "dmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 20,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 28,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.15,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 56,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 10,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "air": {
+            "title": "是否飞行",
+            "type": "boolean",
+            "value": false,
+            "description": "飞行单位只能被对空单位攻击"
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": false,
+            "description": "远程单位会发射弹道"
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": false,
+            "description": "能否把飞行单位作为目标"
+          }
+        },
+        {
+          "title": "兽人·牛头人",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc.tauren",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "牛头人"
+          },
+          "hp": {
+            "title": "生命值",
+            "type": "number",
+            "value": 232,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "dmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 44,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 34,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.7,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 44,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 14,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "air": {
+            "title": "是否飞行",
+            "type": "boolean",
+            "value": false,
+            "description": "飞行单位只能被对空单位攻击"
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": false,
+            "description": "远程单位会发射弹道"
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": false,
+            "description": "能否把飞行单位作为目标"
+          }
+        },
+        {
+          "title": "兽人·萨满",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc.shaman",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "萨满"
+          },
+          "hp": {
+            "title": "生命值",
+            "type": "number",
+            "value": 67,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "dmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 23,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 125,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.6,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 52,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 9,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "air": {
+            "title": "是否飞行",
+            "type": "boolean",
+            "value": false,
+            "description": "飞行单位只能被对空单位攻击"
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": true,
+            "description": "远程单位会发射弹道"
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": true,
+            "description": "能否把飞行单位作为目标"
+          }
+        },
+        {
+          "title": "亡灵·食尸鬼",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead.ghoul",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "食尸鬼"
+          },
+          "hp": {
+            "title": "生命值",
+            "type": "number",
+            "value": 33,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "dmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 15,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 26,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 0.75,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 64,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 9,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "air": {
+            "title": "是否飞行",
+            "type": "boolean",
+            "value": false,
+            "description": "飞行单位只能被对空单位攻击"
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": false,
+            "description": "远程单位会发射弹道"
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": false,
+            "description": "能否把飞行单位作为目标"
+          }
+        },
+        {
+          "title": "亡灵·憎恶",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead.abomination",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "憎恶"
+          },
+          "hp": {
+            "title": "生命值",
+            "type": "number",
+            "value": 248,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "dmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 41,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 34,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.6,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 42,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 14,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "air": {
+            "title": "是否飞行",
+            "type": "boolean",
+            "value": false,
+            "description": "飞行单位只能被对空单位攻击"
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": false,
+            "description": "远程单位会发射弹道"
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": false,
+            "description": "能否把飞行单位作为目标"
+          }
+        },
+        {
+          "title": "亡灵·女妖",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead.banshee",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "女妖"
+          },
+          "hp": {
+            "title": "生命值",
+            "type": "number",
+            "value": 77,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "dmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 22,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 130,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.5,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 54,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 9,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "air": {
+            "title": "是否飞行",
+            "type": "boolean",
+            "value": true,
+            "description": "飞行单位只能被对空单位攻击"
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": true,
+            "description": "远程单位会发射弹道"
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": true,
+            "description": "能否把飞行单位作为目标"
+          }
+        }
+      ]
+    }
+  },
+  "buildings": {
+    "categoryName": "建筑数值",
+    "categoryPriority": 14,
+    "list": {
+      "title": "建筑列表",
+      "type": "array_object",
+      "value": [
+        {
+          "title": "人类·农场",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human_farm",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "农场"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 4,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 260,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "incomePerSec": {
+            "title": "每秒金币产出",
+            "type": "float",
+            "value": 0.4,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 0.05
+            }
+          },
+          "popPerLevel": {
+            "title": "每级提供人口",
+            "type": "number",
+            "value": 6,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "经济建筑每升一级增加的人口上限"
+          }
+        },
+        {
+          "title": "人类·民兵营",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human_barracks",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "民兵营"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 7,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 5,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 430,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 3,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 7,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            },
+            "description": "该建筑训练一个单位所需时间"
+          }
+        },
+        {
+          "title": "人类·弓箭手塔",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human_archer_tower",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "弓箭手塔"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 7,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 5,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 370,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "attackDmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 11,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "attackRange": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 172,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "attackInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 0.95,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": true
+          }
+        },
+        {
+          "title": "人类·骑士大厅",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human_knight_hall",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "骑士大厅"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 10,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 7,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 560,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 4,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 10.5,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "人类·狮鹫巢",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human_gryphon_roost",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "狮鹫巢"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 12,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 8,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 450,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 12.5,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "人类·圣光礼拜堂",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human_chapel",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "圣光礼拜堂"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 9,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 6,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 340,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "auraRadius": {
+            "title": "光环半径",
+            "type": "number",
+            "value": 105,
+            "ui": {
+              "min": 1,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "auraHealPerSec": {
+            "title": "每秒治疗量",
+            "type": "float",
+            "value": 10,
+            "ui": {
+              "min": 0,
+              "max": 100000,
+              "step": 0.5
+            }
+          }
+        },
+        {
+          "title": "人类·皇家卫队",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human_royal_guard",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "皇家卫队"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 13,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 8,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 700,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "unlockCost": {
+            "title": "解锁花费（战功）",
+            "type": "number",
+            "value": 260,
+            "ui": {
+              "min": 0,
+              "max": 100000,
+              "step": 1
+            },
+            "description": "设为 0 表示无需解锁"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 8.5,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "兽人·地洞",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc_burrow",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "地洞"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 4,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 270,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "incomePerSec": {
+            "title": "每秒金币产出",
+            "type": "float",
+            "value": 0.4,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 0.05
+            }
+          },
+          "popPerLevel": {
+            "title": "每级提供人口",
+            "type": "number",
+            "value": 6,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "经济建筑每升一级增加的人口上限"
+          }
+        },
+        {
+          "title": "兽人·兽人兵营",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc_barracks",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "兽人兵营"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 7,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 5,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 450,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 3,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 6.8,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "兽人·投矛塔",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc_spear_tower",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "投矛塔"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 7,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 5,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 390,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "attackDmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 10,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "attackRange": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 160,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "attackInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 0.9,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": true
+          }
+        },
+        {
+          "title": "兽人·牛头图腾",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc_totem",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "牛头图腾"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 10,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 7,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 590,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 4,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 11.5,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "兽人·萨满小屋",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc_shaman_hut",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "萨满小屋"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 10,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 6,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 420,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 4,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 10,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "兽人·战鼓图腾",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc_war_drum",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "战鼓图腾"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 9,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 6,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 360,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "auraRadius": {
+            "title": "光环半径",
+            "type": "number",
+            "value": 110,
+            "ui": {
+              "min": 1,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "auraMultiplier": {
+            "title": "光环倍率",
+            "type": "float",
+            "value": 0.72,
+            "ui": {
+              "min": 0.01,
+              "max": 10,
+              "step": 0.01
+            },
+            "description": "攻击间隔或移动速度乘数，越小越强"
+          }
+        },
+        {
+          "title": "兽人·战酋营地",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc_warlord_camp",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "战酋营地"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 13,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 8,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 720,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "unlockCost": {
+            "title": "解锁花费（战功）",
+            "type": "number",
+            "value": 260,
+            "ui": {
+              "min": 0,
+              "max": 100000,
+              "step": 1
+            },
+            "description": "设为 0 表示无需解锁"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 9,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "亡灵·墓地",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead_graveyard",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "墓地"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 4,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 250,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "incomePerSec": {
+            "title": "每秒金币产出",
+            "type": "float",
+            "value": 0.4,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 0.05
+            }
+          },
+          "popPerLevel": {
+            "title": "每级提供人口",
+            "type": "number",
+            "value": 6,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "经济建筑每升一级增加的人口上限"
+          }
+        },
+        {
+          "title": "亡灵·食尸鬼地穴",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead_crypt",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "食尸鬼地穴"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 7,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 4.5,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 410,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 3,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 6.6,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "亡灵·幽魂塔",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead_soul_tower",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "幽魂塔"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 7,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 5,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 350,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "attackDmg": {
+            "title": "攻击力",
+            "type": "number",
+            "value": 11,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "attackRange": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 168,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "attackInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": true
+          }
+        },
+        {
+          "title": "亡灵·憎恶屠宰场",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead_abattoir",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "憎恶屠宰场"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 10,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 7,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 570,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 4,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 11,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "亡灵·女妖尖塔",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead_banshee_spire",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "女妖尖塔"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 10,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 6,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 400,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 4,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 10,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        },
+        {
+          "title": "亡灵·冰霜塔",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead_frost_tower",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "冰霜塔"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 9,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 6,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 340,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "auraRadius": {
+            "title": "光环半径",
+            "type": "number",
+            "value": 125,
+            "ui": {
+              "min": 1,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "auraMultiplier": {
+            "title": "光环倍率",
+            "type": "float",
+            "value": 0.62,
+            "ui": {
+              "min": 0.01,
+              "max": 10,
+              "step": 0.01
+            },
+            "description": "攻击间隔或移动速度乘数，越小越强"
+          }
+        },
+        {
+          "title": "亡灵·瘟疫之池",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead_plague_pit",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "瘟疫之池"
+          },
+          "cost": {
+            "title": "建造花费",
+            "type": "number",
+            "value": 13,
+            "ui": {
+              "min": 0,
+              "max": 1000,
+              "step": 1
+            }
+          },
+          "buildTime": {
+            "title": "建造时长（秒）",
+            "type": "float",
+            "value": 7.5,
+            "ui": {
+              "min": 0.1,
+              "max": 600,
+              "step": 0.1
+            }
+          },
+          "hp": {
+            "title": "建筑血量",
+            "type": "number",
+            "value": 680,
+            "ui": {
+              "min": 1,
+              "max": 10000000,
+              "step": 1
+            }
+          },
+          "popCost": {
+            "title": "占用人口",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 0,
+              "max": 50,
+              "step": 1
+            },
+            "description": "该造兵建筑占用的总人口"
+          },
+          "unlockCost": {
+            "title": "解锁花费（战功）",
+            "type": "number",
+            "value": 260,
+            "ui": {
+              "min": 0,
+              "max": 100000,
+              "step": 1
+            },
+            "description": "设为 0 表示无需解锁"
+          },
+          "spawnInterval": {
+            "title": "训练/出兵间隔（秒）",
+            "type": "float",
+            "value": 8.8,
+            "ui": {
+              "min": 0.2,
+              "max": 600,
+              "step": 0.1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "heroes": {
+    "categoryName": "英雄数值",
+    "categoryPriority": 15,
+    "list": {
+      "title": "英雄列表",
+      "type": "array_object",
+      "value": [
+        {
+          "title": "圣骑士·奥兰",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human_paladin",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "圣骑士·奥兰"
+          },
+          "baseHp": {
+            "title": "基础生命",
+            "type": "number",
+            "value": 880,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "baseDmg": {
+            "title": "基础攻击力",
+            "type": "number",
+            "value": 40,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 42,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.15,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 78,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 14,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "respawnTime": {
+            "title": "复活时间（秒）",
+            "type": "float",
+            "value": 20,
+            "ui": {
+              "min": 0,
+              "max": 600,
+              "step": 0.5
+            }
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": false
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": false
+          },
+          "skills": {
+            "title": "技能数值",
+            "type": "array_object",
+            "value": [
+              {
+                "title": "圣光旋风",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "paladin_whirl"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "圣光旋风"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 9,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1.4,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 140,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                }
+              },
+              {
+                "title": "圣疗术",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "paladin_heal"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "圣疗术"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 14,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "healMul": {
+                  "title": "治疗倍率",
+                  "type": "float",
+                  "value": 2.6,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 170,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                }
+              },
+              {
+                "title": "坚盾号令",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "paladin_rally"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "坚盾号令"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 22,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "dmgBonus": {
+                  "title": "伤害加成",
+                  "type": "float",
+                  "value": 0.35,
+                  "ui": {
+                    "min": 0,
+                    "max": 20,
+                    "step": 0.01
+                  }
+                },
+                "speedBonus": {
+                  "title": "移速加成",
+                  "type": "float",
+                  "value": 0.2,
+                  "ui": {
+                    "min": 0,
+                    "max": 20,
+                    "step": 0.01
+                  }
+                },
+                "duration": {
+                  "title": "持续时间（秒）",
+                  "type": "float",
+                  "value": 8,
+                  "ui": {
+                    "min": 0.1,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "title": "游侠队长·莉娅",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "human_ranger",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "游侠队长·莉娅"
+          },
+          "baseHp": {
+            "title": "基础生命",
+            "type": "number",
+            "value": 620,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "baseDmg": {
+            "title": "基础攻击力",
+            "type": "number",
+            "value": 32,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 172,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 0.85,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 86,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 12,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "respawnTime": {
+            "title": "复活时间（秒）",
+            "type": "float",
+            "value": 16,
+            "ui": {
+              "min": 0,
+              "max": 600,
+              "step": 0.5
+            }
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": true
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": true
+          },
+          "skills": {
+            "title": "技能数值",
+            "type": "array_object",
+            "value": [
+              {
+                "title": "穿云箭雨",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "ranger_volley"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "穿云箭雨"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 10,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1.2,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 155,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                }
+              },
+              {
+                "title": "冰冻陷阱",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "ranger_trap"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "冰冻陷阱"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 15,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 0.8,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 150,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                },
+                "slowFactor": {
+                  "title": "减速倍率",
+                  "type": "float",
+                  "value": 0.55,
+                  "ui": {
+                    "min": 0.05,
+                    "max": 1,
+                    "step": 0.01
+                  }
+                },
+                "slowDuration": {
+                  "title": "减速持续（秒）",
+                  "type": "float",
+                  "value": 3,
+                  "ui": {
+                    "min": 0,
+                    "max": 60,
+                    "step": 0.1
+                  }
+                }
+              },
+              {
+                "title": "鹰眼专注",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "ranger_focus"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "鹰眼专注"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 20,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "dmgBonus": {
+                  "title": "伤害加成",
+                  "type": "float",
+                  "value": 0.4,
+                  "ui": {
+                    "min": 0,
+                    "max": 20,
+                    "step": 0.01
+                  }
+                },
+                "speedBonus": {
+                  "title": "移速加成",
+                  "type": "float",
+                  "value": 0.25,
+                  "ui": {
+                    "min": 0,
+                    "max": 20,
+                    "step": 0.01
+                  }
+                },
+                "duration": {
+                  "title": "持续时间（秒）",
+                  "type": "float",
+                  "value": 7,
+                  "ui": {
+                    "min": 0.1,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "title": "斧王·格罗姆",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc_chieftain",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "斧王·格罗姆"
+          },
+          "baseHp": {
+            "title": "基础生命",
+            "type": "number",
+            "value": 1050,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "baseDmg": {
+            "title": "基础攻击力",
+            "type": "number",
+            "value": 50,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 46,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.3,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 72,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 15,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "respawnTime": {
+            "title": "复活时间（秒）",
+            "type": "float",
+            "value": 22,
+            "ui": {
+              "min": 0,
+              "max": 600,
+              "step": 0.5
+            }
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": false
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": false
+          },
+          "skills": {
+            "title": "技能数值",
+            "type": "array_object",
+            "value": [
+              {
+                "title": "裂地斩",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "chieftain_cleave"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "裂地斩"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 10,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1.6,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 145,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                }
+              },
+              {
+                "title": "战争战吼",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "chieftain_roar"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "战争战吼"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 18,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "dmgBonus": {
+                  "title": "伤害加成",
+                  "type": "float",
+                  "value": 0.4,
+                  "ui": {
+                    "min": 0,
+                    "max": 20,
+                    "step": 0.01
+                  }
+                },
+                "speedBonus": {
+                  "title": "移速加成",
+                  "type": "float",
+                  "value": 0.35,
+                  "ui": {
+                    "min": 0,
+                    "max": 20,
+                    "step": 0.01
+                  }
+                },
+                "duration": {
+                  "title": "持续时间（秒）",
+                  "type": "float",
+                  "value": 8,
+                  "ui": {
+                    "min": 0.1,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                }
+              },
+              {
+                "title": "嗜血狂怒",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "chieftain_blood"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "嗜血狂怒"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 16,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1.2,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 130,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                },
+                "selfHealFrac": {
+                  "title": "吸血比例",
+                  "type": "float",
+                  "value": 0.5,
+                  "ui": {
+                    "min": 0,
+                    "max": 5,
+                    "step": 0.05
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "title": "先知·萨尔卡",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "orc_seer",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "先知·萨尔卡"
+          },
+          "baseHp": {
+            "title": "基础生命",
+            "type": "number",
+            "value": 680,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "baseDmg": {
+            "title": "基础攻击力",
+            "type": "number",
+            "value": 36,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 185,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 80,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 12,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "respawnTime": {
+            "title": "复活时间（秒）",
+            "type": "float",
+            "value": 18,
+            "ui": {
+              "min": 0,
+              "max": 600,
+              "step": 0.5
+            }
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": true
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": true
+          },
+          "skills": {
+            "title": "技能数值",
+            "type": "array_object",
+            "value": [
+              {
+                "title": "闪电链",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "seer_chain"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "闪电链"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 11,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1.5,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 165,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                }
+              },
+              {
+                "title": "治疗图腾",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "seer_totem"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "治疗图腾"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 15,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "healMul": {
+                  "title": "治疗倍率",
+                  "type": "float",
+                  "value": 2.4,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 170,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                }
+              },
+              {
+                "title": "大地震击",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "seer_quake"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "大地震击"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 22,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 190,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                },
+                "slowFactor": {
+                  "title": "减速倍率",
+                  "type": "float",
+                  "value": 0.5,
+                  "ui": {
+                    "min": 0.05,
+                    "max": 1,
+                    "step": 0.01
+                  }
+                },
+                "slowDuration": {
+                  "title": "减速持续（秒）",
+                  "type": "float",
+                  "value": 3.5,
+                  "ui": {
+                    "min": 0,
+                    "max": 60,
+                    "step": 0.1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "title": "死亡骑士·莫尔",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead_deathknight",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "死亡骑士·莫尔"
+          },
+          "baseHp": {
+            "title": "基础生命",
+            "type": "number",
+            "value": 1150,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "baseDmg": {
+            "title": "基础攻击力",
+            "type": "number",
+            "value": 46,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 44,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.25,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 74,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 15,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "respawnTime": {
+            "title": "复活时间（秒）",
+            "type": "float",
+            "value": 24,
+            "ui": {
+              "min": 0,
+              "max": 600,
+              "step": 0.5
+            }
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": false
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": false
+          },
+          "skills": {
+            "title": "技能数值",
+            "type": "array_object",
+            "value": [
+              {
+                "title": "霜之哀伤",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "dk_frost"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "霜之哀伤"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 10,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1.3,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 150,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                },
+                "slowFactor": {
+                  "title": "减速倍率",
+                  "type": "float",
+                  "value": 0.6,
+                  "ui": {
+                    "min": 0.05,
+                    "max": 1,
+                    "step": 0.01
+                  }
+                },
+                "slowDuration": {
+                  "title": "减速持续（秒）",
+                  "type": "float",
+                  "value": 3,
+                  "ui": {
+                    "min": 0,
+                    "max": 60,
+                    "step": 0.1
+                  }
+                }
+              },
+              {
+                "title": "血之契约",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "dk_pact"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "血之契约"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 16,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "healMul": {
+                  "title": "治疗倍率",
+                  "type": "float",
+                  "value": 2.2,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 160,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                }
+              },
+              {
+                "title": "灵魂收割",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "dk_harvest"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "灵魂收割"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 20,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1.8,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 140,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                },
+                "selfHealFrac": {
+                  "title": "吸血比例",
+                  "type": "float",
+                  "value": 0.4,
+                  "ui": {
+                    "min": 0,
+                    "max": 5,
+                    "step": 0.05
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "title": "女妖之王·瑟琳",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "undead_banshee",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "女妖之王·瑟琳"
+          },
+          "baseHp": {
+            "title": "基础生命",
+            "type": "number",
+            "value": 600,
+            "ui": {
+              "min": 1,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "baseDmg": {
+            "title": "基础攻击力",
+            "type": "number",
+            "value": 34,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "range": {
+            "title": "攻击距离",
+            "type": "number",
+            "value": 190,
+            "ui": {
+              "min": 0,
+              "max": 5000,
+              "step": 1
+            }
+          },
+          "atkInterval": {
+            "title": "攻击间隔（秒）",
+            "type": "float",
+            "value": 1.05,
+            "ui": {
+              "min": 0.05,
+              "max": 60,
+              "step": 0.05
+            }
+          },
+          "speed": {
+            "title": "移动速度",
+            "type": "number",
+            "value": 84,
+            "ui": {
+              "min": 1,
+              "max": 2000,
+              "step": 1
+            }
+          },
+          "radius": {
+            "title": "体型半径",
+            "type": "number",
+            "value": 12,
+            "ui": {
+              "min": 1,
+              "max": 200,
+              "step": 1
+            }
+          },
+          "respawnTime": {
+            "title": "复活时间（秒）",
+            "type": "float",
+            "value": 17,
+            "ui": {
+              "min": 0,
+              "max": 600,
+              "step": 0.5
+            }
+          },
+          "ranged": {
+            "title": "是否远程",
+            "type": "boolean",
+            "value": true
+          },
+          "canAttackAir": {
+            "title": "是否对空",
+            "type": "boolean",
+            "value": true
+          },
+          "skills": {
+            "title": "技能数值",
+            "type": "array_object",
+            "value": [
+              {
+                "title": "女妖尖啸",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "banshee_wail"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "女妖尖啸"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 12,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1.4,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 170,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                }
+              },
+              {
+                "title": "生命汲取",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "banshee_drain"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "生命汲取"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 15,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 1,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 150,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                },
+                "selfHealFrac": {
+                  "title": "吸血比例",
+                  "type": "float",
+                  "value": 0.8,
+                  "ui": {
+                    "min": 0,
+                    "max": 5,
+                    "step": 0.05
+                  }
+                }
+              },
+              {
+                "title": "诅咒之云",
+                "id": {
+                  "title": "唯一标识",
+                  "type": "string",
+                  "value": "banshee_curse"
+                },
+                "name": {
+                  "title": "显示名称",
+                  "type": "string",
+                  "value": "诅咒之云"
+                },
+                "cooldown": {
+                  "title": "冷却时间（秒）",
+                  "type": "float",
+                  "value": 22,
+                  "ui": {
+                    "min": 0,
+                    "max": 600,
+                    "step": 0.5
+                  }
+                },
+                "damageMul": {
+                  "title": "伤害倍率",
+                  "type": "float",
+                  "value": 0.9,
+                  "ui": {
+                    "min": 0,
+                    "max": 100,
+                    "step": 0.05
+                  }
+                },
+                "radius": {
+                  "title": "作用半径",
+                  "type": "number",
+                  "value": 180,
+                  "ui": {
+                    "min": 1,
+                    "max": 5000,
+                    "step": 1
+                  }
+                },
+                "slowFactor": {
+                  "title": "减速倍率",
+                  "type": "float",
+                  "value": 0.45,
+                  "ui": {
+                    "min": 0.05,
+                    "max": 1,
+                    "step": 0.01
+                  }
+                },
+                "slowDuration": {
+                  "title": "减速持续（秒）",
+                  "type": "float",
+                  "value": 4,
+                  "ui": {
+                    "min": 0,
+                    "max": 60,
+                    "step": 0.1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "progression": {
+    "categoryName": "成长与奖励",
+    "categoryPriority": 16,
+    "normalVictory": {
+      "title": "普通胜利战功",
+      "type": "number",
+      "value": 60,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "normalDefeat": {
+      "title": "普通失败战功",
+      "type": "number",
+      "value": 15,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "normalPerKill": {
+      "title": "普通每击杀战功",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 0.1
+      }
+    },
+    "normalPerMinute": {
+      "title": "普通每分钟战功",
+      "type": "float",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 0.1
+      }
+    },
+    "normalFirstClear": {
+      "title": "普通首胜额外战功",
+      "type": "number",
+      "value": 0,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "campaignVictory": {
+      "title": "主线胜利战功",
+      "type": "number",
+      "value": 90,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "campaignDefeat": {
+      "title": "主线失败战功",
+      "type": "number",
+      "value": 20,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "campaignPerKill": {
+      "title": "主线每击杀战功",
+      "type": "float",
+      "value": 1.5,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 0.1
+      }
+    },
+    "campaignPerMinute": {
+      "title": "主线每分钟战功",
+      "type": "float",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 0.1
+      }
+    },
+    "campaignFirstClear": {
+      "title": "主线首胜额外战功",
+      "type": "number",
+      "value": 120,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "skillMaxLevel": {
+      "title": "英雄技能最高等级",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 1,
+        "max": 20,
+        "step": 1
+      }
+    },
+    "skillCostBase": {
+      "title": "技能升级基础费用",
+      "type": "number",
+      "value": 150,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "skillCostStep": {
+      "title": "技能升级费用递增",
+      "type": "number",
+      "value": 90,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "heroMaxLevel": {
+      "title": "英雄最高等级",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      }
+    },
+    "heroXpBase": {
+      "title": "英雄首级经验需求",
+      "type": "number",
+      "value": 70,
+      "ui": {
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "heroXpStep": {
+      "title": "英雄每级经验递增",
+      "type": "number",
+      "value": 45,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "heroHpPerLevel": {
+      "title": "英雄每级生命成长",
+      "type": "float",
+      "value": 0.14,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.01
+      }
+    },
+    "heroDmgPerLevel": {
+      "title": "英雄每级伤害成长",
+      "type": "float",
+      "value": 0.1,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.01
+      }
+    },
+    "talents": {
+      "title": "天赋数值",
+      "type": "array_object",
+      "value": [
+        {
+          "title": "黄金敕令",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "income"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "黄金敕令"
+          },
+          "maxLevel": {
+            "title": "最高等级",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          },
+          "costBase": {
+            "title": "首级费用",
+            "type": "number",
+            "value": 60,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "costStep": {
+            "title": "每级费用递增",
+            "type": "number",
+            "value": 40,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "incomeMul": {
+            "title": "每级金币收入加成",
+            "type": "float",
+            "value": 0.05,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "熟练工匠",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "builder"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "熟练工匠"
+          },
+          "maxLevel": {
+            "title": "最高等级",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          },
+          "costBase": {
+            "title": "首级费用",
+            "type": "number",
+            "value": 60,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "costStep": {
+            "title": "每级费用递增",
+            "type": "number",
+            "value": 40,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "buildSpeed": {
+            "title": "每级建造加速",
+            "type": "float",
+            "value": 0.05,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "城墙加固",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "wall"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "城墙加固"
+          },
+          "maxLevel": {
+            "title": "最高等级",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          },
+          "costBase": {
+            "title": "首级费用",
+            "type": "number",
+            "value": 70,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "costStep": {
+            "title": "每级费用递增",
+            "type": "number",
+            "value": 45,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "baseHp": {
+            "title": "每级城堡生命加成",
+            "type": "float",
+            "value": 0.07,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "全民皆兵",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "army"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "全民皆兵"
+          },
+          "maxLevel": {
+            "title": "最高等级",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          },
+          "costBase": {
+            "title": "首级费用",
+            "type": "number",
+            "value": 75,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "costStep": {
+            "title": "每级费用递增",
+            "type": "number",
+            "value": 45,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "unitHp": {
+            "title": "每级单位生命加成",
+            "type": "float",
+            "value": 0.05,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          },
+          "unitDmg": {
+            "title": "每级单位伤害加成",
+            "type": "float",
+            "value": 0.04,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "英雄训练",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "hero"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "英雄训练"
+          },
+          "maxLevel": {
+            "title": "最高等级",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          },
+          "costBase": {
+            "title": "首级费用",
+            "type": "number",
+            "value": 80,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "costStep": {
+            "title": "每级费用递增",
+            "type": "number",
+            "value": 50,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "heroHp": {
+            "title": "每级英雄生命加成",
+            "type": "float",
+            "value": 0.08,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          },
+          "heroDmg": {
+            "title": "每级英雄伤害加成",
+            "type": "float",
+            "value": 0.08,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "战功勋章",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "bounty"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "战功勋章"
+          },
+          "maxLevel": {
+            "title": "最高等级",
+            "type": "number",
+            "value": 5,
+            "ui": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          },
+          "costBase": {
+            "title": "首级费用",
+            "type": "number",
+            "value": 90,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "costStep": {
+            "title": "每级费用递增",
+            "type": "number",
+            "value": 55,
+            "ui": {
+              "min": 0,
+              "max": 1000000,
+              "step": 1
+            }
+          },
+          "currencyMul": {
+            "title": "每级战功加成",
+            "type": "float",
+            "value": 0.1,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        }
+      ]
+    }
+  },
+  "campaign": {
+    "categoryName": "关卡与难度",
+    "categoryPriority": 17,
+    "campaignEnemyHpMul": {
+      "title": "主线敌方生命总倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      },
+      "description": "叠加到每一关的敌方生命倍率"
+    },
+    "campaignEnemyDmgMul": {
+      "title": "主线敌方伤害总倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "campaignEnemyBaseHpMul": {
+      "title": "主线敌方城堡总倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "campaignEnemyIncomeMul": {
+      "title": "主线敌方收入总倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "campaignEnemyBuildMul": {
+      "title": "主线敌方建造总倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "campaignRewardMul": {
+      "title": "主线奖励总倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "endlessBaseHpMul": {
+      "title": "无尽起始生命倍率",
+      "type": "float",
+      "value": 2.05,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "endlessBaseDmgMul": {
+      "title": "无尽起始伤害倍率",
+      "type": "float",
+      "value": 1.9,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "endlessBaseBaseHpMul": {
+      "title": "无尽起始城堡倍率",
+      "type": "float",
+      "value": 2.3,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "endlessBaseIncomeMul": {
+      "title": "无尽起始收入倍率",
+      "type": "float",
+      "value": 1.7,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "endlessBaseBuildMul": {
+      "title": "无尽起始建造倍率",
+      "type": "float",
+      "value": 0.68,
+      "ui": {
+        "min": 0.05,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "endlessBaseMaxBuildings": {
+      "title": "无尽起始建筑上限",
+      "type": "number",
+      "value": 16,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      }
+    },
+    "endlessBaseThinkMin": {
+      "title": "无尽起始思考下限",
+      "type": "float",
+      "value": 1.3,
+      "ui": {
+        "min": 0.2,
+        "max": 60,
+        "step": 0.05
+      }
+    },
+    "endlessBaseThinkMax": {
+      "title": "无尽起始思考上限",
+      "type": "float",
+      "value": 1.8,
+      "ui": {
+        "min": 0.2,
+        "max": 60,
+        "step": 0.05
+      }
+    },
+    "endlessHpPerLevel": {
+      "title": "无尽每关生命成长",
+      "type": "float",
+      "value": 0.07,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "endlessDmgPerLevel": {
+      "title": "无尽每关伤害成长",
+      "type": "float",
+      "value": 0.06,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "endlessBaseHpPerLevel": {
+      "title": "无尽每关城堡成长",
+      "type": "float",
+      "value": 0.09,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "endlessIncomePerLevel": {
+      "title": "无尽每关收入成长",
+      "type": "float",
+      "value": 0.03,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "endlessThinkPerLevel": {
+      "title": "无尽每关思考变化",
+      "type": "float",
+      "value": -0.02,
+      "ui": {
+        "min": -1,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    "endlessBuildPerLevel": {
+      "title": "无尽每关建造变化",
+      "type": "float",
+      "value": -0.005,
+      "ui": {
+        "min": -1,
+        "max": 1,
+        "step": 0.005
+      }
+    },
+    "endlessMaxBuildingsPerLevel": {
+      "title": "无尽每关建筑上限成长",
+      "type": "float",
+      "value": 0.15,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "endlessMinMechanics": {
+      "title": "无尽最少机制数",
+      "type": "number",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 1
+      }
+    },
+    "endlessMaxMechanics": {
+      "title": "无尽最多机制数",
+      "type": "number",
+      "value": 4,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 1
+      }
+    },
+    "endlessOneMoreMechanicEvery": {
+      "title": "每几关增加机制",
+      "type": "number",
+      "value": 5,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      }
+    },
+    "endlessRewardBase": {
+      "title": "无尽基础奖励",
+      "type": "number",
+      "value": 150,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "endlessRewardPerLevel": {
+      "title": "无尽每关奖励成长",
+      "type": "number",
+      "value": 20,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      }
+    },
+    "difficulties": {
+      "title": "难度预设",
+      "type": "array_object",
+      "value": [
+        {
+          "title": "新兵",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "recruit",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "难度名称",
+            "type": "string",
+            "value": "新兵"
+          },
+          "label": {
+            "title": "难度标签",
+            "type": "string",
+            "value": "轻松"
+          },
+          "desc": {
+            "title": "难度说明",
+            "type": "string",
+            "value": "敌军出手较慢，适合熟悉建造与出兵节奏"
+          },
+          "incomeMul": {
+            "title": "敌方收入倍率",
+            "type": "float",
+            "value": 0.8,
+            "ui": {
+              "min": 0,
+              "max": 20,
+              "step": 0.05
+            }
+          },
+          "thinkMin": {
+            "title": "思考间隔下限（秒）",
+            "type": "float",
+            "value": 2.6,
+            "ui": {
+              "min": 0.2,
+              "max": 60,
+              "step": 0.1
+            }
+          },
+          "thinkMax": {
+            "title": "思考间隔上限（秒）",
+            "type": "float",
+            "value": 3.8,
+            "ui": {
+              "min": 0.2,
+              "max": 60,
+              "step": 0.1
+            }
+          },
+          "hpMul": {
+            "title": "单位生命倍率",
+            "type": "float",
+            "value": 0.9,
+            "ui": {
+              "min": 0.05,
+              "max": 50,
+              "step": 0.05
+            }
+          },
+          "dmgMul": {
+            "title": "单位伤害倍率",
+            "type": "float",
+            "value": 0.9,
+            "ui": {
+              "min": 0.05,
+              "max": 50,
+              "step": 0.05
+            }
+          },
+          "baseHpMul": {
+            "title": "城堡生命倍率",
+            "type": "float",
+            "value": 0.85,
+            "ui": {
+              "min": 0.05,
+              "max": 50,
+              "step": 0.05
+            }
+          },
+          "buildMul": {
+            "title": "建造时长倍率",
+            "type": "float",
+            "value": 1.15,
+            "ui": {
+              "min": 0.05,
+              "max": 20,
+              "step": 0.05
+            }
+          },
+          "maxBuildings": {
+            "title": "最多建筑数",
+            "type": "number",
+            "value": 7,
+            "ui": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          }
+        },
+        {
+          "title": "老兵",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "veteran",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "难度名称",
+            "type": "string",
+            "value": "老兵"
+          },
+          "label": {
+            "title": "难度标签",
+            "type": "string",
+            "value": "普通"
+          },
+          "desc": {
+            "title": "难度说明",
+            "type": "string",
+            "value": "敌军会经营经济、混编兵种，标准对决"
+          },
+          "incomeMul": {
+            "title": "敌方收入倍率",
+            "type": "float",
+            "value": 1,
+            "ui": {
+              "min": 0,
+              "max": 20,
+              "step": 0.05
+            }
+          },
+          "thinkMin": {
+            "title": "思考间隔下限（秒）",
+            "type": "float",
+            "value": 2,
+            "ui": {
+              "min": 0.2,
+              "max": 60,
+              "step": 0.1
+            }
+          },
+          "thinkMax": {
+            "title": "思考间隔上限（秒）",
+            "type": "float",
+            "value": 3,
+            "ui": {
+              "min": 0.2,
+              "max": 60,
+              "step": 0.1
+            }
+          },
+          "hpMul": {
+            "title": "单位生命倍率",
+            "type": "float",
+            "value": 1,
+            "ui": {
+              "min": 0.05,
+              "max": 50,
+              "step": 0.05
+            }
+          },
+          "dmgMul": {
+            "title": "单位伤害倍率",
+            "type": "float",
+            "value": 1,
+            "ui": {
+              "min": 0.05,
+              "max": 50,
+              "step": 0.05
+            }
+          },
+          "baseHpMul": {
+            "title": "城堡生命倍率",
+            "type": "float",
+            "value": 1,
+            "ui": {
+              "min": 0.05,
+              "max": 50,
+              "step": 0.05
+            }
+          },
+          "buildMul": {
+            "title": "建造时长倍率",
+            "type": "float",
+            "value": 1,
+            "ui": {
+              "min": 0.05,
+              "max": 20,
+              "step": 0.05
+            }
+          },
+          "maxBuildings": {
+            "title": "最多建筑数",
+            "type": "number",
+            "value": 9,
+            "ui": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          }
+        },
+        {
+          "title": "酋长",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "warlord",
+            "description": "运行时匹配用，请勿修改"
+          },
+          "name": {
+            "title": "难度名称",
+            "type": "string",
+            "value": "酋长"
+          },
+          "label": {
+            "title": "难度标签",
+            "type": "string",
+            "value": "困难"
+          },
+          "desc": {
+            "title": "难度说明",
+            "type": "string",
+            "value": "敌军收入更高、出兵更凶，城堡也更厚"
+          },
+          "incomeMul": {
+            "title": "敌方收入倍率",
+            "type": "float",
+            "value": 1.25,
+            "ui": {
+              "min": 0,
+              "max": 20,
+              "step": 0.05
+            }
+          },
+          "thinkMin": {
+            "title": "思考间隔下限（秒）",
+            "type": "float",
+            "value": 1.4,
+            "ui": {
+              "min": 0.2,
+              "max": 60,
+              "step": 0.1
+            }
+          },
+          "thinkMax": {
+            "title": "思考间隔上限（秒）",
+            "type": "float",
+            "value": 2.3,
+            "ui": {
+              "min": 0.2,
+              "max": 60,
+              "step": 0.1
+            }
+          },
+          "hpMul": {
+            "title": "单位生命倍率",
+            "type": "float",
+            "value": 1.1,
+            "ui": {
+              "min": 0.05,
+              "max": 50,
+              "step": 0.05
+            }
+          },
+          "dmgMul": {
+            "title": "单位伤害倍率",
+            "type": "float",
+            "value": 1.1,
+            "ui": {
+              "min": 0.05,
+              "max": 50,
+              "step": 0.05
+            }
+          },
+          "baseHpMul": {
+            "title": "城堡生命倍率",
+            "type": "float",
+            "value": 1.2,
+            "ui": {
+              "min": 0.05,
+              "max": 50,
+              "step": 0.05
+            }
+          },
+          "buildMul": {
+            "title": "建造时长倍率",
+            "type": "float",
+            "value": 0.9,
+            "ui": {
+              "min": 0.05,
+              "max": 20,
+              "step": 0.05
+            }
+          },
+          "maxBuildings": {
+            "title": "最多建筑数",
+            "type": "number",
+            "value": 12,
+            "ui": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          }
+        }
+      ]
+    },
+    "buffs": {
+      "title": "关卡增益效果",
+      "type": "array_object",
+      "value": [
+        {
+          "title": "黄金敕令",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "buff_income"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "黄金敕令"
+          },
+          "incomeMul": {
+            "title": "金币收入加成",
+            "type": "float",
+            "value": 0.15,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "坚韧甲胄",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "buff_armor"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "坚韧甲胄"
+          },
+          "unitHp": {
+            "title": "单位生命加成",
+            "type": "float",
+            "value": 0.12,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "锋锐兵刃",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "buff_blade"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "锋锐兵刃"
+          },
+          "unitDmg": {
+            "title": "单位伤害加成",
+            "type": "float",
+            "value": 0.12,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "工匠精神",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "buff_build"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "工匠精神"
+          },
+          "buildSpeed": {
+            "title": "建造加速",
+            "type": "float",
+            "value": 0.15,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "王城壁垒",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "buff_wall"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "王城壁垒"
+          },
+          "baseHp": {
+            "title": "城堡生命加成",
+            "type": "float",
+            "value": 0.2,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "英雄传承",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "buff_hero"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "英雄传承"
+          },
+          "heroHp": {
+            "title": "英雄生命加成",
+            "type": "float",
+            "value": 0.18,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          },
+          "heroDmg": {
+            "title": "英雄伤害加成",
+            "type": "float",
+            "value": 0.12,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "开局军费",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "buff_gold"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "开局军费"
+          },
+          "startGold": {
+            "title": "开局金币加成",
+            "type": "number",
+            "value": 8,
+            "ui": {
+              "min": 0,
+              "max": 100000,
+              "step": 1
+            }
+          }
+        },
+        {
+          "title": "塔楼强化",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "buff_tower"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "塔楼强化"
+          },
+          "towerDmg": {
+            "title": "塔伤害加成",
+            "type": "float",
+            "value": 0.2,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        },
+        {
+          "title": "快速集结",
+          "id": {
+            "title": "唯一标识",
+            "type": "string",
+            "value": "buff_muster"
+          },
+          "name": {
+            "title": "显示名称",
+            "type": "string",
+            "value": "快速集结"
+          },
+          "spawnSpeed": {
+            "title": "出兵加速",
+            "type": "float",
+            "value": 0.12,
+            "ui": {
+              "min": 0,
+              "max": 100,
+              "step": 0.01
+            }
+          }
+        }
+      ]
+    }
+  }
+}

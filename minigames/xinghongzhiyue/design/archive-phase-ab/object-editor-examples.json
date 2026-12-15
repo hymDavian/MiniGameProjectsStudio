@@ -1,0 +1,208 @@
+{
+  "_comment": "评审用示例切片（非运行时权威数据）。正式数据将落在 /data/*.json",
+  "meta": {
+    "dataVersion": 1,
+    "tickRate": 20,
+    "title": "猩红誓约"
+  },
+  "units": {
+    "lin": {
+      "id": "lin",
+      "name": "林川",
+      "kind": "hero",
+      "role": "agi",
+      "color": "#4fc3f7",
+      "maxHp": 220,
+      "maxMana": 100,
+      "atk": 14,
+      "def": 4,
+      "asp": 22,
+      "str": 8,
+      "agi": 14,
+      "int": 7,
+      "armor": "medium",
+      "skills": ["slash", "dance", "riposte", "moon"],
+      "passives": []
+    }
+  },
+  "items": {
+    "potion": {
+      "id": "potion",
+      "name": "治疗药水",
+      "slot": null,
+      "consumable": true,
+      "infinite": false,
+      "onUseAbility": "item_heal_80",
+      "passiveAbilities": [],
+      "sellPrice": 8,
+      "goldCost": 25
+    },
+    "courage_ring": {
+      "id": "courage_ring",
+      "name": "勇气戒指",
+      "slot": "ring",
+      "consumable": false,
+      "onUseAbility": null,
+      "passiveAbilities": ["pass_courage_ring"],
+      "statMods": { "atk": 3, "def": 2 }
+    },
+    "camp_torch": {
+      "id": "camp_torch",
+      "name": "营地火把",
+      "slot": null,
+      "consumable": true,
+      "infinite": true,
+      "onUseAbility": "item_torch_wave",
+      "passiveAbilities": []
+    }
+  },
+  "abilities": {
+    "slash": {
+      "id": "slash",
+      "name": "斩空波",
+      "kind": "active",
+      "ult": false,
+      "mana": 18,
+      "cd": 90,
+      "cast": {
+        "target": "point",
+        "shape": "line",
+        "range": 3.2,
+        "width": 0.9,
+        "affects": "enemy"
+      },
+      "effects": [
+        {
+          "type": "damage",
+          "amount": 28,
+          "school": "phys",
+          "scaleStat": "int",
+          "scaleFactor": 0.4,
+          "vfx": "slash_line"
+        }
+      ]
+    },
+    "dance": {
+      "id": "dance",
+      "name": "音速剑",
+      "kind": "active",
+      "mana": 22,
+      "cd": 160,
+      "cast": { "target": "self", "shape": "none" },
+      "effects": [
+        { "type": "applyBuff", "buffId": "buff_dance", "scope": "once" },
+        { "type": "log", "text": "{caster} 开启音速剑", "scope": "once" }
+      ]
+    },
+    "item_heal_80": {
+      "id": "item_heal_80",
+      "name": "药水治疗",
+      "kind": "item",
+      "mana": 0,
+      "cd": 0,
+      "cast": { "target": "self", "shape": "none" },
+      "effects": [
+        { "type": "heal", "amount": 80, "scope": "once" },
+        { "type": "log", "text": "{caster} 恢复生命", "scope": "once" }
+      ]
+    },
+    "pass_courage_ring": {
+      "id": "pass_courage_ring",
+      "name": "勇气戒指被动",
+      "kind": "passive",
+      "effects": [
+        { "type": "statMod", "atk": 3, "def": 2, "scope": "once" }
+      ]
+    },
+    "item_torch_wave": {
+      "id": "item_torch_wave",
+      "name": "举起火把",
+      "kind": "item",
+      "cast": { "target": "self", "shape": "none" },
+      "effects": [
+        { "type": "log", "text": "{caster} 举起 营地火把", "scope": "once" }
+      ]
+    }
+  },
+  "buffs": {
+    "buff_dance": {
+      "id": "buff_dance",
+      "name": "音速剑",
+      "duration": 80,
+      "stack": "refresh",
+      "mods": { "aspMul": 2.0 },
+      "hostile": false
+    },
+    "buff_haste": {
+      "id": "buff_haste",
+      "name": "疾行",
+      "duration": 160,
+      "mods": { "spd": 0.08 },
+      "hostile": false
+    }
+  },
+  "triggers": [
+    {
+      "id": "trg_map_init_log",
+      "name": "开局日志",
+      "enabled": true,
+      "initiallyOn": true,
+      "folder": "系统",
+      "events": [{ "type": "mapInit" }],
+      "conditions": [],
+      "actions": [{ "type": "log", "text": "战役开始" }]
+    },
+    {
+      "id": "trg_boss1_drop",
+      "name": "头目掉落智力之书",
+      "enabled": true,
+      "initiallyOn": true,
+      "folder": "战役/第一章",
+      "events": [
+        { "type": "unitDeath", "filter": { "boss": true, "chapter": 1 } }
+      ],
+      "conditions": [
+        { "type": "flagIs", "key": "boss1", "value": false }
+      ],
+      "actions": [
+        { "type": "giveItem", "itemId": "int_book", "count": 1, "to": "partyBag" },
+        { "type": "setFlag", "key": "boss1", "value": true },
+        { "type": "log", "text": "头目倒下，获得智力之书" }
+      ]
+    },
+    {
+      "id": "trg_gold_40",
+      "name": "凑齐40金",
+      "enabled": true,
+      "initiallyOn": true,
+      "folder": "战役/第一章",
+      "events": [{ "type": "goldChanged", "min": 40 }],
+      "conditions": [
+        { "type": "flagIs", "key": "goldOk", "value": false }
+      ],
+      "actions": [
+        { "type": "setFlag", "key": "goldOk", "value": true }
+      ]
+    },
+    {
+      "id": "trg_recruit_kane",
+      "name": "招募凯恩",
+      "comment": "靠近凯恩或金币达标时加入",
+      "enabled": true,
+      "initiallyOn": true,
+      "folder": "战役/第一章",
+      "events": [
+        { "type": "enterRange", "unitId": "kane", "radius": 2.5, "who": "selected" },
+        { "type": "questFlag", "key": "goldOk", "value": true }
+      ],
+      "conditions": [
+        { "type": "flagIs", "key": "kaneJoined", "value": false }
+      ],
+      "actions": [
+        { "type": "joinHero", "heroId": "kane" },
+        { "type": "setFlag", "key": "kaneJoined", "value": true },
+        { "type": "log", "text": "凯恩加入队伍" }
+      ]
+    }
+  ]
+}

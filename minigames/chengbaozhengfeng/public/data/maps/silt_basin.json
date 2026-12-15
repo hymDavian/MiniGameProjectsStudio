@@ -1,0 +1,179 @@
+{
+  "id": "silt_basin",
+  "name": "淤泥盆地",
+  "subtitle": "泥水拖慢脚步，岩脊阻断建造",
+  "world": {
+    "width": 1600,
+    "height": 560
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "name": "主路",
+      "y": 292,
+      "width": 64
+    }
+  ],
+  "grid": {
+    "size": 52,
+    "originY": 42,
+    "rows": 9
+  },
+  "zones": {
+    "player": {
+      "x": 104,
+      "cols": 6
+    },
+    "enemy": {
+      "x": 1184,
+      "cols": 6
+    }
+  },
+  "bases": {
+    "player": {
+      "x": 58,
+      "y": 292,
+      "hp": 1800,
+      "name": "联盟城堡"
+    },
+    "enemy": {
+      "x": 1542,
+      "y": 292,
+      "hp": 1800,
+      "name": "敌方城堡"
+    }
+  },
+  "theme": {
+    "groundTop": "#7d7a52",
+    "groundBottom": "#3c3a26",
+    "grassDark": "#565232",
+    "grassLight": "#a3a067",
+    "road": "#8c7a52",
+    "roadDark": "#63553a",
+    "roadLine": "#cbb98a",
+    "water": "#5c7a72",
+    "gridLine": "rgba(255,248,220,0.24)",
+    "gridA": "rgba(255,255,255,0.06)",
+    "gridB": "rgba(0,0,0,0.06)",
+    "playerZone": "rgba(76,156,255,0.09)",
+    "enemyZone": "rgba(255,86,86,0.09)",
+    "boundaryPlayer": "#8dc4ff",
+    "boundaryEnemy": "#ff9c8a",
+    "fog": "#141208",
+    "propTint": "#6b6440"
+  },
+  "terrain": {
+    "waters": [
+      {
+        "x": 660,
+        "y": 292,
+        "rx": 96,
+        "ry": 40
+      },
+      {
+        "x": 986,
+        "y": 292,
+        "rx": 74,
+        "ry": 36
+      }
+    ],
+    "blocked": [
+      {
+        "gx": 1,
+        "gy": 2
+      },
+      {
+        "gx": 4,
+        "gy": 2
+      },
+      {
+        "gx": 1,
+        "gy": 6
+      },
+      {
+        "gx": 4,
+        "gy": 6
+      }
+    ]
+  },
+  "props": [
+    {
+      "type": "rock",
+      "x": 480,
+      "y": 150,
+      "s": 1.1
+    },
+    {
+      "type": "rock",
+      "x": 720,
+      "y": 132,
+      "s": 0.9
+    },
+    {
+      "type": "rock",
+      "x": 950,
+      "y": 160,
+      "s": 1.0
+    },
+    {
+      "type": "rock",
+      "x": 1180,
+      "y": 140,
+      "s": 0.86
+    },
+    {
+      "type": "rock",
+      "x": 540,
+      "y": 436,
+      "s": 0.95
+    },
+    {
+      "type": "rock",
+      "x": 800,
+      "y": 452,
+      "s": 1.05
+    },
+    {
+      "type": "rock",
+      "x": 1040,
+      "y": 438,
+      "s": 0.88
+    },
+    {
+      "type": "bush",
+      "x": 620,
+      "y": 216,
+      "s": 0.8
+    },
+    {
+      "type": "bush",
+      "x": 880,
+      "y": 372,
+      "s": 0.75
+    },
+    {
+      "type": "tree",
+      "x": 1120,
+      "y": 470,
+      "s": 0.8
+    },
+    {
+      "type": "tree",
+      "x": 430,
+      "y": 100,
+      "s": 0.75
+    },
+    {
+      "type": "flower",
+      "x": 1010,
+      "y": 220,
+      "s": 0.7
+    },
+    {
+      "type": "flower",
+      "x": 660,
+      "y": 368,
+      "s": 0.68
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="图鉴进度 25%">
+  <g fill="none" stroke="#d8a95e" stroke-linejoin="round">
+    <path d="M64 8 L120 64 L64 120 L8 64 Z" stroke-width="4" stroke-opacity=".75"/>
+    <path d="M64 20 L108 64 L64 108 L20 64 Z" stroke-width="2" stroke-opacity=".45"/>
+    <path d="M28 64 Q64 40 100 64 Q64 88 28 64 Z" stroke-width="4"/>
+    <circle cx="64" cy="64" r="12" stroke-width="3"/>
+  </g>
+  <circle cx="64" cy="64" r="6" fill="#7fd6c8" fill-opacity=".7"/>
+  <g fill="none" stroke="#f0c987" stroke-width="2" stroke-opacity=".65">
+    <path d="M64 30 V18 M64 98 V110 M30 64 H18 M98 64 H110"/>
+    <path d="M42 42 l-7 -7 M86 42 l7 -7 M42 86 l-7 7 M86 86 l7 7"/>
+  </g>
+</svg>

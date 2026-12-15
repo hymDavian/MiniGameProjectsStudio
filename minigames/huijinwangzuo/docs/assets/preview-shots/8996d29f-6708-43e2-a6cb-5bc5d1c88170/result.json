@@ -1,0 +1,31 @@
+{
+  "protocol_version": 1,
+  "project_realpath": "G:\\MyProjects\\taptap\\tapzhizao",
+  "session_id": "8996d29f-6708-43e2-a6cb-5bc5d1c88170",
+  "reload_id": 0,
+  "ok": false,
+  "result": "FAIL",
+  "mode": "screenshot",
+  "runtime_started": false,
+  "failure_stage": "preparation",
+  "validation_scope": "single_player",
+  "game_review_required": false,
+  "visual_check_required": false,
+  "artifacts": [],
+  "exit_code": null,
+  "exit_signal": null,
+  "warnings": [],
+  "error": "Local prepare failed; no Runtime was started.\n[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":286,\"threshold\":50,\"scope\":\"turn\",\"targets\":[\"G:\\\\MyProjects\\\\taptap\\\\tapzhizao\\\\.maker-preview\\\\source\\\\scripts\"],\"targetCount\":1}",
+  "log_path": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\8996d29f-6708-43e2-a6cb-5bc5d1c88170\\runtime.log",
+  "invocation_path": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\8996d29f-6708-43e2-a6cb-5bc5d1c88170\\invocation.json",
+  "evidence_directory": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\8996d29f-6708-43e2-a6cb-5bc5d1c88170",
+  "started_at": "2026-11-27T13:03:51.764Z",
+  "finished_at": "2026-11-27T13:03:52.070Z",
+  "run_id": "8996d29f-6708-43e2-a6cb-5bc5d1c88170",
+  "attempt_run_ids": [
+    "8996d29f-6708-43e2-a6cb-5bc5d1c88170"
+  ],
+  "next_step": "Runtime did not start. Resolve the original error before rerunning; no game or screenshot evidence was collected.",
+  "source_evidence_directory": "C:\\Users\\60175\\.taptap-maker\\preview\\1e5e5e8aa427cd38b7b23370f92cae3a51ce4913190406d50e4b48d12e9219ec\\validation\\8996d29f-6708-43e2-a6cb-5bc5d1c88170",
+  "archive_directory": "G:\\MyProjects\\taptap\\tapzhizao\\docs\\assets\\preview-shots\\8996d29f-6708-43e2-a6cb-5bc5d1c88170"
+}

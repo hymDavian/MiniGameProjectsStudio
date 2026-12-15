@@ -1,0 +1,5188 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "audio.sy.sfx.alch_brewstorm",
+      "kind": "audio",
+      "path": "audio/sy-sfx-alch_brewstorm.m4a",
+      "title": "audio.sy.sfx.alch_brewstorm",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "d12a1a799171e44fd9facd73ac5379c1f61ef75731148ecf3568faf8eeb4a93b"
+    },
+    {
+      "id": "audio.sy.sfx.alch_dispense",
+      "kind": "audio",
+      "path": "audio/sy-sfx-alch_dispense.m4a",
+      "title": "audio.sy.sfx.alch_dispense",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "14082e1de37e7df0a3586f84e427110bbb7e0f692e08852e78b14048bd70f6e1"
+    },
+    {
+      "id": "audio.sy.sfx.alch_flask",
+      "kind": "audio",
+      "path": "audio/sy-sfx-alch_flask.m4a",
+      "title": "audio.sy.sfx.alch_flask",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "948e2873586e250e8b525015783eb51b1b0658afb8747ee5a435a7c6731eb9ac"
+    },
+    {
+      "id": "audio.sy.sfx.bell_chime",
+      "kind": "audio",
+      "path": "audio/sy-sfx-bell_chime.m4a",
+      "title": "audio.sy.sfx.bell_chime",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "b4edf96a73029ce5c8b893c271f936bfbfe081a20fc65a3e182352c5a6d96f1b"
+    },
+    {
+      "id": "audio.sy.sfx.bird_feather",
+      "kind": "audio",
+      "path": "audio/sy-sfx-bird_feather.m4a",
+      "title": "audio.sy.sfx.bird_feather",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "9ce037b9d8d32d0bd2cad5dca9da8a235aaa1da98182d1e553846b0fb81684e4"
+    },
+    {
+      "id": "audio.sy.sfx.bird_stormfeather",
+      "kind": "audio",
+      "path": "audio/sy-sfx-bird_stormfeather.m4a",
+      "title": "audio.sy.sfx.bird_stormfeather",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "4285e37194e05e9321b004b098d66d9b7012d61a9b2607b62c97c1ca6c15f880"
+    },
+    {
+      "id": "audio.sy.sfx.bird_volley",
+      "kind": "audio",
+      "path": "audio/sy-sfx-bird_volley.m4a",
+      "title": "audio.sy.sfx.bird_volley",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "be2b76232db7e22b67ae94e8e1c0f4bec3f91dd1cdeba21543bf4ec9145de1ef"
+    },
+    {
+      "id": "audio.sy.sfx.bull_earthcrusher",
+      "kind": "audio",
+      "path": "audio/sy-sfx-bull_earthcrusher.m4a",
+      "title": "audio.sy.sfx.bull_earthcrusher",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "74919275b76c86e3b9c9e56a76c081fe2e35c8a02bae0bc72ed67320c39e338f"
+    },
+    {
+      "id": "audio.sy.sfx.bull_gore",
+      "kind": "audio",
+      "path": "audio/sy-sfx-bull_gore.m4a",
+      "title": "audio.sy.sfx.bull_gore",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "f05edc4fed9ce527b67900790cd61059bed2dba3d5cb99c0c3b8c968209ad5cd"
+    },
+    {
+      "id": "audio.sy.sfx.bull_ironhide",
+      "kind": "audio",
+      "path": "audio/sy-sfx-bull_ironhide.m4a",
+      "title": "audio.sy.sfx.bull_ironhide",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "58231ff1d6f67a00f6d6785215b95b31c4f4c4e9089456b4940aacb61b3283a5"
+    },
+    {
+      "id": "audio.sy.sfx.call_wraith",
+      "kind": "audio",
+      "path": "audio/sy-sfx-call_wraith.m4a",
+      "title": "audio.sy.sfx.call_wraith",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "441d9eb3f3b7fd47bceb89dda9819ca0631e97cb555410729d7c2dd7a49ce5e2"
+    },
+    {
+      "id": "audio.sy.sfx.carve_name",
+      "kind": "audio",
+      "path": "audio/sy-sfx-carve_name.m4a",
+      "title": "audio.sy.sfx.carve_name",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "3024c7b8ccfe614a10b9c79ea119bf2fc99e13fbd5026621473be4ba340efbfd"
+    },
+    {
+      "id": "audio.sy.sfx.chest_open",
+      "kind": "audio",
+      "path": "audio/sy-sfx-chest_open.m4a",
+      "title": "audio.sy.sfx.chest_open",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "69fa50052c4004a9e50c8bbbcd78457a8e9d33e855b7dd617b7725a53e9f7b4d"
+    },
+    {
+      "id": "audio.sy.sfx.chisel_tap",
+      "kind": "audio",
+      "path": "audio/sy-sfx-chisel_tap.m4a",
+      "title": "audio.sy.sfx.chisel_tap",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "71388b75f6eff9338cc027a6560224c7a5460b090d7e1e78fe98d124eed85456"
+    },
+    {
+      "id": "audio.sy.sfx.coin",
+      "kind": "audio",
+      "path": "audio/sy-sfx-coin.m4a",
+      "title": "audio.sy.sfx.coin",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "2567101b3a130bd1a664e0ed17b2125b6af0f139b43c0e22c6c204e8b859b766"
+    },
+    {
+      "id": "audio.sy.sfx.crit",
+      "kind": "audio",
+      "path": "audio/sy-sfx-crit.m4a",
+      "title": "audio.sy.sfx.crit",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "28671d2973990d5ea87972842b1a82cc1d5ab7e49fa570ffed17b4689a1f9bba"
+    },
+    {
+      "id": "audio.sy.sfx.defeat",
+      "kind": "audio",
+      "path": "audio/sy-sfx-defeat.m4a",
+      "title": "audio.sy.sfx.defeat",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "77463b776ac498f10667beca70e1e9d4ed8c9949172381033304cbda1f53021d"
+    },
+    {
+      "id": "audio.sy.sfx.earthbreaker",
+      "kind": "audio",
+      "path": "audio/sy-sfx-earthbreaker.m4a",
+      "title": "audio.sy.sfx.earthbreaker",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c283dcfbc06d54573fc29be7a2f8d0262d9311a9f4e922da312f1f801b58dd7e"
+    },
+    {
+      "id": "audio.sy.sfx.eclipse_hunt",
+      "kind": "audio",
+      "path": "audio/sy-sfx-eclipse_hunt.m4a",
+      "title": "audio.sy.sfx.eclipse_hunt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "7042dfb700a05071532f4bc59dba0cf3834703ddb5fff904b3619ed5920e52f7"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_arrow",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_arrow.m4a",
+      "title": "audio.sy.sfx.enemy_arrow",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "4279e6e522e1db86a4d62db6b3ecf1bef7320e6966649a69a8ba854e97c83fd3"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_banshee_heal",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_banshee_heal.m4a",
+      "title": "audio.sy.sfx.enemy_banshee_heal",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "ca1e0ec96306158f1724304f30ad867f0b6cf93036d7bd12f31c550804bb8c70"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_bite",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_bite.m4a",
+      "title": "audio.sy.sfx.enemy_bite",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c86a3da209a1a4f288c0ff83f20775e3101cee858341d4786e78f2b778d3c81d"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_blast",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_blast.m4a",
+      "title": "audio.sy.sfx.enemy_blast",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "2a14efce5713a1af30d522f876a57249ab79d5c9682c93cc53f64343dca6c1ad"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_bleed",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_bleed.m4a",
+      "title": "audio.sy.sfx.enemy_bleed",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "cbd88e63e4ea6d3e79bac02476cb54901bf89e0b6e1fe596096e323d62a4a47c"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_bless",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_bless.m4a",
+      "title": "audio.sy.sfx.enemy_bless",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "cc392ccf844e1480f8b655e54daf5e371bd0410dfc2f8bb73ec1887c53c63a54"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_boss_cleave",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_boss_cleave.m4a",
+      "title": "audio.sy.sfx.enemy_boss_cleave",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "5980d3329e63076cc8d7bb85a9ad12f3ab1786c5fde555c76f7035f281371c0f"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_charge",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_charge.m4a",
+      "title": "audio.sy.sfx.enemy_charge",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "f53573aa3640d4a62198f2d767ce790a2438c7b86367a6bfebce285f07e38026"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_claw",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_claw.m4a",
+      "title": "audio.sy.sfx.enemy_claw",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "d99e707a8f268a9c9262b53db910c413c05fa73302635e9e590e28122e754479"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_cower",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_cower.m4a",
+      "title": "audio.sy.sfx.enemy_cower",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "3e1840dd5e7525ef3be336ab8a2201a414ec12522cac7718efb5bfde76fd980e"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_dark_wave",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_dark_wave.m4a",
+      "title": "audio.sy.sfx.enemy_dark_wave",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "04b7fc0fafe612145512f46fbc5a91e7306cfd523d2731b0eb42987674881aba"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_die",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_die.m4a",
+      "title": "audio.sy.sfx.enemy_die",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "da0fc53a80f9144ce42a02225568575a52b033873e212eec5661e7b284448525"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_ember",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_ember.m4a",
+      "title": "audio.sy.sfx.enemy_ember",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "56fdb7bd062786280bb39b43dee6c9589e4d7f12789d68cd62a3a9be3ccd5ef4"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_frenzy",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_frenzy.m4a",
+      "title": "audio.sy.sfx.enemy_frenzy",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c1b757ad0e7c248fe1c06390205fd999ad58e847e48572cc893a46e6e2f4a7bd"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_frost",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_frost.m4a",
+      "title": "audio.sy.sfx.enemy_frost",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "b7031719a71545a5cf5b94e11a67335d5ed9661f807449a3e888b165037eeff7"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_poison",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_poison.m4a",
+      "title": "audio.sy.sfx.enemy_poison",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "344fc4465a442f9571db670de9fe61944730bd6020260a8573cb812450cccd10"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_sap",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_sap.m4a",
+      "title": "audio.sy.sfx.enemy_sap",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "feba866420aba6ac0909bae955ebabeb048ed8e879835f3c0453e7c35c2bc13f"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_shield_wall",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_shield_wall.m4a",
+      "title": "audio.sy.sfx.enemy_shield_wall",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "330d4d1ae45bf6e38ae4b2820887ebe8a37db877fcf3431615d53969f3585206"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_silence",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_silence.m4a",
+      "title": "audio.sy.sfx.enemy_silence",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "36a530341e2efbf0e41324dcb6622c97851603a040df9066902870d8b4e9e7d9"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_slam",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_slam.m4a",
+      "title": "audio.sy.sfx.enemy_slam",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "cc5451adcb13f960bd62fbbe48421241dc7ac7ce1b31222d77e6b11bb08588e7"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_support",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_support.m4a",
+      "title": "audio.sy.sfx.enemy_support",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "9270429d83b8cfbdd18e29e8c8cfe507622992fad1a98a7cd96c5f93cc00456d"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_web",
+      "kind": "audio",
+      "path": "audio/sy-sfx-enemy_web.m4a",
+      "title": "audio.sy.sfx.enemy_web",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "7787f000bc6ae2a9ee296df32c479274f4bbafe695a52ac5841c62c012165177"
+    },
+    {
+      "id": "audio.sy.sfx.event_open",
+      "kind": "audio",
+      "path": "audio/sy-sfx-event_open.m4a",
+      "title": "audio.sy.sfx.event_open",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "5cb3d8562c60845166b8c0dcdace4ea8c8e2eccb51e0b9d7f008a12bd43e94bf"
+    },
+    {
+      "id": "audio.sy.sfx.fan_masquerade",
+      "kind": "audio",
+      "path": "audio/sy-sfx-fan_masquerade.m4a",
+      "title": "audio.sy.sfx.fan_masquerade",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "0594e4c26a4a990e2bdc82cb14bab629276cc40afffb2d5af826727f0c9459dc"
+    },
+    {
+      "id": "audio.sy.sfx.fan_returnwind",
+      "kind": "audio",
+      "path": "audio/sy-sfx-fan_returnwind.m4a",
+      "title": "audio.sy.sfx.fan_returnwind",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "10d56f88431acbcb62ddbc3f11ddfd88819ea4edcec412e08de05ce9a29a4dbc"
+    },
+    {
+      "id": "audio.sy.sfx.fan_tap",
+      "kind": "audio",
+      "path": "audio/sy-sfx-fan_tap.m4a",
+      "title": "audio.sy.sfx.fan_tap",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "d747632452910602ea5f11e849e89cf9d61c3e761ee1c666939494ca58d782af"
+    },
+    {
+      "id": "audio.sy.sfx.feed_torch",
+      "kind": "audio",
+      "path": "audio/sy-sfx-feed_torch.m4a",
+      "title": "audio.sy.sfx.feed_torch",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "3bd20fa06ed13bd247528ae6d6bb7b467ad4f9cdfcc3536e16ffeb7de4bf391e"
+    },
+    {
+      "id": "audio.sy.sfx.fire_bolt",
+      "kind": "audio",
+      "path": "audio/sy-sfx-fire_bolt.m4a",
+      "title": "audio.sy.sfx.fire_bolt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "1752e1e632f8171baa25468efd206b6852be98cab3eae8b52e7debe81dd7c829"
+    },
+    {
+      "id": "audio.sy.sfx.fireball",
+      "kind": "audio",
+      "path": "audio/sy-sfx-fireball.m4a",
+      "title": "audio.sy.sfx.fireball",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "3271493fb3747363fdc0ae5e9868c6bd108934b56b487a3bafaaba8a4599aa0d"
+    },
+    {
+      "id": "audio.sy.sfx.fist_jab",
+      "kind": "audio",
+      "path": "audio/sy-sfx-fist_jab.m4a",
+      "title": "audio.sy.sfx.fist_jab",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c886a119190b83aebb64c15bf3cd229bab20f86c861e92bfb2897ec5d7da51d7"
+    },
+    {
+      "id": "audio.sy.sfx.fist_skycombo",
+      "kind": "audio",
+      "path": "audio/sy-sfx-fist_skycombo.m4a",
+      "title": "audio.sy.sfx.fist_skycombo",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "162113999e151fdc9927b9517b2a25546741058ebfef8a197cbe45881a7d99d4"
+    },
+    {
+      "id": "audio.sy.sfx.fist_warchant",
+      "kind": "audio",
+      "path": "audio/sy-sfx-fist_warchant.m4a",
+      "title": "audio.sy.sfx.fist_warchant",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "dace7d99dd4aec893c61e972c6b4d55b7b04c20662f9605218bf3a2b2374c504"
+    },
+    {
+      "id": "audio.sy.sfx.flame_burst",
+      "kind": "audio",
+      "path": "audio/sy-sfx-flame_burst.m4a",
+      "title": "audio.sy.sfx.flame_burst",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "a6f2ca448540593aa3af3e0aae9367ffc28c8edad153d24c2681db1dc9809920"
+    },
+    {
+      "id": "audio.sy.sfx.flash_burnout",
+      "kind": "audio",
+      "path": "audio/sy-sfx-flash_burnout.m4a",
+      "title": "audio.sy.sfx.flash_burnout",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "3146f3de1b90338cae01d16dbba3da934f2aa604f079394f0524d9214e5a8214"
+    },
+    {
+      "id": "audio.sy.sfx.frost_arrow",
+      "kind": "audio",
+      "path": "audio/sy-sfx-frost_arrow.m4a",
+      "title": "audio.sy.sfx.frost_arrow",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "59a53068560a7ccd9a0618a263d36d968556a9542685dca2556b54fc12b48bb7"
+    },
+    {
+      "id": "audio.sy.sfx.frost_maul",
+      "kind": "audio",
+      "path": "audio/sy-sfx-frost_maul.m4a",
+      "title": "audio.sy.sfx.frost_maul",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "815dc47976fdaacaff574274e1867f4883613f64c0be40948ddd58ba3405d5c8"
+    },
+    {
+      "id": "audio.sy.sfx.frost_prison",
+      "kind": "audio",
+      "path": "audio/sy-sfx-frost_prison.m4a",
+      "title": "audio.sy.sfx.frost_prison",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "002afe31bd2f1e27b2a2aa4da7cbcee451ab11f19b9f56b29f3c4f7e783b9f98"
+    },
+    {
+      "id": "audio.sy.sfx.gacha_draw",
+      "kind": "audio",
+      "path": "audio/sy-sfx-gacha_draw.m4a",
+      "title": "audio.sy.sfx.gacha_draw",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "0ba42b7c2f66ebfd0a31d589ea5882840a7242b9930c0616d361cba4bebb51c2"
+    },
+    {
+      "id": "audio.sy.sfx.group_heal",
+      "kind": "audio",
+      "path": "audio/sy-sfx-group_heal.m4a",
+      "title": "audio.sy.sfx.group_heal",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "7e9fc65021d71555536683a3644eccbcc6b55f7c69643c8049cc7cc52c2f5441"
+    },
+    {
+      "id": "audio.sy.sfx.guard_roar",
+      "kind": "audio",
+      "path": "audio/sy-sfx-guard_roar.m4a",
+      "title": "audio.sy.sfx.guard_roar",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "88ba8e9f8cb05abd8fc4ae1052079b604c85062ef857947daa02e704744c9666"
+    },
+    {
+      "id": "audio.sy.sfx.hammer_smash",
+      "kind": "audio",
+      "path": "audio/sy-sfx-hammer_smash.m4a",
+      "title": "audio.sy.sfx.hammer_smash",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "3d8c577bf881d41ea2c54b32d3aefbb7e633fb893137edf319b46de3af6dd985"
+    },
+    {
+      "id": "audio.sy.sfx.heal",
+      "kind": "audio",
+      "path": "audio/sy-sfx-heal.m4a",
+      "title": "audio.sy.sfx.heal",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "8d8d31401ed9596d1dada687e8d2b8d7e322755129e2b4c8c72ba5b167210cf9"
+    },
+    {
+      "id": "audio.sy.sfx.hex_bolt",
+      "kind": "audio",
+      "path": "audio/sy-sfx-hex_bolt.m4a",
+      "title": "audio.sy.sfx.hex_bolt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "98261ef99119759ba3c4770d792144017c4d0665ad61c324bc77162e96c33282"
+    },
+    {
+      "id": "audio.sy.sfx.hit",
+      "kind": "audio",
+      "path": "audio/sy-sfx-hit.m4a",
+      "title": "audio.sy.sfx.hit",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "ef8faba8cd414ed4acd4656984e49ca3f72983e0f19891e5bbb4b5247b215a17"
+    },
+    {
+      "id": "audio.sy.sfx.holy_light",
+      "kind": "audio",
+      "path": "audio/sy-sfx-holy_light.m4a",
+      "title": "audio.sy.sfx.holy_light",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "f1e0eaba377b726ac8046f61b62b87fd9a8b236bf5658a2291fe53c2a4d49fec"
+    },
+    {
+      "id": "audio.sy.sfx.lion_aegis_link",
+      "kind": "audio",
+      "path": "audio/sy-sfx-lion_aegis_link.m4a",
+      "title": "audio.sy.sfx.lion_aegis_link",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c867dc562a994f20014973780a2c514b8518ef1f4b78fbab7be45dc857f086c5"
+    },
+    {
+      "id": "audio.sy.sfx.lion_dawnbulwark",
+      "kind": "audio",
+      "path": "audio/sy-sfx-lion_dawnbulwark.m4a",
+      "title": "audio.sy.sfx.lion_dawnbulwark",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "4bed96bc15d7309c7b5ffc75546276653c33b922fc56562f3c312fcae2a0e149"
+    },
+    {
+      "id": "audio.sy.sfx.lion_hammer",
+      "kind": "audio",
+      "path": "audio/sy-sfx-lion_hammer.m4a",
+      "title": "audio.sy.sfx.lion_hammer",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c8b7509ebd6bd1b54ce6e02d530793568b5150f63088d647210932ca5e2497d1"
+    },
+    {
+      "id": "audio.sy.sfx.multi_shot",
+      "kind": "audio",
+      "path": "audio/sy-sfx-multi_shot.m4a",
+      "title": "audio.sy.sfx.multi_shot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "f348131871255daa0ad0b585fa69b5003dff83226035f8306b09d1eba7d0964f"
+    },
+    {
+      "id": "audio.sy.sfx.piercing_arrow",
+      "kind": "audio",
+      "path": "audio/sy-sfx-piercing_arrow.m4a",
+      "title": "audio.sy.sfx.piercing_arrow",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c15e3e4bf5878c670832a8f41adbc5d42281ce06eb6f9b18ae3c3e9c58fa8505"
+    },
+    {
+      "id": "audio.sy.sfx.plague_field",
+      "kind": "audio",
+      "path": "audio/sy-sfx-plague_field.m4a",
+      "title": "audio.sy.sfx.plague_field",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "d7a81981f3b5b9dd5d5075a6c6b4ba02bc24fd701ed298bf01db5ec5a0c02236"
+    },
+    {
+      "id": "audio.sy.sfx.purifying_spring",
+      "kind": "audio",
+      "path": "audio/sy-sfx-purifying_spring.m4a",
+      "title": "audio.sy.sfx.purifying_spring",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "1526721d49cad55ab3d1417dc6ff6f8085efd3ad00e52f4448a1c77c1c745876"
+    },
+    {
+      "id": "audio.sy.sfx.quick_shot",
+      "kind": "audio",
+      "path": "audio/sy-sfx-quick_shot.m4a",
+      "title": "audio.sy.sfx.quick_shot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "87effa099e9a5bb3a96d78bb6873f73e02bb839ad4cef9c1e6842888cdb4a76c"
+    },
+    {
+      "id": "audio.sy.sfx.raise_stele",
+      "kind": "audio",
+      "path": "audio/sy-sfx-raise_stele.m4a",
+      "title": "audio.sy.sfx.raise_stele",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "5fc5845f6ceb15a2312dd8efd1d3f90bfd16d298fd17f36974848cc763e8fd53"
+    },
+    {
+      "id": "audio.sy.sfx.resonant_note",
+      "kind": "audio",
+      "path": "audio/sy-sfx-resonant_note.m4a",
+      "title": "audio.sy.sfx.resonant_note",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "51a5d6b1ab6544b1476461e204b0294152d1b49917d5994e2935fe521a01bcb0"
+    },
+    {
+      "id": "audio.sy.sfx.sanctuary",
+      "kind": "audio",
+      "path": "audio/sy-sfx-sanctuary.m4a",
+      "title": "audio.sy.sfx.sanctuary",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "50bc0ec2bc79840ab6791ead633791e6ba82408ff57de8d8c231ecb826ff8a30"
+    },
+    {
+      "id": "audio.sy.sfx.seal_stasis",
+      "kind": "audio",
+      "path": "audio/sy-sfx-seal_stasis.m4a",
+      "title": "audio.sy.sfx.seal_stasis",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "4684bfbefcdc8aa369b030c7224e44dc504ca736483c1dec524cfc43deb86187"
+    },
+    {
+      "id": "audio.sy.sfx.shadow_shot",
+      "kind": "audio",
+      "path": "audio/sy-sfx-shadow_shot.m4a",
+      "title": "audio.sy.sfx.shadow_shot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "96940ba731c62ccf8094991fa5a03dca4c48695da105d452812f5efff61aeb47"
+    },
+    {
+      "id": "audio.sy.sfx.shield",
+      "kind": "audio",
+      "path": "audio/sy-sfx-shield.m4a",
+      "title": "audio.sy.sfx.shield",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "4dc7336b750ba1e01c7259f39a0afa76ae91a939930278581280b4bd1634db21"
+    },
+    {
+      "id": "audio.sy.sfx.shield_bash",
+      "kind": "audio",
+      "path": "audio/sy-sfx-shield_bash.m4a",
+      "title": "audio.sy.sfx.shield_bash",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "1f8bd8e9e8fffa0bcb00b465148cf73b25396feb96f946eb99b5c82eda58ac45"
+    },
+    {
+      "id": "audio.sy.sfx.shield_wall",
+      "kind": "audio",
+      "path": "audio/sy-sfx-shield_wall.m4a",
+      "title": "audio.sy.sfx.shield_wall",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "1d5b613f0771b9fb44995e9df59eefcd4b8adbe7674e41eb1ec35034fcde5fb5"
+    },
+    {
+      "id": "audio.sy.sfx.skill_cast",
+      "kind": "audio",
+      "path": "audio/sy-sfx-skill_cast.m4a",
+      "title": "audio.sy.sfx.skill_cast",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c20ceba6a0217dba43abd55b755f2a04276aed90840f6500b79ea6dc66312860"
+    },
+    {
+      "id": "audio.sy.sfx.snow_veil",
+      "kind": "audio",
+      "path": "audio/sy-sfx-snow_veil.m4a",
+      "title": "audio.sy.sfx.snow_veil",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "13ffbb9bdb2754452c2a694bccc1e953b1776ea2a7aee12b2b82a6161af3f944"
+    },
+    {
+      "id": "audio.sy.sfx.soul_link",
+      "kind": "audio",
+      "path": "audio/sy-sfx-soul_link.m4a",
+      "title": "audio.sy.sfx.soul_link",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "a71bc632d715c6624ecbbc9adeca333a4d84ef1f68653df5012fab59c97aed2c"
+    },
+    {
+      "id": "audio.sy.sfx.soul_rot",
+      "kind": "audio",
+      "path": "audio/sy-sfx-soul_rot.m4a",
+      "title": "audio.sy.sfx.soul_rot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "a4e981c47dffe1a954c0dac5d41b0f25a6973dec7e499d55b73c9ee4905d81ba"
+    },
+    {
+      "id": "audio.sy.sfx.spirit_bolt",
+      "kind": "audio",
+      "path": "audio/sy-sfx-spirit_bolt.m4a",
+      "title": "audio.sy.sfx.spirit_bolt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "bf6366b514df215c30c5066a75f1bff5ebeb981f8dd701329c540993ca1d75a0"
+    },
+    {
+      "id": "audio.sy.sfx.stairs",
+      "kind": "audio",
+      "path": "audio/sy-sfx-stairs.m4a",
+      "title": "audio.sy.sfx.stairs",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "4fe40e65602c6e96907ba8d63394ae9d60d82553d6cab84ce3af4ba19a6e7bfa"
+    },
+    {
+      "id": "audio.sy.sfx.star_aurora",
+      "kind": "audio",
+      "path": "audio/sy-sfx-star_aurora.m4a",
+      "title": "audio.sy.sfx.star_aurora",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "4bdc6106cfe401ee0ed7c56ffa8a53561a11c94d214ba25ed323c960fab98f3b"
+    },
+    {
+      "id": "audio.sy.sfx.star_dust",
+      "kind": "audio",
+      "path": "audio/sy-sfx-star_dust.m4a",
+      "title": "audio.sy.sfx.star_dust",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "1864f4b6222121b8f21c89db13b1b537bd6c8f24db14c95e9346a51dc5f7b54c"
+    },
+    {
+      "id": "audio.sy.sfx.star_orbit_pull",
+      "kind": "audio",
+      "path": "audio/sy-sfx-star_orbit_pull.m4a",
+      "title": "audio.sy.sfx.star_orbit_pull",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "bcbba4c35d5be035eaffd0cdf44d56fa03e98a7430a126cc18bd54b7e2edb4f7"
+    },
+    {
+      "id": "audio.sy.sfx.start_game",
+      "kind": "audio",
+      "path": "audio/sy-sfx-start_game.m4a",
+      "title": "audio.sy.sfx.start_game",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "fccd9ddf7c5cffc6c13c4306995f8b8631acd598a11a1bc25bf35b41b1a6d47b"
+    },
+    {
+      "id": "audio.sy.sfx.stoke_flame",
+      "kind": "audio",
+      "path": "audio/sy-sfx-stoke_flame.m4a",
+      "title": "audio.sy.sfx.stoke_flame",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "d90a5feae83df4a5e53d44986f2522aca888e035f42b86727d4addf836c73ab9"
+    },
+    {
+      "id": "audio.sy.sfx.taunt",
+      "kind": "audio",
+      "path": "audio/sy-sfx-taunt.m4a",
+      "title": "audio.sy.sfx.taunt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "52366c5cd8fdbd09094d237bc5bca9c411bda4950668ce5b4a65a6fb6807cb28"
+    },
+    {
+      "id": "audio.sy.sfx.testimony",
+      "kind": "audio",
+      "path": "audio/sy-sfx-testimony.m4a",
+      "title": "audio.sy.sfx.testimony",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "de542a36d19464fb180aac66a8a7d549da48c69bb3e6b7deca7caba2eb9681ae"
+    },
+    {
+      "id": "audio.sy.sfx.thunder_needle",
+      "kind": "audio",
+      "path": "audio/sy-sfx-thunder_needle.m4a",
+      "title": "audio.sy.sfx.thunder_needle",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "8520d13d77f1368e5ac22addc30a421c1bb2d65a7262eb7b1f125fc656f6c9f2"
+    },
+    {
+      "id": "audio.sy.sfx.thunder_pierce",
+      "kind": "audio",
+      "path": "audio/sy-sfx-thunder_pierce.m4a",
+      "title": "audio.sy.sfx.thunder_pierce",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "10378d374456baae51c9d72df66a09b82da3bec09aa1e4f23fc8afcdc859415f"
+    },
+    {
+      "id": "audio.sy.sfx.torch_low",
+      "kind": "audio",
+      "path": "audio/sy-sfx-torch_low.m4a",
+      "title": "audio.sy.sfx.torch_low",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "44071bfe3114fa5248af4fa1330a461b31cc2fd22b07107247a001bc7ed2fe1f"
+    },
+    {
+      "id": "audio.sy.sfx.torch_sweep",
+      "kind": "audio",
+      "path": "audio/sy-sfx-torch_sweep.m4a",
+      "title": "audio.sy.sfx.torch_sweep",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "a2e71ef87c60fecf08999a8e2c0b283dd8f4bc1f14cbf756e6920f3725cd2c52"
+    },
+    {
+      "id": "audio.sy.sfx.triple_claw_shot",
+      "kind": "audio",
+      "path": "audio/sy-sfx-triple_claw_shot.m4a",
+      "title": "audio.sy.sfx.triple_claw_shot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "523fde7fbbd2b9f77f082d4fb95f0ae8fe714d0a6c4ea6c969665e2651d13389"
+    },
+    {
+      "id": "audio.sy.sfx.ui_back",
+      "kind": "audio",
+      "path": "audio/sy-sfx-ui_back.m4a",
+      "title": "audio.sy.sfx.ui_back",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "14f601f2b37539ebc85c8b9cfbcd216230c39389fa34bebff219a83a22a2421b"
+    },
+    {
+      "id": "audio.sy.sfx.ui_click",
+      "kind": "audio",
+      "path": "audio/sy-sfx-ui_click.m4a",
+      "title": "audio.sy.sfx.ui_click",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "46d394bd8f1af6ad51b981d5cf5b5050c015685bba6d548fdd35f75e52a1a796"
+    },
+    {
+      "id": "audio.sy.sfx.victory",
+      "kind": "audio",
+      "path": "audio/sy-sfx-victory.m4a",
+      "title": "audio.sy.sfx.victory",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "e6cbd683155db701080785271bdd61dd306b4b91dfc67c9f6ab215eb1621a1c8"
+    },
+    {
+      "id": "audio.sy.sfx.vigil_lantern",
+      "kind": "audio",
+      "path": "audio/sy-sfx-vigil_lantern.m4a",
+      "title": "audio.sy.sfx.vigil_lantern",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "36d7616009ce8d6b1195d38037efd2cc60d20027336be9bb12df5cab8be54896"
+    },
+    {
+      "id": "audio.sy.sfx.war_chant",
+      "kind": "audio",
+      "path": "audio/sy-sfx-war_chant.m4a",
+      "title": "audio.sy.sfx.war_chant",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "8ccbb7451b0100cd085e8037806702b62c0f248a858d9332d0b7bc70d29b29a9"
+    },
+    {
+      "id": "audio.sy.sfx.wolf_fang",
+      "kind": "audio",
+      "path": "audio/sy-sfx-wolf_fang.m4a",
+      "title": "audio.sy.sfx.wolf_fang",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "f12432c1e218d16e84053e92d80e9783e7f924215f57263a2e5870a5936a6658"
+    },
+    {
+      "id": "audio.sy.sfx.wolf_moonhowl",
+      "kind": "audio",
+      "path": "audio/sy-sfx-wolf_moonhowl.m4a",
+      "title": "audio.sy.sfx.wolf_moonhowl",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "93785b36f8b0a45a9a581014a293332bcd0d5529dfba5790e3f807f0c68debc6"
+    },
+    {
+      "id": "audio.sy.sfx.wolf_shadowrush",
+      "kind": "audio",
+      "path": "audio/sy-sfx-wolf_shadowrush.m4a",
+      "title": "audio.sy.sfx.wolf_shadowrush",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "b45dc2fd4d71d4059efa17ffff4651f8e83981b59cafd118a319653f97ba7a95"
+    },
+    {
+      "id": "audio.sy.sfx.wraith_bolt",
+      "kind": "audio",
+      "path": "audio/sy-sfx-wraith_bolt.m4a",
+      "title": "audio.sy.sfx.wraith_bolt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "9136746bf9ff19c37996d76ace1bd6de9716d0891e4f390b6c475abc6f599a72"
+    },
+    {
+      "id": "audio.sy.sfx.wraith_mend",
+      "kind": "audio",
+      "path": "audio/sy-sfx-wraith_mend.m4a",
+      "title": "audio.sy.sfx.wraith_mend",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "9fdf8fb9a36447d840e323159fd3d64a9447345f3045a9a3325b6a3edddf8320"
+    },
+    {
+      "id": "icons.sy.intent.channel",
+      "kind": "icons",
+      "path": "icons/sy-intent-channel.svg",
+      "title": "icons.sy.intent.channel",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "3e93d3de5e06cf6a102cd9ef55222ce956968094eac2650718f0c30e48708a41"
+    },
+    {
+      "id": "icons.sy.intent.control",
+      "kind": "icons",
+      "path": "icons/sy-intent-control.svg",
+      "title": "icons.sy.intent.control",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "17a8a1899497aab9ee2557275d0bb38fc021162c33fc07a84ff62133f6053963"
+    },
+    {
+      "id": "icons.sy.intent.heal",
+      "kind": "icons",
+      "path": "icons/sy-intent-heal.svg",
+      "title": "icons.sy.intent.heal",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "1e390f3fdad2414442b33fcdb6c6e34238be558ab195399040c9eda2ba89014b"
+    },
+    {
+      "id": "icons.sy.skill.bell_chime",
+      "kind": "icons",
+      "path": "icons/sy-skill-bell_chime.svg",
+      "title": "icons.sy.skill.bell_chime",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "f9af4eb78ae16170c9d282381403de1b7cd9058137922d66810a351f63d6569d"
+    },
+    {
+      "id": "icons.sy.skill.call_wraith",
+      "kind": "icons",
+      "path": "icons/sy-skill-call_wraith.svg",
+      "title": "icons.sy.skill.call_wraith",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "aaa49a735b65152b2ad433f67381af077994cc5e57b3cfdb71ed98afbbd78c46"
+    },
+    {
+      "id": "icons.sy.skill.earthbreaker",
+      "kind": "icons",
+      "path": "icons/sy-skill-earthbreaker.svg",
+      "title": "icons.sy.skill.earthbreaker",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "7affed97197341df864bcb067ae8d0325dc6427be8678bfa2a9e07f4f9708e0e"
+    },
+    {
+      "id": "icons.sy.skill.eclipse_hunt",
+      "kind": "icons",
+      "path": "icons/sy-skill-eclipse_hunt.svg",
+      "title": "icons.sy.skill.eclipse_hunt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "de305df6713a9c95fb41da759bcf3b429766480de3be21864a5ca8ae29a47e55"
+    },
+    {
+      "id": "icons.sy.skill.fire_bolt",
+      "kind": "icons",
+      "path": "icons/sy-skill-fire_bolt.svg",
+      "title": "icons.sy.skill.fire_bolt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "ccd274a5cb5a5c5ef38ac0bd9f03e49d61c10dfe32e995619d781f1972577b6d"
+    },
+    {
+      "id": "icons.sy.skill.fireball",
+      "kind": "icons",
+      "path": "icons/sy-skill-fireball.svg",
+      "title": "icons.sy.skill.fireball",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "98eb44ca86962f804849e7a248127d43596f01f31c2980d735e1cf208da689fe"
+    },
+    {
+      "id": "icons.sy.skill.flame_burst",
+      "kind": "icons",
+      "path": "icons/sy-skill-flame_burst.svg",
+      "title": "icons.sy.skill.flame_burst",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "7c06e95ae8a763fb624fef2d15a6a599704e7e6ac7df2fd0534234c9a5015c68"
+    },
+    {
+      "id": "icons.sy.skill.frost_arrow",
+      "kind": "icons",
+      "path": "icons/sy-skill-frost_arrow.svg",
+      "title": "icons.sy.skill.frost_arrow",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "0538d7adcac1ef529c4ae7a15057f3f916dd597b29f605e1318bfef2c3c0cef6"
+    },
+    {
+      "id": "icons.sy.skill.frost_prison",
+      "kind": "icons",
+      "path": "icons/sy-skill-frost_prison.svg",
+      "title": "icons.sy.skill.frost_prison",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "2dd3629919dd8efbb24e48d53c7958e49709f0c8004f8c4f3d238293e766a51c"
+    },
+    {
+      "id": "icons.sy.skill.group_heal",
+      "kind": "icons",
+      "path": "icons/sy-skill-group_heal.svg",
+      "title": "icons.sy.skill.group_heal",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "5b23e334d52b736a77b5974a65ed60a6003962fdf338618ec649c238b3db9541"
+    },
+    {
+      "id": "icons.sy.skill.guard_roar",
+      "kind": "icons",
+      "path": "icons/sy-skill-guard_roar.svg",
+      "title": "icons.sy.skill.guard_roar",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "283d338790ea2f1fbbf2e8e8c5f057d7f69d76e9ccbcbaf3cf003fe1e7c0ddbe"
+    },
+    {
+      "id": "icons.sy.skill.hammer_smash",
+      "kind": "icons",
+      "path": "icons/sy-skill-hammer_smash.svg",
+      "title": "icons.sy.skill.hammer_smash",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "f782035788cc9a6e7015c0c61ad29cf36647b4d5aae08c60f76ca24baabdf262"
+    },
+    {
+      "id": "icons.sy.skill.heal",
+      "kind": "icons",
+      "path": "icons/sy-skill-heal.svg",
+      "title": "icons.sy.skill.heal",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "7966c8e19802b1043332fb7a941f6129d7f8f106e64209e8a0167fe619a1c656"
+    },
+    {
+      "id": "icons.sy.skill.hex_bolt",
+      "kind": "icons",
+      "path": "icons/sy-skill-hex_bolt.svg",
+      "title": "icons.sy.skill.hex_bolt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "b4c30aa4f30755653d0ab587d5110cdf3dc52192d36846099bc597b25b3f7d66"
+    },
+    {
+      "id": "icons.sy.skill.holy_light",
+      "kind": "icons",
+      "path": "icons/sy-skill-holy_light.svg",
+      "title": "icons.sy.skill.holy_light",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "803f5049b5fbcb2de0de4a9c3b12fd9140fdabe5efe735b0739da69cf92e8125"
+    },
+    {
+      "id": "icons.sy.skill.multi_shot",
+      "kind": "icons",
+      "path": "icons/sy-skill-multi_shot.svg",
+      "title": "icons.sy.skill.multi_shot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "d8d2a3166f901eacc8ff117139a471c774d695844777f853e968031e9ee86824"
+    },
+    {
+      "id": "icons.sy.skill.piercing_arrow",
+      "kind": "icons",
+      "path": "icons/sy-skill-piercing_arrow.svg",
+      "title": "icons.sy.skill.piercing_arrow",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "de305df6713a9c95fb41da759bcf3b429766480de3be21864a5ca8ae29a47e55"
+    },
+    {
+      "id": "icons.sy.skill.plague_field",
+      "kind": "icons",
+      "path": "icons/sy-skill-plague_field.svg",
+      "title": "icons.sy.skill.plague_field",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "4b0469c47ff943e9374d13d1166dc715203492e0300e9f4e076bf885c313edc2"
+    },
+    {
+      "id": "icons.sy.skill.purifying_spring",
+      "kind": "icons",
+      "path": "icons/sy-skill-purifying_spring.svg",
+      "title": "icons.sy.skill.purifying_spring",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "5b23e334d52b736a77b5974a65ed60a6003962fdf338618ec649c238b3db9541"
+    },
+    {
+      "id": "icons.sy.skill.quick_shot",
+      "kind": "icons",
+      "path": "icons/sy-skill-quick_shot.svg",
+      "title": "icons.sy.skill.quick_shot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "df423ea88bc66784723716978fbba5b214c019e25304084d80acfa1a96aa56df"
+    },
+    {
+      "id": "icons.sy.skill.resonant_note",
+      "kind": "icons",
+      "path": "icons/sy-skill-resonant_note.svg",
+      "title": "icons.sy.skill.resonant_note",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "65fefc8acf8d5150ec9b0e1efbc0ccffb8ff4ce1dbdbf2bd205c47ba00d9050c"
+    },
+    {
+      "id": "icons.sy.skill.sanctuary",
+      "kind": "icons",
+      "path": "icons/sy-skill-sanctuary.svg",
+      "title": "icons.sy.skill.sanctuary",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "591d9876c565e592bc488fae48f84c7bad44d086e11145f081d8dd70595f0595"
+    },
+    {
+      "id": "icons.sy.skill.shadow_shot",
+      "kind": "icons",
+      "path": "icons/sy-skill-shadow_shot.svg",
+      "title": "icons.sy.skill.shadow_shot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "df423ea88bc66784723716978fbba5b214c019e25304084d80acfa1a96aa56df"
+    },
+    {
+      "id": "icons.sy.skill.shield_bash",
+      "kind": "icons",
+      "path": "icons/sy-skill-shield_bash.svg",
+      "title": "icons.sy.skill.shield_bash",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "4317635dc85d99c1f4f3fae04ecde8a6fb05330fd7540cab8ee5d603580e9df4"
+    },
+    {
+      "id": "icons.sy.skill.shield_wall",
+      "kind": "icons",
+      "path": "icons/sy-skill-shield_wall.svg",
+      "title": "icons.sy.skill.shield_wall",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "eeede34549c43fe8967a763e6a5908667c59bc9efaded62f6ad9e39dd721dce7"
+    },
+    {
+      "id": "icons.sy.skill.snow_veil",
+      "kind": "icons",
+      "path": "icons/sy-skill-snow_veil.svg",
+      "title": "icons.sy.skill.snow_veil",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "61f415c9fbfb6bfd5090788c6dce46468807562fe11468762a3a8f9da422ed23"
+    },
+    {
+      "id": "icons.sy.skill.soul_link",
+      "kind": "icons",
+      "path": "icons/sy-skill-soul_link.svg",
+      "title": "icons.sy.skill.soul_link",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "fd963d892f158056407539993610dd414b17c7a98bd9d1835fe3f869a2c3ff0f"
+    },
+    {
+      "id": "icons.sy.skill.soul_rot",
+      "kind": "icons",
+      "path": "icons/sy-skill-soul_rot.svg",
+      "title": "icons.sy.skill.soul_rot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "d6e76faccc9ef18653d965c80200cff6e00bdac768b376e4b61325c12e2de0fc"
+    },
+    {
+      "id": "icons.sy.skill.spirit_bolt",
+      "kind": "icons",
+      "path": "icons/sy-skill-spirit_bolt.svg",
+      "title": "icons.sy.skill.spirit_bolt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "3dd71fbad1b8aff6b9714191fb8fc65a8640c9cce397a58bc5f523ef8f5877fb"
+    },
+    {
+      "id": "icons.sy.skill.taunt",
+      "kind": "icons",
+      "path": "icons/sy-skill-taunt.svg",
+      "title": "icons.sy.skill.taunt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "283d338790ea2f1fbbf2e8e8c5f057d7f69d76e9ccbcbaf3cf003fe1e7c0ddbe"
+    },
+    {
+      "id": "icons.sy.skill.triple_claw_shot",
+      "kind": "icons",
+      "path": "icons/sy-skill-triple_claw_shot.svg",
+      "title": "icons.sy.skill.triple_claw_shot",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "d8d2a3166f901eacc8ff117139a471c774d695844777f853e968031e9ee86824"
+    },
+    {
+      "id": "icons.sy.skill.vigil_lantern",
+      "kind": "icons",
+      "path": "icons/sy-skill-vigil_lantern.svg",
+      "title": "icons.sy.skill.vigil_lantern",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "a2986586eaa89f209be1f97bf5add8d3edac4c5dcf33b69d37c6c0faff803a01"
+    },
+    {
+      "id": "icons.sy.skill.war_chant",
+      "kind": "icons",
+      "path": "icons/sy-skill-war_chant.svg",
+      "title": "icons.sy.skill.war_chant",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "8c797c6b3e8845a8d9af4a7684a3a078f093ddff97718a30be29567d174c463e"
+    },
+    {
+      "id": "icons.sy.skill.wraith_bolt",
+      "kind": "icons",
+      "path": "icons/sy-skill-wraith_bolt.svg",
+      "title": "icons.sy.skill.wraith_bolt",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "344f0805c5e8c1866e27f8d89afb06f6a70ff9c702c408ff9b8ab264992ce664"
+    },
+    {
+      "id": "icons.sy.skill.wraith_mend",
+      "kind": "icons",
+      "path": "icons/sy-skill-wraith_mend.svg",
+      "title": "icons.sy.skill.wraith_mend",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "1258a658c9f350876aff20c25e08955fb80cef924e0c22bd7a188238fbdd8323"
+    },
+    {
+      "id": "icons.sy.status.armor_break",
+      "kind": "icons",
+      "path": "icons/sy-status-armor_break.svg",
+      "title": "icons.sy.status.armor_break",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "f5b0fd61e1f641bd65949599274ab4091c364dc0c0b1b0e2a632847b86d7b943"
+    },
+    {
+      "id": "icons.sy.status.atk_down",
+      "kind": "icons",
+      "path": "icons/sy-status-atk_down.svg",
+      "title": "icons.sy.status.atk_down",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "909554b4ce8d6bee5081c52f50e146696551d7ada1493ec3b4815ba606892e3b"
+    },
+    {
+      "id": "icons.sy.status.bleed",
+      "kind": "icons",
+      "path": "icons/sy-status-bleed.svg",
+      "title": "icons.sy.status.bleed",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "0b6ef3986ae44ab5fe1a9e9c8be3660cce02e4d00a85a7e5a5dab1acdef46224"
+    },
+    {
+      "id": "icons.sy.status.burn",
+      "kind": "icons",
+      "path": "icons/sy-status-burn.svg",
+      "title": "icons.sy.status.burn",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "85aba778183d58e7cd476332dc4d40a2fcaa53be7a39fb4f58e6153f6af92d3e"
+    },
+    {
+      "id": "icons.sy.status.dark_mark",
+      "kind": "icons",
+      "path": "icons/sy-status-dark_mark.svg",
+      "title": "icons.sy.status.dark_mark",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "8158ff888331b42d9704e7edbc905238ef389c4ee9136a27e1567c66be87fe09"
+    },
+    {
+      "id": "icons.sy.status.doom_mark",
+      "kind": "icons",
+      "path": "icons/sy-status-doom_mark.svg",
+      "title": "icons.sy.status.doom_mark",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "2c1c9a9e266207e1196f7c3060478c6682f95f42eff533aa5126a0e42657db91"
+    },
+    {
+      "id": "icons.sy.status.dread",
+      "kind": "icons",
+      "path": "icons/sy-status-dread.svg",
+      "title": "icons.sy.status.dread",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "82b94cc75609afe7f51af60bb37e8a431e661ee4ddfa351c3d9b460b881f74ed"
+    },
+    {
+      "id": "icons.sy.status.freeze",
+      "kind": "icons",
+      "path": "icons/sy-status-freeze.svg",
+      "title": "icons.sy.status.freeze",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "9a7a941fabd2db004aaea31e4fd16b3decd7d7e04f358601d28553992ae94610"
+    },
+    {
+      "id": "icons.sy.status.frost_mark",
+      "kind": "icons",
+      "path": "icons/sy-status-frost_mark.svg",
+      "title": "icons.sy.status.frost_mark",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "f644c89b5f88470d1f1642939575be756f6875779602b6cb5915822c54b93f0a"
+    },
+    {
+      "id": "icons.sy.status.hex",
+      "kind": "icons",
+      "path": "icons/sy-status-hex.svg",
+      "title": "icons.sy.status.hex",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "6f9bbf4d4595a6269d9e13488b13d91f1ee60e75048cc90b4ec4adafcc0ff6bf"
+    },
+    {
+      "id": "icons.sy.status.holy_flame",
+      "kind": "icons",
+      "path": "icons/sy-status-holy_flame.svg",
+      "title": "icons.sy.status.holy_flame",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "dd4bcc480921131fb65e50d09d22486e821a3a929f18624f595ab1e858a903e1"
+    },
+    {
+      "id": "icons.sy.status.light_mark",
+      "kind": "icons",
+      "path": "icons/sy-status-light_mark.svg",
+      "title": "icons.sy.status.light_mark",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "9e1bfedd437bed5ee562c5a1935de6409bbf1339e7ef53a5d25ef11addd0baf5"
+    },
+    {
+      "id": "icons.sy.status.plume",
+      "kind": "icons",
+      "path": "icons/sy-status-plume.svg",
+      "title": "icons.sy.status.plume",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "4b30821613d4eba98eb228f703de403a5211b4470f80d116ecda0a8d86b4f93a"
+    },
+    {
+      "id": "icons.sy.status.poison",
+      "kind": "icons",
+      "path": "icons/sy-status-poison.svg",
+      "title": "icons.sy.status.poison",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "b836f52e4bd3800497548c8b1e9040aa394777b52c2501c9512671009a3e1951"
+    },
+    {
+      "id": "icons.sy.status.silence",
+      "kind": "icons",
+      "path": "icons/sy-status-silence.svg",
+      "title": "icons.sy.status.silence",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "a2e90a8010014d470e152a8e0b40ac255d51c01a8c2b3c146c28aedf1da41aaf"
+    },
+    {
+      "id": "icons.sy.status.slow",
+      "kind": "icons",
+      "path": "icons/sy-status-slow.svg",
+      "title": "icons.sy.status.slow",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "afe29dfc631e34c92ad344bd941eb02579349fedecf591ff104d82926e1b52c5"
+    },
+    {
+      "id": "icons.sy.status.stun",
+      "kind": "icons",
+      "path": "icons/sy-status-stun.svg",
+      "title": "icons.sy.status.stun",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "f0fa950799948e27955157a01d7b452506f22d3cf1676dad4b07b1e0934f771b"
+    },
+    {
+      "id": "icons.sy.status.vulnerable",
+      "kind": "icons",
+      "path": "icons/sy-status-vulnerable.svg",
+      "title": "icons.sy.status.vulnerable",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "01dc371a6d8b9883d316e82a3a17293beebf6f871c70c0540edf9d5c25a8db77"
+    },
+    {
+      "id": "icons.sy.ui.ad",
+      "kind": "icons",
+      "path": "icons/sy-ui-ad.svg",
+      "title": "icons.sy.ui.ad",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "97cae6d47e9798fee5b5d1d866bcd2e1743724ee6a6dd2d20dfd41b5a756d7cc"
+    },
+    {
+      "id": "icons.sy.ui.ash",
+      "kind": "icons",
+      "path": "icons/sy-ui-ash.svg",
+      "title": "icons.sy.ui.ash",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "611c15d885675c8e3ca9d54274eb2dc47add261a01e20fad27b2d914c4d2343b"
+    },
+    {
+      "id": "icons.sy.ui.atk",
+      "kind": "icons",
+      "path": "icons/sy-ui-atk.svg",
+      "title": "icons.sy.ui.atk",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "34286a060432521503714e9b2e44ada35abfb8efc4327c3580f32720abeabd9c"
+    },
+    {
+      "id": "icons.sy.ui.bag",
+      "kind": "icons",
+      "path": "icons/sy-ui-bag.svg",
+      "title": "icons.sy.ui.bag",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "b577f4710ae62908d87796ce5e00daadfb67958ed39deb3df346d7f5a3e1792e"
+    },
+    {
+      "id": "icons.sy.ui.camp",
+      "kind": "icons",
+      "path": "icons/sy-ui-camp.svg",
+      "title": "icons.sy.ui.camp",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "32f8a806724bc96c11ced95bb07b2c929dcbf78a5774df3e263cb5aab79a4433"
+    },
+    {
+      "id": "icons.sy.ui.codex",
+      "kind": "icons",
+      "path": "icons/sy-ui-codex.svg",
+      "title": "icons.sy.ui.codex",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "55fdaae8a8ef979c8c38e099466eea9909414d8dc8ab49219dfa8267167ed7f1"
+    },
+    {
+      "id": "icons.sy.ui.codex_mark_100",
+      "kind": "icons",
+      "path": "icons/sy-ui-codex_mark_100.svg",
+      "title": "icons.sy.ui.codex_mark_100",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "783b140b41e80fc523fc4b0183d6a06ebe5c94a367b0456e75ea145b5392014c"
+    },
+    {
+      "id": "icons.sy.ui.codex_mark_25",
+      "kind": "icons",
+      "path": "icons/sy-ui-codex_mark_25.svg",
+      "title": "icons.sy.ui.codex_mark_25",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "306222f8a4c4752eab9b40bfe8205806ab4aa6b92b9316976b66238fc98d52df"
+    },
+    {
+      "id": "icons.sy.ui.codex_mark_50",
+      "kind": "icons",
+      "path": "icons/sy-ui-codex_mark_50.svg",
+      "title": "icons.sy.ui.codex_mark_50",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "bcf2ece25dbc72dc127085222bde786e40683208eaeacf21faef11790bf1ac9b"
+    },
+    {
+      "id": "icons.sy.ui.codex_mark_75",
+      "kind": "icons",
+      "path": "icons/sy-ui-codex_mark_75.svg",
+      "title": "icons.sy.ui.codex_mark_75",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "e397a4aac532dbdff56441a4976566f2ed7b61d59449c85d811eaee4ff1c1b7a"
+    },
+    {
+      "id": "icons.sy.ui.codex_progress_fill",
+      "kind": "icons",
+      "path": "icons/sy-ui-codex_progress_fill.svg",
+      "title": "icons.sy.ui.codex_progress_fill",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "acf4e71500df06dbfc30aaba02b56a23e8d24b6de0a9b5f0e32f64f1f344cc12"
+    },
+    {
+      "id": "icons.sy.ui.codex_progress_frame",
+      "kind": "icons",
+      "path": "icons/sy-ui-codex_progress_frame.svg",
+      "title": "icons.sy.ui.codex_progress_frame",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "c0f5df119b719d8d473f9cc1dafd648d3c5e750ab9ed0e99c50ed6c6c26ff9f3"
+    },
+    {
+      "id": "icons.sy.ui.def",
+      "kind": "icons",
+      "path": "icons/sy-ui-def.svg",
+      "title": "icons.sy.ui.def",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "d94defe3dbe42a89b9a28f99b4fa88f8a554353123cd017cf72644bced85fed9"
+    },
+    {
+      "id": "icons.sy.ui.exchange",
+      "kind": "icons",
+      "path": "icons/sy-ui-exchange.svg",
+      "title": "icons.sy.ui.exchange",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "2c37b856cd6fa480391e82c53742c2b9689fe374d5b06ab8904cb04e60b5ca5f"
+    },
+    {
+      "id": "icons.sy.ui.floor",
+      "kind": "icons",
+      "path": "icons/sy-ui-floor.svg",
+      "title": "icons.sy.ui.floor",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "f16176996137e18678249fd00d034a24006ee6159b29c27fe0dff1786fcc0045"
+    },
+    {
+      "id": "icons.sy.ui.hall",
+      "kind": "icons",
+      "path": "icons/sy-ui-hall.svg",
+      "title": "icons.sy.ui.hall",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "70cd6e8e7ba85fb36a001c967b9233828a8db197a76e0e26453b6e94f31fc614"
+    },
+    {
+      "id": "icons.sy.ui.hp",
+      "kind": "icons",
+      "path": "icons/sy-ui-hp.svg",
+      "title": "icons.sy.ui.hp",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "deb1ac0cd398a3341d1d3aff6b1a4d91ed759c648fccf81ce5eb5a11629d13fd"
+    },
+    {
+      "id": "icons.sy.ui.party",
+      "kind": "icons",
+      "path": "icons/sy-ui-party.svg",
+      "title": "icons.sy.ui.party",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "0e11171ee5d92913a6fc4f6cf9f9ded23ac54abf6b3d137b68a88f9cfdc94975"
+    },
+    {
+      "id": "icons.sy.ui.rune_camp",
+      "kind": "icons",
+      "path": "icons/sy-ui-rune_camp.svg",
+      "title": "icons.sy.ui.rune_camp",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "927ef9dfe7f56d2998489e44955224d9fedc4771dddd87585e2ebcdfe793b063"
+    },
+    {
+      "id": "icons.sy.ui.rune_codex",
+      "kind": "icons",
+      "path": "icons/sy-ui-rune_codex.svg",
+      "title": "icons.sy.ui.rune_codex",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "5609c15fb5171e8229c77662c48f8f2fc292e8b31243971a70215c0ef03fedc3"
+    },
+    {
+      "id": "icons.sy.ui.rune_gacha",
+      "kind": "icons",
+      "path": "icons/sy-ui-rune_gacha.svg",
+      "title": "icons.sy.ui.rune_gacha",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "9b8adeb3517051b5e2e7932bbd08fefe0743c4ae6a8c47c0963f3797bc00ecab"
+    },
+    {
+      "id": "icons.sy.ui.rune_hall",
+      "kind": "icons",
+      "path": "icons/sy-ui-rune_hall.svg",
+      "title": "icons.sy.ui.rune_hall",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "7c76a7ce1af6d436b61601d85f98fce31ec33ddfd20427bc56651a16e61be66b"
+    },
+    {
+      "id": "icons.sy.ui.rune_seal",
+      "kind": "icons",
+      "path": "icons/sy-ui-rune_seal.svg",
+      "title": "icons.sy.ui.rune_seal",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "a91782db7ee862b674bd5cfb3e7d0d28acff015c581a5a033075eef2dc670891"
+    },
+    {
+      "id": "icons.sy.ui.rune_soul",
+      "kind": "icons",
+      "path": "icons/sy-ui-rune_soul.svg",
+      "title": "icons.sy.ui.rune_soul",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "6b18bf8a2277e32e3a0ccf40d3a5e911004437a3bd732f4620896140a6254712"
+    },
+    {
+      "id": "icons.sy.ui.rune_spirit",
+      "kind": "icons",
+      "path": "icons/sy-ui-rune_spirit.svg",
+      "title": "icons.sy.ui.rune_spirit",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "291be852819cc7e6696e36d26adde08baba3ce0bdf229b5d5a35373ae8990ac4"
+    },
+    {
+      "id": "icons.sy.ui.settings",
+      "kind": "icons",
+      "path": "icons/sy-ui-settings.svg",
+      "title": "icons.sy.ui.settings",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "04c3bedb49a1c3baa9206cf415b41cc3c3737978ea54ae5e2f19bb29e698810c"
+    },
+    {
+      "id": "icons.sy.ui.soul",
+      "kind": "icons",
+      "path": "icons/sy-ui-soul.svg",
+      "title": "icons.sy.ui.soul",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "6c3b1ed2df4cc2ef1dfa515211efd0517e721ea1774ac44427d6e02dd265e779"
+    },
+    {
+      "id": "icons.sy.ui.spirit",
+      "kind": "icons",
+      "path": "icons/sy-ui-spirit.svg",
+      "title": "icons.sy.ui.spirit",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "2781d7ef930a7716356f3cbb134efdd2ae7ccaec7056da644904b93c281046c0"
+    },
+    {
+      "id": "icons.sy.ui.stigma",
+      "kind": "icons",
+      "path": "icons/sy-ui-stigma.svg",
+      "title": "icons.sy.ui.stigma",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "9ea8ef07db9a17468f43328b7bb0004fb05deea3eafbe98a5e653b77007fa891"
+    },
+    {
+      "id": "icons.sy.ui.stun",
+      "kind": "icons",
+      "path": "icons/sy-ui-stun.svg",
+      "title": "icons.sy.ui.stun",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "d695f3b5897a75e423993ff9bccf6cec43d374a53c57a098c5b273de9f41e8d3"
+    },
+    {
+      "id": "icons.sy.ui.ticket",
+      "kind": "icons",
+      "path": "icons/sy-ui-ticket.svg",
+      "title": "icons.sy.ui.ticket",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "svg",
+        "procedural"
+      ],
+      "sha256": "96e02ed9b1dc12d62c0fa1ad25525bc1541deb339bec8b5f9532aa019ac18994"
+    },
+    {
+      "id": "ui.sy.scene.map_blight_floor",
+      "kind": "ui",
+      "path": "ui/sy-scene-map_blight_floor.webp",
+      "title": "ui.sy.scene.map_blight_floor",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "dungeon",
+        "tile"
+      ],
+      "sha256": "1cb4b035854755fbe8238fb940561d897f39d092532073b31f04a1e250f13935"
+    },
+    {
+      "id": "ui.sy.scene.map_blight_wall",
+      "kind": "ui",
+      "path": "ui/sy-scene-map_blight_wall.webp",
+      "title": "ui.sy.scene.map_blight_wall",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "dungeon",
+        "tile"
+      ],
+      "sha256": "1c9be57bd3c72e315ad498caa9aa026260437e867581849ea6d82167e8c264e9"
+    },
+    {
+      "id": "ui.sy.scene.map_ember_floor",
+      "kind": "ui",
+      "path": "ui/sy-scene-map_ember_floor.webp",
+      "title": "ui.sy.scene.map_ember_floor",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "dungeon",
+        "tile"
+      ],
+      "sha256": "503e799daebc91591722f5a993d1b9553c950815e613725695b1f5e69fe05502"
+    },
+    {
+      "id": "ui.sy.scene.map_ember_wall",
+      "kind": "ui",
+      "path": "ui/sy-scene-map_ember_wall.webp",
+      "title": "ui.sy.scene.map_ember_wall",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "dungeon",
+        "tile"
+      ],
+      "sha256": "9915f540a882723d54dd7d0ca9458646d97f6bb4fc14aab71d8f7d13df9fc4e1"
+    },
+    {
+      "id": "ui.sy.scene.map_frost_floor",
+      "kind": "ui",
+      "path": "ui/sy-scene-map_frost_floor.webp",
+      "title": "ui.sy.scene.map_frost_floor",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "dungeon",
+        "tile"
+      ],
+      "sha256": "57f2d4f33fdfdd511c0f2d8fecdd38b9b24391377d6944238d0cfcabe17c821c"
+    },
+    {
+      "id": "ui.sy.scene.map_frost_wall",
+      "kind": "ui",
+      "path": "ui/sy-scene-map_frost_wall.webp",
+      "title": "ui.sy.scene.map_frost_wall",
+      "sourceGame": "shiyuanhuilang",
+      "license": "project-internal",
+      "tags": [
+        "dungeon",
+        "tile"
+      ],
+      "sha256": "19fa70046c821447f57be668bb826ddcda80a9122f98771e7e34162a68a61614"
+    },
+    {
+      "id": "icons.de.de-skill-sorceress-fireball",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-sorceress-fireball.webp",
+      "title": "技能·炎爆术",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "559100b6ed8144995d756e92d9016f28e07191e281d9e7b01c789511f318534c"
+    },
+    {
+      "id": "icons.de.de-skill-sorceress-frost-nova",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-sorceress-frost-nova.webp",
+      "title": "技能·霜环",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "24bc7850b60db021288ad72997648131d5ed655ff0130fe84c7ebd363120d052"
+    },
+    {
+      "id": "icons.de.de-skill-sorceress-chain-lightning",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-sorceress-chain-lightning.webp",
+      "title": "技能·雷链",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "d5f2ba692df5232c50b15396121ebf37717f17ad4ba173805f751b8d940075a9"
+    },
+    {
+      "id": "icons.de.de-skill-sorceress-teleport",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-sorceress-teleport.webp",
+      "title": "技能·闪现",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "f9b28780dd7132fb9090c0cdc1ab076f14f67e080aa2aba49fc16c3f237233d9"
+    },
+    {
+      "id": "icons.de.de-skill-paladin-holy-bolt",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-paladin-holy-bolt.webp",
+      "title": "技能·曜光矢",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "d613ed874f46b2a147fb03cb93f811fa6c3c1f5462542018fa682c255470d8c5"
+    },
+    {
+      "id": "icons.de.de-skill-paladin-aura",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-paladin-aura.webp",
+      "title": "技能·灵光切换",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "569ca59d077c6bf0194c8bbc0a481892ab08d8d7b8fdf67ba4dc8228ed34615a"
+    },
+    {
+      "id": "icons.de.de-skill-paladin-charge",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-paladin-charge.webp",
+      "title": "技能·破阵冲",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "311feaf0fc68cf3de65acb607b69861aa46e495f953ce05803f2eafcd40ac6f1"
+    },
+    {
+      "id": "icons.de.de-skill-paladin-holy-shield",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-paladin-holy-shield.webp",
+      "title": "技能·圣辉壁垒",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "c092781f4d5cc6628547d54b7ecb6f5d40507f3bfd95d3e4576d6e269d813cfb"
+    },
+    {
+      "id": "icons.de.de-skill-berserker-frenzy",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-berserker-frenzy.webp",
+      "title": "技能·血怒",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "65f2004cf3e44f45db51a6e2236271608c82a3ddaa03b35fddd9cb92276c18ec"
+    },
+    {
+      "id": "icons.de.de-skill-berserker-whirlwind",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-berserker-whirlwind.webp",
+      "title": "技能·回旋斩",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "fa620572638d23a0bf54f8901da80db1044974a4c6eb325da90033854bf9c1bb"
+    },
+    {
+      "id": "icons.de.de-skill-berserker-battle-cry",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-berserker-battle-cry.webp",
+      "title": "技能·威慑怒吼",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "444f2fd61bdbea19f93f135a59230a72cb60a3aa187e9c9b3600691981a3fd32"
+    },
+    {
+      "id": "icons.de.de-skill-berserker-bloodlust",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-berserker-bloodlust.webp",
+      "title": "技能·饮血",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "fa14a07ca7661527a7d122de9466b6d5c1cb09e2cc1791c56ff154396703cd28"
+    },
+    {
+      "id": "icons.de.de-skill-druid-summon-wolves",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-druid-summon-wolves.webp",
+      "title": "技能·唤灵狼群",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "3d1b75b9420ef5bba37c7cdd55bed15d5a53df3b15535f7bf3e122386cc0f16b"
+    },
+    {
+      "id": "icons.de.de-skill-druid-lava-burst",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-druid-lava-burst.webp",
+      "title": "技能·熔火喷发",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "f1724720f7fa7975bb25b4c059f0de7c2670b20190fd341c722ceee21667c15e"
+    },
+    {
+      "id": "icons.de.de-skill-druid-thorn-bind",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-druid-thorn-bind.webp",
+      "title": "技能·棘缚",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "d683c1b149bf9afbe81c51b7da835d76f5e560fe57319ea00991e711bce87085"
+    },
+    {
+      "id": "icons.de.de-skill-druid-oak-sage",
+      "kind": "icons",
+      "path": "icons/skill/de-skill-druid-oak-sage.webp",
+      "title": "技能·古木守望",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "skill"
+      ],
+      "sha256": "e4047c609b31391d54b2805a0655e212707e4e40cf1d64e053cc124d73db7913"
+    },
+    {
+      "id": "icons.de.de-frame-normal",
+      "kind": "icons",
+      "path": "icons/frame/de-frame-normal.webp",
+      "title": "品质框·普通",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "frame"
+      ],
+      "sha256": "daddba7e738d0f11e3a6ca06adbb09aa888cf468e395bf3563a2d3bc062626b7"
+    },
+    {
+      "id": "icons.de.de-frame-superior",
+      "kind": "icons",
+      "path": "icons/frame/de-frame-superior.webp",
+      "title": "品质框·优秀",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "frame"
+      ],
+      "sha256": "03983bb73ede0d84764d1e8b8a0a6f76ca2c716ca21a2e4a5c9e85e0918a69bc"
+    },
+    {
+      "id": "icons.de.de-frame-magic",
+      "kind": "icons",
+      "path": "icons/frame/de-frame-magic.webp",
+      "title": "品质框·魔法",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "frame"
+      ],
+      "sha256": "40392688173b9357f187f637184ea1e9c4354e7e7adb928dd065f86fade4ec63"
+    },
+    {
+      "id": "icons.de.de-frame-rare",
+      "kind": "icons",
+      "path": "icons/frame/de-frame-rare.webp",
+      "title": "品质框·稀有",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "frame"
+      ],
+      "sha256": "eaef0f02a13c823f7162301b204e3c542fb79a0e5df2352de94e3705c925ac11"
+    },
+    {
+      "id": "icons.de.de-frame-set",
+      "kind": "icons",
+      "path": "icons/frame/de-frame-set.webp",
+      "title": "品质框·套装",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "frame"
+      ],
+      "sha256": "3f46de5a77a47c8516c97c70c299c44d2cae43a1f14a8524d6aae4bbff347656"
+    },
+    {
+      "id": "icons.de.de-frame-legendary",
+      "kind": "icons",
+      "path": "icons/frame/de-frame-legendary.webp",
+      "title": "品质框·传说",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "frame"
+      ],
+      "sha256": "b9bba9f7915fb8d849be429d387449f153ae861af4d08b49c7fd4fb5cb99ba4a"
+    },
+    {
+      "id": "icons.de.de-rune-01-el",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-01-el.webp",
+      "title": "符文·烬纹",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "1c5134030c6e627690f6f2d1ab1c93f8f56640c399aaa7d28b4723fe4a0d9577"
+    },
+    {
+      "id": "icons.de.de-rune-02-eld",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-02-eld.webp",
+      "title": "符文·霜痕",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "7c889169ed9e239941d39e13bb1ce583cec235bb76bf3047eaa063899cfb0cec"
+    },
+    {
+      "id": "icons.de.de-rune-03-tir",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-03-tir.webp",
+      "title": "符文·星砂",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "caed1f114c7d489cd61609c177a17bba7292c8b179936735e58f60775ab0b372"
+    },
+    {
+      "id": "icons.de.de-rune-04-nef",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-04-nef.webp",
+      "title": "符文·幽砾",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "c378fa104c464518e81ce803d9011f51369485382aabdc41a2e9643c23ac7d04"
+    },
+    {
+      "id": "icons.de.de-rune-05-eth",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-05-eth.webp",
+      "title": "符文·风髓",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "086dd0fbd846fbb3c0531cd51fbe18bb8e78fb190b9eb212677b7342fe88a679"
+    },
+    {
+      "id": "icons.de.de-rune-06-ith",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-06-ith.webp",
+      "title": "符文·铁语",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "e5b1f738a5e5d92906d919856d9ba1f0edcce237293d30affdcfdc183f7b9537"
+    },
+    {
+      "id": "icons.de.de-rune-07-tal",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-07-tal.webp",
+      "title": "符文·毒枝",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "95bef38648dad3a62458dc4b7d03eb69b04ddfd68929c6afc28eb5233bb20fcb"
+    },
+    {
+      "id": "icons.de.de-rune-08-ral",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-08-ral.webp",
+      "title": "符文·火印",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "786ff6d8234ef52e9ae2d6ceaf3a98994ab1098ca0cf289f7e8ce2cc0a66f6d7"
+    },
+    {
+      "id": "icons.de.de-rune-09-ort",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-09-ort.webp",
+      "title": "符文·雷骨",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "55b0d91262c1a5c81c1dcd0441b267d252a82acb9203258ba22bb159430a7595"
+    },
+    {
+      "id": "icons.de.de-rune-10-thul",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-10-thul.webp",
+      "title": "符文·冰魄",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "539b87aabda6f4c28a321a1fd08e72bf8202b6af16c040f87be6eb68064ffa80"
+    },
+    {
+      "id": "icons.de.de-rune-11-amn",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-11-amn.webp",
+      "title": "符文·血契",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "bf2a2de3a3dc6da02bd9db80e129dbceda9ef86c40ea7fc88311f143b90a38ea"
+    },
+    {
+      "id": "icons.de.de-rune-12-sol",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-12-sol.webp",
+      "title": "符文·日曜",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "fc2168b3e5c1282dab27819eefeda2447a9b24d96824fef9f673dda405cc7268"
+    },
+    {
+      "id": "icons.de.de-rune-13-shael",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-13-shael.webp",
+      "title": "符文·疾影",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "b5699f5d8112d3c152e4fb80c958d06bad103fc41f779028a2d69cfe06fd8e78"
+    },
+    {
+      "id": "icons.de.de-rune-14-dol",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-14-dol.webp",
+      "title": "符文·苦痛",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "372f11838ad0a2e5164ad52fff4a4f4aba08b1686f06b7fe2a8198dbccc27832"
+    },
+    {
+      "id": "icons.de.de-rune-15-hel",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-15-hel.webp",
+      "title": "符文·暮色",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "d1a0813f037b691681773804c042af6ccd115832e9115c5ed17301f535599e29"
+    },
+    {
+      "id": "icons.de.de-rune-16-io",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-16-io.webp",
+      "title": "符文·生息",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "b50218cc81cbcec230f603b82fecfc0a84aed01f0750e676945f906ff256c2f6"
+    },
+    {
+      "id": "icons.de.de-rune-17-lum",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-17-lum.webp",
+      "title": "符文·月华",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "951e953b43d7644378bb3c997f2853c6b00c38cb1a3db68e4ab4afb777aef864"
+    },
+    {
+      "id": "icons.de.de-rune-18-ko",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-18-ko.webp",
+      "title": "符文·守御",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "b6292ec133a4785cd091c213bac660e5b738e6bcd77662efe54da89428ce126f"
+    },
+    {
+      "id": "icons.de.de-rune-19-fal",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-19-fal.webp",
+      "title": "符文·烈风",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "cbfff271718fd69ccf87f958d47c4f0abe5d52de7b49ce16ea6325fbaecc1091"
+    },
+    {
+      "id": "icons.de.de-rune-20-lem",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-20-lem.webp",
+      "title": "符文·金辉",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "50762586f0cdc110adeb9bbab864c45ffd8465aa32578bdc7e1a1ede37311c18"
+    },
+    {
+      "id": "icons.de.de-rune-21-pul",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-21-pul.webp",
+      "title": "符文·裂石",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "c62deedef82bd97fe0eddefec639c278d1f916ade6473ffcc25016f6e0bae55f"
+    },
+    {
+      "id": "icons.de.de-rune-22-um",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-22-um.webp",
+      "title": "符文·虹膜",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "3890151f08219946af97e7bf8a6f679a147a59f6d36107ba5f2d1a11d28c581c"
+    },
+    {
+      "id": "icons.de.de-rune-23-mal",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-23-mal.webp",
+      "title": "符文·锐意",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "5a331725e7a30d70efbd44553ce29413e8d54a685232bfa29e7e7feedf07f4e6"
+    },
+    {
+      "id": "icons.de.de-rune-24-ist",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-24-ist.webp",
+      "title": "符文·财源",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "1a10244e3edeccb64ecf431bb663efd79197d1b613950fdb6524ba1aa33ce2db"
+    },
+    {
+      "id": "icons.de.de-rune-25-gul",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-25-gul.webp",
+      "title": "符文·统御",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "03a0e0f6630951f988ec084d1d6b880c2493f87c7b300cd2324603ab785ec779"
+    },
+    {
+      "id": "icons.de.de-rune-26-vex",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-26-vex.webp",
+      "title": "符文·秘澜",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "27f1b4ca4ab546292ae8e87ffbd86385df83f18baa430a7e77cd81314228b7ba"
+    },
+    {
+      "id": "icons.de.de-rune-27-ohm",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-27-ohm.webp",
+      "title": "符文·磐力",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "ba9daf18c6ea9444592972099b4acc5af76b3964e8421d25da3718f75cb612fb"
+    },
+    {
+      "id": "icons.de.de-rune-28-lo",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-28-lo.webp",
+      "title": "符文·裁决",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "ddf3a33faefd771cc665f752b887684b5fbb393bec0570aedc241519e768cd09"
+    },
+    {
+      "id": "icons.de.de-rune-29-sur",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-29-sur.webp",
+      "title": "符文·潮汐",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "dde4173285f3afcb187079429311063d37cb50581c114a95deda12f660e85b05"
+    },
+    {
+      "id": "icons.de.de-rune-30-ber",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-30-ber.webp",
+      "title": "符文·铁壁",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "bf6a8d1b1f97cf0fe0c949d8e30a997b66e684187c2b9cac7c7a37357edbb356"
+    },
+    {
+      "id": "icons.de.de-rune-31-jah",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-31-jah.webp",
+      "title": "符文·疾行",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "c491fba26b6b93755d9a91d9e04a1d29f441fcb34d3f2c3acf45c6c5150c29e2"
+    },
+    {
+      "id": "icons.de.de-rune-32-cham",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-32-cham.webp",
+      "title": "符文·极寒",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "a32f04b3ddcda35019174d86e9f3abf84cbb75b66350b1548d44270d1cff60bb"
+    },
+    {
+      "id": "icons.de.de-rune-33-zod",
+      "kind": "icons",
+      "path": "icons/rune/de-rune-33-zod.webp",
+      "title": "符文·终焉",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "rune"
+      ],
+      "sha256": "08d19c8b08944cb7099933e070f091c001a44ba42d3a02d655ffcddb748927fa"
+    },
+    {
+      "id": "icons.de.de-gem-sapphire",
+      "kind": "icons",
+      "path": "icons/gem/de-gem-sapphire.webp",
+      "title": "宝石·蓝宝石",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "gem"
+      ],
+      "sha256": "1eaeeabf0d1f22cf06b076e8e338dc9d78362334478b67dd70c7303b9e221797"
+    },
+    {
+      "id": "icons.de.de-gem-emerald",
+      "kind": "icons",
+      "path": "icons/gem/de-gem-emerald.webp",
+      "title": "宝石·翡翠",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "gem"
+      ],
+      "sha256": "95f7ae04dc191c47a4495449d92e9a5154b3519eb07b85bfaae29f7a4fd42a7f"
+    },
+    {
+      "id": "icons.de.de-gem-diamond",
+      "kind": "icons",
+      "path": "icons/gem/de-gem-diamond.webp",
+      "title": "宝石·钻石",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "gem"
+      ],
+      "sha256": "ded93d09c4fc152102ccb2d448e9dc9c4c681af959aa80ed2366bf20b7425067"
+    },
+    {
+      "id": "icons.de.de-gem-skull",
+      "kind": "icons",
+      "path": "icons/gem/de-gem-skull.webp",
+      "title": "宝石·骷髅",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "gem"
+      ],
+      "sha256": "70c7ae1ffe6255c9356cc102b6305ba431acd7ea2fcb430554e20f91e9b52f1d"
+    },
+    {
+      "id": "icons.de.de-gem-ruby",
+      "kind": "icons",
+      "path": "icons/gem/de-gem-ruby.webp",
+      "title": "宝石·红宝石",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "gem"
+      ],
+      "sha256": "28f0729cbe3be64a7af476582f8e9bd3471b52a0d1e638e825aa6d0c5e2c717a"
+    },
+    {
+      "id": "icons.de.de-gem-topaz",
+      "kind": "icons",
+      "path": "icons/gem/de-gem-topaz.webp",
+      "title": "宝石·黄玉",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "gem"
+      ],
+      "sha256": "d2e43b324f3448bd593efc878f17a77a5d1ac7688dcf943182c13a32c278c0c5"
+    },
+    {
+      "id": "icons.de.de-item-weapon-staff",
+      "kind": "icons",
+      "path": "icons/item/de-item-weapon-staff.webp",
+      "title": "装备·法杖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "9f76fcc9f5431a9a8980d47991026cc0b61722ab53487624647488f182b03d42"
+    },
+    {
+      "id": "icons.de.de-item-weapon-sword",
+      "kind": "icons",
+      "path": "icons/item/de-item-weapon-sword.webp",
+      "title": "装备·长剑",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "d89b87d44c9475155dec6c4bc879b42e9fc9ae124c2712586dac93a787eaa5dc"
+    },
+    {
+      "id": "icons.de.de-item-weapon-axe",
+      "kind": "icons",
+      "path": "icons/item/de-item-weapon-axe.webp",
+      "title": "装备·战斧",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "9e78cff920d1d0b11406eeaea9f45bd41985f7e000a8604d15cc5ed284612af1"
+    },
+    {
+      "id": "icons.de.de-item-weapon-mace",
+      "kind": "icons",
+      "path": "icons/item/de-item-weapon-mace.webp",
+      "title": "装备·钉锤",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "81e7e32ee6b84a3f3a704c3386615add2eac72b7912ea2b0238427693fbb8c21"
+    },
+    {
+      "id": "icons.de.de-item-weapon-polearm",
+      "kind": "icons",
+      "path": "icons/item/de-item-weapon-polearm.webp",
+      "title": "装备·长柄",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "26f832f6d3df9d09fee454f00a471cadbc68f2420cf5e5ec345cde05f15d1269"
+    },
+    {
+      "id": "icons.de.de-item-armor",
+      "kind": "icons",
+      "path": "icons/item/de-item-armor.webp",
+      "title": "装备·护甲",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "dd58e383f2907187d3acba75e36396d8026d014b82e62cd09972a4fbe1f0ca2f"
+    },
+    {
+      "id": "icons.de.de-item-helm",
+      "kind": "icons",
+      "path": "icons/item/de-item-helm.webp",
+      "title": "装备·头盔",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "42ce0c38c89a24c6978ac67bdb6df6e7760e2202811fa27c449d86bfb4a084a6"
+    },
+    {
+      "id": "icons.de.de-item-gloves",
+      "kind": "icons",
+      "path": "icons/item/de-item-gloves.webp",
+      "title": "装备·手套",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "ec84b1419456bdb3a3e0f826a5292a84580dc07513eeb8b20ea10effac32e4e1"
+    },
+    {
+      "id": "icons.de.de-item-shield",
+      "kind": "icons",
+      "path": "icons/item/de-item-shield.webp",
+      "title": "装备·盾牌",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "8df626e38e125b76052f4e0888146265eb0a48554bce979a1e68985808a9a5f6"
+    },
+    {
+      "id": "icons.de.de-item-boots",
+      "kind": "icons",
+      "path": "icons/item/de-item-boots.webp",
+      "title": "装备·靴子",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "966716739d70bcfd9de9bc7c70b396c48b310e570d90df5d5edade8b1a3051d8"
+    },
+    {
+      "id": "icons.de.de-item-belt",
+      "kind": "icons",
+      "path": "icons/item/de-item-belt.webp",
+      "title": "装备·腰带",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "0870e286bb25bbc86d3cff3345cd26405f259eaa0cc26b405ed5b1b3ed649065"
+    },
+    {
+      "id": "icons.de.de-item-amulet",
+      "kind": "icons",
+      "path": "icons/item/de-item-amulet.webp",
+      "title": "装备·护符",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "3769f205ec7473c9b6f3925de921ebc77bb069ab9c55b65d2a72bd1a444bcec4"
+    },
+    {
+      "id": "icons.de.de-item-ring",
+      "kind": "icons",
+      "path": "icons/item/de-item-ring.webp",
+      "title": "装备·戒指",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "4b1d702288be389bba05d47b127ae89b720f72ab87b05da9e38439ef74e79971"
+    },
+    {
+      "id": "icons.de.de-affix-life",
+      "kind": "icons",
+      "path": "icons/affix/de-affix-life.webp",
+      "title": "属性·生命",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "affix"
+      ],
+      "sha256": "93aff5ce264f7eecbec7b4281db486b6a40a41c86767fce3f6d9625e720da2ae"
+    },
+    {
+      "id": "icons.de.de-affix-mana",
+      "kind": "icons",
+      "path": "icons/affix/de-affix-mana.webp",
+      "title": "属性·法力",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "affix"
+      ],
+      "sha256": "e732be1de75f642d10ba1e814b7290f6a4808c0648c02b88e1a34860b5bb21d7"
+    },
+    {
+      "id": "icons.de.de-affix-resistance",
+      "kind": "icons",
+      "path": "icons/affix/de-affix-resistance.webp",
+      "title": "属性·抗性",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "affix"
+      ],
+      "sha256": "fb55d7ad64ef2a99f99d45ac876367e21df11503e6b201a4692cb378ad44a00b"
+    },
+    {
+      "id": "icons.de.de-affix-speed",
+      "kind": "icons",
+      "path": "icons/affix/de-affix-speed.webp",
+      "title": "属性·速度",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "affix"
+      ],
+      "sha256": "05d98e5509e37dee8518b3d160f85265d51ae4a347e2457a57a9e4c138bbddc5"
+    },
+    {
+      "id": "icons.de.de-affix-magic-find",
+      "kind": "icons",
+      "path": "icons/affix/de-affix-magic-find.webp",
+      "title": "属性·寻宝",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "affix"
+      ],
+      "sha256": "c56559a354802f860e40e2e4f0e2879e78a3f51c84d235aa7e7bbc71355fb46c"
+    },
+    {
+      "id": "icons.de.de-affix-damage",
+      "kind": "icons",
+      "path": "icons/affix/de-affix-damage.webp",
+      "title": "属性·伤害",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "affix"
+      ],
+      "sha256": "378285c05c1179c016cf578b3dfff9d4fa6e3b086075707b9202ce1bb0e11791"
+    },
+    {
+      "id": "icons.de.de-affix-defense",
+      "kind": "icons",
+      "path": "icons/affix/de-affix-defense.webp",
+      "title": "属性·防御",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "affix"
+      ],
+      "sha256": "1a2daa17594169c1872db8fd3464fc2d15f17659f0ad3048ab7131de3eabe636"
+    },
+    {
+      "id": "icons.de.de-affix-crit",
+      "kind": "icons",
+      "path": "icons/affix/de-affix-crit.webp",
+      "title": "属性·暴击",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "affix"
+      ],
+      "sha256": "f07d85a830c78e9232448f76d78171f3db18c3689b2e977369d054dda962c215"
+    },
+    {
+      "id": "icons.de.de-item-ashen-grip",
+      "kind": "icons",
+      "path": "icons/item/de-item-ashen-grip.webp",
+      "title": "装备·烬握",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "f31c1731b64fd83a59c71021d93b72b5ba40fa934c629f4fe0187f20dd8c4d44"
+    },
+    {
+      "id": "icons.de.de-item-nightwalker",
+      "kind": "icons",
+      "path": "icons/item/de-item-nightwalker.webp",
+      "title": "装备·夜履",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "31554ddc715d941c77542078582f250edade8ed66654df3f0b830c5eeeca4cfe"
+    },
+    {
+      "id": "icons.de.de-item-bone-warden",
+      "kind": "icons",
+      "path": "icons/item/de-item-bone-warden.webp",
+      "title": "装备·骨门守望者",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "3765d78e4aa014e7004955ab632a0c068221b664a46037afb2af0d1a0c19a6e2"
+    },
+    {
+      "id": "icons.de.de-item-verdant-bough",
+      "kind": "icons",
+      "path": "icons/item/de-item-verdant-bough.webp",
+      "title": "装备·青枝",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "369410d57d4ba5a478666ba16dc9a80c610762cd5f488467813b6bb07d675bcd"
+    },
+    {
+      "id": "icons.de.de-item-ashbringer",
+      "kind": "icons",
+      "path": "icons/item/de-item-ashbringer.webp",
+      "title": "装备·烬誓",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "b5f53e28ac049818612423abed87234a7b86953092e18b059f49239f47bc0102"
+    },
+    {
+      "id": "icons.de.de-item-chaos-eye",
+      "kind": "icons",
+      "path": "icons/item/de-item-chaos-eye.webp",
+      "title": "装备·渊瞳",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "d2ef8f5dac52c1a4b1091972acff9048954e32dd9006752170356a75cb0312bf"
+    },
+    {
+      "id": "icons.de.de-item-oathkeeper",
+      "kind": "icons",
+      "path": "icons/item/de-item-oathkeeper.webp",
+      "title": "装备·誓壁",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "0f207f72975ac0458cf79539da058a8084de42f449f711ae9378b0bb5a665e6d"
+    },
+    {
+      "id": "icons.de.de-item-bloodroar",
+      "kind": "icons",
+      "path": "icons/item/de-item-bloodroar.webp",
+      "title": "装备·血啸",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "0806a923765110a3671b2215a3615e43a65802b8f684c4e05685a0a2a1c2df14"
+    },
+    {
+      "id": "icons.de.de-item-heartwood",
+      "kind": "icons",
+      "path": "icons/item/de-item-heartwood.webp",
+      "title": "装备·古木心核",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "7be0fd90ebfffabb25d7508b0cefa2550ac09ef5dff9b33701139cc942cc76ee"
+    },
+    {
+      "id": "icons.de.de-item-greed-ring",
+      "kind": "icons",
+      "path": "icons/item/de-item-greed-ring.webp",
+      "title": "装备·贪欲指环",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "item"
+      ],
+      "sha256": "2ebbb2d54c3ce44c277b8a5751f642e4eb055f5f12d3264d4e0f0abcc2bc5938"
+    },
+    {
+      "id": "icons.de.de-ui-panel-bg",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-panel-bg.webp",
+      "title": "界面·面板背景",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "f0f9f3213de9669d60361f41e8f85222a796e2042779060770c19ca976738a13"
+    },
+    {
+      "id": "icons.de.de-ui-button-primary",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-button-primary.webp",
+      "title": "界面·主按钮",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "a47ae15ee6240507a2f50cd6e32b23422c82360e6d1d8ea8dea34c06d95fde99"
+    },
+    {
+      "id": "icons.de.de-ui-button-secondary",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-button-secondary.webp",
+      "title": "界面·次按钮",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "8d3291282dbbd744a936d37c1462159d46c17aa01d2941abbf049ab95e990110"
+    },
+    {
+      "id": "icons.de.de-ui-tab-active",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-tab-active.webp",
+      "title": "界面·页签选中",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "cabf61af0124bcab837c49c3be825181c090e8d07869fe39f73c9fb1ed1a2afa"
+    },
+    {
+      "id": "icons.de.de-ui-tab-idle",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-tab-idle.webp",
+      "title": "界面·页签常态",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "7e9cfab7ed0c76255e12f427034948a1a68ab58cc1207df64c7863ea1023fa3d"
+    },
+    {
+      "id": "icons.de.de-ui-skill-slot",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-skill-slot.webp",
+      "title": "界面·技能槽",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "d76a891a48edd45b2b2c657421c01c8e46bc948b333930abd89a7d8556919fdc"
+    },
+    {
+      "id": "icons.de.de-ui-orb-life",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-orb-life.webp",
+      "title": "界面·生命球",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "ddec2928a0e93c3470714bfb1583270064430656a8353a876744f879d09cdb8f"
+    },
+    {
+      "id": "icons.de.de-ui-orb-mana",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-orb-mana.webp",
+      "title": "界面·法力球",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "71644425a9fdc0e0421dde6ac5dd36449c005f2fea0e2e01a80ae9dbbc6ccc71"
+    },
+    {
+      "id": "icons.de.de-ui-xp-bar",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-xp-bar.webp",
+      "title": "界面·经验条",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "21d03008004166ca84b57b9816627d6b7d006805b313a5f69c78eea1788cadaf"
+    },
+    {
+      "id": "icons.de.de-ui-currency-badge",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-currency-badge.webp",
+      "title": "界面·货币徽章",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "a137983b9b5d73edbca286c8c5c6ceae5a7b8ab725b9ad97717a458bd0896dd6"
+    },
+    {
+      "id": "icons.de.de-ui-section-header",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-section-header.webp",
+      "title": "界面·区块标题",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "5122d229bc89741b0ecfb7e261767fa4431c5e6ac9c3bbe7e0cadc5a39adb5a9"
+    },
+    {
+      "id": "icons.de.de-ui-inventory-cell",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-inventory-cell.webp",
+      "title": "界面·背包格",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "343fc076a46a30a6e2117dd724e77eb0338e4b09b05045bf5eed626b8d0b032c"
+    },
+    {
+      "id": "icons.de.de-ui-frame-sheet",
+      "kind": "icons",
+      "path": "icons/ui/de-ui-frame-sheet.webp",
+      "title": "界面·边框图集",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "ui"
+      ],
+      "sha256": "bde943039700bfb9f5c00cd1672470400009804fe11b3384cf9ad821eaa76ef8"
+    },
+    {
+      "id": "icons.de.de-atlas-gem-skull-atlas",
+      "kind": "icons",
+      "path": "icons/atlas/de-atlas-gem-skull-atlas.webp",
+      "title": "图集·宝石骷髅图集",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "atlas"
+      ],
+      "sha256": "b888499bbe45c38d89d1a0d232ab3610ffa835d8267288fb50e93820b8e1617a"
+    },
+    {
+      "id": "icons.de.de-atlas-berserker-skill-atlas",
+      "kind": "icons",
+      "path": "icons/atlas/de-atlas-berserker-skill-atlas.webp",
+      "title": "图集·狂战技能图集",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "atlas"
+      ],
+      "sha256": "c7283ea35da570cf8603a8c0bf58739cf80c3c34d6070c6809693712e8544137"
+    },
+    {
+      "id": "icons.de.de-atlas-spell-holy-skill-atlas",
+      "kind": "icons",
+      "path": "icons/atlas/de-atlas-spell-holy-skill-atlas.webp",
+      "title": "图集·法师圣骑技能图集",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "atlas"
+      ],
+      "sha256": "44b577a580c3f7baaf2ea2faedf2601c3d2d1e9a3a5def2ba69e6a99c42f442b"
+    },
+    {
+      "id": "terrain.de.de-terrain-dungeon-ground-01",
+      "kind": "terrain",
+      "path": "terrain/dungeon/de-terrain-dungeon-ground-01.webp",
+      "title": "地形·地牢地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "57771c79beb5810ed4a2d817a343baf6e4717601d7204f9b23f6ee64eb5b7291"
+    },
+    {
+      "id": "terrain.de.de-terrain-dungeon-ground-02",
+      "kind": "terrain",
+      "path": "terrain/dungeon/de-terrain-dungeon-ground-02.webp",
+      "title": "地形·地牢地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "abfd2f4d912a367b3c7dff55beccce25cd705aed1267c808d66cb8c74da98d1e"
+    },
+    {
+      "id": "terrain.de.de-terrain-dungeon-ground-03",
+      "kind": "terrain",
+      "path": "terrain/dungeon/de-terrain-dungeon-ground-03.webp",
+      "title": "地形·地牢地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "d5e946119d37f9693b1b8d7747b2193581599b9969f0e268a30861484eb15a36"
+    },
+    {
+      "id": "terrain.de.de-terrain-dungeon-ground-04",
+      "kind": "terrain",
+      "path": "terrain/dungeon/de-terrain-dungeon-ground-04.webp",
+      "title": "地形·地牢地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "e31bb0580c86c18afc358f584406218194c807c16e3a6ea0793626bf10c34a19"
+    },
+    {
+      "id": "terrain.de.de-terrain-dungeon-ground-05",
+      "kind": "terrain",
+      "path": "terrain/dungeon/de-terrain-dungeon-ground-05.webp",
+      "title": "地形·地牢地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f1f6d96d2e2d5f5086c3121ea55f499f0b35a938cd4f9c2b2d349457457d6fe7"
+    },
+    {
+      "id": "terrain.de.de-terrain-dungeon-ground-06",
+      "kind": "terrain",
+      "path": "terrain/dungeon/de-terrain-dungeon-ground-06.webp",
+      "title": "地形·地牢地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "020715047b4fb0c8b78090f62d0e9957b793614f11039699dd84c732b1384c79"
+    },
+    {
+      "id": "terrain.de.de-terrain-dungeon-wall-01",
+      "kind": "terrain",
+      "path": "terrain/dungeon/de-terrain-dungeon-wall-01.webp",
+      "title": "地形·地牢墙壁",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "1d6beb8312cac04a1b474508505db9ffeffdbea261188a2b9f296e98c3c4ef9d"
+    },
+    {
+      "id": "terrain.de.de-terrain-dungeon-wall-02",
+      "kind": "terrain",
+      "path": "terrain/dungeon/de-terrain-dungeon-wall-02.webp",
+      "title": "地形·地牢墙壁",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "e6cf39b779c8c62e54d6c401907674e46659d68742b2dae3eb22cddcbf52244f"
+    },
+    {
+      "id": "terrain.de.de-terrain-natural-ground-01",
+      "kind": "terrain",
+      "path": "terrain/natural/de-terrain-natural-ground-01.webp",
+      "title": "地形·自然地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "c36506d8bedc03d5c34ba02671190fcd88dd5bfc344b8dcbf24bf8b0d275e7f4"
+    },
+    {
+      "id": "terrain.de.de-terrain-natural-ground-02",
+      "kind": "terrain",
+      "path": "terrain/natural/de-terrain-natural-ground-02.webp",
+      "title": "地形·自然地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "5ef9253a697f565c054ceee491f515113d54acb9c36aa8898d6f1b081cef876e"
+    },
+    {
+      "id": "terrain.de.de-terrain-natural-ground-03",
+      "kind": "terrain",
+      "path": "terrain/natural/de-terrain-natural-ground-03.webp",
+      "title": "地形·自然地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "7f8a65a927cd183ed461f431699e959055be80c0f24a1dcedeb463cfd03aa5a6"
+    },
+    {
+      "id": "terrain.de.de-terrain-natural-ground-04",
+      "kind": "terrain",
+      "path": "terrain/natural/de-terrain-natural-ground-04.webp",
+      "title": "地形·自然地面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "01b2c35ad5e80d1718a112171c10ad4b4682fb8ae4d2095eff6214da47cf3d5c"
+    },
+    {
+      "id": "terrain.de.de-terrain-natural-water-01",
+      "kind": "terrain",
+      "path": "terrain/natural/de-terrain-natural-water-01.webp",
+      "title": "地形·自然水面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "a984e9b4fcab5b695f09a9bc070f885f51b0ce3667ff08094a5a2359aed832e3"
+    },
+    {
+      "id": "terrain.de.de-terrain-natural-water-02",
+      "kind": "terrain",
+      "path": "terrain/natural/de-terrain-natural-water-02.webp",
+      "title": "地形·自然水面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "9a1869f3153b68b8d8d1b3a0c9838758d0cadf752ff6ffc4c91bdb9dc43f69ba"
+    },
+    {
+      "id": "terrain.de.de-terrain-natural-prop-01",
+      "kind": "terrain",
+      "path": "terrain/natural/de-terrain-natural-prop-01.webp",
+      "title": "地形·自然景物",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "945aec1bdd113dcd7d14b92c66203d00c7aa3c564be3583b7adf19404c3185ca"
+    },
+    {
+      "id": "terrain.de.de-terrain-natural-prop-02",
+      "kind": "terrain",
+      "path": "terrain/natural/de-terrain-natural-prop-02.webp",
+      "title": "地形·自然景物",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "a5287394f2dc9663dddc6e091e72502dcd9cb97c055140137a5d53a040c38b74"
+    },
+    {
+      "id": "monster.de.de-monster-giant-spider",
+      "kind": "monster",
+      "path": "characters/monsters/de-monster-giant-spider.webp",
+      "title": "怪物·巨蛛",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "monster"
+      ],
+      "sha256": "05c67dc0aad07306bcb6c97b5673b85e5cca22df6fb24c1c1b083ddadff89091"
+    },
+    {
+      "id": "monster.de.de-monster-zombie-ogre",
+      "kind": "monster",
+      "path": "characters/monsters/de-monster-zombie-ogre.webp",
+      "title": "怪物·僵尸蛮怪",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "monster"
+      ],
+      "sha256": "75c70af7fcd82e7d0725b7cbeb5870ca8a30e80338aacb1a9165e1b1e4ce8601"
+    },
+    {
+      "id": "monster.de.de-monster-skeleton-warrior",
+      "kind": "monster",
+      "path": "characters/monsters/de-monster-skeleton-warrior.webp",
+      "title": "怪物·骷髅战士",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "monster"
+      ],
+      "sha256": "be10e5d61bce4fa858ba31d26dbe2b8e94a92f3e6b02a732248aba26573c7e5f"
+    },
+    {
+      "id": "monster.de.de-monster-winged-imp",
+      "kind": "monster",
+      "path": "characters/monsters/de-monster-winged-imp.webp",
+      "title": "怪物·翼魔",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "monster"
+      ],
+      "sha256": "3294cf7e6b52da8b8e0d0b539efb6e95f30ac318cda782a46cb7aa0fc23b0c7a"
+    },
+    {
+      "id": "monster.de.de-monster-goat-demon",
+      "kind": "monster",
+      "path": "characters/monsters/de-monster-goat-demon.webp",
+      "title": "怪物·羊魔",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "monster"
+      ],
+      "sha256": "94985038933226fae065b26ad7ee424972cb553929d9781051a387957d124f0a"
+    },
+    {
+      "id": "monster.de.de-monster-hellhound",
+      "kind": "monster",
+      "path": "characters/monsters/de-monster-hellhound.webp",
+      "title": "怪物·地狱犬",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "monster"
+      ],
+      "sha256": "908de46013a3515f8630cab80e7e42dfcfb0fb5ab0bc89d8773c40dca8fac7ad"
+    },
+    {
+      "id": "monster.de.de-monster-hooded-archer",
+      "kind": "monster",
+      "path": "characters/monsters/de-monster-hooded-archer.webp",
+      "title": "怪物·兜弓游侠",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "monster"
+      ],
+      "sha256": "fd0687dac6f976c7886373800343d6ce530c5d9bebaf6a7c73ea533d1ae5229b"
+    },
+    {
+      "id": "monster.de.de-monster-treant-elder",
+      "kind": "monster",
+      "path": "characters/monsters/de-monster-treant-elder.webp",
+      "title": "怪物·古树长者",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "monster"
+      ],
+      "sha256": "142637c066de8401470403f6a5074691106ff3b05120336994322993496c786a"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-decor-samples",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-decor-samples.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "a927939c5800d1a73cbd512238b7d3b0df20758d43cd4c55d9ba7ff8f63ae401"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-seamless",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-seamless.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f7ec8d9068e364abf9fad2f19610e1816a0d0daab74a258f1c96cf23ac5a031e"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-00",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-00.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f7ec8d9068e364abf9fad2f19610e1816a0d0daab74a258f1c96cf23ac5a031e"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-01",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-01.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "079293aff59711c9a761f05f943c9b1187e8dac5d3fe3acb7c242a72805a3deb"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-02",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-02.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "00d73ee1a089106183119b81110fafa1b1a1cc550a644495dc1b80c1593cf3cc"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-03",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-03.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "a5762be538478b6f0ed856e1b86a3d82547b31c5d327515ccc1edc79701a204b"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-04",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-04.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "c8f9931cb1f338284d0adbe574c9c48797b5eeab9e8d5753e8d11c19fb8eb710"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-05",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-05.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "b0e3fcddc5f5c13cd9909d4adb8879413296a2e3a811ca11b1cb5ed01e604e65"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-06",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-06.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "5249d00d90b3051a9e031cf8b5f96ccdd397478f7a95d7d5ee7d21d9ede9a363"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-07",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-07.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f091d49c2211a43cf793a729fa2b962e948f3ac83c0b4e4ff2c5c3f0f0529b81"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-08",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-08.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "757548106913ecdab51cb82bd1512977bc649ec62330ed8b00ebab172d961d91"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-09",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-09.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "6bc56736d75a4007056d8001d996a6f08df2376943b73784c7096ab1a8903629"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-10",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-10.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "55a4334484fe6ec8a66b35f2f65932929d11dc4ab43adb2ee14e1693e43c5640"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-11",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-11.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "b174abe621a684033134195fa83a5e5a48271b2e815911ff5505d583526a69d5"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-12",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-12.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "19a89274c67fd913ea9687f71ffa460f1348db9a57f2ea350e291dece944de13"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-13",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-13.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f2dff42f4fbd700292743ea46fa731314c2e21f15919b41ed0ebf2e863972454"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-14",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-14.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "727ae3a231b5bea6d90aaf52ca16f17dffd5d80db9dad86443fde99f798214fb"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-15",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-15.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "16df86469896cb0c3e3e7cf66489e71496f102ad5aa638b1d164d845a596b7af"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-16",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-16.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f7ec8d9068e364abf9fad2f19610e1816a0d0daab74a258f1c96cf23ac5a031e"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-17",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-17.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "47a22caead58d2496c95514c1107f9d291a5535307dc82b68035324545ca2df5"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-18",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-18.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f7ec8d9068e364abf9fad2f19610e1816a0d0daab74a258f1c96cf23ac5a031e"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-19",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-19.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "24be6ff3d4090ef5d92d78140f5fefdbecba0749dfdcd0613820c094ebb30cb6"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-20",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-20.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f7ec8d9068e364abf9fad2f19610e1816a0d0daab74a258f1c96cf23ac5a031e"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-21",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-21.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "2b055a24d01c66f1ff5fe2759d025fbee44da20d878dd99cbad2185c76f51db4"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-22",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-22.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "8892058e00a588ff4b6a0bd2544903bb079d2b09f2c4ca76d777bf793fbf5ab1"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-23",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-23.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f7ec8d9068e364abf9fad2f19610e1816a0d0daab74a258f1c96cf23ac5a031e"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-24",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-24.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "ae6d414dfb53cf3326cdcd0f79b24c157b6d899961d25f657fb0569398f15fc8"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-25",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-25.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "d62e941f78ec28e526d0e84413e35331bbbcd3410437814de1e87d9ded54bbaf"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-26",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-26.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "a32d72333e1656aa73da382ae9b9adce12c1d19916e51041ebc3a97aadca97cc"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-27",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-27.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "ca32d5c8986013a2038548d7f184a938ef8c282f5ea415dd303a22f438899dab"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-28",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-28.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "7fbfa354a1d1ea2abe29fd41e4eb9510f78250308766a5d64d17591aff17fffc"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-29",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-29.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "9ba462b32d6f4eafb833831b087ebfb2fa547cc789ebd8444f06a590a26190df"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-30",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-30.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "2d4bacca2199ab8706d25c092e3026963396d2284ec7ccc399db712f1865bc87"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-tile-31",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-tile-31.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "f490064a105d4ae9e8a9f81f17f0f068bb569b6e7c5cd6993228c4382cb10c31"
+    },
+    {
+      "id": "terrain.de.de-terrain-grass-transition",
+      "kind": "terrain",
+      "path": "terrain/grass/de-terrain-grass-transition.png",
+      "title": "地形·草地地砖",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "terrain"
+      ],
+      "sha256": "ea8221e89b65d47b04097d589244b1261f96d9187331a60d53941087f91ed0a4"
+    },
+    {
+      "id": "audio.de.de-bgm-dungeon-user",
+      "kind": "audio",
+      "path": "audio/de-bgm-dungeon-user.wav",
+      "title": "音乐·dungeon-user",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "bgm"
+      ],
+      "sha256": "9078323326ed273d8459b5e69116fc12b69e53d288087b374b025f242d2ced1a"
+    },
+    {
+      "id": "audio.de.de-bgm-menu-loop",
+      "kind": "audio",
+      "path": "audio/de-bgm-menu-loop.wav",
+      "title": "音乐·menu-loop",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "bgm"
+      ],
+      "sha256": "61dffd02209413e6bb9983109862273ded481ddf1a0f7602b4678b1531f77249"
+    },
+    {
+      "id": "audio.de.de-skill-skill-arpg-01",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-arpg-01.wav",
+      "title": "音效·skill-arpg-01.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "54e0001891a3eb03ee7af6091a0c7afd1c1edf358e7d831a9d42a41f3ee20d59"
+    },
+    {
+      "id": "audio.de.de-skill-skill-arpg-02",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-arpg-02.wav",
+      "title": "音效·skill-arpg-02.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "9e68199310a498471bd31953c81ac43177cb2d55800cf6df6c6d6958336ee596"
+    },
+    {
+      "id": "audio.de.de-skill-skill-dark-01",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-dark-01.wav",
+      "title": "音效·skill-dark-01.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "09a2c239491e6e13c600355226ab015a46c720a785bf89e2051eb45cae6eb1f9"
+    },
+    {
+      "id": "audio.de.de-skill-skill-dark-02",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-dark-02.wav",
+      "title": "音效·skill-dark-02.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "81e99748f0d45600d104c96c2b6eecc9a501c636c80d35b8d885101ac46453ef"
+    },
+    {
+      "id": "audio.de.de-skill-skill-dark-03",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-dark-03.wav",
+      "title": "音效·skill-dark-03.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "04490249ba9c56a403b2e0208c0523cfc101ac98ec29487119770620245f5365"
+    },
+    {
+      "id": "audio.de.de-skill-skill-dark-04",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-dark-04.wav",
+      "title": "音效·skill-dark-04.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c39379709077db172a949c05abb004effff939f59706d82a5371035ee67a17a2"
+    },
+    {
+      "id": "audio.de.de-skill-skill-dark-05",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-dark-05.wav",
+      "title": "音效·skill-dark-05.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "95e69a6b8d2a34c6336ad289b8ff5af67e19380bdbed01249c21d3176d06cb3f"
+    },
+    {
+      "id": "audio.de.de-skill-skill-dark-06",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-dark-06.wav",
+      "title": "音效·skill-dark-06.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "29b11c0196c726e295dfa1b56e945796f074a958137ec344066c09d6c31fe412"
+    },
+    {
+      "id": "audio.de.de-skill-skill-dark-07",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-dark-07.wav",
+      "title": "音效·skill-dark-07.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "e43439291b1839ca998bc345b113560818e9fb7005b00cb264e290566be5a7eb"
+    },
+    {
+      "id": "audio.de.de-skill-skill-druid-01",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-druid-01.wav",
+      "title": "音效·skill-druid-01.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "85d03a86cf36b3af35d6f6af8bf286ab2b5417a846b483f5f5e93fa0cf9c4d82"
+    },
+    {
+      "id": "audio.de.de-skill-skill-druid-02",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-druid-02.wav",
+      "title": "音效·skill-druid-02.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "3a76c1decb96879c28d77754336d86c8bc116c0b3384c1810bf6998eedbdf6b0"
+    },
+    {
+      "id": "audio.de.de-skill-skill-fant-01",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-fant-01.wav",
+      "title": "音效·skill-fant-01.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "60a792e96063cf142dbdc295d19d9f8955b1cf980a060f81a2efad6dfae5f533"
+    },
+    {
+      "id": "audio.de.de-skill-skill-fant-02",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-fant-02.wav",
+      "title": "音效·skill-fant-02.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "c7b3551f9ee5b3b739da467154db048bb28d76487931710dca48652bd3ad4f3b"
+    },
+    {
+      "id": "audio.de.de-skill-skill-game-01",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-game-01.wav",
+      "title": "音效·skill-game-01.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "4964cc0329541d01889ae6df3506362a7172dbb3ae280aebaed48fef84a291da"
+    },
+    {
+      "id": "audio.de.de-skill-skill-game-02",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-game-02.wav",
+      "title": "音效·skill-game-02.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "d209afca8558ab9cf3725d7424e751c9a02d2a2dfa5ef0ffc37a673c46c755fd"
+    },
+    {
+      "id": "audio.de.de-skill-skill-game-03",
+      "kind": "audio",
+      "path": "audio/de-skill-skill-game-03.wav",
+      "title": "音效·skill-game-03.wav",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "sfx"
+      ],
+      "sha256": "8360de06ce02be8217bdd2346b4a8669db84eb42c0c0bcc56580dca99c307071"
+    },
+    {
+      "id": "audio.de.de-voice-shop-welcome-01",
+      "kind": "audio",
+      "path": "audio/de-voice-shop-welcome-01.mp3",
+      "title": "语音·shop-welcome-01.mp3",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "voice"
+      ],
+      "sha256": "1bbb7fe08c507a9b4cdac19de72366b5f6fc7c980bc4ef9c6b3894901eab665e"
+    },
+    {
+      "id": "promo.de.de-promo-cover",
+      "kind": "promo",
+      "path": "promo/de-promo-cover.webp",
+      "title": "宣传封面",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "promo"
+      ],
+      "sha256": "f24c4428640a30299b569bd5c9d96f4cf43288e057ff0c6acd8d13a11b7a8cb7"
+    },
+    {
+      "id": "promo.de.de-promo-icon",
+      "kind": "promo",
+      "path": "promo/de-promo-icon.png",
+      "title": "应用图标",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "promo"
+      ],
+      "sha256": "903180bd56fa6ee01e90e2a17b41417334bade94b60e8a516fa7a0bb35679de9"
+    },
+    {
+      "id": "promo.de.de-promo-keyart",
+      "kind": "promo",
+      "path": "promo/de-promo-keyart.webp",
+      "title": "主视觉",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "promo"
+      ],
+      "sha256": "f24c4428640a30299b569bd5c9d96f4cf43288e057ff0c6acd8d13a11b7a8cb7"
+    },
+    {
+      "id": "promo.de.de-promo-rune-icon",
+      "kind": "promo",
+      "path": "promo/de-promo-rune-icon.webp",
+      "title": "符文图标",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "promo"
+      ],
+      "sha256": "fccfee354f84fdf7ba3b98381b7a4538a58e774972f4628560645aeda27bc1f1"
+    },
+    {
+      "id": "promo.de.de-promo-wolf-concept",
+      "kind": "promo",
+      "path": "promo/de-promo-wolf-concept.webp",
+      "title": "狼概念稿",
+      "sourceGame": "anheihuixiang",
+      "license": "project-internal",
+      "tags": [
+        "rpg",
+        "promo"
+      ],
+      "sha256": "a58575c61c9ee0301752f5ad40ca518764be9161fb4f99ba439efef81290b217"
+    }
+  ]
+}

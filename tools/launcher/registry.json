@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "note": "子游戏运行入口注册表。新增子游戏后在此登记一条：id 与 minigames/<id> 目录一致；type 可选 vite | static | maker；preferredPort 为期望端口（被占用时自动顺延）。",
+  "games": [
+    {
+      "id": "anheihuixiang",
+      "title": "暗黑回响",
+      "type": "vite",
+      "preferredPort": 3000,
+      "note": "H5 · 233 / TapTap / 虎扑"
+    },
+    {
+      "id": "chengbaozhengfeng",
+      "title": "城堡争锋",
+      "type": "vite",
+      "preferredPort": 3000,
+      "note": "H5 · 233 / TapTap / 虎扑"
+    },
+    {
+      "id": "numera-idle",
+      "title": "万象数核",
+      "type": "vite",
+      "preferredPort": 3001,
+      "note": "H5 · 放置增量"
+    },
+    {
+      "id": "xinghongzhiyue",
+      "title": "猩红之约",
+      "type": "static",
+      "preferredPort": 3002,
+      "note": "静态页面 · 浏览器直跑"
+    },
+    {
+      "id": "huijinwangzuo",
+      "title": "灰烬王座",
+      "type": "maker",
+      "preferredPort": 0,
+      "note": "TapTap Maker · 由 Maker 预览窗口运行"
+    }
+  ]
+}

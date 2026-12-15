@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "fingerprint": "cd4f3ce635251d1cbf40e52f1c7a5714e0f0f6db1de84514ca44dc60f8dbf3bb",
+  "source": "public/videos/source/gameplay-recording.mp4",
+  "source_metadata": {
+    "duration_seconds": 52.6,
+    "width": 1920,
+    "height": 960,
+    "fps": 30.0,
+    "size_bytes": 55403308,
+    "container": "mp4"
+  },
+  "selection": {
+    "requested": {
+      "timestamp_seconds": null,
+      "frame_count": 3,
+      "fps": null,
+      "interval_seconds": null,
+      "start_seconds": 43.0,
+      "end_seconds": 50,
+      "max_frames": 60
+    },
+    "effective": {
+      "mode": "uniform_count",
+      "start_seconds": 43.0,
+      "end_seconds": 50.0,
+      "duration_seconds": 7.0,
+      "sampling_fps": 0.428571,
+      "frame_count": 3
+    },
+    "adjustments": []
+  },
+  "output_directory": "public/generated/promo-refs/inventory/promo-inventory-cd4f3ce635",
+  "manifest_path": "public/generated/promo-refs/inventory/promo-inventory-cd4f3ce635/manifest.json",
+  "frames": [
+    {
+      "filename": "frame_0001.jpg",
+      "path": "public/generated/promo-refs/inventory/promo-inventory-cd4f3ce635/frame_0001.jpg",
+      "timestamp_seconds": 43.0
+    },
+    {
+      "filename": "frame_0002.jpg",
+      "path": "public/generated/promo-refs/inventory/promo-inventory-cd4f3ce635/frame_0002.jpg",
+      "timestamp_seconds": 45.333336
+    },
+    {
+      "filename": "frame_0003.jpg",
+      "path": "public/generated/promo-refs/inventory/promo-inventory-cd4f3ce635/frame_0003.jpg",
+      "timestamp_seconds": 47.666671
+    }
+  ]
+}

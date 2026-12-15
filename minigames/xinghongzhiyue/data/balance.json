@@ -1,0 +1,147 @@
+{
+  "_doc": "全局数值。改这里立即影响所有章节；函数型规则（升级曲线、经验公式）在 data/balance.js 里，这里只放常量。",
+  "heroOpen": {
+    "maxHpMul": 0.78,
+    "atkMul": 0.75,
+    "attrDelta": -2,
+    "attrFloor": 3
+  },
+  "xp": {
+    "perLevel": 90,
+    "s1KillMul": 1.15,
+    "pressureXpMul": 1.05,
+    "mainline": {
+      "base": 6,
+      "perTier": 4
+    },
+    "camp": {
+      "normal": 12,
+      "elite": 20,
+      "perTier": 5
+    }
+  },
+  "levelUp": {
+    "maxHp": 10,
+    "atk": 1,
+    "skillPts": 1,
+    "attrPts": 3
+  },
+  "s1": {
+    "gnollHpMul": 1.08
+  },
+  "stage": {
+    "s2ShoreKills": 8
+  },
+  "farm": {
+    "revisitBudgetMul": 1.35,
+    "revisitCampCdMul": 0.85,
+    "farmQuotaMul": 2,
+    "revisitTargetMul": 2.4,
+    "farmRoamGrid": 14,
+    "farmRoamMinCampDist": 8,
+    "farmRoamRosterMin": 2,
+    "farmRoamRosterMax": 3,
+    "firstPassRoamGrid": 16,
+    "firstPassRoamMinCampDist": 10,
+    "firstPassRoamBonus": 12
+  },
+  "spring": {
+    "healRatio": 0.35,
+    "manaRatio": 0.35,
+    "cooldownSec": 90,
+    "promptRadius": 4.5,
+    "firstClearCount": 3,
+    "revisitCount": 5
+  },
+  "camera": {
+    "sizeBase": 11,
+    "sizeCombat": 9.6,
+    "narrowAspect": 1.55,
+    "sizeNarrowBonus": 0.8,
+    "wideAspect": 2.4,
+    "sizeWideAdjust": -0.5,
+    "pickTolerance": 0.6
+  },
+  "ads": {
+    "_doc": "激励视频结算奖励。每局只能领一次；gold 按击杀折算，bloodSeal 固定 + 正式章加成。",
+    "goldBase": 20,
+    "goldPerKill": 4,
+    "goldCap": 180,
+    "bloodSealBase": 2,
+    "bloodSealFormalBonus": 1,
+    "units": {
+      "_doc": "激励视频广告位 ID：按平台 + 广告位填。留空=该平台/该位未开通，本地走模拟广告、线上返回 no-ad-unit，不会崩。",
+      "default": {
+        "wechat": "",
+        "douyin": "",
+        "taptap": ""
+      },
+      "result_gold": {
+        "wechat": "",
+        "douyin": "",
+        "taptap": ""
+      },
+      "daily_seal": {
+        "wechat": "",
+        "douyin": "",
+        "taptap": ""
+      }
+    }
+  },
+  "grade": {
+    "_doc": "结算评级。评分 = 击杀×killWeight + 通关分×clearBonus - 秒数×timePenalty - 阵亡×deathPenalty，再按阈值给 S/A/B/C。改这里就能调手感，不用改代码。",
+    "killWeight": 12,
+    "clearBonus": 500,
+    "timePenalty": 0.6,
+    "deathPenalty": 120,
+    "thresholds": {
+      "S": 900,
+      "A": 620,
+      "B": 340
+    }
+  },
+  "meta": {
+    "_doc": "元货币经济。血印目前唯一消耗口是重抽装备词条；订阅每日赠送血印，非订阅每日可看广告领少量。",
+    "rerollBloodSeal": 3,
+    "subDailyBloodSeal": 5,
+    "dailyAdBloodSeal": 2,
+    "subAdFree": true
+  },
+  "audio": {
+    "_doc": "音频音量与节流。存在资源槽文件时按真实素材播，缺素材时按这些增益走合成音。",
+    "masterGain": 0.9,
+    "sfxGain": 0.85,
+    "bgmGain": 0.4,
+    "voiceGain": 0.9,
+    "sfxMinGapMs": 25
+  },
+  "compliance": {
+    "_doc": "上线合规层文案与开关。各平台审核都要看到健康忠告与适龄提示；文案改这里即可，不用改代码。",
+    "enabled": true,
+    "ageRating": "12+",
+    "title": "猩红之约",
+    "healthAdvice": "抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。",
+    "privacy": "本作为单机小游戏，不收集、不上传你的个人信息；进度只保存在本机或平台云存档。",
+    "storageKey": "scarlet-oath-compliance-v1",
+    "approvalLine": "",
+    "approval": {
+      "_doc": "拿到证号后填这里：开始画面按抖音要求要标版号/软著号。留空则整行不显示。",
+      "isbn": "",
+      "copyright": "",
+      "publisher": ""
+    }
+  },
+  "share": {
+    "_doc": "分享/发帖文案的公共部分。虎扑一键发帖认标题+正文，微信/抖音用标题做卡片标题。",
+    "titlePrefix": "《猩红之约》战报",
+    "tags": [
+      "#猩红之约#"
+    ],
+    "board": "步行街"
+  },
+  "guard": {
+    "_doc": "防沉迷本地兜底：连续游玩到 remindMinutes 弹一次休息提醒。平台侧有实名/防沉迷接口时以平台为准。",
+    "reminderMinutes": 45,
+    "remindText": "已连续游玩 {m} 分钟，起来走两步再回来。"
+  }
+}

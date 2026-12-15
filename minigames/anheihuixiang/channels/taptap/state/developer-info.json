@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "data": {
+    "result": {
+      "fields": {
+        "author_name": {
+          "constraints": {
+            "max_length": 30,
+            "min_length": 1
+          },
+          "field_id": "author_name",
+          "filled": false,
+          "input_type": "text",
+          "label": "开发商",
+          "state": "optional"
+        },
+        "developer_message": {
+          "constraints": {
+            "max_length": 5000
+          },
+          "field_id": "developer_message",
+          "filled": false,
+          "input_type": "textarea",
+          "label": "开发者的话",
+          "state": "suggested"
+        },
+        "developer_type": {
+          "current_value": "developer",
+          "field_id": "developer_type",
+          "filled": true,
+          "input_type": "select",
+          "label": "厂商类型",
+          "options": [
+            "developer",
+            "author",
+            "publisher"
+          ],
+          "state": "required",
+          "value_labels": {
+            "author": "作者",
+            "developer": "开发商",
+            "publisher": "发行商"
+          }
+        },
+        "publisher_name": {
+          "constraints": {
+            "max_length": 30,
+            "min_length": 1
+          },
+          "field_id": "publisher_name",
+          "filled": false,
+          "input_type": "text",
+          "label": "发行商",
+          "state": "optional"
+        }
+      },
+      "module_id": "developer-info",
+      "revision": 1470808
+    },
+    "status": "completed"
+  },
+  "meta": {
+    "catalog": {
+      "source_version": "1.0.107",
+      "digest": "sha256:29cfaedc0b0740786a341b462c99163a95071f8d9fe1ca4076e82d64f4d21165",
+      "loaded_from": "cache"
+    }
+  },
+  "_notice": {
+    "update_check": {
+      "command": "taptap-cli update --check --json",
+      "message": "Automatic update check could not complete; run: taptap-cli update --check --json",
+      "reason": "timeout",
+      "status": "unavailable"
+    }
+  }
+}

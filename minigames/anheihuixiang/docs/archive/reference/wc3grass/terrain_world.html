@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>岛屿世界 · WC3 草地图集</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#eef1f4;color:#1f2933;display:flex;flex-direction:column;overflow:hidden}
+header{background:#fff;padding:12px 20px;border-bottom:1px solid #e3e8ee;box-shadow:0 1px 4px rgba(0,0,0,.05);flex:none}
+h1{font-size:16px;color:#2d6a4f;display:flex;align-items:center;gap:9px}
+h1 .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#8ecae6,#52b788);box-shadow:0 0 0 4px rgba(82,183,136,.15)}
+.sub{font-size:11.5px;color:#7b8794;margin-top:4px;line-height:1.5}
+.toolbar{background:#fff;padding:8px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid #e8ecf0;flex:none}
+.toolbar label{font-size:12px;color:#52606d;display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.toolbar select,.toolbar button{font:inherit;font-size:12px;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:6px;padding:5px 10px;cursor:pointer;transition:.15s}
+.toolbar button:hover,.toolbar select:hover{border-color:#52b788;background:#f0fdf6}
+.toolbar button.primary{background:#2d6a4f;color:#fff;border-color:#2d6a4f}
+.toolbar button.primary:hover{background:#245845}
+.toolbar input[type=checkbox]{width:14px;height:14px;accent-color:#2d6a4f;cursor:pointer}
+.sep{width:1px;height:19px;background:#e2e8f0}
+main{flex:1;position:relative;min-height:0}
+canvas{display:block;width:100%;height:100%;cursor:grab;background:#8ecae6}
+canvas:active{cursor:grabbing}
+.hint{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.92);border:1px solid #dbe3ea;border-radius:8px;padding:7px 11px;font-size:11px;color:#52606d;line-height:1.65;box-shadow:0 2px 10px rgba(0,0,0,.08);pointer-events:none}
+.hint b{color:#2d6a4f}
+.legend{position:absolute;right:14px;top:12px;background:rgba(255,255,255,.95);border:1px solid #dbe3ea;border-radius:8px;padding:10px 13px;font-size:11px;color:#52606d;line-height:1.7;box-shadow:0 2px 10px rgba(0,0,0,.08);min-width:216px}
+.legend b{color:#2d6a4f}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.12)}
+footer{background:#fff;padding:7px 20px;border-top:1px solid #e3e8ee;font-size:11.5px;color:#52606d;display:flex;gap:20px;flex:none;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+footer span b{color:#1f2933;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="dot"></span>岛屿世界 · WC3 草地图集</h1>
+  <div class="sub">水铺底 → 随机矩形小岛 → 最小生成树以 ≥2 格宽陆桥相连 → 岸边浅滩 → 每座岛随机生成 1–4 片互不相连的独立草地（随机占地）→ 按 WC3 四角索引上草：1–14 透明遮罩过渡块 · 16–23 纯草变体为主 · 24–31 点缀变体。</div>
+</header>
+<div class="toolbar">
+  <button id="regen" class="primary">重新生成世界</button>
+  <label>种子 <input id="seed" type="number" value="20261116" style="width:96px;border:1px solid #cbd5e1;border-radius:6px;padding:4px 7px;font:inherit;font-size:12px"></label>
+  <div class="sep"></div>
+  <label>岛数 <select id="islands"><option>6</option><option selected>9</option><option>13</option><option>18</option></select></label>
+  <label>草地覆盖 <select id="cover"><option value="0.35">稀疏</option><option value="0.55" selected>中等</option><option value="0.75">茂密</option></select></label>
+  <div class="sep"></div>
+  <label><input type="checkbox" id="grid"> 网格线</label>
+  <label><input type="checkbox" id="idx"> 格索引</label>
+  <label><input type="checkbox" id="wc3"> WC3角标</label>
+  <button id="reset">重置视图</button>
+</div>
+<main>
+  <canvas id="cv"></canvas>
+  <div class="legend" id="legend">
+    <b>地形图例</b><br>
+    <span class="sw" style="background:#8ecae6"></span>水域（浅蓝）<br>
+    <span class="sw" style="background:#b8dbe8"></span>岸边浅滩（更浅偏蓝）<br>
+    <span class="sw" style="background:#c9a24b"></span>陆地（棕黄）<br>
+    <span class="sw" style="background:#3d6b2e"></span>草地（每岛 1–4 片独立草斑）<br>
+    <div style="margin-top:7px;padding-top:6px;border-top:1px solid #eef2f5;line-height:1.6">
+    每格按四角顶点取索引：<br>左下1 右下2 左上4 右上8。<br>0 纯陆 · 1–14 遮罩过渡 · 15 变体。
+    </div>
+  </div>
+  <div class="hint"><b>拖拽</b> 平移 · <b>滚轮</b> 缩放 · <b>WASD</b> 移动</div>
+</main>
+<footer>
+  <span>种子 <b id="sSeed">—</b></span>
+  <span>网格 <b id="sGrid">—</b></span>
+  <span>岛 <b id="sIsles">—</b></span>
+  <span>陆地格 <b id="sLand">—</b></span>
+  <span>草地格 <b id="sGrass">—</b></span>
+  <span>草斑片数 <b id="sPatch">—</b></span>
+  <span>陆桥格 <b id="sBridge">—</b></span>
+  <span>缩放 <b id="sZoom">—</b></span>
+</footer>
+<script>
+// ---------- 图集资源：32 张 WC3 图集（512px 真实草地），引用同目录 wc3_atlas/tiles/ 下的真实 PNG 资源，不再内嵌 base64 ----------
+const TILE_DIR = 'wc3_atlas/tiles/';
+const TILES_SRC = Array.from({ length: 32 }, (_, i) => TILE_DIR + 'grass_' + String(i).padStart(2, '0') + '.png');
+const tiles = TILES_SRC.map(s => { const i = new Image(); i.src = s; return i; });
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+
+// ---------- 配置 ----------
+const GW = 64, GH = 48, TS = 32;   // 世界网格与每格像素（离屏）；显示时缩放
+const COL = { water:[142,202,230], shore:[184,219,232], land:[201,162,75] };
+
+// 地形编码: 0 水 1 浅滩 2 陆地(棕) ; 草覆盖独立存于 grass 顶点场
+let cells, grassV, stats = {}, seed = 1;
+let off, octx;                       // 离屏世界画布
+let view = { x:0, y:0, zoom:1 };
+let cssW=0, cssH=0;
+const dpr = window.devicePixelRatio || 1;
+
+// ---------- 伪随机 ----------
+let rng;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(a,b)=>a+Math.floor(rng()*(b-a+1));
+
+// ---------- 噪声 ----------
+function vnoise(x,y){
+  const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi;
+  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+  const h=(a,b)=>{let n=Math.imul(a,374761393)+Math.imul(b,668265263);n=Math.imul(n^n>>>13,1274126177);return((n^n>>>16)>>>0)/4294967295};
+  const a=h(xi,yi),b=h(xi+1,yi),c=h(xi,yi+1),d=h(xi+1,yi+1);
+  return a*(1-u)*(1-v)+b*u*(1-v)+c*(1-u)*v+d*u*v;
+}
+
+// ---------- 世界生成 ----------
+function generate(seedValue){
+  seed = seedValue;
+  rng = mulberry32(seed>>>0);
+  cells = new Uint8Array(GW*GH);           // 默认0=水
+  const nIsl = +document.getElementById('islands').value;
+  const cover = +document.getElementById('cover').value;
+  const isles = [];
+
+  // 1) 随机矩形小岛（尽量减少重叠）
+  let tries=0;
+  while(isles.length<nIsl && tries<nIsl*80){
+    tries++;
+    const w=ri(4,10), h=ri(3,8);
+    const x=ri(1,GW-w-2), y=ri(1,GH-h-2);
+    const box={x,y,w,h,cx:x+(w>>1),cy:y+(h>>1)};
+    const overlap=isles.some(o=>!(x+w+1<o.x||o.x+o.w+1<x||y+h+1<o.y||o.y+o.h+1<y));
+    if(overlap) continue;
+    isles.push(box);
+    for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)cells[yy*GW+xx]=2;
+  }
+
+  // 2) 最小生成树连接所有岛，每条边铺 >=2 格宽陆桥
+  const connected=[0], remaining=isles.map((_,i)=>i).slice(1);
+  let bridgeCells=0;
+  const paintBridge=(x0,y0,x1,y1)=>{
+    const put=(x,y)=>{for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const xx=x+dx,yy=y+dy;if(xx>0&&yy>0&&xx<GW-1&&yy<GH-1){cells[yy*GW+xx]=2;bridgeCells++}}};
+    if(rng()<0.5){
+      for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++)put(x,y0);
+      for(let y=Math.min(y0,y1);y<=Math.max(y0,y1);y++)put(x1,y);
+    }else{
+      for(let y=Math.min(y0,y1);y<=Math.max(y0,y1);y++)put(x0,y);
+      for(let x=Math.min(x0,x1);x<=Math.max(x0,x1);x++)put(x,y1);
+    }
+  };
+  while(remaining.length){
+    let best=null;
+    for(const a of connected)for(const b of remaining){
+      const A=isles[a],B=isles[b];
+      const d=Math.hypot(A.cx-B.cx,A.cy-B.cy);
+      if(!best||d<best.d)best={a,b,d};
+    }
+    paintBridge(isles[best.a].cx,isles[best.a].cy,isles[best.b].cx,isles[best.b].cy);
+    connected.push(best.b);
+    remaining.splice(remaining.indexOf(best.b),1);
+  }
+
+  // 3) 岸边：紧邻陆地的水格 -> 浅滩
+  const isLand=i=>cells[i]===2;
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
+    const i=y*GW+x;
+    if(cells[i]!==0)continue;
+    let near=false;
+    for(let dy=-1;dy<=1&&!near;dy++)for(let dx=-1;dx<=1;dx++){
+      const nx=x+dx,ny=y+dy;
+      if(nx<0||ny<0||nx>=GW||ny>=GH)continue;
+      if(isLand(ny*GW+nx)){near=true;break}
+    }
+    if(near)cells[i]=1;
+  }
+
+  // 4) 草地：每座岛随机生成 1–4 片「独立草斑」——各片随机占地、互不相连
+  grassV = new Uint8Array((GW+1)*(GH+1));
+  const landInner=(x,y)=>x>=1&&y>=1&&x<GW-1&&y<GH-1&&cells[y*GW+x]===2
+     &&cells[(y-1)*GW+x]===2&&cells[(y+1)*GW+x]===2&&cells[y*GW+x-1]===2&&cells[y*GW+x+1]===2;
+
+  const grassCells=new Uint8Array(GW*GH);
+  const patchAt=new Int32Array(GW*GH).fill(-1);   // 每格归属的草斑 id，-1 无草
+  const N4=[[1,0],[-1,0],[0,1],[0,-1]];
+
+  // 落下一格草，并把四邻中可长草的空格推入该草斑的待选前沿
+  const addCell=(p,c)=>{
+    const cx=c%GW, cy=(c-cx)/GW;
+    grassCells[c]=1; patchAt[c]=p.pid; p.grown++; p.cells.push(c);
+    for(const [dx,dy] of N4){
+      const nx=cx+dx, ny=cy+dy;
+      if(nx<1||ny<1||nx>=GW-1||ny>=GH-1) continue;
+      const q=ny*GW+nx;
+      if(p.marked[q]||grassCells[q]||!landInner(nx,ny)) continue;
+      const other=patchAt[q];
+      if(other>=0&&other!==p.pid) continue;      // 紧贴别的草斑 -> 不许长，保持各片独立
+      p.marked[q]=1; p.frontier.push(q);
+    }
+  };
+  // 随机 3 选「离种子最近」的一格生长：草斑成团又不死板
+  const growStep=(p)=>{
+    if(!p.frontier.length) return;
+    const sx=p.seed%GW, sy=(p.seed-sx)/GW;
+    let bi=0, bd=1e9;
+    for(let k=0;k<3&&p.frontier.length;k++){
+      const j=Math.floor(rng()*p.frontier.length);
+      const c=p.frontier[j], cx=c%GW, cy=(c-cx)/GW;
+      const d=Math.abs(cx-sx)+Math.abs(cy-sy)+rng()*2.2;   // 连续抖动：草斑轮廓更自然，不呈规则十字
+      if(d<bd){bd=d;bi=j}
+    }
+    const c=p.frontier[bi];
+    p.frontier[bi]=p.frontier[p.frontier.length-1]; p.frontier.pop(); p.marked[c]=0;
+    if(grassCells[c]) return;
+    const cx=c%GW, cy=(c-cx)/GW;
+    for(const [dx,dy] of N4){
+      const other=patchAt[(cy+dy)*GW+(cx+dx)];
+      if(other>=0&&other!==p.pid) return;        // 前沿被别的草斑占住，放弃这格
+    }
+    addCell(p,c);
+  };
+
+  let patchCount=0;
+  isles.forEach((box,ii)=>{
+    // 该岛可长草的内部格（离岸一格、四邻皆陆地）
+    const free=[];
+    for(let y=box.y+1;y<box.y+box.h-1;y++)
+      for(let x=box.x+1;x<box.x+box.w-1;x++)
+        if(landInner(x,y)) free.push(y*GW+x);
+    if(!free.length) return;
+
+    // 片数：面积决定上限（最多 4 片，且每片至少分到 ~4 格），再在 1..上限 间随机
+    const total=Math.max(3,Math.round(free.length*cover*0.9));
+    const maxN=Math.max(1,Math.min(4,
+      Math.floor(free.length/7)+(cover>=0.75?1:0),
+      Math.floor(total/3)));
+    const n=ri(1,maxN);
+    const wts=Array.from({length:n},()=>0.6+rng());
+    const wsum=wts.reduce((a,b)=>a+b,0);
+
+    const patches=[];
+    for(let k=0;k<n;k++){
+      const pid=ii*8+k;
+      const cap=Math.max(3,Math.round(total*wts[k]/wsum));
+
+      // 挑种子：优先离本岛已有草斑足够远，保证「几片」真的分开
+      let seedCell=-1, bestGap=-1;
+      for(let t=0;t<60;t++){
+        const c=free[Math.floor(rng()*free.length)];
+        if(grassCells[c]) continue;
+        const cx=c%GW, cy=(c-cx)/GW;
+        // 种子八邻必须干净，否则新草斑起手就贴着旧草斑
+        let clear=true;
+        for(let dy=-1;dy<=1&&clear;dy++)for(let dx=-1;dx<=1;dx++){
+          if(patchAt[(cy+dy)*GW+(cx+dx)]>=0){clear=false;break}
+        }
+        if(!clear) continue;
+        let gap=999;
+        for(const p of patches){
+          const px=p.seed%GW, py=(p.seed-px)/GW;
+          gap=Math.min(gap,Math.abs(cx-px)+Math.abs(cy-py));
+        }
+        if(gap<3) continue;                       // 太近就换一个位置
+        if(gap>bestGap){bestGap=gap;seedCell=c}
+        if(bestGap>=Math.max(4,Math.round(Math.sqrt(free.length))*2)) break;
+      }
+      if(seedCell<0) continue;                    // 挤不下了，本岛少一片
+
+      const p={pid,seed:seedCell,grown:0,cells:[],frontier:[],marked:new Uint8Array(GW*GH)};
+      patches.push(p);
+      addCell(p,seedCell);
+      let guard=0;
+      while(p.grown<cap&&p.frontier.length&&guard++<GW*GH) growStep(p);
+      if(p.grown<3){                              // 小于 3 格在四角遮罩里渲染不出形状，抹掉并把配额让给别的片
+        for(const c of p.cells){grassCells[c]=0;patchAt[c]=-1}
+        patches.pop();
+        continue;
+      }
+      patchCount++;
+    }
+    if(!patches.length) return;
+
+    // 剩余面积配额摊给各片（受 1 格间隔限制，长不动就收手）
+    let left=total-patches.reduce((a,p)=>a+p.grown,0);
+    let round=0;
+    while(left>0&&round++<40){
+      let grew=0;
+      for(const p of patches){
+        if(left<=0) break;
+        if(!p.frontier.length) continue;
+        const before=p.grown;
+        growStep(p);
+        if(p.grown>before){left--;grew++}
+      }
+      if(!grew) break;
+    }
+  });
+
+  let gcount=0;
+  for(let y=0;y<=GH;y++)for(let x=0;x<=GW;x++){
+    let c=0,t=0;
+    for(let dy=-1;dy<=0;dy++)for(let dx=-1;dx<=0;dx++){
+      const gx=x+dx,gy=y+dy;
+      if(gx>=0&&gy>=0&&gx<GW&&gy<GH){t++;if(grassCells[gy*GW+gx])c++}
+    }
+    grassV[y*(GW+1)+x]=(t>0&&c/t>=0.5)?1:0;
+  }
+  for(let i=0;i<grassCells.length;i++)gcount+=grassCells[i];
+
+  stats={seed,isles:isles.length,land:cells.reduce((a,v)=>a+(v===2),0),grass:gcount,patches:patchCount,bridge:bridgeCells};
+  renderWorld();
+  updateStats();
+}
+
+// ---------- 渲染离屏世界 ----------
+function renderWorld(){
+  off=document.createElement('canvas'); off.width=GW*TS; off.height=GH*TS;
+  octx=off.getContext('2d');
+  octx.imageSmoothingQuality='high';
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){
+    const t=cells[y*GW+x], px=x*TS, py=y*TS;
+    if(t===0){octx.fillStyle='rgb('+COL.water+')';octx.fillRect(px,py,TS,TS);continue}
+    if(t===1){octx.fillStyle='rgb('+COL.shore+')';octx.fillRect(px,py,TS,TS);continue}
+    const TL=grassV[y*(GW+1)+x],   TR=grassV[y*(GW+1)+x+1];
+    const BL=grassV[(y+1)*(GW+1)+x], BR=grassV[(y+1)*(GW+1)+x+1];
+    drawWC3Cell(x,y,TL,TR,BL,BR);
+  }
+}
+
+// WC3 单元：棕底 + 索引选块
+// idx 0 纯棕；1-14 棕底叠透明遮罩；15 变体加权取块（16-23 纯草 ~78%，24-31 点缀 ~22%）
+function drawWC3Cell(gx,gy,TL,TR,BL,BR){
+  const px=gx*TS, py=gy*TS;
+  const idx=(BL?1:0)|(BR?2:0)|(TL?4:0)|(TR?8:0);
+  octx.fillStyle='rgb('+COL.land+')';
+  octx.fillRect(px,py,TS,TS);
+  if(idx===0)return;
+  let t;
+  if(idx===15){
+    const h=(gx*7+gy*13)%9;
+    t=h<7?16+((gx*5+gy*3)%8):24+((gx*11+gy*7)%8);
+  }else{
+    t=idx;
+  }
+  const img=tiles[t];
+  if(!img||!img.naturalWidth) return;              // 贴图缺失时保留棕色陆地底
+  octx.drawImage(img,0,0,img.naturalWidth,img.naturalHeight,px,py,TS,TS);
+}
+
+// ---------- 视图绘制 ----------
+function drawView(){
+  if(!off)return;
+  ctx.fillStyle='rgb('+COL.water+')';ctx.fillRect(0,0,cssW,cssH);
+  const z=view.zoom;
+  ctx.imageSmoothingEnabled = z<4;
+  ctx.drawImage(off, view.x,view.y, cssW/z,cssH/z, 0,0,cssW,cssH);
+  const showG=document.getElementById('grid').checked;
+  const showI=document.getElementById('idx').checked;
+  const showW=document.getElementById('wc3').checked;
+  if(showG||showI||showW){
+    const TSs=TS*z;
+    const ox=-view.x*z, oy=-view.y*z;
+    const gx0=Math.max(0,Math.floor(view.x/TS)), gx1=Math.min(GW,Math.ceil((view.x+cssW/z)/TS));
+    const gy0=Math.max(0,Math.floor(view.y/TS)), gy1=Math.min(GH,Math.ceil((view.y+cssH/z)/TS));
+    ctx.font='9px monospace';ctx.textBaseline='top';
+    for(let gy=gy0;gy<gy1;gy++)for(let gx=gx0;gx<gx1;gx++){
+      const x=ox+gx*TSs, y=oy+gy*TSs;
+      if(showG){ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1;ctx.strokeRect(Math.round(x)+.5,Math.round(y)+.5,Math.round(TSs),Math.round(TSs))}
+      if(showI&&TSs>16){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillText(gx+','+gy,x+2,y+2)}
+      if(showW&&cells[gy*GW+gx]===2&&TSs>16){
+        const T=grassV[gy*(GW+1)+gx],R=grassV[gy*(GW+1)+gx+1],B=grassV[(gy+1)*(GW+1)+gx],Rr=grassV[(gy+1)*(GW+1)+gx+1];
+        const idx=(B?1:0)|(Rr?2:0)|(T?4:0)|(R?8:0);
+        if(idx>0&&idx<15){ctx.fillStyle='rgba(255,215,0,.95)';ctx.fillText(idx,x+2,y+TSs-11)}
+      }
+    }
+  }
+  document.getElementById('sZoom').textContent=z.toFixed(2)+'×';
+}
+
+function resize(){
+  const r=cv.getBoundingClientRect();cssW=r.width;cssH=r.height;
+  cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);drawView();
+}
+new ResizeObserver(resize).observe(cv);
+
+// ---------- 交互 ----------
+let drag=false,lx=0,ly=0;
+cv.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY});
+window.addEventListener('mouseup',()=>drag=false);
+window.addEventListener('mousemove',e=>{if(!drag)return;const z=view.zoom;view.x-=(e.clientX-lx)/z;view.y-=(e.clientY-ly)/z;lx=e.clientX;ly=e.clientY;drawView()});
+cv.addEventListener('wheel',e=>{e.preventDefault();const z0=view.zoom,f=e.deltaY<0?1.12:1/1.12,mx=e.clientX,my=e.clientY;
+  const wx=view.x+mx/z0,wy=view.y+my/z0;view.zoom=Math.min(10,Math.max(0.25,z0*f));view.x=wx-mx/view.zoom;view.y=wy-my/view.zoom;drawView()},{passive:false});
+const keys={};window.addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+function tick(){const sp=8/view.zoom;let m=false;
+  if(keys['a']||keys['arrowleft']){view.x-=sp;m=true}if(keys['d']||keys['arrowright']){view.x+=sp;m=true}
+  if(keys['w']||keys['arrowup']){view.y-=sp;m=true}if(keys['s']||keys['arrowdown']){view.y+=sp;m=true}
+  if(m)drawView();requestAnimationFrame(tick)}
+
+function updateStats(){
+  document.getElementById('sSeed').textContent=stats.seed;
+  document.getElementById('sGrid').textContent=GW+'×'+GH;
+  document.getElementById('sIsles').textContent=stats.isles;
+  document.getElementById('sLand').textContent=stats.land;
+  document.getElementById('sGrass').textContent=stats.grass;
+  document.getElementById('sPatch').textContent=stats.patches;
+  document.getElementById('sBridge').textContent=stats.bridge;
+}
+
+// 控件
+document.getElementById('grid').onchange=drawView;
+document.getElementById('idx').onchange=drawView;
+document.getElementById('wc3').onchange=drawView;
+document.getElementById('regen').onclick=()=>{const s=+document.getElementById('seed').value||Date.now()%1e8;generate(s)};
+document.getElementById('reset').onclick=()=>{view.x=0;view.y=0;view.zoom=1;drawView()};
+
+// 初始化：等全部图集（wc3_atlas/tiles/*.png）加载完成
+function initView(){const r=cv.getBoundingClientRect();const w=cssW||r.width,h=cssH||r.height;const z=Math.min(w/(GW*TS),h/(GH*TS))||1;view.zoom=z*0.98;view.x=0;view.y=0}
+const missingTiles=[];
+Promise.all(tiles.map((i,k)=>new Promise(r=>{
+  i.onload=()=>{ if(!i.naturalWidth) missingTiles.push(k); r(); };
+  i.onerror=()=>{ missingTiles.push(k); r(); };
+}))).then(()=>{
+  if(missingTiles.length){
+    const sp=document.createElement('span');
+    sp.style.color='#b91c1c';
+    sp.textContent='⚠ 贴图加载失败 '+missingTiles.length+'/'+tiles.length+'（检查 '+TILE_DIR+'）';
+    const f=document.querySelector('footer'); if(f) f.prepend(sp);
+    document.body.setAttribute('data-missing-tiles', missingTiles.join(','));
+  }
+  generate(+document.getElementById('seed').value);
+  initView();resize();drawView();
+  document.body.setAttribute('data-ready','1');
+});
+tick();
+</script>
+</body>
+</html>

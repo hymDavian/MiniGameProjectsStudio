@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>猩红之约</title><script data-openmotion-game-title>
+(() => {
+  const title = document.currentScript.previousElementSibling.textContent;
+  window.addEventListener('load', () => setTimeout(() => { document.title = title; }), { once: true });
+})();
+</script>
+<link rel="icon" href="./assets/icon.svg">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="compliance" hidden>
+  <div class="compliance-card">
+    <h1>猩红之约</h1>
+    <p class="compliance-age">适龄提示 <b id="compliance-age">12+</b></p>
+    <p class="compliance-health" id="compliance-health"></p>
+    <p class="compliance-privacy" id="compliance-privacy"></p>
+    <p class="compliance-hint">未成年人请在监护人陪同下游戏；本作无社交聊天、无现金交易。</p>
+    <p class="compliance-approval" id="compliance-approval" hidden></p>
+    <button id="compliance-ok" type="button">已阅读，进入游戏</button>
+  </div>
+</div>
+<canvas id="game" aria-label="猩红之约战场"></canvas>
+
+<div id="hud">
+  <div id="topbar">
+    <div id="top-meta">
+      <div id="res"></div>
+      <button id="btn-help" type="button">教程</button>
+    </div>
+  </div>
+  <button type="button" id="minimap-btn" aria-label="打开大地图" title="点击打开大地图">
+    <canvas id="minimap" width="168" height="126" aria-hidden="true"></canvas>
+  </button>
+  <div id="quest-rail">
+    <aside id="quest" title="点开任务日志"></aside>
+    <aside id="side-quest" title="点开任务日志" hidden></aside>
+  </div>
+  <div id="left-panel">
+    <div id="party"></div>
+    <div id="consumables" aria-label="消耗品快捷栏"></div>
+  </div>
+  <button id="world-prompt" type="button" hidden aria-label="互动">
+    <b>互</b><small id="world-prompt-label">互动</small>
+  </button>
+  <div id="bubbles" aria-live="polite"></div>
+</div>
+
+<section id="cutscene" hidden>
+  <div class="cut-bar">
+    <div class="cut-name" id="cut-name">旁白</div>
+    <p class="cut-line" id="cut-line"></p>
+    <div class="cut-actions">
+      <button type="button" id="cut-auto" aria-pressed="false" title="开启后台词按时长自动下一句">自动</button>
+      <button type="button" id="cut-skip">跳过</button>
+      <button type="button" id="cut-next">继续</button>
+    </div>
+  </div>
+</section>
+
+<div id="controls" aria-label="触控操作区">
+  <div id="left-dock">
+    <div id="stick-zone">
+      <div id="stick-base"><div id="stick-knob"></div></div>
+    </div>
+  </div>
+  <div id="center-dock">
+    <div id="log" aria-live="polite"></div>
+    <div id="dock-stack">
+      <div id="hero-xp" aria-label="主控经验" title="主控经验">
+        <i id="hero-xp-fill"></i>
+        <span id="hero-xp-label">Lv1 · 0/90</span>
+      </div>
+      <div id="util">
+        <button type="button" class="act util" id="btn-hero" aria-label="角色"><b>角</b><small>角色</small></button>
+        <button type="button" class="act util" id="btn-bag" aria-label="背包"><b>包</b></button>
+        <button type="button" class="act util" id="btn-recall" aria-label="召回"><b>召</b><small>回营</small></button>
+        <button type="button" class="act util" id="btn-craft" aria-label="铁匠"><b>匠</b></button>
+        <button type="button" class="act util" id="btn-shop" aria-label="商店"><b>店</b></button>
+        <button type="button" class="act util" id="btn-leave" aria-label="离开章节" hidden><b>离</b><small>撤离</small></button>
+        <button type="button" class="act util" id="btn-stop" aria-label="停手"><b>停</b></button>
+      </div>
+    </div>
+  </div>
+  <div id="right-deck">
+    <div id="combat" aria-label="技能与攻击">
+      <button type="button" class="sk" id="sk0" data-slot="0"><b>Q</b><small>斩</small><em></em><span class="cd-ring" hidden></span><i class="plus" hidden>+</i></button>
+      <button type="button" class="sk" id="sk1" data-slot="1"><b>F</b><small>剑</small><em></em><span class="cd-ring" hidden></span><i class="plus" hidden>+</i></button>
+      <button type="button" class="sk" id="sk2" data-slot="2"><b>R</b><small>技</small><em></em><span class="cd-ring" hidden></span><i class="plus" hidden>+</i></button>
+      <button type="button" class="sk ult" id="sk3" data-slot="3"><b>T</b><small>大</small><em></em><span class="cd-ring" hidden></span><i class="plus" hidden>+</i></button>
+      <button type="button" class="act" id="btn-atk" aria-label="攻击锁定"><b>攻</b></button>
+    </div>
+  </div>
+</div>
+<div id="skill-aim-hint" hidden>拖动瞄准，松手释放 · 收回取消</div>
+
+<button id="mute" type="button" aria-label="静音">🔊</button>
+
+<section id="lobby" aria-label="战役选择">
+  <div id="lobby-grade" aria-hidden="true"></div>
+  <aside id="lobby-panel">
+    <header id="lobby-head">
+      <p class="lobby-kicker">远征编年</p>
+      <h1>猩红之约</h1>
+      <p id="lobby-sub">选择章节 · 左侧为战场剪影</p>
+    </header>
+    <div id="lobby-chapters" role="listbox" aria-label="章节列表"></div>
+    <div id="lobby-diff" role="group" aria-label="难度选择">
+      <span class="lobby-diff-label">难度</span>
+      <div id="lobby-diff-btns"></div>
+    </div>
+    <div id="lobby-blurb"></div>
+    <div id="lobby-wallet">
+      <span id="lobby-seal">血印 0</span>
+      <button id="lobby-daily" type="button">每日血印</button>
+      <button id="lobby-sub-btn" type="button" hidden>开通订阅</button>
+    </div>
+    <footer id="lobby-foot">
+      <button id="lobby-play" type="button">进入战役</button>
+      <div id="lobby-tools" role="group" aria-label="大厅工具">
+        <button id="lobby-breakout" type="button" class="lobby-lab-btn">突围</button>
+        <button id="lobby-lab" type="button" class="lobby-lab-btn">训练场</button>
+        <button id="lobby-journal" type="button" class="lobby-lab-btn">记事</button>
+        <button id="lobby-badges" type="button" class="lobby-lab-btn">功绩</button>
+        <button id="lobby-help" type="button">说明</button>
+      </div>
+    </footer>
+  </aside>
+</section>
+
+<section id="badge-wall" hidden>
+  <header class="panel-head">
+    <h2>功绩徽章墙</h2>
+    <span id="badge-seal" class="panel-gold"></span>
+    <button id="badge-close" type="button">关闭</button>
+  </header>
+  <p class="panel-hint">蚀刻金属与猩红蜡封。已解锁可装备 1 枚展示于大厅名片；隐藏功绩未达成前不剧透。</p>
+  <div id="badge-equipped" class="badge-equipped"></div>
+  <div id="badge-grid" class="badge-grid" role="list"></div>
+</section>
+
+<div id="ach-toast" hidden aria-live="polite"></div>
+<div id="deny-toast" hidden aria-live="assertive"></div>
+
+<section id="card" hidden>
+  <h1 id="card-title">猩红之约</h1>
+  <p id="card-sub">战役结算</p>
+  <div id="card-grade" hidden><span id="card-grade-letter">A</span><ul id="card-report"></ul></div>
+  <button id="card-share" type="button" hidden>分享战报</button>
+  <ul id="brief" hidden></ul>
+  <button id="start" type="button">返回战役选择</button>
+  <button id="continue" type="button" hidden>继续战役</button>
+  <button id="ad-bonus" type="button" hidden>看广告 · 金币翻倍</button>
+  <button id="open-help" type="button" hidden>机制说明</button>
+</section>
+
+<aside id="coach" hidden>
+  <div class="coach-kicker">引导 <span id="coach-n">1/1</span> · <span id="coach-title">移动</span></div>
+  <p id="coach-text"></p>
+  <div class="coach-actions">
+    <button id="coach-skip" type="button">跳过</button>
+    <button id="coach-next" type="button">下一条</button>
+  </div>
+</aside>
+
+<section id="help" hidden>
+  <h2>机制一览</h2>
+  <div id="help-body">
+    <h3>移动和攻击</h3>
+    <p>摇杆或点地面移动。点敌人，或按「攻 / 锁定」，英雄会追上去普攻。再推摇杆，或按「停」，就取消锁定。靠近宝箱、NPC、铁匠等时，场景旁会出现「互」按钮。</p>
+    <h3>技能与加点</h3>
+    <p>每人 4 个技能，对应 Q F R T。升级得 1 技能点 + 3 属性点。属性点加力量/敏捷/智力；技能点在技能钮金色 + 或角色界面里学。大招要 4 级。</p>
+    <h3>队伍</h3>
+    <p>点左侧队伍头像切换主控。有剩余属性点时头像右上出现 +，可打开角色界面。底部「角」也可打开。其他人标成 AI，会跟随、普攻，并自动放第 1 个技能。</p>
+    <h3>背包和装备</h3>
+    <p>背包全队共享，装备每人一套。点「包」打开：左侧当前主控的六格装备，右侧棋盘格背包。点格子使用/穿戴；点装备槽卸回背包。出售只能在商店交互时进行。战场 HUD 不再常驻装备栏。</p>
+    <h3>合成和商店</h3>
+    <p>「匠」打开铁匠：材料可来自共享背包或任意队员已穿戴装备，成品优先穿到当前主控空槽。「店」是商品棋盘格，右侧可出售共享背包物品。</p>
+    <h3>任务、地图、地形、船、召回</h3>
+    <p>右侧任务卡是当前目标，点开会看整章清单。右上角小地图只点亮走过的区域，黄框是任务点；点击可打开居中大地图。水域与树林、建筑不可穿；陆地单位无法下水。修理船坞可得小船：靠近互动上船，靠岸再互动下船；船在深水被毁且跳不上岸会直接死亡。昼夜会改亮度色温，夜晚视野更短。「召」让活着的队友回到铁匠身边，有冷却。</p>
+    <h3>护甲、仇恨、头目</h3>
+    <p>重甲更抗物理、更怕法术；轻甲相反。奥林的普攻算法术。打得越疼，怪越会追你，力量英雄更容易拉住怪。头目血量到 66% 和 33% 会进入下一阶段，攻得更快，还会叫小怪。</p>
+    <h3>倒地、誓石与存档</h3>
+    <p>英雄倒地不会立刻失败；队友走近或找牧师可救起。正式章节全队倒下会在猩红誓石重生（无失败结算）。成长写入单一存档，已通关章可回刷并用「离」撤离回大厅。</p>
+    <h3>难度、契约、挑战与功绩</h3>
+    <p>大厅可选血契难度。誓石旁契约板接取支线；主线头目后侧翼挑战门可启战。通关、挑战、契约与探索会写入功绩徽章墙，可装备展示徽章。</p>
+  </div>
+  <button id="help-close" type="button">知道了</button>
+</section>
+
+<section id="journal" hidden>
+  <h2>任务日志</h2>
+  <p id="journal-ch"></p>
+  <ul id="journal-list"></ul>
+  <button id="journal-close" type="button">关闭</button>
+</section>
+
+<section id="map-panel" hidden>
+  <header class="inv-head">
+    <h2>战役地图</h2>
+    <span id="map-panel-hint">迷雾外未知 · 黄标为主线</span>
+    <button id="map-panel-close" type="button">关闭</button>
+  </header>
+  <canvas id="map-large" width="640" height="480" aria-label="大地图"></canvas>
+</section>
+
+<section id="hero-panel" hidden>
+  <header class="inv-head">
+    <h2>角色</h2>
+    <span id="hero-panel-pts"></span>
+    <button id="hero-panel-close" type="button">关闭</button>
+  </header>
+  <div id="hero-panel-tabs" class="hero-tabs" role="tablist" aria-label="队员"></div>
+  <div class="hero-sheet">
+    <aside class="hero-sheet-left">
+      <div id="hero-panel-avatar" class="avatar lg" aria-hidden="true"></div>
+      <div id="hero-panel-name" class="hero-panel-name">—</div>
+      <div id="hero-panel-meta" class="hero-panel-meta"></div>
+      <div class="hero-vitals" aria-label="生命与法力">
+        <div class="vital hp">
+          <button type="button" class="stat-ico tippable" data-tip-title="生命" data-tip-body="当前生命 / 生命上限。归零会倒地，队友靠近或牧师可救起。" aria-label="生命说明"><i class="ico-hp"></i></button>
+          <div class="vital-track"><i id="hero-hp-fill"></i><em id="hero-hp-text">0/0</em></div>
+        </div>
+        <div class="vital mp">
+          <button type="button" class="stat-ico tippable" data-tip-title="法力" data-tip-body="当前法力 / 法力上限。释放技能会消耗法力。" aria-label="法力说明"><i class="ico-mp"></i></button>
+          <div class="vital-track"><i id="hero-mp-fill"></i><em id="hero-mp-text">0/0</em></div>
+        </div>
+        <div class="vital xp">
+          <button type="button" class="stat-ico tippable" data-tip-title="经验" data-tip-body="升级经验。满条升 1 级，获得 3 属性点与 1 技能点。" aria-label="经验说明"><i class="ico-xp"></i></button>
+          <div class="vital-track"><i id="hero-panel-xp-fill"></i><em id="hero-panel-xp-text">0/0</em></div>
+        </div>
+      </div>
+      <div class="hero-sec">
+        <h3>基础</h3>
+        <div id="hero-attr-list" class="stat-cards"></div>
+      </div>
+    </aside>
+    <div class="hero-sheet-right">
+      <div class="hero-sec">
+        <h3>战斗</h3>
+        <div id="hero-combat-list" class="stat-grid"></div>
+      </div>
+      <div class="hero-sec">
+        <h3>技能</h3>
+        <div id="hero-skill-list" class="skill-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<aside id="hero-tipboard" class="hero-tipboard" hidden role="tooltip"></aside>
+
+<section id="bag" hidden>
+  <header class="inv-head">
+    <h2>背包与装备</h2>
+    <span id="bag-pts"></span>
+    <button id="bag-close" type="button">关闭</button>
+  </header>
+  <p id="bag-hint">左：当前主控个人装备（点槽卸下）。右：全队共享棋盘格背包（点格使用/穿戴；出售请去商店）。</p>
+  <div class="inv-body">
+    <aside class="equip-pane" aria-label="个人装备">
+      <div class="equip-hero" id="equip-hero-name">—</div>
+      <div class="equip-doll" id="equip-doll"></div>
+      <div class="equip-stats" id="equip-stats"></div>
+    </aside>
+    <div class="bag-pane">
+      <h3>共享背包</h3>
+      <div id="bag-grid" class="bag-chess" aria-label="背包棋盘格"></div>
+      <div id="bag-actions" class="bag-actions" hidden>
+        <span id="bag-sel-name"></span>
+        <button id="bag-act-use" type="button" hidden>使用</button>
+        <button id="bag-act-eq" type="button" hidden>穿戴</button>
+        <button id="bag-act-reroll" type="button" hidden>重抽词条</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modal" hidden>
+  <h2 id="modal-title"></h2>
+  <div id="modal-choices"></div>
+  <button id="modal-close" type="button">关闭</button>
+</section>
+
+<section id="forge-panel" hidden>
+  <header class="panel-head">
+    <h2>铁匠合成</h2>
+    <span id="forge-gold" class="panel-gold"></span>
+    <button id="forge-close" type="button">关闭</button>
+  </header>
+  <p class="panel-hint">选择配方查看材料。材料可来自共享背包，或任意队员已穿戴的装备；成品优先穿到当前主控空槽。</p>
+  <div class="forge-body">
+    <div id="forge-recipes" class="recipe-list" role="listbox" aria-label="配方列表"></div>
+    <div class="recipe-detail">
+      <div id="forge-formula"></div>
+      <button id="forge-craft" type="button" disabled>合成</button>
+    </div>
+  </div>
+</section>
+
+<section id="shop-panel" hidden>
+  <header class="panel-head">
+    <h2>商店</h2>
+    <span id="shop-gold" class="panel-gold"></span>
+    <button id="shop-close" type="button">关闭</button>
+  </header>
+  <div class="shop-body">
+    <div class="shop-col">
+      <h3>商品 · 点格购买</h3>
+      <div id="shop-goods" class="item-grid"></div>
+    </div>
+    <div class="shop-col">
+      <h3>背包 · 点格出售</h3>
+      <div id="shop-bag" class="item-grid"></div>
+    </div>
+  </div>
+</section>
+
+<section id="contract-panel" hidden>
+  <header class="panel-head">
+    <h2>血契契约板</h2>
+    <button id="contract-close" type="button">关闭</button>
+  </header>
+  <p class="panel-hint">可重复支线：清剿 / 猎精英 / 破图腾。完成得经验金与词条切片；冷却后可刷新。</p>
+  <div id="contract-active" class="contract-active"></div>
+  <div id="contract-offers" class="contract-offers"></div>
+  <footer class="contract-foot">
+    <button id="contract-refresh" type="button">刷新契约</button>
+    <button id="contract-abandon" type="button" hidden>放弃当前</button>
+    <button id="contract-turnin" type="button" hidden>交令领赏</button>
+  </footer>
+</section>
+
+<section id="race-hub-panel" hidden>
+  <header class="panel-head">
+    <h2 id="race-hub-title">种族枢纽</h2>
+    <span id="race-hub-gold" class="panel-gold"></span>
+    <button id="race-hub-close" type="button">关闭</button>
+  </header>
+  <p id="race-hub-hint" class="panel-hint">雇佣、特货、祝福与种族被动。雇佣兵仅本章有效。</p>
+  <div id="race-hub-body" class="race-hub-body"></div>
+</section>
+
+<script type="module" src="./client.js"></script>
+</body>
+</html>

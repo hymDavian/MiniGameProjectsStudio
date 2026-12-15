@@ -1,0 +1,20 @@
+{
+  "importedAt": "2026-12-07T14:59:50.946Z",
+  "sourceGame": "shiyuanhuilang",
+  "sourcePath": "G:\\MyProjects\\233\\shiyuanhuilang\\public",
+  "added": 0,
+  "updated": 202,
+  "counts": {
+    "icons": 87,
+    "audio": 109,
+    "sceneTiles": 6
+  },
+  "excluded": {
+    "voice": "角色语音，绑定英灵人设，不入库",
+    "characterEnemyImages": "立绘/敌怪立绘/装备图，玩法与题材绑定",
+    "battleFx": "战斗特效序列帧体积大且与技能 ID 强绑定",
+    "bgm": "曲目与噬渊氛围强绑定，其他游戏需单独选曲",
+    "animations": "Spine/行走动画包按英雄 ID 组织，非通用"
+  },
+  "usage": "node tools/pipeline.mjs copy-art --game <id> --asset <catalog id>"
+}

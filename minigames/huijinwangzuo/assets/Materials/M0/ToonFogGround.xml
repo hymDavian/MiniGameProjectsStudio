@@ -1,0 +1,10 @@
+<material>
+    <surfaceshader name="Shaders/M0/ToonFogGround.shader" />
+    <surfacetexture name="fog_map" texture="Textures/FogTest.png" />
+    <surfacetexture name="albedo_map" texture="Textures/FogTest.png" />
+    <parameter name="albedo_tint" value="0.42 0.62 0.35 1" />
+    <parameter name="fog_color" value="0.02 0.02 0.03 1" />
+    <parameter name="fog_soft" value="0.02" />
+    <parameter name="fog_source_count" value="0" />
+    <parameter name="debug_mode" value="0.0" />
+</material>

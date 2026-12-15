@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#05070a">
+    <meta name="screen-orientation" content="landscape">
+    <title>城堡争锋</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; height: 100%; overflow: hidden; background: #05070a; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #f5f5f5;
+        }
+        #app { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+    </style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="./adapter/platform.js"></script>
+<!-- 入口走 boot.js：先预载 src/config/game.json 与 project-meta.json，再动态接入 main.js -->
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>

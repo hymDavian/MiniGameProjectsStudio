@@ -1,0 +1,20 @@
+[
+  {
+    "source": "public/audio/bgm/AI音乐-Original instrumenta-1.wav",
+    "output": "public/audio/bgm/menu-loop.wav",
+    "seconds": 42.45,
+    "rms": 0.1,
+    "crossfadeSeconds": 1.2,
+    "seamSampleDelta": 0.0043278065232070315,
+    "cutoffHz": 2400
+  },
+  {
+    "source": "public/audio/bgm/AI音乐-Original instrumenta-1 (1).wav",
+    "output": "public/audio/bgm/dungeon-loop.wav",
+    "seconds": 41.05,
+    "rms": 0.07,
+    "crossfadeSeconds": 1.2,
+    "seamSampleDelta": 0.0047672756428201605,
+    "cutoffHz": 1400
+  }
+]

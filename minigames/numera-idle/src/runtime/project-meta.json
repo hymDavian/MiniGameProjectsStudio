@@ -1,0 +1,4 @@
+{
+  "projectId": "numera-idle-local",
+  "runtimeServices": { "ads": false, "iap": false, "assets": false, "analytics": false }
+}

@@ -1,0 +1,10 @@
+{
+  "https://developer-api.mgsapi.online|game:CCQEC237VvlpZFBaDkbq": {
+    "recordedAt": "2026-12-13T20:55:05.0279354+08:00",
+    "choice": "both"
+  },
+  "https://developer-api.mgsapi.online|game:CCQEC237VvlpZFBaDkbq|sensitive-word": {
+    "recordedAt": "2026-12-13T12:55:05.1890889+00:00",
+    "choice": "not-needed"
+  }
+}

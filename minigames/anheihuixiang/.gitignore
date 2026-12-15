@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env
+.env.*
+
+# 总集公共平台目录联接，由根目录 node tools/pipeline.mjs link 重建
+/vendor/platform

@@ -1,0 +1,10 @@
+﻿{
+    "https://developer-api.mgsapi.online|game:ctdeqLDtOpmpUcIRwhIJ|sensitive-word":  {
+                                                                                         "recordedAt":  "2026-11-29T19:52:31.1491548+00:00",
+                                                                                         "choice":  "not-needed"
+                                                                                     },
+    "https://developer-api.mgsapi.online|game:ctdeqLDtOpmpUcIRwhIJ":  {
+                                                                          "recordedAt":  "2026-11-29T18:29:22.5149950+00:00",
+                                                                          "choice":  "skip"
+                                                                      }
+}

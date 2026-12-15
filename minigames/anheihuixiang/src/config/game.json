@@ -1,0 +1,2737 @@
+{
+  "gameplay": {
+    "categoryName": "核心逻辑",
+    "categoryPriority": 10,
+    "gameName": {
+      "title": "游戏名称",
+      "type": "string",
+      "value": "暗黑回响"
+    }
+  },
+  "ui": {
+    "categoryName": "界面表现",
+    "categoryPriority": 20,
+    "backgroundGradient": {
+      "title": "背景渐变",
+      "type": "gradient",
+      "value": {
+        "type": "linear",
+        "angle": 155,
+        "from": "#08090c",
+        "to": "#1a1118"
+      }
+    }
+  },
+  "blessing": {
+    "categoryName": "回响祝福",
+    "categoryPriority": 60,
+    "initialChoices": {
+      "title": "初始候选数量",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 1,
+        "max": 5,
+        "step": 1
+      },
+      "description": "营地开始远征时，初始祝福提供几张候选卡。"
+    },
+    "freeRerolls": {
+      "title": "免费重随次数",
+      "type": "number",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 5,
+        "step": 1
+      },
+      "description": "每次祝福选择可免费重随的次数。"
+    },
+    "adRerolls": {
+      "title": "广告重随次数",
+      "type": "number",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 5,
+        "step": 1
+      },
+      "description": "每次祝福选择可看广告重随的次数，不发放余烬币。"
+    },
+    "adRerollsPerRun": {
+      "title": "每局广告重随上限",
+      "type": "number",
+      "value": 6,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "extraEmberCost": {
+      "title": "余烬额外祝福价格",
+      "type": "number",
+      "value": 20,
+      "ui": {
+        "min": 0,
+        "max": 9999,
+        "step": 1
+      },
+      "description": "仅在服务端配置了 blessing_extra_draw 兑换项时可用。"
+    },
+    "maxBlessings": {
+      "title": "祝福槽上限",
+      "type": "number",
+      "value": 8,
+      "ui": {
+        "min": 1,
+        "max": 20,
+        "step": 1
+      }
+    },
+    "maxRank": {
+      "title": "祝福最高等级",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 1,
+        "max": 5,
+        "step": 1
+      }
+    },
+    "shrineChance": {
+      "title": "祝福神殿出现率",
+      "type": "number",
+      "value": 0.6,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.05
+      }
+    },
+    "shrineChanceHighDepth": {
+      "title": "高层神殿出现率",
+      "type": "number",
+      "value": 0.75,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.05
+      }
+    },
+    "carryVitalsBetweenFloors": {
+      "title": "层间保留生命法力",
+      "type": "boolean",
+      "value": true,
+      "description": "开启时按比例携带生命与法力，不自动回满。"
+    },
+    "adDailyLimit": {
+      "title": "祝福广告每日上限",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      },
+      "description": "与看广告得余烬分开计数。"
+    }
+  },
+  "iap": {
+    "categoryName": "内购配置",
+    "categoryPriority": 90,
+    "appKey": {
+      "title": "乐园 AppKey",
+      "type": "string",
+      "value": "10000076674"
+    },
+    "cpId": {
+      "title": "乐园 CpId",
+      "type": "string",
+      "value": "100700469"
+    },
+    "hasServer": {
+      "title": "是否有服务端发货",
+      "type": "boolean",
+      "value": true
+    },
+    "enableTestEmberProduct": {
+      "title": "显示旧内测商品（服务端已停用）",
+      "type": "boolean",
+      "value": false,
+      "description": "旧的超高倍率内测商品已在服务端停用，避免绕过正式1:1汇率。该开关只控制客户端显示，无法启用已下架商品；已创建的旧订单仍按原快照查询到账。"
+    }
+  },
+  "rarity": {
+    "categoryName": "品阶权重",
+    "categoryPriority": 35,
+    "normalRarity": {
+      "title": "普通怪品阶权重",
+      "type": "object",
+      "value": {
+        "normal": {
+          "title": "普通",
+          "type": "number",
+          "value": 1000,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "superior": {
+          "title": "精良",
+          "type": "number",
+          "value": 90,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "magic": {
+          "title": "魔法",
+          "type": "number",
+          "value": 50,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "rare": {
+          "title": "稀有",
+          "type": "number",
+          "value": 10,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 5
+          }
+        },
+        "set": {
+          "title": "套装",
+          "type": "number",
+          "value": 3,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        "unique": {
+          "title": "暗金",
+          "type": "number",
+          "value": 2,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 1
+          }
+        }
+      },
+      "description": "击杀普通怪时各品阶的相对权重；数值越大越容易掉落该品阶。"
+    },
+    "championRarity": {
+      "title": "强化怪品阶权重",
+      "type": "object",
+      "value": {
+        "normal": {
+          "title": "普通",
+          "type": "number",
+          "value": 350,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "superior": {
+          "title": "精良",
+          "type": "number",
+          "value": 90,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "magic": {
+          "title": "魔法",
+          "type": "number",
+          "value": 70,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "rare": {
+          "title": "稀有",
+          "type": "number",
+          "value": 10,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "set": {
+          "title": "套装",
+          "type": "number",
+          "value": 2,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        "unique": {
+          "title": "暗金",
+          "type": "number",
+          "value": 1,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 1
+          }
+        }
+      },
+      "description": "强化怪（蓝名）的品阶相对权重。"
+    },
+    "eliteRarity": {
+      "title": "精英怪品阶权重",
+      "type": "object",
+      "value": {
+        "normal": {
+          "title": "普通",
+          "type": "number",
+          "value": 100,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "superior": {
+          "title": "精良",
+          "type": "number",
+          "value": 100,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "magic": {
+          "title": "魔法",
+          "type": "number",
+          "value": 120,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "rare": {
+          "title": "稀有",
+          "type": "number",
+          "value": 90,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "set": {
+          "title": "套装",
+          "type": "number",
+          "value": 30,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 1
+          }
+        },
+        "unique": {
+          "title": "暗金",
+          "type": "number",
+          "value": 10,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 1
+          }
+        }
+      },
+      "description": "精英怪（金名）的品阶相对权重。"
+    },
+    "bossRarity": {
+      "title": "Boss 品阶权重",
+      "type": "object",
+      "value": {
+        "normal": {
+          "title": "普通",
+          "type": "number",
+          "value": 0,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "superior": {
+          "title": "精良",
+          "type": "number",
+          "value": 20,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "magic": {
+          "title": "魔法",
+          "type": "number",
+          "value": 320,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "rare": {
+          "title": "稀有",
+          "type": "number",
+          "value": 600,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 10
+          }
+        },
+        "set": {
+          "title": "套装",
+          "type": "number",
+          "value": 180,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 5
+          }
+        },
+        "unique": {
+          "title": "暗金",
+          "type": "number",
+          "value": 160,
+          "ui": {
+            "min": 0,
+            "max": 100000,
+            "step": 5
+          }
+        }
+      },
+      "description": "Boss 的品阶相对权重；Boss 首件装备仍会按掉落规则保底稀有。"
+    }
+  },
+  "loot": {
+    "categoryName": "掉落概率",
+    "categoryPriority": 34,
+    "normalDropChance": {
+      "title": "普通怪掉落装备概率",
+      "type": "float",
+      "value": 0.05,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      },
+      "description": "0.2 表示 20%。"
+    },
+    "championDropChance": {
+      "title": "强化怪掉落装备概率",
+      "type": "float",
+      "value": 0.2,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      },
+      "description": "0.6 表示 60%。"
+    },
+    "eliteDropCount": {
+      "title": "精英怪掉落装备件数",
+      "type": "number",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 1
+      }
+    },
+    "bossDropCount": {
+      "title": "Boss 掉落装备件数",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 1
+      }
+    },
+    "bossFirstRare": {
+      "title": "Boss 首件保底稀有",
+      "type": "boolean",
+      "value": true
+    },
+    "goldRandomMin": {
+      "title": "金币随机下限",
+      "type": "float",
+      "value": 0.8,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.1
+      }
+    },
+    "goldRandomMax": {
+      "title": "金币随机上限",
+      "type": "float",
+      "value": 1.4,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.1
+      }
+    },
+    "goldDepthBonus": {
+      "title": "每层金币加成",
+      "type": "float",
+      "value": 0.28,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      },
+      "description": "0.28 表示每深入一层金币增加 28%。"
+    },
+    "runeNormalChance": {
+      "title": "普通怪符文掉率",
+      "type": "float",
+      "value": 0.01,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      },
+      "description": "0.018 表示 1.8%。"
+    },
+    "runeChampionChance": {
+      "title": "强化怪符文掉率",
+      "type": "float",
+      "value": 0.03,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "runeEliteChance": {
+      "title": "精英怪符文掉率",
+      "type": "float",
+      "value": 0.07,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "runeBossChance": {
+      "title": "Boss 符文掉率",
+      "type": "float",
+      "value": 0.2,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "gemNormalChance": {
+      "title": "普通怪宝石掉率",
+      "type": "float",
+      "value": 0.01,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      },
+      "description": "0.016 表示 1.6%。"
+    },
+    "gemChampionChance": {
+      "title": "强化怪宝石掉率",
+      "type": "float",
+      "value": 0.03,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "gemEliteChance": {
+      "title": "精英怪宝石掉率",
+      "type": "float",
+      "value": 0.07,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "gemBossChance": {
+      "title": "Boss 宝石掉率",
+      "type": "float",
+      "value": 0.8,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "potionNormalChance": {
+      "title": "普通怪药水掉率",
+      "type": "float",
+      "value": 0.08,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "potionChampionChance": {
+      "title": "强化怪药水掉率",
+      "type": "float",
+      "value": 0.1,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "potionEliteChance": {
+      "title": "精英怪药水掉率",
+      "type": "float",
+      "value": 0.25,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "potionBossChance": {
+      "title": "Boss 药水掉率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "potionHpChance": {
+      "title": "掉治疗药水的比例",
+      "type": "float",
+      "value": 0.55,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "description": "其余比例掉落法力药水。"
+    },
+    "ilvlDepthFactor": {
+      "title": "每层掉落物等",
+      "type": "float",
+      "value": 4,
+      "ui": {
+        "min": 0,
+        "max": 50,
+        "step": 1
+      }
+    },
+    "ilvlJitter": {
+      "title": "掉落物等浮动",
+      "type": "number",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      },
+      "description": "在基础物等上下浮动多少级。"
+    },
+    "bossIlvlBonus": {
+      "title": "Boss 掉落物等加成",
+      "type": "number",
+      "value": 4,
+      "ui": {
+        "min": 0,
+        "max": 50,
+        "step": 1
+      }
+    },
+    "mfMagicMult": {
+      "title": "MF 对魔法装备加成",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.1
+      },
+      "description": "每 100% MF 额外提高的权重倍率。"
+    },
+    "mfRareMult": {
+      "title": "MF 对稀有装备加成",
+      "type": "float",
+      "value": 1.5,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.1
+      }
+    },
+    "mfSetMult": {
+      "title": "MF 对套装加成",
+      "type": "float",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.1
+      }
+    },
+    "mfUniqueMult": {
+      "title": "MF 对暗金加成",
+      "type": "float",
+      "value": 2.5,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.1
+      }
+    }
+  },
+  "item": {
+    "categoryName": "装备与词条",
+    "categoryPriority": 40,
+    "etherealChance": {
+      "title": "无形装备概率",
+      "type": "float",
+      "value": 0.055,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      },
+      "description": "0.055 表示 5.5%。仅武器、胸甲、头盔、盾牌可无形。"
+    },
+    "etherealPower": {
+      "title": "无形基础伤害/防御加成",
+      "type": "float",
+      "value": 0.5,
+      "ui": {
+        "min": 0,
+        "max": 3,
+        "step": 0.01
+      },
+      "description": "0.35 表示基础伤害与防御提高 35%。"
+    },
+    "superiorAffixMin": {
+      "title": "精良增强属性下限",
+      "type": "number",
+      "value": 8,
+      "ui": {
+        "min": 0,
+        "max": 500,
+        "step": 1
+      }
+    },
+    "superiorAffixMax": {
+      "title": "精良增强属性上限",
+      "type": "number",
+      "value": 16,
+      "ui": {
+        "min": 0,
+        "max": 500,
+        "step": 1
+      }
+    },
+    "whiteSocketChance": {
+      "title": "白装/精良自带孔概率",
+      "type": "float",
+      "value": 0.28,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "magicOneAffixChance": {
+      "title": "魔法装单条词缀概率",
+      "type": "float",
+      "value": 0.22,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      },
+      "description": "未触发时生成 2 条词缀。"
+    },
+    "rareAffixMin": {
+      "title": "稀有装词缀数量下限",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 1,
+        "max": 6,
+        "step": 1
+      }
+    },
+    "rareAffixMax": {
+      "title": "稀有装词缀数量上限",
+      "type": "number",
+      "value": 6,
+      "ui": {
+        "min": 1,
+        "max": 6,
+        "step": 1
+      }
+    },
+    "maxPrefixCount": {
+      "title": "前缀词缀上限",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 1,
+        "max": 6,
+        "step": 1
+      }
+    },
+    "maxSuffixCount": {
+      "title": "后缀词缀上限",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 1,
+        "max": 6,
+        "step": 1
+      }
+    },
+    "affixTierDowngradeChance": {
+      "title": "词缀降一档概率",
+      "type": "float",
+      "value": 0.25,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "description": "未触发时使用当前物等可用的最高档词缀。"
+    },
+    "helmetRevealChance": {
+      "title": "头盔附照亮概率",
+      "type": "float",
+      "value": 0.2,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "description": "仅魔法、稀有、套装、暗金头盔生效。"
+    },
+    "helmetRevealMin": {
+      "title": "头盔照亮下限",
+      "type": "number",
+      "value": 1,
+      "ui": {
+        "min": 1,
+        "max": 2,
+        "step": 1
+      }
+    },
+    "helmetRevealMax": {
+      "title": "头盔照亮上限",
+      "type": "number",
+      "value": 2,
+      "ui": {
+        "min": 1,
+        "max": 2,
+        "step": 1
+      }
+    },
+    "baseReqMargin": {
+      "title": "底材可用物等余量",
+      "type": "number",
+      "value": 4,
+      "ui": {
+        "min": 0,
+        "max": 50,
+        "step": 1
+      },
+      "description": "物等加该值决定可出现的底材需求等级。"
+    },
+    "baseTierWeight": {
+      "title": "底材档次权重系数",
+      "type": "float",
+      "value": 2.2,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.1
+      },
+      "description": "权重为 1 + 底材档次 × 该系数。"
+    },
+    "uniqueIlvlWindow": {
+      "title": "暗金物等放宽",
+      "type": "number",
+      "value": 8,
+      "ui": {
+        "min": 0,
+        "max": 99,
+        "step": 1
+      }
+    },
+    "uniqueWeightFalloff": {
+      "title": "暗金物等差值衰减",
+      "type": "float",
+      "value": 0.4,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.05
+      }
+    },
+    "setIlvlWindow": {
+      "title": "套装物等放宽",
+      "type": "number",
+      "value": 8,
+      "ui": {
+        "min": 0,
+        "max": 99,
+        "step": 1
+      }
+    },
+    "setWeightFalloff": {
+      "title": "套装物等差值衰减",
+      "type": "float",
+      "value": 0.35,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.05
+      }
+    },
+    "categoryWeights": {
+      "title": "底材部位权重",
+      "type": "object",
+      "value": {
+        "weapon": {
+          "title": "武器",
+          "type": "float",
+          "value": 34,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "armor": {
+          "title": "胸甲",
+          "type": "float",
+          "value": 22,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "helm": {
+          "title": "头盔",
+          "type": "float",
+          "value": 11,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "shield": {
+          "title": "盾牌",
+          "type": "float",
+          "value": 6,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "gloves": {
+          "title": "手套",
+          "type": "float",
+          "value": 7,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "boots": {
+          "title": "靴子",
+          "type": "float",
+          "value": 7,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "belt": {
+          "title": "腰带",
+          "type": "float",
+          "value": 6,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "amulet": {
+          "title": "项链",
+          "type": "float",
+          "value": 3.5,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "ring": {
+          "title": "戒指",
+          "type": "float",
+          "value": 3.5,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        }
+      },
+      "description": "决定掉落装备落在哪个部位的相对权重。"
+    },
+    "valueUniqueMult": {
+      "title": "暗金价值倍率",
+      "type": "float",
+      "value": 26,
+      "ui": {
+        "min": 0,
+        "max": 200,
+        "step": 0.5
+      }
+    },
+    "valueSetMult": {
+      "title": "套装价值倍率",
+      "type": "float",
+      "value": 18,
+      "ui": {
+        "min": 0,
+        "max": 200,
+        "step": 0.5
+      }
+    },
+    "valueRareMult": {
+      "title": "稀有价值倍率",
+      "type": "float",
+      "value": 8,
+      "ui": {
+        "min": 0,
+        "max": 200,
+        "step": 0.5
+      }
+    },
+    "valueMagicMult": {
+      "title": "魔法价值倍率",
+      "type": "float",
+      "value": 3.2,
+      "ui": {
+        "min": 0,
+        "max": 200,
+        "step": 0.1
+      }
+    },
+    "valueSuperiorMult": {
+      "title": "精良价值倍率",
+      "type": "float",
+      "value": 1.4,
+      "ui": {
+        "min": 0,
+        "max": 200,
+        "step": 0.1
+      }
+    },
+    "valueIlvlFactor": {
+      "title": "物等价值加成",
+      "type": "float",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      }
+    },
+    "valueAffixBase": {
+      "title": "词缀基础价值",
+      "type": "float",
+      "value": 8,
+      "ui": {
+        "min": 0,
+        "max": 500,
+        "step": 1
+      }
+    },
+    "valueAffixTier": {
+      "title": "词缀档次价值",
+      "type": "float",
+      "value": 14,
+      "ui": {
+        "min": 0,
+        "max": 500,
+        "step": 1
+      }
+    },
+    "valueMod": {
+      "title": "固定属性价值",
+      "type": "float",
+      "value": 20,
+      "ui": {
+        "min": 0,
+        "max": 500,
+        "step": 1
+      }
+    },
+    "valueRuneword": {
+      "title": "符文之语附加价值",
+      "type": "float",
+      "value": 800,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 50
+      }
+    },
+    "valueEtherealMult": {
+      "title": "无形价值倍率",
+      "type": "float",
+      "value": 1.4,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.05
+      }
+    },
+    "sellEquipMult": {
+      "title": "装备出售价比例",
+      "type": "float",
+      "value": 0.35,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "sellMaterialMult": {
+      "title": "符文/宝石出售价比例",
+      "type": "float",
+      "value": 0.5,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "sellEquipMin": {
+      "title": "装备最低出售价",
+      "type": "float",
+      "value": 12,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 1
+      }
+    },
+    "sellMaterialMin": {
+      "title": "符文/宝石最低出售价",
+      "type": "float",
+      "value": 20,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 1
+      }
+    },
+    "runeValueBase": {
+      "title": "符文价值基数",
+      "type": "float",
+      "value": 30,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 1
+      }
+    },
+    "runeValueExponent": {
+      "title": "符文价值指数",
+      "type": "float",
+      "value": 1.7,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.05
+      }
+    },
+    "gemValueBase": {
+      "title": "宝石价值基数",
+      "type": "float",
+      "value": 60,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 1
+      }
+    },
+    "runeMaxIndexBase": {
+      "title": "符文深度池基础号数",
+      "type": "number",
+      "value": 9,
+      "ui": {
+        "min": 0,
+        "max": 32,
+        "step": 1
+      },
+      "description": "深度 1 时可出现的最高符文序号索引。"
+    },
+    "runeDepthStep": {
+      "title": "每层符文池成长",
+      "type": "float",
+      "value": 2.4,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.1
+      }
+    },
+    "gemTierDepthDivisor": {
+      "title": "宝石升阶层数间隔",
+      "type": "float",
+      "value": 2,
+      "ui": {
+        "min": 0.1,
+        "max": 20,
+        "step": 0.1
+      },
+      "description": "深度每增加该值，宝石基础档位提高 1。"
+    },
+    "gemTierBonusChance": {
+      "title": "宝石额外升阶概率",
+      "type": "float",
+      "value": 0.4,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    "rareForLevelChance": {
+      "title": "随机稀有装备概率",
+      "type": "float",
+      "value": 0.72,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "description": "未触发时生成魔法装备。"
+    },
+    "rareLevelJitterMin": {
+      "title": "随机装备物等浮动下限",
+      "type": "number",
+      "value": -3,
+      "ui": {
+        "min": -20,
+        "max": 20,
+        "step": 1
+      }
+    },
+    "rareLevelJitterMax": {
+      "title": "随机装备物等浮动上限",
+      "type": "number",
+      "value": 5,
+      "ui": {
+        "min": -20,
+        "max": 20,
+        "step": 1
+      }
+    }
+  },
+  "monster": {
+    "categoryName": "怪物与关卡",
+    "categoryPriority": 50,
+    "packSizeMin": {
+      "title": "每包怪物数量下限",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "packSizeMax": {
+      "title": "每包怪物数量上限",
+      "type": "number",
+      "value": 8,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "eliteChanceBase": {
+      "title": "精英怪基础概率",
+      "type": "float",
+      "value": 0.1,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      },
+      "description": "每个怪物包第一只参与精英判定。"
+    },
+    "eliteChancePerDepth": {
+      "title": "每层精英概率增长",
+      "type": "float",
+      "value": 0.008,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "eliteChanceMax": {
+      "title": "精英概率上限",
+      "type": "float",
+      "value": 0.6,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    "championChance": {
+      "title": "强化怪概率",
+      "type": "float",
+      "value": 0.2,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      },
+      "description": "精英判定失败后，每只怪独立判定强化。"
+    },
+    "monsterLevelPerDepth": {
+      "title": "每层怪物等级",
+      "type": "float",
+      "value": 5,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.5
+      }
+    },
+    "monsterLevelJitter": {
+      "title": "怪物等级浮动",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      }
+    },
+    "monsterLevelMax": {
+      "title": "怪物等级上限",
+      "type": "number",
+      "value": 99,
+      "ui": {
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    },
+    "hpLevelScale": {
+      "title": "每级生命成长",
+      "type": "float",
+      "value": 0.14,
+      "ui": {
+        "min": 0,
+        "max": 5,
+        "step": 0.01
+      },
+      "description": "0.11 表示每级生命提高 11%。"
+    },
+    "damageLevelScale": {
+      "title": "每级伤害成长",
+      "type": "float",
+      "value": 0.08,
+      "ui": {
+        "min": 0,
+        "max": 5,
+        "step": 0.005
+      }
+    },
+    "defenseLevelScale": {
+      "title": "每级防御成长",
+      "type": "float",
+      "value": 0.08,
+      "ui": {
+        "min": 0,
+        "max": 5,
+        "step": 0.005
+      }
+    },
+    "championHpMult": {
+      "title": "强化怪生命倍率",
+      "type": "float",
+      "value": 2.5,
+      "ui": {
+        "min": 0.1,
+        "max": 50,
+        "step": 0.1
+      }
+    },
+    "championDamageMult": {
+      "title": "强化怪伤害倍率",
+      "type": "float",
+      "value": 1.2,
+      "ui": {
+        "min": 0.1,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "championAttackCdMult": {
+      "title": "强化怪攻击间隔倍率",
+      "type": "float",
+      "value": 0.9,
+      "ui": {
+        "min": 0.1,
+        "max": 5,
+        "step": 0.05
+      },
+      "description": "0.9 表示攻击间隔缩短为 90%。"
+    },
+    "eliteHpMult": {
+      "title": "精英怪生命倍率",
+      "type": "float",
+      "value": 4,
+      "ui": {
+        "min": 0.1,
+        "max": 50,
+        "step": 0.1
+      }
+    },
+    "eliteDamageMult": {
+      "title": "精英怪伤害倍率",
+      "type": "float",
+      "value": 1.45,
+      "ui": {
+        "min": 0.1,
+        "max": 50,
+        "step": 0.05
+      }
+    },
+    "eliteAttackSpeedMult": {
+      "title": "精英怪攻速倍率",
+      "type": "float",
+      "value": 1.2,
+      "ui": {
+        "min": 0.1,
+        "max": 10,
+        "step": 0.05
+      }
+    },
+    "eliteDoubleModChance": {
+      "title": "精英双词缀概率",
+      "type": "float",
+      "value": 0.4,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    "expDepthScale": {
+      "title": "每层经验成长",
+      "type": "float",
+      "value": 0.35,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "eliteExpMult": {
+      "title": "精英经验倍率",
+      "type": "float",
+      "value": 3.2,
+      "ui": {
+        "min": 0.1,
+        "max": 100,
+        "step": 0.1
+      }
+    },
+    "championExpMult": {
+      "title": "强化经验倍率",
+      "type": "float",
+      "value": 1.9,
+      "ui": {
+        "min": 0.1,
+        "max": 100,
+        "step": 0.1
+      }
+    },
+    "eliteGoldMult": {
+      "title": "精英金币倍率",
+      "type": "float",
+      "value": 4,
+      "ui": {
+        "min": 0.1,
+        "max": 100,
+        "step": 0.1
+      }
+    },
+    "championGoldMult": {
+      "title": "强化金币倍率",
+      "type": "float",
+      "value": 2.2,
+      "ui": {
+        "min": 0.1,
+        "max": 100,
+        "step": 0.1
+      }
+    },
+    "bossHpBase": {
+      "title": "Boss 生命基础倍率",
+      "type": "float",
+      "value": 0.7,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.05
+      }
+    },
+    "bossHpDepthScale": {
+      "title": "Boss 每层生命成长",
+      "type": "float",
+      "value": 0.15,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "bossDamageDepthScale": {
+      "title": "Boss 每层伤害成长",
+      "type": "float",
+      "value": 0.11,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "bossDefenseDepthScale": {
+      "title": "Boss 每层防御成长",
+      "type": "float",
+      "value": 0.1,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "bossExpDepthScale": {
+      "title": "Boss 每层经验成长",
+      "type": "float",
+      "value": 0.35,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "bossGoldDepthScale": {
+      "title": "Boss 每层金币成长",
+      "type": "float",
+      "value": 0.4,
+      "ui": {
+        "min": 0,
+        "max": 10,
+        "step": 0.01
+      }
+    },
+    "bossLevelPerDepth": {
+      "title": "Boss 每层等级",
+      "type": "float",
+      "value": 6,
+      "ui": {
+        "min": 0,
+        "max": 50,
+        "step": 1
+      }
+    },
+    "bossLevelBase": {
+      "title": "Boss 基础等级",
+      "type": "float",
+      "value": 5,
+      "ui": {
+        "min": 0,
+        "max": 200,
+        "step": 1
+      }
+    },
+    "bossMinionCount": {
+      "title": "Boss 随从数量",
+      "type": "number",
+      "value": 4,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      }
+    },
+    "maxDepth": {
+      "title": "地牢层数上限",
+      "type": "number",
+      "value": 99,
+      "ui": {
+        "min": 1,
+        "max": 999,
+        "step": 1
+      }
+    },
+    "hpGlobalMult": {
+      "title": "全局怪物生命倍率",
+      "type": "float",
+      "value": 1.4,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.05
+      },
+      "description": "用于整体调节难度，不影响装备掉落。"
+    },
+    "damageGlobalMult": {
+      "title": "全局怪物伤害倍率",
+      "type": "float",
+      "value": 0.8,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.05
+      }
+    },
+    "expGlobalMult": {
+      "title": "全局经验倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.05
+      }
+    },
+    "goldGlobalMult": {
+      "title": "全局金币倍率",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.05
+      }
+    }
+  },
+  "progression": {
+    "categoryName": "角色成长",
+    "categoryPriority": 60,
+    "maxLevel": {
+      "title": "角色等级上限",
+      "type": "number",
+      "value": 99,
+      "ui": {
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    },
+    "expBase": {
+      "title": "升级经验常数",
+      "type": "float",
+      "value": 30,
+      "ui": {
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      "description": "升级所需经验 = 常数 + 等级×线性 + 等级²×平方项。"
+    },
+    "expLinear": {
+      "title": "升级经验线性项",
+      "type": "float",
+      "value": 24,
+      "ui": {
+        "min": 0,
+        "max": 100000,
+        "step": 1
+      }
+    },
+    "expQuadratic": {
+      "title": "升级经验平方项",
+      "type": "float",
+      "value": 3.6,
+      "ui": {
+        "min": 0,
+        "max": 10000,
+        "step": 0.1
+      }
+    },
+    "skillPointsPerLevel": {
+      "title": "每级技能点",
+      "type": "number",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      }
+    },
+    "startingGold": {
+      "title": "新角色初始金币",
+      "type": "float",
+      "value": 120,
+      "ui": {
+        "min": 0,
+        "max": 1000000,
+        "step": 10
+      }
+    },
+    "startingHpPotions": {
+      "title": "新角色初始治疗药水",
+      "type": "number",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 99,
+        "step": 1
+      }
+    },
+    "startingMpPotions": {
+      "title": "新角色初始法力药水",
+      "type": "number",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 99,
+        "step": 1
+      }
+    },
+    "stashBase": {
+      "title": "仓库基础格数",
+      "type": "number",
+      "value": 60,
+      "ui": {
+        "min": 0,
+        "max": 600,
+        "step": 10
+      }
+    },
+    "stashBonus": {
+      "title": "仓库扩容格数",
+      "type": "number",
+      "value": 30,
+      "ui": {
+        "min": 0,
+        "max": 600,
+        "step": 10
+      }
+    }
+  },
+  "economy": {
+    "categoryName": "经济与商店",
+    "categoryPriority": 70,
+    "maxPotions": {
+      "title": "药水堆叠上限",
+      "type": "number",
+      "value": 25,
+      "ui": {
+        "min": 1,
+        "max": 99,
+        "step": 1
+      }
+    },
+    "autoHpThreshold": {
+      "title": "自动喝药生命阈值",
+      "type": "float",
+      "value": 0.5,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "description": "0.3 表示生命低于 30% 自动喝治疗药水。"
+    },
+    "hpPotionRatio": {
+      "title": "治疗药水恢复比例",
+      "type": "float",
+      "value": 0.35,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    "mpPotionRatio": {
+      "title": "法力药水恢复比例",
+      "type": "float",
+      "value": 0.4,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    "potionCooldownMs": {
+      "title": "药水共享冷却（毫秒）",
+      "type": "float",
+      "value": 900,
+      "ui": {
+        "min": 0,
+        "max": 60000,
+        "step": 50
+      }
+    },
+    "buyPotionCost": {
+      "title": "购买药水价格",
+      "type": "float",
+      "value": 65,
+      "ui": {
+        "min": 0,
+        "max": 100000,
+        "step": 5
+      }
+    },
+    "shopRefreshCost": {
+      "title": "刷新商店价格",
+      "type": "float",
+      "value": 80,
+      "ui": {
+        "min": 0,
+        "max": 100000,
+        "step": 5
+      }
+    },
+    "shopItemCount": {
+      "title": "商店货架数量",
+      "type": "number",
+      "value": 5,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      }
+    },
+    "shopRareChance": {
+      "title": "商店稀有装备概率",
+      "type": "float",
+      "value": 0.22,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    },
+    "shopPriceMultiplier": {
+      "title": "商店售价倍率",
+      "type": "float",
+      "value": 1.25,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.05
+      }
+    },
+    "shopMinPrice": {
+      "title": "商店最低售价",
+      "type": "float",
+      "value": 35,
+      "ui": {
+        "min": 0,
+        "max": 100000,
+        "step": 5
+      }
+    },
+    "shopIlvlOffset": {
+      "title": "商店物等基础加成",
+      "type": "number",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 50,
+        "step": 1
+      }
+    },
+    "shopIlvlStep": {
+      "title": "商店逐件物等递增",
+      "type": "number",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      }
+    },
+    "shopIlvlMax": {
+      "title": "商店物等上限",
+      "type": "number",
+      "value": 90,
+      "ui": {
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    },
+    "gambleBaseCost": {
+      "title": "神秘装备基础费用",
+      "type": "float",
+      "value": 260,
+      "ui": {
+        "min": 0,
+        "max": 100000,
+        "step": 10
+      }
+    },
+    "gambleLevelCost": {
+      "title": "神秘装备每级费用",
+      "type": "float",
+      "value": 90,
+      "ui": {
+        "min": 0,
+        "max": 100000,
+        "step": 5
+      }
+    },
+    "gambleUniqueChance": {
+      "title": "神秘装备暗金概率",
+      "type": "float",
+      "value": 0.02,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "gambleSetChance": {
+      "title": "神秘装备套装概率",
+      "type": "float",
+      "value": 0.04,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      }
+    },
+    "gambleRareChance": {
+      "title": "神秘装备稀有概率",
+      "type": "float",
+      "value": 0.34,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.001
+      },
+      "description": "剩余概率为魔法装备。"
+    },
+    "gambleIlvlMin": {
+      "title": "神秘装备物等浮动下限",
+      "type": "number",
+      "value": -2,
+      "ui": {
+        "min": -50,
+        "max": 50,
+        "step": 1
+      }
+    },
+    "gambleIlvlMax": {
+      "title": "神秘装备物等浮动上限",
+      "type": "number",
+      "value": 6,
+      "ui": {
+        "min": -50,
+        "max": 50,
+        "step": 1
+      }
+    },
+    "gambleIlvlCap": {
+      "title": "神秘装备物等上限",
+      "type": "number",
+      "value": 90,
+      "ui": {
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    },
+    "deathGoldLoss": {
+      "title": "死亡金币损失比例",
+      "type": "float",
+      "value": 0.1,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      }
+    }
+  },
+  "player": {
+    "categoryName": "玩家基础数值",
+    "categoryPriority": 68,
+    "moveSpeed": {
+      "title": "基础移动速度",
+      "type": "number",
+      "value": 216,
+      "ui": {
+        "min": 60,
+        "max": 400,
+        "step": 1
+      }
+    }
+  },
+  "classBase": {
+    "categoryName": "职业基础属性",
+    "categoryPriority": 65,
+    "sorceressBase": {
+      "title": "法师基础属性",
+      "type": "object",
+      "value": {
+        "life": {
+          "title": "初始生命",
+          "type": "float",
+          "value": 68,
+          "ui": {
+            "min": 1,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "mana": {
+          "title": "初始法力",
+          "type": "float",
+          "value": 92,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "lifePerLevel": {
+          "title": "每级生命",
+          "type": "float",
+          "value": 5,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "manaPerLevel": {
+          "title": "每级法力",
+          "type": "float",
+          "value": 6,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "defense": {
+          "title": "初始防御",
+          "type": "float",
+          "value": 5,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "critChance": {
+          "title": "初始暴击率",
+          "type": "float",
+          "value": 5,
+          "ui": {
+            "min": 0,
+            "max": 100,
+            "step": 0.5
+          }
+        },
+        "attackSpeed": {
+          "title": "初始攻速加成",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "castSpeed": {
+          "title": "初始施法速度",
+          "type": "float",
+          "value": 8,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "moveSpeed": {
+          "title": "初始移速加成",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "lifeRegen": {
+          "title": "生命回复/秒",
+          "type": "float",
+          "value": 0.6,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.1
+          }
+        },
+        "manaRegen": {
+          "title": "法力回复/秒",
+          "type": "float",
+          "value": 3.2,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.1
+          }
+        },
+        "blockChance": {
+          "title": "初始格挡率",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "damage": {
+          "title": "基础武器伤害",
+          "type": "float",
+          "value": 6,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "damagePercent": {
+          "title": "初始伤害加成",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -100,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        "allRes": {
+          "title": "初始全抗",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -100,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "damageVsUndead": {
+          "title": "初始对亡灵伤害",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        "revealRadius": {
+          "title": "照亮范围（格）",
+          "type": "float",
+          "value": 7.5,
+          "ui": {
+            "min": 0,
+            "max": 50,
+            "step": 0.5
+          }
+        }
+      }
+    },
+    "paladinBase": {
+      "title": "圣骑士基础属性",
+      "type": "object",
+      "value": {
+        "life": {
+          "title": "初始生命",
+          "type": "float",
+          "value": 104,
+          "ui": {
+            "min": 1,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "mana": {
+          "title": "初始法力",
+          "type": "float",
+          "value": 48,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "lifePerLevel": {
+          "title": "每级生命",
+          "type": "float",
+          "value": 8,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "manaPerLevel": {
+          "title": "每级法力",
+          "type": "float",
+          "value": 3,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "defense": {
+          "title": "初始防御",
+          "type": "float",
+          "value": 18,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "critChance": {
+          "title": "初始暴击率",
+          "type": "float",
+          "value": 5,
+          "ui": {
+            "min": 0,
+            "max": 100,
+            "step": 0.5
+          }
+        },
+        "attackSpeed": {
+          "title": "初始攻速加成",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "castSpeed": {
+          "title": "初始施法速度",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "moveSpeed": {
+          "title": "初始移速加成",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "lifeRegen": {
+          "title": "生命回复/秒",
+          "type": "float",
+          "value": 1.5,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.1
+          }
+        },
+        "manaRegen": {
+          "title": "法力回复/秒",
+          "type": "float",
+          "value": 1.6,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.1
+          }
+        },
+        "blockChance": {
+          "title": "初始格挡率",
+          "type": "float",
+          "value": 12,
+          "ui": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "damage": {
+          "title": "基础武器伤害",
+          "type": "float",
+          "value": 9,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "damagePercent": {
+          "title": "初始伤害加成",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -100,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        "allRes": {
+          "title": "初始全抗",
+          "type": "float",
+          "value": 8,
+          "ui": {
+            "min": -100,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "damageVsUndead": {
+          "title": "初始对亡灵伤害",
+          "type": "float",
+          "value": 20,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        "revealRadius": {
+          "title": "照亮范围（格）",
+          "type": "float",
+          "value": 9,
+          "ui": {
+            "min": 0,
+            "max": 50,
+            "step": 0.5
+          }
+        }
+      }
+    },
+    "berserkerBase": {
+      "title": "狂战士基础属性",
+      "type": "object",
+      "value": {
+        "life": {
+          "title": "初始生命",
+          "type": "float",
+          "value": 124,
+          "ui": {
+            "min": 1,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "mana": {
+          "title": "初始法力",
+          "type": "float",
+          "value": 34,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "lifePerLevel": {
+          "title": "每级生命",
+          "type": "float",
+          "value": 10,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "manaPerLevel": {
+          "title": "每级法力",
+          "type": "float",
+          "value": 2,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "defense": {
+          "title": "初始防御",
+          "type": "float",
+          "value": 10,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "critChance": {
+          "title": "初始暴击率",
+          "type": "float",
+          "value": 8,
+          "ui": {
+            "min": 0,
+            "max": 100,
+            "step": 0.5
+          }
+        },
+        "attackSpeed": {
+          "title": "初始攻速加成",
+          "type": "float",
+          "value": 4,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "castSpeed": {
+          "title": "初始施法速度",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "moveSpeed": {
+          "title": "初始移速加成",
+          "type": "float",
+          "value": 4,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "lifeRegen": {
+          "title": "生命回复/秒",
+          "type": "float",
+          "value": 0.9,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.1
+          }
+        },
+        "manaRegen": {
+          "title": "法力回复/秒",
+          "type": "float",
+          "value": 1.2,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.1
+          }
+        },
+        "blockChance": {
+          "title": "初始格挡率",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "damage": {
+          "title": "基础武器伤害",
+          "type": "float",
+          "value": 12,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "damagePercent": {
+          "title": "初始伤害加成",
+          "type": "float",
+          "value": 6,
+          "ui": {
+            "min": -100,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        "allRes": {
+          "title": "初始全抗",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -100,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "damageVsUndead": {
+          "title": "初始对亡灵伤害",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        "revealRadius": {
+          "title": "照亮范围（格）",
+          "type": "float",
+          "value": 3.5,
+          "ui": {
+            "min": 0,
+            "max": 50,
+            "step": 0.5
+          }
+        }
+      }
+    },
+    "druidBase": {
+      "title": "德鲁伊基础属性",
+      "type": "object",
+      "value": {
+        "life": {
+          "title": "初始生命",
+          "type": "float",
+          "value": 92,
+          "ui": {
+            "min": 1,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "mana": {
+          "title": "初始法力",
+          "type": "float",
+          "value": 64,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "lifePerLevel": {
+          "title": "每级生命",
+          "type": "float",
+          "value": 7,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "manaPerLevel": {
+          "title": "每级法力",
+          "type": "float",
+          "value": 4.5,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.5
+          }
+        },
+        "defense": {
+          "title": "初始防御",
+          "type": "float",
+          "value": 10,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "critChance": {
+          "title": "初始暴击率",
+          "type": "float",
+          "value": 5,
+          "ui": {
+            "min": 0,
+            "max": 100,
+            "step": 0.5
+          }
+        },
+        "attackSpeed": {
+          "title": "初始攻速加成",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "castSpeed": {
+          "title": "初始施法速度",
+          "type": "float",
+          "value": 3,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "moveSpeed": {
+          "title": "初始移速加成",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -50,
+            "max": 500,
+            "step": 1
+          }
+        },
+        "lifeRegen": {
+          "title": "生命回复/秒",
+          "type": "float",
+          "value": 1.1,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.1
+          }
+        },
+        "manaRegen": {
+          "title": "法力回复/秒",
+          "type": "float",
+          "value": 2.2,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 0.1
+          }
+        },
+        "blockChance": {
+          "title": "初始格挡率",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "damage": {
+          "title": "基础武器伤害",
+          "type": "float",
+          "value": 9,
+          "ui": {
+            "min": 0,
+            "max": 10000,
+            "step": 1
+          }
+        },
+        "damagePercent": {
+          "title": "初始伤害加成",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -100,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        "allRes": {
+          "title": "初始全抗",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": -100,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "damageVsUndead": {
+          "title": "初始对亡灵伤害",
+          "type": "float",
+          "value": 0,
+          "ui": {
+            "min": 0,
+            "max": 1000,
+            "step": 1
+          }
+        },
+        "revealRadius": {
+          "title": "照亮范围（格）",
+          "type": "float",
+          "value": 4.5,
+          "ui": {
+            "min": 0,
+            "max": 50,
+            "step": 0.5
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1224 @@
+{
+  "source_project": "暗黑回响-源码",
+  "migrated_at": "2026-11-26",
+  "images_named": 121,
+  "images_extra": 32,
+  "audio": [
+    {
+      "source": "public/audio/bgm/AI音乐-Original instrumenta-1 (1).wav",
+      "engine": "audio/legacy/bgm_instrumental_alt.ogg"
+    },
+    {
+      "source": "public/audio/bgm/AI音乐-Original instrumenta-1.wav",
+      "engine": "audio/legacy/bgm_instrumental_main.ogg"
+    },
+    {
+      "source": "public/audio/bgm/dungeon-user.wav",
+      "engine": "audio/legacy/bgm_dungeon_ambient.ogg"
+    },
+    {
+      "source": "public/audio/bgm/menu-loop.wav",
+      "engine": "audio/legacy/bgm_menu_loop.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original ARPG-1 (1).wav",
+      "engine": "audio/legacy/sfx_arpg_hit_alt.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original ARPG-1.wav",
+      "engine": "audio/legacy/sfx_arpg_hit_main.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original dark-1 (1).wav",
+      "engine": "audio/legacy/sfx_dark_ambient_01.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original dark-1 (2).wav",
+      "engine": "audio/legacy/sfx_dark_ambient_02.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original dark-1 (3).wav",
+      "engine": "audio/legacy/sfx_dark_ambient_03.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original dark-1 (4).wav",
+      "engine": "audio/legacy/sfx_dark_ambient_04.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original dark-1 (5).wav",
+      "engine": "audio/legacy/sfx_dark_ambient_05.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original dark-1 (6).wav",
+      "engine": "audio/legacy/sfx_dark_ambient_06.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original dark-1.wav",
+      "engine": "audio/legacy/sfx_dark_ambient_main.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original drui-1 (1).wav",
+      "engine": "audio/legacy/sfx_druid_cast_alt.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original drui-1.wav",
+      "engine": "audio/legacy/sfx_druid_cast_main.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original fant-1 (1).wav",
+      "engine": "audio/legacy/sfx_fantasy_ui_alt.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original fant-1.wav",
+      "engine": "audio/legacy/sfx_fantasy_ui_main.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original game-1 (1).wav",
+      "engine": "audio/legacy/sfx_game_ui_alt_a.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original game-1 (2).wav",
+      "engine": "audio/legacy/sfx_game_ui_alt_b.ogg"
+    },
+    {
+      "source": "public/audio/sfx/AI音效-Single original game-1.wav",
+      "engine": "audio/legacy/sfx_game_ui_main.ogg"
+    },
+    {
+      "source": "public/audio/voice/AI语音-欢迎回来，冒险者。想补充药水，还是挑一件-1.mp3",
+      "engine": "audio/legacy/voice_shop_welcome.ogg"
+    }
+  ],
+  "models_dir": "import/dark_echo/models",
+  "sprites_dir": "import/dark_echo/sprites",
+  "missing": [],
+  "entries": [
+    {
+      "key": "key_art_main",
+      "source": "public/images/bg/generated_20261113_234731_21d347.webp",
+      "engine": "image/legacy/key/art_main.png"
+    },
+    {
+      "key": "key_icon_rune",
+      "source": "public/images/icon/generated_20261113_234731_8f86cc.webp",
+      "engine": "image/legacy/key/icon_rune.png"
+    },
+    {
+      "key": "hero_portrait_sorceress",
+      "source": "public/images/character/generated_20261114_022608_28dff5.webp",
+      "engine": "image/legacy/hero/portrait_sorceress.png"
+    },
+    {
+      "key": "hero_portrait_paladin",
+      "source": "public/images/character/generated_20261114_022608_e4f249.webp",
+      "engine": "image/legacy/hero/portrait_paladin.png"
+    },
+    {
+      "key": "hero_portrait_berserker",
+      "source": "public/images/character/generated_20261114_022608_42384a.webp",
+      "engine": "image/legacy/hero/portrait_berserker.png"
+    },
+    {
+      "key": "hero_portrait_druid",
+      "source": "public/images/character/generated_20261114_022726_d79941.webp",
+      "engine": "image/legacy/hero/portrait_druid.png"
+    },
+    {
+      "key": "hero_avatar_sorceress",
+      "source": "public/images/character/generated_20261114_023515_aa6584.webp",
+      "engine": "image/legacy/hero/avatar_sorceress.png"
+    },
+    {
+      "key": "hero_avatar_paladin",
+      "source": "public/images/character/generated_20261114_022732_854cd4.webp",
+      "engine": "image/legacy/hero/avatar_paladin.png"
+    },
+    {
+      "key": "hero_avatar_berserker",
+      "source": "public/images/character/generated_20261114_023029_3db097.webp",
+      "engine": "image/legacy/hero/avatar_berserker.png"
+    },
+    {
+      "key": "hero_avatar_druid",
+      "source": "public/images/character/generated_20261114_023029_abc7fb.webp",
+      "engine": "image/legacy/hero/avatar_druid.png"
+    },
+    {
+      "key": "hero_figure_sorceress",
+      "source": "public/images/character/generated_20261114_023515_ad6b14.webp",
+      "engine": "image/legacy/hero/figure_sorceress.png"
+    },
+    {
+      "key": "hero_figure_paladin",
+      "source": "public/images/character/generated_20261114_023515_881743.webp",
+      "engine": "image/legacy/hero/figure_paladin.png"
+    },
+    {
+      "key": "hero_figure_berserker",
+      "source": "public/images/character/generated_20261114_023638_b8b96c.webp",
+      "engine": "image/legacy/hero/figure_berserker.png"
+    },
+    {
+      "key": "hero_figure_druid",
+      "source": "public/images/character/generated_20261114_023330_bc015b.webp",
+      "engine": "image/legacy/hero/figure_druid.png"
+    },
+    {
+      "key": "skill_sorceress_fireball",
+      "source": "public/images/character/generated_20261114_023048_46245c.webp",
+      "engine": "image/legacy/skill/sorceress_fireball.png"
+    },
+    {
+      "key": "skill_sorceress_frost_nova",
+      "source": "public/images/character/generated_20261114_023048_2e0dad.webp",
+      "engine": "image/legacy/skill/sorceress_frost_nova.png"
+    },
+    {
+      "key": "skill_sorceress_chain_lightning",
+      "source": "public/images/character/generated_20261114_023048_44fc87.webp",
+      "engine": "image/legacy/skill/sorceress_chain_lightning.png"
+    },
+    {
+      "key": "skill_sorceress_teleport",
+      "source": "public/images/character/generated_20261114_023628_481cd0.webp",
+      "engine": "image/legacy/skill/sorceress_teleport.png"
+    },
+    {
+      "key": "skill_paladin_holy_bolt",
+      "source": "public/images/character/generated_20261114_023200_5947ab.webp",
+      "engine": "image/legacy/skill/paladin_holy_bolt.png"
+    },
+    {
+      "key": "skill_paladin_aura",
+      "source": "public/images/character/generated_20261114_023206_d0e0b6.webp",
+      "engine": "image/legacy/skill/paladin_aura.png"
+    },
+    {
+      "key": "skill_paladin_charge",
+      "source": "public/images/character/generated_20261114_023628_f5f5fd.webp",
+      "engine": "image/legacy/skill/paladin_charge.png"
+    },
+    {
+      "key": "skill_paladin_holy_shield",
+      "source": "public/images/character/generated_20261114_023331_caf2d6.webp",
+      "engine": "image/legacy/skill/paladin_holy_shield.png"
+    },
+    {
+      "key": "skill_berserker_frenzy",
+      "source": "public/images/character/generated_20261114_023052_1064c0.webp",
+      "engine": "image/legacy/skill/berserker_frenzy.png"
+    },
+    {
+      "key": "skill_berserker_whirlwind",
+      "source": "public/images/character/generated_20261114_023052_01b16a.webp",
+      "engine": "image/legacy/skill/berserker_whirlwind.png"
+    },
+    {
+      "key": "skill_berserker_battle_cry",
+      "source": "public/images/character/generated_20261114_023052_eed13c.webp",
+      "engine": "image/legacy/skill/berserker_battle_cry.png"
+    },
+    {
+      "key": "skill_berserker_bloodlust",
+      "source": "public/images/character/generated_20261114_023628_78409a.webp",
+      "engine": "image/legacy/skill/berserker_bloodlust.png"
+    },
+    {
+      "key": "skill_druid_summon_wolves",
+      "source": "public/images/character/generated_20261114_023742_f610aa.webp",
+      "engine": "image/legacy/skill/druid_summon_wolves.png"
+    },
+    {
+      "key": "skill_druid_lava_burst",
+      "source": "public/images/character/generated_20261114_023742_3d375a.webp",
+      "engine": "image/legacy/skill/druid_lava_burst.png"
+    },
+    {
+      "key": "skill_druid_thorn_bind",
+      "source": "public/images/character/generated_20261114_023750_4765e2.webp",
+      "engine": "image/legacy/skill/druid_thorn_bind.png"
+    },
+    {
+      "key": "skill_druid_oak_sage",
+      "source": "public/images/character/generated_20261114_023330_66fcde.webp",
+      "engine": "image/legacy/skill/druid_oak_sage.png"
+    },
+    {
+      "key": "quality_frame_normal",
+      "source": "public/images/character/generated_20261114_023056_0131b4.webp",
+      "engine": "image/legacy/quality/frame_normal.png"
+    },
+    {
+      "key": "quality_frame_superior",
+      "source": "public/images/character/generated_20261114_023056_3f6343.webp",
+      "engine": "image/legacy/quality/frame_superior.png"
+    },
+    {
+      "key": "quality_frame_magic",
+      "source": "public/images/character/generated_20261114_023056_b99122.webp",
+      "engine": "image/legacy/quality/frame_magic.png"
+    },
+    {
+      "key": "quality_frame_rare",
+      "source": "public/images/character/generated_20261114_023621_02025b.webp",
+      "engine": "image/legacy/quality/frame_rare.png"
+    },
+    {
+      "key": "quality_frame_set",
+      "source": "public/images/character/generated_20261114_023621_2dd759.webp",
+      "engine": "image/legacy/quality/frame_set.png"
+    },
+    {
+      "key": "quality_frame_unique",
+      "source": "public/images/character/generated_20261114_023621_6945f3.webp",
+      "engine": "image/legacy/quality/frame_unique.png"
+    },
+    {
+      "key": "rune_01_el",
+      "source": "public/images/character/generated_20261114_023106_47fc3f.webp",
+      "engine": "image/legacy/rune/01_el.png"
+    },
+    {
+      "key": "rune_02_eld",
+      "source": "public/images/character/generated_20261114_023106_6e9312.webp",
+      "engine": "image/legacy/rune/02_eld.png"
+    },
+    {
+      "key": "rune_03_tir",
+      "source": "public/images/character/generated_20261114_023106_d3210d.webp",
+      "engine": "image/legacy/rune/03_tir.png"
+    },
+    {
+      "key": "rune_04_nef",
+      "source": "public/images/character/generated_20261114_024014_a71875.webp",
+      "engine": "image/legacy/rune/04_nef.png"
+    },
+    {
+      "key": "rune_05_eth",
+      "source": "public/images/character/generated_20261114_024014_b8489c.webp",
+      "engine": "image/legacy/rune/05_eth.png"
+    },
+    {
+      "key": "rune_06_ith",
+      "source": "public/images/character/generated_20261114_023222_f6b30e.webp",
+      "engine": "image/legacy/rune/06_ith.png"
+    },
+    {
+      "key": "rune_07_tal",
+      "source": "public/images/character/generated_20261114_024014_d331ed.webp",
+      "engine": "image/legacy/rune/07_tal.png"
+    },
+    {
+      "key": "rune_08_ral",
+      "source": "public/images/character/generated_20261114_024118_3f665a.webp",
+      "engine": "image/legacy/rune/08_ral.png"
+    },
+    {
+      "key": "rune_09_ort",
+      "source": "public/images/character/generated_20261114_023331_465677.webp",
+      "engine": "image/legacy/rune/09_ort.png"
+    },
+    {
+      "key": "rune_10_thul",
+      "source": "public/images/character/generated_20261114_023331_def39f.webp",
+      "engine": "image/legacy/rune/10_thul.png"
+    },
+    {
+      "key": "rune_11_amn",
+      "source": "public/images/character/generated_20261114_023333_8b84dc.webp",
+      "engine": "image/legacy/rune/11_amn.png"
+    },
+    {
+      "key": "rune_12_sol",
+      "source": "public/images/character/generated_20261114_023112_01e7f9.webp",
+      "engine": "image/legacy/rune/12_sol.png"
+    },
+    {
+      "key": "rune_13_shael",
+      "source": "public/images/character/generated_20261114_023112_18d436.webp",
+      "engine": "image/legacy/rune/13_shael.png"
+    },
+    {
+      "key": "rune_14_dol",
+      "source": "public/images/character/generated_20261114_023112_1e2d44.webp",
+      "engine": "image/legacy/rune/14_dol.png"
+    },
+    {
+      "key": "rune_15_hel",
+      "source": "public/images/character/generated_20261114_024120_5ae917.webp",
+      "engine": "image/legacy/rune/15_hel.png"
+    },
+    {
+      "key": "rune_16_io",
+      "source": "public/images/character/generated_20261114_023229_419bee.webp",
+      "engine": "image/legacy/rune/16_io.png"
+    },
+    {
+      "key": "rune_17_lum",
+      "source": "public/images/character/generated_20261114_023233_4a8df0.webp",
+      "engine": "image/legacy/rune/17_lum.png"
+    },
+    {
+      "key": "rune_18_ko",
+      "source": "public/images/character/generated_20261114_023331_da3ff5.webp",
+      "engine": "image/legacy/rune/18_ko.png"
+    },
+    {
+      "key": "rune_19_fal",
+      "source": "public/images/character/generated_20261114_023336_de7c62.webp",
+      "engine": "image/legacy/rune/19_fal.png"
+    },
+    {
+      "key": "rune_20_lem",
+      "source": "public/images/character/generated_20261114_023402_8bf61b.webp",
+      "engine": "image/legacy/rune/20_lem.png"
+    },
+    {
+      "key": "rune_21_pul",
+      "source": "public/images/character/generated_20261114_023442_94d0d1.webp",
+      "engine": "image/legacy/rune/21_pul.png"
+    },
+    {
+      "key": "rune_22_um",
+      "source": "public/images/character/generated_20261114_023449_ab89e9.webp",
+      "engine": "image/legacy/rune/22_um.png"
+    },
+    {
+      "key": "rune_23_mal",
+      "source": "public/images/character/generated_20261114_023117_771a4d.webp",
+      "engine": "image/legacy/rune/23_mal.png"
+    },
+    {
+      "key": "rune_24_ist",
+      "source": "public/images/character/generated_20261114_023117_c83d70.webp",
+      "engine": "image/legacy/rune/24_ist.png"
+    },
+    {
+      "key": "rune_25_gul",
+      "source": "public/images/character/generated_20261114_023117_d31375.webp",
+      "engine": "image/legacy/rune/25_gul.png"
+    },
+    {
+      "key": "rune_26_vex",
+      "source": "public/images/character/generated_20261114_023221_975d13.webp",
+      "engine": "image/legacy/rune/26_vex.png"
+    },
+    {
+      "key": "rune_27_ohm",
+      "source": "public/images/character/generated_20261114_023233_685404.webp",
+      "engine": "image/legacy/rune/27_ohm.png"
+    },
+    {
+      "key": "rune_28_lo",
+      "source": "public/images/character/generated_20261114_023235_1344f8.webp",
+      "engine": "image/legacy/rune/28_lo.png"
+    },
+    {
+      "key": "rune_29_sur",
+      "source": "public/images/character/generated_20261114_023345_280d72.webp",
+      "engine": "image/legacy/rune/29_sur.png"
+    },
+    {
+      "key": "rune_30_ber",
+      "source": "public/images/character/generated_20261114_023403_43e15c.webp",
+      "engine": "image/legacy/rune/30_ber.png"
+    },
+    {
+      "key": "rune_31_jah",
+      "source": "public/images/character/generated_20261114_023405_d03274.webp",
+      "engine": "image/legacy/rune/31_jah.png"
+    },
+    {
+      "key": "rune_32_cham",
+      "source": "public/images/character/generated_20261114_023508_998877.webp",
+      "engine": "image/legacy/rune/32_cham.png"
+    },
+    {
+      "key": "rune_33_zod",
+      "source": "public/images/character/generated_20261114_023509_69a100.webp",
+      "engine": "image/legacy/rune/33_zod.png"
+    },
+    {
+      "key": "gem_sapphire",
+      "source": "public/images/character/generated_20261114_023331_d678c9.webp",
+      "engine": "image/legacy/gem/sapphire.png"
+    },
+    {
+      "key": "gem_emerald",
+      "source": "public/images/character/generated_20261114_023331_df7e69.webp",
+      "engine": "image/legacy/gem/emerald.png"
+    },
+    {
+      "key": "gem_diamond",
+      "source": "public/images/character/generated_20261114_023332_1a3199.webp",
+      "engine": "image/legacy/gem/diamond.png"
+    },
+    {
+      "key": "gem_skull",
+      "source": "public/images/character/generated_20261114_023435_05bf49.webp",
+      "engine": "image/legacy/gem/skull.png"
+    },
+    {
+      "key": "gem_ruby",
+      "source": "public/images/character/generated_20261114_024142_ca7585.webp",
+      "engine": "image/legacy/gem/ruby.png"
+    },
+    {
+      "key": "gem_topaz",
+      "source": "public/images/character/generated_20261114_024228_d3153d.webp",
+      "engine": "image/legacy/gem/topaz.png"
+    },
+    {
+      "key": "item_base_weapon_staff",
+      "source": "public/images/character/generated_20261114_023132_fd3c89.webp",
+      "engine": "image/legacy/item/base_weapon_staff.png"
+    },
+    {
+      "key": "item_base_weapon_sword",
+      "source": "public/images/character/generated_20261114_023132_233f2f.webp",
+      "engine": "image/legacy/item/base_weapon_sword.png"
+    },
+    {
+      "key": "item_base_weapon_axe",
+      "source": "public/images/character/generated_20261114_023132_5eee43.webp",
+      "engine": "image/legacy/item/base_weapon_axe.png"
+    },
+    {
+      "key": "item_base_weapon_mace",
+      "source": "public/images/character/generated_20261114_023235_6ddd43.webp",
+      "engine": "image/legacy/item/base_weapon_mace.png"
+    },
+    {
+      "key": "item_base_weapon_polearm",
+      "source": "public/images/character/generated_20261114_023641_7fb992.webp",
+      "engine": "image/legacy/item/base_weapon_polearm.png"
+    },
+    {
+      "key": "item_base_armor",
+      "source": "public/images/character/generated_20261114_023645_a2d084.webp",
+      "engine": "image/legacy/item/base_armor.png"
+    },
+    {
+      "key": "item_base_helm",
+      "source": "public/images/character/generated_20261114_023749_c756c9.webp",
+      "engine": "image/legacy/item/base_helm.png"
+    },
+    {
+      "key": "item_base_gloves",
+      "source": "public/images/character/generated_20261114_023135_d66d18.webp",
+      "engine": "image/legacy/item/base_gloves.png"
+    },
+    {
+      "key": "item_base_shield",
+      "source": "public/images/character/generated_20261114_023733_53bf29.webp",
+      "engine": "image/legacy/item/base_shield.png"
+    },
+    {
+      "key": "item_base_boots",
+      "source": "public/images/character/generated_20261114_023831_174247.webp",
+      "engine": "image/legacy/item/base_boots.png"
+    },
+    {
+      "key": "item_base_belt",
+      "source": "public/images/character/generated_20261114_023844_863a85.webp",
+      "engine": "image/legacy/item/base_belt.png"
+    },
+    {
+      "key": "item_base_amulet",
+      "source": "public/images/character/generated_20261114_024240_a5d09d.webp",
+      "engine": "image/legacy/item/base_amulet.png"
+    },
+    {
+      "key": "item_base_ring",
+      "source": "public/images/character/generated_20261114_024240_149e0e.webp",
+      "engine": "image/legacy/item/base_ring.png"
+    },
+    {
+      "key": "affix_life",
+      "source": "public/images/character/generated_20261114_023851_12d0fa.webp",
+      "engine": "image/legacy/affix/life.png"
+    },
+    {
+      "key": "affix_mana",
+      "source": "public/images/character/generated_20261114_023901_a59c3a.webp",
+      "engine": "image/legacy/affix/mana.png"
+    },
+    {
+      "key": "affix_resistance",
+      "source": "public/images/character/generated_20261114_023331_3fc639.webp",
+      "engine": "image/legacy/affix/resistance.png"
+    },
+    {
+      "key": "affix_speed",
+      "source": "public/images/character/generated_20261114_023331_4f8b81.webp",
+      "engine": "image/legacy/affix/speed.png"
+    },
+    {
+      "key": "affix_magic_find",
+      "source": "public/images/character/generated_20261114_023332_380ccc.webp",
+      "engine": "image/legacy/affix/magic_find.png"
+    },
+    {
+      "key": "affix_damage",
+      "source": "public/images/character/generated_20261114_023749_777651.webp",
+      "engine": "image/legacy/affix/damage.png"
+    },
+    {
+      "key": "affix_defense",
+      "source": "public/images/character/generated_20261114_023850_fc81fc.webp",
+      "engine": "image/legacy/affix/defense.png"
+    },
+    {
+      "key": "affix_crit",
+      "source": "public/images/character/generated_20261114_023901_fd204a.webp",
+      "engine": "image/legacy/affix/crit.png"
+    },
+    {
+      "key": "unique_ashen_grip",
+      "source": "public/images/character/generated_20261114_023332_58e5ca.webp",
+      "engine": "image/legacy/unique/ashen_grip.png"
+    },
+    {
+      "key": "unique_nightwalker",
+      "source": "public/images/character/generated_20261114_023332_62e761.webp",
+      "engine": "image/legacy/unique/nightwalker.png"
+    },
+    {
+      "key": "unique_bone_warden",
+      "source": "public/images/character/generated_20261114_023332_d0f64b.webp",
+      "engine": "image/legacy/unique/bone_warden.png"
+    },
+    {
+      "key": "unique_verdant_bough",
+      "source": "public/images/character/generated_20261114_023438_f83db8.webp",
+      "engine": "image/legacy/unique/verdant_bough.png"
+    },
+    {
+      "key": "unique_ashbringer",
+      "source": "public/images/character/generated_20261114_023446_1780d0.webp",
+      "engine": "image/legacy/unique/ashbringer.png"
+    },
+    {
+      "key": "unique_chaos_eye",
+      "source": "public/images/character/generated_20261114_023634_d90009.webp",
+      "engine": "image/legacy/unique/chaos_eye.png"
+    },
+    {
+      "key": "unique_oathkeeper",
+      "source": "public/images/character/generated_20261114_023635_f70a00.webp",
+      "engine": "image/legacy/unique/oathkeeper.png"
+    },
+    {
+      "key": "unique_bloodroar",
+      "source": "public/images/character/generated_20261114_023635_4816d5.webp",
+      "engine": "image/legacy/unique/bloodroar.png"
+    },
+    {
+      "key": "unique_heartwood",
+      "source": "public/images/character/generated_20261114_023743_9ce0a8.webp",
+      "engine": "image/legacy/unique/heartwood.png"
+    },
+    {
+      "key": "unique_greed_ring",
+      "source": "public/images/character/generated_20261114_023746_f370be.webp",
+      "engine": "image/legacy/unique/greed_ring.png"
+    },
+    {
+      "key": "ui_panel_bg",
+      "source": "public/images/character/generated_20261114_023128_bc007e.webp",
+      "engine": "image/legacy/ui/panel_bg.png"
+    },
+    {
+      "key": "ui_button_primary",
+      "source": "public/images/character/generated_20261114_023128_f94dfb.webp",
+      "engine": "image/legacy/ui/button_primary.png"
+    },
+    {
+      "key": "ui_button_secondary",
+      "source": "public/images/character/generated_20261114_023727_62f51e.webp",
+      "engine": "image/legacy/ui/button_secondary.png"
+    },
+    {
+      "key": "ui_tab_active",
+      "source": "public/images/character/generated_20261114_023236_5b33e9.webp",
+      "engine": "image/legacy/ui/tab_active.png"
+    },
+    {
+      "key": "ui_tab_idle",
+      "source": "public/images/character/generated_20261114_023237_526993.webp",
+      "engine": "image/legacy/ui/tab_idle.png"
+    },
+    {
+      "key": "ui_skill_slot",
+      "source": "public/images/character/generated_20261114_023332_c10713.webp",
+      "engine": "image/legacy/ui/skill_slot.png"
+    },
+    {
+      "key": "ui_orb_life",
+      "source": "public/images/character/generated_20261114_023338_9787f5.webp",
+      "engine": "image/legacy/ui/orb_life.png"
+    },
+    {
+      "key": "ui_orb_mana",
+      "source": "public/images/character/generated_20261114_023342_e6ff0c.webp",
+      "engine": "image/legacy/ui/orb_mana.png"
+    },
+    {
+      "key": "ui_xp_bar",
+      "source": "public/images/character/generated_20261114_023442_fa1306.webp",
+      "engine": "image/legacy/ui/xp_bar.png"
+    },
+    {
+      "key": "ui_currency_badge",
+      "source": "public/images/character/generated_20261114_023443_398663.webp",
+      "engine": "image/legacy/ui/currency_badge.png"
+    },
+    {
+      "key": "ui_section_header",
+      "source": "public/images/character/generated_20261114_023454_6b6086.webp",
+      "engine": "image/legacy/ui/section_header.png"
+    },
+    {
+      "key": "ui_inventory_cell",
+      "source": "public/images/character/generated_20261114_023732_a82934.webp",
+      "engine": "image/legacy/ui/inventory_cell.png"
+    },
+    {
+      "key": "ui_frame_sheet",
+      "source": "public/images/character/generated_20261114_022849_042c57.webp",
+      "engine": "image/legacy/ui/frame_sheet.png"
+    },
+    {
+      "key": "manifest",
+      "source": "public/sprite/agent-1819045a243951918d624580/agent-1819045a243951918d624580-animation.json",
+      "engine": "image/legacy/misc/manifest.png"
+    },
+    {
+      "key": "sheet",
+      "source": "public/sprite/agent-1819045a243951918d624580/agent-1819045a243951918d624580-sprite-sheet.webp",
+      "engine": "image/legacy/misc/sheet.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/AI图片-Create exactly one i.webp",
+      "engine": "image/legacy/draft/AI图片-Create_exactly_one_i.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261114_022728_83e9df.webp",
+      "engine": "image/legacy/draft/generated_20261114_022728_83e9df.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261114_022841_9bc9d7.webp",
+      "engine": "image/legacy/draft/generated_20261114_022841_9bc9d7.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261114_022842_d8692d.webp",
+      "engine": "image/legacy/draft/generated_20261114_022842_d8692d.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261114_022846_28535b.webp",
+      "engine": "image/legacy/draft/generated_20261114_022846_28535b.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261114_022853_52619b.webp",
+      "engine": "image/legacy/draft/generated_20261114_022853_52619b.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261114_022853_9cc52a.webp",
+      "engine": "image/legacy/draft/generated_20261114_022853_9cc52a.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261114_023029_f8338c.webp",
+      "engine": "image/legacy/draft/generated_20261114_023029_f8338c.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_003422_9a2b8f.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_003422_9a2b8f.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_003422_c32a85.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_003422_c32a85.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_003422_c5dd65.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_003422_c5dd65.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_003537_16f80d.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_003537_16f80d.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_003544_d52ce4.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_003544_d52ce4.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_003554_e0560a.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_003554_e0560a.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_003641_2f1b13.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_003641_2f1b13.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_003644_c2998b.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_003644_c2998b.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_011901_6fddcc.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_011901_6fddcc.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_011901_877af2.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_011901_877af2.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_011901_d7b89f.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_011901_d7b89f.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_012002_63819b.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_012002_63819b.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_012005_d4e877.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_012005_d4e877.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_012022_9d7806.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_012022_9d7806.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_012109_761f7e.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_012109_761f7e.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_012122_2d925e.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_012122_2d925e.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_150223_124e21.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_150223_124e21.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_150510_45eaf7.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_150510_45eaf7.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_150510_82be31.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_150510_82be31.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_150510_849122.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_150510_849122.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_150630_73ba93.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_150630_73ba93.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_150632_fa43c2.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_150632_fa43c2.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_150647_47bf92.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_150647_47bf92.png"
+    },
+    {
+      "key": null,
+      "source": "public/images/character/generated_20261116_150804_35a4f2.webp",
+      "engine": "image/legacy/texture_ref/generated_20261116_150804_35a4f2.png"
+    }
+  ],
+  "tools": {
+    "ffmpeg": "C:\\Users\\60175\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-full_build\\bin\\ffmpeg.exe",
+    "pillow": true,
+    "imagemagick": false,
+    "blender_glb_import": true,
+    "note": "GLB 需 Maker/UrhoX 导入管线转 .mdl；未接入 Art.lua",
+    "blender": "C:\\Users\\60175\\AppData\\Local\\Programs\\Blender\\blender-4.5.16-windows-x64\\blender.exe"
+  },
+  "glb_pipeline": {
+    "blender": "C:\\Users\\60175\\AppData\\Local\\Programs\\Blender\\blender-4.5.16-windows-x64\\blender.exe",
+    "fbx_dir": "import/dark_echo/fbx",
+    "models_dir": "G:\\MyProjects\\taptap\\tapzhizao\\assets\\import\\dark_echo\\models",
+    "count": 23,
+    "exported_fbx": "G:\\MyProjects\\taptap\\tapzhizao\\assets\\import\\dark_echo\\fbx",
+    "items": [
+      {
+        "file": "base-970b3d13-96f9-5d39-b382-1d65338c3ca9.glb",
+        "armatures": 1,
+        "bone_count": 41,
+        "mesh_objects": 2,
+        "vertices": 4560,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "base-970b3d13-96f9-5d39-b382-1d65338c3ca9.fbx",
+        "glb": "import/dark_echo/models/base-970b3d13-96f9-5d39-b382-1d65338c3ca9.glb",
+        "engine_fbx": "import/dark_echo/fbx/base-970b3d13-96f9-5d39-b382-1d65338c3ca9.fbx"
+      },
+      {
+        "file": "base-b170b16e-d27d-501c-9ad2-2f063ed0d234.glb",
+        "armatures": 1,
+        "bone_count": 32,
+        "mesh_objects": 2,
+        "vertices": 7063,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "base-b170b16e-d27d-501c-9ad2-2f063ed0d234.fbx",
+        "glb": "import/dark_echo/models/base-b170b16e-d27d-501c-9ad2-2f063ed0d234.glb",
+        "engine_fbx": "import/dark_echo/fbx/base-b170b16e-d27d-501c-9ad2-2f063ed0d234.fbx"
+      },
+      {
+        "file": "base-b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde.glb",
+        "armatures": 1,
+        "bone_count": 41,
+        "mesh_objects": 2,
+        "vertices": 4404,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "base-b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde.fbx",
+        "glb": "import/dark_echo/models/base-b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde.glb",
+        "engine_fbx": "import/dark_echo/fbx/base-b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde.fbx"
+      },
+      {
+        "file": "base-c76c79eb-6824-5070-97de-d8ec599f982a.glb",
+        "armatures": 1,
+        "bone_count": 41,
+        "mesh_objects": 2,
+        "vertices": 3707,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "base-c76c79eb-6824-5070-97de-d8ec599f982a.fbx",
+        "glb": "import/dark_echo/models/base-c76c79eb-6824-5070-97de-d8ec599f982a.glb",
+        "engine_fbx": "import/dark_echo/fbx/base-c76c79eb-6824-5070-97de-d8ec599f982a.fbx"
+      },
+      {
+        "file": "base-d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4.glb",
+        "armatures": 1,
+        "bone_count": 41,
+        "mesh_objects": 2,
+        "vertices": 3976,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "base-d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4.fbx",
+        "glb": "import/dark_echo/models/base-d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4.glb",
+        "engine_fbx": "import/dark_echo/fbx/base-d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4.fbx"
+      },
+      {
+        "file": "monster-skeleton-c1.glb",
+        "armatures": 1,
+        "bone_count": 22,
+        "mesh_objects": 2,
+        "vertices": 5689,
+        "actions": [
+          "attack",
+          "idle",
+          "walk"
+        ],
+        "action_count": 3,
+        "fbx": "monster-skeleton-c1.fbx",
+        "suggested_game_id": "enemy_skeleton",
+        "glb": "import/dark_echo/models/monster-skeleton-c1.glb",
+        "engine_fbx": "import/dark_echo/fbx/monster-skeleton-c1.fbx"
+      },
+      {
+        "file": "unit-gargoyle-brute.glb",
+        "armatures": 1,
+        "bone_count": 22,
+        "mesh_objects": 2,
+        "vertices": 5454,
+        "actions": [
+          "attack",
+          "idle",
+          "walk"
+        ],
+        "action_count": 3,
+        "fbx": "unit-gargoyle-brute.fbx",
+        "suggested_game_id": "enemy_ash_brute",
+        "glb": "import/dark_echo/models/unit-gargoyle-brute.glb",
+        "engine_fbx": "import/dark_echo/fbx/unit-gargoyle-brute.fbx"
+      },
+      {
+        "file": "unit-giant-spider.glb",
+        "armatures": 1,
+        "bone_count": 23,
+        "mesh_objects": 2,
+        "vertices": 5553,
+        "actions": [
+          "attack",
+          "idle",
+          "walk"
+        ],
+        "action_count": 3,
+        "fbx": "unit-giant-spider.fbx",
+        "suggested_game_id": "enemy_void_crawler",
+        "glb": "import/dark_echo/models/unit-giant-spider.glb",
+        "engine_fbx": "import/dark_echo/fbx/unit-giant-spider.fbx"
+      },
+      {
+        "file": "unit-goat-demon.glb",
+        "armatures": 1,
+        "bone_count": 22,
+        "mesh_objects": 2,
+        "vertices": 5486,
+        "actions": [
+          "attack",
+          "idle",
+          "walk"
+        ],
+        "action_count": 3,
+        "fbx": "unit-goat-demon.fbx",
+        "suggested_game_id": "enemy_flame_spirit",
+        "glb": "import/dark_echo/models/unit-goat-demon.glb",
+        "engine_fbx": "import/dark_echo/fbx/unit-goat-demon.fbx"
+      },
+      {
+        "file": "unit-hellhound.glb",
+        "armatures": 1,
+        "bone_count": 23,
+        "mesh_objects": 2,
+        "vertices": 5120,
+        "actions": [
+          "attack",
+          "idle",
+          "walk"
+        ],
+        "action_count": 3,
+        "fbx": "unit-hellhound.fbx",
+        "suggested_game_id": "enemy_ash_hound",
+        "glb": "import/dark_echo/models/unit-hellhound.glb",
+        "engine_fbx": "import/dark_echo/fbx/unit-hellhound.fbx"
+      },
+      {
+        "file": "unit-hooded-archer.glb",
+        "armatures": 1,
+        "bone_count": 22,
+        "mesh_objects": 2,
+        "vertices": 5394,
+        "actions": [
+          "attack",
+          "idle",
+          "walk"
+        ],
+        "action_count": 3,
+        "fbx": "unit-hooded-archer.fbx",
+        "suggested_game_id": "enemy_hunter",
+        "glb": "import/dark_echo/models/unit-hooded-archer.glb",
+        "engine_fbx": "import/dark_echo/fbx/unit-hooded-archer.fbx"
+      },
+      {
+        "file": "unit-treant-elder.glb",
+        "armatures": 1,
+        "bone_count": 22,
+        "mesh_objects": 2,
+        "vertices": 5929,
+        "actions": [
+          "attack",
+          "idle",
+          "walk"
+        ],
+        "action_count": 3,
+        "fbx": "unit-treant-elder.fbx",
+        "suggested_game_id": "enemy_treant",
+        "glb": "import/dark_echo/models/unit-treant-elder.glb",
+        "engine_fbx": "import/dark_echo/fbx/unit-treant-elder.fbx"
+      },
+      {
+        "file": "unit-zombie-ogre.glb",
+        "armatures": 1,
+        "bone_count": 22,
+        "mesh_objects": 2,
+        "vertices": 5423,
+        "actions": [
+          "attack",
+          "idle",
+          "walk"
+        ],
+        "action_count": 3,
+        "fbx": "unit-zombie-ogre.fbx",
+        "suggested_game_id": "enemy_ash_beast",
+        "glb": "import/dark_echo/models/unit-zombie-ogre.glb",
+        "engine_fbx": "import/dark_echo/fbx/unit-zombie-ogre.fbx"
+      },
+      {
+        "file": "德鲁伊召唤的银灰幽狼-b79b10c29b35.glb",
+        "armatures": 0,
+        "bone_count": 0,
+        "mesh_objects": 1,
+        "vertices": 7021,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "德鲁伊召唤的银灰幽狼-b79b10c29b35.fbx",
+        "glb": "import/dark_echo/models/德鲁伊召唤的银灰幽狼-b79b10c29b35.glb",
+        "engine_fbx": "import/dark_echo/fbx/德鲁伊召唤的银灰幽狼-b79b10c29b35.fbx"
+      },
+      {
+        "file": "持斧野蛮人战士3D模型-d18dc3a2.glb",
+        "armatures": 1,
+        "bone_count": 41,
+        "mesh_objects": 2,
+        "vertices": 3976,
+        "actions": [
+          "cast_a_spell",
+          "chop",
+          "idle",
+          "walk"
+        ],
+        "action_count": 4,
+        "fbx": "持斧野蛮人战士3D模型-d18dc3a2.fbx",
+        "suggested_game_id": "hero_ranger",
+        "glb": "import/dark_echo/models/持斧野蛮人战士3D模型-d18dc3a2.glb",
+        "engine_fbx": "import/dark_echo/fbx/持斧野蛮人战士3D模型-d18dc3a2.fbx"
+      },
+      {
+        "file": "持杖女法师模型-b2d835c3.glb",
+        "armatures": 1,
+        "bone_count": 41,
+        "mesh_objects": 2,
+        "vertices": 4404,
+        "actions": [
+          "cast_a_spell",
+          "idle",
+          "shoot",
+          "walk"
+        ],
+        "action_count": 4,
+        "fbx": "持杖女法师模型-b2d835c3.fbx",
+        "suggested_game_id": "hero_warden",
+        "glb": "import/dark_echo/models/持杖女法师模型-b2d835c3.glb",
+        "engine_fbx": "import/dark_echo/fbx/持杖女法师模型-b2d835c3.fbx"
+      },
+      {
+        "file": "持杖白发女法师3D模型-970b3d13.glb",
+        "armatures": 1,
+        "bone_count": 41,
+        "mesh_objects": 2,
+        "vertices": 4560,
+        "actions": [
+          "cast_a_spell",
+          "idle",
+          "shoot",
+          "walk"
+        ],
+        "action_count": 4,
+        "fbx": "持杖白发女法师3D模型-970b3d13.fbx",
+        "suggested_game_id": "hero_mage",
+        "glb": "import/dark_echo/models/持杖白发女法师3D模型-970b3d13.glb",
+        "engine_fbx": "import/dark_echo/fbx/持杖白发女法师3D模型-970b3d13.fbx"
+      },
+      {
+        "file": "暗黑奇幻圣骑士-b753d07dc97e.glb",
+        "armatures": 0,
+        "bone_count": 0,
+        "mesh_objects": 1,
+        "vertices": 3665,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "暗黑奇幻圣骑士-b753d07dc97e.fbx",
+        "glb": "import/dark_echo/models/暗黑奇幻圣骑士-b753d07dc97e.glb",
+        "engine_fbx": "import/dark_echo/fbx/暗黑奇幻圣骑士-b753d07dc97e.fbx"
+      },
+      {
+        "file": "暗黑奇幻女法师-67d076ded775.glb",
+        "armatures": 0,
+        "bone_count": 0,
+        "mesh_objects": 1,
+        "vertices": 4519,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "暗黑奇幻女法师-67d076ded775.fbx",
+        "glb": "import/dark_echo/models/暗黑奇幻女法师-67d076ded775.glb",
+        "engine_fbx": "import/dark_echo/fbx/暗黑奇幻女法师-67d076ded775.fbx"
+      },
+      {
+        "file": "暗黑奇幻德鲁伊-82c7f1f1b47e.glb",
+        "armatures": 0,
+        "bone_count": 0,
+        "mesh_objects": 1,
+        "vertices": 4363,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "暗黑奇幻德鲁伊-82c7f1f1b47e.fbx",
+        "glb": "import/dark_echo/models/暗黑奇幻德鲁伊-82c7f1f1b47e.glb",
+        "engine_fbx": "import/dark_echo/fbx/暗黑奇幻德鲁伊-82c7f1f1b47e.fbx"
+      },
+      {
+        "file": "暗黑奇幻狂战士-18aa290fd2b5.glb",
+        "armatures": 0,
+        "bone_count": 0,
+        "mesh_objects": 1,
+        "vertices": 3934,
+        "actions": [],
+        "action_count": 0,
+        "fbx": "暗黑奇幻狂战士-18aa290fd2b5.fbx",
+        "glb": "import/dark_echo/models/暗黑奇幻狂战士-18aa290fd2b5.glb",
+        "engine_fbx": "import/dark_echo/fbx/暗黑奇幻狂战士-18aa290fd2b5.fbx"
+      },
+      {
+        "file": "灰狼3D模型-b170b16e.glb",
+        "armatures": 1,
+        "bone_count": 32,
+        "mesh_objects": 2,
+        "vertices": 7063,
+        "actions": [
+          "Attack",
+          "Gallop",
+          "Idle"
+        ],
+        "action_count": 3,
+        "fbx": "灰狼3D模型-b170b16e.fbx",
+        "suggested_game_id": "enemy_frost_wolf",
+        "glb": "import/dark_echo/models/灰狼3D模型-b170b16e.glb",
+        "engine_fbx": "import/dark_echo/fbx/灰狼3D模型-b170b16e.fbx"
+      },
+      {
+        "file": "金甲持盾骑士模型-c76c79eb.glb",
+        "armatures": 1,
+        "bone_count": 41,
+        "mesh_objects": 2,
+        "vertices": 3707,
+        "actions": [
+          "cast_a_spell",
+          "idle",
+          "slash",
+          "walk"
+        ],
+        "action_count": 4,
+        "fbx": "金甲持盾骑士模型-c76c79eb.fbx",
+        "suggested_game_id": "hero_knight",
+        "glb": "import/dark_echo/models/金甲持盾骑士模型-c76c79eb.glb",
+        "engine_fbx": "import/dark_echo/fbx/金甲持盾骑士模型-c76c79eb.fbx"
+      }
+    ]
+  }
+}

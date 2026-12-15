@@ -1,0 +1,282 @@
+{
+  "_doc": "资源槽清单（工单表）。id 命名 <类型>.<域>.<标识>；file 为空或文件不存在时运行期自动走程序化兜底，不影响验收。把 state 改成 done 表示素材已就位。",
+  "root": "assets/",
+  "items": {
+    "sfx.atk": {
+      "type": "sfx",
+      "file": "audio/sfx/atk.mp3",
+      "state": "done",
+      "note": "普攻挥砍"
+    },
+    "sfx.hit": {
+      "type": "sfx",
+      "file": "audio/sfx/hit.mp3",
+      "state": "done",
+      "note": "命中"
+    },
+    "sfx.crit": {
+      "type": "sfx",
+      "file": "audio/sfx/crit.mp3",
+      "state": "done",
+      "note": "暴击"
+    },
+    "sfx.kill": {
+      "type": "sfx",
+      "file": "audio/sfx/kill.mp3",
+      "state": "done",
+      "note": "击杀"
+    },
+    "sfx.skill": {
+      "type": "sfx",
+      "file": "audio/sfx/skill.mp3",
+      "state": "done",
+      "note": "技能释放"
+    },
+    "sfx.ult": {
+      "type": "sfx",
+      "file": "audio/sfx/ult.mp3",
+      "state": "done",
+      "note": "大招"
+    },
+    "sfx.level": {
+      "type": "sfx",
+      "file": "audio/sfx/level.mp3",
+      "state": "done",
+      "note": "升级"
+    },
+    "sfx.loot": {
+      "type": "sfx",
+      "file": "audio/sfx/loot.mp3",
+      "state": "done",
+      "note": "拾取"
+    },
+    "sfx.chest": {
+      "type": "sfx",
+      "file": "audio/sfx/chest.mp3",
+      "state": "done",
+      "note": "开箱"
+    },
+    "sfx.hurt": {
+      "type": "sfx",
+      "file": "audio/sfx/hurt.mp3",
+      "state": "done",
+      "note": "受伤"
+    },
+    "sfx.boss": {
+      "type": "sfx",
+      "file": "audio/sfx/boss.mp3",
+      "state": "done",
+      "note": "头目阶段"
+    },
+    "sfx.heal": {
+      "type": "sfx",
+      "file": "audio/sfx/heal.mp3",
+      "state": "done",
+      "note": "治疗/泉水"
+    },
+    "sfx.ui_click": {
+      "type": "sfx",
+      "file": "audio/sfx/ui_click.mp3",
+      "state": "done",
+      "note": "按钮"
+    },
+    "sfx.ui_open": {
+      "type": "sfx",
+      "file": "audio/sfx/ui_open.mp3",
+      "state": "done",
+      "note": "面板打开"
+    },
+    "bgm.lobby": {
+      "type": "bgm",
+      "file": "audio/bgm/lobby.mp3",
+      "state": "todo",
+      "note": "大厅，60-90s 循环"
+    },
+    "bgm.ch1": {
+      "type": "bgm",
+      "file": "audio/bgm/ch1.mp3",
+      "state": "todo",
+      "note": "暮村，荒凉"
+    },
+    "bgm.ch2": {
+      "type": "bgm",
+      "file": "audio/bgm/ch2.mp3",
+      "state": "todo",
+      "note": "峡谷夜，紧张"
+    },
+    "bgm.ch3": {
+      "type": "bgm",
+      "file": "audio/bgm/ch3.mp3",
+      "state": "todo",
+      "note": "矿脉，机械感"
+    },
+    "bgm.ch4": {
+      "type": "bgm",
+      "file": "audio/bgm/ch4.mp3",
+      "state": "todo",
+      "note": "祭坛，压迫"
+    },
+    "bgm.boss": {
+      "type": "bgm",
+      "file": "audio/bgm/boss.mp3",
+      "state": "todo",
+      "note": "头目战"
+    },
+    "voice.lin.greet": {
+      "type": "voice",
+      "file": "audio/voice/lin_greet.mp3",
+      "state": "todo",
+      "note": "林川 初见"
+    },
+    "voice.kane.greet": {
+      "type": "voice",
+      "file": "audio/voice/kane_greet.mp3",
+      "state": "todo",
+      "note": "凯恩 初见"
+    },
+    "voice.orin.greet": {
+      "type": "voice",
+      "file": "audio/voice/orin_greet.mp3",
+      "state": "todo",
+      "note": "奥林 初见"
+    },
+    "voice.lin.battle": {
+      "type": "voice",
+      "file": "audio/voice/lin_battle.mp3",
+      "state": "todo",
+      "note": "林川 战斗呼喊"
+    },
+    "voice.kane.battle": {
+      "type": "voice",
+      "file": "audio/voice/kane_battle.mp3",
+      "state": "todo",
+      "note": "凯恩 战斗呼喊"
+    },
+    "voice.orin.battle": {
+      "type": "voice",
+      "file": "audio/voice/orin_battle.mp3",
+      "state": "todo",
+      "note": "奥林 战斗呼喊"
+    },
+    "portrait.lin": {
+      "type": "portrait",
+      "file": "portrait/lin.png",
+      "state": "todo",
+      "note": "对话立绘"
+    },
+    "portrait.kane": {
+      "type": "portrait",
+      "file": "portrait/kane.png",
+      "state": "todo",
+      "note": "对话立绘"
+    },
+    "portrait.orin": {
+      "type": "portrait",
+      "file": "portrait/orin.png",
+      "state": "todo",
+      "note": "对话立绘"
+    },
+    "ui.logo": {
+      "type": "ui",
+      "file": "ui/logo.png",
+      "state": "todo",
+      "note": "大厅标题"
+    },
+    "ui.cover": {
+      "type": "ui",
+      "file": "cover.webp",
+      "state": "done",
+      "note": "商店封面（现有）"
+    },
+    "ui.icon": {
+      "type": "ui",
+      "file": "icon.png",
+      "state": "done",
+      "note": "小游戏图标（现有）"
+    },
+    "icon.item.potion_heal": {
+      "type": "icon",
+      "file": "ui/item_potion_heal.png",
+      "state": "todo",
+      "note": "治疗药水（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.item.potion_haste": {
+      "type": "icon",
+      "file": "ui/item_potion_haste.png",
+      "state": "todo",
+      "note": "疾行药剂（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.item.potion_ward": {
+      "type": "icon",
+      "file": "ui/item_potion_ward.png",
+      "state": "todo",
+      "note": "护体药剂（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.item.torch": {
+      "type": "icon",
+      "file": "ui/item_torch.png",
+      "state": "todo",
+      "note": "营地火把（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.item.ore": {
+      "type": "icon",
+      "file": "ui/item_ore.png",
+      "state": "todo",
+      "note": "铁矿（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.item.gem": {
+      "type": "icon",
+      "file": "ui/item_gem.png",
+      "state": "todo",
+      "note": "神秘宝石（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.item.rune": {
+      "type": "icon",
+      "file": "ui/item_rune.png",
+      "state": "todo",
+      "note": "神速符（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.item.book": {
+      "type": "icon",
+      "file": "ui/item_book.png",
+      "state": "todo",
+      "note": "属性之书（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.slot.weapon": {
+      "type": "icon",
+      "file": "ui/slot_weapon.png",
+      "state": "todo",
+      "note": "装备槽·武器（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.slot.shield": {
+      "type": "icon",
+      "file": "ui/slot_shield.png",
+      "state": "todo",
+      "note": "装备槽·盾牌（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.slot.armor": {
+      "type": "icon",
+      "file": "ui/slot_armor.png",
+      "state": "todo",
+      "note": "装备槽·护甲（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.slot.boots": {
+      "type": "icon",
+      "file": "ui/slot_boots.png",
+      "state": "todo",
+      "note": "装备槽·靴子（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.slot.ring": {
+      "type": "icon",
+      "file": "ui/slot_ring.png",
+      "state": "todo",
+      "note": "装备槽·戒指（未做则由 IconKit 程序化绘制）"
+    },
+    "icon.slot.relic": {
+      "type": "icon",
+      "file": "ui/slot_relic.png",
+      "state": "todo",
+      "note": "装备槽·徽记（未做则由 IconKit 程序化绘制）"
+    }
+  }
+}

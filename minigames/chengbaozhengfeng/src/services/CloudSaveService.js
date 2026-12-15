@@ -1,0 +1,21 @@
+// SDK core is loaded by the pinned script in index.html.
+const load = window.__PM_SDK_REQUIRE__;
+if (!load) throw new Error('SDK_RUNTIME_NOT_LOADED');
+const runtime = load("4900d396d8e1557d67861f381600a49d6e11d5ec476901be3d8fa1ce66a15517");
+export const CloudSaveException = runtime["CloudSaveException"];
+export const CloudSaveRateLimitedException = runtime["CloudSaveRateLimitedException"];
+export const CloudSaveService = runtime["CloudSaveService"];
+export const CloudSaveValidationException = runtime["CloudSaveValidationException"];
+export const DefaultReadAccessClassOptions = runtime["DefaultReadAccessClassOptions"];
+export const DefaultWriteAccessClassOptions = runtime["DefaultWriteAccessClassOptions"];
+export const DeleteAllOptions = runtime["DeleteAllOptions"];
+export const DeleteOptions = runtime["DeleteOptions"];
+export const ListAllKeysOptions = runtime["ListAllKeysOptions"];
+export const LoadOptions = runtime["LoadOptions"];
+export const ProtectedReadAccessClassOptions = runtime["ProtectedReadAccessClassOptions"];
+export const PublicReadAccessClassOptions = runtime["PublicReadAccessClassOptions"];
+export const PublicWriteAccessClassOptions = runtime["PublicWriteAccessClassOptions"];
+export const SaveItem = runtime["SaveItem"];
+export const SaveOptions = runtime["SaveOptions"];
+export const createCloudSaveService = runtime["createCloudSaveService"];
+export const getCloudSaveService = runtime["getCloudSaveService"];

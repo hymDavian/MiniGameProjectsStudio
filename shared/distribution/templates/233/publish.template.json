@@ -1,0 +1,14 @@
+{
+  "name": "__GAME_TITLE__",
+  "brief": "",
+  "description": "",
+  "updateDescription": "",
+  "gameCategory": 6605,
+  "revenueTypes": [1, 2],
+  "properties": [{ "type": 1 }],
+  "isLandscape": false,
+  "packageInfo": { "type": 2, "isLandscape": false },
+  "packageType": 1024,
+  "bundleEntry": "index.html",
+  "buildEntry": "index.html"
+}

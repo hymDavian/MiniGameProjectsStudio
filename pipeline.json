@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "activeGame": "",
+  "sharedArt": "shared/art",
+  "sharedPlatform": "shared/platform",
+  "games": [
+    {
+      "id": "anheihuixiang",
+      "title": "暗黑回响",
+      "path": "minigames/anheihuixiang",
+      "engine": "h5",
+      "platforms": [
+        "233",
+        "taptap",
+        "hupu"
+      ],
+      "platformLink": "vendor/platform",
+      "platformTarget": "shared/platform/h5",
+      "distributionChannels": [
+        "233",
+        "taptap",
+        "hupu"
+      ]
+    },
+    {
+      "id": "huijinwangzuo",
+      "title": "灰烬王座",
+      "path": "minigames/huijinwangzuo",
+      "engine": "maker",
+      "platforms": [
+        "taptap"
+      ],
+      "platformLink": "scripts/vendor",
+      "platformTarget": "shared/platform/maker"
+    },
+    {
+      "id": "chengbaozhengfeng",
+      "title": "城堡争锋",
+      "path": "minigames/chengbaozhengfeng",
+      "engine": "h5",
+      "platforms": [
+        "233",
+        "taptap",
+        "hupu"
+      ],
+      "platformLink": "vendor/platform",
+      "platformTarget": "shared/platform/h5",
+      "distributionChannels": [
+        "233",
+        "taptap",
+        "hupu"
+      ]
+    }
+  ]
+}

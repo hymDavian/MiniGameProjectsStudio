@@ -1,0 +1,91 @@
+{
+  "buff_dance": {
+    "id": "buff_dance",
+    "name": "音速剑",
+    "duration": 80,
+    "stack": "refresh",
+    "mods": {
+      "aspMul": 2
+    },
+    "hostile": false
+  },
+  "buff_rally": {
+    "id": "buff_rally",
+    "name": "鼓舞",
+    "duration": 100,
+    "stack": "refresh",
+    "mods": {
+      "atk": 8
+    },
+    "hostile": false
+  },
+  "buff_guard": {
+    "id": "buff_guard",
+    "name": "防御姿态",
+    "duration": 80,
+    "stack": "refresh",
+    "mods": {
+      "def": 8
+    },
+    "hostile": false
+  },
+  "buff_avatar": {
+    "id": "buff_avatar",
+    "name": "天神下凡",
+    "duration": 140,
+    "stack": "refresh",
+    "mods": {
+      "atk": 14
+    },
+    "hostile": false
+  },
+  "buff_barrier": {
+    "id": "buff_barrier",
+    "name": "法力盾",
+    "duration": 100,
+    "stack": "refresh",
+    "mods": {
+      "def": 10
+    },
+    "hostile": false
+  },
+  "buff_haste": {
+    "id": "buff_haste",
+    "name": "疾行",
+    "duration": 160,
+    "stack": "refresh",
+    "mods": {
+      "spd": 0.08
+    },
+    "hostile": false
+  },
+  "buff_ward": {
+    "id": "buff_ward",
+    "name": "护体",
+    "duration": 160,
+    "stack": "refresh",
+    "mods": {
+      "def": 8
+    },
+    "hostile": false
+  },
+  "buff_frost": {
+    "id": "buff_frost",
+    "name": "霜缓",
+    "duration": 60,
+    "stack": "refresh",
+    "mods": {},
+    "hostile": true
+  },
+  "buff_revive_fatigue": {
+    "id": "buff_revive_fatigue",
+    "name": "残破",
+    "duration": 600,
+    "stack": "refresh",
+    "mods": {
+      "def": -4,
+      "spd": -0.04
+    },
+    "hostile": true
+  }
+}

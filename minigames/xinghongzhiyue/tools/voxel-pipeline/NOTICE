@@ -1,0 +1,7 @@
+Scarlet Oath voxel-chibi pipeline
+Inspired by: Voxel Chibi Character Skills by @Douglath
+Upstream general-purpose software patterns: Apache-2.0
+
+This pipeline's runtime geometry, character-specs, and Scarlet Oath palettes
+are original project assets. Upstream example character models / GLBs /
+appearance parameters are not copied or redistributed here.

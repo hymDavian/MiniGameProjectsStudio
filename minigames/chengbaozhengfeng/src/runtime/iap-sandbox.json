@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "projectId": "d317ceab-c7b3-4a5f-86da-1882908fce50",
+  "environment": "sandbox",
+  "deployment": "prod",
+  "apiBase": "https://baas-maker.ark.online"
+}

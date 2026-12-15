@@ -1,0 +1,39 @@
+﻿{
+    "revenueTypes":  [
+                         1,
+                         2
+                     ],
+    "isLandscape":  true,
+    "name":  "暗黑回响",
+    "ageAppropriateInfo":  null,
+    "gameCategory":  6605,
+    "description":  "《暗黑回响》是一款暗黑风格的横屏刷宝 ARPG。你可以选择法师、圣骑士、狂战士或德鲁伊，在每次进入都会重新生成的随机地牢中挑战精英怪与层末 Boss。游戏包含白、蓝、黄、绿、暗金等多档装备，以及随机词缀、变量、无形、孔位、符文、宝石、符文之语和套装组合；装备可带回营地，通过秘法熔炉合成、打孔、镶嵌与重铸继续强化。层数越深，物等与危险越高，死亡会损失部分金币，但装备、仓库和角色进度会保留。主菜单支持多个独立角色槽，右上角 Boss 雷达持续指示 Boss 方向，余烬商店提供角色槽扩充、仓库扩容与多种便利服务，让每一次远征都更有目标。",
+    "updateDescription":  "新增装备词条「勤奋」：提高经验获取，单件随机 20%–225%，多部位可叠加、全身封顶 350%；随机祝福新增三档经验加成（速悟 +25%、治学 +50%、悟道 +100%）；修复击败 Boss 后多条系统提示堆叠铺满屏幕的问题。",
+    "brief":  "暗黑风刷宝ARPG：四职业、随机地牢、词缀装备与符文之语。",
+    "properties":  [
+                       {
+                           "type":  1
+                       }
+                   ],
+    "bundleUrl":  "https://sakura-build-v2.233leyuan.com/developer/ai/resource/b548f4b83b8f4b3fbf2300c8ec3026cefrm.zip",
+    "bundleEntry":  "index.html",
+    "buildEntry":  "index.html",
+    "bundleSize":  124272719,
+    "buildSize":  124272719,
+    "bundleMd5":  "10c3edc91758d803d7fcd80a9a73698c",
+    "bundleVersion":  "b548f4b83b8f4b3fbf2300c8ec3026cefrm.zip",
+    "buildPrefix":  "developer/ai/resource",
+    "packageType":  1024,
+    "icon":  "https://develop-center.233leyuan.com/online/developer/game/details/d4459e7bd998469fbc8abd5546b4738c_996613174.webp",
+    "snapshots":  [
+                      "https://develop-center.233leyuan.com/online/developer/game/details/584e1ad737b342e5a48a2a7a29466e7a_996613175.webp",
+                      "https://develop-center.233leyuan.com/online/developer/game/details/77fee2e55a1a4ef0a81a8c6aa30af78c_996613176.webp",
+                      "https://develop-center.233leyuan.com/online/developer/game/details/071853bf37b44337900508a1e5cc802e_996613177.webp",
+                      "https://develop-center.233leyuan.com/online/developer/game/details/dfbcdb03dce24918a244946ca424d7da_995762059.webp"
+                  ],
+    "cover2":  "https://partymaker-project-res.ark.online/project/21be1ed9-6a95-49b0-8627-23d15f095779/1d85fbae-ffd5-49b1-baff-c3440e7cb43a/cf364721552515fa0458dc9aff8cd984.webp",
+    "video":  {
+                  "video":  "https://partymaker-project-res.ark.online/project/21be1ed9-6a95-49b0-8627-23d15f095779/1d85fbae-ffd5-49b1-baff-c3440e7cb43a/99d93355102cec5209f48fa6c05ea3d7.mp4",
+                  "cover":  "https://partymaker-project-res.ark.online/project/21be1ed9-6a95-49b0-8627-23d15f095779/1d85fbae-ffd5-49b1-baff-c3440e7cb43a/dff6049f4d960445af8abdbe7071531b.webp"
+              }
+}

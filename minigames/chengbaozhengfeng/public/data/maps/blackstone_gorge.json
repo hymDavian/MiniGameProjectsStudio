@@ -1,0 +1,93 @@
+{
+  "id": "blackstone_gorge",
+  "name": "黑石峡谷",
+  "subtitle": "暮色与余烬间的对峙",
+  "world": {
+    "width": 1600,
+    "height": 560
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "name": "主路",
+      "y": 292,
+      "width": 64
+    }
+  ],
+  "grid": {
+    "size": 52,
+    "originY": 42,
+    "rows": 9
+  },
+  "zones": {
+    "player": {
+      "x": 104,
+      "cols": 6
+    },
+    "enemy": {
+      "x": 1184,
+      "cols": 6
+    }
+  },
+  "bases": {
+    "player": {
+      "x": 58,
+      "y": 292,
+      "hp": 1800,
+      "name": "联盟城堡"
+    },
+    "enemy": {
+      "x": 1542,
+      "y": 292,
+      "hp": 1800,
+      "name": "敌方城堡"
+    }
+  },
+  "theme": {
+    "groundTop": "#5c4a46",
+    "groundBottom": "#241d2a",
+    "grassDark": "#3d3036",
+    "grassLight": "#74564a",
+    "road": "#6d5a56",
+    "roadDark": "#443539",
+    "roadLine": "#d98a52",
+    "water": "#b24a30",
+    "gridLine": "rgba(255,214,170,0.24)",
+    "gridA": "rgba(255,255,255,0.065)",
+    "gridB": "rgba(0,0,0,0.085)",
+    "playerZone": "rgba(80,150,255,0.11)",
+    "enemyZone": "rgba(255,80,60,0.11)",
+    "boundaryPlayer": "#8dc4ff",
+    "boundaryEnemy": "#ff8f74",
+    "fog": "#160d16",
+    "propTint": "#57403e"
+  },
+  "props": [
+    { "type": "deadtree", "x": 470, "y": 122, "s": 1.1 },
+    { "type": "deadtree", "x": 578, "y": 186, "s": 0.9 },
+    { "type": "crystal", "x": 664, "y": 108, "s": 1.0 },
+    { "type": "rock", "x": 750, "y": 196, "s": 1.15 },
+    { "type": "deadtree", "x": 846, "y": 104, "s": 1.25 },
+    { "type": "crystal", "x": 946, "y": 190, "s": 0.85 },
+    { "type": "rock", "x": 1042, "y": 118, "s": 1.0 },
+    { "type": "deadtree", "x": 1124, "y": 218, "s": 0.82 },
+    { "type": "crystal", "x": 500, "y": 414, "s": 0.95 },
+    { "type": "deadtree", "x": 614, "y": 462, "s": 1.2 },
+    { "type": "rock", "x": 724, "y": 406, "s": 1.05 },
+    { "type": "crystal", "x": 842, "y": 470, "s": 1.1 },
+    { "type": "deadtree", "x": 960, "y": 414, "s": 0.9 },
+    { "type": "rock", "x": 1082, "y": 468, "s": 1.25 },
+    { "type": "crystal", "x": 1170, "y": 392, "s": 0.8 },
+    { "type": "bones", "x": 540, "y": 244, "s": 0.9 },
+    { "type": "bones", "x": 792, "y": 232, "s": 1.0 },
+    { "type": "bones", "x": 1016, "y": 244, "s": 0.85 },
+    { "type": "bones", "x": 646, "y": 360, "s": 0.95 },
+    { "type": "bones", "x": 936, "y": 348, "s": 0.9 },
+    { "type": "bush", "x": 470, "y": 236, "s": 0.8 },
+    { "type": "bush", "x": 884, "y": 230, "s": 0.75 },
+    { "type": "bush", "x": 1102, "y": 236, "s": 0.85 },
+    { "type": "bush", "x": 540, "y": 366, "s": 0.8 },
+    { "type": "bush", "x": 820, "y": 360, "s": 0.75 },
+    { "type": "bush", "x": 1028, "y": 366, "s": 0.9 }
+  ]
+}

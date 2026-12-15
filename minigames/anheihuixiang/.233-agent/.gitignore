@@ -1,0 +1,7 @@
+﻿# 233 agent auto-managed ignore list
+AGENT_INSTALL.md
+publish.env
+last-*
+token
+refresh-token
+skills/

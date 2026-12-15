@@ -1,0 +1,16 @@
+{
+  "executable": "C:\\Users\\60175\\.taptap-maker\\runtime\\runtime-638d88ce-7f04-402c-bf4a-05ba2ae97937\\UrhoXRuntime.exe",
+  "args": [
+    "-game_url=http://127.0.0.1:58651/c2ce0cad9d56b2ddca09eb7afd8df6ab1fcb56f3a018233724629225911e5c44/",
+    "-game_path=C:\\Users\\60175\\AppData\\Local\\Temp\\maker-cache-924a02cfd976a759",
+    "-skip_login",
+    "-p=Res",
+    "-log=info",
+    "-w",
+    "-width=1920",
+    "-height=1080",
+    "-screenshot=C:\\Users\\60175\\.taptap-maker\\preview\\1e5e5e8aa427cd38b7b23370f92cae3a51ce4913190406d50e4b48d12e9219ec\\validation\\912a87f1-6555-43f5-854b-2195ed048398\\screenshot.png",
+    "-screenshot-frame=600"
+  ],
+  "cwd": "G:\\MyProjects\\taptap\\tapzhizao\\.maker-preview\\source"
+}

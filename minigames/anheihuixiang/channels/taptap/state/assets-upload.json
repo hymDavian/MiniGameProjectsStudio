@@ -1,0 +1,219 @@
+{
+  "ok": true,
+  "data": {
+    "result": {
+      "fields": {
+        "banner_4": {
+          "current_value": {
+            "info": {
+              "format": "png",
+              "height": 1152,
+              "image_ave": {
+                "rgb": "0x000000"
+              },
+              "size": 3344730,
+              "width": 2047
+            },
+            "url": "https://img-tc.tapimg.com/market/images/d6c89ee42bb2113531d00e253570c8a5.png"
+          },
+          "field_id": "banner_4",
+          "filled": true,
+          "image_spec": {
+            "aspect_ratio": "16:9",
+            "content_note": "横版宣传图",
+            "formats": [
+              "JPG",
+              "PNG"
+            ],
+            "max_file_size_mb": 4,
+            "min_height": 1080,
+            "min_width": 1920
+          },
+          "input_type": "image",
+          "label": "宣传图",
+          "state": "required"
+        },
+        "banner_4_ios": {
+          "field_id": "banner_4_ios",
+          "filled": false,
+          "image_spec": {
+            "aspect_ratio": "16:9",
+            "content_note": "横版宣传图",
+            "formats": [
+              "JPG",
+              "PNG"
+            ],
+            "max_file_size_mb": 4,
+            "min_height": 1080,
+            "min_width": 1920
+          },
+          "input_type": "image",
+          "label": "宣传图(iOS)",
+          "state": "optional"
+        },
+        "gameplay_demo_video": {
+          "field_id": "gameplay_demo_video",
+          "filled": false,
+          "input_type": "video",
+          "label": "实机录屏",
+          "state": "required",
+          "video_spec": {
+            "aspect_ratio": "9:21 ~ 21:9",
+            "formats": [
+              "mp4",
+              "mov"
+            ],
+            "label": "实机录屏",
+            "max_seconds": 1800,
+            "min_height": 540,
+            "min_seconds": 15,
+            "min_width": 540,
+            "requirements": [
+              "需充分演示核心玩法",
+              "前 5 秒内展示核心玩法，核心玩法展示至少持续 10 秒",
+              "请勿使用额外人声配音及字幕",
+              "请勿使用画中画或露出手机等设备 UI"
+            ],
+            "scene": "gameplay_demo_video"
+          }
+        },
+        "screenshots": {
+          "collection_spec": {
+            "current_count": 3,
+            "max_items": 10,
+            "min_items": 3,
+            "missing_count": 0
+          },
+          "current_value": [
+            {
+              "info": {
+                "format": "png",
+                "height": 1080,
+                "image_ave": {
+                  "rgb": "0x000000"
+                },
+                "size": 1936219,
+                "width": 1920
+              },
+              "url": "https://img-tc.tapimg.com/market/images/cbb50437150c19da2127523d444c174e.png"
+            },
+            {
+              "info": {
+                "format": "png",
+                "height": 1080,
+                "image_ave": {
+                  "rgb": "0x000000"
+                },
+                "size": 652122,
+                "width": 1920
+              },
+              "url": "https://img-tc.tapimg.com/market/images/7025bb2a6ba80e02f5dee52b075e393b.png"
+            },
+            {
+              "info": {
+                "format": "png",
+                "height": 1080,
+                "image_ave": {
+                  "rgb": "0x000000"
+                },
+                "size": 181656,
+                "width": 1920
+              },
+              "url": "https://img-tc.tapimg.com/market/images/e4f642a1cc61d796a39f0b15588fb752.png"
+            }
+          ],
+          "field_id": "screenshots",
+          "filled": true,
+          "input_type": "image_array",
+          "label": "游戏截图",
+          "state": "required"
+        },
+        "screenshots_ios": {
+          "field_id": "screenshots_ios",
+          "filled": false,
+          "input_type": "image_array",
+          "label": "游戏截图(iOS)",
+          "state": "optional"
+        },
+        "square_promo_image": {
+          "field_id": "square_promo_image",
+          "filled": false,
+          "image_spec": {
+            "aspect_ratio": "1:1",
+            "content_note": "方图宣传图",
+            "formats": [
+              "JPG",
+              "PNG"
+            ],
+            "max_file_size_mb": 4,
+            "min_height": 1440,
+            "min_width": 1440
+          },
+          "input_type": "image",
+          "label": "1:1 宣传图",
+          "state": "optional"
+        },
+        "square_promo_image_ios": {
+          "field_id": "square_promo_image_ios",
+          "filled": false,
+          "image_spec": {
+            "aspect_ratio": "1:1",
+            "content_note": "方图宣传图",
+            "formats": [
+              "JPG",
+              "PNG"
+            ],
+            "max_file_size_mb": 4,
+            "min_height": 1440,
+            "min_width": 1440
+          },
+          "input_type": "image",
+          "label": "1:1 宣传图(iOS)",
+          "state": "optional"
+        },
+        "trailer": {
+          "field_id": "trailer",
+          "filled": false,
+          "input_type": "video",
+          "label": "宣传片",
+          "state": "optional",
+          "video_spec": {
+            "aspect_ratio": "16:9",
+            "formats": [
+              "mp4",
+              "mov"
+            ],
+            "label": "宣传片",
+            "min_height": 720,
+            "min_seconds": 15,
+            "min_width": 1280,
+            "requirements": [
+              "仅支持横屏视频",
+              "用于首页推荐及游戏详情页展示"
+            ],
+            "scene": "trailer"
+          }
+        }
+      },
+      "module_id": "assets-upload",
+      "revision": 1470808
+    },
+    "status": "completed"
+  },
+  "meta": {
+    "catalog": {
+      "source_version": "1.0.107",
+      "digest": "sha256:29cfaedc0b0740786a341b462c99163a95071f8d9fe1ca4076e82d64f4d21165",
+      "loaded_from": "cache"
+    }
+  },
+  "_notice": {
+    "update_check": {
+      "command": "taptap-cli update --check --json",
+      "message": "Automatic update check could not complete; run: taptap-cli update --check --json",
+      "reason": "timeout",
+      "status": "unavailable"
+    }
+  }
+}
+

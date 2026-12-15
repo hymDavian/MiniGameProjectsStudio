@@ -1,0 +1,1886 @@
+{
+  "version": 1,
+  "slots": [
+    {
+      "id": "generated_20261120_141958_2904d6",
+      "category": "icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/icon/generated_20261120_141958_2904d6.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_141957_326e53",
+      "category": "background",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/bg/generated_20261120_141957_326e53.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "coin_icon",
+      "category": "icon",
+      "purpose_zh": "金币图标",
+      "kind": "png",
+      "path": "public/images/_-_2026-08-06T143622.403.png",
+      "provenance": "library_import_public",
+      "created_at": "2026-11-20T08:24:37.052427+00:00",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "chest_icon",
+      "category": "icon",
+      "purpose_zh": "卡通宝箱",
+      "kind": "png",
+      "path": "public/images/_.png",
+      "provenance": "library_import_public",
+      "created_at": "2026-11-20T08:24:37.416184+00:00",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "gem_icon",
+      "category": "icon",
+      "purpose_zh": "蓝色钻石道具",
+      "kind": "png",
+      "path": "public/images/_ (1).png",
+      "provenance": "library_import_public",
+      "created_at": "2026-11-20T08:24:37.799653+00:00",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "forge_hall_bg",
+      "category": "background",
+      "purpose_zh": "金焰锻造台背景",
+      "kind": "png",
+      "path": "public/images/forge-golden-flame.png",
+      "provenance": "library_import_public",
+      "created_at": "2026-11-20T08:24:38.222126+00:00",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170445_d44097",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170445_d44097.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170445_132bb9",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170445_132bb9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170446_10286f",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170446_10286f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170558_472e00",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170558_472e00.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170604_da2f5f",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170604_da2f5f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170559_3f8cd8",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170559_3f8cd8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170707_00c671",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170707_00c671.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170720_01dcf7",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170720_01dcf7.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170718_7a6f27",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170718_7a6f27.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170821_64d08a",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170821_64d08a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170834_30371b",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170834_30371b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_170841_dc4a7e",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_170841_dc4a7e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "unit_militia",
+      "category": "unit",
+      "purpose_zh": "人类民兵精灵",
+      "kind": "webp",
+      "path": "public/images/game/units/unit_militia-4fc82b26ae.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "unit_knight",
+      "category": "unit",
+      "purpose_zh": "人类骑士精灵",
+      "kind": "webp",
+      "path": "public/images/game/units/unit_knight-6b51d431df.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "unit_gryphon",
+      "category": "unit",
+      "purpose_zh": "人类狮鹫精灵",
+      "kind": "webp",
+      "path": "public/images/game/units/unit_gryphon-3fdba35f04.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "unit_grunt",
+      "category": "unit",
+      "purpose_zh": "兽人步兵精灵",
+      "kind": "webp",
+      "path": "public/images/game/units/unit_grunt-4a44dc1536.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "unit_tauren",
+      "category": "unit",
+      "purpose_zh": "牛头人精灵",
+      "kind": "webp",
+      "path": "public/images/game/units/unit_tauren-8527a891e2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "unit_shaman",
+      "category": "unit",
+      "purpose_zh": "兽人萨满精灵",
+      "kind": "webp",
+      "path": "public/images/game/units/unit_shaman-e629fa6598.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "unit_ghoul",
+      "category": "unit",
+      "purpose_zh": "食尸鬼精灵",
+      "kind": "webp",
+      "path": "public/images/game/units/unit_ghoul-b17ef6d19c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "unit_abomination",
+      "category": "unit",
+      "purpose_zh": "憎恶精灵",
+      "kind": "webp",
+      "path": "public/images/game/units/unit_abomination-4523540f15.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "unit_banshee",
+      "category": "unit",
+      "purpose_zh": "女妖精灵",
+      "kind": "webp",
+      "path": "public/images/game/units/unit_banshee-4ec9599fc2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_paladin_whirl",
+      "category": "skill",
+      "purpose_zh": "圣光旋风技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_paladin_whirl-9400f1b21c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_paladin_heal",
+      "category": "skill",
+      "purpose_zh": "圣疗术技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_paladin_heal-f5ca38f748.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_paladin_rally",
+      "category": "skill",
+      "purpose_zh": "坚盾号令技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_paladin_rally-6f4b661212.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172004_418350",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172004_418350.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172014_b477d4",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172014_b477d4.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172019_af255f",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172019_af255f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172019_4eaf1b",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172019_4eaf1b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172013_d3b82b",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172013_d3b82b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172004_5fa7a6",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172004_5fa7a6.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172019_a5f441",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172019_a5f441.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172013_3c15f7",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172013_3c15f7.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172004_be5df9",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172004_be5df9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172112_5c97ee",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172112_5c97ee.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172124_15a303",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172124_15a303.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172125_7b475b",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172125_7b475b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172126_937e77",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172126_937e77.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172133_359852",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172133_359852.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172129_dcef57",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172129_dcef57.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172129_b65fa1",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172129_b65fa1.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172125_764eb7",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172125_764eb7.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172143_dd868a",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172143_dd868a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172228_30c0c0",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172228_30c0c0.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172235_75be6a",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172235_75be6a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172240_846b38",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172240_846b38.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172241_d5b98d",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172241_d5b98d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172236_184b8a",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172236_184b8a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172243_92e9ef",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172243_92e9ef.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172256_f9a67b",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172256_f9a67b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172258_621000",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172258_621000.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172254_f5fc02",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172254_f5fc02.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172339_e066eb",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172339_e066eb.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172349_ede476",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172349_ede476.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172349_17a6d1",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172349_17a6d1.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172338_5234b5",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172338_5234b5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172414_8a1fdc",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172414_8a1fdc.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261120_172428_da87c8",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261120_172428_da87c8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_farm",
+      "category": "building",
+      "purpose_zh": "人类农场",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_farm-ba63750229.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_barracks",
+      "category": "building",
+      "purpose_zh": "人类兵营",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_barracks-37cc8d10a2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_archer_tower",
+      "category": "building",
+      "purpose_zh": "人类箭塔",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_archer_tower-9857029774.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_knight_hall",
+      "category": "building",
+      "purpose_zh": "人类骑士殿堂",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_knight_hall-35dad93f65.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_roost",
+      "category": "building",
+      "purpose_zh": "人类狮鹫巢",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_roost-6952392ac2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_chapel",
+      "category": "building",
+      "purpose_zh": "人类圣光教堂",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_chapel-3179577198.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_burrow",
+      "category": "building",
+      "purpose_zh": "兽人地洞",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_burrow-da3c01530e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_orc_barracks",
+      "category": "building",
+      "purpose_zh": "兽人兵营",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_orc_barracks-b9c7e6f931.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_spear_tower",
+      "category": "building",
+      "purpose_zh": "兽人投矛塔",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_spear_tower-8dce7ea803.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_tauren_totem",
+      "category": "building",
+      "purpose_zh": "牛头人图腾",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_tauren_totem-69f6a295d9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_shaman_hut",
+      "category": "building",
+      "purpose_zh": "兽人萨满小屋",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_shaman_hut-1648cc320f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_war_drum",
+      "category": "building",
+      "purpose_zh": "兽人战鼓",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_war_drum-e509c29177.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_graveyard",
+      "category": "building",
+      "purpose_zh": "亡灵墓地",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_graveyard-3c9c9891f1.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_crypt",
+      "category": "building",
+      "purpose_zh": "亡灵地穴",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_crypt-72e438fbb2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_soul_tower",
+      "category": "building",
+      "purpose_zh": "亡灵灵魂塔",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_soul_tower-a01fae3ae5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_abattoir",
+      "category": "building",
+      "purpose_zh": "亡灵屠宰场",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_abattoir-f859d1ca96.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_banshee_spire",
+      "category": "building",
+      "purpose_zh": "亡灵女妖尖塔",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_banshee_spire-ca612275ea.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_frost_tower",
+      "category": "building",
+      "purpose_zh": "亡灵寒霜塔",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_frost_tower-7f7ba3f241.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_ranger_volley",
+      "category": "skill",
+      "purpose_zh": "游侠箭雨技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_ranger_volley-d47582dbb5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_ranger_trap",
+      "category": "skill",
+      "purpose_zh": "游侠陷阱技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_ranger_trap-d296c66c4c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_ranger_focus",
+      "category": "skill",
+      "purpose_zh": "游侠鹰眼专注技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_ranger_focus-24211c1a78.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_chieftain_cleave",
+      "category": "skill",
+      "purpose_zh": "酋长顺劈斩技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_chieftain_cleave-ce74f678cb.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_chieftain_roar",
+      "category": "skill",
+      "purpose_zh": "酋长战吼技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_chieftain_roar-2bf0caffeb.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_chieftain_blood",
+      "category": "skill",
+      "purpose_zh": "酋长嗜血技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_chieftain_blood-60a0253d6e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_seer_chain",
+      "category": "skill",
+      "purpose_zh": "先知闪电链技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_seer_chain-0edd050a48.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_seer_totem",
+      "category": "skill",
+      "purpose_zh": "先知治疗图腾技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_seer_totem-05d5c4c0c9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_seer_quake",
+      "category": "skill",
+      "purpose_zh": "先知大地震击技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_seer_quake-215298dff7.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_dk_frost",
+      "category": "skill",
+      "purpose_zh": "死亡骑士冰霜冲击技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_dk_frost-4487b9d361.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_dk_pact",
+      "category": "skill",
+      "purpose_zh": "死亡骑士死亡契约技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_dk_pact-2c489f9ab4.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_dk_harvest",
+      "category": "skill",
+      "purpose_zh": "死亡骑士枯萎收割技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_dk_harvest-64fee7d10e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_banshee_wail",
+      "category": "skill",
+      "purpose_zh": "女妖哀嚎技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_banshee_wail-c53708ad92.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_banshee_drain",
+      "category": "skill",
+      "purpose_zh": "女妖生命汲取技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_banshee_drain-c969e47067.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "skill_banshee_curse",
+      "category": "skill",
+      "purpose_zh": "女妖诅咒技能图标",
+      "kind": "webp",
+      "path": "public/images/game/skills/skill_banshee_curse-1ae77cba74.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_001237_19926c",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_001237_19926c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_001237_50a489",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_001237_50a489.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_001237_3c0f41",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_001237_3c0f41.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "castle_human",
+      "category": "castle",
+      "purpose_zh": "人类联盟王国主城城堡",
+      "kind": "webp",
+      "path": "public/images/game/castles/castle_human-35135aaa6c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "castle_orc",
+      "category": "castle",
+      "purpose_zh": "兽人烈焰部落主城要塞",
+      "kind": "webp",
+      "path": "public/images/game/castles/castle_orc-624b60c58c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "castle_undead",
+      "category": "castle",
+      "purpose_zh": "亡灵天灾军团主城堡垒",
+      "kind": "webp",
+      "path": "public/images/game/castles/castle_undead-eb1e33e8a8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_gryphon",
+      "category": "attack_effect",
+      "purpose_zh": "狮鹫攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233044_2abb76.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_hero_paladin",
+      "category": "attack_effect",
+      "purpose_zh": "圣骑士英雄攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233045_b06e27.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_knight",
+      "category": "attack_effect",
+      "purpose_zh": "骑士攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233044_3eba55.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_banshee",
+      "category": "attack_effect",
+      "purpose_zh": "女妖攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233045_6f7392.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_hero_ranger",
+      "category": "attack_effect",
+      "purpose_zh": "游侠英雄攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233045_cf0b18.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_militia",
+      "category": "attack_effect",
+      "purpose_zh": "民兵攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233044_98b1c8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_grunt",
+      "category": "attack_effect",
+      "purpose_zh": "兽人步兵攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233126_4cda87.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_hero_chieftain",
+      "category": "attack_effect",
+      "purpose_zh": "斧王英雄攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233129_4cec9d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_tauren",
+      "category": "attack_effect",
+      "purpose_zh": "牛头人攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233133_545701.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_hero_seer",
+      "category": "attack_effect",
+      "purpose_zh": "先知英雄攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233139_7fd688.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_shaman",
+      "category": "attack_effect",
+      "purpose_zh": "萨满攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233142_4ef102.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_hero_dk",
+      "category": "attack_effect",
+      "purpose_zh": "死亡骑士英雄攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233142_ef0317.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_hero_banshee",
+      "category": "attack_effect",
+      "purpose_zh": "女妖之王英雄攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233215_2c0c5e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_ghoul",
+      "category": "attack_effect",
+      "purpose_zh": "食尸鬼攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233212_f01c36.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "attack_abomination",
+      "category": "attack_effect",
+      "purpose_zh": "憎恶攻击图案",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_233219_7d0239.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "action_militia",
+      "category": "attack_action",
+      "purpose_zh": "民兵攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_234058_25a520.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "action_gryphon",
+      "category": "attack_action",
+      "purpose_zh": "狮鹫攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_234058_57ae10.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "action_knight",
+      "category": "attack_action",
+      "purpose_zh": "骑士攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_234058_b0748d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "action_grunt",
+      "category": "attack_action",
+      "purpose_zh": "兽人步兵攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_234215_a0303b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "action_shaman",
+      "category": "attack_action",
+      "purpose_zh": "萨满攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_234218_2e5a9a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "action_tauren",
+      "category": "attack_action",
+      "purpose_zh": "牛头人攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_234215_1aae99.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "action_banshee",
+      "category": "attack_action",
+      "purpose_zh": "女妖攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_234338_120d15.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "action_ghoul",
+      "category": "attack_action",
+      "purpose_zh": "食尸鬼攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_234333_1ddff4.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "action_abomination",
+      "category": "attack_action",
+      "purpose_zh": "憎恶攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_234338_07f6a8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_235314_2d1a40",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_235314_2d1a40.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_ranger",
+      "category": "character",
+      "purpose_zh": "游侠队长英雄形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_235314_995d67.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_235314_8f4b4b",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_235314_8f4b4b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_deathknight",
+      "category": "character",
+      "purpose_zh": "死亡骑士英雄形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_235438_16491a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_235438_160433",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_235438_160433.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_235443_9ee85f",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_235443_9ee85f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_000000_85544b",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000000_85544b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_paladin",
+      "category": "character",
+      "purpose_zh": "圣骑士英雄形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000001_ce7a62.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_chieftain",
+      "category": "character",
+      "purpose_zh": "斧王英雄形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000001_66a3d8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_banshee",
+      "category": "character",
+      "purpose_zh": "女妖之王英雄形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000058_eeff96.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_seer",
+      "category": "character",
+      "purpose_zh": "先知英雄形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000332_33c4f9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_attack_paladin",
+      "category": "hero_action",
+      "purpose_zh": "圣骑士英雄攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000718_2f111a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_cast_paladin",
+      "category": "hero_action",
+      "purpose_zh": "圣骑士英雄施法动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000717_db1bfe.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_attack_ranger",
+      "category": "hero_action",
+      "purpose_zh": "游侠队长英雄攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000718_96d7fd.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_cast_ranger",
+      "category": "hero_action",
+      "purpose_zh": "游侠队长英雄施法动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000839_38757b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_attack_chieftain",
+      "category": "hero_action",
+      "purpose_zh": "斧王英雄攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000844_412964.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_cast_chieftain",
+      "category": "hero_action",
+      "purpose_zh": "斧王英雄施法动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_000900_6a56b2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_attack_seer",
+      "category": "hero_action",
+      "purpose_zh": "先知英雄攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_001021_2d5155.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_cast_seer",
+      "category": "hero_action",
+      "purpose_zh": "先知英雄施法动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_001029_a3ebd4.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_attack_deathknight",
+      "category": "hero_action",
+      "purpose_zh": "死亡骑士英雄攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_001046_0d424f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_cast_deathknight",
+      "category": "hero_action",
+      "purpose_zh": "死亡骑士英雄施法动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_001146_f380f7.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_cast_banshee",
+      "category": "hero_action",
+      "purpose_zh": "女妖之王英雄施法动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_001227_a08ac7.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "hero_attack_banshee",
+      "category": "hero_action",
+      "purpose_zh": "女妖之王英雄攻击动作形象",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_001215_f3f6fb.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "audio-gen-3a98b021-08c3-428e-8737-7c12364c5a8a-1",
+      "path": "public/audio/bgm/ai_music_43a84d14422b.wav",
+      "category": "audio",
+      "kind": "bgm",
+      "purpose_zh": "史诗奇幻风格的主界面背景音乐：竖琴分解和弦开场，弦乐铺底，远处悠长的号角主题，节奏舒缓庄重，氛围开阔而非压抑；中段加入轻快铃鼓与木管点缀，整体明亮温暖，适合城堡与王国题材的竖屏策略游戏主菜单；无人声，段落衔接自然，可无缝循环。",
+      "provenance": "audio_gen",
+      "user_prompt": "史诗奇幻风格的主界面背景音乐：竖琴分解和弦开场，弦乐铺底，远处悠长的号角主题，节奏舒缓庄重，氛围开阔而非压抑；中段加入轻快铃鼓与木管点缀，整体明亮温暖，适合城堡与王国题材的竖屏策略游戏主菜单；无人声，段落衔接自然，可无缝循环。",
+      "generation_prompt": "史诗奇幻风格的主界面背景音乐：竖琴分解和弦开场，弦乐铺底，远处悠长的号角主题，节奏舒缓庄重，氛围开阔而非压抑；中段加入轻快铃鼓与木管点缀，整体明亮温暖，适合城堡与王国题材的竖屏策略游戏主菜单；无人声，段落衔接自然，可无缝循环。",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-12-14T01:00:59",
+      "audio_spec": {
+        "duration_ms": 45000,
+        "loop_intent": true,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-ebd10ce6-1ad9-4feb-90b1-f17603d1c929-1",
+      "path": "public/audio/bgm/ai_music_8365dd1211e3.wav",
+      "category": "audio",
+      "kind": "bgm",
+      "purpose_zh": "中世纪战争战斗背景音乐：稳定的定音鼓与军鼓节奏推进，低音弦乐持续音型，铜管演奏短促有力的战争动机，速度中等偏快，紧张但不混乱，突出\"兵线推进与攻城\"的压迫感；中段有短暂的弦乐上行变化，整体编曲层次清晰、不吵杂；无人声，可无缝循环。",
+      "provenance": "audio_gen",
+      "user_prompt": "中世纪战争战斗背景音乐：稳定的定音鼓与军鼓节奏推进，低音弦乐持续音型，铜管演奏短促有力的战争动机，速度中等偏快，紧张但不混乱，突出\"兵线推进与攻城\"的压迫感；中段有短暂的弦乐上行变化，整体编曲层次清晰、不吵杂；无人声，可无缝循环。",
+      "generation_prompt": "中世纪战争战斗背景音乐：稳定的定音鼓与军鼓节奏推进，低音弦乐持续音型，铜管演奏短促有力的战争动机，速度中等偏快，紧张但不混乱，突出\"兵线推进与攻城\"的压迫感；中段有短暂的弦乐上行变化，整体编曲层次清晰、不吵杂；无人声，可无缝循环。",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-12-14T01:01:00",
+      "audio_spec": {
+        "duration_ms": 45000,
+        "loop_intent": true,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-cfe6db01-c4b1-4fb5-8261-91f1e024fbc5-1",
+      "path": "public/audio/bgm/ai_music_0778ed7bc76c.wav",
+      "category": "audio",
+      "kind": "bgm",
+      "purpose_zh": "胜利结算音乐：简短明亮的铜管号角齐奏，弦乐快速上行，加入太鼓与铃铛点缀，情绪昂扬、有庆典感，结尾干净利落不拖长；无人声，适合战斗胜利结算界面播放。",
+      "provenance": "audio_gen",
+      "user_prompt": "胜利结算音乐：简短明亮的铜管号角齐奏，弦乐快速上行，加入太鼓与铃铛点缀，情绪昂扬、有庆典感，结尾干净利落不拖长；无人声，适合战斗胜利结算界面播放。",
+      "generation_prompt": "胜利结算音乐：简短明亮的铜管号角齐奏，弦乐快速上行，加入太鼓与铃铛点缀，情绪昂扬、有庆典感，结尾干净利落不拖长；无人声，适合战斗胜利结算界面播放。",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-12-14T01:01:00",
+      "audio_spec": {
+        "duration_ms": 45000,
+        "loop_intent": true,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "generated_20261214_045311_8a24d1",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_045311_8a24d1.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_045311_76f1c5",
+      "category": "亡灵新建筑卡「吸血鬼城堡」的战场建筑图",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_045311_76f1c5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_045310_7fc134",
+      "category": "人类新建筑卡「车间」的战场建筑图",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_045310_7fc134.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_045417_e938f5",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_045417_e938f5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_045442_8c9fcd",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_045442_8c9fcd.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_045445_e47df1",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_045445_e47df1.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "bld_witch_tent",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/game/buildings/bld_witch_tent-4800008825.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    }
+  ]
+}

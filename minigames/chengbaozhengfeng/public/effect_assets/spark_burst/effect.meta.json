@@ -1,0 +1,12 @@
+{
+  "id": "spark_burst",
+  "title": "得分火花",
+  "purpose_zh": "拾取或得分时的短时粒子爆发",
+  "preview": {
+    "mode": "description_only",
+    "note": "由 Canvas 绘制，无静态缩略图时可仅展示说明"
+  },
+  "implementation": {
+    "hint": "src/game/effects/spark_burst.ts"
+  }
+}

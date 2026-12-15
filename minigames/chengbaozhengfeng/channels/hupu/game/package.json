@@ -1,0 +1,18 @@
+{
+  "name": "chengbaozhengfeng-hupu",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "城堡争锋 · 虎扑 Shaper H5 渠道",
+  "scripts": {
+    "dev": "vite",
+    "build": "node ../../../../../shared/distribution/scripts/write-asset-url-map.mjs .. && vite build",
+    "build:compact": "node ../../../../../shared/distribution/scripts/write-asset-url-map.mjs .. && vite build --mode compact",
+    "pack": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build-zip.ps1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "esbuild": "^0.28.2",
+    "vite": "^8.0.10"
+  }
+}

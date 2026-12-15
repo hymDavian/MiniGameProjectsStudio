@@ -1,0 +1,223 @@
+{
+  "rusty_sword": {
+    "id": "rusty_sword",
+    "name": "锈蚀长剑",
+    "slot": "weapon",
+    "category": "equip",
+    "statMods": {
+      "atk": 6
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "steel_sword": {
+    "id": "steel_sword",
+    "name": "精钢长剑",
+    "slot": "weapon",
+    "category": "equip",
+    "statMods": {
+      "atk": 14
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "wood_shield": {
+    "id": "wood_shield",
+    "name": "旧木盾",
+    "slot": "shield",
+    "category": "equip",
+    "statMods": {
+      "def": 4
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "magic_shield": {
+    "id": "magic_shield",
+    "name": "魔法护盾",
+    "slot": "shield",
+    "category": "equip",
+    "statMods": {
+      "def": 10,
+      "magicDef": 6
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "cloth_boots": {
+    "id": "cloth_boots",
+    "name": "布靴",
+    "slot": "boots",
+    "category": "equip",
+    "statMods": {
+      "spd": 0.02
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "wind_boots": {
+    "id": "wind_boots",
+    "name": "疾风靴",
+    "slot": "boots",
+    "category": "equip",
+    "statMods": {
+      "def": 1,
+      "spd": 0.05
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "leather": {
+    "id": "leather",
+    "name": "皮甲",
+    "slot": "armor",
+    "category": "equip",
+    "statMods": {
+      "def": 5,
+      "armor": "medium"
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "iron_armor": {
+    "id": "iron_armor",
+    "name": "铁甲",
+    "slot": "armor",
+    "category": "equip",
+    "statMods": {
+      "def": 12,
+      "spd": -0.01,
+      "armor": "heavy"
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "courage_ring": {
+    "id": "courage_ring",
+    "name": "勇气戒指",
+    "slot": "ring",
+    "category": "equip",
+    "statMods": {
+      "atk": 3,
+      "def": 2
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "blood_badge": {
+    "id": "blood_badge",
+    "name": "血誓徽章",
+    "slot": "relic",
+    "category": "equip",
+    "statMods": {
+      "atk": 5,
+      "def": 5,
+      "spd": 0.01
+    },
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "iron_ore": {
+    "id": "iron_ore",
+    "name": "铁矿",
+    "slot": null,
+    "category": "mat",
+    "mat": true,
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "mystic_gem": {
+    "id": "mystic_gem",
+    "name": "神秘宝石",
+    "slot": null,
+    "category": "mat",
+    "mat": true,
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "speed_rune": {
+    "id": "speed_rune",
+    "name": "神速符",
+    "slot": null,
+    "category": "mat",
+    "mat": true,
+    "onUseAbility": null,
+    "passiveAbilities": []
+  },
+  "potion": {
+    "id": "potion",
+    "name": "治疗药水",
+    "slot": null,
+    "category": "consumable",
+    "consumable": true,
+    "onUseAbility": "item_heal_80",
+    "passiveAbilities": [],
+    "sellPrice": 8,
+    "goldCost": 25
+  },
+  "haste_potion": {
+    "id": "haste_potion",
+    "name": "疾行药剂",
+    "slot": null,
+    "category": "consumable",
+    "consumable": true,
+    "onUseAbility": "item_haste",
+    "passiveAbilities": [],
+    "sellPrice": 8,
+    "goldCost": 30
+  },
+  "ward_potion": {
+    "id": "ward_potion",
+    "name": "护体药剂",
+    "slot": null,
+    "category": "consumable",
+    "consumable": true,
+    "onUseAbility": "item_ward",
+    "passiveAbilities": [],
+    "sellPrice": 8,
+    "goldCost": 30
+  },
+  "str_book": {
+    "id": "str_book",
+    "name": "力量之书",
+    "slot": null,
+    "category": "consumable",
+    "consumable": true,
+    "onUseAbility": "item_str_book",
+    "passiveAbilities": [],
+    "sellPrice": 8,
+    "goldCost": 60
+  },
+  "agi_book": {
+    "id": "agi_book",
+    "name": "敏捷之书",
+    "slot": null,
+    "category": "consumable",
+    "consumable": true,
+    "onUseAbility": "item_agi_book",
+    "passiveAbilities": [],
+    "sellPrice": 8,
+    "goldCost": 60
+  },
+  "int_book": {
+    "id": "int_book",
+    "name": "智力之书",
+    "slot": null,
+    "category": "consumable",
+    "consumable": true,
+    "onUseAbility": "item_int_book",
+    "passiveAbilities": [],
+    "sellPrice": 8,
+    "goldCost": 60
+  },
+  "camp_torch": {
+    "id": "camp_torch",
+    "name": "营地火把",
+    "slot": null,
+    "category": "consumable",
+    "consumable": true,
+    "infinite": true,
+    "onUseAbility": "item_torch_wave",
+    "passiveAbilities": []
+  }
+}

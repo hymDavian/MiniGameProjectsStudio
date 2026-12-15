@@ -1,0 +1,179 @@
+{
+  "id": "twin_ford",
+  "name": "双流津渡",
+  "subtitle": "上下两路并进的河湾战场",
+  "world": {
+    "width": 1600,
+    "height": 560
+  },
+  "lanes": [
+    {
+      "id": "north",
+      "name": "上路",
+      "y": 150,
+      "width": 58
+    },
+    {
+      "id": "south",
+      "name": "下路",
+      "y": 410,
+      "width": 58
+    }
+  ],
+  "grid": {
+    "size": 52,
+    "originY": 42,
+    "rows": 9
+  },
+  "zones": {
+    "player": {
+      "x": 104,
+      "cols": 6
+    },
+    "enemy": {
+      "x": 1184,
+      "cols": 6
+    }
+  },
+  "bases": {
+    "player": {
+      "x": 58,
+      "y": 292,
+      "hp": 1800,
+      "name": "联盟城堡"
+    },
+    "enemy": {
+      "x": 1542,
+      "y": 292,
+      "hp": 1800,
+      "name": "敌方城堡"
+    }
+  },
+  "theme": {
+    "groundTop": "#6aa07a",
+    "groundBottom": "#2f5f52",
+    "grassDark": "#39705c",
+    "grassLight": "#87bf92",
+    "road": "#b08a5c",
+    "roadDark": "#7f5f3a",
+    "roadLine": "#e8c893",
+    "water": "#3f86b5",
+    "gridLine": "rgba(232,255,240,0.26)",
+    "gridA": "rgba(255,255,255,0.07)",
+    "gridB": "rgba(0,0,0,0.055)",
+    "playerZone": "rgba(76,156,255,0.09)",
+    "enemyZone": "rgba(255,86,86,0.09)",
+    "boundaryPlayer": "#8dc4ff",
+    "boundaryEnemy": "#ff9c8a",
+    "fog": "#0b1a18",
+    "propTint": "#2f6b4f"
+  },
+  "terrain": {
+    "waters": [],
+    "blocked": []
+  },
+  "props": [
+    {
+      "type": "tree",
+      "x": 470,
+      "y": 226,
+      "s": 1.05
+    },
+    {
+      "type": "tree",
+      "x": 640,
+      "y": 240,
+      "s": 0.9
+    },
+    {
+      "type": "tree",
+      "x": 900,
+      "y": 232,
+      "s": 1.15
+    },
+    {
+      "type": "tree",
+      "x": 1070,
+      "y": 244,
+      "s": 0.95
+    },
+    {
+      "type": "tree",
+      "x": 520,
+      "y": 336,
+      "s": 0.88
+    },
+    {
+      "type": "tree",
+      "x": 780,
+      "y": 348,
+      "s": 1.1
+    },
+    {
+      "type": "tree",
+      "x": 1010,
+      "y": 330,
+      "s": 0.92
+    },
+    {
+      "type": "tree",
+      "x": 1160,
+      "y": 344,
+      "s": 1.02
+    },
+    {
+      "type": "rock",
+      "x": 560,
+      "y": 92,
+      "s": 0.8
+    },
+    {
+      "type": "rock",
+      "x": 840,
+      "y": 486,
+      "s": 0.9
+    },
+    {
+      "type": "rock",
+      "x": 1120,
+      "y": 96,
+      "s": 0.75
+    },
+    {
+      "type": "bush",
+      "x": 700,
+      "y": 106,
+      "s": 0.85
+    },
+    {
+      "type": "bush",
+      "x": 980,
+      "y": 470,
+      "s": 0.8
+    },
+    {
+      "type": "bush",
+      "x": 1220,
+      "y": 98,
+      "s": 0.78
+    },
+    {
+      "type": "flower",
+      "x": 620,
+      "y": 300,
+      "s": 0.8
+    },
+    {
+      "type": "flower",
+      "x": 860,
+      "y": 286,
+      "s": 0.72
+    },
+    {
+      "type": "flower",
+      "x": 1140,
+      "y": 292,
+      "s": 0.78
+    }
+  ]
+}

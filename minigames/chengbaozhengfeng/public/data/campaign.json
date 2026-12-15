@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "stageSize": 5,
+  "mechanics": [
+    {
+      "id": "swarm",
+      "name": "虫潮",
+      "icon": "🐜",
+      "desc": "敌方兵营出兵间隔缩短 22%"
+    },
+    {
+      "id": "elite",
+      "name": "精锐",
+      "icon": "⭐",
+      "desc": "敌方单位生命与伤害大幅提高"
+    },
+    {
+      "id": "fortified",
+      "name": "坚壁",
+      "icon": "🏰",
+      "desc": "敌方建筑生命提高 40%"
+    },
+    {
+      "id": "meteor",
+      "name": "陨火",
+      "icon": "☄️",
+      "desc": "敌方周期性对我方建筑降下陨火"
+    },
+    {
+      "id": "frostbite",
+      "name": "霜牙",
+      "icon": "❄️",
+      "desc": "敌方近战命中会减速我方单位"
+    },
+    {
+      "id": "bounty",
+      "name": "掠夺",
+      "icon": "💰",
+      "desc": "敌方金币收入额外提高"
+    },
+    {
+      "id": "reinforcement",
+      "name": "援军",
+      "icon": "📯",
+      "desc": "敌方每 45 秒增援一波，落地前有 3 秒预警"
+    },
+    {
+      "id": "supplyCart",
+      "name": "补给车",
+      "icon": "🛒",
+      "desc": "战场定期出现中立补给车，摧毁方可获得金币"
+    }
+  ],
+  "buffs": [
+    {
+      "id": "buff_income",
+      "name": "黄金敕令",
+      "icon": "💰",
+      "desc": "本局金币收入 +15%",
+      "effect": { "incomeMul": 0.15 }
+    },
+    {
+      "id": "buff_armor",
+      "name": "坚韧甲胄",
+      "icon": "🛡️",
+      "desc": "我方单位生命 +12%",
+      "effect": { "unitHp": 0.12 }
+    },
+    {
+      "id": "buff_blade",
+      "name": "锋锐兵刃",
+      "icon": "⚔️",
+      "desc": "我方单位伤害 +12%",
+      "effect": { "unitDmg": 0.12 }
+    },
+    {
+      "id": "buff_build",
+      "name": "工匠精神",
+      "icon": "🔨",
+      "desc": "我方建筑建造时间 -15%",
+      "effect": { "buildSpeed": 0.15 }
+    },
+    {
+      "id": "buff_wall",
+      "name": "王城壁垒",
+      "icon": "🧱",
+      "desc": "我方城堡生命 +20%",
+      "effect": { "baseHp": 0.2 }
+    },
+    {
+      "id": "buff_hero",
+      "name": "英雄传承",
+      "icon": "🦸",
+      "desc": "英雄生命 +18%、伤害 +12%",
+      "effect": { "heroHp": 0.18, "heroDmg": 0.12 }
+    },
+    {
+      "id": "buff_gold",
+      "name": "开局军费",
+      "icon": "🪙",
+      "desc": "开局金币 +8",
+      "effect": { "startGold": 8 }
+    },
+    {
+      "id": "buff_tower",
+      "name": "塔楼强化",
+      "icon": "🏹",
+      "desc": "我方防御塔伤害 +20%",
+      "effect": { "towerDmg": 0.2 }
+    },
+    {
+      "id": "buff_muster",
+      "name": "快速集结",
+      "icon": "📯",
+      "desc": "我方兵营出兵间隔缩短 12%",
+      "effect": { "spawnSpeed": 0.12 }
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "stage": 1,
+      "title": "边境烽火",
+      "subtitle": "兽人先遣队正在试探联盟边境",
+      "enemyRace": "orc",
+      "mapId": "emerald_pass",
+      "enemy": { "hpMul": 0.85, "dmgMul": 0.85, "baseHpMul": 0.85, "incomeMul": 0.85, "thinkMin": 2.4, "thinkMax": 3.4, "buildMul": 1.1, "maxBuildings": 8, "mechanics": [] },
+      "reward": { "currency": 50, "firstClear": 80 }
+    },
+    {
+      "level": 2,
+      "stage": 1,
+      "title": "荒野尸潮",
+      "subtitle": "亡者的行军惊醒了荒野",
+      "enemyRace": "undead",
+      "mapId": "emerald_pass",
+      "enemy": { "hpMul": 0.95, "dmgMul": 0.9, "baseHpMul": 0.95, "incomeMul": 0.95, "thinkMin": 2.2, "thinkMax": 3.2, "buildMul": 1.05, "maxBuildings": 9, "mechanics": ["swarm"] },
+      "reward": { "currency": 60, "firstClear": 90 }
+    },
+    {
+      "level": 3,
+      "stage": 1,
+      "title": "王旗相向",
+      "subtitle": "另一支人类军队在峡谷中竖起了敌旗",
+      "enemyRace": "human",
+      "mapId": "blackstone_gorge",
+      "enemy": { "hpMul": 1.0, "dmgMul": 1.0, "baseHpMul": 1.0, "incomeMul": 1.0, "thinkMin": 2.1, "thinkMax": 3.1, "buildMul": 1.0, "maxBuildings": 9, "mechanics": ["fortified"] },
+      "reward": { "currency": 65, "firstClear": 100 }
+    },
+    {
+      "level": 4,
+      "stage": 1,
+      "title": "黑石试炼",
+      "subtitle": "烈焰部落的精英战士守住了余烬峡谷",
+      "enemyRace": "orc",
+      "mapId": "blackstone_gorge",
+      "enemy": { "hpMul": 1.08, "dmgMul": 1.05, "baseHpMul": 1.1, "incomeMul": 1.05, "thinkMin": 2.0, "thinkMax": 3.0, "buildMul": 0.96, "maxBuildings": 10, "mechanics": ["elite"] },
+      "reward": { "currency": 70, "firstClear": 110 }
+    },
+    {
+      "level": 5,
+      "stage": 1,
+      "title": "峡谷陨火",
+      "subtitle": "天灾巫师唤来陨火，第一阶段决战",
+      "enemyRace": "undead",
+      "mapId": "frost_marsh",
+      "enemy": { "hpMul": 1.15, "dmgMul": 1.1, "baseHpMul": 1.2, "incomeMul": 1.1, "thinkMin": 1.9, "thinkMax": 2.8, "buildMul": 0.92, "maxBuildings": 10, "mechanics": ["meteor"] },
+      "reward": { "currency": 90, "firstClear": 160 }
+    },
+    {
+      "level": 6,
+      "stage": 2,
+      "title": "双线夹击",
+      "subtitle": "人类守军与虫潮同时压上",
+      "enemyRace": "human",
+      "mapId": "twin_ford",
+      "enemy": { "hpMul": 1.22, "dmgMul": 1.15, "baseHpMul": 1.25, "incomeMul": 1.15, "thinkMin": 1.85, "thinkMax": 2.7, "buildMul": 0.9, "maxBuildings": 11, "mechanics": ["swarm", "reinforcement"] },
+      "reward": { "currency": 80, "firstClear": 130 }
+    },
+    {
+      "level": 7,
+      "stage": 2,
+      "title": "铁壁与火雨",
+      "subtitle": "兽人军阵后方升起陨火图腾",
+      "enemyRace": "orc",
+      "mapId": "blackstone_gorge",
+      "enemy": { "hpMul": 1.3, "dmgMul": 1.2, "baseHpMul": 1.35, "incomeMul": 1.2, "thinkMin": 1.8, "thinkMax": 2.6, "buildMul": 0.88, "maxBuildings": 11, "mechanics": ["fortified", "meteor"] },
+      "reward": { "currency": 85, "firstClear": 140 }
+    },
+    {
+      "level": 8,
+      "stage": 2,
+      "title": "霜牙之袭",
+      "subtitle": "亡灵的三分钟猛攻，守住城堡即胜利",
+      "enemyRace": "undead",
+      "mapId": "frost_marsh",
+      "objective": { "type": "survive", "durationSec": 180 },
+      "enemy": { "hpMul": 1.38, "dmgMul": 1.28, "baseHpMul": 1.45, "incomeMul": 1.25, "thinkMin": 1.75, "thinkMax": 2.5, "buildMul": 0.86, "maxBuildings": 12, "mechanics": ["elite", "frostbite"] },
+      "reward": { "currency": 90, "firstClear": 150 }
+    },
+    {
+      "level": 9,
+      "stage": 2,
+      "title": "虫海围城",
+      "subtitle": "敌军用虫海与淤泥拖垮你的防线",
+      "enemyRace": "human",
+      "mapId": "silt_basin",
+      "enemy": { "hpMul": 1.46, "dmgMul": 1.35, "baseHpMul": 1.55, "incomeMul": 1.3, "thinkMin": 1.7, "thinkMax": 2.4, "buildMul": 0.84, "maxBuildings": 12, "mechanics": ["swarm", "fortified"] },
+      "reward": { "currency": 95, "firstClear": 160 }
+    },
+    {
+      "level": 10,
+      "stage": 2,
+      "title": "峡谷霸主",
+      "subtitle": "第二阶段决战，兽人战酋亲自坐镇",
+      "enemyRace": "orc",
+      "mapId": "blackstone_gorge",
+      "enemy": { "hpMul": 1.55, "dmgMul": 1.45, "baseHpMul": 1.7, "incomeMul": 1.4, "thinkMin": 1.6, "thinkMax": 2.3, "buildMul": 0.8, "maxBuildings": 13, "mechanics": ["elite", "meteor", "fortified"] },
+      "reward": { "currency": 120, "firstClear": 220 }
+    },
+    {
+      "level": 11,
+      "stage": 3,
+      "title": "烈焰远征",
+      "subtitle": "260 秒内拆毁 7 座敌军建筑，不必等城堡倒塌",
+      "enemyRace": "undead",
+      "mapId": "frost_marsh",
+      "objective": { "type": "raze", "count": 7, "timeLimitSec": 260 },
+      "enemy": { "hpMul": 1.64, "dmgMul": 1.52, "baseHpMul": 1.8, "incomeMul": 1.45, "thinkMin": 1.55, "thinkMax": 2.2, "buildMul": 0.78, "maxBuildings": 13, "mechanics": ["elite", "swarm", "meteor"] },
+      "reward": { "currency": 110, "firstClear": 170 }
+    },
+    {
+      "level": 12,
+      "stage": 3,
+      "title": "霜铁要塞",
+      "subtitle": "护送英雄穿过要塞，抵达敌方城门前",
+      "enemyRace": "human",
+      "mapId": "blackstone_gorge",
+      "objective": { "type": "escort", "timeLimitSec": 300 },
+      "enemy": { "hpMul": 1.73, "dmgMul": 1.6, "baseHpMul": 1.9, "incomeMul": 1.5, "thinkMin": 1.5, "thinkMax": 2.1, "buildMul": 0.76, "maxBuildings": 14, "mechanics": ["fortified", "frostbite", "elite"] },
+      "reward": { "currency": 115, "firstClear": 180 }
+    },
+    {
+      "level": 13,
+      "stage": 3,
+      "title": "陨火虫潮",
+      "subtitle": "兽人用虫潮与陨火覆盖冻土",
+      "enemyRace": "orc",
+      "mapId": "frost_marsh",
+      "enemy": { "hpMul": 1.82, "dmgMul": 1.68, "baseHpMul": 2.0, "incomeMul": 1.55, "thinkMin": 1.45, "thinkMax": 2.0, "buildMul": 0.74, "maxBuildings": 14, "mechanics": ["swarm", "meteor", "frostbite", "supplyCart"] },
+      "reward": { "currency": 120, "firstClear": 190 }
+    },
+    {
+      "level": 14,
+      "stage": 3,
+      "title": "末日壁垒",
+      "subtitle": "亡者的最后壁垒挡在终点之前",
+      "enemyRace": "undead",
+      "mapId": "blackstone_gorge",
+      "enemy": { "hpMul": 1.92, "dmgMul": 1.76, "baseHpMul": 2.1, "incomeMul": 1.6, "thinkMin": 1.4, "thinkMax": 1.9, "buildMul": 0.72, "maxBuildings": 15, "mechanics": ["elite", "fortified", "swarm"] },
+      "reward": { "currency": 130, "firstClear": 210 }
+    },
+    {
+      "level": 15,
+      "stage": 3,
+      "title": "终焉之战",
+      "subtitle": "第三阶段决战，所有机制同时压上",
+      "enemyRace": "human",
+      "mapId": "frost_marsh",
+      "enemy": { "hpMul": 2.05, "dmgMul": 1.9, "baseHpMul": 2.3, "incomeMul": 1.7, "thinkMin": 1.3, "thinkMax": 1.8, "buildMul": 0.68, "maxBuildings": 16, "mechanics": ["elite", "swarm", "fortified", "meteor"] },
+      "reward": { "currency": 160, "firstClear": 300 }
+    }
+  ],
+  "endless": {
+    "startLevel": 16,
+    "races": ["human", "orc", "undead"],
+    "maps": ["emerald_pass", "blackstone_gorge", "frost_marsh", "twin_ford", "silt_basin"],
+    "mechanics": ["swarm", "elite", "fortified", "meteor", "frostbite", "bounty", "reinforcement", "supplyCart"],
+    "base": { "hpMul": 2.05, "dmgMul": 1.9, "baseHpMul": 2.3, "incomeMul": 1.7, "thinkMin": 1.3, "thinkMax": 1.8, "buildMul": 0.68, "maxBuildings": 16 },
+    "perLevel": { "hpMul": 0.07, "dmgMul": 0.06, "baseHpMul": 0.09, "incomeMul": 0.03, "thinkMin": -0.02, "thinkMax": -0.02, "buildMul": -0.005, "maxBuildings": 0.15 },
+    "minMechanics": 2,
+    "maxMechanics": 4,
+    "oneMoreMechanicEvery": 5,
+    "rewardBase": 150,
+    "rewardPerLevel": 20
+  }
+}

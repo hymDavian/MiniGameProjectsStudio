@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "note": "子游戏业务只调用这些能力名。某个平台没有的能力必须返回 capability_unavailable，不能在业务里分叉一套新接口。",
+  "capabilities": {
+    "ads.rewarded": {
+      "platforms": ["233", "taptap", "hupu"],
+      "rule": "只有 success/ok 为 true 才发奖。3 秒内重复请求和并发请求直接拒绝。"
+    },
+    "storage.local": {
+      "platforms": ["233", "taptap", "mock"]
+    },
+    "cloud.save": {
+      "platforms": ["233", "taptap"],
+      "rule": "Maker 走 clientCloud:Set/Get。233 由该子游戏已安装的 SDK 绑定提供。"
+    },
+    "leaderboard": {
+      "platforms": ["233", "taptap"],
+      "rule": "Maker 排行只使用 clientCloud 的整数 iscores。"
+    },
+    "analytics": {
+      "platforms": ["233", "taptap"]
+    },
+    "achievements": {
+      "platforms": ["233", "taptap"]
+    },
+    "iap": {
+      "platforms": ["233"],
+      "absent": ["taptap", "hupu"],
+      "rule": "TapTap Maker / 虎扑 H5 无内购。业务看到 capability_unavailable 就隐藏购买，不要自己接支付。"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "scarlet-oath",
+  "private": true,
+  "type": "module",
+  "description": "猩红之约 — 浏览器端 RTS-RPG 战役。此文件仅用于本地 node 自测，不参与游戏运行。",
+  "scripts": {
+    "test": "node tools/selftest.mjs",
+    "test:verbose": "node tools/selftest.mjs --verbose",
+    "editor": "npx --yes serve -l 4177 ."
+  }
+}

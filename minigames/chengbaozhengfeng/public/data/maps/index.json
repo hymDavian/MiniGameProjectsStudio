@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "maps": [
+    {
+      "id": "emerald_pass",
+      "name": "翠谷关隘",
+      "subtitle": "晨光下的单路要冲",
+      "file": "emerald_pass.json",
+      "laneCount": 1,
+      "tag": "初级",
+      "accent": "#6fbf73"
+    },
+    {
+      "id": "blackstone_gorge",
+      "name": "黑石峡谷",
+      "subtitle": "暮色与余烬间的对峙",
+      "file": "blackstone_gorge.json",
+      "laneCount": 1,
+      "tag": "进阶",
+      "accent": "#d97845"
+    },
+    {
+      "id": "frost_marsh",
+      "name": "霜沼泽",
+      "subtitle": "冰雾与古文明残骸交错的远征路",
+      "file": "frost_marsh.json",
+      "laneCount": 1,
+      "tag": "远征",
+      "accent": "#7fb4d8"
+    },
+    {
+      "id": "twin_ford",
+      "name": "双流津渡",
+      "subtitle": "上下两路并进的河湾战场",
+      "file": "twin_ford.json",
+      "laneCount": 2,
+      "tag": "双线",
+      "accent": "#5fb6a8"
+    },
+    {
+      "id": "silt_basin",
+      "name": "淤泥盆地",
+      "subtitle": "泥水拖慢脚步，岩脊阻断建造",
+      "file": "silt_basin.json",
+      "laneCount": 1,
+      "tag": "地形",
+      "accent": "#a5a06a"
+    }
+  ]
+}

@@ -1,0 +1,3184 @@
+{
+  "version": 1,
+  "slots": [
+    {
+      "id": "generated_20261113_234731_8f86cc",
+      "category": "icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/icon/generated_20261113_234731_8f86cc.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261113_234731_21d347",
+      "category": "background",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/bg/generated_20261113_234731_21d347.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022608_28dff5",
+      "category": "hero_portrait",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022608_28dff5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022608_42384a",
+      "category": "hero_portrait",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022608_42384a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022608_e4f249",
+      "category": "hero_portrait",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022608_e4f249.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022728_83e9df",
+      "category": "hero_avatar",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022728_83e9df.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022726_d79941",
+      "category": "hero_portrait",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022726_d79941.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022732_854cd4",
+      "category": "hero_avatar",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022732_854cd4.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022841_9bc9d7",
+      "category": "hero_avatar",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022841_9bc9d7.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022853_9cc52a",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022853_9cc52a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022853_52619b",
+      "category": "hero_avatar",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022853_52619b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022849_042c57",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022849_042c57.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022846_28535b",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022846_28535b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_022842_d8692d",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_022842_d8692d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023029_abc7fb",
+      "category": "hero_avatar",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023029_abc7fb.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023029_3db097",
+      "category": "hero_avatar",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023029_3db097.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023029_f8338c",
+      "category": "hero_avatar",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023029_f8338c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023048_2e0dad",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023048_2e0dad.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023056_0131b4",
+      "category": "quality_frame",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023056_0131b4.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023048_46245c",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023048_46245c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023048_44fc87",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023048_44fc87.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023052_01b16a",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023052_01b16a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023052_eed13c",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023052_eed13c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023056_b99122",
+      "category": "quality_frame",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023056_b99122.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023056_3f6343",
+      "category": "quality_frame",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023056_3f6343.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023106_6e9312",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023106_6e9312.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023106_d3210d",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023106_d3210d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023052_1064c0",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023052_1064c0.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023112_18d436",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023112_18d436.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023117_771a4d",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023117_771a4d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023106_47fc3f",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023106_47fc3f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023112_1e2d44",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023112_1e2d44.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023117_d31375",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023117_d31375.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023112_01e7f9",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023112_01e7f9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023117_c83d70",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023117_c83d70.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023132_fd3c89",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023132_fd3c89.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023128_f94dfb",
+      "category": "ui_button",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023128_f94dfb.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023128_bc007e",
+      "category": "ui_panel",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023128_bc007e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023135_d66d18",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023135_d66d18.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023132_233f2f",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023132_233f2f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023132_5eee43",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023132_5eee43.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023200_5947ab",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023200_5947ab.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023206_d0e0b6",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023206_d0e0b6.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023222_f6b30e",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023222_f6b30e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023229_419bee",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023229_419bee.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023237_526993",
+      "category": "ui_tab",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023237_526993.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023236_5b33e9",
+      "category": "ui_tab",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023236_5b33e9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023235_6ddd43",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023235_6ddd43.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023221_975d13",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023221_975d13.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023233_4a8df0",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023233_4a8df0.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023233_685404",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023233_685404.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023235_1344f8",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023235_1344f8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023332_1a3199",
+      "category": "gem_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023332_1a3199.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023332_d0f64b",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023332_d0f64b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023331_def39f",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023331_def39f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023331_465677",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023331_465677.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023336_de7c62",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023336_de7c62.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023332_c10713",
+      "category": "ui_skill_slot",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023332_c10713.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023331_3fc639",
+      "category": "affix_badge",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023331_3fc639.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023338_9787f5",
+      "category": "ui_orb",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023338_9787f5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023330_66fcde",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023330_66fcde.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023332_62e761",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023332_62e761.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023331_d678c9",
+      "category": "gem_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023331_d678c9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023331_da3ff5",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023331_da3ff5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023333_8b84dc",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023333_8b84dc.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023332_380ccc",
+      "category": "affix_badge",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023332_380ccc.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023331_4f8b81",
+      "category": "affix_badge",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023331_4f8b81.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023331_df7e69",
+      "category": "gem_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023331_df7e69.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023342_e6ff0c",
+      "category": "ui_orb",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023342_e6ff0c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023331_caf2d6",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023331_caf2d6.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023332_58e5ca",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023332_58e5ca.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023330_bc015b",
+      "category": "hero_figure",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023330_bc015b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023345_280d72",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023345_280d72.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023403_43e15c",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023403_43e15c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023405_d03274",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023405_d03274.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023435_05bf49",
+      "category": "gem_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023435_05bf49.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023402_8bf61b",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023402_8bf61b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023443_398663",
+      "category": "ui_badge",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023443_398663.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023438_f83db8",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023438_f83db8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023454_6b6086",
+      "category": "ui_header",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023454_6b6086.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023442_94d0d1",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023442_94d0d1.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023446_1780d0",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023446_1780d0.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023442_fa1306",
+      "category": "ui_bar",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023442_fa1306.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023449_ab89e9",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023449_ab89e9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023509_69a100",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023509_69a100.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023508_998877",
+      "category": "rune_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023508_998877.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023515_aa6584",
+      "category": "hero_avatar",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023515_aa6584.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023515_ad6b14",
+      "category": "hero_figure",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023515_ad6b14.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023515_881743",
+      "category": "hero_figure",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023515_881743.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023621_2dd759",
+      "category": "quality_frame",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023621_2dd759.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023621_6945f3",
+      "category": "quality_frame",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023621_6945f3.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023621_02025b",
+      "category": "quality_frame",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023621_02025b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023628_78409a",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023628_78409a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023628_481cd0",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023628_481cd0.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023634_d90009",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023634_d90009.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023635_4816d5",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023635_4816d5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023635_f70a00",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023635_f70a00.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023645_a2d084",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023645_a2d084.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023628_f5f5fd",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023628_f5f5fd.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023641_7fb992",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023641_7fb992.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023638_b8b96c",
+      "category": "hero_figure",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023638_b8b96c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023727_62f51e",
+      "category": "ui_button",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023727_62f51e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023733_53bf29",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023733_53bf29.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023732_a82934",
+      "category": "ui_cell",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023732_a82934.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023743_9ce0a8",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023743_9ce0a8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023742_3d375a",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023742_3d375a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023749_777651",
+      "category": "affix_badge",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023749_777651.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023742_f610aa",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023742_f610aa.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023746_f370be",
+      "category": "unique_item",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023746_f370be.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023750_4765e2",
+      "category": "skill_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023750_4765e2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023749_c756c9",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023749_c756c9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023831_174247",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023831_174247.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023851_12d0fa",
+      "category": "affix_badge",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023851_12d0fa.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023844_863a85",
+      "category": "item_base",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023844_863a85.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023901_a59c3a",
+      "category": "affix_badge",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023901_a59c3a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023850_fc81fc",
+      "category": "affix_badge",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023850_fc81fc.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_023901_fd204a",
+      "category": "affix_badge",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_023901_fd204a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_024014_d331ed",
+      "category": "item_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_024014_d331ed.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_024014_a71875",
+      "category": "item_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_024014_a71875.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_024014_b8489c",
+      "category": "item_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_024014_b8489c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_024118_3f665a",
+      "category": "item_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_024118_3f665a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_024142_ca7585",
+      "category": "item_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_024142_ca7585.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_024120_5ae917",
+      "category": "item_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_024120_5ae917.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_024228_d3153d",
+      "category": "item_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_024228_d3153d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_024240_149e0e",
+      "category": "item_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_024240_149e0e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261114_024240_a5d09d",
+      "category": "item_icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261114_024240_a5d09d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "agent-f165211309f45251841b3942",
+      "category": "sprite",
+      "purpose_zh": "圣骑士动作包",
+      "kind": "atlas",
+      "path": "public/sprite/agent-f165211309f45251841b3942/agent-f165211309f45251841b3942-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 1/3 项；宫格位置第 1行第 1列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "1864x1398",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-f165211309f45251841b3942/agent-f165211309f45251841b3942-animation.json",
+      "preview_path": "public/sprite/agent-f165211309f45251841b3942/agent-f165211309f45251841b3942-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": true,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 466,
+        "height": 466
+      },
+      "sheet_size": {
+        "width": 1864,
+        "height": 1398
+      }
+    },
+    {
+      "id": "agent-f165211309f45251841b3942-walk",
+      "category": "sprite",
+      "purpose_zh": "圣骑士动作包 · 行走",
+      "kind": "atlas",
+      "path": "public/sprite/agent-f165211309f45251841b3942-walk/agent-f165211309f45251841b3942-walk-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 2/3 项；宫格位置第 1行第 2列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "1864x1398",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-f165211309f45251841b3942-walk/agent-f165211309f45251841b3942-walk-animation.json",
+      "preview_path": "public/sprite/agent-f165211309f45251841b3942-walk/agent-f165211309f45251841b3942-walk-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": true,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 466,
+        "height": 466
+      },
+      "sheet_size": {
+        "width": 1864,
+        "height": 1398
+      }
+    },
+    {
+      "id": "agent-f165211309f45251841b3942-attack",
+      "category": "sprite",
+      "purpose_zh": "圣骑士动作包 · 攻击",
+      "kind": "atlas",
+      "path": "public/sprite/agent-f165211309f45251841b3942-attack/agent-f165211309f45251841b3942-attack-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 3/3 项；宫格位置第 2行第 1列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "1864x1398",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-f165211309f45251841b3942-attack/agent-f165211309f45251841b3942-attack-animation.json",
+      "preview_path": "public/sprite/agent-f165211309f45251841b3942-attack/agent-f165211309f45251841b3942-attack-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": false,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 466,
+        "height": 466
+      },
+      "sheet_size": {
+        "width": 1864,
+        "height": 1398
+      }
+    },
+    {
+      "id": "agent-aa569838c11b5ab78e518c51",
+      "category": "sprite",
+      "purpose_zh": "狂战士动作包",
+      "kind": "atlas",
+      "path": "public/sprite/agent-aa569838c11b5ab78e518c51/agent-aa569838c11b5ab78e518c51-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 1/3 项；宫格位置第 1行第 1列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "1864x1416",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-aa569838c11b5ab78e518c51/agent-aa569838c11b5ab78e518c51-animation.json",
+      "preview_path": "public/sprite/agent-aa569838c11b5ab78e518c51/agent-aa569838c11b5ab78e518c51-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": true,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 466,
+        "height": 472
+      },
+      "sheet_size": {
+        "width": 1864,
+        "height": 1416
+      }
+    },
+    {
+      "id": "agent-aa569838c11b5ab78e518c51-walk",
+      "category": "sprite",
+      "purpose_zh": "狂战士动作包 · 行走",
+      "kind": "atlas",
+      "path": "public/sprite/agent-aa569838c11b5ab78e518c51-walk/agent-aa569838c11b5ab78e518c51-walk-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 2/3 项；宫格位置第 1行第 2列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "1864x1416",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-aa569838c11b5ab78e518c51-walk/agent-aa569838c11b5ab78e518c51-walk-animation.json",
+      "preview_path": "public/sprite/agent-aa569838c11b5ab78e518c51-walk/agent-aa569838c11b5ab78e518c51-walk-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": true,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 466,
+        "height": 472
+      },
+      "sheet_size": {
+        "width": 1864,
+        "height": 1416
+      }
+    },
+    {
+      "id": "agent-aa569838c11b5ab78e518c51-attack",
+      "category": "sprite",
+      "purpose_zh": "狂战士动作包 · 攻击",
+      "kind": "atlas",
+      "path": "public/sprite/agent-aa569838c11b5ab78e518c51-attack/agent-aa569838c11b5ab78e518c51-attack-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 3/3 项；宫格位置第 2行第 1列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "1864x1260",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-aa569838c11b5ab78e518c51-attack/agent-aa569838c11b5ab78e518c51-attack-animation.json",
+      "preview_path": "public/sprite/agent-aa569838c11b5ab78e518c51-attack/agent-aa569838c11b5ab78e518c51-attack-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": false,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 466,
+        "height": 420
+      },
+      "sheet_size": {
+        "width": 1864,
+        "height": 1260
+      }
+    },
+    {
+      "id": "agent-95ee50d3edec52f19dcf8081",
+      "category": "sprite",
+      "purpose_zh": "德鲁伊动作包",
+      "kind": "atlas",
+      "path": "public/sprite/agent-95ee50d3edec52f19dcf8081/agent-95ee50d3edec52f19dcf8081-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 1/3 项；宫格位置第 1行第 1列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "1864x1398",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-95ee50d3edec52f19dcf8081/agent-95ee50d3edec52f19dcf8081-animation.json",
+      "preview_path": "public/sprite/agent-95ee50d3edec52f19dcf8081/agent-95ee50d3edec52f19dcf8081-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": true,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 466,
+        "height": 466
+      },
+      "sheet_size": {
+        "width": 1864,
+        "height": 1398
+      }
+    },
+    {
+      "id": "agent-95ee50d3edec52f19dcf8081-walk",
+      "category": "sprite",
+      "purpose_zh": "德鲁伊动作包 · 行走",
+      "kind": "atlas",
+      "path": "public/sprite/agent-95ee50d3edec52f19dcf8081-walk/agent-95ee50d3edec52f19dcf8081-walk-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 2/3 项；宫格位置第 1行第 2列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "1864x1398",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-95ee50d3edec52f19dcf8081-walk/agent-95ee50d3edec52f19dcf8081-walk-animation.json",
+      "preview_path": "public/sprite/agent-95ee50d3edec52f19dcf8081-walk/agent-95ee50d3edec52f19dcf8081-walk-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": true,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 466,
+        "height": 466
+      },
+      "sheet_size": {
+        "width": 1864,
+        "height": 1398
+      }
+    },
+    {
+      "id": "agent-95ee50d3edec52f19dcf8081-attack",
+      "category": "sprite",
+      "purpose_zh": "德鲁伊动作包 · 施法",
+      "kind": "atlas",
+      "path": "public/sprite/agent-95ee50d3edec52f19dcf8081-attack/agent-95ee50d3edec52f19dcf8081-attack-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 3/3 项；宫格位置第 2行第 1列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "1864x1398",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-95ee50d3edec52f19dcf8081-attack/agent-95ee50d3edec52f19dcf8081-attack-animation.json",
+      "preview_path": "public/sprite/agent-95ee50d3edec52f19dcf8081-attack/agent-95ee50d3edec52f19dcf8081-attack-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": false,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 466,
+        "height": 466
+      },
+      "sheet_size": {
+        "width": 1864,
+        "height": 1398
+      }
+    },
+    {
+      "id": "agent-1819045a243951918d624580",
+      "category": "sprite",
+      "purpose_zh": "秘法施法者动作包",
+      "kind": "atlas",
+      "path": "public/sprite/agent-1819045a243951918d624580/agent-1819045a243951918d624580-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 1/1 项；宫格位置第 1行第 1列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "2560x1920",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-1819045a243951918d624580/agent-1819045a243951918d624580-animation.json",
+      "preview_path": "public/sprite/agent-1819045a243951918d624580/agent-1819045a243951918d624580-preview.webp",
+      "fps": 12.0,
+      "frame_count": 12,
+      "loop": true,
+      "playback_duration_seconds": 0.999996,
+      "frame_size": {
+        "width": 640,
+        "height": 640
+      },
+      "sheet_size": {
+        "width": 2560,
+        "height": 1920
+      }
+    },
+    {
+      "id": "-67d076ded775",
+      "category": "model",
+      "purpose_zh": "暗黑奇幻女法师，银白长发，深蓝金纹长袍，",
+      "kind": "glb",
+      "path": "public/models/暗黑奇幻女法师-67d076ded775.glb",
+      "provenance": "ai_model_gen",
+      "created_at": "2026-11-14T06:52:44.932654+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "user_prompt": "暗黑奇幻女法师，银白长发，深蓝金纹长袍，手持幽蓝色火焰法杖，全身完整，正面自然站立，写实游戏角色，适合第三人称动作游戏",
+      "model_gen_run_id": "67d076de-d775-4eb9-8c42-178e4e4edb3e"
+    },
+    {
+      "id": "base-970b3d13-96f9-5d39-b382-1d65338c3ca9",
+      "category": "model",
+      "purpose_zh": "基础角色",
+      "kind": "glb",
+      "path": "public/models/base-970b3d13-96f9-5d39-b382-1d65338c3ca9.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T06:55:53.193448+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "role": "base",
+        "rig_id": "970b3d13-96f9-5d39-b382-1d65338c3ca9",
+        "skeleton_hash": "23c62f57c5bce4694f9b44f33d6bfec9bdadce737ece13522a08db9114329457"
+      }
+    },
+    {
+      "id": "-b753d07dc97e",
+      "category": "model",
+      "purpose_zh": "暗黑奇幻圣骑士，银金色重型板甲，右手持大",
+      "kind": "glb",
+      "path": "public/models/暗黑奇幻圣骑士-b753d07dc97e.glb",
+      "provenance": "ai_model_gen",
+      "created_at": "2026-11-14T06:56:32.352002+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "user_prompt": "暗黑奇幻圣骑士，银金色重型板甲，右手持大剑、左臂持鸢形盾，全身完整，正面自然站立，写实游戏角色，适合第三人称动作游戏",
+      "model_gen_run_id": "b753d07d-c97e-4aa4-832f-cd007f4e2a59"
+    },
+    {
+      "id": "base-c76c79eb-6824-5070-97de-d8ec599f982a",
+      "category": "model",
+      "purpose_zh": "基础角色",
+      "kind": "glb",
+      "path": "public/models/base-c76c79eb-6824-5070-97de-d8ec599f982a.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T06:58:03.914490+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "role": "base",
+        "rig_id": "c76c79eb-6824-5070-97de-d8ec599f982a",
+        "skeleton_hash": "c41c6e15da6f5ceb327c2449b952181097065dc2d8bca790372a87b61cbb10ae"
+      }
+    },
+    {
+      "id": "3d-970b3d13",
+      "category": "model",
+      "purpose_zh": "持杖白发女法师3D模型",
+      "kind": "glb",
+      "path": "public/models/持杖白发女法师3D模型-970b3d13.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T06:58:47.077680+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "rig_id": "970b3d13-96f9-5d39-b382-1d65338c3ca9",
+        "skeleton_hash": "23c62f57c5bce4694f9b44f33d6bfec9bdadce737ece13522a08db9114329457",
+        "content_sha256": "d9e95f957b5e680237f5089b1df9a7473fc5d9b56f6734d05b0ec3e87c587f6f",
+        "rig_type": "biped",
+        "role": "bundle",
+        "action": "",
+        "clip_names": [
+          "idle",
+          "walk",
+          "shoot",
+          "cast_a_spell"
+        ],
+        "animate_in_place": null,
+        "clips": [
+          {
+            "action": "idle",
+            "in_place": true,
+            "loop": true,
+            "label": "待机",
+            "duration_seconds": 15.366666793823242,
+            "id": "16e3894614a428f4bc86c56b6b38ce75",
+            "name": "idle"
+          },
+          {
+            "action": "walk",
+            "in_place": true,
+            "loop": true,
+            "label": "行走",
+            "duration_seconds": 2.366666555404663,
+            "id": "7e88b14dc6632f2ff1dc621ab34f3505",
+            "name": "walk"
+          },
+          {
+            "action": "shoot",
+            "in_place": true,
+            "loop": false,
+            "label": "射击",
+            "duration_seconds": 9.066666603088379,
+            "id": "04765084d5529a997a981044cd8c9e87",
+            "name": "shoot"
+          },
+          {
+            "action": "cast_a_spell",
+            "in_place": true,
+            "loop": false,
+            "label": "施法",
+            "duration_seconds": 5.400000095367432,
+            "id": "fd22babbc2d4610e7f4993f0f88774c0",
+            "name": "cast_a_spell"
+          }
+        ],
+        "clip_count": 4,
+        "default_clip": "idle",
+        "asset_profile": "humanoid"
+      }
+    },
+    {
+      "id": "-18aa290fd2b5",
+      "category": "model",
+      "purpose_zh": "暗黑奇幻狂战士，赤裸上身、红色部落纹身、",
+      "kind": "glb",
+      "path": "public/models/暗黑奇幻狂战士-18aa290fd2b5.glb",
+      "provenance": "ai_model_gen",
+      "created_at": "2026-11-14T06:59:28.685240+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "user_prompt": "暗黑奇幻狂战士，赤裸上身、红色部落纹身、黑色高马尾与络腮胡，双手持巨型双刃战斧，全身完整，正面自然站立，写实游戏角色，适合第三人称动作游戏",
+      "model_gen_run_id": "18aa290f-d2b5-4a0e-8433-cd5b5a26bd3f"
+    },
+    {
+      "id": "base-d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4",
+      "category": "model",
+      "purpose_zh": "基础角色",
+      "kind": "glb",
+      "path": "public/models/base-d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T07:02:31.909483+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "role": "base",
+        "rig_id": "d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4",
+        "skeleton_hash": "2d0695aca40afcdd987fd285d49a6cb6cf59f6be0bf17845148d08bdb56d3805"
+      }
+    },
+    {
+      "id": "-c76c79eb",
+      "category": "model",
+      "purpose_zh": "金甲持盾骑士模型",
+      "kind": "glb",
+      "path": "public/models/金甲持盾骑士模型-c76c79eb.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T07:02:56.033446+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "rig_id": "c76c79eb-6824-5070-97de-d8ec599f982a",
+        "skeleton_hash": "c41c6e15da6f5ceb327c2449b952181097065dc2d8bca790372a87b61cbb10ae",
+        "content_sha256": "852b79f1f6db5f94181a601eae40e2563651f9871953a3c81323c1029525c26b",
+        "rig_type": "biped",
+        "role": "bundle",
+        "action": "",
+        "clip_names": [
+          "idle",
+          "walk",
+          "slash",
+          "cast_a_spell"
+        ],
+        "animate_in_place": null,
+        "clips": [
+          {
+            "action": "idle",
+            "in_place": true,
+            "loop": true,
+            "label": "待机",
+            "duration_seconds": 15.366666793823242,
+            "id": "16e3894614a428f4bc86c56b6b38ce75",
+            "name": "idle"
+          },
+          {
+            "action": "walk",
+            "in_place": true,
+            "loop": true,
+            "label": "行走",
+            "duration_seconds": 2.366666555404663,
+            "id": "7e88b14dc6632f2ff1dc621ab34f3505",
+            "name": "walk"
+          },
+          {
+            "action": "slash",
+            "in_place": true,
+            "loop": false,
+            "label": "挥砍",
+            "duration_seconds": 6.599999904632568,
+            "id": "81e32f865e797909403ba32889a345f4",
+            "name": "slash"
+          },
+          {
+            "action": "cast_a_spell",
+            "in_place": true,
+            "loop": false,
+            "label": "施法",
+            "duration_seconds": 5.400000095367432,
+            "id": "fd22babbc2d4610e7f4993f0f88774c0",
+            "name": "cast_a_spell"
+          }
+        ],
+        "clip_count": 4,
+        "default_clip": "idle",
+        "asset_profile": "humanoid"
+      }
+    },
+    {
+      "id": "-82c7f1f1b47e",
+      "category": "model",
+      "purpose_zh": "暗黑奇幻德鲁伊，棕色长发、绿叶花环、绿色",
+      "kind": "glb",
+      "path": "public/models/暗黑奇幻德鲁伊-82c7f1f1b47e.glb",
+      "provenance": "ai_model_gen",
+      "created_at": "2026-11-14T07:03:56.435688+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "user_prompt": "暗黑奇幻德鲁伊，棕色长发、绿叶花环、绿色叶纹长袍，手持木质藤蔓法杖，全身完整，正面自然站立，写实游戏角色，适合第三人称动作游戏",
+      "model_gen_run_id": "82c7f1f1-b47e-4413-ade9-ae01c2f2f132"
+    },
+    {
+      "id": "3d-d18dc3a2",
+      "category": "model",
+      "purpose_zh": "持斧野蛮人战士3D模型",
+      "kind": "glb",
+      "path": "public/models/持斧野蛮人战士3D模型-d18dc3a2.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T07:05:17.379589+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "rig_id": "d18dc3a2-c1d9-5d74-90d2-c391f8fb77e4",
+        "skeleton_hash": "2d0695aca40afcdd987fd285d49a6cb6cf59f6be0bf17845148d08bdb56d3805",
+        "content_sha256": "ea9d1ef0f5c064db10b03082cb6575ef3e0dd03e118c81cd7ff7d747957fc838",
+        "rig_type": "biped",
+        "role": "bundle",
+        "action": "",
+        "clip_names": [
+          "idle",
+          "walk",
+          "chop",
+          "cast_a_spell"
+        ],
+        "animate_in_place": null,
+        "clips": [
+          {
+            "action": "idle",
+            "in_place": true,
+            "loop": true,
+            "label": "待机",
+            "duration_seconds": 15.366666793823242,
+            "id": "16e3894614a428f4bc86c56b6b38ce75",
+            "name": "idle"
+          },
+          {
+            "action": "walk",
+            "in_place": true,
+            "loop": true,
+            "label": "行走",
+            "duration_seconds": 2.366666555404663,
+            "id": "7e88b14dc6632f2ff1dc621ab34f3505",
+            "name": "walk"
+          },
+          {
+            "action": "chop",
+            "in_place": true,
+            "loop": false,
+            "label": "劈砍",
+            "duration_seconds": 6.599999904632568,
+            "id": "36a6bb0688470671baed04831e96f373",
+            "name": "chop"
+          },
+          {
+            "action": "cast_a_spell",
+            "in_place": true,
+            "loop": false,
+            "label": "施法",
+            "duration_seconds": 5.400000095367432,
+            "id": "fd22babbc2d4610e7f4993f0f88774c0",
+            "name": "cast_a_spell"
+          }
+        ],
+        "clip_count": 4,
+        "default_clip": "idle",
+        "asset_profile": "humanoid"
+      }
+    },
+    {
+      "id": "base-b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde",
+      "category": "model",
+      "purpose_zh": "基础角色",
+      "kind": "glb",
+      "path": "public/models/base-b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T07:05:40.671638+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "role": "base",
+        "rig_id": "b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde",
+        "skeleton_hash": "78ec0c3a5463d33160cc634e4b8c5325dd3e0d94d1afe29d07f23013f692169f"
+      }
+    },
+    {
+      "id": "-b2d835c3",
+      "category": "model",
+      "purpose_zh": "持杖女法师模型",
+      "kind": "glb",
+      "path": "public/models/持杖女法师模型-b2d835c3.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T07:08:38.474900+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "rig_id": "b2d835c3-bbc6-5b10-8a85-3f2f5e1dfcde",
+        "skeleton_hash": "78ec0c3a5463d33160cc634e4b8c5325dd3e0d94d1afe29d07f23013f692169f",
+        "content_sha256": "873dba97c96d21f8cddb6bb19ad41ce80f7e8584b4a3cbb59ad58b46e71bc493",
+        "rig_type": "biped",
+        "role": "bundle",
+        "action": "",
+        "clip_names": [
+          "idle",
+          "walk",
+          "shoot",
+          "cast_a_spell"
+        ],
+        "animate_in_place": null,
+        "clips": [
+          {
+            "action": "idle",
+            "in_place": true,
+            "loop": true,
+            "label": "待机",
+            "duration_seconds": 15.366666793823242,
+            "id": "16e3894614a428f4bc86c56b6b38ce75",
+            "name": "idle"
+          },
+          {
+            "action": "walk",
+            "in_place": true,
+            "loop": true,
+            "label": "行走",
+            "duration_seconds": 2.366666555404663,
+            "id": "7e88b14dc6632f2ff1dc621ab34f3505",
+            "name": "walk"
+          },
+          {
+            "action": "shoot",
+            "in_place": true,
+            "loop": false,
+            "label": "射击",
+            "duration_seconds": 9.066666603088379,
+            "id": "04765084d5529a997a981044cd8c9e87",
+            "name": "shoot"
+          },
+          {
+            "action": "cast_a_spell",
+            "in_place": true,
+            "loop": false,
+            "label": "施法",
+            "duration_seconds": 5.400000095367432,
+            "id": "fd22babbc2d4610e7f4993f0f88774c0",
+            "name": "cast_a_spell"
+          }
+        ],
+        "clip_count": 4,
+        "default_clip": "idle",
+        "asset_profile": "humanoid"
+      }
+    },
+    {
+      "id": "ai-create_exactly_one_i",
+      "category": "3D模型参考图",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/AI图片-Create exactly one i.webp",
+      "provenance": "image_gen_single",
+      "user_prompt": "Create exactly one isolated game asset: 制作德鲁伊幽狼的单体3D建模参考图，应用四足站姿模板。仅一只真正的狼，全身自然四足站立，头尾和四条腿完整入镜、肢体彼此分开，不抬腿、不扑跃、不趴卧。偏侧面三分之四视角，清楚展现尖长吻部、黑鼻、直立三角尖耳、锐利眼睛、厚颈鬃毛、结实但修长的胸腹、正确犬科前后腿关节、四只狼爪和向后下垂的蓬松长尾；务必是狼，不是哈士奇幼犬、狐狸、圆球或玩具。银灰与炭灰分层皮毛，腹部较浅，少量自然棕灰过渡，眼睛有很克制的浅绿光，保留暗黑幻想自然召唤兽气质，但身体不做荧光绿、不半透明、不加粒子或法阵。游戏用风格化中低面数PBR雕塑感，用明确毛簇形成狼轮廓，避免逐根高密度毛发。模型姿态左右平衡，四爪接触同一水平面，躯干无衣服、无项圈、无骑具、无武器、无翅膀、无文字。浅灰干净背景，主体居中占画面约80%，头尾四脚不裁切，均匀棚光；不是场景图，不要拼贴、多视图或多只狼。此图仅作为后续带行走与四肢扑击动作的3D狼模型参考，不是最终游戏交付。. Usage: 供用户确认德鲁伊召唤狼的外观，确认后用于四足GLB图生建模与骨骼动作. Style contract: 延续项目暗黑幻想美术的质感，但用于建模的狼轮廓必须清晰、四肢关节完整、真实犬科比例。. Target use is 1024x1024 CSS pixels; source detail must remain crisp at at least 1280x1280 pixels. Use simple unobtrusive background. Center the complete object, show the entire silhouette from its highest to lowest point, and keep 12% to 18% empty safe margin on every side. Use one flat, uniform solid color behind the subject, filling every empty pixel. No cropping, no text, letters, numbers, color codes, labels, UI cards, borders, extra objects, gradients, floor, sky, ground plane, checkerboard, fake transparency, studio set, vignette, cast shadow, watermark, or contact with canvas edges.",
+      "generation_prompt": "Create exactly one isolated game asset: 制作德鲁伊幽狼的单体3D建模参考图，应用四足站姿模板。仅一只真正的狼，全身自然四足站立，头尾和四条腿完整入镜、肢体彼此分开，不抬腿、不扑跃、不趴卧。偏侧面三分之四视角，清楚展现尖长吻部、黑鼻、直立三角尖耳、锐利眼睛、厚颈鬃毛、结实但修长的胸腹、正确犬科前后腿关节、四只狼爪和向后下垂的蓬松长尾；务必是狼，不是哈士奇幼犬、狐狸、圆球或玩具。银灰与炭灰分层皮毛，腹部较浅，少量自然棕灰过渡，眼睛有很克制的浅绿光，保留暗黑幻想自然召唤兽气质，但身体不做荧光绿、不半透明、不加粒子或法阵。游戏用风格化中低面数PBR雕塑感，用明确毛簇形成狼轮廓，避免逐根高密度毛发。模型姿态左右平衡，四爪接触同一水平面，躯干无衣服、无项圈、无骑具、无武器、无翅膀、无文字。浅灰干净背景，主体居中占画面约80%，头尾四脚不裁切，均匀棚光；不是场景图，不要拼贴、多视图或多只狼。此图仅作为后续带行走与四肢扑击动作的3D狼模型参考，不是最终游戏交付。. Usage: 供用户确认德鲁伊召唤狼的外观，确认后用于四足GLB图生建模与骨骼动作. Style contract: 延续项目暗黑幻想美术的质感，但用于建模的狼轮廓必须清晰、四肢关节完整、真实犬科比例。. Target use is 1024x1024 CSS pixels; source detail must remain crisp at at least 1280x1280 pixels. Use simple unobtrusive background. Center the complete object, show the entire silhouette from its highest to lowest point, and keep 12% to 18% empty safe margin on every side. Use one flat, uniform solid color behind the subject, filling every empty pixel. No cropping, no text, letters, numbers, color codes, labels, UI cards, borders, extra objects, gradients, floor, sky, ground plane, checkerboard, fake transparency, studio set, vignette, cast shadow, watermark, or contact with canvas edges.\n\n制作要求（四足站姿）：\n只生成一个完整主体，保留用户指定的身份、服装、配色与风格。主体居中且四周留白，轮廓完整，不裁切，不添加文字、边框、展示底座、多视图拼贴或其他物体；保留主体本身必需的支撑与组成结构。四足动物自然站立，采用能看清四肢的轻微侧前视角，足部彼此可辨、尾部完整。保持原物种的结构和比例，不套用人形姿势。示意仅约束自然站立，不复制其物种或外观。\n\n【游戏视觉依据】第一张参考图是本游戏当前选定的视觉依据。请延续其造型语言、材质、色彩、光照与整体美术气质；按本次需求生成新的主体和用途，不照搬参考画面的场景、HUD、文字或构图。本次要求的透明背景、尺寸、轮廓可读性和主体内容仍须满足。其他参考图仅补充本次素材的内容或结构，不替换游戏视觉依据。\n最后一张图是该模板的制作参考，按照制作要求使用；用户图片提供主体外观，不得擅自替换用户指定的身份、服装、颜色或物种。",
+      "prompt_template_version": "image-single-v1",
+      "created_at": "2026-11-14T10:32:31.226465+00:00",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "-b79b10c29b35",
+      "category": "model",
+      "purpose_zh": "德鲁伊召唤的银灰幽狼，严格保持选定参考图",
+      "kind": "glb",
+      "path": "public/models/德鲁伊召唤的银灰幽狼-b79b10c29b35.glb",
+      "provenance": "ai_model_gen",
+      "created_at": "2026-11-14T10:36:54.581417+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "user_prompt": "德鲁伊召唤的银灰幽狼，严格保持选定参考图的狼外观与犬科比例：尖耳、长吻、颈部鬃毛、完整四条腿与爪、蓬松长尾。单体游戏用四足狼模型，自然站立，四肢分开适合后续绑骨和行走/扑击动作。银灰、炭灰皮毛，浅绿色眼睛，不加法阵、粒子、底座或额外物体。",
+      "model_gen_run_id": "b79b10c2-9b35-49c1-bb67-e05603b17626"
+    },
+    {
+      "id": "base-b170b16e-d27d-501c-9ad2-2f063ed0d234",
+      "category": "model",
+      "purpose_zh": "基础角色",
+      "kind": "glb",
+      "path": "public/models/base-b170b16e-d27d-501c-9ad2-2f063ed0d234.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T10:38:51.488641+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "role": "base",
+        "rig_id": "b170b16e-d27d-501c-9ad2-2f063ed0d234",
+        "skeleton_hash": "8d8c2327a166496c9387a78cf5dd060df49b371b605d082ef7aee5101a685765"
+      }
+    },
+    {
+      "id": "3d-b170b16e",
+      "category": "model",
+      "purpose_zh": "灰狼3D模型",
+      "kind": "glb",
+      "path": "public/models/灰狼3D模型-b170b16e.glb",
+      "provenance": "library_import_ai_generated",
+      "created_at": "2026-11-14T10:41:44.619017+00:00",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "rig_id": "b170b16e-d27d-501c-9ad2-2f063ed0d234",
+        "skeleton_hash": "8d8c2327a166496c9387a78cf5dd060df49b371b605d082ef7aee5101a685765",
+        "content_sha256": "e4cb3213df84d4cc412c366119c8f0d1f266d0ac38f6d3f0c611b3f653323ddb",
+        "rig_type": "quadruped",
+        "role": "bundle",
+        "action": "",
+        "clip_names": [
+          "Idle",
+          "Gallop",
+          "Attack"
+        ],
+        "animate_in_place": null,
+        "clips": [
+          {
+            "action": "library-69bb0fe759bd91697ff7fc3753c1c835",
+            "in_place": true,
+            "loop": true,
+            "phase": "loop",
+            "label": "待机",
+            "duration_seconds": 3.3333332538604736,
+            "adapter_version": "quadruped-contact-v2-a00c5e8cbb58",
+            "library_clip_id": "8936d562-0bcc-48db-b243-2500ee756c50:ab0171ca0494d441",
+            "id": "f5973c126fac5385e700539c2f82526c",
+            "name": "Idle"
+          },
+          {
+            "action": "library-049215564ead50a0eda9bf575bfb69c5",
+            "in_place": true,
+            "loop": true,
+            "phase": "loop",
+            "label": "奔跑",
+            "duration_seconds": 0.5666666626930237,
+            "adapter_version": "quadruped-contact-v2-a00c5e8cbb58",
+            "library_clip_id": "8936d562-0bcc-48db-b243-2500ee756c50:8d391a6fe164546e",
+            "id": "55d77bcc240401267a462fb195d4f3d1",
+            "name": "Gallop"
+          },
+          {
+            "action": "library-e02346903adffda97327b4be2c94f9ae",
+            "in_place": true,
+            "loop": false,
+            "phase": "single",
+            "label": "攻击",
+            "duration_seconds": 1.3333333730697632,
+            "adapter_version": "quadruped-contact-v2-a00c5e8cbb58",
+            "library_clip_id": "8936d562-0bcc-48db-b243-2500ee756c50:4cd548f3cc29cf9c",
+            "id": "9ff835d617ba53168507637d153f04bf",
+            "name": "Attack"
+          }
+        ],
+        "clip_count": 3,
+        "default_clip": "Idle",
+        "asset_profile": "quadruped"
+      }
+    },
+    {
+      "id": "audio-gen-d34685d7-f6a5-4cc6-b096-6d830c563fdf-1",
+      "path": "public/audio/bgm/AI音乐-Original instrumenta-1.wav",
+      "category": "audio",
+      "kind": "bgm",
+      "purpose_zh": "Original instrumental background music for the login and character selection menu of 暗黑回响, a gothic dark fantasy dungeon",
+      "provenance": "audio_gen",
+      "user_prompt": "Original instrumental background music for the login and character selection menu of 暗黑回响, a gothic dark fantasy dungeon ARPG. Ancient ruined stone hall, embers, four heroes preparing an expedition. Restrained cinematic dark ambient, 68 BPM, low bowed cello and viola, distant soft frame drum heartbeat, sparse bell and dulcimer notes, subtle wind-like pads. Solemn, mysterious and quietly heroic, inviting rather than horror jump scares. Clear space for UI sounds and dialogue; no lyrics, no voices, no choir words, no sound effects. Consistent low dynamics, no loud climax, no abrupt intro or final cadence. An open-ended seamless-loop-friendly beginning and ending with matching sustained texture. Professional clean balanced game soundtrack.",
+      "generation_prompt": "Original instrumental background music for the login and character selection menu of 暗黑回响, a gothic dark fantasy dungeon ARPG. Ancient ruined stone hall, embers, four heroes preparing an expedition. Restrained cinematic dark ambient, 68 BPM, low bowed cello and viola, distant soft frame drum heartbeat, sparse bell and dulcimer notes, subtle wind-like pads. Solemn, mysterious and quietly heroic, inviting rather than horror jump scares. Clear space for UI sounds and dialogue; no lyrics, no voices, no choir words, no sound effects. Consistent low dynamics, no loud climax, no abrupt intro or final cadence. An open-ended seamless-loop-friendly beginning and ending with matching sustained texture. Professional clean balanced game soundtrack.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:01:07",
+      "audio_spec": {
+        "duration_ms": 45000,
+        "loop_intent": true,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-2a1a4a8d-74cd-4693-99b5-6eff69367a27-1",
+      "path": "public/audio/bgm/AI音乐-Original instrumenta-1 (1).wav",
+      "category": "audio",
+      "kind": "bgm",
+      "purpose_zh": "Original instrumental looping dungeon ambience music for 暗黑回响, gothic dark fantasy action RPG. Forgotten crypts, ember c",
+      "provenance": "audio_gen",
+      "user_prompt": "Original instrumental looping dungeon ambience music for 暗黑回响, gothic dark fantasy action RPG. Forgotten crypts, ember caves and abyss corridors. Dark atmospheric low strings, soft subterranean drones, hollow resonant stone textures, sparse subtle metallic chimes and very restrained low percussion around 60 BPM. Unsettling exploration tension without jump scares; atmospheric and subdued so fire, ice, lightning, melee combat and shop dialogue remain intelligible. No vocals, no lyrics, no choir words, no real-world environmental sound effects, no aggressive drum rhythm. No huge climax, no stinger, no final resolving chord. Continuous even energy and matching sustained ambience at head and tail for an unobtrusive loop. Clean professional mobile game mix, controlled sub bass.",
+      "generation_prompt": "Original instrumental looping dungeon ambience music for 暗黑回响, gothic dark fantasy action RPG. Forgotten crypts, ember caves and abyss corridors. Dark atmospheric low strings, soft subterranean drones, hollow resonant stone textures, sparse subtle metallic chimes and very restrained low percussion around 60 BPM. Unsettling exploration tension without jump scares; atmospheric and subdued so fire, ice, lightning, melee combat and shop dialogue remain intelligible. No vocals, no lyrics, no choir words, no real-world environmental sound effects, no aggressive drum rhythm. No huge climax, no stinger, no final resolving chord. Continuous even energy and matching sustained ambience at head and tail for an unobtrusive loop. Clean professional mobile game mix, controlled sub bass.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:01:33",
+      "audio_spec": {
+        "duration_ms": 45000,
+        "loop_intent": true,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-0764aa4c-5701-447e-b330-f60729417e2d-1",
+      "path": "public/audio/voice/AI语音-欢迎回来，冒险者。想补充药水，还是挑一件-1.mp3",
+      "category": "audio",
+      "kind": "voice",
+      "purpose_zh": "欢迎回来，冒险者。想补充药水，还是挑一件趁手的装备？",
+      "provenance": "audio_gen",
+      "user_prompt": "欢迎回来，冒险者。想补充药水，还是挑一件趁手的装备？",
+      "generation_prompt": "欢迎回来，冒险者。想补充药水，还是挑一件趁手的装备？",
+      "prompt_template_version": "tts-simple-v1",
+      "created_at": "2026-11-15T13:02:16",
+      "audio_spec": {
+        "duration_ms": 7632,
+        "loop_intent": false,
+        "voice_id": "longsanshu_v3.1",
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-bab43401-8f57-49ad-8f16-9a1bba11a9fb-1",
+      "path": "public/audio/sfx/AI音效-Single original dark-1.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original dark fantasy game sound effect: sorceress fireball spell cast. Instant close ignition whoosh, compact ru",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original dark fantasy game sound effect: sorceress fireball spell cast. Instant close ignition whoosh, compact rushing flame with a low magical impact and short ember crackle tail. One clear attack with immediate onset, no silence before hit, no music, no speech, no ambience, no clipping, dry and punchy for repeated mobile ARPG combat.",
+      "generation_prompt": "Single original dark fantasy game sound effect: sorceress fireball spell cast. Instant close ignition whoosh, compact rushing flame with a low magical impact and short ember crackle tail. One clear attack with immediate onset, no silence before hit, no music, no speech, no ambience, no clipping, dry and punchy for repeated mobile ARPG combat.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:05:01",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-177b91e7-49e2-424d-a82b-41984ccda647-1",
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (1).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original dark fantasy game effect: frost nova radiating from a sorceress. Immediate icy pressure burst, wide crys",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original dark fantasy game effect: frost nova radiating from a sorceress. Immediate icy pressure burst, wide crystalline ice crack with delicate bright frozen shards, short cold airy decay. One pulse only, clean moderate treble, no voices, no music, no background ambience, no leading silence or clipping.",
+      "generation_prompt": "Single original dark fantasy game effect: frost nova radiating from a sorceress. Immediate icy pressure burst, wide crystalline ice crack with delicate bright frozen shards, short cold airy decay. One pulse only, clean moderate treble, no voices, no music, no background ambience, no leading silence or clipping.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:05:14",
+      "audio_spec": {
+        "duration_ms": 2000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-46d1eb33-882a-442a-8a32-ab4f8f0c871d-1",
+      "path": "public/audio/sfx/AI音效-Single original game-1.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original game sound: sorceress chain lightning cast, sharp immediate electric snap into three very fast branching",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original game sound: sorceress chain lightning cast, sharp immediate electric snap into three very fast branching electrical crackles and a short low thunder body. Compact magic zapping, not real storm ambience. Crisp but not piercing, no voices, no music, no leading silence, clean controlled peak.",
+      "generation_prompt": "Single original game sound: sorceress chain lightning cast, sharp immediate electric snap into three very fast branching electrical crackles and a short low thunder body. Compact magic zapping, not real storm ambience. Crisp but not piercing, no voices, no music, no leading silence, clean controlled peak.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:05:26",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-96e89b72-cb68-4148-bfea-ccc8411b40d5-1",
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (2).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original dark fantasy spell sound: short arcane teleport blink. Instant vacuum-like inward pull, shimmering risin",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original dark fantasy spell sound: short arcane teleport blink. Instant vacuum-like inward pull, shimmering rising magical zip then a soft arrival pop. One concise vanishing and reappearing gesture, smooth no harsh highs, no voice, no music, no background ambience, no silence at start.",
+      "generation_prompt": "Single original dark fantasy spell sound: short arcane teleport blink. Instant vacuum-like inward pull, shimmering rising magical zip then a soft arrival pop. One concise vanishing and reappearing gesture, smooth no harsh highs, no voice, no music, no background ambience, no silence at start.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:05:42",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-8239326a-019b-4fdb-bc76-7b10cd1a7774-1",
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (3).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original dark fantasy paladin spell: holy bolt released. Immediate luminous air strike with a warm resonant metal",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original dark fantasy paladin spell: holy bolt released. Immediate luminous air strike with a warm resonant metallic bell overtone and a focused rushing light projectile tail. Noble radiant energy, not a melody. No choir, no voice, no music or ambience, moderate peaks, clean short decay.",
+      "generation_prompt": "Single original dark fantasy paladin spell: holy bolt released. Immediate luminous air strike with a warm resonant metallic bell overtone and a focused rushing light projectile tail. Noble radiant energy, not a melody. No choir, no voice, no music or ambience, moderate peaks, clean short decay.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:05:58",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-3a66fb6f-0186-4bcd-871b-e6fabe610240-1",
+      "path": "public/audio/sfx/AI音效-Single original game-1 (1).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original game effect: paladin switches a protective sacred aura. Immediate soft low golden pulse, one resonant br",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original game effect: paladin switches a protective sacred aura. Immediate soft low golden pulse, one resonant bronze harmonic bloom and a gentle ring fading out. Restrained magical confirmation, not a tune, no vocals, no choir, no spoken word, no music, no environment or leading silence.",
+      "generation_prompt": "Single original game effect: paladin switches a protective sacred aura. Immediate soft low golden pulse, one resonant bronze harmonic bloom and a gentle ring fading out. Restrained magical confirmation, not a tune, no vocals, no choir, no spoken word, no music, no environment or leading silence.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:06:14",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-9fa16191-dedd-4ef8-9919-a332b522a36a-1",
+      "path": "public/audio/sfx/AI音效-Single original ARPG-1.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original ARPG paladin shield charge effect: an immediate heavy rushing armored whoosh ending in one firm shield-a",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original ARPG paladin shield charge effect: an immediate heavy rushing armored whoosh ending in one firm shield-and-stone impact, short resonant gold magic tail. Powerful but compact, controlled bass, no voices or grunts, no music, no background battle, no leading silence or clipping.",
+      "generation_prompt": "Single original ARPG paladin shield charge effect: an immediate heavy rushing armored whoosh ending in one firm shield-and-stone impact, short resonant gold magic tail. Powerful but compact, controlled bass, no voices or grunts, no music, no background battle, no leading silence or clipping.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:06:25",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-26f07bad-23e6-4e9e-b23b-88be7e9b3d14-1",
+      "path": "public/audio/sfx/AI音效-Single original fant-1.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original fantasy skill effect: paladin summons a holy shield barrier. Immediate deep shield clang blended with a ",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original fantasy skill effect: paladin summons a holy shield barrier. Immediate deep shield clang blended with a bright protective crystalline ring expanding outward, short warm shimmering decay. Protective rather than explosive, no music, no choir, no speech, no ambience, clean balanced peak.",
+      "generation_prompt": "Single original fantasy skill effect: paladin summons a holy shield barrier. Immediate deep shield clang blended with a bright protective crystalline ring expanding outward, short warm shimmering decay. Protective rather than explosive, no music, no choir, no speech, no ambience, clean balanced peak.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:06:42",
+      "audio_spec": {
+        "duration_ms": 2000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-e289b4bf-21c9-430c-926b-32e97713ae00-1",
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (4).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original dark fantasy barbarian berserker frenzy activation sound. Instant deep forceful heartbeat-like impact wi",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original dark fantasy barbarian berserker frenzy activation sound. Instant deep forceful heartbeat-like impact with a gritty rising rush of inner rage, brief low breath-like texture but no spoken words or human yell. Brutal controlled energy, not music, no background battle, no leading silence, no clipping.",
+      "generation_prompt": "Single original dark fantasy barbarian berserker frenzy activation sound. Instant deep forceful heartbeat-like impact with a gritty rising rush of inner rage, brief low breath-like texture but no spoken words or human yell. Brutal controlled energy, not music, no background battle, no leading silence, no clipping.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:07:30",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-5d6771d2-5724-4046-ac82-1b973dcae634-1",
+      "path": "public/audio/sfx/AI音效-Single original ARPG-1 (1).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original ARPG whirlwind skill sound: immediate heavy blade starting a rapid circular spin, layered short metallic",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original ARPG whirlwind skill sound: immediate heavy blade starting a rapid circular spin, layered short metallic blade swishes rotating around, one concise continuous sweeping motion then ending cleanly. Powerful berserker steel and wind, no hit sequence music, no voices, no ambient battle, controlled treble and bass.",
+      "generation_prompt": "Single original ARPG whirlwind skill sound: immediate heavy blade starting a rapid circular spin, layered short metallic blade swishes rotating around, one concise continuous sweeping motion then ending cleanly. Powerful berserker steel and wind, no hit sequence music, no voices, no ambient battle, controlled treble and bass.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:07:46",
+      "audio_spec": {
+        "duration_ms": 2000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-6754208c-b876-4bd5-9a3e-dbf7cf67c528-1",
+      "path": "public/audio/sfx/AI音效-Single original fant-1 (1).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original fantasy berserker battle cry sound effect. Immediate short deep raw nonverbal male roar expanding into a",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original fantasy berserker battle cry sound effect. Immediate short deep raw nonverbal male roar expanding into a low magical shockwave, intimidating and powerful, compact throat texture with controlled bass. No recognizable words, no speech, no music or battle ambience, no reverb wash, no leading silence or clipping.",
+      "generation_prompt": "Single original fantasy berserker battle cry sound effect. Immediate short deep raw nonverbal male roar expanding into a low magical shockwave, intimidating and powerful, compact throat texture with controlled bass. No recognizable words, no speech, no music or battle ambience, no reverb wash, no leading silence or clipping.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:08:02",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-0147d478-2c79-49b2-b7bb-921b4e107bd1-1",
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (5).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original dark fantasy bloodlust buff activation. Immediate heavy low pulse, a brief sharp steel scrape and a visc",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original dark fantasy bloodlust buff activation. Immediate heavy low pulse, a brief sharp steel scrape and a visceral rushing red-energy surge, short resonating decay. Distinct from a rage roar, menacing compact energy, no voices, no gore squelch, no music or environmental ambience, clean peaks.",
+      "generation_prompt": "Single original dark fantasy bloodlust buff activation. Immediate heavy low pulse, a brief sharp steel scrape and a visceral rushing red-energy surge, short resonating decay. Distinct from a rage roar, menacing compact energy, no voices, no gore squelch, no music or environmental ambience, clean peaks.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:08:14",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-1a38bcde-330b-4c43-873c-126b29b91605-1",
+      "path": "public/audio/sfx/AI音效-Single original drui-1.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original druid spirit wolf summoning spell for dark fantasy game. Immediate soft earthy magic burst, brief airy e",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original druid spirit wolf summoning spell for dark fantasy game. Immediate soft earthy magic burst, brief airy ethereal wolf howl emerging with a rustling spirit wind and low warm resonance. Short and clear, not a long real animal ambience, no human voice, no words, no music, no leading silence or clipping.",
+      "generation_prompt": "Single original druid spirit wolf summoning spell for dark fantasy game. Immediate soft earthy magic burst, brief airy ethereal wolf howl emerging with a rustling spirit wind and low warm resonance. Short and clear, not a long real animal ambience, no human voice, no words, no music, no leading silence or clipping.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:08:27",
+      "audio_spec": {
+        "duration_ms": 2000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-57e2c7dd-e9c5-44a5-929b-c3edf62bccb0-1",
+      "path": "public/audio/sfx/AI音效-Single original drui-1 (1).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original druid lava burst game effect. Immediate heavy underground rock crack into one compact volcanic eruption,",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original druid lava burst game effect. Immediate heavy underground rock crack into one compact volcanic eruption, deep molten fire whoosh and gritty rock debris, brief hot bubbling tail. Strong punch not a huge cinematic explosion, no voices, no music, no long cave ambience or leading silence, controlled mobile game bass.",
+      "generation_prompt": "Single original druid lava burst game effect. Immediate heavy underground rock crack into one compact volcanic eruption, deep molten fire whoosh and gritty rock debris, brief hot bubbling tail. Strong punch not a huge cinematic explosion, no voices, no music, no long cave ambience or leading silence, controlled mobile game bass.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:08:43",
+      "audio_spec": {
+        "duration_ms": 2000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-9ae275b8-2374-4e4b-8009-cae56f1cbbe4-1",
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (6).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original dark fantasy druid thorn bind sound effect. Instant roots cracking up from earth, quick intertwined wood",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original dark fantasy druid thorn bind sound effect. Instant roots cracking up from earth, quick intertwined woody creaks and whipping thorn vine snaps, soft natural magic pulse with a dry leaf tail. One compact cast, no voice, no bird or forest ambience, no music, no leading silence, clean controlled attack.",
+      "generation_prompt": "Single original dark fantasy druid thorn bind sound effect. Instant roots cracking up from earth, quick intertwined woody creaks and whipping thorn vine snaps, soft natural magic pulse with a dry leaf tail. One compact cast, no voice, no bird or forest ambience, no music, no leading silence, clean controlled attack.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:08:58",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-92863548-56c0-45c1-81db-6a99e1a70f00-1",
+      "path": "public/audio/sfx/AI音效-Single original game-1 (2).wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "Single original game spell: druid summons an ancient oak guardian spirit. Immediate warm deep wooden resonance, gentle r",
+      "provenance": "audio_gen",
+      "user_prompt": "Single original game spell: druid summons an ancient oak guardian spirit. Immediate warm deep wooden resonance, gentle root and bark creak opening into a soft luminous organic magic bloom, peaceful protective strength with a short airy tail. No wolf howl, no human voice, no music or forest ambience, no leading silence, no clipping.",
+      "generation_prompt": "Single original game spell: druid summons an ancient oak guardian spirit. Immediate warm deep wooden resonance, gentle root and bark creak opening into a soft luminous organic magic bloom, peaceful protective strength with a short airy tail. No wolf howl, no human voice, no music or forest ambience, no leading silence, no clipping.",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-11-15T13:09:12",
+      "audio_spec": {
+        "duration_ms": 2000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-menu-loop",
+      "path": "public/audio/bgm/menu-loop.wav",
+      "category": "audio",
+      "kind": "music",
+      "purpose_zh": "选人菜单循环音乐，去尾静音并交叉接缝",
+      "provenance": "audio_mastering",
+      "source_path": "public/audio/bgm/AI音乐-Original instrumenta-1.wav",
+      "audio_spec": {
+        "duration_ms": 42450,
+        "loop_intent": true,
+        "usage_group": "bgm",
+        "usage_key": "menu"
+      }
+    },
+    {
+      "id": "audio-dungeon-loop",
+      "path": "public/audio/bgm/dungeon-user.wav",
+      "category": "audio",
+      "kind": "music",
+      "purpose_zh": "用户提供的地牢场景氛围音，替换原场景BGM并循环播放",
+      "provenance": "user_upload",
+      "audio_spec": {
+        "loop_intent": true,
+        "usage_group": "bgm",
+        "usage_key": "dungeon"
+      }
+    },
+    {
+      "id": "generated_20261116_003422_9a2b8f",
+      "category": "dungeon-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_003422_9a2b8f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_003422_c5dd65",
+      "category": "dungeon-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_003422_c5dd65.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_003422_c32a85",
+      "category": "dungeon-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_003422_c32a85.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_003537_16f80d",
+      "category": "dungeon-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_003537_16f80d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_003544_d52ce4",
+      "category": "dungeon-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_003544_d52ce4.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_003554_e0560a",
+      "category": "dungeon-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_003554_e0560a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_003644_c2998b",
+      "category": "dungeon-wall",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_003644_c2998b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_003641_2f1b13",
+      "category": "dungeon-wall",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_003641_2f1b13.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_011901_877af2",
+      "category": "natural-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_011901_877af2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_011901_d7b89f",
+      "category": "natural-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_011901_d7b89f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_011901_6fddcc",
+      "category": "natural-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_011901_6fddcc.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_012002_63819b",
+      "category": "natural-ground",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_012002_63819b.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_012005_d4e877",
+      "category": "natural-water",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_012005_d4e877.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_012022_9d7806",
+      "category": "natural-water",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_012022_9d7806.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_012109_761f7e",
+      "category": "natural-prop",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_012109_761f7e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_012122_2d925e",
+      "category": "natural-prop",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_012122_2d925e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_150223_124e21",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_150223_124e21.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_150510_45eaf7",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_150510_45eaf7.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_150510_82be31",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_150510_82be31.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_150510_849122",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_150510_849122.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_150630_73ba93",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_150630_73ba93.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_150647_47bf92",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_150647_47bf92.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_150632_fa43c2",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_150632_fa43c2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261116_150804_35a4f2",
+      "category": "game asset",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261116_150804_35a4f2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164048_32d966",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164048_32d966.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164048_c8efe4",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164048_c8efe4.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164048_4570b2",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164048_4570b2.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164139_7007c1",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164139_7007c1.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164154_f6c2fc",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164154_f6c2fc.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164204_02bc01",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164204_02bc01.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164246_484387",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164246_484387.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164309_c1b742",
+      "category": "vegetation",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164309_c1b742.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164304_ee6732",
+      "category": "building",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164304_ee6732.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261121_164342_021ffe",
+      "category": "vegetation",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261121_164342_021ffe.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- platform-sdk:pm-leaderboard -->
+<script data-pm-sdk="pm-leaderboard" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/aed8919a95b52cc126b48b3e92fa7a48162f1bf07852269da17c953fef1f0cfe/pm-leaderboard/2.0.1/runtime/sdk.js" integrity="sha256-VtNvxDhbv4dtMlk+W2i44s+L/Ejo/AicompPKwpste8=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-leaderboard -->
+<!-- SDK scripts stay ordered before boot, after the visible startup fallback below. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>暗黑回响</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #05060a;
+            color: #e9e2d2;
+            font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            overscroll-behavior: none;
+            touch-action: none;
+        }
+        body { display: flex; justify-content: center; align-items: center; }
+        #app {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 30%, #15141c, #05060a 70%);
+        }
+        #app canvas { display: block; width: 100%; height: 100%; }
+        button { -webkit-tap-highlight-color: transparent; }
+    </style>
+    <script type="importmap">{"imports": {"mta-apm-aig": "./vendor/mta-apm-aig.esm.js"}}</script>
+</head>
+<body>
+<div id="app" data-game-version="1.2.2"><div id="de-boot-loading" role="status" style="position:absolute;top:0;right:0;bottom:0;left:0;z-index:6;display:flex;align-items:center;justify-content:center;background:#05060a;color:#c9a227;font-family:serif;text-align:center;padding:24px;letter-spacing:0.1em">暗黑回响 · 正在点燃火把…</div></div>
+<script src="./vendor/dark-echo-diagnostics.js"></script>
+<script>
+// Independent ES5 watchdog: even module/SDK loading failure keeps a visible recovery path.
+(function () {
+    window.setTimeout(function () {
+        if (window.__DE_LOADING__) return;
+        var screen = document.getElementById('de-boot-loading');
+        if (!screen) return;
+        screen.textContent = '';
+        var message = document.createElement('div');
+        message.textContent = '启动程序超过 25 秒尚未就绪。可能是加载失败或内核兼容问题，请重试。';
+        var button = document.createElement('button');
+        button.type = 'button'; button.textContent = '重新点燃';
+        button.style.cssText = 'display:block;margin:16px auto 0;padding:12px 24px;min-height:44px;background:#20170c;border:1px solid #c9a227;color:#ffe9a8';
+        button.onclick = function () { window.location.reload(); };
+        screen.style.flexDirection = 'column';
+        screen.style.overflow = 'auto';
+        screen.style.justifyContent = 'flex-start'; screen.style.paddingTop = '32px';
+        screen.appendChild(message); screen.appendChild(button);
+        if (window.__DE_DIAG__) {
+            window.__DE_DIAG__.record('entry_timeout', new Error('启动入口在25秒内未建立加载控制器'));
+            window.__DE_DIAG__.mountPanel(screen, function () { return window.__DE_DIAG__.report(); });
+        }
+    }, 25000);
+}());
+</script>
+<!-- platform-sdk:pm-iaa -->
+<script data-pm-sdk="pm-iaa" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/652997e88fcd45b7a9ea4b6534682a1cfdf1accd5f881d1ae1edbc19a8a87f36/pm-iaa/2.0.0/runtime/sdk.js" integrity="sha256-npDd6bznUxFE7TNcAAwtipUwja1HhhVTK5zsiFNzYNE=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-iaa -->
+<!-- platform-sdk:pm-assets -->
+<script data-pm-sdk="pm-assets" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/5f27f8493d2da7626b2b54f2cdefd7a99e8dddf19374a47a8423f16bbee7f875/pm-assets/2.0.0/runtime/sdk.js" integrity="sha256-9h/Y5U7MVUaqb5VEfUAYJzli89MLZ+AoZy/ccN9r9Mo=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-assets -->
+<!-- platform-sdk:pm-iap -->
+<script data-pm-sdk="pm-iap" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/7586eec14e81b6a7c3cb601a629acef5dcded90b5e2f7d3443c4df20b42cb6d9/pm-iap/3.0.0/runtime/sdk.js" integrity="sha256-/PW9DtUDqBvy0ruUFOZpAh748sZbzL/tfRS70pcjwXk=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-iap -->
+<script src="./vendor/system.min.js"></script>
+<script src="//wstatic-01-ali.233leyuan.com/common/aigame-polyfill/1.0.2/polyfills.js"></script>
+<script src="//wstatic-01-ali.233leyuan.com/common/svg-support/1.0.0/svg-support.min.js"></script>
+<!-- Three.js 0.152.2 与所需 addons：本地经典脚本先于游戏模块执行，
+     使原生 ESM 与平台 legacy/SystemJS 入口共用同一 THREE 实例，避免原始 ESM 被当作经典脚本解析。 -->
+<script src="./vendor/three-0.152.2.global.js"></script>
+<script src="./vendor/three-0.152.2/addons/utils/BufferGeometryUtils.global.js"></script>
+<script src="./vendor/three-0.152.2/addons/loaders/GLTFLoader.global.js"></script>
+<script src="./vendor/three-0.152.2/addons/utils/SkeletonUtils.global.js"></script>
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>

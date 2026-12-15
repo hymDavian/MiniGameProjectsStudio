@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "agent-aa569838c11b5ab78e518c51",
+  "purpose_zh": "狂战士动作包",
+  "source_video_count": 1,
+  "shared_timeline": true,
+  "grid": {
+    "columns": 2,
+    "rows": 2,
+    "padding_percent": 12
+  },
+  "sequences": [
+    {
+      "content_id": "idle",
+      "label": "待机",
+      "animation_id": "agent-aa569838c11b5ab78e518c51",
+      "manifest_slot_id": "agent-aa569838c11b5ab78e518c51",
+      "destination": "/data/PartyMaker/PartyMaker/server/projects/21be1ed9-6a95-49b0-8627-23d15f095779/1d85fbae-ffd5-49b1-baff-c3440e7cb43a/public/sprite/agent-aa569838c11b5ab78e518c51",
+      "frame_count": 12,
+      "fps": 12.0,
+      "loop": true,
+      "frame_size": {
+        "width": 466,
+        "height": 472
+      }
+    },
+    {
+      "content_id": "walk",
+      "label": "行走",
+      "animation_id": "agent-aa569838c11b5ab78e518c51-walk",
+      "manifest_slot_id": "agent-aa569838c11b5ab78e518c51-walk",
+      "destination": "/data/PartyMaker/PartyMaker/server/projects/21be1ed9-6a95-49b0-8627-23d15f095779/1d85fbae-ffd5-49b1-baff-c3440e7cb43a/public/sprite/agent-aa569838c11b5ab78e518c51-walk",
+      "frame_count": 12,
+      "fps": 12.0,
+      "loop": true,
+      "frame_size": {
+        "width": 466,
+        "height": 472
+      }
+    },
+    {
+      "content_id": "attack",
+      "label": "攻击",
+      "animation_id": "agent-aa569838c11b5ab78e518c51-attack",
+      "manifest_slot_id": "agent-aa569838c11b5ab78e518c51-attack",
+      "destination": "/data/PartyMaker/PartyMaker/server/projects/21be1ed9-6a95-49b0-8627-23d15f095779/1d85fbae-ffd5-49b1-baff-c3440e7cb43a/public/sprite/agent-aa569838c11b5ab78e518c51-attack",
+      "frame_count": 12,
+      "fps": 12.0,
+      "loop": false,
+      "frame_size": {
+        "width": 466,
+        "height": 420
+      }
+    }
+  ]
+}

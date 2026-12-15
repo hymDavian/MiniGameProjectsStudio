@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>物体编辑器 · 猩红之约</title>
+<link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">物体编辑器</div>
+  <nav class="tabs" id="tabs"><!-- 页签由 editor.js 的 TABS 生成 --></nav>
+  <div class="tools">
+    <button type="button" id="btn-new">新建</button>
+    <button type="button" id="btn-dup">复制</button>
+    <button type="button" id="btn-del">删除</button>
+    <button type="button" id="btn-bind" title="请选择游戏工程根目录（含 data 与 object-editor）">绑定目录</button>
+    <button type="button" id="btn-save" class="primary">保存</button>
+    <span id="save-status" class="status">准备中…</span>
+    <a class="link" href="../index.html" target="_blank">打开游戏</a>
+  </div>
+</header>
+<main class="layout">
+  <aside class="tree">
+    <input id="search" type="search" placeholder="搜索 ID / 名称">
+    <div id="tree-list"></div>
+  </aside>
+  <section class="panel" id="panel">
+    <div class="empty" id="empty">选择左侧对象进行编辑</div>
+    <div id="editor" hidden>
+      <h2 id="edit-title"></h2>
+      <div id="prop-grid" class="prop-grid"></div>
+      <div id="extra" class="extra"></div>
+    </div>
+  </section>
+</main>
+<!-- 非 module：file:// 与 http 都可打开；db.js 为当前数据快照 -->
+<script src="./db.js"></script>
+<script src="./editor.js"></script>
+</body>
+</html>

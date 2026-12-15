@@ -1,0 +1,204 @@
+{
+  "wavCount": 18,
+  "uniquePcm": 18,
+  "files": [
+    {
+      "path": "public/audio/bgm/AI音乐-Original instrumenta-1 (1).wav",
+      "duration": 45.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.999969482421875,
+      "rms": 0.1716357360931297,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 2.75,
+      "sha256": "33172668991b840bd75e3b18b4ac66003c9ff2a50e2b7a926b5a9ffec31624bc"
+    },
+    {
+      "path": "public/audio/bgm/AI音乐-Original instrumenta-1.wav",
+      "duration": 45.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.999969482421875,
+      "rms": 0.13734529241478272,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 1.3499999999999943,
+      "sha256": "201cb3d2192a55fd0df91a608616a2f0e910e8e196bb6be168c5d9071155a373"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original ARPG-1 (1).wav",
+      "duration": 2.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.72607421875,
+      "rms": 0.16519376861944482,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.04999999999999982,
+      "sha256": "261f2730578c078b72e44f08e5d41486fe799003d7599f339d57b53c5f6afdcc"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original ARPG-1.wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.6884765625,
+      "rms": 0.24923364510939308,
+      "leadingQuietSeconds": 0.1,
+      "trailingQuietSeconds": 0.04999999999999993,
+      "sha256": "26c40e96785576fad55ceac93774293eea73d9d61b67dbf161e4fe47446d26cc"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (1).wav",
+      "duration": 2.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.69696044921875,
+      "rms": 0.048809160049200884,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.7,
+      "sha256": "5f434bcfd85ae83c5455360990afc4238aa847319eb7b106719e1a6fd57205fd"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (2).wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.45599365234375,
+      "rms": 0.11647355523720072,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.04999999999999993,
+      "sha256": "a7a00478d283b2bafccfcd958c0bd8f1c217b59d6d30a158c498c128aa29ecab"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (3).wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 1.0,
+      "rms": 0.2575680068984697,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0,
+      "sha256": "323072e8675d3aea278f6ae45d0efa29725412e34f1abcc22dfcdc67a82f6bea"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (4).wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.244140625,
+      "rms": 0.14867656399336465,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0,
+      "sha256": "4cede4eefa58ddfba0a00c6e1b6371fda407a3028937a95c770770033514e1eb"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (5).wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.4010009765625,
+      "rms": 0.1697720840781057,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.19999999999999996,
+      "sha256": "b400c111d8d4e8bb15ec7b887ae4125dabb068d1187be40d363930dc18eaffbb"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original dark-1 (6).wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.89630126953125,
+      "rms": 0.15479022079087856,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.3999999999999999,
+      "sha256": "114ec748d74b57b56565979800d04a3108c5450d56bd13801b989a016d03396f"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original dark-1.wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.3934326171875,
+      "rms": 0.11649879048826925,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0,
+      "sha256": "7cc81e8ff9dfb42eb4806ca56988bd6e09d87c58b6e30b37df1ff9c7be4c8e30"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original drui-1 (1).wav",
+      "duration": 2.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.549652099609375,
+      "rms": 0.11499683186081885,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.04999999999999982,
+      "sha256": "140d6cc100617fb15d1232e1a0c8efc663ec200414863d8a5179a46c923887b0"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original drui-1.wav",
+      "duration": 2.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.50201416015625,
+      "rms": 0.07825320569878093,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.09999999999999987,
+      "sha256": "58fe6f97018a7d89730d8459f19c008e04d75c582f4e8c40e0e3fadda550b5c6"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original fant-1 (1).wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.170196533203125,
+      "rms": 0.0783949062016226,
+      "leadingQuietSeconds": 0.05,
+      "trailingQuietSeconds": 0,
+      "sha256": "c5023e3bc31574604a0fc9a006186264c443ac4e31e4504052ffa892dcd9cb7d"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original fant-1.wav",
+      "duration": 2.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.90106201171875,
+      "rms": 0.1045441801760132,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.09999999999999987,
+      "sha256": "993721a669d63301d813ec83ed6c4db4d83603c33ce8af55adf64fa0ca38aeef"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original game-1 (1).wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.999969482421875,
+      "rms": 0.11527177396641802,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.25,
+      "sha256": "5769b12441adfd19a9c253067248c3c7b3e8f942371ae99df1517291dda98dd4"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original game-1 (2).wav",
+      "duration": 2.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.907073974609375,
+      "rms": 0.15217872763566304,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0.19999999999999996,
+      "sha256": "30d79385fb9f293a793996152bf7fa3c8a6f20763dd2e9d2392638d7f4ff2ccd"
+    },
+    {
+      "path": "public/audio/sfx/AI音效-Single original game-1.wav",
+      "duration": 1.0,
+      "sampleRate": 44100,
+      "channels": 2,
+      "peak": 0.592681884765625,
+      "rms": 0.11776930685582761,
+      "leadingQuietSeconds": 0.0,
+      "trailingQuietSeconds": 0,
+      "sha256": "3d8eb5d3ff6840c2b2e19a2abbae46b98bfd53dceed63ba969b853e6885de391"
+    }
+  ]
+}

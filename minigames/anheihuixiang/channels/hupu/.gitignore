@@ -1,0 +1,7 @@
+credentials.json
+debug-context.json
+debug-logs.json
+.material-library/
+.upload-payload.json
+.list.json.dedupe-*.json
+.trash.json

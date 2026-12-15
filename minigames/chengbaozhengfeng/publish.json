@@ -1,0 +1,32 @@
+{
+  "name": "城堡争锋",
+  "revenueTypes": [
+    1,
+    2
+  ],
+  "properties": [
+    {
+      "type": 1
+    }
+  ],
+  "isLandscape": true,
+  "packageInfo": {
+    "type": 2,
+    "isLandscape": true
+  },
+  "bundleEntry": "index.html",
+  "buildEntry": "index.html",
+  "packageType": 1024,
+  "gameCategory": 6608,
+  "icon": "https://develop-center.233leyuan.com/online/developer/game/details/bd4f8c705fb34bdca215f2d23a90010d_995774889.webp",
+  "snapshots": [
+    "https://develop-center.233leyuan.com/online/developer/game/details/7df0057c229147d9bc01d78328cf9ec7_994529126.png",
+    "https://develop-center.233leyuan.com/online/developer/game/details/b4d52c4500d249dfb055c9d3a63be5d1_995774891.png",
+    "https://develop-center.233leyuan.com/online/developer/game/details/b9962426a674411aba8260d74871fd2c_995774892.png",
+    "https://develop-center.233leyuan.com/online/developer/game/details/61c9527964324ec58b24847e60b75131_995774893.png"
+  ],
+  "cover2": "https://partymaker-project-res.ark.online/project/21be1ed9-6a95-49b0-8627-23d15f095779/d317ceab-c7b3-4a5f-86da-1882908fce50/f8f7138b1263a11acc96864c17c88cb4.webp",
+  "description": "《城堡争锋》是一款横屏单路城堡战争策略游戏。选择人类、兽人或亡灵阵营，拖动卡牌在战场上建造农场、兵营、箭塔与祭坛，持续产出金币并自动派兵推进，用骑士、萨满、食尸鬼等兵种配合英雄技能摧毁敌方城堡。包含主线战役、英雄成长、天赋与补给商店，单局数分钟，离线也能随时开一局。",
+  "updateDescription": "多渠道适配与启动稳定性优化，对局玩法与数值保持不变。",
+  "brief": "拖动卡牌建造城堡与兵营，率领人类、兽人或亡灵横推摧毁敌方城堡。"
+}

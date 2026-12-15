@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "currency": {
+    "id": "warMerit",
+    "name": "战功",
+    "icon": "🏅"
+  },
+  "rewards": {
+    "normal": {
+      "victory": 60,
+      "defeat": 15,
+      "perKill": 1,
+      "perMinute": 2,
+      "firstClear": 0
+    },
+    "campaign": {
+      "victory": 90,
+      "defeat": 20,
+      "perKill": 1.5,
+      "perMinute": 2,
+      "firstClear": 120
+    }
+  },
+  "skillUpgrade": {
+    "maxLevel": 3,
+    "costBase": 150,
+    "costStep": 90
+  },
+  "talents": [
+    {
+      "id": "income",
+      "name": "黄金敕令",
+      "icon": "💰",
+      "desc": "局内金币收入 +5%",
+      "maxLevel": 5,
+      "costBase": 60,
+      "costStep": 40,
+      "effect": { "incomeMul": 0.05 }
+    },
+    {
+      "id": "builder",
+      "name": "熟练工匠",
+      "icon": "🔨",
+      "desc": "建筑建造时间 -5%",
+      "maxLevel": 5,
+      "costBase": 60,
+      "costStep": 40,
+      "effect": { "buildSpeed": 0.05 }
+    },
+    {
+      "id": "wall",
+      "name": "城墙加固",
+      "icon": "🧱",
+      "desc": "我方城堡生命 +7%",
+      "maxLevel": 5,
+      "costBase": 70,
+      "costStep": 45,
+      "effect": { "baseHp": 0.07 }
+    },
+    {
+      "id": "army",
+      "name": "全民皆兵",
+      "icon": "⚔️",
+      "desc": "我方单位生命 +5%、伤害 +4%",
+      "maxLevel": 5,
+      "costBase": 75,
+      "costStep": 45,
+      "effect": { "unitHp": 0.05, "unitDmg": 0.04 }
+    },
+    {
+      "id": "hero",
+      "name": "英雄训练",
+      "icon": "🦸",
+      "desc": "英雄生命与伤害 +8%",
+      "maxLevel": 5,
+      "costBase": 80,
+      "costStep": 50,
+      "effect": { "heroHp": 0.08, "heroDmg": 0.08 }
+    },
+    {
+      "id": "bounty",
+      "name": "战功勋章",
+      "icon": "🏅",
+      "desc": "战功获取 +10%",
+      "maxLevel": 5,
+      "costBase": 90,
+      "costStep": 55,
+      "effect": { "currencyMul": 0.1 }
+    }
+  ],
+  "starRules": {
+    "timeBaseSec": 240,
+    "timePerLevelSec": 6,
+    "hpTwo": 0.5,
+    "hpThree": 0.75,
+    "meritPerStar": 15,
+    "milestones": [
+      { "stars": 15, "reward": 300 },
+      { "stars": 30, "reward": 500 },
+      { "stars": 45, "reward": 800 }
+    ]
+  },
+  "cardStarRules": {
+    "max": 3,
+    "hpStep": 0.08,
+    "buildStep": 0.03,
+    "hpCapPerCard": 0.16,
+    "cost1": 300,
+    "cost2": 600
+  },
+  "dailyTasks": [
+    { "id": "battle3", "name": "完成 3 局对战", "icon": "⚔️", "event": "battle_finished", "goal": 3, "reward": 80 },
+    { "id": "campaignWin", "name": "主线胜利 1 次", "icon": "🏰", "event": "campaign_win", "goal": 1, "reward": 60 },
+    { "id": "skill5", "name": "释放英雄技能 5 次", "icon": "✨", "event": "skill_used", "goal": 5, "reward": 50 }
+  ],
+  "weeklyTask": {
+    "id": "battle10",
+    "name": "本周完成 10 局对战",
+    "icon": "🗓️",
+    "event": "battle_finished",
+    "goal": 10,
+    "reward": 400
+  },
+  "achievements": [
+    { "id": "first_win", "name": "首战告捷", "icon": "🏆", "desc": "赢得第一场战斗", "stat": "wins", "goal": 1, "reward": 100 },
+    { "id": "wins10", "name": "百炼成钢", "icon": "⚔️", "desc": "累计胜利 10 场", "stat": "wins", "goal": 10, "reward": 150 },
+    { "id": "wins50", "name": "常胜将军", "icon": "🛡️", "desc": "累计胜利 50 场", "stat": "wins", "goal": 50, "reward": 300 },
+    { "id": "wins100", "name": "战争之王", "icon": "👑", "desc": "累计胜利 100 场", "stat": "wins", "goal": 100, "reward": 500 },
+    { "id": "kills100", "name": "百人斩", "icon": "💥", "desc": "单局击杀 100 个单位", "stat": "bestKills", "goal": 100, "reward": 200 },
+    { "id": "noLoss", "name": "毫发无伤", "icon": "🧱", "desc": "单局不损失建筑取胜", "stat": "noLossWins", "goal": 1, "reward": 200 },
+    { "id": "heroLess", "name": "不靠英雄", "icon": "🚶", "desc": "全程不接管英雄赢下一局", "stat": "noHeroWins", "goal": 1, "reward": 150 },
+    { "id": "clutch", "name": "绝地反击", "icon": "🔥", "desc": "城堡剩余生命低于 20% 时取胜", "stat": "clutchWins", "goal": 1, "reward": 250 },
+    { "id": "fastWin", "name": "速攻专家", "icon": "⏱️", "desc": "3 分钟内赢下一局", "stat": "fastWins", "goal": 1, "reward": 200 },
+    { "id": "star5", "name": "初露锋芒", "icon": "⭐", "desc": "累计获得 5 颗星", "stat": "stars", "goal": 5, "reward": 150 },
+    { "id": "star15", "name": "三星将领", "icon": "🌟", "desc": "累计获得 15 颗星", "stat": "stars", "goal": 15, "reward": 250 },
+    { "id": "star45", "name": "完美统帅", "icon": "✨", "desc": "主线 15 关全部三星", "stat": "stars", "goal": 45, "reward": 500 },
+    { "id": "level15", "name": "终焉征服者", "icon": "🏰", "desc": "通关主线第 15 关", "stat": "campaignBest", "goal": 15, "reward": 400 },
+    { "id": "endless20", "name": "无尽探索者", "icon": "♾️", "desc": "无尽模式到达第 20 关", "stat": "endlessBest", "goal": 20, "reward": 300 },
+    { "id": "talentMax", "name": "天赋初成", "icon": "📘", "desc": "任意天赋升到满级", "stat": "talentMaxed", "goal": 1, "reward": 150 },
+    { "id": "cards3", "name": "兵种收藏家", "icon": "🃏", "desc": "解锁 3 张兵种卡", "stat": "cards", "goal": 3, "reward": 150 },
+    { "id": "hero10", "name": "满级英雄", "icon": "🦸", "desc": "局内把英雄练到 10 级", "stat": "heroLevelMax", "goal": 10, "reward": 200 },
+    { "id": "ad20", "name": "补给常客", "icon": "📺", "desc": "累计观看 20 次激励广告", "stat": "adsWatched", "goal": 20, "reward": 200 },
+    { "id": "play30", "name": "身经百战", "icon": "🎖️", "desc": "累计完成 30 局对战", "stat": "battles", "goal": 30, "reward": 200 },
+    { "id": "race3", "name": "三族通吃", "icon": "🌍", "desc": "三个种族各赢一局", "stat": "raceWins", "goal": 3, "reward": 250 }
+  ]
+}

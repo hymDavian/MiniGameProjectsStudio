@@ -1,0 +1,28 @@
+[
+  {
+    "id": "buy_potion",
+    "item": "potion",
+    "cost": 25
+  },
+  {
+    "id": "buy_haste",
+    "item": "haste_potion",
+    "cost": 30
+  },
+  {
+    "id": "buy_ward",
+    "item": "ward_potion",
+    "cost": 30
+  },
+  {
+    "id": "buy_leather",
+    "item": "leather",
+    "cost": 45,
+    "equip": true
+  },
+  {
+    "id": "buy_book",
+    "item": "str_book",
+    "cost": 60
+  }
+]

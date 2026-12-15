@@ -1,0 +1,130 @@
+# ============================================================
+# 小游戏总集 · Git 忽略规则（根目录兜底；子游戏自有 .gitignore 仍生效）
+# 原则：源码 / 配置 / 文档 / 可复用素材入库；依赖、构建产物、本地缓存、
+#       渠道凭证与个人隐私材料不入库；*.example 模板保留。
+# ============================================================
+
+# ---------- 依赖 ----------
+**/node_modules/
+**/bower_components/
+**/pnpm-store/
+
+# ---------- 构建 / 打包产物 ----------
+**/dist/
+**/exports/
+**/h5/
+**/dist-zip/
+**/public-compact/
+# 游戏与渠道构建输出（不影响 shared/distribution/build 源码目录）
+/minigames/*/build/
+**/channels/**/build/
+# 可再生成的分发包 / 历史发布压缩包
+**/exports/*.zip
+/tools/*.zip
+
+# ---------- 运行态 / 临时缓存 ----------
+**/.pipeline/
+**/.pipeline-selftest/
+**/.tmp/
+**/.cache/
+**/.maker-preview/
+**/.maker-mcp/
+**/.cli/
+**/__pycache__/
+*.pyc
+*.pyo
+*.crswap
+*.swp
+
+# ---------- 日志 ----------
+/logs/
+**/logs/
+*.log
+**/debug-context.json
+**/debug-logs.json
+
+# ---------- 本地运行状态 / 锁 ----------
+**/platform-sdk.mutex.json
+**/.level_preview_recent.json
+
+# ---------- 渠道上传临时态 ----------
+**/.material-library/
+**/.upload-payload.json
+**/.trash.json
+**/.list.json.dedupe-*.json
+
+# ---------- 平台凭证（真实文件忽略，*.example 模板保留） ----------
+**/credentials.json
+**/activity.json
+**/publish.env
+**/.env
+**/.env.*
+!**/.env.example
+**/token
+**/refresh-token
+
+# ---------- 目录联接（由 tools/pipeline.mjs link / distribution.mjs link 重建，不入库） ----------
+**/vendor/platform
+**/scripts/vendor
+# 渠道工作区指向主游戏 public / src 的 Junction（仅渠道根部，不影响 skills 模板内同名目录）
+**/channels/*/public
+**/channels/*/src
+**/channels/*/game/public
+**/channels/*/game/src
+# 渠道视频抽帧中间产物
+**/channels/*/video-frames/
+
+# ---------- 备份 / 临时副本 ----------
+*.bak
+*.bak-*
+*.bak-bone
+*.orig
+*.backup
+*~
+# 233 编辑器缩略图预览缓存
+*.233pmpreview
+
+# ---------- 模型导入中间素材（fbx/glb 源件，运行时未引用，不入库） ----------
+/minigames/huijinwangzuo/assets/import/
+
+# ---------- 编辑器 / AI 助手本地状态 ----------
+# 根目录的 .cursor/rules 项目规则与 *.code-workspace 工作区文件保留
+**/.vscode/
+**/.idea/
+**/.claude/
+**/.codex/
+**/.gemini/
+**/.workbuddy/
+**/.agents/
+**/.opencode/
+**/.emmylua/
+**/.installer/
+**/.maker/
+**/.cursor/
+!/.cursor/
+# 233 代理本地安装态（项目绑定的 skill.md / game.json / VERSION 保留）
+**/.233-agent/233/
+**/.233-agent/233-preview.html
+**/.233-agent/AGENT_INSTALL.md
+**/.233-agent/last-*.json
+**/.233-agent/token
+**/.233-agent/refresh-token
+
+# ---------- 系统垃圾 ----------
+.DS_Store
+**/.DS_Store
+Thumbs.db
+**/Thumbs.db
+desktop.ini
+**/desktop.ini
+
+# ---------- 软著个人隐私材料（身份证 / 签名 / 手抄承诺 / 申请表签章页），仅本地留存 ----------
+# 公共签章素材目录
+**/copyright/assets/
+**/copyright/signature-assets/
+**/copyright/_ink_layer.png
+**/copyright/_out_p*.png
+**/copyright/身份证*.pdf
+**/copyright/申请表*.pdf
+**/copyright/签章页*.pdf
+**/copyright/*申请表及身份证*.pdf

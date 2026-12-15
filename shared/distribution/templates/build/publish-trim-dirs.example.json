@@ -1,0 +1,4 @@
+{
+  "note": "构建后从 dist/h5 删除的目录（相对输出根）。可从 shared/distribution/build/presets/shiyuanhuilang-trim-dirs.json 复制 dirs 并按游戏裁剪。",
+  "dirs": []
+}

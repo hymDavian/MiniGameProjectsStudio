@@ -1,0 +1,596 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1210;color:#f3ebe0;font:600 14px/1.35 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#game{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:crosshair;z-index:0}
+
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2}
+#topbar{position:absolute;top:max(8px,env(safe-area-inset-top));left:10px;right:auto;display:flex;gap:8px;align-items:flex-start;max-width:min(280px,calc(100vw - 200px))}
+#minimap-btn{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));padding:0;margin:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;z-index:3;border-radius:12px;line-height:0}
+#minimap-btn:focus-visible{outline:2px solid #f0c36a;outline-offset:2px}
+#minimap-btn:hover #minimap,#minimap-btn:active #minimap{border-color:#f0c36acc;box-shadow:0 10px 22px #000a,0 0 0 1px #f0c36a44}
+#minimap{display:block;width:168px;height:126px;border-radius:12px;border:1px solid #d4b48366;background:#0a100cf2;box-shadow:0 10px 22px #0008;pointer-events:none}
+#map-panel{width:min(96vw,720px);padding:14px 14px 16px;text-align:left;max-height:min(92vh,860px)}
+#map-panel .inv-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#map-panel .inv-head h2{flex:1;margin:0;font:900 22px/1.1 Georgia,"Songti SC",serif;color:#f0c36a}
+#map-panel-hint{font:700 11px/1 "Segoe UI","PingFang SC",sans-serif;color:#cbb996;white-space:nowrap}
+#map-panel-close{min-width:72px;min-height:36px;margin:0;border:0;border-radius:999px;background:linear-gradient(180deg,#e7c27a,#b8893d);color:#1a1408;font:800 13px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+#map-large{display:block;width:100%;height:auto;max-height:min(72vh,560px);border-radius:14px;border:1px solid #d4b48355;background:#040608;box-shadow:inset 0 0 40px #0008}
+#top-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding-top:2px}
+#res{pointer-events:none;font-variant-numeric:tabular-nums;font-size:11px;padding:4px 8px;border-radius:999px;background:#121a14d8;border:1px solid #d4b48333;color:#e7dfd2;white-space:nowrap}
+#btn-help{pointer-events:auto;height:28px;padding:0 10px;border-radius:999px;border:1px solid #f0c36a88;background:#1a2418f2;color:#f0c36a;font:800 12px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+#center-dock{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;align-self:end;max-width:min(420px,72vw)}
+#log{pointer-events:none;width:100%;max-width:min(400px,70vw);max-height:48px;overflow:hidden;padding:5px 12px;border-radius:10px;border:1px solid #d4b48344;background:#0e1612e8;box-shadow:0 4px 14px #0007;font-size:11px;color:#e7dfd2;text-align:center;text-shadow:0 1px 3px #000a;line-height:1.3}
+#log:empty{display:none}
+#dock-stack{display:inline-flex;flex-direction:column;align-items:stretch;gap:4px;pointer-events:none;max-width:100%}
+#hero-xp{position:relative;pointer-events:none;align-self:stretch;height:16px;border-radius:999px;border:1px solid #d4b48355;background:#0a100cee;overflow:hidden;box-shadow:0 2px 8px #0006}
+#hero-xp>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#3d6a9a,#7ec8ff 55%,#d7ecff);border-radius:inherit;transition:width .18s ease-out}
+#hero-xp-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 10px/1 "Segoe UI","PingFang SC",sans-serif;color:#eef6ff;text-shadow:0 1px 2px #000c;letter-spacing:.02em;pointer-events:none}
+#quest-rail{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 138px);z-index:2;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:min(168px,28vw);pointer-events:none}
+#quest{position:relative;pointer-events:auto;cursor:pointer;width:100%;padding:8px 10px;border:1px solid #d4b48355;background:#121a14ee;border-radius:12px;font-size:12px;box-shadow:0 10px 24px #0007;line-height:1.3}
+#side-quest{position:relative;pointer-events:auto;cursor:pointer;width:100%;padding:8px 10px;border:1px solid #64d2dc66;background:#0e1a1cee;border-radius:12px;font-size:12px;box-shadow:0 10px 24px #0007;line-height:1.3}
+#side-quest[hidden]{display:none}
+#side-quest b{display:block;color:#7ee7f0;font-family:Georgia,"Songti SC",serif;font-size:12px;margin:0 0 4px}
+#side-quest .goal{display:block;color:#e8f6f7;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side-quest .track{margin-top:4px;color:#a8eef5;font-size:11px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+#side-quest .side-row + .side-row{margin-top:6px;padding-top:6px;border-top:1px solid #64d2dc33}
+#world-prompt{position:fixed;z-index:3;pointer-events:auto;left:0;top:0;transform:translate(-50%,-120%);min-width:52px;height:52px;padding:4px 8px;border-radius:14px;border:2px solid #f0c36a;background:radial-gradient(circle at 35% 30%,#3e5344,#18241c);color:#f3ebe0;font:800 12px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer;box-shadow:0 6px 18px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#world-prompt[hidden]{display:none}
+#world-prompt b{font-size:15px;color:#f0c36a}
+#world-prompt small{font-size:10px;font-weight:700;color:#e7dfd2}
+#world-prompt:active{transform:translate(-50%,-120%) scale(.94)}
+#quest b{display:block;color:#f0c36a;font-family:Georgia,"Songti SC",serif;font-size:12px;margin:0 0 4px}
+#quest .goal{display:block;color:#f3ebe0;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#quest .track{margin-top:4px;color:#ffe082;font-size:11px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
+#left-panel{position:absolute;left:10px;top:calc(max(8px,env(safe-area-inset-top)) + 56px);width:148px;display:flex;flex-direction:column;align-items:stretch;gap:6px;pointer-events:none;max-height:calc(100vh - 200px);overflow:auto;scrollbar-width:none;-ms-overflow-style:none}
+#left-panel::-webkit-scrollbar{display:none;width:0;height:0}
+#consumables{pointer-events:none;display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.consume-btn{pointer-events:auto;width:100%;min-height:46px;margin:0;padding:4px 8px;border-radius:10px;border:1px solid #d4b48355;background:#142018ee;color:#f3ebe0;cursor:pointer;text-align:left;font:700 11px/1.2 "Segoe UI","PingFang SC",sans-serif;display:flex;flex-direction:row;align-items:center;gap:7px;box-shadow:0 4px 10px #0005}
+.consume-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.consume-btn .ico img{width:24px;height:24px}
+.consume-btn b{font-size:12px;color:#f0c36a;font-weight:800}
+.consume-btn small{font-size:10px;color:#cbb996;font-weight:700}
+.consume-btn:active{background:#f0c36a33}
+.consume-btn.infinite{border-color:#7ec8a088}
+#gear{display:none!important}
+
+#controls{position:fixed;left:0;right:0;bottom:0;z-index:8;pointer-events:none;padding:0 max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr auto 1fr;align-items:end;column-gap:8px}
+#left-dock{display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none;justify-self:start}
+#party{pointer-events:none;display:flex;flex-direction:column;gap:6px;background:transparent;border:0;box-shadow:none;padding:0}
+.party-card{pointer-events:auto;position:relative;display:flex;flex-direction:row;align-items:stretch;gap:4px}
+.party-card.down{opacity:.55}
+.portrait{pointer-events:auto;flex:1;min-width:0;min-height:0;padding:4px;border-radius:10px;border:1px solid #d4b48344;background:#142018e8;cursor:pointer;font-size:11px;text-align:left;color:inherit;display:flex;flex-direction:row;align-items:center;gap:6px}
+.portrait.active,.party-card.active .portrait{border-color:#f0c36a;box-shadow:0 0 0 1px #f0c36a88}
+.portrait.down{opacity:.55}
+.portrait-body{flex:1;min-width:0}
+.portrait .row{display:flex;justify-content:space-between;gap:4px;align-items:center}
+.portrait .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.portrait em{font-style:normal;font-size:10px;color:#cbb996;padding:1px 5px;border-radius:999px;background:transparent;flex:none}
+.portrait.active em{color:#1a1408;background:#f0c36a}
+.portrait .bar{height:4px;background:#0008;border-radius:99px;overflow:hidden;margin-top:3px}
+.portrait .bar>i{display:block;height:100%;background:linear-gradient(90deg,#3d8f5a,#8dffb0)}
+.portrait .bar.mp>i{background:linear-gradient(90deg,#2a5ea8,#7ec8ff)}
+.avatar{position:relative;flex:none;width:34px;height:34px;border-radius:9px;border:1px solid #ffffff33;overflow:hidden;box-shadow:inset 0 0 0 1px #0004;background:
+  radial-gradient(circle at 28% 26%,#ffffff55 0 18%,transparent 42%),
+  repeating-linear-gradient(135deg,transparent 0 5px,#0002 5px 6px),
+  linear-gradient(160deg,var(--av0,#6aa),var(--av1,#345))}
+.avatar::before{content:"";position:absolute;inset:0;opacity:.9;pointer-events:none}
+.avatar[data-role="str"]::before{background:
+  linear-gradient(180deg,transparent 58%,#0005 58%),
+  radial-gradient(circle at 50% 42%,#fff6 0 10%,transparent 11%),
+  conic-gradient(from 210deg at 50% 55%,#fff3 0 40deg,transparent 40deg 360deg)}
+.avatar[data-role="agi"]::before{background:
+  repeating-linear-gradient(115deg,#fff3 0 2px,transparent 2px 7px),
+  radial-gradient(circle at 70% 30%,#fff5 0 12%,transparent 13%)}
+.avatar[data-role="int"]::before{background:
+  radial-gradient(circle at 50% 48%,transparent 0 28%,#fff2 29% 32%,transparent 33%),
+  linear-gradient(45deg,transparent 42%,#fff4 42% 58%,transparent 58%),
+  linear-gradient(-45deg,transparent 42%,#fff3 42% 58%,transparent 58%)}
+.avatar>b{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font:900 11px/1 "Segoe UI","PingFang SC",sans-serif;color:#fff;text-shadow:0 1px 2px #000a;letter-spacing:.02em}
+.avatar.lg{width:64px;height:64px;border-radius:14px;margin:0 auto}
+.avatar.lg>b{font-size:18px;bottom:6px}
+.party-plus{pointer-events:auto;position:absolute;top:-4px;right:-4px;z-index:2;width:20px;height:20px;margin:0;padding:0;border:0;border-radius:50%;background:#e7c27a;color:#1a1408;font:900 14px/20px "Segoe UI",sans-serif;text-align:center;cursor:pointer;box-shadow:0 1px 5px #000a}
+.party-plus[hidden]{display:none}
+.party-plus:active{transform:scale(.92)}
+.stance-col{display:flex;flex-direction:column;justify-content:stretch;gap:3px;flex:none;width:38px}
+.stance-btn{pointer-events:auto;margin:0;flex:1;padding:0 2px;border-radius:8px;border:1px solid #d4b48344;background:#101810ee;color:#cbb996;font:700 10px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer;min-height:22px}
+.stance-btn.on{border-color:#7ec8ff88;color:#d7ecff;background:#1a2838ee}
+.stance-btn:active{transform:scale(.96)}
+#stick-zone{pointer-events:auto;width:118px;height:118px}
+#stick-base{width:112px;height:112px;border-radius:50%;border:2px solid #d4b48355;background:radial-gradient(circle at 40% 35%,#243028cc,#101610e8);position:relative;touch-action:none;box-shadow:inset 0 0 18px #0006}
+#stick-knob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d7a2,#9a6d2e);box-shadow:0 4px 10px #0008;pointer-events:none}
+
+#right-deck{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:8px;pointer-events:none;justify-self:end;overflow:visible;padding:10px 6px 4px 10px}
+#util{pointer-events:auto;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;gap:6px;padding:4px 8px;border-radius:999px;background:#0e1612cc;border:1px solid #d4b48333}
+.act{pointer-events:auto;border:1px solid #d4b48355;background:#1a2820ee;color:#f3ebe0;font:800 13px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer;box-shadow:0 4px 12px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+.act:active{transform:scale(.94)}
+.act.util{width:38px;height:38px;min-width:38px;min-height:38px;border-radius:50%;flex:none}
+.act.util small{font-size:7px;font-weight:700;color:#cbb996;line-height:1}
+#btn-leave.leave-farm{border-color:#d4b48388;box-shadow:0 0 0 1px #d4b48333 inset}
+#btn-leave:not([hidden]){display:inline-flex}
+#combat{position:relative;width:248px;height:220px;pointer-events:none;flex:none;overflow:visible}
+#btn-atk{pointer-events:auto;position:absolute;right:8px;bottom:6px;width:80px;height:80px;border-radius:50%;border:2px solid #e08a6a;background:radial-gradient(circle at 35% 30%,#c45a48,#6a241c);font-size:20px;z-index:3;touch-action:manipulation;cursor:pointer}
+#btn-atk b{font-size:20px}
+.sk{pointer-events:auto;position:absolute;width:54px;height:54px;margin:0;border-radius:50%;border:1px solid #d4b48366;background:radial-gradient(circle at 35% 30%,#3e5344,#18241c);color:#f3ebe0;font:800 11px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer;box-shadow:0 4px 12px #0007;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px;overflow:visible;z-index:1;touch-action:none}
+.sk > b,.sk > small,.sk > em{position:relative;z-index:3}
+.sk b{font-size:12px;color:#f0c36a;line-height:1}
+.sk small{font-size:10px;font-weight:700;line-height:1.1;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk em{font-style:normal;font-size:8px;font-weight:600;color:#cbb996;line-height:1;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk .cd-ring{position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;background:conic-gradient(from -90deg,rgba(4,8,6,.78) 0deg,rgba(4,8,6,.78) var(--cd-deg,0deg),rgba(4,8,6,.18) var(--cd-deg,0deg),rgba(4,8,6,.18) 360deg);box-shadow:inset 0 0 0 1px #0004}
+.sk .cd-ring[hidden]{display:none}
+.sk.cooling em{color:#ffe082;font-variant-numeric:tabular-nums}
+/* 攻圆心≈(194,42)，半径102：Q180° F215° R250° T285° 组成左上四分之一圆弧 */
+#sk0{left:58px;bottom:18px}
+#sk1{left:76px;bottom:78px}
+#sk2{left:124px;bottom:116px}
+#sk3{left:178px;bottom:118px}
+.sk.ult{width:58px;height:58px;border-color:#e7c27a;background:radial-gradient(circle at 35% 30%,#6a5434,#2a2014)}
+.sk.locked{opacity:.7}
+.sk.dim:not(.cooling){filter:saturate(.55) brightness(.8)}
+/* 加点 + 放技能钮内侧左上，避免贴屏右边/按钮 overflow 裁切 */
+.sk .plus{position:absolute;top:-3px;left:-3px;right:auto;width:18px;height:18px;border-radius:50%;background:#e7c27a;color:#1a1408;font-style:normal;font-size:14px;line-height:18px;text-align:center;font-weight:900;box-shadow:0 1px 4px #000a;z-index:4;pointer-events:auto}
+.sk .plus[hidden]{display:none}
+.sk.aiming{box-shadow:0 0 0 3px #64b5f6aa,0 4px 12px #0007;border-color:#90caf9}
+.act:disabled{opacity:.4}
+#skill-aim-hint{position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;pointer-events:none;padding:8px 14px;border-radius:999px;background:#0e1612e8;border:1px solid #64b5f688;color:#e3f2fd;font:700 12px/1.2 "Segoe UI","PingFang SC",sans-serif;box-shadow:0 6px 18px #0008;white-space:nowrap}
+#skill-aim-hint[hidden]{display:none}
+#skill-aim-hint.cancel{border-color:#ef9a9a88;color:#ffcdd2;background:#1a1010e8}
+.floater{position:fixed;z-index:4;pointer-events:none;font:800 16px/1 "Segoe UI","PingFang SC",sans-serif;text-shadow:0 2px 4px #000;transform:translate(-50%,-100%)}
+#bubbles{position:fixed;inset:0;pointer-events:none;z-index:3}
+.speech-bubble{position:absolute;transform:translate(-50%,-120%);max-width:160px;padding:6px 10px;border-radius:12px;background:#f4efe6f2;color:#1a1408;font:700 12px/1.25 "Segoe UI","PingFang SC",sans-serif;box-shadow:0 6px 16px #0007;border:1px solid #d4b48388;text-align:center;white-space:pre-wrap}
+.speech-bubble::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:#f4efe6f2;border-right:1px solid #d4b48388;border-bottom:1px solid #d4b48388;transform:translateX(-50%) rotate(45deg)}
+#cutscene{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none;padding:0 12px max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+#cutscene[hidden]{display:none}
+#cutscene .cut-bar{pointer-events:auto;width:min(720px,96vw);padding:14px 16px 12px;border-radius:16px 16px 0 0;background:linear-gradient(180deg,#1a2418f5,#0e1410f8);border:1px solid #d4b48366;border-bottom:0;box-shadow:0 -12px 40px #0009}
+#cutscene .cut-name{font:800 13px/1 "Segoe UI","PingFang SC",sans-serif;color:#f0c36a;margin-bottom:6px}
+#cutscene .cut-line{margin:0 0 10px;font:600 15px/1.45 "Segoe UI","PingFang SC",sans-serif;color:#f3ebe0;min-height:2.9em}
+#cutscene .cut-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+#cutscene .cut-actions button{pointer-events:auto;min-width:72px;height:34px;padding:0 14px;border-radius:999px;border:1px solid #d4b48366;background:#243028;color:#f3ebe0;font:800 13px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+#cutscene #cut-auto[aria-pressed="true"]{border-color:#7ec8ff88;background:#1a2838;color:#d7ecff}
+#cutscene #cut-next{border-color:#f0c36a88;background:#f0c36a;color:#1a1408}
+/* 演出中彻底藏起操作区/日志，避免半透明叠在台词上 */
+body.cut-lock #controls,body.cut-lock #skill-aim-hint{opacity:0;visibility:hidden;pointer-events:none}
+body.cut-lock #left-panel,body.cut-lock #quest-rail,body.cut-lock #world-prompt{opacity:.35;pointer-events:none}
+body.cut-lock #world-prompt{display:none!important}
+
+#mute{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:5;width:40px;height:40px;border:1px solid #d4b48355;border-radius:50%;background:#142018f0;color:inherit;font-size:16px;cursor:pointer;display:none}
+/* keep top-right clear for WeChat/Douyin capsule: mute stays left via topbar flow */
+
+#card,#modal,#bag,#hero-panel,#journal,#map-panel,#help,#forge-panel,#shop-panel,#contract-panel,#race-hub-panel,#badge-wall{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;width:min(92vw,440px);padding:22px 18px;border-radius:18px;background:linear-gradient(165deg,#243026f5,#121a14f8);border:1px solid #d4b48366;text-align:center;box-shadow:0 24px 80px #000a;pointer-events:auto}
+#card[hidden],#modal[hidden],#bag[hidden],#hero-panel[hidden],#journal[hidden],#map-panel[hidden],#help[hidden],#coach[hidden],#forge-panel[hidden],#shop-panel[hidden],#contract-panel[hidden],#race-hub-panel[hidden],#badge-wall[hidden],#lobby[hidden]{display:none}
+
+/* —— 魔兽战役式主界面：左 3D 剪影 / 右章节列表 —— */
+body.lobby-mode #hud,body.lobby-mode #controls,body.lobby-mode #skill-aim-hint{visibility:hidden;pointer-events:none}
+body.lobby-mode #mute{display:none}
+#lobby{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;justify-content:flex-end;align-items:stretch}
+#lobby-grade{position:absolute;inset:0;background:linear-gradient(90deg,#0000 0%,#0000 52%,#0a100eaa 68%,#0a100ef5 100%);pointer-events:none}
+#lobby-panel{pointer-events:auto;position:relative;width:min(34vw,400px);min-width:260px;max-width:100%;margin:0;padding:max(28px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) 28px;display:flex;flex-direction:column;gap:14px;color:#e8e2d6;text-shadow:0 2px 8px #000a}
+#lobby-head .lobby-kicker{margin:0;font:700 12px/1 "Segoe UI","PingFang SC",sans-serif;color:#e7c27a;letter-spacing:.12em;text-transform:uppercase}
+#lobby-head h1{margin:6px 0 4px;font:900 34px/1.05 Georgia,"Songti SC","Noto Serif SC",serif;color:#f5ecd8}
+#lobby-sub{margin:0;font:600 13px/1.35 "Segoe UI","PingFang SC",sans-serif;color:#b9b09e}
+#lobby-chapters{display:flex;flex-direction:column;gap:6px;margin-top:6px;flex:1;min-height:0;overflow:auto;padding-right:4px}
+.lobby-ch{pointer-events:auto;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;padding:7px 6px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;border-radius:8px}
+.lobby-ch:hover{background:#ffffff08}
+.lobby-ch.active{background:#e7c27a14}
+.lobby-ch.locked{opacity:.42;cursor:not-allowed}
+.lobby-ch .ch-mark{width:34px;height:34px;border-radius:6px;border:1px solid #c9a45a88;background:radial-gradient(circle at 35% 30%,#3a3224,#14110c);display:flex;align-items:center;justify-content:center;font:900 15px/1 Georgia,serif;color:#f0c36a;box-shadow:0 0 12px #e7c27a22}
+.lobby-ch.active .ch-mark{border-color:#f0c36a;box-shadow:0 0 0 1px #f0c36a66,0 0 16px #e7c27a44;color:#ffe082}
+.lobby-ch .ch-meta{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lobby-ch .ch-camp{font:700 10px/1.2 "Segoe UI","PingFang SC",sans-serif;color:#e7c27a}
+.lobby-ch .ch-title{font:800 15px/1.2 "Segoe UI","PingFang SC",sans-serif;color:#f3ebe0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lobby-ch .ch-tag{font:600 10px/1.2 "Segoe UI","PingFang SC",sans-serif;color:#9a9386}
+#lobby-diff{display:flex;flex-direction:column;gap:6px;padding:2px 0 0}
+.lobby-diff-label{font:700 11px/1 "Segoe UI","PingFang SC",sans-serif;color:#e7c27a;letter-spacing:.08em}
+#lobby-diff-btns{display:flex;gap:6px;flex-wrap:wrap}
+.lobby-diff-btn{flex:1;min-width:72px;min-height:34px;padding:6px 8px;border-radius:8px;border:1px solid #c9a45a55;background:#14110ccc;color:#d7d0c3;font:700 12px/1.2 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+.lobby-diff-btn.active{border-color:#f0c36a;background:#e7c27a22;color:#ffe082;box-shadow:0 0 0 1px #f0c36a44}
+.lobby-diff-btn.locked{opacity:.4;cursor:not-allowed}
+.lobby-diff-btn small{display:block;font:600 10px/1.1 "Segoe UI","PingFang SC",sans-serif;opacity:.75;margin-top:2px}
+#lobby-blurb{min-height:0;max-height:3.6em;overflow:auto;font:600 13px/1.45 "Segoe UI","PingFang SC",sans-serif;color:#cbb996;padding:4px 2px 0}
+#lobby-foot{display:flex;flex-direction:column;gap:8px;margin-top:auto;flex-shrink:0}
+#lobby-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lobby-lab-btn{font-size:0.9em;border-style:solid}
+.lobby-lab-btn.active{border-color:#f0c36a;background:#2a2318;color:#ffe082;box-shadow:0 0 0 1px #f0c36a55}
+#lobby-play,#lobby-tools button{width:100%;min-height:40px;border-radius:10px;border:1px solid #c9a45a66;font:800 13px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer;letter-spacing:.04em}
+#lobby-play{min-height:46px;font-size:15px;background:linear-gradient(180deg,#6a5434,#3a2a14);color:#f5ecd8;box-shadow:0 8px 24px #0007}
+#lobby-play:active{transform:scale(.98)}
+#lobby-tools button{background:linear-gradient(180deg,#1e2a20,#121a14);color:#e7dfd2;box-shadow:inset 0 1px 0 #ffffff0d,0 2px 6px #0006}
+#lobby-tools button::before{content:"";display:none}
+#lobby-tools button:hover{border-color:#e0b25c;color:#ffe9b8}
+#lobby-tools button:active{transform:translateY(1px);background:#2a3a2c}
+#lobby-help{background:linear-gradient(180deg,#1a2418,#0e1410cc);color:#cbb996;border-style:solid}
+@media (max-width:720px){
+  #lobby-panel{width:min(88vw,340px);min-width:0;padding:18px 14px 18px 16px}
+  #lobby-head h1{font-size:26px}
+  #lobby-grade{background:linear-gradient(90deg,#0000 0%,#0000 28%,#0a100ecc 55%,#0a100ef8 100%)}
+}
+#bag h2,#hero-panel h2,#journal h2,#help h2,#forge-panel h2,#shop-panel h2,#contract-panel h2,#race-hub-panel h2,#badge-wall h2{margin:0;font:900 22px/1.1 Georgia,"Songti SC",serif;color:#f0c36a}
+#hero-panel{width:min(96vw,640px);padding:14px 14px 16px;text-align:left;max-height:min(88vh,720px);overflow:auto;scrollbar-width:none;-ms-overflow-style:none}
+#hero-panel::-webkit-scrollbar{display:none;width:0;height:0}
+#hero-panel .inv-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#hero-panel .inv-head h2{flex:1}
+#hero-panel-pts{font:700 12px/1 "Segoe UI","PingFang SC",sans-serif;color:#cbb996;white-space:nowrap}
+#hero-panel-close{min-width:72px;min-height:36px;margin:0;border:0;border-radius:999px;background:linear-gradient(180deg,#e7c27a,#b8893d);color:#1a1408;font:800 13px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+.hero-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.hero-tabs button{pointer-events:auto;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid #d4b48355;background:#142018;color:#cbb996;font:700 12px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+.hero-tabs button.on{border-color:#f0c36a88;color:#1a1408;background:#f0c36a}
+.hero-sheet{display:grid;grid-template-columns:minmax(168px,38%) 1fr;gap:14px;align-items:start}
+.hero-sheet-left{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.hero-sheet-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero-panel-name{margin-top:2px;font:800 16px/1.2 "Segoe UI","PingFang SC",sans-serif;color:#f3ebe0;text-align:center}
+.hero-panel-meta{margin-top:2px;font:600 11px/1.3 "Segoe UI","PingFang SC",sans-serif;color:#cbb996;text-align:center}
+.hero-sheet-left .avatar.lg{margin:0 auto}
+.hero-sec h3{margin:0 0 8px;font:800 12px/1 "Segoe UI","PingFang SC",sans-serif;color:#f0c36a;letter-spacing:.04em}
+.hero-vitals{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:12px;border:1px solid #d4b48344;background:#0e1612ee}
+.vital{display:flex;align-items:center;gap:6px}
+.vital-track{position:relative;flex:1;height:16px;border-radius:999px;background:#0008;overflow:hidden;border:1px solid #ffffff14}
+.vital-track>i{display:block;height:100%;width:0%;border-radius:inherit;transition:width .15s ease-out}
+.vital.hp .vital-track>i{background:linear-gradient(90deg,#2e7d4a,#8dffb0)}
+.vital.mp .vital-track>i{background:linear-gradient(90deg,#1e5aa8,#7ec8ff)}
+.vital.xp .vital-track>i{background:linear-gradient(90deg,#6a5434,#f0c36a)}
+.vital-track>em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 10px/1 "Segoe UI","PingFang SC",sans-serif;color:#fff;text-shadow:0 1px 2px #000c;pointer-events:none;font-variant-numeric:tabular-nums}
+.stat-ico{width:22px;height:22px;margin:0;padding:0;border:1px solid #d4b48355;border-radius:7px;background:#1a2418;cursor:pointer;flex:none;display:grid;place-items:center;position:relative;overflow:hidden}
+.stat-ico:active{transform:scale(.94)}
+.stat-ico i{display:block;width:14px;height:14px;position:relative}
+/* 程序化小图标 */
+.ico-hp{background:radial-gradient(circle at 50% 40%,#ff8a80 0 42%,transparent 43%),linear-gradient(180deg,#e53935,#b71c1c);border-radius:50% 50% 45% 45%;clip-path:path('M7 13 C3 9 1 6 3.5 3.8 C5.2 2.4 7 3.6 7 5.2 C7 3.6 8.8 2.4 10.5 3.8 C13 6 11 9 7 13 Z');background:#e53935}
+.ico-hp{background:#e53935;border-radius:50% 50% 48% 48% / 42% 42% 58% 58%;transform:rotate(-45deg);width:11px;height:11px;box-shadow:inset -2px -2px 0 #ff8a8088}
+.ico-mp{background:radial-gradient(circle at 40% 30%,#b3e5fc,#0288d1 55%,#01579b);border-radius:50% 50% 50% 0;transform:rotate(-40deg);width:11px;height:11px}
+.ico-xp{background:conic-gradient(from 20deg,#f0c36a,#fff8e1,#b8893d,#f0c36a);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);width:13px;height:13px}
+.ico-str{background:linear-gradient(145deg,#ffcc80,#bf360c);clip-path:polygon(20% 10%,80% 10%,90% 90%,10% 90%);width:12px;height:12px;box-shadow:inset 0 0 0 1px #fff3}
+.ico-agi{background:linear-gradient(115deg,transparent 35%,#4fc3f7 35% 45%,transparent 45% 55%,#81d4fa 55% 65%,transparent 65%),linear-gradient(180deg,#0277bd,#4fc3f7);border-radius:2px;width:12px;height:12px}
+.ico-int{background:radial-gradient(circle at 50% 50%,#e1bee7 0 22%,transparent 23%),linear-gradient(45deg,#6a1b9a,#ce93d8);width:12px;height:12px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.ico-atk{background:linear-gradient(135deg,#eceff1 0 28%,#90a4ae 28% 38%,#ff8a65 38% 100%);clip-path:polygon(12% 88%,22% 55%,78% 8%,92% 18%,42% 72%,18% 95%);width:13px;height:13px}
+.ico-def{background:linear-gradient(180deg,#90caf9,#1565c0);clip-path:polygon(50% 4%,90% 18%,90% 52%,50% 96%,10% 52%,10% 18%);width:12px;height:13px}
+.ico-asp{background:conic-gradient(#ffe082 0 25%,#ff8f00 25% 50%,#ffe082 50% 75%,#ff8f00 75%);border-radius:50%;width:12px;height:12px;box-shadow:inset 0 0 0 2px #1a1408}
+.ico-spd{background:linear-gradient(90deg,#80cbc4,#00897b);clip-path:polygon(0 40%,55% 40%,45% 0,100% 50%,45% 100%,55% 60%,0 60%);width:13px;height:12px}
+.ico-mdef{background:radial-gradient(circle at 50% 45%,#b39ddb 0 30%,#5e35b1 31% 70%,#311b92);border-radius:50%;width:12px;height:12px}
+.ico-armor{background:linear-gradient(180deg,#cfd8dc,#546e7a);clip-path:polygon(15% 20%,85% 20%,92% 45%,50% 95%,8% 45%);width:12px;height:13px}
+.ico-sk{font:900 9px/14px "Segoe UI",sans-serif;color:#f0c36a;text-align:center;width:14px;height:14px}
+.stat-cards{display:flex;flex-direction:column;gap:6px}
+.stat-card{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:8px;padding:7px 8px;border-radius:11px;border:1px solid #d4b48344;background:#101810ee}
+.stat-card .nm{font:800 12px/1.1 "Segoe UI","PingFang SC",sans-serif;color:#e7dfd2}
+.stat-card .val{font:800 15px/1 "Segoe UI","PingFang SC",sans-serif;color:#f0c36a;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stat-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 7px;border-radius:11px;border:1px solid #d4b48344;background:#101810ee;min-width:0;cursor:default}
+.stat-tile .nm{font:700 11px/1 "Segoe UI","PingFang SC",sans-serif;color:#cbb996}
+.stat-tile .val{font:800 14px/1 "Segoe UI","PingFang SC",sans-serif;color:#f3ebe0;font-variant-numeric:tabular-nums}
+.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.skill-tile{position:relative;display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center;padding:8px;border-radius:12px;border:1px solid #d4b48344;background:#101810ee;min-width:0}
+.skill-tile.ult{border-color:#e7c27a88;background:linear-gradient(160deg,#2a2418ee,#101810ee)}
+.skill-tile .sk-ico{width:36px;height:36px;border-radius:10px;border:1px solid #d4b48366;background:radial-gradient(circle at 35% 30%,#3e5344,#18241c);display:grid;place-items:center;cursor:pointer;flex:none}
+.skill-tile.ult .sk-ico{background:radial-gradient(circle at 35% 30%,#6a5434,#2a2014);border-color:#e7c27a}
+.skill-tile .sk-body{min-width:0}
+.skill-tile .sk-name{font:800 12px/1.15 "Segoe UI","PingFang SC",sans-serif;color:#f3ebe0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skill-tile .sk-lv{margin-top:3px;font:700 10px/1 "Segoe UI","PingFang SC",sans-serif;color:#cbb996}
+.plus-btn{width:26px;height:26px;margin:0;padding:0;border:0;border-radius:50%;background:#e7c27a;color:#1a1408;font:900 15px/26px "Segoe UI",sans-serif;cursor:pointer;flex:none}
+.plus-btn:disabled{opacity:.35;cursor:default;background:#5a5346;color:#cbb996}
+.hero-tipboard{position:fixed;z-index:30;max-width:min(240px,70vw);padding:10px 12px;border-radius:10px;background:#1a160ef5;border:1px solid #c9a45a88;box-shadow:0 10px 28px #000a;color:#f5ecd8;pointer-events:none;text-align:left}
+.hero-tipboard[hidden]{display:none}
+.hero-tipboard b{display:block;font:800 12px/1.2 "Segoe UI","PingFang SC",sans-serif;color:#f0c36a;margin:0 0 6px}
+.hero-tipboard p{margin:0;font:600 11px/1.45 "Segoe UI","PingFang SC",sans-serif;color:#e7dfd2;white-space:pre-wrap}
+@media (max-width:560px){
+  .hero-sheet{grid-template-columns:1fr}
+  .hero-sheet-left{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  .hero-sheet-left .avatar.lg{width:56px;height:56px;margin:0}
+  .hero-panel-name,.hero-panel-meta{text-align:left;flex:1}
+  .hero-vitals{flex:1 1 100%}
+  .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .skill-grid{grid-template-columns:1fr}
+}
+#contract-panel,#race-hub-panel{width:min(94vw,520px);padding:16px;text-align:left}
+.race-hub-body{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto}
+.race-hub-sec{padding:10px;border-radius:10px;background:#0005;border:1px solid #c9a45a44}
+.race-hub-sec h3{margin:0 0 8px;font:800 13px/1.2 "Segoe UI","PingFang SC",sans-serif;color:#ffe082}
+.race-hub-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.race-hub-row span{flex:1;color:#cbb996;font:600 12px/1.35 "Segoe UI","PingFang SC",sans-serif;text-align:left}
+.race-hub-row button{flex-shrink:0;min-height:34px;padding:0 12px;border:0;border-radius:8px;background:linear-gradient(180deg,#6a5434,#3a2a14);color:#f5ecd8;font:800 12px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+.contract-active{min-height:1.2em;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#f0c36a14;border:1px solid #f0c36a44;color:#f3ebe0;font:600 13px/1.4 "Segoe UI","PingFang SC",sans-serif}
+.contract-offers{display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow:auto;margin-bottom:10px}
+.contract-offer{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:10px;background:#0005;border:1px solid #c9a45a44}
+.contract-offer b{color:#ffe082;font:800 14px/1.2 "Segoe UI","PingFang SC",sans-serif}
+.contract-offer span{color:#cbb996;font:600 12px/1.35 "Segoe UI","PingFang SC",sans-serif}
+.contract-offer button{align-self:flex-start;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:linear-gradient(180deg,#6a5434,#3a2a14);color:#f5ecd8;font:800 13px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+.contract-foot{display:flex;flex-wrap:wrap;gap:8px}
+.contract-foot button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #d4b48366;background:#142018cc;color:#d7d0c3;font:700 13px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+#journal-list li.contract{border-left:3px solid #88c0a8}
+#journal-list li.challenge{border-left:3px solid #ffab91}
+#journal-list li.side{border-left:3px solid #64d2dc}
+#journal-list .sec{display:block;font:700 10px/1 "Segoe UI","PingFang SC",sans-serif;color:#88c0a8;letter-spacing:.06em;margin-bottom:2px}
+#journal-list .sec.challenge{color:#ffab91}
+#journal-list .sec.side{color:#64d2dc}
+#journal-list li.journal-sep{opacity:.7;justify-content:center;background:transparent;border:0}
+#journal-list li.journal-log{opacity:.8;font-size:12px}
+#badge-wall{width:min(96vw,640px);padding:14px 14px 16px;text-align:left;max-height:86vh;overflow:auto}
+.badge-equipped{min-height:1.4em;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#f0c36a12;border:1px solid #c9a45a55;color:#f3ebe0;font:600 13px/1.4 "Segoe UI","PingFang SC",sans-serif}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.badge-cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:10px;border:1px solid #c9a45a44;background:linear-gradient(165deg,#2a2218ee,#12100ccc);cursor:pointer;color:#d7d0c3;min-height:108px}
+.badge-cell:hover{border-color:#f0c36a88}
+.badge-cell.unlocked .badge-glyph{filter:none;opacity:1}
+.badge-cell.locked .badge-glyph{filter:grayscale(1) brightness(.45);opacity:.55}
+.badge-cell.equipped{border-color:#f0c36a;box-shadow:0 0 0 1px #f0c36a55,inset 0 0 18px #e7c27a18}
+.badge-glyph{width:44px;height:44px;border-radius:50%;border:2px solid #8a6a3a;background:radial-gradient(circle at 35% 28%,#5a4830,#1a1410 70%);display:flex;align-items:center;justify-content:center;font:900 18px/1 Georgia,serif;color:#f0c36a;box-shadow:inset 0 0 0 2px #3a2018,0 0 10px #80181833}
+.badge-cell b{font:800 12px/1.2 "Segoe UI","PingFang SC",sans-serif;text-align:center;color:#f3ebe0}
+.badge-cell small{font:600 10px/1.25 "Segoe UI","PingFang SC",sans-serif;opacity:.75;text-align:center}
+#ach-toast{position:fixed;top:18px;right:18px;z-index:80;max-width:min(86vw,280px);padding:10px 14px;border-radius:10px;border:1px solid #c9a45a88;background:linear-gradient(135deg,#2a1e14f2,#120e0cee);color:#ffe082;font:800 13px/1.35 "Segoe UI","PingFang SC",sans-serif;box-shadow:0 10px 28px #0008;pointer-events:none;animation:achIn .35s ease-out}
+#ach-toast[hidden]{display:none}
+@keyframes achIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+#deny-toast{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:90;max-width:min(88vw,440px);padding:10px 18px;border-radius:12px;border:1px solid #f0c36aaa;background:rgba(18,14,8,.82);color:#ffe066;font:800 15px/1.35 "Segoe UI","PingFang SC",sans-serif;text-align:center;text-shadow:0 1px 4px #000c;box-shadow:0 8px 24px #0008;pointer-events:none;opacity:0}
+#deny-toast[hidden]{display:none}
+#deny-toast.show{animation:denyToastIn .2s ease-out forwards}
+#deny-toast.fade{animation:denyToastOut 1.1s ease-in forwards}
+@keyframes denyToastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes denyToastOut{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-6px)}}
+#bag{width:min(96vw,720px);padding:14px 14px 16px;text-align:left}
+#bag .inv-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#bag .inv-head h2{flex:1}
+#bag-pts{font:700 12px/1 "Segoe UI","PingFang SC",sans-serif;color:#cbb996}
+.inv-body{display:grid;grid-template-columns:minmax(168px,38%) 1fr;gap:12px;align-items:start}
+.equip-pane{padding:10px;border-radius:12px;background:#0c1410cc;border:1px solid #d4b48344}
+.equip-hero{font:800 14px/1.2 "Segoe UI","PingFang SC",sans-serif;color:#f0c36a;margin-bottom:8px}
+.equip-doll{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;justify-items:center}
+.equip-slot{width:100%;min-height:62px;padding:4px 3px;border-radius:10px;border:1px solid #d4b48355;background:#142018e6;color:#f3ebe0;font:700 10px/1.15 "Segoe UI","PingFang SC",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.equip-slot b{font-size:9.5px;color:#f0c36a;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.equip-slot small{font-size:9px;color:#d7d0c3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.equip-slot.empty{opacity:.66;cursor:default}
+.equip-slot:not(.empty):active{background:#f0c36a33}
+/* 程序化图标：统一尺寸 + 投影，真素材替换后同一位 */
+.ico{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.ico img{width:34px;height:34px;display:block;filter:drop-shadow(0 2px 3px #00000066);pointer-events:none;-webkit-user-drag:none}
+.ico.ghost img{opacity:.5;filter:grayscale(.45) brightness(1.15) drop-shadow(0 1px 2px #0006)}
+.equip-slot .ico img{width:32px;height:32px}
+.equip-slot.empty .ico img{width:28px;height:28px}
+.bag-cell .ico img{width:30px;height:30px}
+.item-cell .ico img{width:38px;height:38px}
+.mat-chip .ico img{width:30px;height:30px}
+.recipe-card .ico img{width:26px;height:26px}
+.equip-stats{margin-top:8px;font:600 11px/1.35 "Segoe UI","PingFang SC",sans-serif;color:#cbb996}
+.bag-pane h3{margin:0 0 8px;font-size:13px;color:#f0c36a}
+.bag-chess{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:6px;border-radius:10px;background:#0a100ccc;border:1px solid #d4b48333;max-height:46vh;overflow:auto}
+.bag-cell{aspect-ratio:1;min-height:48px;padding:3px;border-radius:6px;border:1px solid #5a6a5844;background:repeating-linear-gradient(-45deg,#162018 0 6px,#132016 6px 12px);color:#f3ebe0;font:700 10px/1.1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative}
+.bag-cell.empty{opacity:.4;cursor:default;color:#8a9084}
+.bag-cell.filled{background:#1c2a22;border-color:#d4b48366}
+.bag-cell.selected{outline:2px solid #f0c36a;outline-offset:0;background:#2a3a2c}
+.bag-cell b{font-size:11px;color:#f0c36a}
+.bag-cell small{font-size:8.5px;color:#bfb6a4;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bag-cell .qty{position:absolute;right:3px;bottom:2px;font-size:9px;color:#ffe082;font-weight:800}
+.bag-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.bag-actions span{flex:1;min-width:80px;font:700 12px/1.2 "Segoe UI","PingFang SC",sans-serif;color:#f3ebe0}
+.bag-actions button{min-width:56px;min-height:36px;border:1px solid #d4b48355;border-radius:999px;background:#2d3b30;color:#f3ebe0;font:800 12px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+@media (max-width:720px){
+  .inv-body{grid-template-columns:1fr}
+  .bag-chess{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .bag-cell{min-height:42px}
+}
+#forge-panel,#shop-panel{width:min(94vw,640px);padding:16px;text-align:left}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.panel-head h2{flex:1}
+.panel-gold{font-variant-numeric:tabular-nums;font-size:13px;padding:4px 10px;border-radius:999px;background:#0006;border:1px solid #d4b48344;color:#f0c36a;font-weight:800}
+.panel-hint{margin:0 0 10px;font-size:12px;color:#d7d0c3;font-weight:500}
+.forge-body{display:grid;grid-template-columns:minmax(140px,38%) 1fr;gap:12px;min-height:220px}
+.recipe-list{display:flex;flex-direction:column;gap:6px;max-height:42vh;overflow:auto}
+.recipe-card{display:flex;flex-direction:row;align-items:center;gap:8px;padding:7px 9px;border-radius:12px;border:1px solid #d4b48344;background:#0004;color:#f3ebe0;cursor:pointer;text-align:left;font:700 13px/1.2 "Segoe UI","PingFang SC",sans-serif}
+.recipe-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.recipe-card b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recipe-card small{font-size:11px;color:#cbb996;font-weight:600}
+.recipe-card.ready{border-color:#7ec8a088}
+.recipe-card.active{border-color:#f0c36a;background:#f0c36a22;box-shadow:0 0 0 1px #f0c36a66}
+.recipe-detail{display:flex;flex-direction:column;gap:10px;padding:10px;border-radius:14px;background:#0005;border:1px solid #d4b48333;min-height:200px}
+#forge-formula{flex:1}
+.formula-title{margin:0 0 8px;font-size:16px;color:#f0c36a}
+.formula-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.mat-chip{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:74px;min-height:84px;padding:6px;border-radius:12px;border:1px solid #d4b48355;background:#142018;font-size:11px;font-weight:700;color:#e7dfd2}
+.mat-chip b{font-size:11px;color:#f0c36a;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mat-chip.ok{border-color:#7ec8a0;background:#1a3024}
+.mat-chip.miss{border-color:#c45a48;opacity:.85}
+.mat-chip.miss .ico img{filter:grayscale(.7) brightness(.8)}
+.formula-arrow{font-size:20px;color:#f0c36a;font-weight:900}
+#forge-craft,#forge-close,#shop-close{min-width:96px;min-height:42px;margin:0;border:0;border-radius:999px;background:linear-gradient(180deg,#e7c27a,#b8893d);color:#1a1408;font:800 14px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+#forge-craft:disabled{opacity:.4;cursor:not-allowed}
+.shop-body{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shop-col h3{margin:0 0 8px;font-size:13px;color:#f0c36a}
+.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;max-height:42vh;overflow:auto;padding:2px}
+.item-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;padding:6px 4px;border-radius:12px;border:1px solid #d4b48355;background:linear-gradient(180deg,#182219,#101810);color:#f3ebe0;cursor:pointer;font:700 11px/1.15 "Segoe UI","PingFang SC",sans-serif}
+.item-cell b{font-size:11.5px;color:#f0c36a;text-align:center}
+.item-cell small{font-size:10px;color:#cbb996}
+.item-cell:disabled,.item-cell.disabled{opacity:.4;cursor:not-allowed}
+.item-cell.empty{opacity:.35;cursor:default;border-style:dashed}
+@media (max-width:720px){
+  .forge-body,.shop-body{grid-template-columns:1fr}
+  .item-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+#brief{margin:0 0 12px;padding-left:1.15em;text-align:left;color:#e7dfd2;font-size:13px;font-weight:500}
+#brief li{margin:4px 0}
+#open-help{min-width:160px;min-height:44px;margin:6px;border-radius:999px;border:1px solid #d4b48388;background:transparent;color:#f0c36a;font:800 14px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+#help-body{max-height:48vh;overflow:auto;margin-bottom:8px}
+#help-body h3{margin:10px 0 4px;text-align:left;color:#f0c36a;font-size:14px}
+#help-body p{margin:0;text-align:left;color:#e7dfd2;font-size:13px;font-weight:500}
+#coach{position:fixed;z-index:5;left:50%;right:auto;transform:translateX(-50%);width:min(460px,calc(100vw - 240px));top:calc(max(8px,env(safe-area-inset-top)) + 96px);padding:8px 10px;border-radius:12px;border:1px solid #f0c36a88;background:#1a2418f2;box-shadow:0 10px 24px #0008;text-align:left}
+.coach-kicker{color:#f0c36a;font-size:12px;font-weight:800}
+#coach-text{margin:4px 0 8px;font-size:13px;font-weight:500;color:#f3ebe0}
+.coach-actions{display:flex;gap:8px;justify-content:flex-end}
+#coach-skip,#coach-next{min-height:36px;padding:0 14px;border-radius:999px;border:0;cursor:pointer;font:800 13px/1 "Segoe UI","PingFang SC",sans-serif}
+#coach-skip{background:#0006;color:#f3ebe0}
+#coach-next{background:linear-gradient(180deg,#e7c27a,#b8893d);color:#1a1408}
+.coach-hot{outline:2px solid #f0c36a;box-shadow:0 0 0 4px #f0c36a55}
+#journal-ch{margin:0 0 8px;color:#d7d0c3;font-size:13px}
+#journal-list{list-style:none;margin:0 0 12px;padding:0;text-align:left;max-height:42vh;overflow:auto}
+#journal-list li{padding:8px 10px;margin:0 0 6px;border-radius:10px;background:#0004;font-size:13px;display:flex;gap:8px;align-items:flex-start}
+#journal-list li.done{opacity:.55;text-decoration:line-through}
+#journal-list li.current{border:1px solid #f0c36a88;background:#f0c36a18}
+#journal-list li i{font-style:normal;color:#f0c36a;min-width:1.2em}
+#bag-hint{margin:0 0 10px;font-size:12px;color:#d7d0c3;font-weight:500}
+#bag-close{min-width:72px;min-height:36px;margin:0;border:0;border-radius:999px;background:linear-gradient(180deg,#e7c27a,#b8893d);color:#1a1408;font:800 13px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+#card h1,#modal h2{margin:0 0 8px;font:900 clamp(26px,5vw,36px)/1.1 Georgia,"Songti SC",serif;color:#f0c36a}
+#card p{margin:0 0 16px;color:#d7d0c3;font-weight:500;font-size:13px}
+#start,#continue,#modal-close,#bag-close,#journal-close,#help-close,#badge-close,.choice{min-width:160px;min-height:48px;margin:6px;border:0;border-radius:999px;background:linear-gradient(180deg,#e7c27a,#b8893d);color:#1a1408;font:800 16px/1 "Segoe UI","PingFang SC",sans-serif;cursor:pointer}
+#continue{background:linear-gradient(180deg,#7ec8a0,#3d7a58);color:#06140c}
+.choice{display:block;width:calc(100% - 12px);margin:8px auto;background:linear-gradient(180deg,#2d3b30,#1a241c);color:#f3ebe0;border:1px solid #d4b48355}
+
+@media (min-width:900px){
+  #stick-zone{width:132px;height:132px}
+  #stick-base{width:124px;height:124px}
+  #combat{width:272px;height:240px}
+  #btn-atk{width:88px;height:88px;right:10px;bottom:8px}
+  .sk{width:58px;height:58px}
+  .sk.ult{width:62px;height:62px}
+  #sk0{left:64px;bottom:22px}
+  #sk1{left:84px;bottom:88px}
+  #sk2{left:136px;bottom:128px}
+  #sk3{left:194px;bottom:128px}
+  .act.util{width:40px;height:40px;min-width:40px;min-height:40px}
+}
+@media (max-width:720px){
+  #coach{left:12px;right:auto;transform:none;width:min(280px,46vw);top:auto;bottom:calc(168px + env(safe-area-inset-bottom))}
+  #quest-rail{width:min(140px,34vw);right:8px;top:auto;bottom:calc(118px + env(safe-area-inset-bottom))}
+  #quest,#side-quest{padding:6px 8px}
+  #left-panel{width:118px;max-height:calc(100vh - 168px)}
+  .consume-btn{min-height:36px;padding:4px 6px}
+  .consume-btn b{font-size:11px}
+  #util{gap:4px}
+  .act.util{width:30px;height:30px;min-width:30px;min-height:30px}
+  #combat{width:214px;height:190px}
+  #btn-atk{width:66px;height:66px;right:6px;bottom:4px}
+  .sk{width:46px;height:46px}
+  .sk.ult{width:50px;height:50px}
+  #sk0{left:48px;bottom:14px}
+  #sk1{left:60px;bottom:66px}
+  #sk2{left:100px;bottom:98px}
+  #sk3{left:148px;bottom:98px}
+  .sk .plus{width:16px;height:16px;font-size:12px;line-height:16px;top:-2px;left:-2px}
+  #btn-atk b{font-size:16px}
+  #stick-zone{width:104px;height:104px}
+  #stick-base{width:96px;height:96px}
+  #stick-knob{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .portrait{font-size:10px;padding:3px 5px}
+}
+
+/* ---- 结算页激励视频按钮（文案区分"可领"与"已领"） ---- */
+#ad-bonus{background:linear-gradient(180deg,#4a6f8f,#2f4a63);border-color:#7fa8c9;color:#eaf4ff;font-weight:700}
+#ad-bonus:disabled{opacity:.7;background:#2b3a46;color:#9fb2c0}
+
+/* ---- 本地模拟激励视频（无宿主时的占位，上线后走真实广告 SDK） ---- */
+.ad-mock{position:fixed;inset:0;z-index:9999;background:rgba(6,8,6,.86);display:flex;align-items:center;justify-content:center}
+.ad-mock-box{width:min(78vw,320px);padding:18px;border-radius:12px;background:#14180f;border:1px solid #4a5844;text-align:center;color:#e8e2d6}
+.ad-mock-tag{font-size:11px;color:#f0c36a;letter-spacing:.12em;margin-bottom:6px}
+.ad-mock-tip{font-size:12px;color:#9aa891}
+.ad-mock-count{font-size:38px;font-weight:800;color:#f0c36a;margin:8px 0}
+.ad-mock-hint{font-size:11px;color:#6f7f68}
+
+/* ---- 大厅钱包：血印余额 / 每日领取 / 订阅入口 ---- */
+#lobby-wallet{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;font-size:12px;color:#d8c9a4}
+#lobby-seal{color:#f0c36a;font-weight:700;letter-spacing:.04em}
+#lobby-daily,#lobby-sub-btn{border:1px solid #5a6a50;background:#2d362c;color:#e8e2d6;padding:5px 9px;border-radius:5px;font-size:12px;cursor:pointer}
+#lobby-daily:disabled{opacity:.55;cursor:default}
+#lobby-sub-btn{border-color:#7fa8c9;color:#eaf4ff;background:#2f4a63}
+
+/* ---- 背包：重抽词条按钮 ---- */
+#bag-act-reroll{border:1px solid #a2543f;background:#3a2018;color:#f2c9a0;padding:6px 10px;border-radius:5px;cursor:pointer}
+
+/* 结算评级：一个字母 + 几行战报，方便截图发群 */
+#card-grade { display: flex; gap: 12px; align-items: center; margin: 8px 0 10px; }
+#card-grade[hidden] { display: none; }
+#card-grade-letter {
+  flex: 0 0 auto; width: 56px; height: 56px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 34px; font-weight: 800; line-height: 1;
+  color: #1a1012; background: linear-gradient(160deg, #d9d2c4, #9a8f7c);
+  border: 1px solid rgba(0,0,0,.35); box-shadow: 0 3px 10px rgba(0,0,0,.35);
+}
+#card-grade[data-grade="S"] #card-grade-letter { background: linear-gradient(160deg, #ffd76a, #e0872b); }
+#card-grade[data-grade="A"] #card-grade-letter { background: linear-gradient(160deg, #f0b3b3, #b8443f); color: #fff5f2; }
+#card-grade[data-grade="B"] #card-grade-letter { background: linear-gradient(160deg, #a9c7d8, #4d6f80); color: #f2f8fb; }
+#card-report { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.82); }
+#card-report li { margin: 1px 0; }
+#card-share { margin-top: 2px; }
+
+/* ---------- 上线合规层：健康忠告 / 适龄提示 / 隐私说明 ---------- */
+#compliance {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: radial-gradient(circle at 50% 30%, rgba(64, 12, 18, .96), rgba(8, 6, 10, .98));
+}
+#compliance[hidden] { display: none; }
+#compliance .compliance-card {
+  width: min(520px, 100%);
+  max-height: 86vh;
+  overflow: auto;
+  padding: 20px 20px 18px;
+  border: 1px solid rgba(255, 196, 120, .35);
+  border-radius: 14px;
+  background: linear-gradient(170deg, rgba(38, 18, 22, .96), rgba(18, 12, 16, .96));
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
+  color: rgba(255, 244, 236, .9);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+#compliance h1 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  letter-spacing: .12em;
+  color: #ffd9a6;
+}
+#compliance .compliance-age {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .6);
+}
+#compliance .compliance-age b {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgba(255, 209, 138, .16);
+  border: 1px solid rgba(255, 209, 138, .5);
+  color: #ffe0ad;
+  font-size: 12px;
+}
+#compliance .compliance-health {
+  margin: 0 0 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, .32);
+  border-left: 3px solid rgba(255, 176, 96, .8);
+  color: rgba(255, 232, 214, .92);
+  font-size: 12.5px;
+}
+#compliance .compliance-privacy { margin: 0 0 8px; color: rgba(255, 255, 255, .74); font-size: 12.5px; }
+#compliance .compliance-hint { margin: 0 0 14px; color: rgba(255, 255, 255, .48); font-size: 11.5px; }
+#compliance #compliance-ok {
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #e2a355, #a63b33);
+  color: #fff6ec;
+  font-size: 14px;
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+#compliance #compliance-ok:active { transform: translateY(1px); }
+
+/* 审批信息行（拿到版号/软著号后显示） */
+#compliance .compliance-approval {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, .42);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+
+/* 结算卡次级按钮：分享战报 / 看广告翻倍 */
+#card-share, #ad-bonus {
+  min-height: 40px;
+  margin: 4px 4px 8px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 180, 131, .4);
+  background: rgba(212, 180, 131, .08);
+  color: #e9d9bd;
+  font: 700 13px/1 "Segoe UI", "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+#card-share[hidden], #ad-bonus[hidden] { display: none; }
+#card-share:active, #ad-bonus:active { transform: translateY(1px); }
+#ad-bonus:disabled { opacity: .65; }

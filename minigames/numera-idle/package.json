@@ -1,0 +1,20 @@
+{
+  "name": "numera-idle",
+  "version": "0.1.0",
+  "description": "万象数核 - 放置增量小游戏（同一数值内核，多世界演出）",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:numera": "node --experimental-vm-modules src/self-test/run-numera-check.mjs"
+  },
+  "browserslist": [
+    "chrome >= 80",
+    "ios >= 12"
+  ],
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "vite": "^8.0.10"
+  }
+}

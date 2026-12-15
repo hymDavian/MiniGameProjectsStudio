@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="">
+  <circle cx="128" cy="128" r="112" fill="#0d1117" fill-opacity=".9" stroke="#e0a050" stroke-opacity=".45" stroke-width="4"/>
+  <g fill="none" stroke="#e0a050" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 50 L188 74 V122 C188 164 160 190 128 204 C96 190 68 164 68 122 V74 Z" fill="#e0a0501f" stroke="#e0a050" stroke-width="10"/><polyline points="128,50 112,92 140,118 106,150 128,204" fill="none" stroke="#e0a050" stroke-width="7" opacity=".95"/>
+  </g>
+</svg>

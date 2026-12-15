@@ -1,0 +1,17 @@
+{
+  "name": "anheihuixiang-taptap",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "暗黑回响 · TapTap H5 渠道（源码 Junction 复用子游戏根目录）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "pack": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build-zip.ps1"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "esbuild": "^0.28.2",
+    "vite": "^8.0.10"
+  }
+}

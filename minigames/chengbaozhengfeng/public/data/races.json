@@ -1,0 +1,661 @@
+{
+  "version": 1,
+  "handSize": 4,
+  "startGold": 14,
+  "baseIncomePerSec": 0.8,
+  "races": [
+    {
+      "id": "human",
+      "name": "人类",
+      "faction": "联盟王国",
+      "emblem": "🛡",
+      "rival": "orc",
+      "blurb": "稳健经济与远程火力，圣光庇佑前线。",
+      "palette": {
+        "primary": "#3f7fdd",
+        "dark": "#244a85",
+        "light": "#a9ccff",
+        "accent": "#ffd166",
+        "trim": "#f3e6c4"
+      },
+      "units": {
+        "militia": {
+          "name": "民兵",
+          "art": "militia",
+          "hp": 70,
+          "dmg": 16,
+          "range": 28,
+          "atkInterval": 1.1,
+          "speed": 60,
+          "radius": 9
+        },
+        "knight": {
+          "name": "骑士",
+          "art": "knight",
+          "hp": 210,
+          "dmg": 35,
+          "range": 32,
+          "atkInterval": 1.4,
+          "speed": 50,
+          "radius": 12
+        },
+        "gryphon": {
+          "name": "狮鹫",
+          "art": "gryphon",
+          "hp": 91,
+          "dmg": 17,
+          "range": 100,
+          "atkInterval": 1.25,
+          "speed": 66,
+          "radius": 11,
+          "air": true,
+          "ranged": true,
+          "projectile": "feather"
+        },
+        "steamTank": {
+          "name": "蒸汽坦克",
+          "art": "steamTank",
+          "hp": 330,
+          "dmg": 30,
+          "range": 34,
+          "atkInterval": 1.9,
+          "speed": 34,
+          "radius": 15,
+          "siegeMul": 1.8
+        }
+      },
+      "cards": [
+        {
+          "id": "human_farm",
+          "name": "农场",
+          "kind": "income",
+          "art": "farm",
+          "icon": "🌾",
+          "cost": 5,
+          "buildTime": 4,
+          "hp": 260,
+          "incomePerSec": 0.4,
+          "popPerLevel": 6,
+          "desc": "每 4 秒产出约 2 金币"
+        },
+        {
+          "id": "human_barracks",
+          "name": "民兵营",
+          "kind": "producer",
+          "art": "barracks",
+          "icon": "⚔️",
+          "cost": 7,
+          "buildTime": 5,
+          "hp": 430,
+          "spawn": {
+            "unit": "militia",
+            "interval": 5
+          },
+          "popCost": 3,
+          "desc": "持续训练民兵"
+        },
+        {
+          "id": "human_archer_tower",
+          "name": "弓箭手塔",
+          "kind": "tower",
+          "art": "archerTower",
+          "icon": "🏹",
+          "cost": 7,
+          "buildTime": 5,
+          "hp": 370,
+          "attack": {
+            "dmg": 11,
+            "range": 172,
+            "interval": 0.95,
+            "projectile": "arrow"
+          },
+          "desc": "远程射击空中与地面敌人"
+        },
+        {
+          "id": "human_knight_hall",
+          "name": "骑士大厅",
+          "kind": "producer",
+          "art": "knightHall",
+          "icon": "🐎",
+          "cost": 10,
+          "buildTime": 7,
+          "hp": 560,
+          "spawn": {
+            "unit": "knight",
+            "interval": 8.5
+          },
+          "popCost": 4,
+          "desc": "训练高生命骑士"
+        },
+        {
+          "id": "human_gryphon_roost",
+          "name": "狮鹫巢",
+          "kind": "producer",
+          "art": "roost",
+          "icon": "🦅",
+          "cost": 12,
+          "buildTime": 8,
+          "hp": 450,
+          "spawn": {
+            "unit": "gryphon",
+            "interval": 10.5
+          },
+          "popCost": 5,
+          "desc": "训练飞行狮鹫，近战无法攻击"
+        },
+        {
+          "id": "human_chapel",
+          "name": "圣光礼拜堂",
+          "kind": "support",
+          "art": "chapel",
+          "icon": "✨",
+          "cost": 9,
+          "buildTime": 6,
+          "hp": 340,
+          "aura": {
+            "type": "heal",
+            "radius": 105,
+            "healPerSec": 10
+          },
+          "desc": "持续治疗附近友军与建筑"
+        },
+        {
+          "id": "human_royal_guard",
+          "name": "皇家卫队",
+          "kind": "producer",
+          "art": "knightHall",
+          "icon": "🛡️",
+          "cost": 13,
+          "buildTime": 8,
+          "hp": 700,
+          "unlockCost": 260,
+          "spawn": {
+            "unit": "knight",
+            "interval": 6.2
+          },
+          "popCost": 5,
+          "desc": "更快的精英骑士训练场"
+        },
+        {
+          "id": "human_workshop",
+          "name": "车间",
+          "kind": "producer",
+          "art": "workshop",
+          "icon": "🚂",
+          "cost": 11,
+          "buildTime": 6.5,
+          "hp": 640,
+          "spawn": {
+            "unit": "steamTank",
+            "interval": 9.5
+          },
+          "popCost": 5,
+          "unlockCost": 260,
+          "desc": "制造蒸汽坦克：厚甲近战，对建筑伤害 +80%"
+        },
+        {
+          "id": "human_blizzard",
+          "name": "暴风雪",
+          "kind": "spell",
+          "art": "blizzard",
+          "icon": "❄️",
+          "cost": 8,
+          "spell": {
+            "type": "blizzard",
+            "radius": 115,
+            "waves": 3,
+            "waveInterval": 0.55,
+            "dmgPerWave": 30,
+            "slowMul": 0.55,
+            "slowDuration": 1.6
+          },
+          "unlockCost": 180,
+          "desc": "拖到战场释放：3 波圆形暴风雪，范围内敌军受伤并减速"
+        }
+      ]
+    },
+    {
+      "id": "orc",
+      "name": "兽人",
+      "faction": "烈焰部落",
+      "emblem": "🪓",
+      "rival": "undead",
+      "blurb": "凶猛近战与战鼓增益，正面碾碎敌军。",
+      "palette": {
+        "primary": "#c26235",
+        "dark": "#6d2f1b",
+        "light": "#e8a06f",
+        "accent": "#f0c15a",
+        "trim": "#3f2a1a"
+      },
+      "units": {
+        "grunt": {
+          "name": "兽人步兵",
+          "art": "grunt",
+          "hp": 91,
+          "dmg": 20,
+          "range": 28,
+          "atkInterval": 1.15,
+          "speed": 56,
+          "radius": 10
+        },
+        "tauren": {
+          "name": "牛头人",
+          "art": "tauren",
+          "hp": 252,
+          "dmg": 44,
+          "range": 34,
+          "atkInterval": 1.7,
+          "speed": 44,
+          "radius": 14
+        },
+        "shaman": {
+          "name": "萨满",
+          "art": "shaman",
+          "hp": 67,
+          "dmg": 23,
+          "range": 125,
+          "atkInterval": 1.6,
+          "speed": 52,
+          "radius": 9,
+          "ranged": true,
+          "projectile": "bolt",
+          "chain": {
+            "chance": 0.35,
+            "targets": 2,
+            "range": 100,
+            "dmgMul": 0.6
+          }
+        }
+      },
+      "cards": [
+        {
+          "id": "orc_burrow",
+          "name": "地洞",
+          "kind": "income",
+          "art": "burrow",
+          "icon": "🕳️",
+          "cost": 5,
+          "buildTime": 4,
+          "hp": 270,
+          "incomePerSec": 0.4,
+          "popPerLevel": 6,
+          "desc": "每 4 秒产出约 2 金币"
+        },
+        {
+          "id": "orc_barracks",
+          "name": "兽人兵营",
+          "kind": "producer",
+          "art": "orcBarracks",
+          "icon": "🪓",
+          "cost": 7,
+          "buildTime": 5,
+          "hp": 450,
+          "spawn": {
+            "unit": "grunt",
+            "interval": 4.8
+          },
+          "popCost": 3,
+          "desc": "持续训练兽人步兵"
+        },
+        {
+          "id": "orc_spear_tower",
+          "name": "投矛塔",
+          "kind": "tower",
+          "art": "spearTower",
+          "icon": "🗡️",
+          "cost": 7,
+          "buildTime": 5,
+          "hp": 390,
+          "attack": {
+            "dmg": 10,
+            "range": 160,
+            "interval": 0.9,
+            "projectile": "spear"
+          },
+          "desc": "快速投矛，可攻击空中"
+        },
+        {
+          "id": "orc_totem",
+          "name": "牛头图腾",
+          "kind": "producer",
+          "art": "taurenTotem",
+          "icon": "🐂",
+          "cost": 10,
+          "buildTime": 7,
+          "hp": 590,
+          "spawn": {
+            "unit": "tauren",
+            "interval": 9.5
+          },
+          "popCost": 4,
+          "desc": "训练重装牛头人"
+        },
+        {
+          "id": "orc_shaman_hut",
+          "name": "萨满小屋",
+          "kind": "producer",
+          "art": "shamanHut",
+          "icon": "🔮",
+          "cost": 11,
+          "buildTime": 6.5,
+          "hp": 445,
+          "spawn": {
+            "unit": "shaman",
+            "interval": 8.5
+          },
+          "popCost": 4,
+          "desc": "训练闪电萨满：普攻有 35% 概率释放闪电链"
+        },
+        {
+          "id": "orc_war_drum",
+          "name": "战鼓图腾",
+          "kind": "support",
+          "art": "warDrum",
+          "icon": "🥁",
+          "cost": 9,
+          "buildTime": 6,
+          "hp": 360,
+          "aura": {
+            "type": "haste",
+            "radius": 110,
+            "multiplier": 0.72
+          },
+          "desc": "附近友军攻击速度 +28%"
+        },
+        {
+          "id": "orc_warlord_camp",
+          "name": "战酋营地",
+          "kind": "producer",
+          "art": "taurenTotem",
+          "icon": "🪓",
+          "cost": 13,
+          "buildTime": 8,
+          "hp": 720,
+          "unlockCost": 260,
+          "spawn": {
+            "unit": "tauren",
+            "interval": 7
+          },
+          "popCost": 5,
+          "desc": "更快的牛头人战酋训练营地"
+        },
+        {
+          "id": "orc_bloodlust",
+          "name": "嗜血术",
+          "kind": "spell",
+          "art": "bloodlust",
+          "icon": "🔥",
+          "cost": 6,
+          "spell": {
+            "type": "bloodlust",
+            "radius": 95,
+            "duration": 10,
+            "hasteMul": 0.75,
+            "dmgMul": 1.35
+          },
+          "unlockCost": 180,
+          "desc": "拖到友军身上：攻速 +33%、伤害 +35%，持续 10 秒"
+        },
+        {
+          "id": "orc_witch_tent",
+          "name": "巫医帐篷",
+          "kind": "tower",
+          "art": "witchTent",
+          "icon": "🧿",
+          "cost": 8,
+          "buildTime": 5,
+          "hp": 400,
+          "attack": {
+            "dmg": 7,
+            "range": 148,
+            "interval": 2.6,
+            "projectile": "bolt"
+          },
+          "aura": {
+            "type": "heal",
+            "radius": 108,
+            "pulseInterval": 4,
+            "pulseHeal": 26
+          },
+          "unlockCost": 220,
+          "desc": "每 4 秒治疗周围友军 26 点，自身低频远程攻击"
+        }
+      ]
+    },
+    {
+      "id": "undead",
+      "name": "亡灵",
+      "faction": "天灾军团",
+      "emblem": "💀",
+      "rival": "human",
+      "blurb": "廉价尸群与冰霜控制，用数量淹没敌人。",
+      "palette": {
+        "primary": "#8157c7",
+        "dark": "#3a2360",
+        "light": "#c3a7f0",
+        "accent": "#7ff0cf",
+        "trim": "#241a33"
+      },
+      "units": {
+        "ghoul": {
+          "name": "食尸鬼",
+          "art": "ghoul",
+          "hp": 63,
+          "dmg": 15,
+          "range": 26,
+          "atkInterval": 0.95,
+          "speed": 64,
+          "radius": 9
+        },
+        "abomination": {
+          "name": "憎恶",
+          "art": "abomination",
+          "hp": 238,
+          "dmg": 41,
+          "range": 34,
+          "atkInterval": 1.6,
+          "speed": 42,
+          "radius": 14
+        },
+        "banshee": {
+          "name": "女妖",
+          "art": "banshee",
+          "hp": 77,
+          "dmg": 22,
+          "range": 130,
+          "atkInterval": 1.5,
+          "speed": 54,
+          "radius": 9,
+          "air": true,
+          "ranged": true,
+          "projectile": "soul"
+        },
+        "vampire": {
+          "name": "吸血鬼",
+          "art": "vampire",
+          "hp": 195,
+          "dmg": 34,
+          "range": 30,
+          "atkInterval": 1.4,
+          "speed": 58,
+          "radius": 11,
+          "lifesteal": 0.35,
+          "summonOnKill": {
+            "unit": "vampireSpawn",
+            "count": 1,
+            "hpMul": 0.5,
+            "dmgMul": 0.6
+          }
+        },
+        "vampireSpawn": {
+          "name": "小吸血鬼",
+          "art": "vampireSpawn",
+          "hp": 88,
+          "dmg": 17,
+          "range": 28,
+          "atkInterval": 1.2,
+          "speed": 66,
+          "radius": 8,
+          "lifesteal": 0.2
+        },
+        "skeleton": {
+          "name": "骷髅兵",
+          "art": "skeleton",
+          "hp": 58,
+          "dmg": 13,
+          "range": 26,
+          "atkInterval": 1,
+          "speed": 62,
+          "radius": 8
+        }
+      },
+      "cards": [
+        {
+          "id": "undead_graveyard",
+          "name": "墓地",
+          "kind": "income",
+          "art": "graveyard",
+          "icon": "⚰️",
+          "cost": 5,
+          "buildTime": 4,
+          "hp": 250,
+          "incomePerSec": 0.4,
+          "popPerLevel": 6,
+          "desc": "每 4 秒产出约 2 金币"
+        },
+        {
+          "id": "undead_crypt",
+          "name": "食尸鬼地穴",
+          "kind": "producer",
+          "art": "crypt",
+          "icon": "🧟",
+          "cost": 7,
+          "buildTime": 4.5,
+          "hp": 410,
+          "spawn": {
+            "unit": "ghoul",
+            "interval": 4.6
+          },
+          "popCost": 3,
+          "desc": "快速产出食尸鬼"
+        },
+        {
+          "id": "undead_soul_tower",
+          "name": "幽魂塔",
+          "kind": "tower",
+          "art": "soulTower",
+          "icon": "💀",
+          "cost": 7,
+          "buildTime": 5,
+          "hp": 350,
+          "attack": {
+            "dmg": 11,
+            "range": 168,
+            "interval": 1,
+            "projectile": "soul"
+          },
+          "desc": "发射幽魂弹，可攻击空中"
+        },
+        {
+          "id": "undead_abattoir",
+          "name": "憎恶屠宰场",
+          "kind": "producer",
+          "art": "abattoir",
+          "icon": "🩸",
+          "cost": 10,
+          "buildTime": 7,
+          "hp": 570,
+          "spawn": {
+            "unit": "abomination",
+            "interval": 9
+          },
+          "popCost": 4,
+          "desc": "训练重装憎恶"
+        },
+        {
+          "id": "undead_banshee_spire",
+          "name": "女妖尖塔",
+          "kind": "producer",
+          "art": "bansheeSpire",
+          "icon": "👻",
+          "cost": 10,
+          "buildTime": 6,
+          "hp": 400,
+          "spawn": {
+            "unit": "banshee",
+            "interval": 8
+          },
+          "popCost": 4,
+          "desc": "训练飞行女妖"
+        },
+        {
+          "id": "undead_frost_tower",
+          "name": "冰霜塔",
+          "kind": "support",
+          "art": "frostTower",
+          "icon": "❄️",
+          "cost": 9,
+          "buildTime": 6,
+          "hp": 340,
+          "aura": {
+            "type": "frost",
+            "radius": 125,
+            "multiplier": 0.62
+          },
+          "desc": "大幅减速附近敌人"
+        },
+        {
+          "id": "undead_plague_pit",
+          "name": "瘟疫之池",
+          "kind": "producer",
+          "art": "abattoir",
+          "icon": "☠️",
+          "cost": 13,
+          "buildTime": 7.5,
+          "hp": 680,
+          "unlockCost": 260,
+          "spawn": {
+            "unit": "abomination",
+            "interval": 6.8
+          },
+          "popCost": 5,
+          "desc": "更快的憎恶孵化池"
+        },
+        {
+          "id": "undead_vampire_keep",
+          "name": "吸血鬼城堡",
+          "kind": "producer",
+          "art": "vampireKeep",
+          "icon": "🦇",
+          "cost": 11,
+          "buildTime": 6.5,
+          "hp": 560,
+          "spawn": {
+            "unit": "vampire",
+            "interval": 9
+          },
+          "popCost": 4,
+          "unlockCost": 260,
+          "desc": "训练吸血鬼：攻击吸血 35%，击杀敌人后召唤小吸血鬼"
+        },
+        {
+          "id": "undead_raise_skeleton",
+          "name": "复活骷髅",
+          "kind": "spell",
+          "art": "raiseSkeleton",
+          "icon": "💀",
+          "cost": 6,
+          "spell": {
+            "type": "summon",
+            "unit": "skeleton",
+            "count": 5,
+            "radius": 55
+          },
+          "unlockCost": 160,
+          "desc": "拖到战场释放：立即召唤 5 个骷髅兵"
+        }
+      ]
+    }
+  ]
+}

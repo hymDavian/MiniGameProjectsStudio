@@ -1,0 +1,4 @@
+<material>
+    <surfaceshader name="Shaders/M0/ToonSimple.shader" />
+    <parameter name="toon_tint" value="1 1 1 1" />
+</material>

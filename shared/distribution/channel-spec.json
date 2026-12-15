@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "channels": {
+    "233": {
+      "label": "233乐园 H5",
+      "engine": "h5",
+      "workspace": "子游戏根目录（与玩法同源构建）",
+      "artifact": {
+        "dir": "dist",
+        "zipTool": "233 bundle-pack",
+        "zipRoot": "index.html 在 zip 根目录",
+        "cli": ".233-agent/233.ps1 publish"
+      },
+      "credentials": "用户目录 $HOME/.233-agent/；游戏绑定在子游戏 .233-agent/game.json"
+    },
+    "taptap": {
+      "label": "TapTap H5 小游戏",
+      "engine": "h5",
+      "workspace": "minigames/<id>/channels/taptap",
+      "artifact": {
+        "buildOut": "dist",
+        "zipStaging": "dist-zip/staging/game",
+        "zipRoot": "zip 内单层 game/，index.html 在 game/index.html",
+        "packScript": "scripts/build-zip.ps1"
+      },
+      "junctions": ["src", "public"],
+      "upload": "TapTap CLI / Maker MCP：H5 包上传、select-package、提审在后台人工完成"
+    },
+    "hupu": {
+      "label": "虎扑 Shaper H5",
+      "engine": "h5",
+      "workspace": {
+        "build": "minigames/<id>/channels/hupu/game",
+        "operator": "minigames/<id>/channels/hupu"
+      },
+      "artifact": {
+        "buildOut": "h5",
+        "compactPublic": "public-compact",
+        "zipRoot": "zip 根目录即站点根，index.html 在第一层",
+        "fileLimit": 500,
+        "packScript": "game/scripts/build-zip.ps1"
+      },
+      "junctions": {
+        "game": ["src", "public"],
+        "compact": "public-compact 为实体目录，内挂裁剪后的素材 Junction"
+      },
+      "upload": "channels/hupu 下 activity.json + credentials.json；预览上传见 shared/distribution/hupu-operator/README.md"
+    }
+  }
+}

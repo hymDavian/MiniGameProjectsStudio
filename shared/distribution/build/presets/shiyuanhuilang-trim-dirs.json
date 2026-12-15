@@ -1,0 +1,22 @@
+{
+  "note": "来自《噬渊回廊》public 裁剪列表；复制为 minigames/<id>/build/publish-trim-dirs.json 并按游戏删减",
+  "dirs": [
+    "images/attack",
+    "images/battle-fx",
+    "images/enemy",
+    "images/runtime",
+    "images/scene",
+    "images/generated-assets",
+    "images/events",
+    "images/relics",
+    "images/seals",
+    "images/equipment",
+    "images/ui",
+    "images/bg",
+    "images/character",
+    "images/processed",
+    "screenshots",
+    "project-icons",
+    "project-covers"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "frost_marsh",
+  "name": "霜沼泽",
+  "subtitle": "冰雾与古文明残骸交错的远征路",
+  "world": {
+    "width": 1600,
+    "height": 560
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "name": "冻土主路",
+      "y": 300,
+      "width": 64
+    }
+  ],
+  "grid": {
+    "size": 52,
+    "originY": 42,
+    "rows": 9
+  },
+  "zones": {
+    "player": {
+      "x": 104,
+      "cols": 6
+    },
+    "enemy": {
+      "x": 1184,
+      "cols": 6
+    }
+  },
+  "bases": {
+    "player": {
+      "x": 58,
+      "y": 300,
+      "hp": 1800,
+      "name": "霜原城堡"
+    },
+    "enemy": {
+      "x": 1542,
+      "y": 300,
+      "hp": 1800,
+      "name": "敌方堡垒"
+    }
+  },
+  "theme": {
+    "groundTop": "#5f7f96",
+    "groundBottom": "#1d2b3c",
+    "grassDark": "#355064",
+    "grassLight": "#7fa7b8",
+    "road": "#8c9aa8",
+    "roadDark": "#4c5d6d",
+    "roadLine": "#d8f0ff",
+    "water": "#3f7f9c",
+    "gridLine": "rgba(214,244,255,0.26)",
+    "gridA": "rgba(255,255,255,0.07)",
+    "gridB": "rgba(0,0,0,0.07)",
+    "playerZone": "rgba(80,160,255,0.10)",
+    "enemyZone": "rgba(255,100,90,0.10)",
+    "boundaryPlayer": "#9fd8ff",
+    "boundaryEnemy": "#ff9f9f",
+    "fog": "#0c1620",
+    "propTint": "#3f6070"
+  },
+  "props": [
+    { "type": "deadtree", "x": 458, "y": 120, "s": 1.15 },
+    { "type": "crystal", "x": 548, "y": 178, "s": 1.0 },
+    { "type": "rock", "x": 632, "y": 100, "s": 1.3 },
+    { "type": "deadtree", "x": 714, "y": 186, "s": 0.95 },
+    { "type": "crystal", "x": 806, "y": 106, "s": 1.2 },
+    { "type": "rock", "x": 902, "y": 182, "s": 0.9 },
+    { "type": "deadtree", "x": 1000, "y": 110, "s": 1.25 },
+    { "type": "crystal", "x": 1108, "y": 200, "s": 0.85 },
+    { "type": "rock", "x": 470, "y": 418, "s": 0.95 },
+    { "type": "deadtree", "x": 562, "y": 464, "s": 1.2 },
+    { "type": "crystal", "x": 662, "y": 410, "s": 1.05 },
+    { "type": "rock", "x": 764, "y": 472, "s": 1.1 },
+    { "type": "deadtree", "x": 866, "y": 416, "s": 0.9 },
+    { "type": "crystal", "x": 972, "y": 468, "s": 1.25 },
+    { "type": "rock", "x": 1082, "y": 404, "s": 0.8 },
+    { "type": "bones", "x": 528, "y": 242, "s": 0.9 },
+    { "type": "bones", "x": 782, "y": 236, "s": 1.0 },
+    { "type": "bones", "x": 1014, "y": 246, "s": 0.85 },
+    { "type": "bush", "x": 486, "y": 230, "s": 0.85 },
+    { "type": "bush", "x": 704, "y": 228, "s": 0.75 },
+    { "type": "bush", "x": 896, "y": 232, "s": 0.8 },
+    { "type": "bush", "x": 1088, "y": 226, "s": 0.9 },
+    { "type": "bush", "x": 552, "y": 368, "s": 0.8 },
+    { "type": "bush", "x": 814, "y": 372, "s": 0.75 },
+    { "type": "bush", "x": 1040, "y": 366, "s": 0.85 },
+    { "type": "flower", "x": 620, "y": 204, "s": 0.8 },
+    { "type": "flower", "x": 880, "y": 210, "s": 0.7 },
+    { "type": "flower", "x": 1140, "y": 202, "s": 0.8 }
+  ]
+}

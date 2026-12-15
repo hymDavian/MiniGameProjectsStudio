@@ -1,0 +1,335 @@
+/**
+ * 可视化玩法配置的运行时读取层。
+ * 所有数值都提供安全回退；面板缺失字段或旧配置不会影响游戏启动。
+ */
+import gameConfig from './game.js';
+
+const SOURCE = gameConfig && typeof gameConfig === 'object' ? gameConfig : {};
+
+function rawValue(category, id) {
+    const field = SOURCE[category] ? SOURCE[category][id] : undefined;
+    if (field === undefined || field === null) return undefined;
+    if (typeof field === 'object' && !Array.isArray(field) && 'value' in field) return field.value;
+    return field;
+}
+
+function num(category, id, fallback, min = -Infinity, max = Infinity) {
+    const value = Number(rawValue(category, id));
+    if (!Number.isFinite(value)) return fallback;
+    return Math.max(min, Math.min(max, value));
+}
+
+function integer(category, id, fallback, min, max) {
+    return Math.round(num(category, id, fallback, min, max));
+}
+
+function bool(category, id, fallback) {
+    const value = rawValue(category, id);
+    return typeof value === 'boolean' ? value : fallback;
+}
+
+function numberMap(category, id, defaults) {
+    const raw = rawValue(category, id);
+    const out = Object.assign({}, defaults);
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    for (const key of Object.keys(defaults)) {
+        const entry = raw[key];
+        const value = entry && typeof entry === 'object' && !Array.isArray(entry) && 'value' in entry
+            ? entry.value
+            : entry;
+        const parsed = Number(value);
+        if (Number.isFinite(parsed)) out[key] = parsed;
+    }
+    return out;
+}
+
+function numericOverrides(category, id) {
+    const raw = rawValue(category, id);
+    const out = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    for (const key of Object.keys(raw)) {
+        const entry = raw[key];
+        const value = entry && typeof entry === 'object' && !Array.isArray(entry) && 'value' in entry
+            ? entry.value
+            : entry;
+        const parsed = Number(value);
+        if (Number.isFinite(parsed)) out[key] = parsed;
+    }
+    return out;
+}
+
+const DEFAULT_RARITY = {
+    normal: { normal: 1000, superior: 120, magic: 190, rare: 44, set: 3, unique: 2 },
+    champion: { normal: 320, superior: 100, magic: 500, rare: 220, set: 14, unique: 8 },
+    elite: { normal: 80, superior: 70, magic: 520, rare: 380, set: 60, unique: 40 },
+    boss: { normal: 0, superior: 20, magic: 320, rare: 600, set: 180, unique: 160 },
+};
+
+const DEFAULT_CATEGORY_WEIGHTS = {
+    weapon: 34, armor: 22, helm: 11, shield: 6, gloves: 7, boots: 7, belt: 6,
+    amulet: 3.5, ring: 3.5,
+};
+
+export const TUNING = Object.freeze({
+    rarity: Object.freeze({
+        normal: numberMap('rarity', 'normalRarity', DEFAULT_RARITY.normal),
+        champion: numberMap('rarity', 'championRarity', DEFAULT_RARITY.champion),
+        elite: numberMap('rarity', 'eliteRarity', DEFAULT_RARITY.elite),
+        boss: numberMap('rarity', 'bossRarity', DEFAULT_RARITY.boss),
+    }),
+    loot: Object.freeze({
+        normalDropChance: num('loot', 'normalDropChance', 0.20, 0, 1),
+        championDropChance: num('loot', 'championDropChance', 0.60, 0, 1),
+        eliteDropCount: integer('loot', 'eliteDropCount', 2, 0, 10),
+        bossDropCount: integer('loot', 'bossDropCount', 3, 0, 10),
+        bossFirstRare: bool('loot', 'bossFirstRare', true),
+        goldRandomMin: num('loot', 'goldRandomMin', 0.8, 0, 10),
+        goldRandomMax: num('loot', 'goldRandomMax', 1.4, 0, 10),
+        goldDepthBonus: num('loot', 'goldDepthBonus', 0.28, 0, 10),
+        runeNormalChance: num('loot', 'runeNormalChance', 0.018, 0, 1),
+        runeChampionChance: num('loot', 'runeChampionChance', 0.06, 0, 1),
+        runeEliteChance: num('loot', 'runeEliteChance', 0.20, 0, 1),
+        runeBossChance: num('loot', 'runeBossChance', 0.90, 0, 1),
+        gemNormalChance: num('loot', 'gemNormalChance', 0.016, 0, 1),
+        gemChampionChance: num('loot', 'gemChampionChance', 0.05, 0, 1),
+        gemEliteChance: num('loot', 'gemEliteChance', 0.18, 0, 1),
+        gemBossChance: num('loot', 'gemBossChance', 0.80, 0, 1),
+        potionNormalChance: num('loot', 'potionNormalChance', 0.12, 0, 1),
+        potionChampionChance: num('loot', 'potionChampionChance', 0.12, 0, 1),
+        potionEliteChance: num('loot', 'potionEliteChance', 0.45, 0, 1),
+        potionBossChance: num('loot', 'potionBossChance', 1, 0, 1),
+        potionHpChance: num('loot', 'potionHpChance', 0.55, 0, 1),
+        ilvlDepthFactor: num('loot', 'ilvlDepthFactor', 4, 0, 50),
+        ilvlJitter: integer('loot', 'ilvlJitter', 2, 0, 20),
+        bossIlvlBonus: integer('loot', 'bossIlvlBonus', 4, 0, 50),
+        mfMagicMult: num('loot', 'mfMagicMult', 1, 0, 20),
+        mfRareMult: num('loot', 'mfRareMult', 1.5, 0, 20),
+        mfSetMult: num('loot', 'mfSetMult', 2, 0, 20),
+        mfUniqueMult: num('loot', 'mfUniqueMult', 2.5, 0, 20),
+    }),
+    item: Object.freeze({
+        etherealChance: num('item', 'etherealChance', 0.055, 0, 1),
+        etherealPower: num('item', 'etherealPower', 0.35, 0, 3),
+        superiorAffixMin: integer('item', 'superiorAffixMin', 8, 0, 500),
+        superiorAffixMax: integer('item', 'superiorAffixMax', 16, 0, 500),
+        whiteSocketChance: num('item', 'whiteSocketChance', 0.28, 0, 1),
+        // 蓝色及以上装备自然掉落最多 1 孔；更多孔只能来自“工匠”词条。
+        magicSocketChance: num('item', 'magicSocketChance', 0.22, 0, 1),
+        rareSocketChance: num('item', 'rareSocketChance', 0.10, 0, 1),
+        artisanAffixChance: num('item', 'artisanAffixChance', 0.10, 0, 1),
+        durabilityWearChance: num('item', 'durabilityWearChance', 0.07, 0, 1),
+        durabilityRepairGoldPerPoint: num('item', 'durabilityRepairGoldPerPoint', 2.4, 0, 1000),
+        magicOneAffixChance: num('item', 'magicOneAffixChance', 0.22, 0, 1),
+        rareAffixMin: integer('item', 'rareAffixMin', 3, 1, 8),
+        rareAffixMax: integer('item', 'rareAffixMax', 6, 1, 8),
+        maxPrefixCount: integer('item', 'maxPrefixCount', 4, 1, 6),
+        maxSuffixCount: integer('item', 'maxSuffixCount', 4, 1, 6),
+        // 传奇副词缀：独立槽位，不占前后缀额度；仅物等达到门槛的稀有装概率获得。
+        legendAffixMinIlvl: integer('item', 'legendAffixMinIlvl', 40, 1, 99),
+        legendAffixChance: num('item', 'legendAffixChance', 0.3, 0, 1),
+        affixTierDowngradeChance: num('item', 'affixTierDowngradeChance', 0.25, 0, 1),
+        helmetRevealChance: num('item', 'helmetRevealChance', 0.20, 0, 1),
+        helmetRevealMin: integer('item', 'helmetRevealMin', 1, 1, 2),
+        helmetRevealMax: integer('item', 'helmetRevealMax', 2, 1, 2),
+        baseReqMargin: integer('item', 'baseReqMargin', 4, 0, 50),
+        baseTierWeight: num('item', 'baseTierWeight', 2.2, 0, 20),
+        uniqueIlvlWindow: integer('item', 'uniqueIlvlWindow', 8, 0, 99),
+        uniqueWeightFalloff: num('item', 'uniqueWeightFalloff', 0.4, 0, 10),
+        setIlvlWindow: integer('item', 'setIlvlWindow', 8, 0, 99),
+        setWeightFalloff: num('item', 'setWeightFalloff', 0.35, 0, 10),
+        categoryWeights: numberMap('item', 'categoryWeights', DEFAULT_CATEGORY_WEIGHTS),
+        valueUniqueMult: num('item', 'valueUniqueMult', 26, 0, 200),
+        valueSetMult: num('item', 'valueSetMult', 18, 0, 200),
+        valueRareMult: num('item', 'valueRareMult', 8, 0, 200),
+        valueMagicMult: num('item', 'valueMagicMult', 3.2, 0, 200),
+        valueSuperiorMult: num('item', 'valueSuperiorMult', 1.4, 0, 200),
+        valueIlvlFactor: num('item', 'valueIlvlFactor', 2, 0, 100),
+        valueAffixBase: num('item', 'valueAffixBase', 8, 0, 500),
+        valueAffixTier: num('item', 'valueAffixTier', 14, 0, 500),
+        valueMod: num('item', 'valueMod', 20, 0, 500),
+        valueRuneword: num('item', 'valueRuneword', 800, 0, 10000),
+        valueEtherealMult: num('item', 'valueEtherealMult', 1.4, 0, 10),
+        sellEquipMult: num('item', 'sellEquipMult', 0.35, 0, 10),
+        sellMaterialMult: num('item', 'sellMaterialMult', 0.5, 0, 10),
+        sellEquipMin: num('item', 'sellEquipMin', 12, 0, 10000),
+        sellMaterialMin: num('item', 'sellMaterialMin', 20, 0, 10000),
+        runeValueBase: num('item', 'runeValueBase', 30, 0, 10000),
+        runeValueExponent: num('item', 'runeValueExponent', 1.7, 0, 10),
+        gemValueBase: num('item', 'gemValueBase', 60, 0, 10000),
+        runeMaxIndexBase: integer('item', 'runeMaxIndexBase', 9, 0, 32),
+        runeDepthStep: num('item', 'runeDepthStep', 2.4, 0, 20),
+        gemTierDepthDivisor: num('item', 'gemTierDepthDivisor', 2, 0.1, 20),
+        gemTierBonusChance: num('item', 'gemTierBonusChance', 0.4, 0, 1),
+        rareForLevelChance: num('item', 'rareForLevelChance', 0.72, 0, 1),
+        rareLevelJitterMin: integer('item', 'rareLevelJitterMin', -3, -20, 20),
+        rareLevelJitterMax: integer('item', 'rareLevelJitterMax', 5, -20, 20),
+    }),
+    monster: Object.freeze({
+        packSizeMin: integer('monster', 'packSizeMin', 3, 0, 30),
+        packSizeMax: integer('monster', 'packSizeMax', 6, 0, 30),
+        eliteChanceBase: num('monster', 'eliteChanceBase', 0.16, 0, 1),
+        eliteChancePerDepth: num('monster', 'eliteChancePerDepth', 0.008, 0, 1),
+        eliteChanceMax: num('monster', 'eliteChanceMax', 0.60, 0, 1),
+        championChance: num('monster', 'championChance', 0.20, 0, 1),
+        monsterLevelPerDepth: num('monster', 'monsterLevelPerDepth', 4, 0, 20),
+        monsterLevelJitter: integer('monster', 'monsterLevelJitter', 2, 0, 20),
+        monsterLevelMax: integer('monster', 'monsterLevelMax', 99, 1, 200),
+        hpLevelScale: num('monster', 'hpLevelScale', 0.14, 0, 5),
+        damageLevelScale: num('monster', 'damageLevelScale', 0.075, 0, 5),
+        defenseLevelScale: num('monster', 'defenseLevelScale', 0.06, 0, 5),
+        championHpMult: num('monster', 'championHpMult', 2.0, 0.1, 50),
+        championDamageMult: num('monster', 'championDamageMult', 1.2, 0.1, 50),
+        championAttackCdMult: num('monster', 'championAttackCdMult', 0.9, 0.1, 5),
+        eliteHpMult: num('monster', 'eliteHpMult', 3.0, 0.1, 50),
+        eliteDamageMult: num('monster', 'eliteDamageMult', 1.45, 0.1, 50),
+        eliteAttackSpeedMult: num('monster', 'eliteAttackSpeedMult', 1.15, 0.1, 10),
+        eliteDoubleModChance: num('monster', 'eliteDoubleModChance', 0.36, 0, 1),
+        expDepthScale: num('monster', 'expDepthScale', 0.35, 0, 10),
+        eliteExpMult: num('monster', 'eliteExpMult', 3.2, 0.1, 100),
+        championExpMult: num('monster', 'championExpMult', 1.9, 0.1, 100),
+        eliteGoldMult: num('monster', 'eliteGoldMult', 4, 0.1, 100),
+        championGoldMult: num('monster', 'championGoldMult', 2.2, 0.1, 100),
+        bossHpBase: num('monster', 'bossHpBase', 0.7, 0, 20),
+        bossHpDepthScale: num('monster', 'bossHpDepthScale', 0.13, 0, 10),
+        bossDamageDepthScale: num('monster', 'bossDamageDepthScale', 0.09, 0, 10),
+        bossDefenseDepthScale: num('monster', 'bossDefenseDepthScale', 0.08, 0, 10),
+        bossExpDepthScale: num('monster', 'bossExpDepthScale', 0.35, 0, 10),
+        bossGoldDepthScale: num('monster', 'bossGoldDepthScale', 0.40, 0, 10),
+        bossLevelPerDepth: num('monster', 'bossLevelPerDepth', 5, 0, 50),
+        bossLevelBase: num('monster', 'bossLevelBase', 5, 0, 200),
+        bossMinionCount: integer('monster', 'bossMinionCount', 4, 0, 20),
+        maxDepth: integer('monster', 'maxDepth', 99, 1, 999),
+        hpGlobalMult: num('monster', 'hpGlobalMult', 1.4, 0, 100),
+        damageGlobalMult: num('monster', 'damageGlobalMult', 0.8, 0, 100),
+        expGlobalMult: num('monster', 'expGlobalMult', 1, 0, 100),
+        goldGlobalMult: num('monster', 'goldGlobalMult', 1, 0, 100),
+    }),
+    // 元素真实状态：冰冷减速 / 火焰 DoT / 闪电随机 + 禁滞；控制时长折算与抗性减免。
+    // 数值为首轮建议，真机复测后定基线（见设定文档 8 节待复测项）。
+    status: Object.freeze({
+        cold: Object.freeze({
+            slowAmount: num('status', 'coldSlowAmount', 0.30, 0.05, 0.8),
+            slowDuration: num('status', 'coldSlowDuration', 2000, 300, 6000),
+        }),
+        fire: Object.freeze({
+            dotRatio: num('status', 'fireDotRatio', 0.08, 0.01, 0.5),
+            dotDuration: num('status', 'fireDotDuration', 3000, 500, 8000),
+            // DoT 每跳结算间隔（ms）；伤害总量按 dps × 间隔折算，不随间隔变化。
+            dotTickMs: num('status', 'fireDotTickMs', 1000, 300, 3000),
+            // 伤害字聚合展示周期（ms）：多个 DoT 跳在此周期内合并飘一次；0 表示每跳都飘。
+            dotFloatIntervalMs: num('status', 'fireDotFloatIntervalMs', 1000, 0, 4000),
+        }),
+        light: Object.freeze({
+            jitter: num('status', 'lightJitter', 0.20, 0, 0.5),
+            disableDuration: num('status', 'lightDisableDuration', 1400, 200, 4000),
+        }),
+        // 控制时长折算：Boss 减半，精英 / 冠军按 0.75，普通怪 1。
+        bossControlFactor: num('status', 'bossControlFactor', 0.5, 0.1, 1),
+        eliteControlFactor: num('status', 'eliteControlFactor', 0.75, 0.1, 1),
+        championControlFactor: num('status', 'championControlFactor', 0.75, 0.1, 1),
+        // 抗性减免权重：状态强度 / 时长 = 基准 × (1 - 抗性/100 × 权重)。
+        resistMitigationWeight: num('status', 'resistMitigationWeight', 0.6, 0, 1),
+    }),
+    // 四职业被动派生档位；首轮建议值，真机复测后定基线。
+    passive: Object.freeze({
+        // 法师：按最大蓝量百分比每秒回蓝（%/s），全元素穿透（%）。
+        sorceressManaRegenPercent: num('passive', 'sorceressManaRegenPercent', 2.0, 0, 20),
+        sorceressElemPen: num('passive', 'sorceressElemPen', 10, 0, 50),
+        // 狂战：低血（hpRatio 0–50%）区间线性叠加的物理穿透 / 增伤 / 吸血上限。
+        berserkerLowHpPen: num('passive', 'berserkerLowHpPen', 20, 0, 60),
+        berserkerLowHpDamage: num('passive', 'berserkerLowHpDamage', 25, 0, 100),
+        berserkerLowHpLifesteal: num('passive', 'berserkerLowHpLifesteal', 10, 0, 25),
+        berserkerDeathSaveMs: num('passive', 'berserkerDeathSaveMs', 5000, 1000, 15000),
+        berserkerReviveRatio: num('passive', 'berserkerReviveRatio', 0.30, 0.1, 0.9),
+        berserkerKillHpPerKill: num('passive', 'berserkerKillHpPerKill', 0.1, 0, 2),
+        // 德鲁伊：狼命中按伤害百分比回血给主人；守望自动熔岩冷却倍率 / 等级扣减。
+        druidWolfHealRatio: num('passive', 'druidWolfHealRatio', 0.10, 0, 0.5),
+        druidWardenCdMult: num('passive', 'druidWardenCdMult', 2, 1, 5),
+        druidWardenLevelOffset: num('passive', 'druidWardenLevelOffset', 1, 0, 3),
+        // 召唤狼承受怪物伤害的倍率：1 为全额，<1 更肉，>1 更脆。
+        druidWolfDamageTakenMult: num('passive', 'druidWolfDamageTakenMult', 0.85, 0.2, 2),
+    }),
+    progression: Object.freeze({
+        maxLevel: integer('progression', 'maxLevel', 50, 1, 200),
+        expBase: num('progression', 'expBase', 30, 1, 100000),
+        expLinear: num('progression', 'expLinear', 24, 0, 100000),
+        expQuadratic: num('progression', 'expQuadratic', 3.6, 0, 10000),
+        skillPointsPerLevel: integer('progression', 'skillPointsPerLevel', 1, 0, 20),
+        startingGold: num('progression', 'startingGold', 120, 0, 1000000),
+        startingHpPotions: integer('progression', 'startingHpPotions', 2, 0, 99),
+        startingMpPotions: integer('progression', 'startingMpPotions', 2, 0, 99),
+        stashBase: integer('progression', 'stashBase', 60, 0, 600),
+        stashBonus: integer('progression', 'stashBonus', 30, 0, 600),
+    }),
+    economy: Object.freeze({
+        maxPotions: integer('economy', 'maxPotions', 12, 1, 99),
+        autoHpThreshold: num('economy', 'autoHpThreshold', 0.30, 0, 1),
+        hpPotionRatio: num('economy', 'hpPotionRatio', 0.35, 0, 1),
+        mpPotionRatio: num('economy', 'mpPotionRatio', 0.40, 0, 1),
+        potionCooldownMs: num('economy', 'potionCooldownMs', 900, 0, 60000),
+        buyPotionCost: num('economy', 'buyPotionCost', 65, 0, 100000),
+        townPortalCost: num('economy', 'townPortalCost', 200, 0, 100000),
+        townPortalMax: integer('economy', 'townPortalMax', 30, 1, 99),
+        shopRefreshCost: num('economy', 'shopRefreshCost', 80, 0, 100000),
+        shopItemCount: integer('economy', 'shopItemCount', 5, 0, 20),
+        shopRareChance: num('economy', 'shopRareChance', 0.22, 0, 1),
+        shopPriceMultiplier: num('economy', 'shopPriceMultiplier', 1.25, 0, 20),
+        shopMinPrice: num('economy', 'shopMinPrice', 35, 0, 100000),
+        shopIlvlOffset: integer('economy', 'shopIlvlOffset', 2, 0, 50),
+        shopIlvlStep: integer('economy', 'shopIlvlStep', 1, 0, 20),
+        shopIlvlMax: integer('economy', 'shopIlvlMax', 90, 1, 200),
+        gambleBaseCost: num('economy', 'gambleBaseCost', 260, 0, 100000),
+        gambleLevelCost: num('economy', 'gambleLevelCost', 90, 0, 100000),
+        gambleUniqueChance: num('economy', 'gambleUniqueChance', 0.02, 0, 1),
+        gambleSetChance: num('economy', 'gambleSetChance', 0.04, 0, 1),
+        gambleRareChance: num('economy', 'gambleRareChance', 0.40, 0, 1),
+        gambleIlvlMin: integer('economy', 'gambleIlvlMin', -2, -50, 50),
+        gambleIlvlMax: integer('economy', 'gambleIlvlMax', 6, -50, 50),
+        gambleIlvlCap: integer('economy', 'gambleIlvlCap', 90, 1, 200),
+        deathGoldLoss: num('economy', 'deathGoldLoss', 0.10, 0, 1),
+    }),
+    classBase: Object.freeze({
+        sorceress: numericOverrides('classBase', 'sorceressBase'),
+        paladin: numericOverrides('classBase', 'paladinBase'),
+        berserker: numericOverrides('classBase', 'berserkerBase'),
+        druid: numericOverrides('classBase', 'druidBase'),
+    }),
+    // S04 营地数值：布局是 content 常量，移动/交互/相机是安全可回退数值。
+    camp: Object.freeze({
+        moveSpeed: num('camp', 'moveSpeed', 196, 40, 800),
+        playerRadius: num('camp', 'playerRadius', 13, 6, 40),
+        interactRadius: num('camp', 'interactRadius', 120, 40, 400),
+        cameraFollow: num('camp', 'cameraFollow', 7, 0.5, 30),
+        cameraDistance: num('camp', 'cameraDistance', 14, 6, 40),
+        cameraHeight: num('camp', 'cameraHeight', 13, 4, 40),
+    }),
+    // 玩家战场基础移动速度（像素/秒）；装备、技能、祝福提供的 moveSpeed 百分比在其上叠加。
+    player: Object.freeze({
+        moveSpeed: num('player', 'moveSpeed', 216, 40, 800),
+    }),
+    // 回响祝福：全部有安全回退，缺失/非法值不阻止游戏启动。
+    blessing: Object.freeze({
+        initialChoices: integer('blessing', 'initialChoices', 3, 1, 5),
+        freeRerolls: integer('blessing', 'freeRerolls', 1, 0, 5),
+        adRerolls: integer('blessing', 'adRerolls', 2, 0, 5),
+        adRerollsPerRun: integer('blessing', 'adRerollsPerRun', 6, 0, 30),
+        extraAdPerRun: integer('blessing', 'extraAdPerRun', 1, 0, 3),
+        extraEmberPerRun: integer('blessing', 'extraEmberPerRun', 1, 0, 3),
+        extraEmberCost: integer('blessing', 'extraEmberCost', 20, 0, 9999),
+        maxBlessings: integer('blessing', 'maxBlessings', 8, 1, 20),
+        maxRank: integer('blessing', 'maxRank', 3, 1, 5),
+        shrineChance: num('blessing', 'shrineChance', 0.60, 0, 1),
+        shrineChanceHighDepth: num('blessing', 'shrineChanceHighDepth', 0.75, 0, 1),
+        secondShrineChance: num('blessing', 'secondShrineChance', 0.15, 0, 1),
+        shrineFirstFloorGuaranteed: bool('blessing', 'shrineFirstFloorGuaranteed', true),
+        carryVitalsBetweenFloors: bool('blessing', 'carryVitalsBetweenFloors', true),
+        adDailyLimit: integer('blessing', 'adDailyLimit', 10, 0, 30),
+        extraEmberProduct: 'blessing_extra_draw',
+    }),
+});
+
+export function applyClassBase(classId, base) {
+    const overrides = TUNING.classBase[classId];
+    if (!overrides) return base;
+    return Object.assign({}, base, overrides);
+}

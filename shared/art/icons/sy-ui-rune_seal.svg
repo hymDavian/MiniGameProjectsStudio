@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="">
+  <defs>
+    <radialGradient id="sealBg" cx="50%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#b98ce8" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#160c22" stop-opacity=".96"/>
+    </radialGradient>
+  </defs>
+  <circle cx="48" cy="48" r="43" fill="url(#sealBg)" stroke="#c9a2f0" stroke-opacity=".5" stroke-width="2"/>
+  <circle cx="48" cy="48" r="36" fill="none" stroke="#c9a2f0" stroke-opacity=".2" stroke-width="1.2"/>
+  <path d="M48 16 L72 48 L48 80 L24 48 Z" fill="#b98ce822" stroke="#d9b6ff" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M48 29 L62 48 L48 67 L34 48 Z" fill="none" stroke="#f0d9ff" stroke-opacity=".9" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M48 38 L54 48 L48 58 L42 48 Z" fill="#f0d9ff" fill-opacity=".72"/>
+  <circle cx="48" cy="48" r="2.6" fill="#fff0ff"/>
+  <path d="M14 48 H18 M78 48 H82 M48 10 V14 M48 82 V86" stroke="#c9a2f0" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+</svg>

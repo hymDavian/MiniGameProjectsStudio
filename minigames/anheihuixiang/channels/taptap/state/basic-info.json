@@ -1,0 +1,152 @@
+{
+  "ok": true,
+  "data": {
+    "result": {
+      "fields": {
+        "category": {
+          "current_value": "rpg",
+          "field_id": "category",
+          "filled": true,
+          "input_type": "select",
+          "label": "游戏类型",
+          "options": [
+            "rpg",
+            "casual",
+            "action",
+            "strategy",
+            "simulation",
+            "trivia",
+            "arcade",
+            "adventure",
+            "card",
+            "sports",
+            "racing",
+            "puzzle",
+            "educational",
+            "music",
+            "word",
+            "board"
+          ],
+          "state": "required",
+          "value_labels": {
+            "action": "动作",
+            "adventure": "冒险",
+            "arcade": "街机",
+            "board": "桌面和棋类",
+            "card": "卡牌",
+            "casual": "休闲",
+            "educational": "教育",
+            "music": "音乐",
+            "puzzle": "益智",
+            "racing": "竞速",
+            "rpg": "角色扮演",
+            "simulation": "模拟",
+            "sports": "体育",
+            "strategy": "策略",
+            "trivia": "知识问答",
+            "word": "文字"
+          }
+        },
+        "description": {
+          "current_value": "《暗黑回响》是一款暗黑风刷宝 ARPG。法师、圣骑士、狂战士、德鲁伊四个职业各有自己的战斗节奏，从第一层暮林湖岸一路往下：随机生成的地牢、需要点亮的引路火盆、守在门后的守门者，以及散落各层的回响残片。\n\n战斗是即时的，走位、技能循环、血怒与回旋斩的爆发窗口都得自己掐准。真正的主角是装备：白装、蓝装、黄装到暗金，颜色不代表强弱，一条好词缀能顶半套装备；符文之语与宝石孔位，让同一套装备在不同构筑里完全不一样。\n\n每层开始可以挑一份回响祝福，熔火之心、饮血、猎心这类碎片会越叠越强，滚出属于你这一趟的流派。没有体力条，没有每日打卡，也不卖数值——存档保存在本地，想刷就刷。\n\n四职远征，随机地牢，词缀与符文之语。好东西不会频繁掉落，但值得等。",
+          "field_id": "description",
+          "filled": true,
+          "input_type": "textarea",
+          "label": "游戏简介",
+          "state": "required"
+        },
+        "description_ios": {
+          "field_id": "description_ios",
+          "filled": false,
+          "input_type": "textarea",
+          "label": "游戏简介(iOS)",
+          "state": "optional"
+        },
+        "icon": {
+          "current_value": {
+            "info": {
+              "format": "png",
+              "height": 512,
+              "image_ave": {
+                "rgb": "0x000000"
+              },
+              "size": 522922,
+              "width": 512
+            },
+            "url": "https://img-tc.tapimg.com/market/images/615ad783b82be92d5b25b830cdbe6143.png"
+          },
+          "field_id": "icon",
+          "filled": true,
+          "image_spec": {
+            "aspect_ratio": "1:1",
+            "content_note": "必须为方图，禁止自行切圆角",
+            "formats": [
+              "JPG",
+              "PNG"
+            ],
+            "min_height": 512,
+            "min_width": 512
+          },
+          "input_type": "image",
+          "label": "游戏图标",
+          "state": "required"
+        },
+        "icon_ios": {
+          "field_id": "icon_ios",
+          "filled": false,
+          "image_spec": {
+            "aspect_ratio": "1:1",
+            "content_note": "必须为方图，禁止自行切圆角",
+            "formats": [
+              "JPG",
+              "PNG"
+            ],
+            "min_height": 512,
+            "min_width": 512
+          },
+          "input_type": "image",
+          "label": "游戏图标(iOS)",
+          "state": "optional"
+        },
+        "title": {
+          "constraints": {
+            "max_length": 50,
+            "min_length": 1
+          },
+          "current_value": "暗黑回响",
+          "field_id": "title",
+          "filled": true,
+          "input_type": "text",
+          "label": "游戏名称",
+          "state": "required"
+        },
+        "title_ios": {
+          "field_id": "title_ios",
+          "filled": false,
+          "input_type": "text",
+          "label": "游戏名称(iOS)",
+          "state": "optional"
+        }
+      },
+      "module_id": "basic-info",
+      "revision": 1470808
+    },
+    "status": "completed"
+  },
+  "meta": {
+    "catalog": {
+      "source_version": "1.0.107",
+      "digest": "sha256:29cfaedc0b0740786a341b462c99163a95071f8d9fe1ca4076e82d64f4d21165",
+      "loaded_from": "cache"
+    }
+  },
+  "_notice": {
+    "update_check": {
+      "command": "taptap-cli update --check --json",
+      "message": "Automatic update check could not complete; run: taptap-cli update --check --json",
+      "reason": "timeout",
+      "status": "unavailable"
+    }
+  }
+}
+

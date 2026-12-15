@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1a1e18;color:#e8e2d6;font:13px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#252b22;border-bottom:1px solid #3d4a36;flex-wrap:wrap}
+.brand{font-weight:800;color:#f0c36a;margin-right:8px;white-space:nowrap}
+/* 页签独占一行、横向滚动：页签数量会随内容扩展增长，不能挤压工具区 */
+.tabs{display:flex;gap:4px;flex:1 1 100%;order:3;overflow-x:auto;flex-wrap:nowrap;padding-top:2px}
+.tabs::-webkit-scrollbar{height:6px}
+.tabs::-webkit-scrollbar-thumb{background:#3d4a36;border-radius:3px}
+.tabs button,.tools button{border:1px solid #5a6a50;background:#2d362c;color:#e8e2d6;padding:6px 10px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.tabs button.active{background:#3f5238;border-color:#f0c36a;color:#f0c36a}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;order:2;margin-left:auto}
+.tools .link{color:#9fd0ff;text-decoration:none;margin-left:6px}
+.tools button.primary{background:linear-gradient(180deg,#e7c27a,#b8893d);color:#1a1408;border-color:#c9a45c;font-weight:800}
+.tools .status{font-size:12px;color:#9aa891;max-width:280px}
+.layout{display:grid;grid-template-columns:280px 1fr;flex:1;min-height:0}
+.tree{border-right:1px solid #3d4a36;background:#151914;padding:8px;overflow:auto}
+#search{width:100%;margin-bottom:8px;padding:6px 8px;border-radius:4px;border:1px solid #4a5844;background:#0f130e;color:inherit}
+#tree-list button{display:block;width:100%;text-align:left;margin:2px 0;padding:6px 8px;border:0;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+#tree-list button:hover{background:#243022}
+#tree-list button.active{background:#3a4a34;color:#f0c36a}
+#tree-list .folder{margin:8px 0 4px;font-size:11px;color:#9aa891;font-weight:700}
+.panel{padding:12px 16px;overflow:auto}
+.prop-grid{display:grid;grid-template-columns:180px 1fr;gap:6px 10px;max-width:900px}
+.prop-grid label{color:#cbb996;padding-top:6px}
+.prop-grid input,.prop-grid select,.prop-grid textarea{width:100%;padding:6px 8px;border-radius:4px;border:1px solid #4a5844;background:#0f130e;color:inherit}
+.prop-grid textarea{min-height:72px;font-family:ui-monospace,Consolas,monospace}
+.extra{margin-top:16px;max-width:900px}
+.extra h3{margin:12px 0 8px;color:#f0c36a;font-size:14px}
+.effect-row,.eca-row{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px;padding:8px;background:#121610;border:1px solid #334032;border-radius:6px}
+.effect-row textarea,.eca-row textarea{flex:1;min-height:54px;font-family:ui-monospace,Consolas,monospace;background:#0b0e0a;color:#d7e0d0;border:1px solid #3d4a36;border-radius:4px;padding:6px}
+.hint{color:#9aa891;font-size:12px;margin:4px 0 10px}
+.empty{color:#9aa891;margin-top:40px;text-align:center}
+#edit-title{margin:0 0 12px;color:#f0c36a}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.tree{max-height:30vh}}
+
+/* ---- JSON 树编辑（doc 型页签） ---- */
+.json-root{max-width:1000px}
+.json-node{margin:2px 0}
+.json-kids{margin-left:14px;padding-left:8px;border-left:1px dashed #33402f}
+.json-head{display:flex;align-items:center;gap:6px;padding:3px 0}
+.json-caret{border:0;background:transparent;color:#9aa891;cursor:pointer;width:18px;padding:0}
+.json-key{color:#d8c9a4;font-family:ui-monospace,Consolas,monospace;font-size:12px;min-width:120px}
+.json-count{color:#6f7f68;font-size:11px}
+.json-row{display:flex;align-items:center;gap:8px;padding:2px 0}
+.json-input{flex:1;max-width:420px;padding:4px 8px;border-radius:4px;border:1px solid #3d4a36;background:#0f130e;color:#e8e2d6;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.json-del{border:1px solid #6a4a44;background:#3a2520;color:#ff9b8a;border-radius:4px;padding:1px 7px;cursor:pointer;font-size:11px}
+.json-add{border:1px dashed #4a5844;background:transparent;color:#9aa891;border-radius:4px;padding:3px 9px;margin:4px 0 8px;cursor:pointer;font-size:12px}
+.json-add:hover{color:#f0c36a;border-color:#c9a45c}
+#tree-list .muted{color:#6f7f68;font-size:11px;margin:6px 2px}
+/* ---- 资源页工单汇总 ---- */
+.asset-summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;max-width:1000px;margin:0 0 10px;padding:8px 10px;background:#121610;border:1px solid #334032;border-radius:6px;font-size:12px;color:#9aa891}
+.asset-summary .ok{color:#7fd08a}
+.asset-summary .wip{color:#f0c36a}
+.asset-summary .todo{color:#ff9b8a}
+.asset-filter{display:flex;align-items:center;gap:4px;margin-left:auto;cursor:pointer;color:#d8c9a4;white-space:nowrap}
+.json-root.only-todo .json-node[data-state]:not([data-state="todo"]){display:none}

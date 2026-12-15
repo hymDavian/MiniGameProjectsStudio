@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="图鉴进度 50%">
+  <g fill="none" stroke="#d8a95e" stroke-linejoin="round">
+    <path d="M64 42 C50 31 34 29 18 34 V94 C34 89 50 91 64 102 C78 91 94 89 110 94 V34 C94 29 78 31 64 42 Z" stroke-width="4"/>
+    <path d="M64 42 V102" stroke-width="2.5" stroke-opacity=".65"/>
+    <path d="M28 44 C38 42 48 44 56 49 M28 58 C38 56 48 58 56 63 M28 72 C38 70 48 72 56 77 M28 86 C38 84 48 86 56 91" stroke-width="2" stroke-opacity=".5"/>
+    <path d="M72 49 C80 44 90 42 100 44 M72 63 C80 58 90 56 100 58 M72 77 C80 72 90 70 100 72 M72 91 C80 86 90 84 100 86" stroke-width="2" stroke-opacity=".5"/>
+  </g>
+  <g fill="none" stroke="#f0c987" stroke-width="3">
+    <path d="M64 12 L73 21 L64 30 L55 21 Z"/>
+  </g>
+  <path d="M64 18 L68 21 L64 24 L60 21 Z" fill="#7fd6c8" fill-opacity=".65"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="">
+  <defs>
+    <radialGradient id="pm-bg" cx="50%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#f0c987" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#10131a" stop-opacity=".96"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="106" fill="url(#pm-bg)" stroke="#f0c987" stroke-opacity=".5" stroke-width="5"/>
+  <path d="M82 178 L164 92 L178 78 L168 104 L172 108 L186 96 L182 124 L100 196 Z" fill="#f0c98722" stroke="#f0c987" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M100 150 L132 182" stroke="#f0c987" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="178" cy="80" r="8" fill="#ffe6b3" fill-opacity=".55"/>
+</svg>

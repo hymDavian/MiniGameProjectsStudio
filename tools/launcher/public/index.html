@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小游戏测试台</title>
+<style>
+  :root {
+    --bg: #12141a;
+    --card: #1c202a;
+    --card-hover: #232838;
+    --line: #2c3242;
+    --text: #e8ecf3;
+    --muted: #93a0b5;
+    --accent: #4f8cff;
+    --green: #35c48d;
+    --yellow: #e8b339;
+    --red: #f0656b;
+    --purple: #a98bff;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 22px; flex-wrap: wrap; gap: 12px;
+  }
+  header h1 { font-size: 24px; letter-spacing: 1px; }
+  header .sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .actions { display: flex; gap: 10px; align-items: center; }
+
+  button {
+    border: 1px solid transparent; border-radius: 10px; cursor: pointer;
+    font-size: 13px; padding: 8px 14px; transition: all .15s; font-family: inherit;
+  }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #3d7bf0; }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn-ghost:hover:not(:disabled) { background: var(--card-hover); }
+  .btn-danger { background: transparent; color: var(--red); border-color: #5a3238; }
+  .btn-danger:hover:not(:disabled) { background: #2a1d22; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .card:hover { background: var(--card-hover); }
+  .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .title { font-size: 17px; font-weight: 600; }
+  .id { color: var(--muted); font-size: 12px; margin-top: 4px; font-family: monospace; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .badge {
+    font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .badge.type-vite { color: var(--accent); border-color: #2c4a7a; }
+  .badge.type-static { color: var(--green); border-color: #255644; }
+  .badge.type-maker { color: var(--purple); border-color: #463a6b; }
+  .badge.type-unknown { color: var(--muted); }
+  .badge.registered { color: var(--green); border-color: #255644; }
+  .badge.unregistered { color: var(--yellow); border-color: #5a4a22; }
+
+  .meta { color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .meta b { color: var(--text); font-weight: normal; }
+
+  .status-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .st-stopped .dot { background: var(--muted); }
+  .st-starting .dot { background: var(--yellow); animation: pulse 1s infinite; }
+  .st-running .dot { background: var(--green); }
+  .st-error .dot { background: var(--red); }
+  .st-starting { color: var(--yellow); }
+  .st-running { color: var(--green); }
+  .st-error { color: var(--red); }
+
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-row button { flex: 1; min-width: 88px; }
+
+  .url-box {
+    font-family: monospace; font-size: 12px; color: var(--green);
+    background: #141822; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px;
+    word-break: break-all;
+  }
+  .err-box { color: var(--red); font-size: 12px; background: #26171b; border: 1px solid #5a3238; border-radius: 8px; padding: 8px 10px; }
+
+  details { border-top: 1px solid var(--line); padding-top: 10px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 12px; user-select: none; }
+  .log {
+    margin-top: 10px; background: #0d1016; border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px; font-family: monospace; font-size: 12px; line-height: 1.7;
+    max-height: 220px; overflow-y: auto; white-space: pre-wrap; word-break: break-all;
+  }
+  .log .line { color: #c8d2e0; }
+  .log .line.error { color: var(--red); }
+  .empty { color: var(--muted); font-size: 12px; }
+
+  .footer { margin-top: 26px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>小游戏测试台</h1>
+      <div class="sub">列出已登记运行入口的子游戏，一键启动本地预览 / 停止 / 浏览器打开测试</div>
+    </div>
+    <div class="actions">
+      <button class="btn-ghost" id="refresh">刷新列表</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="footer">
+    登记方式：在 <code>tools/launcher/registry.json</code> 中新增一条子游戏记录（id、type：vite / static / maker、preferredPort）。
+    <br>vite 游戏自动拉起开发服务器；static 游戏由内置静态服务器直跑；maker 游戏通过 TapTap Maker 本地预览窗口运行。
+  </div>
+</div>
+
+<script>
+const grid = document.getElementById('grid');
+const expanded = new Set();
+let games = [];
+
+const TYPE_LABEL = { vite: 'Vite H5', static: '静态页面', maker: 'Maker', unknown: '未识别' };
+const ST_LABEL = { stopped: '已停止', starting: '启动中', running: '运行中', error: '错误' };
+
+function el(tag, attrs = {}, html = '') {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (html) e.innerHTML = html;
+  return e;
+}
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  return res.json();
+}
+
+function render() {
+  grid.innerHTML = '';
+  for (const g of games) {
+    const card = el('div', { class: 'card' });
+
+    const head = el('div', { class: 'card-head' });
+    const headL = el('div');
+    headL.appendChild(el('div', { class: 'title' }, g.title));
+    headL.appendChild(el('div', { class: 'id' }, g.id + (g.dir ? ' · ' + g.dir : '')));
+    const badges = el('div', { class: 'badges' });
+    badges.appendChild(el('span', { class: 'badge type-' + g.type }, TYPE_LABEL[g.type] || g.type));
+    badges.appendChild(el('span', { class: 'badge ' + (g.registered ? 'registered' : 'unregistered') },
+      g.registered ? '已注册' : '未注册'));
+    head.appendChild(headL);
+    head.appendChild(badges);
+    card.appendChild(head);
+
+    if (g.note) card.appendChild(el('div', { class: 'meta' }, g.note));
+
+    const meta = el('div', { class: 'meta' });
+    if (g.platforms && g.platforms.length) meta.innerHTML = '平台：<b>' + g.platforms.join(' / ') + '</b>';
+    card.appendChild(meta);
+
+    const status = el('div', { class: 'status-row st-' + g.status });
+    status.innerHTML = '<span class="dot"></span><span>' + ST_LABEL[g.status] + (g.port ? `（端口 ${g.port}）` : '') + '</span>';
+    card.appendChild(status);
+
+    if (g.error) card.appendChild(el('div', { class: 'err-box' }, g.error));
+    if (g.url) card.appendChild(el('div', { class: 'url-box' }, g.url));
+
+    const row = el('div', { class: 'btn-row' });
+    const startBtn = el('button', { class: 'btn-primary' }, '启动测试');
+    const stopBtn = el('button', { class: 'btn-danger' }, '停止');
+    const openBtn = el('button', { class: 'btn-ghost' }, '浏览器打开');
+
+    const running = g.status === 'running' || g.status === 'starting';
+    startBtn.disabled = running || g.type === 'unknown' || !g.exists;
+    stopBtn.disabled = g.status === 'stopped' || g.status === 'error';
+    openBtn.disabled = !g.url;
+
+    startBtn.onclick = async () => { await api(`/api/games/${encodeURIComponent(g.id)}/start`, { method: 'POST' }); refresh(); };
+    stopBtn.onclick = async () => { await api(`/api/games/${encodeURIComponent(g.id)}/stop`, { method: 'POST' }); refresh(); };
+    openBtn.onclick = async () => { await api(`/api/games/${encodeURIComponent(g.id)}/open`, { method: 'POST' }); };
+
+    row.appendChild(startBtn);
+    row.appendChild(stopBtn);
+    row.appendChild(openBtn);
+    card.appendChild(row);
+
+    const det = el('details');
+    if (expanded.has(g.id)) det.open = true;
+    const sum = el('summary', {}, '运行日志' + (g.logCount ? `（${g.logCount}）` : ''));
+    det.appendChild(sum);
+    const logBox = el('div', { class: 'log', id: 'log-' + g.id });
+    det.appendChild(logBox);
+    det.addEventListener('toggle', () => {
+      if (det.open) expanded.add(g.id); else expanded.delete(g.id);
+    });
+    card.appendChild(det);
+
+    grid.appendChild(card);
+  }
+}
+
+async function loadLogs(g) {
+  if (!expanded.has(g.id)) return;
+  const box = document.getElementById('log-' + g.id);
+  if (!box) return;
+  const data = await api(`/api/games/${encodeURIComponent(g.id)}/logs?cursor=0`);
+  if (!data.logs || !data.logs.length) { box.innerHTML = '<div class="empty">暂无日志</div>'; return; }
+  box.innerHTML = data.logs.map(l =>
+    `<div class="line ${l.level === 'error' ? 'error' : ''}">${escapeHtml(l.text)}</div>`
+  ).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function refresh() {
+  const data = await api('/api/games');
+  games = data.games || [];
+  render();
+  for (const g of games) await loadLogs(g);
+}
+
+document.getElementById('refresh').onclick = refresh;
+refresh();
+setInterval(refresh, 2500);
+</script>
+</body>
+</html>

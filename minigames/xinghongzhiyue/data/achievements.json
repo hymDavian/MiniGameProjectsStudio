@@ -1,0 +1,604 @@
+{
+  "_doc": "成就与徽章。condition.type 由 AchievementKit 解释；rewards 支持 badge / currency。",
+  "badges": {
+    "badge_ch1": {
+      "id": "badge_ch1",
+      "title": "暮村火种",
+      "glyph": "Ⅰ",
+      "tint": "#c9a45a"
+    },
+    "badge_ch2": {
+      "id": "badge_ch2",
+      "title": "断桥夜灯",
+      "glyph": "Ⅱ",
+      "tint": "#88aacc"
+    },
+    "badge_ch3": {
+      "id": "badge_ch3",
+      "title": "锈脉齿轮",
+      "glyph": "Ⅲ",
+      "tint": "#c48a5a"
+    },
+    "badge_ch4": {
+      "id": "badge_ch4",
+      "title": "祭坛血印",
+      "glyph": "Ⅳ",
+      "tint": "#c06070"
+    },
+    "badge_all_normal": {
+      "id": "badge_all_normal",
+      "title": "初息全通",
+      "glyph": "◎",
+      "tint": "#e7c27a"
+    },
+    "badge_all_nightmare": {
+      "id": "badge_all_nightmare",
+      "title": "噩梦全通",
+      "glyph": "☾",
+      "tint": "#9aa8d4"
+    },
+    "badge_hell4": {
+      "id": "badge_hell4",
+      "title": "地狱终契",
+      "glyph": "☠",
+      "tint": "#a04040"
+    },
+    "badge_chal1": {
+      "id": "badge_chal1",
+      "title": "回响猎手",
+      "glyph": "⚔",
+      "tint": "#ffab91"
+    },
+    "badge_chal2": {
+      "id": "badge_chal2",
+      "title": "雾渊行者",
+      "glyph": "☁",
+      "tint": "#90a4ae"
+    },
+    "badge_chal3": {
+      "id": "badge_chal3",
+      "title": "锈蚀放逐",
+      "glyph": "⛓",
+      "tint": "#a1887f"
+    },
+    "badge_chal4": {
+      "id": "badge_chal4",
+      "title": "血嗣克星",
+      "glyph": "✝",
+      "tint": "#e57373"
+    },
+    "badge_chal_all": {
+      "id": "badge_chal_all",
+      "title": "四门破封",
+      "glyph": "✦",
+      "tint": "#f0c36a"
+    },
+    "badge_unbroken_1": {
+      "id": "badge_unbroken_1",
+      "title": "未破之契·一",
+      "glyph": "①",
+      "tint": "#b9f6ca"
+    },
+    "badge_unbroken_2": {
+      "id": "badge_unbroken_2",
+      "title": "未破之契·二",
+      "glyph": "②",
+      "tint": "#b9f6ca"
+    },
+    "badge_unbroken_3": {
+      "id": "badge_unbroken_3",
+      "title": "未破之契·三",
+      "glyph": "③",
+      "tint": "#b9f6ca"
+    },
+    "badge_unbroken_4": {
+      "id": "badge_unbroken_4",
+      "title": "未破之契·四",
+      "glyph": "④",
+      "tint": "#b9f6ca"
+    },
+    "badge_contract_10": {
+      "id": "badge_contract_10",
+      "title": "契约学徒",
+      "glyph": "📜",
+      "tint": "#88c0a8"
+    },
+    "badge_contract_50": {
+      "id": "badge_contract_50",
+      "title": "契约执事",
+      "glyph": "📜",
+      "tint": "#66bb9a"
+    },
+    "badge_legend_10": {
+      "id": "badge_legend_10",
+      "title": "十件传奇",
+      "glyph": "◆",
+      "tint": "#ffe082"
+    },
+    "badge_sell_50": {
+      "id": "badge_sell_50",
+      "title": "熔炉清仓",
+      "glyph": "💰",
+      "tint": "#d4b483"
+    },
+    "badge_cliff_all": {
+      "id": "badge_cliff_all",
+      "title": "崖边学步",
+      "glyph": "↓",
+      "tint": "#78909c"
+    },
+    "badge_camp_100": {
+      "id": "badge_camp_100",
+      "title": "侧翼清扫",
+      "glyph": "🐺",
+      "tint": "#a5d6a7"
+    },
+    "badge_camp_500": {
+      "id": "badge_camp_500",
+      "title": "兽群克星",
+      "glyph": "🐺",
+      "tint": "#66bb6a"
+    }
+  },
+  "achievements": {
+    "clear_ch1": {
+      "id": "clear_ch1",
+      "category": "campaign",
+      "title": "暮村落幕",
+      "desc": "通关第 1 章（任意难度）",
+      "condition": {
+        "type": "clearChapter",
+        "chapter": 1
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_ch1"
+        },
+        {
+          "type": "currency",
+          "id": "gold",
+          "n": 25
+        }
+      ]
+    },
+    "clear_ch2": {
+      "id": "clear_ch2",
+      "category": "campaign",
+      "title": "断桥落幕",
+      "desc": "通关第 2 章（任意难度）",
+      "condition": {
+        "type": "clearChapter",
+        "chapter": 2
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_ch2"
+        },
+        {
+          "type": "currency",
+          "id": "gold",
+          "n": 30
+        }
+      ]
+    },
+    "clear_ch3": {
+      "id": "clear_ch3",
+      "category": "campaign",
+      "title": "锈脉落幕",
+      "desc": "通关第 3 章（任意难度）",
+      "condition": {
+        "type": "clearChapter",
+        "chapter": 3
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_ch3"
+        },
+        {
+          "type": "currency",
+          "id": "gold",
+          "n": 35
+        }
+      ]
+    },
+    "clear_ch4": {
+      "id": "clear_ch4",
+      "category": "campaign",
+      "title": "祭坛落幕",
+      "desc": "通关第 4 章（任意难度）",
+      "condition": {
+        "type": "clearChapter",
+        "chapter": 4
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_ch4"
+        },
+        {
+          "type": "currency",
+          "id": "gold",
+          "n": 40
+        }
+      ]
+    },
+    "all_normal": {
+      "id": "all_normal",
+      "category": "campaign",
+      "title": "初息全境",
+      "desc": "四章均以初息或更高难度通关",
+      "condition": {
+        "type": "allClearMin",
+        "difficulty": "normal"
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_all_normal"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 3
+        }
+      ]
+    },
+    "all_nightmare": {
+      "id": "all_nightmare",
+      "category": "difficulty",
+      "title": "噩梦全境",
+      "desc": "四章均以噩梦或更高难度通关",
+      "condition": {
+        "type": "allClearMin",
+        "difficulty": "nightmare"
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_all_nightmare"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 5
+        }
+      ]
+    },
+    "hell_ch4": {
+      "id": "hell_ch4",
+      "category": "difficulty",
+      "title": "地狱终契",
+      "desc": "以地狱难度通关第 4 章",
+      "condition": {
+        "type": "clearChapterMin",
+        "chapter": 4,
+        "difficulty": "hell"
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_hell4"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 8
+        }
+      ]
+    },
+    "chal_ch1": {
+      "id": "chal_ch1",
+      "category": "challenge",
+      "title": "放逐回响",
+      "desc": "首次击杀第 1 章挑战 BOSS",
+      "condition": {
+        "type": "challengeKill",
+        "chapter": 1
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_chal1"
+        }
+      ]
+    },
+    "chal_ch2": {
+      "id": "chal_ch2",
+      "category": "challenge",
+      "title": "放逐雾渊",
+      "desc": "首次击杀第 2 章挑战 BOSS",
+      "condition": {
+        "type": "challengeKill",
+        "chapter": 2
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_chal2"
+        }
+      ]
+    },
+    "chal_ch3": {
+      "id": "chal_ch3",
+      "category": "challenge",
+      "title": "放逐锈蚀",
+      "desc": "首次击杀第 3 章挑战 BOSS",
+      "condition": {
+        "type": "challengeKill",
+        "chapter": 3
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_chal3"
+        }
+      ]
+    },
+    "chal_ch4": {
+      "id": "chal_ch4",
+      "category": "challenge",
+      "title": "放逐血嗣",
+      "desc": "首次击杀第 4 章挑战 BOSS",
+      "condition": {
+        "type": "challengeKill",
+        "chapter": 4
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_chal4"
+        }
+      ]
+    },
+    "chal_all": {
+      "id": "chal_all",
+      "category": "challenge",
+      "title": "四门破封",
+      "desc": "四章挑战 BOSS 均曾首杀",
+      "condition": {
+        "type": "challengeAll"
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_chal_all"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 4
+        }
+      ]
+    },
+    "no_revive_1": {
+      "id": "no_revive_1",
+      "category": "combat",
+      "title": "未破之契·一",
+      "desc": "第 1 章零誓石复活通关",
+      "condition": {
+        "type": "clearNoRevive",
+        "chapter": 1
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_unbroken_1"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 2
+        }
+      ]
+    },
+    "no_revive_2": {
+      "id": "no_revive_2",
+      "category": "combat",
+      "title": "未破之契·二",
+      "desc": "第 2 章零誓石复活通关",
+      "condition": {
+        "type": "clearNoRevive",
+        "chapter": 2
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_unbroken_2"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 2
+        }
+      ]
+    },
+    "no_revive_3": {
+      "id": "no_revive_3",
+      "category": "combat",
+      "title": "未破之契·三",
+      "desc": "第 3 章零誓石复活通关",
+      "condition": {
+        "type": "clearNoRevive",
+        "chapter": 3
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_unbroken_3"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 2
+        }
+      ]
+    },
+    "no_revive_4": {
+      "id": "no_revive_4",
+      "category": "combat",
+      "title": "未破之契·四",
+      "desc": "第 4 章零誓石复活通关",
+      "condition": {
+        "type": "clearNoRevive",
+        "chapter": 4
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_unbroken_4"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 3
+        }
+      ]
+    },
+    "contract_10": {
+      "id": "contract_10",
+      "category": "combat",
+      "title": "契约学徒",
+      "desc": "累计完成 10 次契约",
+      "condition": {
+        "type": "statAtLeast",
+        "key": "contractsDone",
+        "n": 10
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_contract_10"
+        },
+        {
+          "type": "currency",
+          "id": "gold",
+          "n": 40
+        }
+      ]
+    },
+    "contract_50": {
+      "id": "contract_50",
+      "category": "combat",
+      "title": "契约执事",
+      "desc": "累计完成 50 次契约",
+      "condition": {
+        "type": "statAtLeast",
+        "key": "contractsDone",
+        "n": 50
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_contract_50"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 3
+        }
+      ]
+    },
+    "legend_10": {
+      "id": "legend_10",
+      "category": "collect",
+      "title": "十件传奇",
+      "desc": "累计获得 10 件传奇装备",
+      "condition": {
+        "type": "statAtLeast",
+        "key": "legendaryLooted",
+        "n": 10
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_legend_10"
+        }
+      ]
+    },
+    "sell_50": {
+      "id": "sell_50",
+      "category": "collect",
+      "title": "熔炉清仓",
+      "desc": "累计出售 / 分解 50 件物品",
+      "condition": {
+        "type": "statAtLeast",
+        "key": "itemsSold",
+        "n": 50
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_sell_50"
+        },
+        {
+          "type": "currency",
+          "id": "gold",
+          "n": 50
+        }
+      ]
+    },
+    "cliff_all": {
+      "id": "cliff_all",
+      "category": "explore",
+      "title": "崖边学步",
+      "desc": "???",
+      "condition": {
+        "type": "cliffAllChapters"
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_cliff_all"
+        }
+      ],
+      "hidden": true
+    },
+    "camp_100": {
+      "id": "camp_100",
+      "category": "combat",
+      "title": "侧翼清扫",
+      "desc": "累计清空 100 处中立群落",
+      "condition": {
+        "type": "statAtLeast",
+        "key": "campsCleared",
+        "n": 100
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_camp_100"
+        },
+        {
+          "type": "currency",
+          "id": "gold",
+          "n": 30
+        }
+      ]
+    },
+    "camp_500": {
+      "id": "camp_500",
+      "category": "combat",
+      "title": "兽群克星",
+      "desc": "累计清空 500 处中立群落",
+      "condition": {
+        "type": "statAtLeast",
+        "key": "campsCleared",
+        "n": 500
+      },
+      "rewards": [
+        {
+          "type": "badge",
+          "badgeId": "badge_camp_500"
+        },
+        {
+          "type": "currency",
+          "id": "bloodSeal",
+          "n": 4
+        }
+      ]
+    }
+  }
+}

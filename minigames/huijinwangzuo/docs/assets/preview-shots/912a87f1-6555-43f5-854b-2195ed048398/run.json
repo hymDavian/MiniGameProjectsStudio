@@ -1,0 +1,10 @@
+{
+  "run_id": "912a87f1-6555-43f5-854b-2195ed048398",
+  "project_realpath": "G:\\MyProjects\\taptap\\tapzhizao",
+  "started_at": "2026-11-27T13:03:54.692Z",
+  "phase": "finished",
+  "owner_pid": 25484,
+  "runtime_launch_pending": false,
+  "finished_at": "2026-11-27T13:04:20.420Z",
+  "result": "FAIL"
+}
