@@ -21,31 +21,51 @@ export function guideHintSeen(profile, key) {
     return Array.isArray(quest.seenHints) && quest.seenHints.includes(key);
 }
 
+/** 玩家手动关闭过的提示：持久化，后续不再自动弹出。 */
+export function guideHintDismissed(profile, key) {
+    const quest = questOf(profile);
+    if (!quest || !key) return false;
+    return Array.isArray(quest.dismissedHints) && quest.dismissedHints.includes(key);
+}
+
+/** 章节是否已首通；已通关章节的旧提示不再回填队列。 */
+function chapterCleared(quest, chapterDef) {
+    const record = quest?.chapters?.[String(chapterDef.id)];
+    if (record?.cleared === true) return true;
+    return Array.isArray(quest?.firstClears)
+        && quest.firstClears.includes(chapterDef.chapterEndDepth);
+}
+
 /**
  * 当前应排队/展示的余烬之声，按关键时刻排序并过滤已提示项。
- * 只返回有真实依据的提示；seenHints 是唯一去重真源。
+ * 只返回有真实依据的提示；seenHints 是唯一去重真源，dismissedHints 记录手动关闭。
+ * 队列只保留当前章节相关提示；离开章节/已通关后不回填旧章节提示。
  */
 export function voiceCandidates({ profile, run } = {}) {
     const quest = questOf(profile);
     const out = [];
     if (!quest) return out;
-    if (!guideHintSeen(profile, QUEST_GUIDE_ENTRY.key)) out.push(QUEST_GUIDE_ENTRY);
+    const eligible = (hint) => hint && !guideHintSeen(profile, hint.key)
+        && !guideHintDismissed(profile, hint.key);
+    if (eligible(QUEST_GUIDE_ENTRY)) out.push(QUEST_GUIDE_ENTRY);
     const chapter = run && run.depth ? chapterForDepth(run.depth) : null;
     if (chapter) {
         const hint = chapterVoiceHint(chapter);
-        if (hint && !guideHintSeen(profile, hint.key)) out.push(hint);
+        if (eligible(hint)) out.push(hint);
     }
     const hasSide = run?.quests?.mode === QUEST_MODE.FULL
         && (run.quests.targets || []).some((target) => target.kind === 'side');
-    if (hasSide && !guideHintSeen(profile, QUEST_GUIDE_FIRST_SIDE.key)) {
+    if (hasSide && eligible(QUEST_GUIDE_FIRST_SIDE)) {
         out.push(QUEST_GUIDE_FIRST_SIDE);
     }
     for (const chapterDef of QUEST_CHAPTERS) {
         // 第三/终章没有新烬印，不能把空 sealKey 当作可领取凭证。
         if (!chapterHasSeal(chapterDef)) continue;
         if (quest.fragments?.[chapterDef.sealKey] !== true) continue;
+        // 已通关章节的烬印提示属于旧章节内容，不回填队列。
+        if (chapterCleared(quest, chapterDef)) continue;
         const hint = sealVoiceHint(chapterDef);
-        if (hint && !guideHintSeen(profile, hint.key)) out.push(hint);
+        if (eligible(hint)) out.push(hint);
     }
     return out;
 }

@@ -168,11 +168,18 @@ function makeLoadingPort() {
         if (task.status !== 'running' || (nextLoaded <= task.loaded && nextTotal === task.total)) return;
         task.loaded = nextLoaded; task.total = nextTotal; touch();
     }
-    function doneTask(token) { const task = state.tasks[token]; if (!task) return; task.status = 'done'; task.loaded = task.total || 1; touch(); }
+    function doneTask(token) { const task = state.tasks[token]; if (!task) return; task.status = 'done'; task.loaded = task.total || 1; touch(); settleIfIdle(); }
     function failTask(token, message) {
         const task = state.tasks[token]; if (!task) return;
         task.status = 'error'; task.message = safeMessage(message || '加载失败'); task.loaded = task.total || 1;
-        diagnostic('task_error', new Error(task.message)); touch();
+        diagnostic('task_error', new Error(task.message)); touch(); settleIfIdle();
+    }
+    // 任一任务收口后，若已无残留进行中任务且全局未失败，自动关门；避免迟到任务收口后无人再次判定。
+    function settleIfIdle() {
+        if (state.failed || counts().active) return;
+        state.stage = 'ready'; state.stageText = stageNames.ready; state.ready = true;
+        state.active = false; render(); screen.style.display = 'none';
+        if (state.timer) clearInterval(state.timer); state.timer = null;
     }
     more.addEventListener('click', function () {
         details.style.display = details.style.display === 'block' ? 'none' : 'block';
@@ -206,9 +213,7 @@ function makeLoadingPort() {
         },
         complete: function () {
             if (state.failed || counts().active) return false;
-            state.stage = 'ready'; state.stageText = stageNames.ready; state.ready = true;
-            state.active = false; render(); screen.style.display = 'none';
-            if (state.timer) clearInterval(state.timer); state.timer = null; return true;
+            settleIfIdle(); return true;
         },
         isBlocking: function () { return state.active; },
         snapshot: snapshot,

@@ -217,7 +217,7 @@ function s08PacingMatrix() {
         && QUEST_SIDE_LIMITS.dangerousChance === 0.35
         && dangerTemplates.length >= 1
         && dangerTemplates.every((template) => template.minDepth >= 4);
-    const guideOk = QUEST_GUIDE.rateLimitMs === 90000 && QUEST_GUIDE.queueLimit === 4;
+    const guideOk = QUEST_GUIDE.rateLimitMs === 180000 && QUEST_GUIDE.queueLimit === 2;
     const offersOk = QUEST_SIDE_LIMITS.offerCount === 2 && QUEST_SIDE_LIMITS.maxAccepted === 2;
     const mainGold = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((depth) => mainRewardGold(depth));
     const sideGold = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((depth) => sideRewardGold(depth));

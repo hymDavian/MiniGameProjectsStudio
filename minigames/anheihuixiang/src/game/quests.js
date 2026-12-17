@@ -218,6 +218,7 @@ export function sanitizeQuestProfile(raw, options = {}) {
     quest.titles = textList(raw.titles, 20);
     quest.endless = { unlocked: raw.endless?.unlocked === true };
     quest.seenHints = textList(raw.seenHints, QUEST_LIMITS.seenHintLimit);
+    quest.dismissedHints = textList(raw.dismissedHints, QUEST_LIMITS.seenHintLimit);
     quest.history = textList(raw.history, QUEST_LIMITS.historyLimit);
     quest.codex = textList(raw.codex, QUEST_LIMITS.codexLimit);
     quest.saveState = raw.saveState === 'dirty' ? 'dirty' : 'clean';

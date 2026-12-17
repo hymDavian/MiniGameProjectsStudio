@@ -1536,7 +1536,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-f165211309f45251841b3942/agent-f165211309f45251841b3942-animation.json",
       "preview_path": "public/sprite/agent-f165211309f45251841b3942/agent-f165211309f45251841b3942-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": true,
       "playback_duration_seconds": 0.999996,
@@ -1572,7 +1572,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-f165211309f45251841b3942-walk/agent-f165211309f45251841b3942-walk-animation.json",
       "preview_path": "public/sprite/agent-f165211309f45251841b3942-walk/agent-f165211309f45251841b3942-walk-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": true,
       "playback_duration_seconds": 0.999996,
@@ -1608,7 +1608,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-f165211309f45251841b3942-attack/agent-f165211309f45251841b3942-attack-animation.json",
       "preview_path": "public/sprite/agent-f165211309f45251841b3942-attack/agent-f165211309f45251841b3942-attack-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": false,
       "playback_duration_seconds": 0.999996,
@@ -1644,7 +1644,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-aa569838c11b5ab78e518c51/agent-aa569838c11b5ab78e518c51-animation.json",
       "preview_path": "public/sprite/agent-aa569838c11b5ab78e518c51/agent-aa569838c11b5ab78e518c51-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": true,
       "playback_duration_seconds": 0.999996,
@@ -1680,7 +1680,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-aa569838c11b5ab78e518c51-walk/agent-aa569838c11b5ab78e518c51-walk-animation.json",
       "preview_path": "public/sprite/agent-aa569838c11b5ab78e518c51-walk/agent-aa569838c11b5ab78e518c51-walk-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": true,
       "playback_duration_seconds": 0.999996,
@@ -1716,7 +1716,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-aa569838c11b5ab78e518c51-attack/agent-aa569838c11b5ab78e518c51-attack-animation.json",
       "preview_path": "public/sprite/agent-aa569838c11b5ab78e518c51-attack/agent-aa569838c11b5ab78e518c51-attack-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": false,
       "playback_duration_seconds": 0.999996,
@@ -1752,7 +1752,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-95ee50d3edec52f19dcf8081/agent-95ee50d3edec52f19dcf8081-animation.json",
       "preview_path": "public/sprite/agent-95ee50d3edec52f19dcf8081/agent-95ee50d3edec52f19dcf8081-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": true,
       "playback_duration_seconds": 0.999996,
@@ -1788,7 +1788,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-95ee50d3edec52f19dcf8081-walk/agent-95ee50d3edec52f19dcf8081-walk-animation.json",
       "preview_path": "public/sprite/agent-95ee50d3edec52f19dcf8081-walk/agent-95ee50d3edec52f19dcf8081-walk-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": true,
       "playback_duration_seconds": 0.999996,
@@ -1824,7 +1824,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-95ee50d3edec52f19dcf8081-attack/agent-95ee50d3edec52f19dcf8081-attack-animation.json",
       "preview_path": "public/sprite/agent-95ee50d3edec52f19dcf8081-attack/agent-95ee50d3edec52f19dcf8081-attack-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": false,
       "playback_duration_seconds": 0.999996,
@@ -1860,7 +1860,7 @@
       },
       "animation_manifest_path": "public/sprite/agent-1819045a243951918d624580/agent-1819045a243951918d624580-animation.json",
       "preview_path": "public/sprite/agent-1819045a243951918d624580/agent-1819045a243951918d624580-preview.webp",
-      "fps": 12.0,
+      "fps": 12,
       "frame_count": 12,
       "loop": true,
       "playback_duration_seconds": 0.999996,
@@ -3179,6 +3179,52 @@
         "t0_image_gen",
         "replace_file"
       ]
+    },
+    {
+      "id": "3d-f019404d",
+      "category": "model",
+      "purpose_zh": "德鲁伊召唤的低多边形棕熊（四足）",
+      "kind": "glb",
+      "path": "public/models/bear-f019404d.glb",
+      "provenance": "library_import_ai_generated",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "content_sha256": "c95c29bc86259f50a2ef841417b3518602f041aa33c28fbdf99ec72ec6d8a40b",
+        "rig_type": "quadruped",
+        "role": "bundle",
+        "clip_names": [
+          "preset:quadruped:walk",
+          "Attack"
+        ],
+        "clip_count": 2,
+        "default_clip": "preset:quadruped:walk",
+        "asset_profile": "quadruped"
+      }
+    },
+    {
+      "id": "3d-e7aa00b9",
+      "category": "model",
+      "purpose_zh": "德鲁伊变形术狼人形态（双足）",
+      "kind": "glb",
+      "path": "public/models/hero-werewolf-e7aa00b9.glb",
+      "provenance": "library_import_ai_generated",
+      "editable_via": [
+        "replace_file"
+      ],
+      "model": {
+        "content_sha256": "a2306e30b6984f315b77f8839a041cb77760a8e88edd5c8bf03d92ecff87505e",
+        "rig_type": "biped",
+        "role": "bundle",
+        "clip_names": [
+          "walk",
+          "slash"
+        ],
+        "clip_count": 2,
+        "default_clip": "walk",
+        "asset_profile": "humanoid"
+      }
     }
   ]
 }

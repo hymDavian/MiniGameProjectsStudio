@@ -19,6 +19,7 @@ import { TUNING, applyClassBase } from '../config/tuning.js';
 import { BLESSING_RARITY_ORDER } from './data/blessings.js';
 import { addEmberXp, createEmberTrail, emberMods, legacyEmberXp, sanitizeEmberTrail } from './ember.js';
 import { createWeeklyState, sanitizeWeeklyState, weeklyThemeMods } from './weeklyRift.js';
+import { sanitizeSkillBranches } from './skillBranches.js';
 
 export const INVENTORY_SIZE = 50;
 export const STASH_SIZE = TUNING.progression.stashBase;
@@ -289,6 +290,8 @@ export function createProfile(classId) {
         xp: 0,
         skillPoints: 0,
         skills: {},
+        // 技能分支装配：skillId -> branchId；缺省 original，旧档读取时兜底。
+        skillBranches: {},
         gold: TUNING.progression.startingGold,
         potions: {
             hp: TUNING.progression.startingHpPotions,
@@ -318,6 +321,7 @@ export function createProfile(classId) {
         echoHandbook: createEchoHandbook(),
         ember: createEmberTrail(),
         weekly: createWeeklyState(),
+        bearEquipment: { weapon: null, armor: null, boots: null },
         createdAt: Date.now(),
     };
     for (const slot of EQUIP_SLOTS) profile.equipment[slot] = null;
@@ -352,6 +356,7 @@ export function sanitizeProfile(raw) {
         xp: Math.max(0, Math.round(Number(raw.xp) || 0)),
         skillPoints: 0,
         skills: {},
+        skillBranches: sanitizeSkillBranches(raw.skillBranches, classId),
         gold: Math.max(0, Math.round(Number(raw.gold) || 0)),
         potions: {
             hp: clamp(Math.round(Number(raw.potions?.hp) || 0), 0, 99),
@@ -385,6 +390,12 @@ export function sanitizeProfile(raw) {
         milestoneClaims: sanitizeMilestoneClaims(raw.milestoneClaims),
         ember: sanitizeEmberTrail(raw.ember, legacyEmber),
         weekly: sanitizeWeeklyState(raw.weekly),
+        // 巨熊持久化装备：武器 / 护甲 / 靴子；旧档缺省 null，读取时按 sanitizeItem 兜底。
+        bearEquipment: {
+            weapon: sanitizeItem(raw.bearEquipment?.weapon),
+            armor: sanitizeItem(raw.bearEquipment?.armor),
+            boots: sanitizeItem(raw.bearEquipment?.boots),
+        },
         createdAt: Number(raw.createdAt) || Date.now(),
     };
     // 旧档无手册时按已有进度补算回响点；不补发外观。
@@ -612,7 +623,7 @@ export function deriveStats(profile, options = {}) {
 
     // 职业被动
     if (profile.classId === 'sorceress') {
-        stats.manaRegen += 1.2;
+        stats.manaRegen += 0.6;
         stats.castSpeed += 4;
         stats.manaRegenPercent += TUNING.passive.sorceressManaRegenPercent;
         stats.elemPen += TUNING.passive.sorceressElemPen;
@@ -672,8 +683,19 @@ export function deriveStats(profile, options = {}) {
     stats.defense = Math.max(0, Math.round(stats.defense * (1 + (stats.enhancedDefense || 0) / 100 + (stats.defensePercent || 0) / 100)));
     const flatDamage = stats.damage || 0;
     const damageMult = 1 + (stats.enhancedDamage || 0) / 100 + (stats.damagePercent || 0) / 100;
-    stats.weaponMin = Math.max(1, Math.round((stats.weaponMin + flatDamage) * damageMult));
-    stats.weaponMax = Math.max(stats.weaponMin + 1, Math.round((stats.weaponMax + flatDamage) * damageMult));
+    // 武器掌握（狂战被动）：武器攻击收益百分比，按 bloodlust 技能等级成长，封顶。
+    let weaponMasteryMult = damageMult;
+    if (profile.classId === 'berserker' && profile.skillBranches?.bloodlust === 'weapon_mastery') {
+        const wmRank = Math.max(1, profile.skills?.bloodlust || 1);
+        const wmPct = clamp(
+            TUNING.passive.weaponMasteryAttackBase + wmRank * TUNING.passive.weaponMasteryAttackPerRank,
+            0,
+            TUNING.passive.weaponMasteryAttackCap
+        );
+        weaponMasteryMult *= 1 + wmPct / 100;
+    }
+    stats.weaponMin = Math.max(1, Math.round((stats.weaponMin + flatDamage) * weaponMasteryMult));
+    stats.weaponMax = Math.max(stats.weaponMin + 1, Math.round((stats.weaponMax + flatDamage) * weaponMasteryMult));
     stats.critChance = clamp(stats.critChance, 0, 90);
     stats.critDamage = Math.max(50, stats.critDamage);
     stats.attackSpeed = clamp(stats.attackSpeed, -50, 220);
@@ -751,6 +773,15 @@ export function findEquipSlot(profile, item) {
     return item.slot;
 }
 
+/** 巨熊装备槽位映射：武器 / 护甲 / 靴子；仅德鲁伊分支可用。 */
+export function bearSlotForItem(item) {
+    if (!item) return null;
+    if (item.kind === 'weapon' || item.slot === 'weapon') return 'weapon';
+    if (item.kind === 'armor' || item.slot === 'armor') return 'armor';
+    if (item.kind === 'boots' || item.slot === 'boots') return 'boots';
+    return null;
+}
+
 export function equipItem(profile, itemId) {
     const index = profile.inventory.findIndex((it) => it.id === itemId);
     if (index < 0) return { ok: false, reason: '物品不在背包中' };
@@ -764,6 +795,38 @@ export function equipItem(profile, itemId) {
     profile.equipment[slot] = item;
     if (old) profile.inventory.splice(index, 0, old);
     return { ok: true, slot, replaced: old };
+}
+
+/**
+ * 把背包装备装配到巨熊槽位。穿戴条件与德鲁伊自身一致（canEquip 通过），
+ * 仅武器 / 护甲 / 靴子可给熊；不占用玩家装备栏，旧熊装退回背包。
+ */
+export function equipToBear(profile, itemId) {
+    if (profile.classId !== 'druid') return { ok: false, reason: '只有德鲁伊可以给巨熊装备' };
+    const index = profile.inventory.findIndex((it) => it.id === itemId);
+    if (index < 0) return { ok: false, reason: '物品不在背包中' };
+    const item = profile.inventory[index];
+    const bearSlot = bearSlotForItem(item);
+    if (!bearSlot) return { ok: false, reason: '巨熊只能使用武器、护甲、靴子' };
+    const check = canEquip(item, profile.classId, profile.level);
+    if (!check.ok) return { ok: false, reason: check.reason };
+    profile.bearEquipment = profile.bearEquipment || { weapon: null, armor: null, boots: null };
+    const oldBear = profile.bearEquipment[bearSlot];
+    profile.inventory.splice(index, 1);
+    profile.bearEquipment[bearSlot] = item;
+    if (oldBear) profile.inventory.splice(index, 0, oldBear);
+    return { ok: true, slot: `bear.${bearSlot}`, replaced: oldBear, bear: true };
+}
+
+/** 卸下巨熊槽位装备并退回背包；背包已满时拒绝。 */
+export function unequipBearSlot(profile, bearSlot) {
+    profile.bearEquipment = profile.bearEquipment || { weapon: null, armor: null, boots: null };
+    const item = profile.bearEquipment[bearSlot];
+    if (!item) return { ok: false, reason: '该槽位没有装备' };
+    if (profile.inventory.length >= INVENTORY_SIZE) return { ok: false, reason: '背包已满' };
+    profile.bearEquipment[bearSlot] = null;
+    profile.inventory.push(item);
+    return { ok: true, item };
 }
 
 export function unequipSlot(profile, slot) {

@@ -180,6 +180,7 @@ export class GameControls {
             value: void 0
         });
         this.deadzone = options.deadzone ?? 0.12;
+        this.sprintStick = options.sprintStick ?? 0.72;
         radialMove(0, 0, this.deadzone);
         this.actions = options.actions ?? { jump: ['Space'], action: ['KeyJ'] };
         const win = root.ownerDocument.defaultView;
@@ -199,7 +200,7 @@ export class GameControls {
             const active = doc.activeElement;
             if (active && active !== doc.body && active !== root && !root.contains(active))
                 return;
-            if (!DIRECTIONS[e.code] && !Object.values(this.actions).some(codes => codes.includes(e.code)))
+            if (!DIRECTIONS[e.code] && !Object.values(this.actions).some(codes => Array.isArray(codes) && codes.includes(e.code)))
                 return;
             e.preventDefault();
             if (this.keys.has(e.code) || e.repeat)
@@ -243,7 +244,7 @@ export class GameControls {
         const axis = (a, b) => Number(this.keys.has(a) || this.keys.has(b));
         this.state.setMove('keyboard', axis('ArrowRight', 'KeyD') - axis('ArrowLeft', 'KeyA'), axis('ArrowUp', 'KeyW') - axis('ArrowDown', 'KeyS'));
         for (const [action, codes] of Object.entries(this.actions))
-            this.state.setAction(action, 'keyboard', codes.some(code => this.keys.has(code)));
+            this.state.setAction(action, 'keyboard', Array.isArray(codes) && codes.some(code => this.keys.has(code)));
     }
     sample() { return this.state.sample(); }
     setPaused(paused) {

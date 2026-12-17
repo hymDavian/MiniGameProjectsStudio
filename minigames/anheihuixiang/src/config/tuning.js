@@ -178,19 +178,19 @@ export const TUNING = Object.freeze({
         damageLevelScale: num('monster', 'damageLevelScale', 0.075, 0, 5),
         defenseLevelScale: num('monster', 'defenseLevelScale', 0.06, 0, 5),
         championHpMult: num('monster', 'championHpMult', 2.0, 0.1, 50),
-        championDamageMult: num('monster', 'championDamageMult', 1.2, 0.1, 50),
-        championAttackCdMult: num('monster', 'championAttackCdMult', 0.9, 0.1, 5),
+        championDamageMult: num('monster', 'championDamageMult', 1.1, 0.1, 50),
+        championAttackCdMult: num('monster', 'championAttackCdMult', 1.05, 0.1, 5),
         eliteHpMult: num('monster', 'eliteHpMult', 3.0, 0.1, 50),
-        eliteDamageMult: num('monster', 'eliteDamageMult', 1.45, 0.1, 50),
-        eliteAttackSpeedMult: num('monster', 'eliteAttackSpeedMult', 1.15, 0.1, 10),
+        eliteDamageMult: num('monster', 'eliteDamageMult', 1.3, 0.1, 50),
+        eliteAttackSpeedMult: num('monster', 'eliteAttackSpeedMult', 0.95, 0.1, 10),
         eliteDoubleModChance: num('monster', 'eliteDoubleModChance', 0.36, 0, 1),
         expDepthScale: num('monster', 'expDepthScale', 0.35, 0, 10),
         eliteExpMult: num('monster', 'eliteExpMult', 3.2, 0.1, 100),
         championExpMult: num('monster', 'championExpMult', 1.9, 0.1, 100),
         eliteGoldMult: num('monster', 'eliteGoldMult', 4, 0.1, 100),
         championGoldMult: num('monster', 'championGoldMult', 2.2, 0.1, 100),
-        bossHpBase: num('monster', 'bossHpBase', 0.7, 0, 20),
-        bossHpDepthScale: num('monster', 'bossHpDepthScale', 0.13, 0, 10),
+        bossHpBase: num('monster', 'bossHpBase', 0.95, 0, 20),
+        bossHpDepthScale: num('monster', 'bossHpDepthScale', 0.22, 0, 10),
         bossDamageDepthScale: num('monster', 'bossDamageDepthScale', 0.09, 0, 10),
         bossDefenseDepthScale: num('monster', 'bossDefenseDepthScale', 0.08, 0, 10),
         bossExpDepthScale: num('monster', 'bossExpDepthScale', 0.35, 0, 10),
@@ -199,10 +199,12 @@ export const TUNING = Object.freeze({
         bossLevelBase: num('monster', 'bossLevelBase', 5, 0, 200),
         bossMinionCount: integer('monster', 'bossMinionCount', 4, 0, 20),
         maxDepth: integer('monster', 'maxDepth', 99, 1, 999),
-        hpGlobalMult: num('monster', 'hpGlobalMult', 1.4, 0, 100),
+        hpGlobalMult: num('monster', 'hpGlobalMult', 1.8, 0, 100),
         damageGlobalMult: num('monster', 'damageGlobalMult', 0.8, 0, 100),
-        expGlobalMult: num('monster', 'expGlobalMult', 1, 0, 100),
+        expGlobalMult: num('monster', 'expGlobalMult', 1.5, 0, 100),
         goldGlobalMult: num('monster', 'goldGlobalMult', 1, 0, 100),
+        roomRespawnEnabled: bool('monster', 'roomRespawnEnabled', true),
+        roomRespawnDelayMs: num('monster', 'roomRespawnDelayMs', 20000, 1000, 300000),
     }),
     // 元素真实状态：冰冷减速 / 火焰 DoT / 闪电随机 + 禁滞；控制时长折算与抗性减免。
     // 数值为首轮建议，真机复测后定基线（见设定文档 8 节待复测项）。
@@ -233,8 +235,9 @@ export const TUNING = Object.freeze({
     // 四职业被动派生档位；首轮建议值，真机复测后定基线。
     passive: Object.freeze({
         // 法师：按最大蓝量百分比每秒回蓝（%/s），全元素穿透（%）。
-        sorceressManaRegenPercent: num('passive', 'sorceressManaRegenPercent', 2.0, 0, 20),
+        sorceressManaRegenPercent: num('passive', 'sorceressManaRegenPercent', 1.0, 0, 20),
         sorceressElemPen: num('passive', 'sorceressElemPen', 10, 0, 50),
+        sorceressBasicCooldownMult: num('passive', 'sorceressBasicCooldownMult', 2, 1, 4),
         // 狂战：低血（hpRatio 0–50%）区间线性叠加的物理穿透 / 增伤 / 吸血上限。
         berserkerLowHpPen: num('passive', 'berserkerLowHpPen', 20, 0, 60),
         berserkerLowHpDamage: num('passive', 'berserkerLowHpDamage', 25, 0, 100),
@@ -246,8 +249,59 @@ export const TUNING = Object.freeze({
         druidWolfHealRatio: num('passive', 'druidWolfHealRatio', 0.10, 0, 0.5),
         druidWardenCdMult: num('passive', 'druidWardenCdMult', 2, 1, 5),
         druidWardenLevelOffset: num('passive', 'druidWardenLevelOffset', 1, 0, 3),
+        // 巨熊死亡后重新召唤的冷却（毫秒）。
+        druidBearDeathCd: num('passive', 'druidBearDeathCd', 30000, 0, 120000),
+        // 巨熊：低于该生命比例才会离队回撤；回到玩家身边半径内时残血也照常进攻。
+        druidBearFleeRatio: num('passive', 'druidBearFleeRatio', 0.35, 0, 0.9),
+        druidBearGuardRadius: num('passive', 'druidBearGuardRadius', 130, 60, 260),
+        // 巨熊脱战回血：停止受击多少毫秒后开始，每秒回复最大生命比例。
+        druidBearRegenDelayMs: num('passive', 'druidBearRegenDelayMs', 2000, 0, 10000),
+        druidBearRegenRatio: num('passive', 'druidBearRegenRatio', 0.02, 0, 0.2),
+        // 召唤物（狼/熊）：移速倍率、近战距离额外缓冲、攻击前摇（起手到落地锁定必中）。
+        druidAllySpeedMult: num('passive', 'druidAllySpeedMult', 1.2, 1, 2),
+        druidAllyAttackRangeBonus: num('passive', 'druidAllyAttackRangeBonus', 16, 0, 40),
+        druidAllyWindupMs: num('passive', 'druidAllyWindupMs', 100, 0, 300),
         // 召唤狼承受怪物伤害的倍率：1 为全额，<1 更肉，>1 更脆。
         druidWolfDamageTakenMult: num('passive', 'druidWolfDamageTakenMult', 0.85, 0.2, 2),
+        // 法师·地狱火引导：tick 间隔、每秒耗蓝（最大蓝量比例）、引导减速、锥形/射程、单次持续上限。
+        infernoTickMs: num('passive', 'infernoTickMs', 250, 100, 600),
+        infernoManaPerSecRatio: num('passive', 'infernoManaPerSecRatio', 0.09, 0, 0.2),
+        infernoSlowAmount: num('passive', 'infernoSlowAmount', 0.65, 0, 0.85),
+        infernoRangeBase: num('passive', 'infernoRangeBase', 200, 120, 300),
+        infernoRangePerRank: num('passive', 'infernoRangePerRank', 6, 0, 20),
+        infernoConeHalfDeg: num('passive', 'infernoConeHalfDeg', 32, 20, 40),
+        infernoMaxChannelMs: num('passive', 'infernoMaxChannelMs', 6000, 1000, 15000),
+        infernoPostChannelCdMs: num('passive', 'infernoPostChannelCdMs', 300, 0, 2000),
+        // 法师·球状闪现：路径闪电 tick 间隔（伤害频率，越小越密）、每秒耗蓝（最大蓝量比例）、单次持续上限、结束后短冷却。
+        // 速度恒定不随输入大小变化；移动输入只改变目标朝向，按固定角速度平滑偏转；trail 留点用于连线。
+        orbFlashTickMs: num('passive', 'orbFlashTickMs', 120, 60, 600),
+        orbFlashManaPerSecRatio: num('passive', 'orbFlashManaPerSecRatio', 0.12, 0, 0.2),
+        orbFlashMaxChannelMs: num('passive', 'orbFlashMaxChannelMs', 3000, 1000, 5000),
+        orbFlashPostChannelCdMs: num('passive', 'orbFlashPostChannelCdMs', 800, 0, 3000),
+        // 飞行速度 = 玩家基础移动速度的固定倍数（像素/秒），不随技能等级或装备移速加成变化。
+        orbFlashSpeedMultiplier: num('passive', 'orbFlashSpeedMultiplier', 5, 1, 10),
+        orbFlashDamagePerStack: num('passive', 'orbFlashDamagePerStack', 3, 0, 10),
+        // 固定转向角速度（弧度/秒）：输入只给目标朝向，实际朝向按此速率平滑转向，不会瞬间掉头。
+        orbFlashTurnRate: num('passive', 'orbFlashTurnRate', 7.0, 2, 16),
+        // 轨迹保留点数；叠层成长间隔（伤害 tick 可以更密，叠层仍按此节奏涨）。
+        orbFlashTrailMax: num('passive', 'orbFlashTrailMax', 14, 4, 40),
+        orbFlashStackEveryMs: num('passive', 'orbFlashStackEveryMs', 500, 150, 1500),
+        // 圣骑士·祝福之剑（开关）：每次普攻命中扣蓝（最大蓝量比例）；双次结算单次武器伤害倍率。
+        blessedBladeManaPerHitRatio: num('passive', 'blessedBladeManaPerHitRatio', 0.05, 0, 0.2),
+        blessedBladeStrikeDamageMult: num('passive', 'blessedBladeStrikeDamageMult', 0.75, 0.2, 1),
+        // 狂战·双刃剑（开关）：附加按最大生命比例的额外物理伤害；每次攻击自损生命比例（不致死）。
+        doubleEdgeLifeRatio: num('passive', 'doubleEdgeLifeRatio', 0.025, 0.005, 0.06),
+        doubleEdgeSelfLossRatio: num('passive', 'doubleEdgeSelfLossRatio', 0.025, 0.01, 0.06),
+        // 狂战·狂战斧（被动）：分裂半径与每级成长、分裂倍率。
+        axeSplitRadius: num('passive', 'axeSplitRadius', 70, 40, 120),
+        axeSplitRadiusPerRank: num('passive', 'axeSplitRadiusPerRank', 4, 0, 10),
+        axeSplitDamageMult: num('passive', 'axeSplitDamageMult', 0.55, 0.3, 0.8),
+        // 狂战·伤害转化（开关）：最终伤害倍率；防御归零。
+        damageConvertMult: num('passive', 'damageConvertMult', 1.9, 1.5, 2.2),
+        // 狂战·武器掌握（被动）：武器攻击收益百分比（基础 / 每级成长 / 封顶）。
+        weaponMasteryAttackBase: num('passive', 'weaponMasteryAttackBase', 15, 0, 50),
+        weaponMasteryAttackPerRank: num('passive', 'weaponMasteryAttackPerRank', 1.5, 0, 6),
+        weaponMasteryAttackCap: num('passive', 'weaponMasteryAttackCap', 30, 0, 60),
     }),
     progression: Object.freeze({
         maxLevel: integer('progression', 'maxLevel', 50, 1, 200),
@@ -296,7 +350,7 @@ export const TUNING = Object.freeze({
     }),
     // S04 营地数值：布局是 content 常量，移动/交互/相机是安全可回退数值。
     camp: Object.freeze({
-        moveSpeed: num('camp', 'moveSpeed', 196, 40, 800),
+        moveSpeed: num('camp', 'moveSpeed', 216, 40, 800),
         playerRadius: num('camp', 'playerRadius', 13, 6, 40),
         interactRadius: num('camp', 'interactRadius', 120, 40, 400),
         cameraFollow: num('camp', 'cameraFollow', 7, 0.5, 30),
@@ -305,7 +359,14 @@ export const TUNING = Object.freeze({
     }),
     // 玩家战场基础移动速度（像素/秒）；装备、技能、祝福提供的 moveSpeed 百分比在其上叠加。
     player: Object.freeze({
-        moveSpeed: num('player', 'moveSpeed', 216, 40, 800),
+        moveSpeed: num('player', 'moveSpeed', 240, 40, 800),
+        // 跑动模式：推到摇杆外圈触发，移速在基础移速上提高 75%；体力按最大生命值折算，每秒消耗与脱战回复比例。
+        // 体力池放宽：上限由 35% 最大生命提高到 50%，跑动消耗由每秒 8% 降到 5%，脱战回复由 5% 提到 6%，
+        // 让「冲刺—脱战回气」的循环更宽松，减少刚起步就被锁死的挫败感。
+        sprintSpeedMult: num('player', 'sprintSpeedMult', 1.75, 1, 3),
+        sprintStaminaMaxLifeRatio: num('player', 'sprintStaminaMaxLifeRatio', 0.5, 0.05, 1),
+        sprintDrainLifeRatioPerSec: num('player', 'sprintDrainLifeRatioPerSec', 0.05, 0.01, 0.5),
+        sprintRegenLifeRatioPerSec: num('player', 'sprintRegenLifeRatioPerSec', 0.06, 0, 0.3),
     }),
     // 回响祝福：全部有安全回退，缺失/非法值不阻止游戏启动。
     blessing: Object.freeze({

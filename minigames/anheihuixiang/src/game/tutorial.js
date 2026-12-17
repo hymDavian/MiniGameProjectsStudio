@@ -1,5 +1,5 @@
 /** 新手教学：两段式。首局只教移动/攻击/拾取/装备/药水；符文与熔炉在首次获得 2 枚符文后回营地触发。 */
-import { newTutorial } from './tutorialState.js';
+import { newTutorial, TUTORIAL_STEPS } from './tutorialState.js';
 import { createEquipment, makeRune, makeGem } from './itemFactory.js';
 import { createRng } from './rng.js';
 import { MONSTERS } from './data/monsters.js';
@@ -20,6 +20,18 @@ export class TutorialGuide {
         return p && [...p.inventory, ...p.stash, ...Object.values(p.equipment)].find((item) => item?.id === id);
     }
     save() { this.w.queueSave(); this.w.flushSave(true); this.w.notify(); }
+    /** 旧档迁移后若 step 落到已删除/未知步骤，兜底收尾，避免教学卡死在首局。 */
+    guardStuck() {
+        const t = this.data;
+        if (t && t.active === true && !TUTORIAL_STEPS.includes(t.step)) {
+            t.step = 'done';
+            t.active = false;
+            t.phase = 'complete';
+            t.basicsDone = true;
+            t.craftDone = true;
+            this.save();
+        }
+    }
     step(next) {
         const t = this.data;
         if (!t || t.step === next) return;
@@ -57,6 +69,7 @@ export class TutorialGuide {
         const p = this.w.world.profile;
         if (!p || !this.w.world.run || p.tutorial?.step === 'done' || p.tutorial?.step === 'skipped') return;
         if (!p.tutorial) p.tutorial = newTutorial();
+        this.guardStuck();
         p.tutorial.active = true;
         this.onRun(this.w.world.run);
         this.save();
@@ -128,6 +141,8 @@ export class TutorialGuide {
     }
 
     update(run) {
+        if (!this.active) return;
+        this.guardStuck();
         if (!this.active) return;
         if (this.data.step === 'move' && this.origin
             && Math.hypot(run.player.x - this.origin.x, run.player.y - this.origin.y) >= 24) this.step('attack');

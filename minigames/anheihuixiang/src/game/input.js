@@ -19,10 +19,12 @@ export class InputController {
         this.store = store;
         this.state = state;
         this.renderer = renderer || null;
+        this.world = null;
         this.canvas = null;
         this.controls = new GameControls(root, {
             actions: {
                 attack: ['KeyJ', 'Space'],
+                sprint: ['ShiftLeft', 'ShiftRight'],
                 skill1: ['Digit1'],
                 skill2: ['Digit2'],
                 skill3: ['Digit3'],
@@ -32,6 +34,7 @@ export class InputController {
                 townScroll: ['KeyT'],
                 interact: ['KeyF'],
             },
+            sprintStick: 0.72,
             deadzone: 0.14,
         });
         this.mouseAim = { x: 1, y: 0 };
@@ -54,7 +57,9 @@ export class InputController {
         this.skillButton = null;
         this.skillOverlay = null;
         this.skillOrigin = { x: 0, y: 0 };
+        this.touchChannelIndex = -1;
         this.suppressSkillClick = { index: -1, until: 0 };
+        this.pendingInteract = 0;
         this.disposers = [];
         this.bound = false;
         this.hotkeyDown = (e) => this.onHotkey(e);
@@ -297,6 +302,19 @@ export class InputController {
         try { btn.setPointerCapture(e.pointerId); } catch { /* window listeners still release */ }
         this.showSkillOverlay(btn, directional);
         this.updateSkillAim(e.clientX, e.clientY);
+        // 引导/持续位移分支（地狱火、球状闪现）：按下即开始引导，按住保持 held，抬起结束；
+        // 普通技能维持“拖拽瞄准、松开释放”。
+        if (this.world?.isChannelSkillIndex?.(index) === true) {
+            this.controls.state.setAction(`skill${index + 1}`, 'touch', true);
+            this.touchChannelIndex = index;
+            const hasDirection = this.skillAim.directional && (this.skillAim.dir.x || this.skillAim.dir.y);
+            const aim = hasDirection ? { x: this.skillAim.dir.x, y: this.skillAim.dir.y } : null;
+            // 抑制触摸抬起后合成的原生 click，避免引导通道被二次施法立即取消。
+            this.suppressSkillClick = { index, until: this.now() + 500 };
+            this.events.emit('game:cast', {
+                index, aim, assist: this.skillAim.directional && !hasDirection, power: this.skillAim.power,
+            });
+        }
     }
 
     moveSkillPointer(e) {
@@ -311,6 +329,10 @@ export class InputController {
         if (cast) this.updateSkillAim(e.clientX, e.clientY);
         const aimState = this.skillAim;
         const index = aimState.index;
+        const wasChannel = this.touchChannelIndex === index;
+        // 抬起/取消/丢指针都要释放触屏按住态，避免引导技能被卡在 held 通道里。
+        this.controls.state.setAction(`skill${index + 1}`, 'touch', false);
+        this.touchChannelIndex = -1;
         const hasDirection = aimState.directional && (aimState.dir.x || aimState.dir.y);
         const aim = hasDirection ? { x: aimState.dir.x, y: aimState.dir.y } : null;
         const btn = this.skillButton;
@@ -329,6 +351,8 @@ export class InputController {
         this.hideSkillOverlay();
         if (!cast) return;
         if (this.state.state !== 'playing' || this.store.get().ui.openPanel) return;
+        // 引导分支按下时已施法一次；抬起仅结束按住，不再重复触发。
+        if (wasChannel) return;
         this.suppressSkillClick = { index, until: this.now() + 500 };
         this.events.emit('game:cast', {
             index, aim, assist: aimState.directional && !hasDirection, power: aimState.power,
@@ -408,6 +432,9 @@ export class InputController {
             return;
         }
         const btn = this.skillButton;
+        const releaseIndex = this.touchChannelIndex;
+        if (releaseIndex >= 0) this.controls.state.setAction(`skill${releaseIndex + 1}`, 'touch', false);
+        this.touchChannelIndex = -1;
         this.skillPointer = null;
         this.skillButton = null;
         this.skillAim = { active: false, index: -1, dir: { x: 0, y: 0 }, power: 0, directional: true };
@@ -450,8 +477,33 @@ export class InputController {
         if (e.isComposing) return;
         const target = e.target;
         if (target instanceof Element && target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return;
-        if (isLoadingBlocking()) return;
         const code = e.code;
+        const skillCodes = ['Digit1', 'Digit2', 'Digit3', 'Digit4'];
+        const directKeys = [...skillCodes, 'KeyF', 'KeyZ', 'KeyX', 'KeyT'];
+        if (directKeys.includes(code)) {
+            // 1-4/F/Z/X/T 属于即时战斗动作。即使主循环因短暂暂停/加载/竖屏吞掉了采样，
+            // 热键本身也直接下发；真实可操作守卫仍由世界系统判断并反馈。
+            e.preventDefault();
+            if (e.repeat) return;
+            if (skillCodes.includes(code)) {
+                const index = skillCodes.indexOf(code);
+                if (this.world?.requestDirectCast) this.world.requestDirectCast(index);
+                else this.events.emit('game:cast', { index });
+                return;
+            }
+            if (code === 'KeyF') {
+                if (this.world?.requestDirectInteract) this.world.requestDirectInteract('keyboard');
+                else this.events.emit('game:interact');
+                return;
+            }
+            if (code === 'KeyZ' || code === 'KeyX') {
+                this.events.emit('game:usePotion', { kind: code === 'KeyZ' ? 'hp' : 'mp' });
+                return;
+            }
+            if (code === 'KeyT') this.events.emit('game:useTownScroll');
+            return;
+        }
+        if (isLoadingBlocking()) return;
         const map = {
             KeyI: 'inventory',
             KeyC: 'character',
@@ -480,6 +532,12 @@ export class InputController {
         else this.events.emit('game:openPanel', { panel });
     }
 
+    moveStickSprint(move) {
+        if (!move) return false;
+        const threshold = Number(this.controls.sprintStick ?? 0.72);
+        return Math.hypot(move.x, move.y) >= threshold;
+    }
+
     sample() {
         const frame = this.controls.sample();
         const actions = frame.actions || {};
@@ -494,6 +552,11 @@ export class InputController {
         const aimHeld = this.aimStickActive || this.aimAttackPending;
         const attackHeld = this.mouseDown || aimHeld || !!actions.attack?.held;
         this.aimAttackPending = false;
+        // 暂停/切后台吞掉普通边缘后，补记一次交互按下；回到可操作帧立即消费，避免 F 键被静默丢弃。
+        const interactPressed = actions.interact?.pressed || 0;
+        this.pendingInteract += interactPressed;
+        const interact = Math.min(this.pendingInteract, 1);
+        this.pendingInteract = 0;
         const result = {
             move: { x: frame.move.x, y: -frame.move.y },
             aim: { x: aim.x, y: aim.y },
@@ -507,9 +570,16 @@ export class InputController {
                 actions.skill3?.pressed || 0,
                 actions.skill4?.pressed || 0,
             ],
+            skillHeld: [
+                !!actions.skill1?.held,
+                !!actions.skill2?.held,
+                !!actions.skill3?.held,
+                !!actions.skill4?.held,
+            ],
             potions: [actions.potion1?.pressed || 0, actions.potion2?.pressed || 0],
+            sprintHeld: !!actions.sprint?.held || this.moveStickSprint(frame.move),
             townScroll: actions.townScroll?.pressed || 0,
-            interact: actions.interact?.pressed || 0,
+            interact,
             skillAim: this.skillAim.active && this.skillAim.directional
                 ? {
                     index: this.skillAim.index,
@@ -531,6 +601,8 @@ export class InputController {
             this.aimStickActive = false;
             this.aimAttackPending = false;
             this.cancelSkillAim();
+        } else {
+            this.pendingInteract = 0;
         }
     }
 

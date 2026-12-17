@@ -187,6 +187,8 @@ function spendLocalEmber(amount) {
     const item = localItem('currency', 'ember');
     const have = Number(item?.amount) || 0;
     if (have < amount) return false;
+    // amount 为 0 且钱包里还没有余烬条目时无需扣减，也不能解引用不存在的条目。
+    if (!item) return true;
     item.amount = have - amount;
     return true;
 }

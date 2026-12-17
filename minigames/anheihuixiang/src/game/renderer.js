@@ -687,6 +687,42 @@ function drawItemGlyph(ctx, item, color, size) {
 function drawPlayer(ctx, run, world) {
     const p = run.player;
     const cls = getClass(world.profile.classId);
+    // 球状闪现期间本体隐藏，只画闪电球 + 轨迹/命中怪连线（2D 降级路径）。
+    const orb = Array.isArray(p.channels) ? p.channels.find((c) => c.kind === 'orb_flash') : null;
+    if (orb) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const trail = orb.trail || [];
+        if (trail.length >= 2) {
+            ctx.strokeStyle = 'rgba(255,227,110,0.8)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            trail.forEach((t, i) => (i ? ctx.lineTo(t.x, t.y) : ctx.moveTo(t.x, t.y)));
+            ctx.stroke();
+        }
+        const hits = orb.hits || [];
+        ctx.strokeStyle = 'rgba(255,242,168,0.9)';
+        ctx.lineWidth = 1.5;
+        const link = (a, b) => {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+        };
+        for (const h of hits) link(p, h);
+        for (let i = 1; i < hits.length; i++) link(hits[i - 1], hits[i]);
+        const pulse = 0.5 + 0.08 * Math.sin(renderTime * 0.03);
+        const g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, 22 * pulse);
+        g.addColorStop(0, 'rgba(255,242,168,0.95)');
+        g.addColorStop(0.5, 'rgba(255,227,110,0.4)');
+        g.addColorStop(1, 'rgba(255,227,110,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 22 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        return;
+    }
     const bob = Math.sin(renderTime * 0.005) * 1.5;
     ctx.save();
     ctx.translate(p.x, p.y);
@@ -708,7 +744,9 @@ function drawPlayer(ctx, run, world) {
     ctx.ellipse(0, 8, 15, 6, 0, 0, Math.PI * 2);
     ctx.fill();
     // 圣火：一圈会呼吸扩散的火焰，而不是单色描边圆。
-    if (run.stats.aura) {
+    // 元素光环分支下由特效层光圈独立表现，隐藏常驻旧圣火圈，避免多叠一圈火。
+    const elementalAuraBranch = world.profile?.skillBranches?.aura === 'elemental_aura';
+    if (run.stats.aura && !elementalAuraBranch) {
         const aur = run.stats.aura;
         const auraSkill = cls.skills.find((s) => s.id === 'aura');
         let auraRadius = 96;
@@ -930,25 +968,62 @@ function drawPlayer(ctx, run, world) {
             ctx.restore();
         }
     }
-    // 狂战灰血：周身灰红血雾与心跳脉冲，表现只剩一口气。
-    if (p.deathSave?.active) {
+    // 狂战灰血：周身灰红血雾与心跳脉冲，表现只剩一口气；稳住后灰条变红并渐隐。
+    const ds = p.deathSave;
+    const grayActive = !!ds?.active;
+    const grayFade = !grayActive && !!ds?.fadeUntil && renderTime < ds.fadeUntil;
+    if (grayActive || grayFade) {
+        let alpha = 1;
+        if (grayFade) alpha = clamp((ds.fadeUntil - renderTime) / 1200, 0, 1);
         const pulse = 0.5 + 0.5 * Math.sin(renderTime * 0.012);
+        const grayRatio = clamp(p.hp / Math.max(1, run.stats.maxLife), 0, 1);
         ctx.globalCompositeOperation = 'lighter';
         const mist = ctx.createRadialGradient(0, -6, 4, 0, -6, 34);
         mist.addColorStop(0, 'rgba(120,30,28,0.10)');
-        mist.addColorStop(0.7, `rgba(90,24,22,${0.16 + pulse * 0.10})`);
+        mist.addColorStop(0.7, `rgba(90,24,22,${(0.16 + pulse * 0.10) * alpha})`);
         mist.addColorStop(1, 'rgba(60,16,16,0)');
         ctx.fillStyle = mist;
         ctx.beginPath();
         ctx.ellipse(0, -2, 26, 36, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = rgba('#c23a2e', 0.4 + pulse * 0.3);
+        ctx.strokeStyle = rgba(grayActive ? '#c23a2e' : '#ff6b5a', (0.4 + pulse * 0.3) * alpha);
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.ellipse(0, 4, 24 + pulse * 3, 9 + pulse, 0, 0, Math.PI * 2);
         ctx.stroke();
         ctx.globalCompositeOperation = 'source-over';
-        drawStatusBadge(ctx, 'status_gray_blood', 0, -30, 16);
+        // 头顶血条：灰血期灰条压在现有血量上并闪红光；稳住后随红血渐隐。
+        const barW = 44;
+        const barH = 5;
+        const barY = -34;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = 'rgba(0,0,0,0.62)';
+        ctx.fillRect(-barW / 2, barY, barW, barH);
+        ctx.fillStyle = grayActive ? '#8f8f96' : '#c23a2e';
+        ctx.fillRect(-barW / 2, barY, barW * grayRatio, barH);
+        if (grayActive) {
+            ctx.fillStyle = rgba('#ff3524', 0.35 + pulse * 0.35);
+            ctx.fillRect(-barW / 2, barY - 2, barW, 1.5);
+        }
+        drawStatusBadge(ctx, 'status_gray_blood', 0, -48, 16);
+        ctx.globalAlpha = 1;
+    }
+    // 护盾进度条：填充比例 min(护盾/生命上限,1)，超生命满格不溢出；上方显示剩余护盾数值。
+    const shield = Math.max(0, p.blessingShield || 0);
+    if (shield > 0) {
+        const maxLife = Math.max(1, run.stats.maxLife || 1);
+        const shieldRatio = clamp(shield / maxLife, 0, 1);
+        const sw = 88;
+        const sh = 4;
+        const sy = -50;
+        ctx.fillStyle = 'rgba(0,0,0,0.66)';
+        ctx.fillRect(-sw / 2, sy, sw, sh);
+        ctx.fillStyle = '#dcdcdc';
+        ctx.fillRect(-sw / 2, sy, sw * shieldRatio, sh);
+        ctx.font = '10px "Noto Serif SC", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f0f0f0';
+        ctx.fillText(`护盾:${Math.round(shield)}`, 0, sy - 6);
     }
     ctx.globalAlpha = 1;
     ctx.restore();
@@ -1351,6 +1426,29 @@ function drawAllies(ctx, run) {
             ctx.beginPath();
             ctx.arc(a.facing * 13, -9, 1.5, 0, Math.PI * 2);
             ctx.fill();
+        } else if (a.type === 'holy_hammer') {
+            // 圣光守卫：小金白悬浮锤，光晕与球体收敛。
+            ctx.globalCompositeOperation = 'lighter';
+            const g = ctx.createRadialGradient(0, -22, 1, 0, -22, 16);
+            g.addColorStop(0, 'rgba(255,233,168,0.4)');
+            g.addColorStop(1, 'rgba(255,233,168,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(0, -22, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = '#fff6d8';
+            ctx.beginPath();
+            ctx.arc(0, -24, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffe9a8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, -19);
+            ctx.lineTo(0, -8);
+            ctx.moveTo(-5, -15);
+            ctx.lineTo(5, -15);
+            ctx.stroke();
         } else {
             ctx.globalCompositeOperation = 'lighter';
             const g = ctx.createRadialGradient(0, -12, 2, 0, -12, 30);
@@ -1373,6 +1471,24 @@ function drawAllies(ctx, run) {
             ctx.moveTo(-6, -2);
             ctx.lineTo(6, -2);
             ctx.stroke();
+        }
+        // 盟友头顶血条：巨熊/狼群等可受伤召唤物常驻显示当前血量；无生命的精灵/古树跳过。
+        if (!a.dead && a.maxHp > 0) {
+            const ratio = clamp((a.hp || 0) / a.maxHp, 0, 1);
+            const bw = Math.max(28, Math.min(72, (a.radius || 12) * 2.1));
+            const by = -(a.radius || 12) * 2.2 - 12;
+            const color = a.type === 'bear' ? '#c98a5a' : '#7fe06e';
+            ctx.fillStyle = 'rgba(0,0,0,0.7)';
+            ctx.fillRect(-bw / 2, by, bw, 5);
+            ctx.fillStyle = color;
+            ctx.fillRect(-bw / 2, by, bw * ratio, 5);
+            ctx.font = '10px "Noto Serif SC", Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.shadowColor = '#000';
+            ctx.shadowBlur = 3;
+            ctx.fillStyle = '#f2ecd8';
+            ctx.fillText(`${Math.ceil(a.hp)}/${a.maxHp}`, 0, by - 6);
+            ctx.shadowBlur = 0;
         }
         ctx.restore();
     }
@@ -1456,10 +1572,13 @@ function drawFxTexture(ctx, e, t, fxKey) {
     const img = fxImage(fxKey, frameIdx);
     if (!img) return false;
     const size = (e.radius || 20) * 2;
+    ctx.save();
+    ctx.translate(e.x, e.y);
+    if (e.angle) ctx.rotate(e.angle);
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha = clamp(t, 0, 1);
-    ctx.drawImage(img, e.x - size / 2, e.y - size / 2, size, size);
-    ctx.globalAlpha = 1;
+    ctx.drawImage(img, -size / 2, -size / 2, size, size);
+    ctx.restore();
     ctx.globalCompositeOperation = 'source-over';
     return true;
 }
@@ -1473,13 +1592,83 @@ function drawEffects(ctx, run) {
             ctx.restore();
             continue;
         }
-        if (e.type === 'slash') {
+        if (e.type === 'axe_sweep') {
+            // 狂战斧横扫：刀光沿朝向向前飞过，从小到大留下整条路径，末端展开到分裂范围。
+            const p = 1 - t;
+            const len = e.length || e.radius;
+            const half = (e.arc || 1.2) / 2;
+            const frames = fxFrames('slash');
+            // 末端扇形范围轮廓：推进过半后展开到分裂范围。
+            if (p > 0.55) {
+                const fp = Math.min(1, (p - 0.55) / 0.45);
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.beginPath();
+                ctx.moveTo(e.x, e.y);
+                ctx.arc(e.x, e.y, e.radius, e.angle - half, e.angle + half);
+                ctx.closePath();
+                ctx.fillStyle = rgba(e.color, t * 0.12 * fp);
+                ctx.fill();
+                ctx.globalCompositeOperation = 'source-over';
+            }
+            // 单道主刀光：沿正对方向向前，尺寸随推进放大。
+            const img = fxImage('slash', Math.floor((1 - p) * frames.length) % frames.length);
+            if (img) {
+                const dx = Math.cos(e.angle) * len * p;
+                const dy = Math.sin(e.angle) * len * p;
+                const size = e.radius * (0.7 + 1.3 * p) * 2;
+                ctx.save();
+                ctx.translate(e.x + dx, e.y + dy);
+                ctx.rotate(e.angle);
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.globalAlpha = t * 0.95;
+                ctx.drawImage(img, -size / 2, -size / 2, size, size);
+                ctx.restore();
+            }
+        } else if (e.type === 'slash') {
             ctx.translate(e.x, e.y);
             ctx.strokeStyle = rgba(e.color, t * 0.85);
             ctx.lineWidth = 3 + t * 3;
             ctx.beginPath();
             ctx.arc(0, 0, e.radius * 0.85, e.angle - 0.7, e.angle + 0.7);
             ctx.stroke();
+        } else if (e.type === 'inferno_cone') {
+            // 地狱火锥形伤害区域：顶点在玩家，朝朝向展开，射程与半角和伤害判定一致。
+            const half = e.coneHalf || (32 * Math.PI / 180);
+            const r = e.radius;
+            ctx.translate(e.x, e.y);
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.arc(0, 0, r, e.angle - half, e.angle + half);
+            ctx.closePath();
+            ctx.fillStyle = rgba(e.color, t * 0.22);
+            ctx.fill();
+            ctx.strokeStyle = rgba(e.color, t * 0.7);
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            // 扇形内涌出火焰：沿张角射线分层，从顶点向射程前缘循环翻涌、前缘淡出。
+            const rays = 5;
+            const per = 4;
+            const fcount = rays * per;
+            for (let i = 0; i < fcount; i++) {
+                const ri = i % rays;
+                const pi = Math.floor(i / rays);
+                const rel = -half + (2 * half) * (rays === 1 ? 0.5 : ri / (rays - 1));
+                const a = e.angle + rel;
+                const phase = (((i / fcount) + pi * 0.31) % 1 + 1) % 1;
+                const p = ((renderTime * 0.0025 + phase) % 1 + 1) % 1;
+                const rr = r * (0.12 + 0.88 * p);
+                const fx = Math.cos(a) * rr;
+                const fy = Math.sin(a) * rr;
+                const flick = 0.8 + 0.2 * Math.sin(renderTime * 0.02 + phase * 7);
+                const fs = 3.0 * (0.7 + p * 0.7) * flick;
+                const fc = i % 3 === 0 ? '#fff0c0' : (i % 3 === 1 ? '#ffb050' : e.color);
+                ctx.fillStyle = rgba(fc, t * Math.sin(p * Math.PI) * 0.6 * flick);
+                ctx.beginPath();
+                ctx.arc(fx, fy, fs, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalCompositeOperation = 'source-over';
         } else if (e.type === 'nova') {
             const radius = e.radius * (1.15 - t * 0.7);
             ctx.strokeStyle = rgba(e.color, t * 0.8);
@@ -1522,6 +1711,63 @@ function drawEffects(ctx, run) {
                 ctx.lineTo(e.x + Math.cos(a) * r1, e.y + Math.sin(a) * r1 * 0.6);
                 ctx.stroke();
             }
+        } else if (e.type === 'blizzard_ground') {
+            // 地面碎裂冰花层：淡蓝冰霜盘 + 放射裂纹随时间外扩。
+            const p = 1 - t;
+            const grow = Math.min(1, p * 2);
+            ctx.globalCompositeOperation = 'lighter';
+            const g = ctx.createRadialGradient(e.x, e.y, 2, e.x, e.y, e.radius);
+            g.addColorStop(0, rgba(e.color, t * 0.14));
+            g.addColorStop(0.7, rgba(e.color, t * 0.06));
+            g.addColorStop(1, rgba(e.color, 0));
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = rgba('#bfeaff', t * 0.28);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(e.x, e.y, e.radius * (0.7 + grow * 0.3), 0, Math.PI * 2);
+            ctx.stroke();
+            for (let i = 0; i < 9; i++) {
+                const a = (i / 9) * Math.PI * 2 + (i % 3) * 0.12;
+                const len = e.radius * (0.4 + grow * 0.6) * (0.55 + (i % 3) * 0.16);
+                ctx.strokeStyle = rgba('#dff2ff', t * 0.38);
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(e.x + Math.cos(a) * len * 0.18, e.y + Math.sin(a) * len * 0.18);
+                ctx.lineTo(e.x + Math.cos(a) * len, e.y + Math.sin(a) * len);
+                ctx.stroke();
+            }
+            ctx.globalCompositeOperation = 'source-over';
+        } else if (e.type === 'ice_shard') {
+            // 单片坠落冰片：从屏幕上方落到落点，落地后炸开一小团雪雾。
+            const fall = Math.min(1, (1 - t) * 1.25);
+            const high = 64;
+            const sy = e.y - high * (1 - fall);
+            const seed = e.seed || 0;
+            ctx.globalCompositeOperation = 'lighter';
+            const tilt = Math.cos(seed) * 0.25;
+            ctx.strokeStyle = rgba('#7cc8ff', Math.min(1, t * 2.2) * 0.55);
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(e.x - Math.sin(tilt) * 3, sy - 13);
+            ctx.lineTo(e.x + Math.sin(tilt) * 3, sy);
+            ctx.lineTo(e.x, sy + 3);
+            ctx.closePath();
+            ctx.stroke();
+            const land = Math.max(0, (fall - 0.72) / 0.28);
+            if (land > 0) {
+                ctx.fillStyle = rgba('#9fd8ff', land * t * 0.5);
+                for (let k = 0; k < 5; k++) {
+                    const a = (k / 5) * Math.PI * 2 + seed;
+                    const rr = 3 + land * 9;
+                    ctx.beginPath();
+                    ctx.arc(e.x + Math.cos(a) * rr, e.y + Math.sin(a) * rr * 0.6, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            ctx.globalCompositeOperation = 'source-over';
         } else if (e.type === 'fireball_burst' || e.type === 'magma_burst') {
             const p = 1 - t;
             ctx.globalCompositeOperation = 'lighter';
@@ -1586,6 +1832,64 @@ function drawEffects(ctx, run) {
                 ctx.closePath();
                 ctx.fill();
             }
+        } else if (e.type === 'aura_cold') {
+            // 圣冰光环：蓝色底盘圈 + 绕圈飘舞的细小雪花。
+            const rx = e.radius, ry = rx * 0.4;
+            ctx.globalCompositeOperation = 'lighter';
+            const g = ctx.createRadialGradient(e.x, e.y, 2, e.x, e.y, rx);
+            g.addColorStop(0, rgba(e.color, t * 0.16));
+            g.addColorStop(1, rgba(e.color, 0));
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.ellipse(e.x, e.y, rx, ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = rgba(e.color, t * 0.7);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(e.x, e.y, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            for (let i = 0; i < 12; i++) {
+                const a = (i / 12) * Math.PI * 2 + renderTime * 0.0012;
+                const rr = rx * (0.55 + Math.sin(i * 1.31) * 0.16);
+                const fx = e.x + Math.cos(a) * rr;
+                const fy = e.y + Math.sin(a) * rr * 0.4;
+                const fl = 0.6 + 0.3 * Math.sin(renderTime * 0.004 + i * 1.31);
+                ctx.fillStyle = rgba('#eaf9ff', t * fl);
+                ctx.beginPath();
+                ctx.arc(fx, fy, 3.4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalCompositeOperation = 'source-over';
+        } else if (e.type === 'aura_light') {
+            // 圣电光环：八边形折线分段明灭 + 绕圈闪现的电火花。
+            const rx = e.radius * 0.8, ry = rx * 0.4;
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.strokeStyle = rgba(e.color, t * 0.4);
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.ellipse(e.x, e.y, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            const segCount = 8;
+            for (let i = 0; i < segCount; i++) {
+                const a0 = (i / segCount) * Math.PI * 2;
+                const a1 = ((i + 1) / segCount) * Math.PI * 2;
+                const pulse = 0.5 + 0.5 * Math.sin(renderTime * 0.012 - i * 1.1);
+                ctx.strokeStyle = rgba('#fff3a8', t * (0.35 + 0.55 * pulse));
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(e.x + Math.cos(a0) * rx, e.y + Math.sin(a0) * ry);
+                ctx.lineTo(e.x + Math.cos(a1) * rx, e.y + Math.sin(a1) * ry);
+                ctx.stroke();
+            }
+            for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2 + renderTime * 0.002;
+                const flash = Math.max(0, Math.sin(renderTime * 0.01 + i * 2.1));
+                ctx.fillStyle = rgba('#ffffff', t * flash);
+                ctx.beginPath();
+                ctx.arc(e.x + Math.cos(a) * rx, e.y + Math.sin(a) * ry, 2.6 + flash * 2.4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalCompositeOperation = 'source-over';
         } else if (e.type === 'barrier') {
             const p = 1 - t;
             const sf = 0.62 + p * 0.46;
@@ -1623,6 +1927,39 @@ function drawEffects(ctx, run) {
                 ctx.beginPath();
                 ctx.arc(e.x + Math.cos(a) * dr, e.y + Math.sin(a) * dr * 0.5 - p * 22, 2.4, 0, Math.PI * 2);
                 ctx.fill();
+            }
+        } else if (e.type === 'blade_strike') {
+            const angle = e.angle || 0;
+            const phases = [
+                { start: 1.0, end: 0.5, side: -1 },
+                { start: 0.5, end: 0.0, side: 1 },
+            ];
+            for (const ph of phases) {
+                const k = (ph.start - t) / (ph.start - ph.end);
+                if (k < 0 || k > 1) continue;
+                const stab = Math.min(1, k * 1.4);
+                const drop = (1 - stab) * 26;
+                const bx = e.x + ph.side * 10;
+                const by = e.y - 4 - drop;
+                ctx.save();
+                ctx.translate(bx, by);
+                ctx.globalAlpha = Math.max(0, Math.min(1, t));
+                ctx.globalCompositeOperation = 'lighter';
+                const len = 42, bw = 5;
+                ctx.beginPath();
+                ctx.moveTo(-bw / 2, -len);
+                ctx.lineTo(-bw / 2, -8);
+                ctx.lineTo(0, 0);
+                ctx.lineTo(bw / 2, -8);
+                ctx.lineTo(bw / 2, -len);
+                ctx.closePath();
+                ctx.fillStyle = e.color || '#ffe9a8';
+                ctx.fill();
+                ctx.fillStyle = 'rgba(255,255,255,0.9)';
+                ctx.fillRect(-0.8, -len + 3, 1.6, len - 8);
+                ctx.fillStyle = '#e8c96a';
+                ctx.fillRect(-8, -len + 5, 16, 3);
+                ctx.restore();
             }
         } else if (e.type === 'lightning') {
             const x2 = e.x2 || e.x + 200;
@@ -1823,13 +2160,28 @@ function drawFloating(ctx, run) {
         const fy = f.y - (f.rise || 0) - (f.yOff || 0);
         ctx.save();
         ctx.globalAlpha = clamp(f.ttl / 400, 0, 1);
-        ctx.font = `${f.crit ? 'bold 22px' : 'bold 15px'} "Noto Serif SC", Georgia, serif`;
+        const mastery = f.style === 'crit_mastery';
+        ctx.font = `${mastery ? 'bold 28px' : f.crit ? 'bold 22px' : 'bold 15px'} "Noto Serif SC", Georgia, serif`;
         ctx.textAlign = 'center';
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = 'rgba(0,0,0,0.82)';
-        ctx.strokeText(f.text, fx, fy);
-        ctx.fillStyle = f.color;
-        ctx.fillText(f.text, fx, fy);
+        if (mastery) {
+            const tw = ctx.measureText(f.text).width;
+            ctx.shadowColor = 'rgba(255,205,80,0.95)';
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = 'rgba(210,150,30,0.92)';
+            ctx.fillRect(fx - tw / 2 - 10, fy - 21, tw + 20, 27);
+            ctx.shadowBlur = 0;
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(80,20,0,0.85)';
+            ctx.strokeText(f.text, fx, fy);
+            ctx.fillStyle = f.color;
+            ctx.fillText(f.text, fx, fy);
+        } else {
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = 'rgba(0,0,0,0.82)';
+            ctx.strokeText(f.text, fx, fy);
+            ctx.fillStyle = f.color;
+            ctx.fillText(f.text, fx, fy);
+        }
         ctx.restore();
     }
 }

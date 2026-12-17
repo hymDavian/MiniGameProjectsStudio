@@ -243,6 +243,20 @@ export const GAME_CSS = `
 .de-kills { color: #9a9486; font-size: 10px; margin-left: 8px; text-shadow: 0 1px 3px #000; }
 .de-title-badge { display: none; margin-left: 8px; color: #f2d45c; font-size: 10px; letter-spacing: 0.08em; text-shadow: 0 1px 4px #000; }
 .de-title-badge.is-visible { display: inline; }
+.de-challenge-badge {
+  display: none;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid rgba(214, 120, 60, 0.45);
+  border-radius: 2px;
+  color: #f2a45c;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  background: rgba(40, 18, 10, 0.55);
+  text-shadow: 0 1px 3px #000;
+  white-space: nowrap;
+}
+.de-challenge-badge.is-visible { display: inline-flex; align-items: center; }
 @media (max-width: 900px), (pointer: coarse) {
   .de-kills { margin-left: 6px; font-size: 9px; }
   .de-title-badge { margin-left: 6px; font-size: 9px; }
@@ -335,7 +349,8 @@ export const GAME_CSS = `
   flex: 0 0 auto;
 }
 .de-quest-card__toggle { min-width: 24px; padding: 0 2px; font-size: 12px; line-height: 1; }
-.de-quest-card__rows { white-space: normal; }
+.de-quest-card__rows { white-space: normal; pointer-events: none; }
+.de-quest-card__head > span { pointer-events: none; }
 .de-quest-row { display: flex; align-items: baseline; gap: 5px; min-height: 13px; font-size: 10px; line-height: 1.3; }
 .de-quest-row__mark { color: #8f897c; flex: 0 0 auto; }
 .de-quest-row__label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -346,10 +361,11 @@ export const GAME_CSS = `
 .de-quest-row--side .de-quest-row__mark { color: #7cc8ff; }
 .de-quest-row--pending .de-quest-row__mark { color: #f2a45c; }
 @media (max-width: 900px), (pointer: coarse) {
-  /* 移动端顶部还有生命/法力细条；目标卡从细条下方开始，避免遮住血量。 */
+  /* 移动端顶部还有生命/法力细条；目标卡从细条下方开始，避免遮住血量。
+     窄屏限宽 min(220px, 42vw)、限高；卡体不拦截触控，只有头部按钮可点。 */
   .de-quest-card {
-    width: min(248px, 48vw);
-    max-height: 102px;
+    width: min(220px, 42vw);
+    max-height: 100px;
     top: max(64px, calc(var(--pm-header-top, 55px) + var(--pm-safe-top, 45px) + 4px));
   }
   .de-quest-card.is-collapsed { max-height: 36px; }
@@ -445,6 +461,8 @@ export const GAME_CSS = `
   opacity: 0.88;
 }
 .de-orb--life .de-orb__fill { background: linear-gradient(180deg, #ef5b4e, #8e1a1a); }
+.de-orb--stamina { width: 76px; height: 76px; border-color: rgba(232, 196, 92, 0.42); }
+.de-orb--stamina .de-orb__fill { background: linear-gradient(180deg, #e8c45c, #6b5a22); }
 .de-orb--mana .de-orb__fill { background: linear-gradient(180deg, #5b9bff, #1c3f9a); }
 .de-orb::after {
   content: "";
@@ -465,6 +483,11 @@ export const GAME_CSS = `
   z-index: 2;
 }
 .de-orb__text b { font-size: 12px; }
+.de-cloud-status { margin-top: 8px; font-size: 11px; color: #b9b2a2; text-shadow: 0 1px 2px #000; min-height: 16px; }
+.de-cloud-status--ready { color: #9bd8a0; }
+.de-cloud-status--offline { color: #f2a45c; }
+.de-cloud-status--anonymous { color: #cfc8b8; }
+.de-cloud-status--logging, .de-cloud-status--loading { color: #f2d45c; }
 .de-mobile-bars { display: none; }
 
 .de-xpbar {
@@ -564,7 +587,7 @@ export const GAME_CSS = `
   position: relative; display: grid; place-items: center;
   pointer-events: auto;
 }
-.de-potion-slot__icon { font-size: 16px; }
+.de-potion-slot__icon { font-size: 16px; max-width: 28px; max-height: 28px; object-fit: contain; }
 .de-potion-slot__count {
   position: absolute; right: 2px; bottom: 1px;
   font-size: 10px; color: #f2e6c8; text-shadow: 0 1px 2px #000;
@@ -581,6 +604,7 @@ export const GAME_CSS = `
   height: 220px;
   pointer-events: auto;
   touch-action: none;
+  z-index: 1;
 }
 @media (max-width: 900px), (pointer: coarse) {
   .de-orbs { display: none; }
@@ -594,6 +618,10 @@ export const GAME_CSS = `
   .de-mobile-bar__fill { height: 100%; transition: width .18s; }
   .de-mobile-bar--life .de-mobile-bar__fill { background: linear-gradient(90deg, #8e1a1a, #ef5b4e); }
   .de-mobile-bar--mana .de-mobile-bar__fill { background: linear-gradient(90deg, #1c3f9a, #5b9bff); }
+  .de-mobile-bar--stamina { border-color: rgba(232, 196, 92, 0.5); }
+  .de-mobile-bar--stamina .de-mobile-bar__fill { background: linear-gradient(90deg, #6b5a22, #e8c45c); }
+  /* 祝福条让开移动端血/法力细条（细条在头部 +42px）。选择器提权，避免被文件后部的基础规则覆盖。 */
+  .de-hud .de-blessing-bar { top: max(64px, calc(var(--pm-header-top, 55px) + var(--pm-safe-top, 45px) + 58px)); }
   .de-mobile-bar__text { position: absolute; top: 0; right: 0; bottom: 0; left: 0;
   inset: 0; font-size: 8px; display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 2px #000; }
   .de-xpbar { bottom: 176px; width: calc(100% - 32px); }
@@ -671,6 +699,7 @@ export const GAME_CSS = `
   grid-template-columns: repeat(2, 46px);
   gap: 6px;
   pointer-events: auto;
+  z-index: 3;
 }
 .de-mobile-skill {
   width: 46px; height: 46px;
@@ -690,6 +719,7 @@ export const GAME_CSS = `
   bottom: calc(150px + env(safe-area-inset-bottom, 0px));
   display: flex; flex-direction: column; gap: 6px;
   pointer-events: auto;
+  z-index: 3;
 }
 .de-mobile-small {
   width: 42px; height: 42px;
@@ -707,6 +737,7 @@ export const GAME_CSS = `
   bottom: 34px;
   bottom: calc(34px + env(safe-area-inset-bottom, 0px));
   width: 54px; height: 54px;
+  z-index: 3;
   border-radius: 50%;
   border: 1px solid rgba(70, 224, 138, 0.4);
   background: rgba(8, 24, 14, 0.82);
@@ -815,6 +846,68 @@ export const GAME_CSS = `
     background: rgba(3, 4, 7, 0.9);
   }
 }
+
+/* ---- 技能详情悬浮窗：点技能图标弹出，点遮罩/任意处关闭 ---- */
+.de-skill-pop {
+  position: absolute; inset: 0; z-index: 45;
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px;
+  /* #de-root 默认 pointer-events:none；此层挂在面板层外，必须显式开启才能接收点击。 */
+  pointer-events: auto;
+}
+.de-skill-pop__scrim {
+  position: absolute; inset: 0;
+  background: rgba(3, 4, 7, 0.72);
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+}
+.de-skill-pop__card {
+  position: relative; z-index: 1;
+  width: min(460px, 100%);
+  max-height: min(84vh, 720px); overflow: auto;
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  background:
+    linear-gradient(180deg, rgba(24, 22, 29, 0.99), rgba(9, 10, 14, 0.99)),
+    radial-gradient(circle at 50% 0%, rgba(201, 162, 39, 0.1), transparent 50%);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+  padding: 16px 18px 18px;
+  animation: de-skill-pop-in 0.14s ease-out;
+}
+@keyframes de-skill-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.de-skill-pop__close {
+  position: absolute; top: 8px; right: 10px; z-index: 2;
+  width: 28px; height: 28px; line-height: 1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.3); color: #b9b2a2;
+  font-size: 18px; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.de-skill-pop__close:hover { color: #f4ead1; border-color: rgba(201, 162, 39, 0.5); }
+.de-skill-pop__head { border-bottom: 1px solid rgba(201, 162, 39, 0.22); padding: 0 30px 9px 0; }
+.de-skill-pop__title { font-family: "Noto Serif SC", Georgia, serif; font-size: 17px; color: #f4ead1; letter-spacing: 0.05em; }
+.de-skill-pop__lv { font-size: 12px; color: #c9a227; margin-left: 4px; }
+.de-skill-pop__meta { font-size: 9px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.de-skill-pop__mech { font-size: 10px; color: #b9b2a2; line-height: 1.65; margin: 10px 0 12px; }
+.de-skill-pop__section-title {
+  font-size: 10px; color: #c9a227; letter-spacing: 0.04em;
+  margin: 10px 0 5px; padding-top: 8px; border-top: 1px dashed rgba(201, 162, 39, 0.22);
+}
+.de-skill-pop__empty { font-size: 10px; color: #6f6652; padding: 4px 0; }
+.de-skill-pop__branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.de-skill-pop__branch {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.22); padding: 8px;
+}
+.de-skill-pop__branch.is-active { border-color: rgba(201, 162, 39, 0.5); background: rgba(201, 162, 39, 0.08); }
+.de-skill-pop__branch-name { font-size: 11px; color: #e9e2d2; margin-bottom: 5px; }
+.de-skill-pop__branch.is-active .de-skill-pop__branch-name { color: #f2d45c; }
+.de-skill-pop__tag { font-size: 8px; color: #8adfa5; border: 1px solid rgba(138, 223, 165, 0.4); padding: 1px 4px; margin-left: 3px; }
+@media (max-width: 720px) {
+  .de-skill-pop__branches { grid-template-columns: 1fr; }
+  .de-skill-pop__card { padding: 13px 13px 15px; }
+}
 .de-panel {
   width: min(1000px, 100%);
   max-height: min(88vh, 860px);
@@ -834,6 +927,9 @@ export const GAME_CSS = `
   padding-bottom: 10px;
   margin-bottom: 13px;
 }
+/* 面板头部左侧区：放「返回角色选择」等主导航按钮，紧挨标题。 */
+.de-panel__head-start { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.de-panel__lead-btn { flex: 0 0 auto; white-space: nowrap; }
 .de-panel__title {
   font-family: "Noto Serif SC", Georgia, serif;
   font-size: 19px;
@@ -982,7 +1078,28 @@ export const GAME_CSS = `
   font-family: "Noto Serif SC", Georgia, serif;
   font-size: 16px; color: #f2e6c8;
 }
+/* 技能图标即「详情」按钮：点它弹出完整数值悬浮窗。 */
+.de-skill-row__icon--btn {
+  padding: 0; cursor: pointer; background: rgba(0, 0, 0, 0.25);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.de-skill-row__icon--btn:hover { border-color: rgba(201, 162, 39, 0.75); background: rgba(201, 162, 39, 0.14); }
+.de-skill-row__icon--btn:active { background: rgba(201, 162, 39, 0.24); }
+.de-skill-row__name[data-action="skillDetail"] { cursor: pointer; }
+.de-skill-row__name[data-action="skillDetail"]:hover { color: #f2d45c; }
 .de-skill-row__main { flex: 1; min-width: 0; }
+/* 图标右侧简单排列的分支 chip：只显示路线名，装配中的高亮。 */
+.de-branch-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.de-branch-chip {
+  font-size: 9px; line-height: 1; padding: 4px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.28); color: #a9a294;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.de-branch-chip:hover { border-color: rgba(201, 162, 39, 0.5); color: #e9e2d2; }
+.de-branch-chip.is-active { border-color: rgba(201, 162, 39, 0.65); background: rgba(201, 162, 39, 0.16); color: #f2d45c; }
+.de-branch-chip:disabled { cursor: default; opacity: 0.72; }
 .de-passive-row { display: flex; gap: 10px; align-items: flex-start; }
 .de-passive-row__badge {
   width: 34px; height: 34px; flex: 0 0 auto;
@@ -995,6 +1112,13 @@ export const GAME_CSS = `
 .de-skill-row__name { font-size: 12px; color: #f4ead1; }
 .de-skill-row__meta { font-size: 9px; color: var(--muted); margin-top: 2px; }
 .de-skill-row__desc { font-size: 10px; color: #a9a294; line-height: 1.55; margin-top: 3px; }
+.de-skill-detail__title { font-size: 9px; color: #c9a227; margin-top: 6px; padding-top: 5px; border-top: 1px dashed rgba(201, 162, 39, 0.22); letter-spacing: 0.02em; }
+.de-skill-detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 10px; margin-top: 4px; }
+.de-skill-detail__item { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; min-width: 0; }
+.de-skill-detail__k { font-size: 9px; color: var(--muted); flex: 0 0 auto; }
+.de-skill-detail__v { font-size: 9px; color: #e9e2d2; font-variant-numeric: tabular-nums; text-align: right; overflow: hidden; }
+.de-skill-detail__item.is-bonus .de-skill-detail__v { color: #8adfa5; }
+.de-branch-option__stats { font-size: 9px; color: #8adfa5; line-height: 1.5; margin-top: 2px; }
 .de-skill-row__plus {
   /* 保持 44px 触控命中区，避免手机上点小加号多次才命中。 */
   width: 44px; height: 44px; min-width: 44px; min-height: 44px;
@@ -1011,6 +1135,37 @@ export const GAME_CSS = `
 .de-skill-row__plus:disabled { color: #6f6652; border-color: rgba(201, 162, 39, 0.18); }
 .de-skill-row__plus:hover { background: rgba(201, 162, 39, 0.15); }
 .de-skill-row.is-locked { opacity: 0.55; }
+.de-skill-row__branches { margin-top: 6px; border-top: 1px dashed rgba(255, 255, 255, 0.08); padding-top: 6px; }
+.de-skill-row__branches-title { font-size: 9px; color: var(--muted); margin-bottom: 5px; }
+.de-branch-options { display: flex; flex-direction: column; gap: 5px; }
+.de-branch-option {
+  display: flex; flex-direction: column; gap: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.22);
+  color: #c9c0ae; padding: 6px 8px; text-align: left;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.de-branch-option__name { font-size: 11px; color: #f4ead1; }
+.de-branch-option__desc { font-size: 9px; color: #9a927f; line-height: 1.5; }
+.de-branch-option.is-active { border-color: rgba(201, 162, 39, 0.6); background: rgba(201, 162, 39, 0.12); }
+.de-branch-option.is-active .de-branch-option__name { color: #f2d45c; }
+.de-branch-option:disabled { cursor: default; opacity: 0.75; }
+.de-skill-row__branches.is-locked .de-branch-option:disabled { opacity: 0.75; }
+.de-bear-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.de-bear-slot {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  border: 1px dashed rgba(255, 255, 255, 0.14); border-radius: 8px;
+  padding: 8px 6px; background: rgba(0, 0, 0, 0.18);
+  font: inherit; color: inherit; cursor: pointer;
+}
+.de-bear-slot:not([data-action]) { cursor: default; }
+.de-bear-slot__label { font-size: 9px; color: var(--muted); }
+.de-bear-slot .de-item-art--equip {
+  position: static; inset: auto;
+  width: 38px; height: 38px; flex: 0 0 38px;
+}
+.de-bear-slot .de-item-art--equip .de-item-art__img { width: 82%; height: 82%; }
 .de-set-row { font-size: 10px; color: #8adfa5; line-height: 1.7; }
 
 /* 营地 */
@@ -1397,6 +1552,8 @@ export const GAME_CSS = `
     flex-direction: row;
     gap: 8px;
   }
+  /* 矮横屏血蓝条移到底部，祝福条紧贴顶部信息栏下方。选择器提权，避免被文件后部的基础规则覆盖。 */
+  .de-hud .de-blessing-bar { top: 34px; }
   .de-move-pad {
     width: min(44%, 300px);
     height: 220px;
@@ -1425,7 +1582,9 @@ export const GAME_CSS = `
     padding-left: 26px;
   }
   .de-mobile-bar--life::before,
-  .de-mobile-bar--mana::before {
+  .de-mobile-bar--mana::before,
+  .de-mobile-bar--stamina::before,
+  .de-mobile-bar--stamina::after {
     position: absolute;
     left: 4px;
     top: 50%;
@@ -1438,6 +1597,8 @@ export const GAME_CSS = `
   }
   .de-mobile-bar--life::before { content: "生命"; color: #ffd8d0; }
   .de-mobile-bar--mana::before { content: "法力"; color: #cfe0ff; }
+  .de-mobile-bar--stamina::before { content: "体力"; color: #f3e2a8; }
+  .de-mobile-bar--stamina::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(232, 196, 92, 0.28); pointer-events: none; }
   .de-xpbar { bottom: 14px; width: min(360px, calc(100% - 360px)); }
   .de-skillbar { display: none; }
   .de-mobile-skills {
@@ -2132,6 +2293,8 @@ export const GAME_CSS = `
   max-height: 26px;
   overflow: hidden;
 }
+/* 非阻塞建议折叠：只留标题与入口按钮，隐藏说明文案。 */
+.de-camp-next.is-collapsed .de-camp-next__text { display: none; }
 #de-root .de-camp-next__btn {
   flex: 0 0 auto;
   min-width: 64px;
@@ -2531,10 +2694,11 @@ const BLESSING_CSS = `
 .de-blessing__busy { margin-top: 8px; font-size: 11px; color: #f2d45c; text-align: center; }
 .de-blessing-bar {
   position: absolute; z-index: 18;
-  left: max(8px, env(safe-area-inset-left, 0px));
-  top: calc(max(64px, calc(var(--pm-header-top, 55px) + var(--pm-safe-top, 45px) + 4px)) + 124px);
-  display: none; align-items: center; gap: 5px; flex-wrap: wrap;
-  max-width: min(58vw, 620px);
+  /* 绝对定位贴在顶部信息栏正下方居中横排；不参与顶部右侧按钮/雷达列的行高计算，避免被挤到屏幕中部。 */
+  top: max(38px, calc(var(--pm-header-top, 55px) + var(--pm-safe-top, 45px) + 30px));
+  left: 0; right: 0;
+  width: 100%;
+  display: none; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
   pointer-events: none;
 }
 .de-blessing-bar.is-visible { display: flex; }
@@ -2580,7 +2744,7 @@ const BLESSING_CSS = `
   .de-blessing-card__name { font-size: 15px; }
   .de-blessing-card__atoms { font-size: 10px; }
   .de-blessing-card__flavor { display: none; }
-  .de-blessing-bar { top: calc(max(58px, calc(var(--pm-safe-top, 40px) + 54px)) + 112px); max-width: 62vw; }
+  .de-blessing-bar { max-width: 90vw; }
   .de-blessing-actions .de-btn { min-height: 44px; }
 }
 @media (orientation: portrait) {

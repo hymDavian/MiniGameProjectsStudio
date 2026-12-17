@@ -478,12 +478,10 @@ export function mountTutorialUI({ host, store, events, ui, state }) {
             launcher.textContent = label;
             local.layoutDirty = true;
         }
-        const buttons = ui.refs.hud.querySelector('.de-hud__buttons');
-        if (buttons && launcher.parentNode !== buttons) {
-            buttons.appendChild(launcher);
-            local.layoutDirty = true;
-        }
-        launcher.hidden = !canShow(world);
+        // 入口已迁入「操作与规则」面板，不再挂在主屏幕 HUD 按钮行；launcher 节点仅保留给事件绑定与回收。
+        const buttons = ui.refs.hud && ui.refs.hud.querySelector('.de-hud__buttons');
+        if (buttons && launcher.parentNode === buttons) buttons.removeChild(launcher);
+        launcher.hidden = true;
         card.hidden = !canShow(world) || (!active && !local.reviewing);
         launcher.setAttribute('aria-expanded', card.hidden ? 'false' : 'true');
         if (card.hidden) {
@@ -609,9 +607,7 @@ export function mountTutorialUI({ host, store, events, ui, state }) {
         render();
     }
 
-    function onLauncherClick(event) {
-        event.preventDefault();
-        event.stopPropagation();
+    function openReview() {
         const world = store.get();
         if (!canShow(world)) return;
         const tutorial = tutorialOf(world);
@@ -625,6 +621,12 @@ export function mountTutorialUI({ host, store, events, ui, state }) {
             events.emit('tutorial:begin');
         }
         render();
+    }
+
+    function onLauncherClick(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        openReview();
     }
 
     function onHostClick(event) {
@@ -656,6 +658,7 @@ export function mountTutorialUI({ host, store, events, ui, state }) {
     host.addEventListener('click', onHostClick);
     win.addEventListener('resize', onResize);
     win.addEventListener('orientationchange', onResize);
+    const unsubscribeReview = events.on('tutorial:openReview', openReview);
     const unsubscribeStore = store.subscribe(render);
     const unsubscribeState = state.subscribe(() => {
         local.layoutDirty = true;
@@ -670,6 +673,7 @@ export function mountTutorialUI({ host, store, events, ui, state }) {
     return function dispose() {
         if (disposed) return;
         disposed = true;
+        unsubscribeReview();
         unsubscribeStore();
         unsubscribeState();
         if (observer) observer.disconnect();

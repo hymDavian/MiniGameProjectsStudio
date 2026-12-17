@@ -1532,7 +1532,7 @@
     "bossHpBase": {
       "title": "Boss 生命基础倍率",
       "type": "float",
-      "value": 0.7,
+      "value": 0.95,
       "ui": {
         "min": 0,
         "max": 20,
@@ -1542,7 +1542,7 @@
     "bossHpDepthScale": {
       "title": "Boss 每层生命成长",
       "type": "float",
-      "value": 0.15,
+      "value": 0.22,
       "ui": {
         "min": 0,
         "max": 10,
@@ -1632,7 +1632,7 @@
     "hpGlobalMult": {
       "title": "全局怪物生命倍率",
       "type": "float",
-      "value": 1.4,
+      "value": 1.8,
       "ui": {
         "min": 0,
         "max": 100,
@@ -1653,7 +1653,7 @@
     "expGlobalMult": {
       "title": "全局经验倍率",
       "type": "float",
-      "value": 1,
+      "value": 1.5,
       "ui": {
         "min": 0,
         "max": 100,
@@ -1669,6 +1669,23 @@
         "max": 100,
         "step": 0.05
       }
+    },
+    "roomRespawnEnabled": {
+      "title": "空房怪物重刷",
+      "type": "boolean",
+      "value": true,
+      "description": "已清空的普通房间，玩家离开一段时间后重新刷新小怪。"
+    },
+    "roomRespawnDelayMs": {
+      "title": "空房重刷延迟(毫秒)",
+      "type": "number",
+      "value": 20000,
+      "ui": {
+        "min": 3000,
+        "max": 120000,
+        "step": 1000
+      },
+      "description": "玩家离开且不在该房间后，等待多久重新刷新。"
     }
   },
   "progression": {
@@ -2018,6 +2035,53 @@
     "moveSpeed": {
       "title": "基础移动速度",
       "type": "number",
+	"value": 240,
+	"ui": {
+		"min": 60,
+		"max": 400,
+		"step": 1
+	}
+},
+    "sprintStaminaMaxLifeRatio": {
+      "title": "体力上限（最大生命比例）",
+      "type": "float",
+      "value": 0.5,
+      "ui": {
+        "min": 0.05,
+        "max": 1,
+        "step": 0.05
+      },
+      "description": "体力条上限按角色最大生命的该比例折算。0.5 表示体力上限为最大生命的 50%。"
+    },
+    "sprintDrainLifeRatioPerSec": {
+      "title": "跑动体力消耗（每秒生命比例）",
+      "type": "float",
+      "value": 0.05,
+      "ui": {
+        "min": 0.01,
+        "max": 0.5,
+        "step": 0.01
+      },
+      "description": "跑动时每秒扣除最大生命的该比例；数值越小跑得越久。0.05 表示每秒消耗 5%。"
+    },
+    "sprintRegenLifeRatioPerSec": {
+      "title": "脱战体力回复（每秒生命比例）",
+      "type": "float",
+      "value": 0.06,
+      "ui": {
+        "min": 0,
+        "max": 0.3,
+        "step": 0.01
+      },
+      "description": "停止跑动后每秒回复最大生命的该比例。0.06 表示每秒回复 6%。"
+    }
+},
+"camp": {
+"categoryName": "营地数值",
+"categoryPriority": 67,
+"moveSpeed": {
+	"title": "营地移动速度",
+	"type": "number",
       "value": 216,
       "ui": {
         "min": 60,

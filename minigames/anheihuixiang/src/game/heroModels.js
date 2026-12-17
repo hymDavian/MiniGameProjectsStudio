@@ -48,6 +48,16 @@ export const HERO_MODEL_CONFIG = {
     },
 };
 
+/** 德鲁伊变形术（狼人）形态：双足骨骼，仅含 walk 与 slash，待机回退行走循环。 */
+export const WEREWOLF_MODEL_CONFIG = {
+    path: 'public/models/hero-werewolf-e7aa00b9.glb',
+    contentSha256: 'a2306e30b6984f315b77f8839a041cb77760a8e88edd5c8bf03d92ecff87505e',
+    yawOffset: -Math.PI / 2,
+    targetHeight: 2.0,
+    clips: { idle: 'walk', walk: 'walk', attack: 'slash', cast: 'slash' },
+    oneShotSeconds: { attack: 1.0, cast: 1.0 },
+};
+
 const loader = new GLTFLoader();
 const loadCache = new Map();
 
@@ -111,6 +121,28 @@ export function loadHeroModel(classId) {
             return null;
         });
     loadCache.set(classId, promise);
+    return promise;
+}
+
+/** 加载德鲁伊狼人变身模型（独立缓存），失败返回 null。 */
+export function loadWerewolfModel() {
+    const def = WEREWOLF_MODEL_CONFIG;
+    const cacheKey = 'werewolf';
+    if (loadCache.has(cacheKey)) return loadCache.get(cacheKey);
+    const url = publicAsset(def.path);
+    // 狼人是可选变身形态、懒加载，不登记首帧前台阻塞任务，避免其下载未完成时卡住关门判定。
+    const promise = loadModelWithProgress(loader, url, '狼人变形模型', false)
+        .then((gltf) => {
+            markShared(gltf.scene);
+            tuneMaterials(gltf.scene);
+            applyTextureBudget(gltf.scene, textureBudgetSize());
+            return { gltf, def };
+        })
+        .catch((error) => {
+            console.warn('[hero3d] 狼人模型加载失败，保留人形态', error);
+            return null;
+        });
+    loadCache.set(cacheKey, promise);
     return promise;
 }
 

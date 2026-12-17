@@ -68,6 +68,16 @@ export const BLESSING_ATOMS = Object.freeze({
     'element.convert': { key: 'element.convert', name: '转相', unit: '%', mode: 'max', cap: 80, text: '物理转火焰' },
     'element.status': { key: 'element.status', name: '附魔', unit: '', mode: 'max', cap: 1, text: '命中附加灼烧' },
     'meta.reroll': { key: 'meta.reroll', name: '重织', unit: '次', mode: 'add', cap: 2, text: '额外重随' },
+    // 分支/召唤/防御/生命移除等联动原子：只做访问器，数值封顶；结算点在 M2–M5 接入。
+    'skill.branchDamage': { key: 'skill.branchDamage', name: '分支强化', unit: '%', mode: 'add', cap: 200, text: '指定分支技能伤害' },
+    'summon.bearLife': { key: 'summon.bearLife', name: '熊躯', unit: '%', mode: 'add', cap: 200, text: '巨熊生命' },
+    'summon.bearDamage': { key: 'summon.bearDamage', name: '熊爪', unit: '%', mode: 'add', cap: 200, text: '巨熊伤害' },
+    'summon.bearRecall': { key: 'summon.bearRecall', name: '召回', unit: '%', mode: 'add', cap: 100, text: '巨熊召回治疗' },
+    'defense.finalDamageReduction': { key: 'defense.finalDamageReduction', name: '终减', unit: '%', mode: 'add', cap: 60, stat: 'reduceDamage', text: '最终减伤追加' },
+    'offense.maxLifePhysical': { key: 'offense.maxLifePhysical', name: '血刃', unit: '%', mode: 'add', cap: 150, text: '按最大生命附加物理伤害' },
+    'vital.percentLifeRemoval': { key: 'vital.percentLifeRemoval', name: '裁决', unit: '%', mode: 'add', cap: 5, text: '生命移除增益（仅祝福之剑）' },
+    'mobility.summonMoveSpeed': { key: 'mobility.summonMoveSpeed', name: '奔袭', unit: '%', mode: 'add', cap: 80, text: '召唤物移速' },
+    'element.affixResistReduce': { key: 'element.affixResistReduce', name: '卸御', unit: '%', mode: 'add', cap: 40, text: '命中降低元素抗性' },
     'meta.shrineChance': { key: 'meta.shrineChance', name: '寻殿', unit: '%', mode: 'add', cap: 50, text: '神殿出现率' },
     'proc.onKill': { key: 'proc.onKill', name: '噬魂', unit: '', mode: 'add', cap: 100, text: '击杀触发' },
     'proc.onHurt': { key: 'proc.onHurt', name: '灰盾', unit: '', mode: 'add', cap: 100, text: '受伤触发' },
@@ -173,7 +183,7 @@ function atom(key, value, perRank = 0, extra = {}) {
  * 数值为 1 级与每级成长；最终平衡以实测为准。
  */
 export const BLESSINGS = Object.freeze([
-    // ------------------------------ 普通 ------------------------------
+    // ------------------------------ 普通（通用池） ------------------------------
     { id: 'ember_blade', name: '锋刃', rarity: 'common', tags: ['sharp'], flavor: '刀锋会记住每一次挥动。', atoms: [atom('offense.damage', 12, 5)] },
     { id: 'hunter_heart', name: '猎心', rarity: 'common', tags: ['sharp'], flavor: '心跳越稳，破绽越清晰。', atoms: [atom('offense.critChance', 5, 2)] },
     { id: 'swift_step', name: '疾行', rarity: 'common', tags: ['swift'], flavor: '不要停，影子就追不上你。', atoms: [atom('mobility.moveSpeed', 8, 3)] },
@@ -184,15 +194,17 @@ export const BLESSINGS = Object.freeze([
     { id: 'sun_pierce', name: '贯日', rarity: 'common', tags: ['echo'], flavor: '一线光穿过两个影子。', atoms: [atom('projectile.pierce', 1, 0.5)] },
     { id: 'scavenger', name: '拾荒', rarity: 'common', tags: ['greed'], flavor: '遗落的东西总有人记得。', atoms: [atom('loot.gold', 20, 8)] },
     { id: 'lodestone', name: '磁引', rarity: 'common', tags: ['swift'], flavor: '金属与机会都会靠近。', atoms: [atom('loot.pickupRange', 25, 10)] },
-    { id: 'firewood', name: '焚薪', rarity: 'common', tags: ['fire'], flavor: '把旧梦添进火里。', atoms: [atom('element.fire', 12, 5)] },
-    { id: 'frostbreath', name: '霜息', rarity: 'common', tags: ['cold'], flavor: '呼吸在剑尖结霜。', atoms: [atom('element.cold', 12, 5)] },
-    { id: 'thunder_seal', name: '雷印', rarity: 'common', tags: ['storm'], flavor: '看不见的雷在骨缝里响。', atoms: [atom('element.light', 12, 5)] },
-    { id: 'bone_rot', name: '蚀骨', rarity: 'common', tags: ['blood'], flavor: '最慢的伤最难忘。', atoms: [atom('element.poison', 12, 5)] },
     { id: 'oath_ward', name: '守誓', rarity: 'common', tags: ['guard'], flavor: '誓词挡在火焰之前。', atoms: [atom('defense.allRes', 8, 4)] },
     { id: 'quick_learn', name: '速悟', rarity: 'common', tags: ['echo'], flavor: '回响让人更快读懂死亡。', atoms: [atom('progress.xp', 25, 8)] },
     { id: 'potion_guide', name: '药引', rarity: 'common', tags: ['guard'], flavor: '药草知道该往哪里去。', atoms: [atom('vital.potionPower', 12, 6)] },
 
-    // ------------------------------ 稀有 ------------------------------
+    // ------------------------------ 普通（法师池） ------------------------------
+    { id: 'firewood', name: '焚薪', rarity: 'common', tags: ['fire'], classes: ['sorceress'], flavor: '把旧梦添进火里。', atoms: [atom('element.fire', 12, 5)] },
+    { id: 'frostbreath', name: '霜息', rarity: 'common', tags: ['cold'], classes: ['sorceress'], flavor: '呼吸在剑尖结霜。', atoms: [atom('element.cold', 12, 5)] },
+    { id: 'thunder_seal', name: '雷印', rarity: 'common', tags: ['storm'], classes: ['sorceress'], flavor: '看不见的雷在骨缝里响。', atoms: [atom('element.light', 12, 5)] },
+    { id: 'bone_rot', name: '蚀骨', rarity: 'common', tags: ['blood'], classes: ['sorceress'], flavor: '最慢的伤最难忘。', atoms: [atom('element.poison', 12, 5)] },
+
+    // ------------------------------ 稀有（通用池） ------------------------------
     { id: 'echo_arrow', name: '回响箭', rarity: 'rare', tags: ['echo'], flavor: '一支箭也会带回自己的回声。', atoms: [atom('projectile.count', 1, 1), atom('offense.damage', -8, 3)] },
     { id: 'blood_drink', name: '饮血', rarity: 'rare', tags: ['blood'], flavor: '敌人的伤口成为你的酒杯。', atoms: [atom('offense.lifesteal', 4, 2)] },
     {
@@ -203,47 +215,32 @@ export const BLESSINGS = Object.freeze([
         id: 'thorn_mail', name: '棘甲', rarity: 'rare', tags: ['guard'], flavor: '靠近本身就是代价。',
         atoms: [atom('proc.onHurt', 12, 6, { effect: 'thorns' })],
     },
-    {
-        id: 'frost_ring', name: '霜环', rarity: 'rare', tags: ['cold'], flavor: '倒下的地方结出一圈白霜。',
-        atoms: [atom('proc.onKill', 15, 5, { effect: 'nova', chance: true, radius: 96, element: 'cold' })],
-    },
     { id: 'quake', name: '震荡', rarity: 'rare', tags: ['echo'], flavor: '回响不只存在于声音里。', atoms: [atom('area.radius', 15, 8)] },
     { id: 'greedy_fire', name: '贪火', rarity: 'rare', tags: ['greed'], flavor: '火光照见更多值钱的东西。', atoms: [atom('loot.gold', 25, 10), atom('loot.magicFind', 8, 5)] },
     { id: 'hunt', name: '猎杀', rarity: 'rare', tags: ['sharp'], flavor: '瞄准的不是身体，是破绽。', atoms: [atom('offense.critDamage', 25, 15)] },
     { id: 'bulwark', name: '坚壁', rarity: 'rare', tags: ['guard'], flavor: '守住一次，就能多走一层。', atoms: [atom('defense.blockChance', 6, 3), atom('defense.damageTaken', 3, 2)] },
-    {
-        id: 'blood_repay', name: '血偿', rarity: 'rare', tags: ['blood'], flavor: '每一声倒下都替你续命。',
-        atoms: [atom('proc.onKill', 2, 1, { effect: 'heal' })],
-    },
     { id: 'wind_trace', name: '风痕', rarity: 'rare', tags: ['swift'], flavor: '刀比风更早抵达。', atoms: [atom('offense.attackSpeed', 8, 5)] },
-    { id: 'spell_script', name: '咒文', rarity: 'rare', tags: ['mana'], flavor: '词语之间留出呼吸的缝隙。', atoms: [atom('offense.cooldown', 6, 3)] },
     { id: 'relic', name: '拾遗', rarity: 'rare', tags: ['greed'], flavor: '废墟记得每一个主人。', atoms: [atom('loot.quantity', 8, 5)] },
     { id: 'breaker', name: '破军', rarity: 'rare', tags: ['sharp'], flavor: '巨物也有缝隙。', atoms: [atom('offense.bossDamage', 15, 8)] },
     { id: 'scholar_path', name: '治学', rarity: 'rare', tags: ['echo'], flavor: '读过的铭文都会替你开路。', atoms: [atom('progress.xp', 50, 15)] },
 
-    // ------------------------------ 史诗 ------------------------------
+    // ------------------------------ 稀有（法师池） ------------------------------
+    {
+        id: 'frost_ring', name: '霜环', rarity: 'rare', tags: ['cold'], classes: ['sorceress'], flavor: '倒下的地方结出一圈白霜。',
+        atoms: [atom('proc.onKill', 15, 5, { effect: 'nova', chance: true, radius: 96, element: 'cold' })],
+    },
+    { id: 'spell_script', name: '咒文', rarity: 'rare', tags: ['mana'], classes: ['sorceress'], flavor: '词语之间留出呼吸的缝隙。', atoms: [atom('offense.cooldown', 6, 3)] },
+
+    // ------------------------------ 稀有（狂战池） ------------------------------
+    {
+        id: 'blood_repay', name: '血偿', rarity: 'rare', tags: ['blood'], classes: ['berserker'], flavor: '每一声倒下都替你续命。',
+        atoms: [atom('proc.onKill', 2, 1, { effect: 'heal' })],
+    },
+
+    // ------------------------------ 史诗（通用池） ------------------------------
     {
         id: 'myriad_arrows', name: '万箭', rarity: 'epic', tags: ['echo'], flavor: '天空只落下一瞬的阴影。',
         atoms: [atom('projectile.count', 2, 1), atom('offense.damage', -15, 3), atom('offense.attackSpeed', 10, 5)],
-    },
-    {
-        id: 'molten_heart', name: '熔火之心', rarity: 'epic', tags: ['fire'], flavor: '火焰不是你的武器，是你借来的记忆。',
-        atoms: [
-            atom('element.convert', 40, 10, { element: 'fire' }),
-            atom('element.fire', 25, 8),
-            atom('element.status', 1, 0, { status: 'burn', element: 'fire' }),
-        ],
-    },
-    {
-        id: 'thunderstorm', name: '雷暴', rarity: 'epic', tags: ['storm'], flavor: '雷不止落一次。',
-        atoms: [atom('projectile.chain', 1, 1), atom('element.light', 20, 8)],
-    },
-    {
-        id: 'blood_rage', name: '血怒', rarity: 'epic', tags: ['blood'], flavor: '血越少，火越旺。',
-        atoms: [
-            atom('offense.damage', 25, 10, { when: { hpBelow: 0.35 } }),
-            atom('offense.attackSpeed', 10, 5),
-        ],
     },
     {
         id: 'ember_wall', name: '余烬壁', rarity: 'epic', tags: ['guard'], flavor: '每隔一会儿，灰烬都会重新站起。',
@@ -253,17 +250,42 @@ export const BLESSINGS = Object.freeze([
         id: 'greed_pact', name: '贪契', rarity: 'epic', tags: ['greed'], flavor: '财富在耳边低声许诺。',
         atoms: [atom('loot.gold', 50, 15), atom('loot.magicFind', 30, 10), atom('risk.monsterDamage', 12, 5)],
     },
-    {
-        id: 'flame_offering', name: '献焰', rarity: 'epic', tags: ['fire'], flavor: '把自己的一部分交给火。',
-        atoms: [atom('offense.damage', 30, 10), atom('vital.maxLife', -12, -2)],
-    },
-    {
-        id: 'wolf_king', name: '狼王', rarity: 'epic', tags: ['summon'], flavor: '群狼记得谁是王。',
-        atoms: [atom('summon.damage', 30, 10), atom('summon.duration', 20, 10)],
-    },
     { id: 'enlightened', name: '悟道', rarity: 'epic', tags: ['echo'], flavor: '死过一次的人，学得更快。', atoms: [atom('progress.xp', 100, 20)] },
 
-    // ------------------------------ 传说 ------------------------------
+    // ------------------------------ 史诗（法师池） ------------------------------
+    {
+        id: 'molten_heart', name: '熔火之心', rarity: 'epic', tags: ['fire'], classes: ['sorceress'], flavor: '火焰不是你的武器，是你借来的记忆。',
+        atoms: [
+            atom('element.convert', 40, 10, { element: 'fire' }),
+            atom('element.fire', 25, 8),
+            atom('element.status', 1, 0, { status: 'burn', element: 'fire' }),
+        ],
+    },
+    {
+        id: 'thunderstorm', name: '雷暴', rarity: 'epic', tags: ['storm'], classes: ['sorceress'], flavor: '雷不止落一次。',
+        atoms: [atom('projectile.chain', 1, 1), atom('element.light', 20, 8)],
+    },
+    {
+        id: 'flame_offering', name: '献焰', rarity: 'epic', tags: ['fire'], classes: ['sorceress'], flavor: '把自己的一部分交给火。',
+        atoms: [atom('offense.damage', 30, 10), atom('vital.maxLife', -12, -2)],
+    },
+
+    // ------------------------------ 史诗（狂战池） ------------------------------
+    {
+        id: 'blood_rage', name: '血怒', rarity: 'epic', tags: ['blood'], classes: ['berserker'], flavor: '血越少，火越旺。',
+        atoms: [
+            atom('offense.damage', 25, 10, { when: { hpBelow: 0.35 } }),
+            atom('offense.attackSpeed', 10, 5),
+        ],
+    },
+
+    // ------------------------------ 史诗（德鲁伊池） ------------------------------
+    {
+        id: 'wolf_king', name: '狼王', rarity: 'epic', tags: ['summon'], classes: ['druid'], flavor: '群狼记得谁是王。',
+        atoms: [atom('summon.damage', 30, 10), atom('summon.duration', 20, 10)],
+    },
+
+    // ------------------------------ 传说（通用池） ------------------------------
     {
         id: 'undying_ember', name: '不灭余烬', rarity: 'legendary', tags: ['guard', 'life'], flavor: '火不愿熄灭，于是它替你记住。',
         atoms: [atom('vital.deathPrevent', 1, 0), atom('vital.maxLife', -15, 0)],
@@ -350,6 +372,15 @@ export function atomText(atomDef, rank) {
         case 'loot.quantity': return `掉落数量 +${fmt(v)}%`;
         case 'progress.xp': return `经验获取 +${fmt(v)}%`;
         case 'meta.reroll': return `每次选择额外重随 +${Math.floor(v)}`;
+        case 'skill.branchDamage': return `指定分支技能伤害 +${fmt(v)}%`;
+        case 'summon.bearLife': return `巨熊生命 +${fmt(v)}%`;
+        case 'summon.bearDamage': return `巨熊伤害 +${fmt(v)}%`;
+        case 'summon.bearRecall': return `巨熊召回治疗 +${fmt(v)}%`;
+        case 'defense.finalDamageReduction': return `最终减伤追加 +${fmt(v)}%`;
+        case 'offense.maxLifePhysical': return `按最大生命附加物理伤害 +${fmt(v)}%`;
+        case 'vital.percentLifeRemoval': return `生命移除比例 +${fmt(v)}%`;
+        case 'mobility.summonMoveSpeed': return `召唤物移速 +${fmt(v)}%`;
+        case 'element.affixResistReduce': return `命中降低元素抗性 +${fmt(v)}%`;
         case 'meta.shrineChance': return `神殿出现率 +${fmt(v)}%`;
         case 'vital.deathPrevent': return '每局免死 1 次';
         case 'proc.onHurt': {

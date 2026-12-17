@@ -124,25 +124,28 @@ async function showRewardVideoAd(options = {}) {
       settle({ success: false, status: null, reason: 'timeout', mocked: false });
     }, timeoutMs);
 
-    await instance.load().catch(() => undefined);
-    await instance.show().catch(async () => {
-      try {
-        await instance.load();
-        await instance.show();
-      } catch (retryError) {
-        settle({
-          success: false,
-          status: AD_STATUS.FAILED,
-          reason: 'failed',
-          mocked: false,
-          raw: retryError,
-        });
-      }
-    });
+    try {
+      await instance.load().catch(() => undefined);
+      await instance.show().catch(async () => {
+        try {
+          await instance.load();
+          await instance.show();
+        } catch (retryError) {
+          settle({
+            success: false,
+            status: AD_STATUS.FAILED,
+            reason: 'failed',
+            mocked: false,
+            raw: retryError,
+          });
+        }
+      });
 
-    const result = await pending.promise;
-    clearTimeout(timer);
-    return result;
+      return await pending.promise;
+    } finally {
+      // 异常与提前 settle 都要清掉超时定时器，否则会残留最长 120 秒的空转定时器。
+      clearTimeout(timer);
+    }
   } catch (error) {
     return { success: false, status: null, reason: 'exception', mocked: false, error };
   }

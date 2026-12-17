@@ -295,16 +295,32 @@ function pickRarity(rng, depth) {
     return 'common';
 }
 
-function pickNewDef(rng, depth, used, owned, maxRank) {
+/**
+ * 职业池过滤：候选 = 通用祝福池 ∪ 当前职业祝福池。
+ * 未写 classes 的祝福视为通用；跨职业祝福可写多个职业 id。
+ */
+export function blessingEligibleForClass(def, classId) {
+    if (!def || !Array.isArray(def.classes)) return true;
+    if (!def.classes.length) return true;
+    return !!classId && def.classes.includes(classId);
+}
+
+function poolForClass(classId) {
+    if (!classId) return BLESSINGS;
+    return BLESSINGS.filter((def) => blessingEligibleForClass(def, classId));
+}
+
+function pickNewDef(rng, depth, used, owned, maxRank, classId) {
     const weights = rarityWeights(depth);
+    const poolAll = poolForClass(classId);
     for (let attempt = 0; attempt < 24; attempt++) {
         const rarity = pickRarity(rng, depth);
         if (!(weights[rarity] > 0)) continue;
-        const pool = BLESSINGS.filter((def) => def.rarity === rarity
+        const pool = poolAll.filter((def) => def.rarity === rarity
             && !used.has(def.id) && !owned.has(def.id));
         if (pool.length) return rng.pick(pool);
     }
-    const any = BLESSINGS.filter((def) => !used.has(def.id) && !owned.has(def.id) && def.rarity !== 'curse');
+    const any = poolAll.filter((def) => !used.has(def.id) && !owned.has(def.id) && def.rarity !== 'curse');
     return any.length ? rng.pick(any) : null;
 }
 
@@ -317,6 +333,9 @@ export function drawBlessingOptions(runtime, options = {}) {
     const count = clamp(Math.round(finite(options.count, cfg.initialChoices)), 1, 5);
     const source = options.source === 'camp' ? 'camp' : 'shrine';
     const depth = Math.max(1, Math.round(finite(options.depth, runtime?.depth || 1)));
+    // 职业上下文：候选池只取 通用 ∪ 当前职业；未传 classId 时回退全量（兼容旧调用）。
+    const classId = typeof options.classId === 'string' ? options.classId : '';
+    const classPool = poolForClass(classId);
     let rng = runtime?.rng;
     if (!rng) {
         // 同一个草稿的 rngSeed 固定，但每次重随必须推进 drawSeq，否则会重复同一组候选。
@@ -353,7 +372,7 @@ export function drawBlessingOptions(runtime, options = {}) {
             if (!pushUpgrade()) break;
             continue;
         }
-        const def = pickNewDef(rng, depth, used, owned, cfg.maxRank);
+        const def = pickNewDef(rng, depth, used, owned, cfg.maxRank, classId);
         if (!def || excluded.has(def.id)) {
             if (!pushUpgrade()) break;
             continue;
@@ -367,7 +386,7 @@ export function drawBlessingOptions(runtime, options = {}) {
     // 首层初始选择保证至少一个普通祝福，避免新玩家开局只有高风险组合。
     if (source === 'camp' && depth <= 1 && optionsOut.length
         && !optionsOut.some((opt) => opt.kind === 'new' && opt.rarity === 'common')) {
-        const commons = BLESSINGS.filter((def) => def.rarity === 'common'
+        const commons = classPool.filter((def) => def.rarity === 'common'
             && !used.has(def.id) && !owned.has(def.id));
         if (commons.length) {
             const def = rng.pick(commons);
@@ -383,7 +402,7 @@ export function drawBlessingOptions(runtime, options = {}) {
             && opt.rarity !== 'curse'
             && BLESSING_RARITY_ORDER.indexOf(opt.rarity) >= minIndex);
         if (!strong) {
-            const pool = BLESSINGS.filter((def) => def.rarity !== 'curse'
+            const pool = classPool.filter((def) => def.rarity !== 'curse'
                 && BLESSING_RARITY_ORDER.indexOf(def.rarity) >= minIndex
                 && !used.has(def.id) && !owned.has(def.id));
             if (pool.length) {

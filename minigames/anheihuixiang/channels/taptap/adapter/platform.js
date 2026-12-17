@@ -4,9 +4,11 @@
  * 充值档位与「余烬服务」页签由业务 UI 按渠道隐藏，这里不再整体隐藏余烬商店。
  */
 import { installSdkRuntime } from './sdk-runtime.js';
+import { installTapCloudBridge } from './cloud-save.js';
 
 window.__PM_PLATFORM__ = 'taptap';
 installSdkRuntime();
+installTapCloudBridge();
 
 export function hasIapExchange() {
   return false;

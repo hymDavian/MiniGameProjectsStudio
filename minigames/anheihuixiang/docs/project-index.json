@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T06:00:21.521Z",
+  "generatedAt": "2026-12-17T11:34:46.709Z",
   "quickStart": {
     "readme": "README.md",
     "htmlEntry": "index.html",
@@ -122,7 +122,14 @@
       "exports": [
         "saveJson",
         "loadJson",
-        "removeSave"
+        "removeSave",
+        "readRawSave",
+        "writeRawSave",
+        "loadJsonDetailed",
+        "findForeignSaveKeys",
+        "readRawStorageKey",
+        "listCorruptBackupKeys",
+        "adoptForeignSaveKey"
       ],
       "imports": [
         "../runtime/projectId.js"
@@ -160,6 +167,7 @@
         "../services/RewardAdService.js",
         "./commerceErrors.js",
         "./platformLabels.js",
+        "./payments.js",
         "./blessings.js"
       ]
     },
@@ -188,6 +196,7 @@
         "spriteAnimationFor",
         "spriteAnimationUrls",
         "runeArtKey",
+        "setBadgeKey",
         "itemArtKey",
         "itemArtUrl",
         "qualityFrameKey",
@@ -223,6 +232,23 @@
       ]
     },
     {
+      "path": "src/game/bearModels.js",
+      "purpose": "与 heroModels 共用 index.html 先加载的同一份本地 Three.js 实例。",
+      "exports": [
+        "BEAR_MODEL_CONFIG",
+        "loadBearModel",
+        "createBearModelInstance"
+      ],
+      "imports": [
+        "../components/controls/Model3D.js",
+        "../ui/publicAsset.js",
+        "./heroModels.js",
+        "./loadModelProgress.js",
+        "./loading.js",
+        "../utils/textureBudget.js"
+      ]
+    },
+    {
       "path": "src/game/blessings.js",
       "purpose": "暗黑回响 · 回响祝福运行时",
       "exports": [
@@ -233,6 +259,7 @@
         "blessingStatMods",
         "blessingQuery",
         "blessingHas",
+        "blessingEligibleForClass",
         "drawBlessingOptions",
         "drawExtraBlessing",
         "acquireBlessing",
@@ -344,6 +371,7 @@
         "./data/classes.js",
         "./heroModels.js",
         "./wolfModels.js",
+        "./bearModels.js",
         "./monsterModels.js",
         "./loading.js"
       ]
@@ -630,6 +658,7 @@
       "purpose": "暗黑回响 · 渐进式成长引导（S06）",
       "exports": [
         "guideHintSeen",
+        "guideHintDismissed",
         "voiceCandidates",
         "voiceBlockedReason",
         "chapterTimeline",
@@ -649,7 +678,9 @@
       "purpose": "生产英雄 GLB 模型加载、摆位与动作状态机。",
       "exports": [
         "HERO_MODEL_CONFIG",
+        "WEREWOLF_MODEL_CONFIG",
         "loadHeroModel",
+        "loadWerewolfModel",
         "createHeroModelInstance",
         "HeroModelController"
       ],
@@ -842,15 +873,20 @@
       "purpose": "暗黑回响 · 余烬币内购与受保护权益",
       "exports": [
         "TEST_EMBER_PRODUCT_CODE",
+        "isLocalCommerceChannel",
         "isProductAvailable",
         "paymentState",
+        "awardLocalEmber",
         "walletAmount",
         "walletEntitlement",
         "disconnectPayments"
       ],
       "imports": [
         "../config/game.js",
-        "./commerceErrors.js"
+        "./commerceErrors.js",
+        "../core/save.js",
+        "./platformLabels.js",
+        "./paidServices.js"
       ]
     },
     {
@@ -880,6 +916,13 @@
         "recordItemCodex",
         "itemCodexTotal",
         "itemCodexMods",
+        "hasMilestoneClaim",
+        "markMilestoneClaimed",
+        "SET_AWAKE_MAX_TIER",
+        "setAwakeNeed",
+        "getSetAwake",
+        "setAwakeMultiplier",
+        "addSetAwakeProgress",
         "createMilestones",
         "createProfile",
         "sanitizeProfile",
@@ -893,7 +936,10 @@
         "spendSkillPoint",
         "addExperience",
         "findEquipSlot",
+        "bearSlotForItem",
         "equipItem",
+        "equipToBear",
+        "unequipBearSlot",
         "unequipSlot",
         "addToInventory",
         "addToStash",
@@ -918,7 +964,8 @@
         "../config/tuning.js",
         "./data/blessings.js",
         "./ember.js",
-        "./weeklyRift.js"
+        "./weeklyRift.js",
+        "./skillBranches.js"
       ]
     },
     {
@@ -926,6 +973,7 @@
       "purpose": "目标系统底座：档案清洗/迁移、远征任务骨架、事实消费与去重，",
       "exports": [
         "reconcileMaxDepth",
+        "milestoneForDepth",
         "sanitizeQuestProfile",
         "withTutorialEndHint",
         "createQuestProfile",
@@ -1018,6 +1066,7 @@
         "./heroModels.js",
         "./weaponAttach.js",
         "./wolfModels.js",
+        "./bearModels.js",
         "./monsterModels.js",
         "./modelLab/labController.js"
       ]
@@ -1055,6 +1104,35 @@
       "imports": [
         "./audioMixer.js",
         "./audioCatalog.js"
+      ]
+    },
+    {
+      "path": "src/game/skillBranches.js",
+      "purpose": "暗黑回响 · 技能分支装配读取层",
+      "exports": [
+        "DEFAULT_BRANCH_ID",
+        "skillHasBranches",
+        "skillBranches",
+        "getBranchDef",
+        "resolveBranchId",
+        "resolveBranch",
+        "setProfileBranch",
+        "snapshotBranchesToRun",
+        "sanitizeSkillBranches"
+      ],
+      "imports": [
+        "./data/classes.js"
+      ]
+    },
+    {
+      "path": "src/game/skillDetail.js",
+      "purpose": "暗黑回响 · 技能数值明细",
+      "exports": [
+        "describeSkillDetail",
+        "describeSkillText"
+      ],
+      "imports": [
+        "../config/tuning.js"
       ]
     },
     {
@@ -1134,6 +1212,7 @@
       ],
       "imports": [
         "./data/classes.js",
+        "./skillBranches.js",
         "./platformLabels.js",
         "./data/core.js",
         "./data/items.js",
@@ -1144,6 +1223,7 @@
         "./payments.js",
         "./paidServices.js",
         "./artAssets.js",
+        "./skillDetail.js",
         "./styles.js",
         "./dungeon.js",
         "./quests.js",
@@ -1242,6 +1322,7 @@
         "./itemFactory.js",
         "./stackInventory.js",
         "./player.js",
+        "./skillBranches.js",
         "./payments.js",
         "./itemFactory.js",
         "./paidServices.js",
@@ -1249,6 +1330,7 @@
         "./blessings.js",
         "./runCheckpoint.js",
         "../core/save.js",
+        "../services/CloudSaveService.js",
         "./data/core.js",
         "./data/items.js",
         "../config/tuning.js"
@@ -1345,6 +1427,8 @@
         "../game/tutorialState.js",
         "../game/rng.js",
         "../game/data/classes.js",
+        "../game/blessings.js",
+        "../game/data/blessings.js",
         "../game/radar.js",
         "../game/loading.js",
         "./stackSystemsContract.js",
@@ -1445,11 +1529,23 @@
       "purpose": "SDK core is loaded by the pinned script in index.html.",
       "exports": [
         "AssetError",
-        "AssetService",
         "createAssetService",
-        "getAssetService"
+        "getAssetService",
+        "AssetService"
       ],
       "imports": []
+    },
+    {
+      "path": "src/services/CloudSaveService.js",
+      "purpose": "渠道云存档适配层。",
+      "exports": [
+        "cloudSaveAvailable",
+        "cachedAuth",
+        "clearCachedAuth"
+      ],
+      "imports": [
+        "../runtime/projectId.js"
+      ]
     },
     {
       "path": "src/services/iaaDebugPanel.js",
@@ -1568,16 +1664,16 @@
     },
     {
       "path": "src/services/RewardAdService.js",
-      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "purpose": "激励视频封装：运行时只在首次调用时解析并缓存，",
       "exports": [
         "AD_STATUS",
         "AD_TYPE",
         "getBuildProfile",
         "isLikelyLeyuanApp",
         "isPreviewBuild",
-        "rewardAd",
         "shouldAutoMockOnFailure",
-        "shouldShowIaaDebugPanel"
+        "shouldShowIaaDebugPanel",
+        "rewardAd"
       ],
       "imports": []
     },
@@ -1789,6 +1885,7 @@
       "progression",
       "economy",
       "player",
+      "camp",
       "classBase"
     ]
   },

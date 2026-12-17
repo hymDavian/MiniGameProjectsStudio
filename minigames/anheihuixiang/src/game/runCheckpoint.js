@@ -59,11 +59,17 @@ export function saveRunCheckpoint(slot, payload = {}) {
     const seed = Number(payload.seed);
     if (!Number.isFinite(seed) || seed < 0) return { ok: false, reason: 'invalid_seed' };
     const store = loadStore();
+    const branches = payload.skillBranches && typeof payload.skillBranches === 'object' && !Array.isArray(payload.skillBranches)
+        ? Object.fromEntries(Object.entries(payload.skillBranches)
+            .filter(([, v]) => typeof v === 'string')
+            .map(([k, v]) => [String(k).slice(0, 40), v.slice(0, 40)]))
+        : null;
     store.slots[String(slot)] = {
         version: VERSION,
         depth,
         seed: seed >>> 0,
         blessings: sanitizeBlessings(payload.blessings),
+        skillBranches: branches,
         hpRatio: ratio(payload.hpRatio),
         manaRatio: ratio(payload.manaRatio),
         source: payload.source === 'descend' ? 'descend' : 'expedition',
@@ -86,6 +92,8 @@ export function loadRunCheckpoint(slot) {
         depth,
         seed: seed >>> 0,
         blessings: sanitizeBlessings(raw.blessings),
+        skillBranches: raw.skillBranches && typeof raw.skillBranches === 'object' && !Array.isArray(raw.skillBranches)
+            ? raw.skillBranches : null,
         hpRatio: ratio(raw.hpRatio),
         manaRatio: ratio(raw.manaRatio),
         source: raw.source === 'descend' ? 'descend' : 'expedition',

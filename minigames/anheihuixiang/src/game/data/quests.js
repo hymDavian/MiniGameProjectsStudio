@@ -672,6 +672,8 @@ export function defaultQuestProfile() {
         titles: [],
         endless: { unlocked: false },
         seenHints: [],
+        // 玩家手动关闭过的余烬之声：持久化，后续不再自动弹出。
+        dismissedHints: [],
         history: [],
         codex: [],
         saveState: 'clean',
@@ -688,9 +690,9 @@ export function defaultQuestProfile() {
  * 引导边界。seenHints 是唯一去重真源；面板/教学/Boss 战不展示。
  */
 export const QUEST_GUIDE = Object.freeze({
-    rateLimitMs: 90000,
-    visibleMs: 9000,
-    queueLimit: 4,
+    rateLimitMs: 180000,
+    visibleMs: 6000,
+    queueLimit: 2,
 });
 
 export const QUEST_GUIDE_ENTRY = Object.freeze({

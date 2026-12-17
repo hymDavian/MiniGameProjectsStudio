@@ -13,6 +13,18 @@ const skill = (o) => Object.assign({
     desc: '', icon: '?', unlock: 1, base: 0, perRank: 0, levelScale: 0, weaponScale: 0,
 }, o);
 
+/**
+ * 把现有技能参数原样迁移为 original 分支；新分支在此补类型/元素/数值占位与文案。
+ * 分支机制结算在 M2–M5 落地；此处先保证结构可读、营地可选、旧档兜底 original。
+ */
+function withBranches(skillDef, branches) {
+    const original = Object.assign({
+        id: 'original', name: skillDef.name, type: skillDef.type,
+        element: skillDef.element, icon: skillDef.icon, desc: skillDef.desc,
+    });
+    return Object.assign({}, skillDef, { branches: [original, ...branches] });
+}
+
 export const CLASSES = [
     {
         id: 'sorceress',
@@ -37,29 +49,49 @@ export const CLASSES = [
             cooldown: 540, base: 9, levelScale: 1.0, speed: 520, radius: 8, color: '#b68cff',
         },
         skills: [
-            skill({
+            withBranches(skill({
                 id: 'fireball', name: '炎爆术', icon: '火', unlock: 1, mana: 12, cooldown: 900,
                 type: 'projectile', element: 'fire', base: 18, perRank: 9, levelScale: 1.6,
                 speed: 430, radius: 9, splash: 74, color: '#ff7a3c',
                 desc: '向瞄准方向投出火球，命中后爆炸，对范围内敌人造成火焰伤害。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'inferno', name: '地狱火', icon: '火', type: 'channel_cone', element: 'fire',
+                    desc: '持续施法的锥形火焰：施法期间提高全抗、大幅减速，松开/蓝尽/脱控结束。机制待 M2 落地。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'frost_nova', name: '霜环', icon: '冰', unlock: 3, mana: 20, cooldown: 3200,
                 type: 'nova', element: 'cold', base: 14, perRank: 7, levelScale: 1.2,
                 radius: 165, slow: 0.45, slowDuration: 2600, color: '#7cc8ff',
                 desc: '以自身为中心爆发寒霜，伤害并减速周围敌人。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'blizzard', name: '暴风雪', icon: '冰', type: 'ground', element: 'cold',
+                    desc: '脱手指定区域持续降冰：多波伤害与减速，累计 3 波冻结。机制待 M2 落地。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'chain_lightning', name: '雷链', icon: '雷', unlock: 6, mana: 18, cooldown: 2300,
                 type: 'beam', element: 'light', base: 24, perRank: 11, levelScale: 1.8,
                 range: 420, chains: 3, chainRange: 230, color: '#ffe36e',
                 desc: '向瞄准方向释放闪电，并在敌人之间跳跃最多 3 次。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'orb_flash', name: '球状闪现', icon: '雷', type: 'channel_blink', element: 'light',
+                    desc: '化作闪电球高速位移，路径持续闪电伤害，按百分比扣蓝、随时间成长。机制待 M2 落地。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'teleport', name: '闪现', icon: '传', unlock: 10, mana: 15, cooldown: 5200,
                 type: 'blink', distance: 235, color: '#b68cff',
                 desc: '瞬间传送到瞄准方向，穿越地形缝隙，用于脱离包围。',
-            }),
+            }), [
+                {
+                    id: 'arcane_shockwave', name: '奥能冲击', icon: '传', type: 'nova', element: 'magic',
+                    desc: '推开周围敌人并降低其全元素抗性；脱身与元素易伤辅助。机制待 M2 落地。',
+                },
+            ]),
         ],
     },
     {
@@ -85,25 +117,40 @@ export const CLASSES = [
             cooldown: 620, weaponScale: 1.0, range: 70, arc: 1.9, color: '#f2d45c',
         },
         skills: [
-            skill({
+            withBranches(skill({
                 id: 'holy_bolt', name: '曜光矢', icon: '光', unlock: 1, mana: 8, cooldown: 760,
                 type: 'projectile', element: 'holy', base: 12, perRank: 8, levelScale: 1.2,
                 speed: 520, radius: 24, pierce: 1, color: '#ffe9a8', undeadMultiplier: 2.8,
                 desc: '发射宽幅穿透曜光矢，命中半径提高至 24，对亡灵造成近三倍伤害。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'holy_ward', name: '圣光护卫', icon: '光', type: 'summon', element: 'holy',
+                    desc: '召唤环绕自身的圣光锤，触碰造成圣光伤害并叠加减伤，数量随等级提升。机制待 M3 落地。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'aura', name: '灵光切换', icon: '环', unlock: 1, mana: 0, cooldown: 350,
                 type: 'aura', color: '#f2d45c',
                 holyFire: { radius: 96, maxBasicRangeMultiplier: 3, tick: 1000, base: 4, perRank: 2, levelScale: 0.35 },
                 desc: '切换威能、坚壁、净界光环。任意光环均附带圣火，每秒灼烧周围敌人；范围随灵光有效等级从 1.5 格扩大，10 级达到普攻距离的 3 倍上限。伤害随等级提高，无需额外法力。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'elemental_aura', name: '元素光环', icon: '环', type: 'aura', element: 'fire',
+                    desc: '圣火/圣冰/圣电三选一循环：光环伤害大幅提高，普攻附加对应元素伤害与抗性。机制待 M3 落地。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'charge', name: '破阵冲', icon: '冲', unlock: 6, mana: 14, cooldown: 4200,
                 type: 'charge', element: 'physical', distance: 205, weaponScale: 1.5,
                 base: 10, perRank: 5, stun: 1200, color: '#fff1b8',
                 desc: '向瞄准方向冲锋，撞击路径上的敌人并使其眩晕。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'smite_charge', name: '惩戒冲锋', icon: '冲', type: 'charge', element: 'holy',
+                    desc: '蓄力标记下一次攻击：下次攻击命中范围内敌人时冲锋落点，圣光锤击晕并按伤害转化临时护盾；超时未出手则标记消失。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'holy_shield', name: '圣辉壁垒', icon: '盾', unlock: 10, mana: 20, cooldown: 12000,
                 type: 'buff', color: '#ffe9a8',
                 buff: {
@@ -111,7 +158,12 @@ export const CLASSES = [
                     mods: [{ stat: 'defensePercent', value: 100 }, { stat: 'blockChance', value: 20 }],
                 },
                 desc: '12 秒内大幅提高防御与格挡几率，适合近身持续作战。',
-            }),
+            }), [
+                {
+                    id: 'blessed_blade', name: '祝福之剑', icon: '盾', type: 'buff', element: 'holy',
+                    desc: '开关：开启后普攻双次结算（两次 75% 武器伤害），并按目标最大生命比例做生命移除（不触发吸血/暴击），每次命中扣蓝。',
+                },
+            ]),
         ],
         auras: [
             {
@@ -151,7 +203,7 @@ export const CLASSES = [
             cooldown: 540, weaponScale: 1.15, range: 74, arc: 2.1, color: '#ff6b4a',
         },
         skills: [
-            skill({
+            withBranches(skill({
                 id: 'frenzy', name: '血怒', icon: '狂', unlock: 1, mana: 10, cooldown: 9000,
                 type: 'buff', color: '#ff9a6b',
                 buff: {
@@ -159,20 +211,35 @@ export const CLASSES = [
                     mods: [{ stat: 'attackSpeed', value: 25 }, { stat: 'moveSpeed', value: 10 }, { stat: 'damagePercent', value: 20 }],
                 },
                 desc: '8 秒内提高攻速、移速与伤害。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'double_edge', name: '双刃剑', icon: '狂', type: 'buff', element: 'physical',
+                    desc: '开关技能：每次攻击自损生命（不致死），并附加按最大生命比例的额外物理伤害；开启后普攻刀光变为红色。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'whirlwind', name: '回旋斩', icon: '旋', unlock: 3, mana: 18, cooldown: 6000,
                 type: 'whirlwind', element: 'physical', weaponScale: 0.72, base: 6, perRank: 3,
                 duration: 1600, tick: 240, radius: 92, color: '#ff6b4a',
                 desc: '持续 1.6 秒旋转攻击周围敌人，期间可移动。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'battle_axe_split', name: '狂战斧', icon: '旋', type: 'passive', element: 'physical',
+                    desc: '被动：近战命中主目标后，对周围范围内敌人分裂物理伤害（无目标上限），副目标爆发白色刀痕，分裂伤害可被护甲减免。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'battle_cry', name: '威慑怒吼', icon: '吼', unlock: 6, mana: 15, cooldown: 8000,
                 type: 'shout', radius: 190, stun: 1800, weaken: 0.25, weakenDuration: 5000,
                 color: '#ffb08a',
                 desc: '震慑周围敌人，使其短暂眩晕并降低造成的伤害。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'damage_convert', name: '伤害转化', icon: '吼', type: 'shout', element: 'physical',
+                    desc: '开关 Buff：期间防御归零，普攻按目标抗性转为减伤最低的元素，最终伤害翻倍。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'bloodlust', name: '饮血', icon: '血', unlock: 10, mana: 10, cooldown: 14000,
                 type: 'buff', color: '#ff4b3c',
                 buff: {
@@ -180,7 +247,12 @@ export const CLASSES = [
                     mods: [{ stat: 'critChance', value: 20 }, { stat: 'damagePercent', value: 30 }],
                 },
                 desc: '8 秒内大幅提高暴击几率与伤害。',
-            }),
+            }), [
+                {
+                    id: 'weapon_mastery', name: '武器掌握', icon: '血', type: 'passive', element: 'physical',
+                    desc: '被动：提升武器攻击收益；暴击后 15% 二次判定，通过则全额税前吸血、暴伤再翻倍，并跳出「会心爆」大字。',
+                },
+            ]),
         ],
     },
     {
@@ -206,30 +278,51 @@ export const CLASSES = [
             cooldown: 620, weaponScale: 1.05, range: 68, arc: 1.9, color: '#7fe06e',
         },
         skills: [
-            skill({
+            withBranches(skill({
                 id: 'summon_wolves', name: '唤灵狼群', icon: '狼', unlock: 1, mana: 20, cooldown: 15000,
                 type: 'summon', summonType: 'wolf', count: 2, duration: 30000,
                 color: '#9ad88a',
                 desc: '召唤 2 只幽狼（随技能等级最多 3 只）协助作战，持续 30 秒。再次成功释放时移除全部旧狼，召唤全新狼群。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'summon_bear', name: '召唤巨熊', icon: '狼', type: 'summon', element: 'physical',
+                    desc: '召唤自主索敌的巨熊：残血回撤跟随，死亡 30 秒冷却，再次使用召回并回 30% 生命；可穿戴武器/护甲/靴子并持久化。机制待 M5 落地。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'lava_burst', name: '熔火喷发', icon: '岩', unlock: 3, mana: 16, cooldown: 2500,
                 type: 'ground', element: 'fire', base: 20, perRank: 9, levelScale: 1.4,
                 range: 285, radius: 82, color: '#ff7a3c',
                 desc: '轻触锁定最近敌人并在其脚下引爆熔岩；超出 285 距离时在射程边缘爆发。明显拖拽可手动选择方向与距离。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'feral_rage', name: '野性狂暴', icon: '岩', type: 'buff', element: 'physical',
+                    cooldown: 12000,
+                    desc: '自身 Buff：大幅提高召唤物与自身攻击速度（变形后对自身也生效）。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'thorn_bind', name: '棘缚', icon: '藤', unlock: 6, mana: 15, cooldown: 6000,
                 type: 'ground', element: 'physical', base: 8, perRank: 4, levelScale: 0.9,
                 range: 265, radius: 92, root: 1600, dot: 12, dotDuration: 4000, color: '#7fe06e',
                 desc: '轻触在最近敌人脚下召出荆棘，定身并持续造成物理伤害；最大距离 265，超出时在射程边缘爆发。明显拖拽可手动选点。',
-            }),
-            skill({
+            }), [
+                {
+                    id: 'werewolf_form', name: '变形术', icon: '藤', type: 'buff', element: 'physical',
+                    desc: '变身狼人：提升最大生命与吸血，攻击叠加撕裂伤口 DoT；野性狂暴攻速加持对自身生效。机制待 M5 落地。',
+                },
+            ]),
+            withBranches(skill({
                 id: 'oak_sage', name: '古木守望', icon: '橡', unlock: 10, mana: 25, cooldown: 20000,
                 type: 'summon', summonType: 'sage', count: 1, duration: 20000,
                 color: '#c9ffb8',
                 desc: '召唤古木守望，20 秒内提高生命上限与生命回复。',
-            }),
+            }), [
+                {
+                    id: 'nature_spirit', name: '自然精灵', icon: '橡', type: 'summon', element: 'nature',
+                    desc: '跟随自身的精灵：阶段性治疗低生命目标，提高自身与召唤物移速。机制待 M5 落地。',
+                },
+            ]),
         ],
     },
 ];

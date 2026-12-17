@@ -280,7 +280,7 @@ export function runQuestSystemsRegression() {
     check('legacy.maxDepth', legacy.maxDepth === 7, String(legacy.maxDepth));
     check('legacy.quest.default', legacy.quest.version === 1 && legacy.quest.compat === 'current'
         && legacy.quest.firstClears.length === 0 && legacy.quest.pending.length === 0);
-    check('legacy.tutorial', legacy.tutorial?.step === 'welcome');
+    check('legacy.tutorial', legacy.tutorial?.step === 'move');
 
     // 2. 幂等：连续清洗不改变 quest、maxDepth、资产。
     const twice = sanitizeProfile(legacy);
@@ -1148,7 +1148,7 @@ export function runQuestSystemsRegression() {
         && pendingEntryLabel(null) === '奖励');
     check('s06.codex_constants', QUEST_CODEX.pages.length === 3
         && QUEST_CODEX.pages[2].id === 'history' && QUEST_CODEX.historyPageSize === 6
-        && QUEST_GUIDE.rateLimitMs === 90000 && QUEST_GUIDE.queueLimit === 4);
+        && QUEST_GUIDE.rateLimitMs === 180000 && QUEST_GUIDE.queueLimit === 2);
 
     /* ---------------- S07.1：SID09～SID16、第三危险槽与失败规则 ---------------- */
     // 59. 第 4 层基础两项 + 显式危险目标：危险只进第三槽、手动接取、不自动接取。
@@ -1588,7 +1588,7 @@ export function runQuestSystemsRegression() {
         && s08SideGold[s08SideGold.length - 1] > s08SideGold[0]
         && QUEST_SIDE_LIMITS.offerCount === 2 && QUEST_SIDE_LIMITS.maxAccepted === 2
         && QUEST_SIDE_LIMITS.dangerousChance === 0.35
-        && QUEST_GUIDE.rateLimitMs === 90000 && QUEST_GUIDE.queueLimit === 4,
+        && QUEST_GUIDE.rateLimitMs === 180000 && QUEST_GUIDE.queueLimit === 2,
     JSON.stringify({ main: s08MainGold, side: s08SideGold }));
 
     // 82. 本地漏斗只读投影：完成数/待领取/当前支线状态均来自既有凭据与 run。

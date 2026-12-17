@@ -18,6 +18,8 @@ import {
 import { sanitizeTutorial, TUTORIAL_BASICS_STEPS, TUTORIAL_CRAFT_STEPS } from '../game/tutorialState.js';
 import { createRng, makeSeed } from '../game/rng.js';
 import { getClass } from '../game/data/classes.js';
+import { blessingEligibleForClass } from '../game/blessings.js';
+import { BLESSINGS } from '../game/data/blessings.js';
 import { RADAR_RANGE, projectRadar, radarBossMode } from '../game/radar.js';
 import { loadingSnapshot } from '../game/loading.js';
 import { createStackSystemsTestContract } from './stackSystemsContract.js';
@@ -293,8 +295,10 @@ export function createProjectSelfTestContract() {
                 raw.quest = { ...(raw.quest || {}), firstClears: [10] };
                 const loaded = sanitizeProfile(raw);
                 const echo = loaded?.echoHandbook;
+                const branchesOk = !!loaded && loaded.skillBranches && typeof loaded.skillBranches === 'object';
+                const bearOk = !!loaded && loaded.bearEquipment && ['weapon', 'armor', 'boots'].every((k) => k in loaded.bearEquipment);
                 return {
-                    ok: !!loaded && echo?.points >= 120 && echo?.owned.length === 0
+                    ok: !!loaded && branchesOk && bearOk && echo?.points >= 120 && echo?.owned.length === 0
                         && echo?.backfilled === true && Object.values(echo?.equipped || {}).every((v) => !v),
                     loaded: !!loaded,
                     points: echo?.points || 0,
@@ -753,8 +757,11 @@ export function createProjectSelfTestContract() {
                     frost: seen('frost_nova') ? 1 : 0,
                     lightning: seen('lightning') ? 1 : 0,
                     holyFire: seen('holy_fire') ? 1 : 0,
+                    infernoCone: seen('inferno_cone') ? 1 : 0,
                     magma: seen('magma_burst') ? 1 : 0,
                     thorns: seen('thorns') ? 1 : 0,
+                    blizzardGround: seen('blizzard_ground') ? 1 : 0,
+                    iceShard: seen('ice_shard') ? 1 : 0,
                 };
             },
             // 雷链跨目标回归：按 prepareSkills 的固定怪位读取真实血量，验证非同线目标被串联。
@@ -824,6 +831,29 @@ export function createProjectSelfTestContract() {
             }])),
             'skills.points': () => game().app.store.get().profile?.skillPoints || 0,
             'skills.aura': () => game().app.store.get().profile?.auraId || '',
+            // 技能分支：每个有分支的技能应带 original + 至少一条 B 路线；档案/检查点快照可回读。
+            'skills.branch.count': () => {
+                const p = game().app.store.get().profile;
+                if (!p) return 0;
+                return getClass(p.classId).skills.reduce((sum, s) => sum + (Array.isArray(s.branches) ? s.branches.length : 0), 0);
+            },
+            'skills.branch.active': () => {
+                const p = game().app.store.get().profile;
+                if (!p) return {};
+                return Object.assign({}, p.skillBranches || {});
+            },
+            'skills.branch.lockedInRun': () => {
+                const g = game();
+                const run = g.app.store.get().run;
+                return run && g.world.area === 'dungeon' ? 'locked' : 'camp';
+            },
+            // 祝福池职业过滤：当前职业候选必须落在 通用 ∪ 本职业池内。
+            'blessing.pool.eligible': () => {
+                const p = game().app.store.get().profile;
+                if (!p) return { ok: false, reason: 'no_profile' };
+                const ineligible = BLESSINGS.filter((def) => !blessingEligibleForClass(def, p.classId)).map((d) => d.id);
+                return { ok: ineligible.length === 0, classId: p.classId, ineligible };
+            },
             'skills.bolt.hit': () => {
                 const m = game().app.store.get().run?.monsters[3];
                 return m && m.hp < m.maxHp ? 'yes' : 'no';

@@ -19,9 +19,10 @@ import { publicAsset } from '../ui/publicAsset.js';
 import { getClass } from './data/classes.js';
 import { portalColorFor } from './echoHandbook.js';
 import { artImage, artUrl, itemArtKey, preloadArt, fxImage, fxFrames } from './artAssets.js';
-import { loadHeroModel, createHeroModelInstance } from './heroModels.js';
+import { loadHeroModel, createHeroModelInstance, loadWerewolfModel } from './heroModels.js';
 import { attachWeaponToInstance, MONSTER_WEAPON } from './weaponAttach.js';
 import { loadWolfModel, createWolfModelInstance } from './wolfModels.js';
+import { loadBearModel, createBearModelInstance } from './bearModels.js';
 import {
     MONSTER_MODEL_CONFIG, loadMonsterModel, createMonsterModelInstance, monsterModelKey,
     monsterModelScale,
@@ -519,6 +520,7 @@ export class ThreeWorldRenderer {
         this.shieldTexture.userData.shared = true;
         this.monsters = new Map();
         this.allies = new Map();
+        this.castPhantoms = new Map();
         this.projectiles = new Map();
         this.items = new Map();
         this.effects = new Map();
@@ -589,6 +591,7 @@ export class ThreeWorldRenderer {
             ring: setSharedGeometry(new THREE.RingGeometry(0.78, 1, 40)),
             disc: setSharedGeometry(new THREE.CircleGeometry(1, 40)),
             slash: setSharedGeometry(new THREE.RingGeometry(0.62, 1, 18, 1, -0.8, 1.6)),
+            cone: setSharedGeometry(new THREE.CircleGeometry(1, 24, -(32 * Math.PI / 180), 2 * (32 * Math.PI / 180))),
             beam: setSharedGeometry(new THREE.CylinderGeometry(1, 1, 1, 8, 1, true)),
             pillar: setSharedGeometry(new THREE.CylinderGeometry(1, 1, 1, 18, 1, true)),
             torus: setSharedGeometry(new THREE.TorusGeometry(1, 0.055, 8, 40)),
@@ -1807,6 +1810,7 @@ export class ThreeWorldRenderer {
             shieldGroup, shieldDome, shieldRingA, shieldRingB,
             bloodGroup, bloodShell, bloodRim, bloodRing, bloodWaist, bloodDrops,
             primitiveGroup, modelSlot, modelController: null, modelInstance: null,
+            wolfInstance: null, currentForm: 'hero',
             modelSettled: false, modelFallback: false,
             lastX: p.x, lastY: p.y, moving: 0,
             lastAttackCd: Number(p.attackCd) || 0,
@@ -1841,12 +1845,39 @@ export class ThreeWorldRenderer {
                 settleFallback(error);
             }
         }, settleFallback);
+        // 德鲁伊额外预载狼人变身模型；解除/未加载时保留人形态，不阻塞玩法。
+        if (cls.id === 'druid') {
+            loadWerewolfModel().then((loaded) => {
+                if (!isCurrent() || !loaded) return;
+                try {
+                    const wolf = createHeroModelInstance(loaded);
+                    if (!wolf?.root?.isObject3D) throw new Error('狼人实例缺少有效根节点');
+                    // 加载完成时若变身已生效，直接对齐当前形态，避免首帧狼人残留隐藏。
+                    const transformed = Array.isArray(p.buffs) && p.buffs.some((b) => b.id === 'werewolf_form');
+                    parts.modelSlot.add(wolf.root);
+                    parts.wolfInstance = wolf;
+                    if (transformed) {
+                        parts.currentForm = 'wolf';
+                        wolf.root.visible = true;
+                        if (parts.modelInstance) parts.modelInstance.root.visible = false;
+                        parts.modelController = wolf.controller;
+                    } else {
+                        wolf.root.visible = false;
+                    }
+                } catch (error) {
+                    console.warn('[hero3d] 狼人实例化失败，保留人形态', error);
+                }
+            });
+        }
     }
 
     updateHero(world, dt) {
         if (!this.hero) return;
         const run = world.run;
         const p = run.player;
+        // 球状闪现期间玩家本体模型隐藏，只保留闪电球特效（见 updateOrbFlashFx）。
+        const orb = Array.isArray(p.channels) ? p.channels.find((c) => c.kind === 'orb_flash') : null;
+        this.hero.visible = !orb;
         const targetX = p.x * U;
         const targetZ = p.y * U;
         const dx = targetX - this.hero.position.x;
@@ -1866,6 +1897,19 @@ export class ThreeWorldRenderer {
         ) > 0.35;
         this.heroParts.lastX = p.x;
         this.heroParts.lastY = p.y;
+
+        // 狼人变身：按 werewolf_form 增益在人形态/狼人实例之间切换可见性与控制器。
+        const heroParts = this.heroParts;
+        const transformed = Array.isArray(p.buffs) && p.buffs.some((b) => b.id === 'werewolf_form');
+        const form = transformed ? 'wolf' : 'hero';
+        if (heroParts.wolfInstance && heroParts.currentForm !== form) {
+            heroParts.currentForm = form;
+            if (heroParts.modelInstance) heroParts.modelInstance.root.visible = !transformed;
+            heroParts.wolfInstance.root.visible = transformed;
+            heroParts.modelController = transformed
+                ? heroParts.wolfInstance.controller
+                : (heroParts.modelInstance?.controller || null);
+        }
 
         const controller = this.heroParts.modelController;
         if (controller) {
@@ -1903,7 +1947,9 @@ export class ThreeWorldRenderer {
         }
         const cls = getClass(world.profile?.classId || 'sorceress');
         const accent = cssColor(cls.accent, '#f2d45c');
-        const auraOn = !!run.stats?.aura;
+        // 元素光环分支下，周身光圈由特效层（圣冰/圣电/圣火光圈）独立表现，隐藏实体常驻的旧圣火圈，避免多叠一圈火。
+        const elementalAuraBranch = world.profile?.skillBranches?.aura === 'elemental_aura';
+        const auraOn = !!run.stats?.aura && !elementalAuraBranch;
         const auraColor = cssColor(run.stats?.aura?.color, '#f2d45c');
         // 圣火半径与玩法结算保持一致：有效光环等级决定从 1.5 格扩散到 3 倍普攻距离。
         const auraSkill = cls.skills.find((s) => s.id === 'aura');
@@ -2061,6 +2107,7 @@ export class ThreeWorldRenderer {
 
         this.syncMonsters(run, animationDt, this.viewNow);
         this.syncAllies(run, animationDt);
+        this.syncCastPhantoms(run, animationDt, world);
         this.syncProjectiles(run);
         this.syncGroundItems(run);
         this.syncBlessingShrines(run);
@@ -2069,6 +2116,7 @@ export class ThreeWorldRenderer {
         this.syncEffects(run);
         this.syncTelegraphs(run);
         this.updateWhirlFx(world);
+        this.updateOrbFlashFx(world);
 
         if (this.exitPortal) {
             this.exitPortal.group.visible = !!run.exitActive;
@@ -2097,6 +2145,7 @@ export class ThreeWorldRenderer {
         };
         drop(this.monsters);
         drop(this.allies);
+        drop(this.castPhantoms);
         this.canvas.dataset.wolfModels = '0';
         this.canvas.dataset.monsterModels = '0';
         drop(this.projectiles);
@@ -2113,6 +2162,9 @@ export class ThreeWorldRenderer {
         if (this.fxGroup?.parent) this.fxGroup.parent.remove(this.fxGroup);
         this.whirlFx = null;
         this.whirlFxParts = null;
+        this.orbFlashFx = null;
+        this.orbFlashParts = null;
+        this.orbFlashLinks = null;
         this.entityGroup = new THREE.Group();
         this.fxGroup = new THREE.Group();
         this.worldGroup.add(this.entityGroup, this.fxGroup);
@@ -2777,17 +2829,19 @@ export class ThreeWorldRenderer {
                 entry = { group, fallback, modelInstance: null, lastAttackSeq: a.attackSeq || 0 };
                 this.entityGroup.add(group);
                 this.allies.set(a.id, entry);
-                if (a.type === 'wolf') {
+                if (a.type === 'wolf' || a.type === 'bear') {
                     const current = entry;
-                    loadWolfModel().then((gltf) => {
+                    const loader = a.type === 'bear' ? loadBearModel : loadWolfModel;
+                    const factory = a.type === 'bear' ? createBearModelInstance : createWolfModelInstance;
+                    loader().then((gltf) => {
                         if (!gltf || this.currentRun !== run || this.allies.get(a.id) !== current) return;
                         try {
-                            const instance = createWolfModelInstance(gltf);
+                            const instance = factory(gltf);
                             current.group.add(instance.root);
                             current.modelInstance = instance;
                             current.fallback.visible = false;
                         } catch (error) {
-                            console.warn('[wolf3d] 幽狼实例化失败，保留回退', error);
+                            console.warn(`[ally3d] ${a.type} 实例化失败，保留回退`, error);
                         }
                     });
                 }
@@ -2795,7 +2849,8 @@ export class ThreeWorldRenderer {
             const g = entry.group;
             const phase = this.time * 0.018 + (a.formationSlot || 0) * 1.7;
             const walking = a.moving === true;
-            g.position.set(a.x * U, a.type === 'wolf'
+            const groundedAlly = a.type === 'wolf' || a.type === 'bear';
+            g.position.set(a.x * U, groundedAlly
                 ? (entry.modelInstance ? 0 : walking ? Math.abs(Math.sin(phase)) * 0.035 : 0)
                 : Math.sin(this.time * 0.006 + a.x * 0.03) * 0.04, a.y * U);
             const dir = a.facingDir;
@@ -2826,6 +2881,101 @@ export class ThreeWorldRenderer {
         if (this.canvas.dataset.wolfModels !== loadedCount) this.canvas.dataset.wolfModels = loadedCount;
     }
 
+    /** 野性狂暴施法幻影：狼人模型在身前浮现，半透明橙红、随时间放大后淡出。 */
+    syncCastPhantoms(run, dt, world) {
+        const phantoms = Array.isArray(run.castPhantoms) ? run.castPhantoms : [];
+        const seen = new Set();
+        const now = world?.view?.time ?? world?.time ?? 0;
+        const ORANGE = new THREE.Color('#ff7a3c');
+        const clamp01 = (v) => Math.min(1, Math.max(0, v));
+        const disposePhantom = (entry) => {
+            const inst = entry.modelInstance;
+            if (inst) {
+                inst.mixer?.uncacheRoot(inst.model);
+                const skeletons = new Set();
+                inst.model.traverse((n) => { if (n.isSkinnedMesh) skeletons.add(n.skeleton); });
+                skeletons.forEach((s) => s.dispose());
+            }
+            entry.materials?.forEach((m) => m.dispose());
+            disposeGroup(entry.group);
+        };
+        for (const ph of phantoms) {
+            seen.add(ph.id);
+            const t = clamp01((now - ph.bornAt) / (ph.duration || 1200));
+            let entry = this.castPhantoms.get(ph.id);
+            if (t >= 1) {
+                if (entry) { disposePhantom(entry); this.castPhantoms.delete(ph.id); }
+                const idx = phantoms.indexOf(ph);
+                if (idx >= 0) phantoms.splice(idx, 1);
+                continue;
+            }
+            if (!entry) {
+                const group = new THREE.Group();
+                entry = { group, modelInstance: null, materials: [], baseScale: 1, pending: true };
+                this.castPhantoms.set(ph.id, entry);
+                this.fxGroup.add(group);
+                loadWerewolfModel().then((loaded) => {
+                    if (!loaded || this.currentRun !== run || this.castPhantoms.get(ph.id) !== entry) return;
+                    try {
+                        const inst = createHeroModelInstance(loaded);
+                        inst.model.traverse((node) => {
+                            if (!node.isMesh) return;
+                            const mats = Array.isArray(node.material) ? node.material : [node.material];
+                            const cloned = mats.map((m) => {
+                                const c = m.clone();
+                                // 幻影为纯橙红发光剪影：去掉贴图 albedo，避免深色贴图压住橙红色调。
+                                c.map = null;
+                                c.transparent = true;
+                                // 半透明幻影若关闭深度写入，会被不透明地面/玩家按渲染顺序吞掉不可见；
+                                // 保留深度写入并抬高渲染层级，确保形体在场景中稳定可见。
+                                c.depthWrite = true;
+                                c.renderOrder = 5;
+                                c.emissiveIntensity = 1.2;
+                                c.needsUpdate = true;
+                                entry.materials.push(c);
+                                return c;
+                            });
+                            node.material = Array.isArray(node.material) ? cloned : cloned[0];
+                        });
+                        entry.group.add(inst.root);
+                        entry.modelInstance = inst;
+                        entry.baseScale = inst.visual.scale.x || 1;
+                        entry.pending = false;
+                        // 幻影为站立剪影：停掉行走/攻击循环动作，冻结在初始静止姿态，不驱动 mixer。
+                        inst.actions.forEach((a) => { a.stop(); a.setEffectiveWeight(0); });
+                    } catch (error) {
+                        console.warn('[phantom3d] 狼人幻影实例化失败', error);
+                        entry.pending = false;
+                    }
+                });
+            }
+            const dir = ph.dir || { x: 1, y: 0 };
+            const dirLen = Math.hypot(dir.x, dir.y) || 1;
+            const fx = dir.x / dirLen, fy = dir.y / dirLen;
+            entry.group.position.set(ph.x * U + fx * 0.7, 0.2, ph.y * U + fy * 0.7);
+            entry.group.rotation.y = (dir.x || dir.y) ? Math.atan2(dir.x, dir.y) : 0;
+            const inst = entry.modelInstance;
+            if (inst) {
+                const grow = 1.0 + (2.2 - 1.0) * (1 - Math.pow(1 - t, 3));
+                inst.visual.scale.setScalar(entry.baseScale * grow);
+                const fadeIn = Math.min(1, t / 0.2);
+                const fadeOut = 1 - Math.max(0, (t - 0.6) / 0.4);
+                const opacity = 0.85 * fadeIn * fadeOut;
+                for (const m of entry.materials) {
+                    m.opacity = opacity;
+                    m.color.copy(ORANGE);
+                    if (m.emissive) m.emissive.copy(ORANGE).multiplyScalar(1.3);
+                }
+            }
+        }
+        for (const [id, entry] of this.castPhantoms) {
+            if (!seen.has(id)) {
+                disposePhantom(entry);
+                this.castPhantoms.delete(id);
+            }
+        }
+    }
+
     buildAlly(a) {
         const group = new THREE.Group();
         if (a.type === 'wolf') {
@@ -2851,6 +3001,31 @@ export class ThreeWorldRenderer {
                 group.add(leg);
                 group.userData.legs.push(leg);
             }
+        } else if (a.type === 'holy_hammer') {
+            // 圣光守卫：悬浮的小金白圣光锤，尺寸收敛、不贴玩家，配一圈淡金光晕。
+            const goldMat = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0.95 });
+            const headMat = new THREE.MeshBasicMaterial({ color: 0xfff6d8, transparent: true, opacity: 0.95 });
+            const handle = new THREE.Mesh(this.shared.box, goldMat);
+            handle.scale.set(0.045, 0.3, 0.045);
+            handle.position.y = 0.66;
+            const head = new THREE.Mesh(this.shared.box, headMat);
+            head.scale.set(0.22, 0.12, 0.12);
+            head.position.y = 0.82;
+            const orb = new THREE.Mesh(this.shared.sphere, new THREE.MeshBasicMaterial({ color: 0xfff3c8, transparent: true, opacity: 0.85 }));
+            orb.scale.setScalar(0.08);
+            orb.position.y = 0.5;
+            const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: this.glowTexture,
+                color: 0xffe9a8,
+                transparent: true,
+                opacity: 0.5,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+            }));
+            glow.scale.setScalar(0.7);
+            glow.position.y = 0.72;
+            group.add(handle, head, orb, glow);
+            group.userData.legs = [];
         } else {
             const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 1.1, 7), new THREE.MeshLambertMaterial({ color: 0x6b4a2a }));
             trunk.position.y = 0.55;
@@ -3660,6 +3835,11 @@ export class ThreeWorldRenderer {
         let kind = 'ring';
         let mesh = null;
         let parts = null;
+        // 纯屏幕层特效：不创建 3D 粒子，仅由 overlay 绘制。
+        if (type === 'blade_strike') {
+            kind = 'none';
+            return { group, mat, mesh, kind, type, radius, born: this.time, color, parts, mats: null, impact: null, fxSprite: null, fxKey: '', coneHalf: 0 };
+        }
 
         if (type === 'lightning') {
             kind = 'lightning';
@@ -3819,6 +3999,44 @@ export class ThreeWorldRenderer {
             }
             group.add(spin, ring1, ring2);
             parts = { spin, disc, ring1, ring2, shards };
+        } else if (type === 'blizzard_ground') {
+            kind = 'blizzard_ground';
+            // 地面冰霜底盘：半透明淡蓝白 additive 铺在目标区域。
+            const disc = new THREE.Mesh(this.shared.disc, new THREE.MeshBasicMaterial({
+                color: '#8fcff0', transparent: true, opacity: 0.1,
+                blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+            }));
+            disc.rotation.x = -Math.PI / 2;
+            disc.scale.setScalar(Math.max(0.2, radius));
+            const ring = new THREE.Mesh(this.shared.ring, this.makeFxMaterial('#bfeaff', 0.3));
+            ring.rotation.x = -Math.PI / 2;
+            // 放射碎裂冰裂纹：细 box 从中心向外，长度随生长阶段外扩。
+            const cracks = [];
+            const crackCount = 9;
+            for (let i = 0; i < crackCount; i++) {
+                const a = (i / crackCount) * Math.PI * 2 + (i % 3) * 0.12;
+                const crack = new THREE.Mesh(this.shared.box, this.makeFxMaterial('#dff2ff', 0.4));
+                crack.userData.angle = a;
+                crack.userData.len = radius * (0.55 + (i % 3) * 0.16);
+                crack.scale.set(0.035, 0.02, crack.userData.len);
+                crack.rotation.y = -a;
+                crack.position.y = 0.04;
+                group.add(crack);
+                cracks.push(crack);
+            }
+            group.add(disc, ring);
+            parts = { disc, ring, cracks };
+        } else if (type === 'ice_shard') {
+            kind = 'ice_shard';
+            // 单片坠落冰片：锥冰棱 + 落地雪雾点；垂直下坠动画在 syncEffects 里驱动。
+            const shard = new THREE.Mesh(this.shared.shard, this.makeFxMaterial('#7cc8ff', 0.55));
+            const s = Math.max(0.06, radius * 0.5);
+            shard.scale.set(s * 0.55, s * 2.6, s * 0.55);
+            shard.userData.seed = e.seed || 0;
+            const puff = new THREE.Mesh(this.shared.sphere, this.makeFxMaterial('#9fd8ff', 0.6));
+            puff.scale.setScalar(0.05);
+            group.add(shard, puff);
+            parts = { shard, puff };
         } else if (type === 'magma_burst') {
             kind = 'magma_burst';
             const disc = new THREE.Mesh(this.shared.disc, this.makeFxMaterial('#5a1c0a', 0.55));
@@ -3887,6 +4105,58 @@ export class ThreeWorldRenderer {
             const flames = this.spawnFlameRing(group, color, 24, Math.max(0.3, radius * 0.62), Math.max(0.28, radius * 0.52), 0.12);
             group.add(ring, disc);
             parts = { ring, disc, flames };
+        } else if (type === 'aura_cold') {
+            kind = 'aura_cold';
+            const ring = new THREE.Mesh(this.shared.ring, this.makeFxMaterial(color, 0.8));
+            ring.rotation.x = -Math.PI / 2;
+            const disc = new THREE.Mesh(this.shared.disc, this.makeFxMaterial(color, 0.22));
+            disc.rotation.x = -Math.PI / 2;
+            // 飘舞雪花：绕圈分布的小亮点，sync 里缓慢环行并上下浮动。
+            const flakes = [];
+            const flakeCount = 12;
+            for (let i = 0; i < flakeCount; i++) {
+                const f = new THREE.Mesh(this.shared.sphere, this.makeFxMaterial('#eaf9ff', 0.85));
+                const a = (i / flakeCount) * Math.PI * 2;
+                f.userData.angle = a;
+                f.userData.phase = i * 1.31;
+                const rr = radius * (0.55 + (i % 3) * 0.16);
+                f.position.set(Math.cos(a) * rr, 0.3, Math.sin(a) * rr);
+                f.scale.setScalar(0.12);
+                group.add(f);
+                flakes.push(f);
+            }
+            group.add(ring, disc);
+            parts = { ring, disc, flakes };
+        } else if (type === 'aura_light') {
+            kind = 'aura_light';
+            const ring = new THREE.Mesh(this.shared.ring, this.makeFxMaterial(color, 0.6));
+            ring.rotation.x = -Math.PI / 2;
+            // 断续折线：8 段细 beam 围成八边形，sync 里分段明灭模拟电流绕行。
+            const arcs = [];
+            const segCount = 8;
+            for (let i = 0; i < segCount; i++) {
+                const a0 = (i / segCount) * Math.PI * 2;
+                const a1 = ((i + 1) / segCount) * Math.PI * 2;
+                const rr = radius * 0.8;
+                const segMat = this.makeFxMaterial('#fff3a8', 0.9);
+                const seg = this.addBeamSegment(group, segMat,
+                    Math.cos(a0) * rr, 0.25, Math.sin(a0) * rr,
+                    Math.cos(a1) * rr, 0.25, Math.sin(a1) * rr, 0.05);
+                seg.userData.phase = i;
+                arcs.push(seg);
+            }
+            // 电火花：绕圈分布的小白点，sync 里按相位随机明灭。
+            const sparks = [];
+            for (let i = 0; i < 6; i++) {
+                const s = new THREE.Mesh(this.shared.sphere, this.makeFxMaterial('#ffffff', 0.9));
+                s.userData.angle = (i / 6) * Math.PI * 2;
+                s.userData.phase = i * 2.1;
+                s.scale.setScalar(0.1);
+                group.add(s);
+                sparks.push(s);
+            }
+            group.add(ring);
+            parts = { ring, arcs, sparks };
         } else if (type === 'barrier') {
             kind = 'barrier';
             const base = Math.max(1.15, radius * 1.75);
@@ -3950,14 +4220,60 @@ export class ThreeWorldRenderer {
             group.add(spin);
             parts = { spin, disc };
         } else if (type === 'slash') {
+            // 刀光改用美术贴图精灵（fxSprite）表现，不再生成程序化环形面片。
             kind = 'slash';
+        } else if (type === 'axe_sweep') {
+            // 狂战斧横扫：一道斧风沿朝向向前飞过，刀光从小到大留下整条路径，末端展开到分裂范围。
+            kind = 'axe_sweep';
+            const length = (e.length || radius / U) * U;
             const holder = new THREE.Group();
             holder.rotation.y = -(e.angle || 0);
-            mesh = new THREE.Mesh(this.shared.slash, mat);
-            mesh.rotation.x = -Math.PI / 2;
-            mesh.scale.setScalar(Math.max(0.2, radius * 1.35));
-            holder.add(mesh);
+            // 末端斧面：锥形几何顶点在起点，朝前方展开到分裂范围；推进过半后才显现。
+            const fan = new THREE.Mesh(this.shared.cone, this.makeFxMaterial(color, 0.22));
+            fan.rotation.x = -Math.PI / 2;
+            fan.visible = false;
+            fan.scale.setScalar(0.2);
+            holder.add(fan);
+            // 单道主刀光：沿玩家正对方向向前飞过。
+            const head = this.makeFxSprite(null, color, 0.95);
+            head.material.depthTest = false;
+            head.renderOrder = 11;
+            head.position.set(0, 0.72, 0);
+            head.visible = false;
+            holder.add(head);
             group.add(holder);
+            parts = { holder, fan, head, length };
+        } else if (type === 'inferno_cone') {
+            // 地狱火锥形伤害区域：顶点在玩家，朝朝向展开，射程/半角与伤害判定一致。
+            kind = 'inferno_cone';
+            const half = e.coneHalf || (32 * Math.PI / 180);
+            const holder = new THREE.Group();
+            holder.rotation.y = -(e.angle || 0);
+            mesh = new THREE.Mesh(this.shared.cone, mat);
+            mat.opacity = 0.26;
+            mesh.rotation.x = -Math.PI / 2;
+            mesh.scale.setScalar(Math.max(0.2, radius));
+            holder.add(mesh);
+            // 扇形内火焰：沿张角射线分层，从玩家脚下向射程前缘循环涌出。
+            const flames = [];
+            const rays = 5;
+            const per = 4;
+            const count = rays * per;
+            for (let i = 0; i < count; i++) {
+                const ri = i % rays;
+                const pi = Math.floor(i / rays);
+                const a = -half + (2 * half) * (rays === 1 ? 0.5 : ri / (rays - 1));
+                const phase = (((i / count) + pi * 0.31) % 1 + 1) % 1;
+                const flameColor = i % 3 === 0 ? '#fff0c0' : (i % 3 === 1 ? '#ffb050' : color);
+                const f = this.makeFxSprite(this.flameTexture, flameColor, 0.8);
+                f.userData.angle = a;
+                f.userData.phase = phase;
+                f.userData.baseScale = Math.max(0.18, radius * 0.12 * (0.8 + 0.3 * (ri % 2)));
+                holder.add(f);
+                flames.push(f);
+            }
+            group.add(holder);
+            parts = { holder, mesh, flames };
         } else {
             mesh = new THREE.Mesh(this.shared.ring, mat);
             mesh.rotation.x = -Math.PI / 2;
@@ -3979,11 +4295,14 @@ export class ThreeWorldRenderer {
         const fxKey = this.fxKeyForEffect(type, color);
         if (fxKey) {
             const layout = this.fxLayoutForEffect(type, radius);
-            fxSprite = this.makeFxSprite(null, '#ffffff', 0.9);
+            // 刀光贴图按特效色染色（红白月牙 → 对应色系刀光）；其余贴图保留原色。
+            const spriteColor = type === 'slash' ? color : '#ffffff';
+            fxSprite = this.makeFxSprite(null, spriteColor, 0.9);
             fxSprite.material.depthTest = false;   // 不被地面 / 模型遮挡，完整显示在镜头前
             fxSprite.renderOrder = 10;
             fxSprite.userData.fxKey = fxKey;
             fxSprite.userData.size = layout.size;
+            fxSprite.userData.angle = e.angle || 0;
             fxSprite.position.y = layout.y;
             fxSprite.scale.setScalar(layout.size);
             fxSprite.visible = false;
@@ -3992,7 +4311,7 @@ export class ThreeWorldRenderer {
         this.fxGroup.add(group);
         const mainMat = parts?.ring?.material || parts?.ringA?.material || parts?.ring1?.material || mat;
         if (mainMat !== mat) mat.dispose();
-        return { group, mat: mainMat, mesh, kind, type, radius, born: this.time, color, parts, mats: null, impact: null, fxSprite, fxKey };
+        return { group, mat: mainMat, mesh, kind, type, radius, born: this.time, color, parts, mats: null, impact: null, fxSprite, fxKey, coneHalf: e.coneHalf || 0, ttlMs: e.maxTtl || 600 };
     }
 
     syncEffects(run) {
@@ -4021,11 +4340,46 @@ export class ThreeWorldRenderer {
                 }
             } else if (entry.kind === 'beam') {
                 entry.mat.opacity = t;
-            } else if (entry.kind === 'slash') {
-                const holder = entry.group.children[0];
-                holder.rotation.y = -(e.angle || 0) + (1 - t) * 0.8;
-                const mesh = holder.children[0];
-                mesh.scale.setScalar(Math.max(0.2, entry.radius * (1.0 + (1 - t) * 0.55)));
+            } else if (entry.kind === 'axe_sweep') {
+                const { holder, fan, head, length } = entry.parts;
+                holder.rotation.y = -(e.angle || 0);
+                // 进度按渲染时钟自推进（避免世界层 ttl 快照链路影响动画），0→1 向前飞过。
+                const p = Math.min(1, Math.max(0, (this.time - entry.born) / (entry.ttlMs || 600)));
+                // 末端斧面：推进过半后展开到分裂范围。
+                const fp = Math.min(1, Math.max(0, (p - 0.55) / 0.45));
+                fan.visible = fp > 0.02;
+                fan.scale.setScalar(Math.max(0.2, entry.radius * fp));
+                fan.material.opacity = fade * 0.3 * fp;
+                // 单道主刀光：沿正对方向向前，尺寸随推进放大。
+                const sweepRot = -(e.angle || 0) - Math.PI / 2;
+                const frameCount = fxFrames('slash').length || 1;
+                const htex = this.ensureFxFrameTexture('slash', Math.floor((1 - p) * frameCount) % frameCount);
+                if (htex && head.material.map !== htex) { head.material.map = htex; head.material.needsUpdate = true; }
+                head.visible = !!htex;
+                head.position.x = length * p;
+                const hs = entry.radius * (0.7 + 1.3 * p);
+                head.scale.set(hs, hs, 1);
+                head.material.opacity = fade * 0.95;
+                head.material.rotation = sweepRot;
+            } else if (entry.kind === 'inferno_cone') {
+                entry.parts.holder.rotation.y = -(e.angle || 0);
+                entry.parts.mesh.scale.setScalar(Math.max(0.2, entry.radius));
+                entry.mat.opacity = fade * 0.26;
+                for (const f of entry.parts.flames) {
+                    // 相位 0→1：从顶点向射程前缘涌出，到前缘淡出；约 0.4s 一波。
+                    const p = ((this.time * 0.0025 + f.userData.phase) % 1 + 1) % 1;
+                    const r = entry.radius * (0.12 + 0.88 * p);
+                    const a = f.userData.angle;
+                    f.position.set(
+                        Math.cos(a) * r,
+                        0.16 + p * 0.4 + 0.05 * Math.sin(this.time * 0.02 + f.userData.phase * 6),
+                        Math.sin(a) * r,
+                    );
+                    const flick = 0.8 + 0.2 * Math.sin(this.time * 0.02 + f.userData.phase * 7);
+                    const s = f.userData.baseScale * (0.7 + p * 0.7) * flick;
+                    f.scale.set(s, s * 1.25, 1);
+                    f.material.opacity = fade * Math.sin(p * Math.PI) * 0.85;
+                }
             } else if (entry.kind === 'lightning') {
                 // 闪电是一次瞬时放电：前段保持明亮，后段快速衰减，避免像持续光柱一样久留。
                 const decay = Math.min(1, t * 2.6);
@@ -4082,6 +4436,34 @@ export class ThreeWorldRenderer {
                     shard.scale.set(0.07, h, 0.07);
                     shard.material.opacity = t * 0.9;
                 }
+            } else if (entry.kind === 'blizzard_ground') {
+                const p = 1 - t;
+                const grow = Math.min(1, p * 2);
+                const parts = entry.parts;
+                const breathe = 1 + Math.sin(this.time * 0.004 + entry.radius) * 0.04;
+                parts.disc.scale.setScalar(Math.max(0.2, entry.radius * breathe));
+                parts.disc.material.opacity = t * 0.1;
+                parts.ring.scale.setScalar(Math.max(0.15, entry.radius * (0.7 + grow * 0.35)));
+                parts.ring.material.opacity = t * 0.3;
+                for (const crack of parts.cracks) {
+                    const len = crack.userData.len * (0.4 + grow * 0.6);
+                    crack.scale.set(0.03, 0.02, len);
+                    crack.position.x = Math.cos(crack.userData.angle) * len * 0.5;
+                    crack.position.z = Math.sin(crack.userData.angle) * len * 0.5;
+                    crack.material.opacity = t * 0.4;
+                }
+            } else if (entry.kind === 'ice_shard') {
+                const parts = entry.parts;
+                const fall = Math.min(1, (1 - t) * 1.25);
+                const high = 3.8;
+                parts.shard.position.y = high * (1 - fall) + 0.1;
+                parts.shard.rotation.y = parts.shard.userData.seed;
+                parts.shard.rotation.x = 0.25;
+                parts.shard.material.opacity = Math.min(1, t * 2.2) * 0.55;
+                // 落地雪雾：砸到地面后短暂扩散闪白。
+                const land = Math.max(0, (fall - 0.72) / 0.28);
+                parts.puff.scale.setScalar(0.05 + land * 0.22);
+                parts.puff.material.opacity = land * t * 0.6;
             } else if (entry.kind === 'magma_burst') {
                 const p = 1 - t;
                 const grow = Math.min(1, p * 2.2);
@@ -4153,6 +4535,36 @@ export class ThreeWorldRenderer {
                     flame.scale.set(flame.userData.baseScale * 0.6 * flick, flame.userData.baseScale * 1.28 * flick, 1);
                     flame.material.opacity = t * (0.58 + 0.32 * flick);
                 }
+            } else if (entry.kind === 'aura_cold') {
+                const parts = entry.parts;
+                parts.ring.scale.setScalar(Math.max(0.15, entry.radius));
+                parts.ring.material.opacity = t * 0.7;
+                parts.disc.scale.setScalar(Math.max(0.15, entry.radius));
+                parts.disc.material.opacity = t * 0.22;
+                for (const f of parts.flakes) {
+                    const a = f.userData.angle + this.time * 0.0012;
+                    const rr = entry.radius * (0.55 + Math.sin(f.userData.phase) * 0.16);
+                    f.position.set(Math.cos(a) * rr, 0.3 + Math.sin(this.time * 0.003 + f.userData.phase) * 0.18, Math.sin(a) * rr);
+                    f.material.opacity = t * (0.6 + 0.3 * Math.sin(this.time * 0.004 + f.userData.phase));
+                }
+            } else if (entry.kind === 'aura_light') {
+                const parts = entry.parts;
+                parts.ring.scale.setScalar(Math.max(0.15, entry.radius));
+                parts.ring.material.opacity = t * 0.4;
+                // 折线分段按相位交替明灭，模拟电流沿环绕行。
+                for (const seg of parts.arcs) {
+                    const pulse = 0.5 + 0.5 * Math.sin(this.time * 0.012 - seg.userData.phase * 1.1);
+                    seg.material.opacity = t * (0.35 + 0.55 * pulse);
+                }
+                const spin = this.time * 0.002;
+                for (const s of parts.sparks) {
+                    const a = s.userData.angle + spin;
+                    const rr = entry.radius * 0.8;
+                    s.position.set(Math.cos(a) * rr, 0.3, Math.sin(a) * rr);
+                    const flash = Math.max(0, Math.sin(this.time * 0.01 + s.userData.phase));
+                    s.material.opacity = t * flash;
+                    s.scale.setScalar(0.08 + flash * 0.07);
+                }
             } else if (entry.kind === 'barrier') {
                 const p = 1 - t;
                 const parts = entry.parts;
@@ -4213,7 +4625,13 @@ export class ThreeWorldRenderer {
                 sp.material.opacity = t * 0.9;
                 const s = sp.userData.size * (0.92 + (1 - t) * 0.12);
                 sp.scale.set(s, s, 1);
-                if (entry.type === 'whirl') sp.material.rotation = this.time * 0.012;
+                if (entry.type === 'whirl') {
+                    sp.material.rotation = this.time * 0.012;
+                } else if (entry.type === 'slash' || entry.type === 'claw') {
+                    // Sprite 只绕屏幕法线旋转；固定俯视镜头下，世界 x 轴对应屏幕右方，
+                    // 世界 y（three.z）向下对应屏幕上方，因此屏幕角 = 世界角 - 90°。
+                    sp.material.rotation = -(sp.userData.angle || 0) - Math.PI / 2;
+                }
             }
         }
         for (const [id, entry] of this.effects) {
@@ -4261,6 +4679,100 @@ export class ThreeWorldRenderer {
         parts.spin.scale.setScalar(radius);
         parts.disc.rotation.z = spinSpeed * 0.55;
         parts.disc.material.opacity = 0.78 + 0.16 * Math.sin(this.time * 0.02);
+    }
+
+    /** 球状闪现持续特效：跟随的发光闪电球 + 轨迹折线 + 球与命中怪之间的闪电连线。 */
+    ensureOrbFlashFx() {
+        if (this.orbFlashFx && this.orbFlashFx.parent === this.fxGroup) return this.orbFlashFx;
+        const group = new THREE.Group();
+        const ball = new THREE.Mesh(this.shared.sphere, new THREE.MeshBasicMaterial({
+            color: 0xfff2a8,
+            transparent: true,
+            opacity: 0.9,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+        }));
+        ball.position.y = 0.62;
+        group.add(ball);
+        const trailGeo = new THREE.BufferGeometry();
+        const trailMat = new THREE.LineBasicMaterial({
+            color: 0xffe36e,
+            transparent: true,
+            opacity: 0.85,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+        });
+        const trailLine = new THREE.Line(trailGeo, trailMat);
+        group.add(trailLine);
+        group.visible = false;
+        this.fxGroup.add(group);
+        this.orbFlashFx = group;
+        this.orbFlashParts = { ball, trailLine, trailMat };
+        this.orbFlashLinks = [];
+        return group;
+    }
+
+    ensureOrbLink(index) {
+        let link = this.orbFlashLinks[index];
+        if (!link) {
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+            const mat = new THREE.LineBasicMaterial({
+                color: 0xfff2a8,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+            });
+            link = new THREE.Line(geo, mat);
+            this.orbFlashFx.add(link);
+            this.orbFlashLinks[index] = link;
+        }
+        return link;
+    }
+
+    updateOrbFlashFx(world) {
+        const p = world.run?.player;
+        const orb = Array.isArray(p?.channels) ? p.channels.find((c) => c.kind === 'orb_flash') : null;
+        if (!this.orbFlashFx && !orb) return;
+        const group = this.ensureOrbFlashFx();
+        const active = !!orb;
+        group.visible = active;
+        if (!active) {
+            for (const link of this.orbFlashLinks) link.visible = false;
+            return;
+        }
+        const parts = this.orbFlashParts;
+        parts.ball.position.set(p.x * U, 0.62, p.y * U);
+        parts.ball.scale.setScalar(0.5 + 0.08 * Math.sin(this.time * 0.03));
+        parts.ball.material.opacity = 0.78 + 0.18 * Math.sin(this.time * 0.06);
+
+        // 轨迹折线：沿 channel.trail 把经过的路径连成一条闪电线。
+        const trail = orb.trail || [];
+        if (trail.length < 2) {
+            parts.trailLine.visible = false;
+        } else {
+            parts.trailLine.visible = true;
+            const pts = trail.map((t) => new THREE.Vector3(t.x * U, 0.32, t.y * U));
+            parts.trailLine.geometry.setFromPoints(pts);
+            parts.trailMat.opacity = 0.55 + 0.25 * Math.sin(this.time * 0.05);
+        }
+
+        // 连线：球 → 每个命中怪；命中怪之间链式相连。
+        const hits = orb.hits || [];
+        const ballPt = { x: p.x, y: p.y };
+        let linkIdx = 0;
+        const setLink = (a, b) => {
+            const link = this.ensureOrbLink(linkIdx++);
+            link.visible = true;
+            const pos = link.geometry.attributes.position;
+            pos.setXYZ(0, a.x * U, 0.4, a.y * U);
+            pos.setXYZ(1, b.x * U, 0.4, b.y * U);
+            pos.needsUpdate = true;
+        };
+        for (const h of hits) setLink(ballPt, h);
+        for (let i = 1; i < hits.length; i++) setLink(hits[i - 1], hits[i]);
+        for (let i = linkIdx; i < this.orbFlashLinks.length; i++) this.orbFlashLinks[i].visible = false;
     }
 
     syncTelegraphs(run) {
@@ -4383,7 +4895,11 @@ export class ThreeWorldRenderer {
         this.drawRootedMonsters(ctx, run, world);
         this.drawWhirlStorm(ctx, run);
         this.drawWorldLightning(ctx, run);
+        this.drawBlessedBladeFx(ctx, run);
         this.drawMonsterBars(ctx, run);
+        this.drawAllyBars(ctx, run);
+        this.drawPlayerDeathSaveBar(ctx, run, p);
+        this.drawPlayerShieldBar(ctx, run, p);
         this.drawFloating(ctx, run);
         this.drawGroundLabels(ctx, run, p);
         this.drawSkillAim(ctx, run, world);
@@ -4546,6 +5062,137 @@ export class ThreeWorldRenderer {
         }
     }
 
+    /** 祝福之剑：两把长剑依次快速插入目标模型体内，金白圣光特效。 */
+    drawBlessedBladeFx(ctx, run) {
+        for (const e of run.effects) {
+            if (e.type !== 'blade_strike') continue;
+            const life = e.maxTtl ? Math.max(0, Math.min(1, e.ttl / e.maxTtl)) : 1;
+            if (life <= 0) continue;
+            const s = this.project(e.x, e.y, 1.25);
+            if (!s.visible) continue;
+            const angle = e.angle || 0;
+            // 两把剑依次落下：第一把前半段，第二把后半段。
+            const phases = [
+                { start: 1.0, end: 0.5, side: -1 },
+                { start: 0.5, end: 0.0, side: 1 },
+            ];
+            for (const ph of phases) {
+                const k = (ph.start - life) / (ph.start - ph.end);
+                if (k < 0 || k > 1) continue;
+                const stab = Math.min(1, k * 1.4); // 刺入进度 0→1
+                const drop = (1 - stab) * 26;
+                const bx = s.x + ph.side * 10;
+                const by = s.y - 4 - drop;
+                this.drawBlessedBlade(ctx, bx, by, angle, life, e.color || '#ffe9a8');
+            }
+        }
+    }
+
+    /** 单把祝福长剑：金白圣光，剑尖朝下刺入目标模型。 */
+    drawBlessedBlade(ctx, x, y, angle, alpha, color) {
+        const len = 42;
+        const w = 5;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.globalCompositeOperation = 'lighter';
+        // 光晕
+        const glow = ctx.createRadialGradient(0, -len / 2, 2, 0, -len / 2, len * 0.95);
+        glow.addColorStop(0, 'rgba(255,236,170,0.35)');
+        glow.addColorStop(1, 'rgba(255,236,170,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(-len, -len, len * 2, len * 2);
+        // 剑尖（朝下）+ 剑身
+        ctx.beginPath();
+        ctx.moveTo(-w / 2, -len);
+        ctx.lineTo(-w / 2, -8);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(w / 2, -8);
+        ctx.lineTo(w / 2, -len);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        // 剑身高光
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fillRect(-0.8, -len + 3, 1.6, len - 8);
+        // 护手
+        ctx.fillStyle = '#e8c96a';
+        ctx.fillRect(-8, -len + 5, 16, 3);
+        // 剑柄
+        ctx.fillStyle = '#8a6a3a';
+        ctx.fillRect(-w / 2, -len - 6, w, 7);
+        ctx.restore();
+    }
+
+    drawPlayerDeathSaveBar(ctx, run, p) {
+        if (!p || p.dead) return;
+        const save = p.deathSave;
+        const active = !!save?.active;
+        const fadingUntil = Number(save?.fadeUntil || 0);
+        const fading = !active && fadingUntil > 0 && this.time <= fadingUntil;
+        if (!active && !fading) return;
+        const s = this.project(p.x, p.y, 1.35);
+        if (!s.visible) return;
+
+        let alpha = 1;
+        if (fading) alpha = Math.max(0, Math.min(1, (fadingUntil - this.time) / 1200));
+        const bw = Math.max(34, Math.min(54, (p.radius || 14) * 2.1));
+        const by = s.y - 12;
+        const ratio = Math.max(0, Math.min(1, (p.hp || 0) / Math.max(1, p.maxHp || 1)));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = 'rgba(0,0,0,0.72)';
+        ctx.fillRect(s.x - bw / 2, by, bw, 5);
+        if (active) {
+            // 灰血阶段：灰色底条压住现有血量，红光呼吸闪烁；稳住后再切成红条并渐隐。
+            const pulse = 0.42 + Math.sin(this.time * 0.012) * 0.18;
+            ctx.fillStyle = '#5d6066';
+            ctx.fillRect(s.x - bw / 2, by, bw, 5);
+            ctx.fillStyle = `rgba(214, 56, 42, ${pulse})`;
+            ctx.fillRect(s.x - bw / 2, by, bw * ratio, 5);
+            ctx.font = '9px "Noto Serif SC", Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.shadowColor = '#000';
+            ctx.shadowBlur = 3;
+            ctx.fillStyle = '#ffd9d0';
+            ctx.fillText('濒死', s.x, by - 5);
+        } else {
+            ctx.fillStyle = '#b83a3a';
+            ctx.fillRect(s.x - bw / 2, by, bw * ratio, 5);
+        }
+        ctx.restore();
+    }
+
+    /** 玩家头顶护盾进度条：填充比例 = min(护盾/生命上限,1)，超生命保持满格不超出外框；上方显示剩余护盾数值。 */
+    drawPlayerShieldBar(ctx, run, p) {
+        if (!p || p.dead) return;
+        const shield = Math.max(0, p.blessingShield || 0);
+        const now = this.viewNow || 0;
+        if (shield <= 0 || now > (p.blessingShieldUntil || 0)) return;
+        const maxLife = Math.max(1, run.stats?.maxLife || 1);
+        const ratio = Math.max(0, Math.min(1, shield / maxLife));
+        const s = this.project(p.x, p.y, 1.55);
+        if (!s.visible) return;
+        const bw = Math.max(56, (p.radius || 14) * 4);
+        const bh = 4;
+        const by = s.y - 26;
+        ctx.save();
+        // 外框底槽
+        ctx.fillStyle = 'rgba(0,0,0,0.66)';
+        ctx.fillRect(s.x - bw / 2, by, bw, bh);
+        // 护盾填充（超过生命上限仍保持满格，不溢出外框）
+        ctx.fillStyle = '#dcdcdc';
+        ctx.fillRect(s.x - bw / 2, by, bw * ratio, bh);
+        // 剩余护盾数值
+        ctx.font = '10px "Noto Serif SC", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.shadowColor = '#000';
+        ctx.shadowBlur = 3;
+        ctx.fillStyle = '#f0f0f0';
+        ctx.fillText(`护盾:${Math.round(shield)}`, s.x, by - 6);
+        ctx.restore();
+    }
+
     drawMonsterBars(ctx, run) {
         const p = run.player;
         for (const m of run.monsters) {
@@ -4585,6 +5232,39 @@ export class ThreeWorldRenderer {
         }
     }
 
+    /** 盟友头顶血条：巨熊/狼群等可受伤召唤物常驻显示当前血量，上方标注数值；无生命的精灵/古树不画。 */
+    drawAllyBars(ctx, run) {
+        const p = run.player;
+        for (const a of run.allies) {
+            if (a.dead) continue;
+            if (!(a.maxHp > 0)) continue;
+            if (!this.tileVisible(run, a.x, a.y)) continue;
+            if (Math.hypot(a.x - p.x, a.y - p.y) > 950) continue;
+            const head = 1.15 + Math.min(2.6, (a.radius || 12) * U * 2.6);
+            const s = this.project(a.x, a.y, head);
+            if (!s.visible) continue;
+            const ratio = Math.max(0, Math.min(1, (a.hp || 0) / a.maxHp));
+            const bw = Math.max(28, Math.min(72, (a.radius || 12) * 2.1));
+            const color = a.type === 'bear' ? '#c98a5a' : '#7fe06e';
+            const by = s.y - 6;
+            ctx.save();
+            ctx.globalAlpha = 1;
+            // 底槽
+            ctx.fillStyle = 'rgba(0,0,0,0.7)';
+            ctx.fillRect(s.x - bw / 2, by, bw, 5);
+            ctx.fillStyle = color;
+            ctx.fillRect(s.x - bw / 2, by, bw * ratio, 5);
+            // 当前血量数值
+            ctx.font = '10px "Noto Serif SC", Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.shadowColor = '#000';
+            ctx.shadowBlur = 3;
+            ctx.fillStyle = '#f2ecd8';
+            ctx.fillText(`${Math.ceil(a.hp)}/${a.maxHp}`, s.x, by - 6);
+            ctx.restore();
+        }
+    }
+
     drawFloating(ctx, run) {
         for (const f of run.floating) {
             const s = this.project(f.x, f.y, 1.7);
@@ -4593,13 +5273,29 @@ export class ThreeWorldRenderer {
             const fy = s.y - (f.rise || 0) - (f.yOff || 0);
             ctx.save();
             ctx.globalAlpha = Math.max(0, Math.min(1, f.ttl / 400));
-            ctx.font = `${f.crit ? 'bold 22px' : 'bold 15px'} "Noto Serif SC", Georgia, serif`;
+            const mastery = f.style === 'crit_mastery';
+            ctx.font = `${mastery ? 'bold 28px' : f.crit ? 'bold 22px' : 'bold 15px'} "Noto Serif SC", Georgia, serif`;
             ctx.textAlign = 'center';
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = 'rgba(0,0,0,0.82)';
-            ctx.strokeText(f.text, fx, fy);
-            ctx.fillStyle = f.color;
-            ctx.fillText(f.text, fx, fy);
+            if (mastery) {
+                // 会心爆：金底发光 + 放大橙红字。
+                const tw = ctx.measureText(f.text).width;
+                ctx.shadowColor = 'rgba(255,205,80,0.95)';
+                ctx.shadowBlur = 14;
+                ctx.fillStyle = 'rgba(210,150,30,0.92)';
+                ctx.fillRect(fx - tw / 2 - 10, fy - 21, tw + 20, 27);
+                ctx.shadowBlur = 0;
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = 'rgba(80,20,0,0.85)';
+                ctx.strokeText(f.text, fx, fy);
+                ctx.fillStyle = f.color;
+                ctx.fillText(f.text, fx, fy);
+            } else {
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = 'rgba(0,0,0,0.82)';
+                ctx.strokeText(f.text, fx, fy);
+                ctx.fillStyle = f.color;
+                ctx.fillText(f.text, fx, fy);
+            }
             ctx.restore();
         }
     }

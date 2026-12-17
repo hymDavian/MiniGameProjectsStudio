@@ -30,7 +30,7 @@ export const MONSTERS = [
     }),
     MON({
         key: 'archer', name: '黑暗弓手', tags: ['human'], hp: 26, damage: 7, defense: 4,
-        speed: 96, radius: 13, attackRange: 265, attackCd: 1.6, aggro: 540,
+        speed: 96, radius: 13, attackRange: 265, attackCd: 1.85, aggro: 430,
         exp: 10, gold: 7, weight: 12, minDepth: 1, ai: 'ranged',
         projectile: { speed: 370, radius: 5, color: '#d8c89a' },
         color: '#4a4a5a', accent: '#d8c89a',
@@ -56,7 +56,7 @@ export const MONSTERS = [
     }),
     MON({
         key: 'spider', name: '洞穴蛛', tags: ['beast'], hp: 32, damage: 6, defense: 3,
-        speed: 156, radius: 12, attackRange: 34, attackCd: 0.9, aggro: 440,
+        speed: 140, radius: 12, attackRange: 34, attackCd: 1.15, aggro: 380,
         exp: 9, gold: 6, weight: 9, minDepth: 2, element: 'poison',
         color: '#3a4a3a', accent: '#7fe06e', resist: { poison: 80 },
     }),
@@ -75,13 +75,13 @@ export const MONSTERS = [
     }),
     MON({
         key: 'hellhound', name: '地狱犬', tags: ['demon'], hp: 62, damage: 14, defense: 7,
-        speed: 158, radius: 15, attackRange: 38, attackCd: 1.0, aggro: 560,
+        speed: 142, radius: 15, attackRange: 38, attackCd: 1.15, aggro: 430,
         exp: 15, gold: 11, weight: 6, minDepth: 4, element: 'fire',
         color: '#5a2a1a', accent: '#ff7a3c', resist: { fire: 70 },
     }),
     MON({
         key: 'bone_archer', name: '白骨射手', tags: ['undead'], hp: 40, damage: 11, defense: 8,
-        speed: 90, radius: 13, attackRange: 290, attackCd: 1.5, aggro: 560,
+        speed: 90, radius: 13, attackRange: 290, attackCd: 1.8, aggro: 460,
         exp: 14, gold: 9, weight: 6, minDepth: 4, ai: 'ranged',
         projectile: { speed: 420, radius: 5, color: '#c9c4b4' },
         color: '#b9b4a4', accent: '#7cc8ff', resist: { cold: 50, poison: 50 },
@@ -96,7 +96,7 @@ export const MONSTERS = [
     }),
     MON({
         key: 'leech_swarm', name: '血蛭群', tags: ['beast'], hp: 28, damage: 6, defense: 2,
-        speed: 168, radius: 15, attackRange: 32, attackCd: 0.85, aggro: 460,
+        speed: 150, radius: 15, attackRange: 32, attackCd: 1.1, aggro: 390,
         exp: 8, gold: 5, weight: 10, minDepth: 2, element: 'physical',
         color: '#5a2428', accent: '#c23a4a', resist: { poison: 90, physical: -10 },
         // 行为已落地：首次死亡分裂 2 只小血蛭（40% 血 / 60% 伤害 / 移速 +10%，不再分裂）；连中 3 次后下次命中吸血 15%。
@@ -138,7 +138,7 @@ export const MONSTER_BY_KEY = Object.fromEntries(MONSTERS.map((m) => [m.key, m])
 export const ELITE_MODS = [
     {
         key: 'berserk', name: '狂暴', color: '#ff6b4a',
-        mods: { speed: 1.4, attackSpeed: 1.25 },
+        mods: { speed: 1.25, attackSpeed: 1.1 },
     },
     {
         key: 'sturdy', name: '坚硬', color: '#c9c4b4',

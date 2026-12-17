@@ -13,11 +13,24 @@ import { preloadArt, skillIconKey } from './artAssets.js';
 import { getClass } from './data/classes.js';
 import { loadHeroModel } from './heroModels.js';
 import { loadWolfModel } from './wolfModels.js';
+import { loadBearModel } from './bearModels.js';
 import { loadMonsterModelsForRun } from './monsterModels.js';
 import {
     beginLoading, setLoadingStage, startLoadingTask, finishLoadingTask, failLoadingTask,
     failLoading, completeLoading, subscribeLoading, isLoadingBlocking,
 } from './loading.js';
+
+/** 调试入口开关：自测/预览环境开启，发布包需要显式带 ?gm=1 才挂载。 */
+function debugEntryEnabled() {
+    if (typeof window === 'undefined') return false;
+    if (window.__PM_SELF_TEST_ENABLED__ === true) return true;
+    try {
+        return new URLSearchParams(window.location.search).get('gm') === '1';
+    } catch {
+        // 老浏览器没有 URLSearchParams：直接按关闭处理，绝不影响游戏启动。
+        return false;
+    }
+}
 
 /** 组装唯一的游戏入口：GameApp + 世界系统 + 3D 渲染 + DOM 界面 + 输入。 */
 export async function createGame({ host }) {
@@ -49,6 +62,7 @@ export async function createGame({ host }) {
         renderer,
     });
     world.input = input;
+    input.world = world;
 
     const ui = new GameUI({
         root: host,
@@ -57,6 +71,7 @@ export async function createGame({ host }) {
         state: app.state,
         input,
         audio: sfx,
+        world,
         // 低频 HUD 刷新与目标标记共用 GameApp 的唯一主循环，避免第二条 rAF。
         frame: { add: (listener) => app.addFrameListener(listener) },
         // 目标指引只读渲染相机投影；UI 不直接依赖 Three.js。
@@ -217,7 +232,9 @@ export async function createGame({ host }) {
             // 开局等待本层所有怪物原型就绪，避免远处先显示旧低模再替换。
             loadMonsterModelsForRun(run),
         ];
-        if (classId === 'druid') tasks.push(loadWolfModel());
+        if (classId === 'druid') {
+            tasks.push(loadWolfModel(), loadBearModel());
+        }
         Promise.all(tasks).then(() => {
             if (disposed || app.store.get().run !== run) return;
             setLoadingStage('first_frame');
@@ -264,14 +281,30 @@ export async function createGame({ host }) {
         }
         return result;
     };
-    window.__DARK_ECHO__ = {
-        app,
-        world,
-        ui,
-        input,
-        sfx,
-        snapshot: () => world.snapshot(),
-    };
+    // 调试入口只在自测/预览环境或显式带 ?gm=1 时挂载：
+    // 发布包一旦常驻 __GM__（一键 10 级、全技能 3 阶）与 __DARK_ECHO__，
+    // 网页渠道用 DevTools 就能刷等级、污染挑战榜、改本地钱包。
+    if (debugEntryEnabled()) {
+        window.__DARK_ECHO__ = {
+            app,
+            world,
+            ui,
+            input,
+            sfx,
+            snapshot: () => world.snapshot(),
+        };
+        // GM / 自测调试入口：浏览器控制台直接调用，仅本地与预览调试使用。
+        window.__GM__ = {
+            start: (cls) => world.debugGm(cls || 'sorceress'),
+            branch: (skillId, bid) => world.debugGmBranch(skillId, bid),
+            arena: (n, hp) => world.debugGmArena(n == null ? 3 : n, hp),
+            cast: (i, dx, dy) => world.debugCast(i, dx || 1, dy || 0),
+            attack: (dx, dy) => world.debugAttack(dx || 1, dy || 0),
+            inspect: () => world.debugGmInspect(),
+            snapshot: () => world.snapshot(),
+        };
+        console.log('[GM] 调试入口已就绪：__GM__.start("sorceress") / __GM__.arena(3) / __GM__.cast(0) / __GM__.inspect()');
+    }
     window.addEventListener('beforeunload', onBeforeUnload);
     return { app, world, ui, input, sfx };
 }
