@@ -15,6 +15,10 @@ import {
     floorTextureIndex, mergeWallRuns, groundBlendForTile, landscapePackForTheme, shoreBandForTile,
     decorKindForTile,
 } from './dungeonLandscape.js';
+import {
+    OCCLUSION_PLAYER_HEIGHT, applyCrownOpacity, crownsOccludePlayer, hasTallDecorNear, isTallDecorKind,
+    occlusionTargetOpacity, stepOcclusionOpacity,
+} from './occlusionFade.js';
 import { publicAsset } from '../ui/publicAsset.js';
 import { getClass } from './data/classes.js';
 import { portalColorFor } from './echoHandbook.js';
@@ -450,6 +454,27 @@ function loadTextureIntoMaterial(material, path, fallback) {
     }
 }
 
+function loadGrassAtlasIntoMaterial(material, path) {
+    if (!path) return;
+    try {
+        const loader = new THREE.TextureLoader();
+        loader.load(publicAsset(path), (texture) => {
+            texture.colorSpace = THREE.SRGBColorSpace;
+            // UV 已按图集格位裁好，贴图本身不重复；夹紧边缘避免跨格采样。
+            texture.wrapS = THREE.ClampToEdgeWrapping;
+            texture.wrapT = THREE.ClampToEdgeWrapping;
+            texture.repeat.set(1, 1);
+            material.map = texture;
+            if (material.userData?.revealOnLoad) material.opacity = 1;
+            material.needsUpdate = true;
+        }, undefined, () => {
+            // 读取失败时保持草皮层透明，由主题底图兜底。
+        });
+    } catch {
+        // 旧 WebView 纹理加载失败时保持透明兜底。
+    }
+}
+
 function disposeGroup(group) {
     if (!group) return;
     if (group.parent) group.parent.remove(group);
@@ -544,6 +569,8 @@ export class ThreeWorldRenderer {
         this.blockedMaterial = null;
         this.naturalLandscape = null;
         this.naturalDecor = [];
+        this.occluderDecor = [];
+        this.decorBatches = [];
         this.naturalLandTiles = [];
         this.naturalPathTiles = [];
         this.naturalShoreTiles = [];
@@ -597,9 +624,16 @@ export class ThreeWorldRenderer {
             torus: setSharedGeometry(new THREE.TorusGeometry(1, 0.055, 8, 40)),
             sphere: setSharedGeometry(new THREE.SphereGeometry(1, 14, 10)),
             dome: setSharedGeometry(new THREE.SphereGeometry(1, 24, 16)),
+            cap: setSharedGeometry(new THREE.SphereGeometry(1, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2)),
             shard: setSharedGeometry(new THREE.ConeGeometry(1, 1, 5)),
             arc: setSharedGeometry(new THREE.RingGeometry(0.56, 1, 24, 1, 0, 1.2)),
             box: setSharedGeometry(new THREE.BoxGeometry(1, 1, 1)),
+            // 装饰合批用单位几何：半径/高度/偏移全部写进实例矩阵，避免逐网格分配 GPU 几何。
+            cyl8: setSharedGeometry(new THREE.CylinderGeometry(1, 1, 1, 8)),
+            cyl5: setSharedGeometry(new THREE.CylinderGeometry(1, 1, 1, 5)),
+            cyl6: setSharedGeometry(new THREE.CylinderGeometry(1, 1, 1, 6)),
+            ico: setSharedGeometry(new THREE.IcosahedronGeometry(1, 1)),
+            dodeca: setSharedGeometry(new THREE.DodecahedronGeometry(1, 0)),
         };
         this.setupMenu();
 
@@ -1106,32 +1140,35 @@ export class ThreeWorldRenderer {
 
     buildNaturalLandscape(run, pack) {
         const map = run.map;
-        const fallbackGrass = makeStoneTexture('forest-grass', '#5f7d4b', '#3e5a39');
-        const fallbackDirt = makeStoneTexture('forest-dirt', '#8a6a45', '#5d442e');
-        const fallbackEdge = makeStoneTexture('forest-edge', '#a89d70', '#5d6d49');
+        const palette = pack.palette || {};
+        const tint = pack.tint || {};
+        const water = pack.blockedRenderer || {};
+        const themeKey = pack.key || 'theme';
+        const fallbackGrass = makeStoneTexture(`${themeKey}-grass`, palette.landAlt || '#5f7d4b', palette.land || '#3e5a39');
+        const fallbackDirt = makeStoneTexture(`${themeKey}-dirt`, palette.dirt || '#8a6a45', palette.land || '#5d442e');
+        const fallbackEdge = makeStoneTexture(`${themeKey}-edge`, palette.shore || '#a89d70', palette.dirt || '#5d6d49');
         const mat = (fallback, color, transparent = false, opacity = 1) => new THREE.MeshLambertMaterial({
             map: fallback, color, transparent, opacity, depthWrite: !transparent,
         });
-        // 分层顺序：泥土陆地底层 → WC3 草皮四角连接层 → 树木/装饰。
-        // 不修改草地资源；这里只把现有泥土纹理设为可行走陆地的底色。
-        const landMaterial = mat(fallbackDirt, 0xffffff);
-        const variationMaterial = mat(fallbackGrass, 0xffffff, true, 0.82);
-        const pathMaterial = mat(fallbackDirt, 0xffffff, true, 0.92);
-        const shoreMaterial = mat(fallbackEdge, 0xffffff, true, 0.42);
-        // 深水不再逐格贴图：纯色材质不会产生任何格子接缝；迷雾明暗仍由实例色调制。
-        // 用 Basic 材质固定深蓝色，避免受场景灯光抬亮后变成浅色水面。
-        const deepColor = cssColor(pack.blockedRenderer.baseColor)
-            .lerp(new THREE.Color('#0a2138'), 0.55)
-            .multiplyScalar(0.5);
+        // 分层顺序：泥土/苔地底层 → 主题草皮四角连接层（abyss 关闭）→ 树木/装饰。
+        // 地表与岸线色调由主题 tint 乘色区分，不再三套主题共用白色材质。
+        const landMaterial = mat(fallbackDirt, cssColor(tint.land, '#ffffff'));
+        const variationMaterial = mat(fallbackGrass, cssColor(tint.variation, '#ffffff'), true, 0.82);
+        const pathMaterial = mat(fallbackDirt, cssColor(tint.path, '#ffffff'), true, 0.92);
+        const shoreMaterial = mat(fallbackEdge, cssColor(tint.shore, '#ffffff'), true, 0.42);
+        // 深水颜色直接取主题的 waterDeep，只做整体压暗，不再统一 lerp 向深蓝。
+        const deepColor = cssColor(water.waterDeep || water.baseColor, '#1c4f58').multiplyScalar(0.62);
         const waterMaterial = new THREE.MeshBasicMaterial({
             color: deepColor,
             depthWrite: true,
             fog: true,
         });
-        // 浅水只生成单边和单角两张透明纹理，靠旋转 + 镜像覆盖全部朝向。
+        // 浅水只生成单边和单角两张透明纹理，靠旋转 + 镜像覆盖全部朝向；岸线泡沫色由主题指定。
+        const shoreFoam = water.shoreFoam || water.glowColor;
+        const shallowTint = cssColor(water.waterShallow || '#ffffff', '#ffffff');
         const shoreEdgeMaterial = new THREE.MeshBasicMaterial({
-            map: makeShoreEdgeTexture(pack.blockedRenderer.glowColor, 0),
-            color: 0xffffff,
+            map: makeShoreEdgeTexture(shoreFoam, 0),
+            color: shallowTint,
             transparent: true,
             opacity: 1,
             depthWrite: false,
@@ -1139,7 +1176,7 @@ export class ThreeWorldRenderer {
             fog: true,
         });
         const shoreCornerMaterial = shoreEdgeMaterial.clone();
-        shoreCornerMaterial.map = makeShoreCornerTexture(pack.blockedRenderer.glowColor, 1);
+        shoreCornerMaterial.map = makeShoreCornerTexture(shoreFoam, 1);
         shoreCornerMaterial.needsUpdate = true;
         loadTextureIntoMaterial(landMaterial, pack.groundTextures[2]?.path, fallbackDirt);
         loadTextureIntoMaterial(variationMaterial, pack.groundTextures[1]?.path, fallbackGrass);
@@ -1258,6 +1295,8 @@ export class ThreeWorldRenderer {
         };
         // 参考 WC3：先生成顶点草场，再按 BL/BR/TL/TR 四角索引选过渡块。
         // 顶点由周围四格的多数投票决定，边缘自然落到 grass_01–14，而不是整片 mask=15。
+        let grassMeshes = [];
+        if (pack.grass?.enabled !== false) {
         const grassVertex = new Uint8Array((MAP_W + 1) * (MAP_H + 1));
         for (let vy = 0; vy <= MAP_H; vy++) {
             for (let vx = 0; vx <= MAP_W; vx++) {
@@ -1285,17 +1324,47 @@ export class ThreeWorldRenderer {
                 : mask;
             grassTiles[grassIndex].push(tile);
         }
-        const grassMeshes = grassTiles.map((tiles, index) => {
-            if (!tiles.length) return null;
-            const material = new THREE.MeshLambertMaterial({
+        const grassAtlasPath = pack.grassAtlasPath || pack.grass?.atlasPath || '';
+        if (grassAtlasPath) {
+            // 单张 8×4 主题 atlas：共享一个材质，逐格克隆几何把 UV 裁进对应格位（32 格 × 256px）。
+            const GRASS_COLS = 8, GRASS_ROWS = 4;
+            const atlasMaterial = new THREE.MeshLambertMaterial({
+                color: cssColor(pack.grass?.tint || '#ffffff', '#ffffff'),
                 transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
             });
-            material.userData.revealOnLoad = true;
-            loadTextureIntoMaterial(material, pack.grassTilePaths?.[index], makeStoneTexture(`wc3-grass-${index}`, '#5f7d4b', '#3e5a39'));
-            const mesh = makeInstances(overlayGeo, material, tiles, 0.016);
-            if (mesh) mesh.userData.grassIndex = index;
-            return mesh;
-        });
+            atlasMaterial.userData.revealOnLoad = true;
+            loadGrassAtlasIntoMaterial(atlasMaterial, grassAtlasPath);
+            grassMeshes = grassTiles.map((tiles, index) => {
+                if (!tiles.length) return null;
+                const cellGeo = overlayGeo.clone();
+                const uv = cellGeo.attributes.uv;
+                const col = index % GRASS_COLS;
+                const row = Math.floor(index / GRASS_COLS);
+                const u0 = col / GRASS_COLS;
+                const v0 = 1 - (row + 1) / GRASS_ROWS;
+                for (let i = 0; i < uv.count; i++) {
+                    uv.setXY(i, u0 + uv.getX(i) / GRASS_COLS, v0 + uv.getY(i) / GRASS_ROWS);
+                }
+                uv.needsUpdate = true;
+                const mesh = makeInstances(cellGeo, atlasMaterial, tiles, 0.016);
+                if (mesh) mesh.userData.grassIndex = index;
+                return mesh;
+            });
+        } else {
+            grassMeshes = grassTiles.map((tiles, index) => {
+                if (!tiles.length) return null;
+                const material = new THREE.MeshLambertMaterial({
+                    color: cssColor(pack.grass?.tint || '#ffffff', '#ffffff'),
+                    transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide,
+                });
+                material.userData.revealOnLoad = true;
+                loadTextureIntoMaterial(material, pack.grassTilePaths?.[index], makeStoneTexture(`theme-grass-${index}`, '#5f7d4b', '#3e5a39'));
+                const mesh = makeInstances(overlayGeo, material, tiles, 0.016);
+                if (mesh) mesh.userData.grassIndex = index;
+                return mesh;
+            });
+        }
+        }
         this.naturalLandscape = {
             group,
             landMesh: makeInstances(landGeo, landMaterial, landTiles, -0.04),
@@ -1324,52 +1393,283 @@ export class ThreeWorldRenderer {
         (this.wallDetails || []).forEach((detail) => { detail.visible = false; });
         (this.flames || []).forEach((flame) => { flame.visible = false; });
         this.naturalDecor = [];
-        const barkMaterial = new THREE.MeshLambertMaterial({ color: 0x765334 });
-        const leafMaterial = new THREE.MeshLambertMaterial({ color: 0x477247, emissive: 0x142b14 });
-        const rockMaterial = new THREE.MeshLambertMaterial({ color: 0x68736c });
-        loadTextureIntoMaterial(barkMaterial, pack.propTextures?.[0]?.path, makeStoneTexture('forest-bark', '#765334', '#3d2a1d'));
-        loadTextureIntoMaterial(leafMaterial, pack.propTextures?.[1]?.path, makeStoneTexture('forest-leaf', '#477247', '#2c4c2d'));
+        this.occluderDecor = [];
+        this.decorBatches = [];
+        const leafColor = cssColor(palette.leaf, '#477247');
+        const leafAltColor = cssColor(palette.leafAlt, '#6f9a4e');
+        const barkColor = cssColor(palette.bark, '#765334');
+        const rockColor = cssColor(palette.rock, '#68736c');
+        const glowColor = cssColor(palette.glow || water.glowColor, '#b5e8d5');
+        const particleColor = cssColor(palette.particle || palette.glow, '#d9ffb0');
+        const leafTint = cssColor(tint.leaf, '#ffffff');
+        const barkMaterial = new THREE.MeshLambertMaterial({ color: barkColor.clone().multiply(cssColor(tint.bark, '#ffffff')) });
+        const leafEmissive = Number.isFinite(Number(palette.leafEmissive)) ? Math.max(0, Number(palette.leafEmissive)) : 0.16;
+        const leafMaterial = new THREE.MeshLambertMaterial({ color: leafColor.clone().multiply(leafTint), emissive: leafColor.clone().multiplyScalar(leafEmissive) });
+        const leafAltMaterial = new THREE.MeshLambertMaterial({ color: leafAltColor.clone().multiply(leafTint), emissive: leafAltColor.clone().multiplyScalar(leafEmissive) });
+        const rockMaterial = new THREE.MeshLambertMaterial({ color: rockColor.clone().multiply(cssColor(tint.rock, '#ffffff')) });
+        loadTextureIntoMaterial(barkMaterial, pack.propTextures?.[0]?.path, makeStoneTexture(`${themeKey}-bark`, palette.bark || '#765334', palette.dirt || '#3d2a1d'));
+        loadTextureIntoMaterial(leafMaterial, pack.propTextures?.[1]?.path, makeStoneTexture(`${themeKey}-leaf`, palette.leaf || '#477247', palette.leafAlt || '#2c4c2d'));
+        loadTextureIntoMaterial(leafAltMaterial, pack.propTextures?.[1]?.path, makeStoneTexture(`${themeKey}-leaf-alt`, palette.leafAlt || '#6f9a4e', palette.leaf || '#2c4c2d'));
+        const makeTrunk = (h, rTop, rBot) => {
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 8), barkMaterial.clone());
+            return trunk;
+        };
+        const makeCrown = (radius, material) => new THREE.Mesh(new THREE.IcosahedronGeometry(radius, 1), (material || leafMaterial).clone());
+        const makeGlowSprite = (color, scale, opacity) => {
+            const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: this.glowTexture, color, transparent: true, opacity,
+                blending: THREE.AdditiveBlending, depthWrite: false,
+            }));
+            glow.scale.setScalar(scale);
+            return glow;
+        };
+        // 月影林泽的水岸月莲：窄裂缝圆叶（24 段）+ 浅色叶心 + 微光花苞，每片叶随机朝向。
+        // 旧版是 12 边形大缺口单色圆片且全图同向，成排出现时像重复的“人头侧影/张开的嘴”。
+        const lilyPadMat = new THREE.MeshLambertMaterial({
+            color: leafColor.clone().lerp(glowColor, 0.12),
+            emissive: leafColor.clone().lerp(glowColor, 0.2).multiplyScalar(0.22),
+            side: THREE.DoubleSide,
+        });
+        const lilyHeartMat = new THREE.MeshLambertMaterial({
+            color: leafColor.clone().lerp(glowColor, 0.42),
+            emissive: glowColor.clone().multiplyScalar(0.14),
+            side: THREE.DoubleSide,
+        });
+        const lilyBudMat = new THREE.MeshBasicMaterial({ color: glowColor.clone().lerp(cssColor('#ffffff'), 0.5) });
+        const lilyVeinMat = new THREE.MeshBasicMaterial({ color: leafColor.clone().multiplyScalar(0.68), side: THREE.DoubleSide });
+        const lilyPadGeo = new THREE.CircleGeometry(0.25, 24, 0.1, Math.PI * 2 - 0.2);
+        const lilyHeartGeo = new THREE.CircleGeometry(0.155, 20, 0.16, Math.PI * 2 - 0.32);
+        const lilyVeinGeo = new THREE.PlaneGeometry(0.01, 0.085);
+        // 蘑菇材质整张地图共享（同主题同色），不再逐朵新建。
+        const shroomStemMat = new THREE.MeshLambertMaterial({ color: cssColor(palette.foam || '#d8e0ff') });
+        const shroomCapMat = new THREE.MeshLambertMaterial({ color: glowColor.clone(), emissive: glowColor.clone().multiplyScalar(0.55) });
+
+        // 静态可合批装饰：按「部件 + 几何 + 材质」分组收集实例，循环结束后一次性建 InstancedMesh。
+        // 每个实例记录地块索引、局部偏移/旋转/缩放，基矩阵用于迷雾可见性恢复。
+        const batches = new Map();
+        const batchDummy = this.batchDummy || (this.batchDummy = new THREE.Object3D());
+        const pushBatch = (key, geo, material, tile, tx, ty, pos, rot, scale) => {
+            let b = batches.get(key);
+            if (!b) { b = { geo, material, parts: [] }; batches.set(key, b); }
+            b.parts.push({ tile, tx, ty, pos, rot, scale });
+        };
+
+        // 高大树冠 2 格内不重复生成，避免多棵枫树/乔木连成遮挡墙。
+        const tallPlaced = new Set();
         for (const tile of landTiles) {
-            const kind = decorKindForTile(map, tile.tx, tile.ty, hash2);
-            if (!kind || tile.blend.dirt > 0.58) continue;
-            const item = new THREE.Group();
-            item.position.set(tile.tx + 0.5, 0, tile.ty + 0.5);
-            item.userData.tile = tile.idx;
-            const scale = 0.88 + hash2(tile.tx + 83, tile.ty + 97) * 0.5;
+            const onShore = shoreBandForTile(map, tile.tx, tile.ty) > 0;
+            const kind = decorKindForTile(map, tile.tx, tile.ty, hash2, pack);
+            if (!kind) continue;
+            if (!onShore && tile.blend.dirt > 0.58) continue;
+            if (isTallDecorKind(kind)) {
+                if (hasTallDecorNear(tallPlaced, tile.tx, tile.ty)) continue;
+                tallPlaced.add(`${tile.tx},${tile.ty}`);
+            }
+            const tx = tile.tx;
+            const ty = tile.ty;
+            const scale = 0.88 + hash2(tx + 83, ty + 97) * 0.5;
+            const s = scale;
+            let crownMeshes = null;
             if (kind === 'tree') {
-                // 以成熟树为主体；树冠超过玩家高度，避免看起来像低矮灌木。
-                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.22, 1.55, 8), barkMaterial.clone());
-                trunk.position.y = 0.78;
-                const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), leafMaterial.clone());
-                crown.position.set(0, 1.85, 0);
-                const crown2 = crown.clone();
-                crown2.position.set(0.34, 1.52, 0.1);
-                crown2.scale.setScalar(0.76);
+                // 以成熟树为主体；树冠抬高并略收窄，减少固定镜头下的遮挡面积。
+                const item = new THREE.Group();
+                item.position.set(tx + 0.5, 0, ty + 0.5);
+                item.userData.tile = tile.idx;
+                const trunk = makeTrunk(1.7, 0.13, 0.21);
+                trunk.position.y = 0.85;
+                const crown = makeCrown(0.58, leafMaterial);
+                crown.position.set(0, 2.0, 0);
+                const crown2 = makeCrown(0.58, leafMaterial);
+                crown2.position.set(0.31, 1.7, 0.09);
+                crown2.scale.setScalar(0.74);
+                crownMeshes = [crown, crown2];
                 item.add(trunk, crown, crown2);
+                item.scale.setScalar(s);
+                group.add(item);
+                this.naturalDecor.push(item);
+                const crowns = crownMeshes.map((crown) => {
+                    const radius = Number(crown.geometry?.parameters?.radius) || 0.5;
+                    const cs = crown.scale;
+                    return {
+                        x: tx + 0.5 + crown.position.x * s,
+                        y: crown.position.y * s,
+                        z: ty + 0.5 + crown.position.z * s,
+                        r: radius * Math.max(cs.x, cs.y, cs.z) * s,
+                    };
+                });
+                item.userData.occluder = { crowns, crownMeshes, opacity: 1, hidden: false };
+                this.occluderDecor.push(item);
+            } else if (kind === 'maple') {
+                // 枫树冠抬高到 2.08 并整体收窄约 12%，避免大树冠压到主角头顶形成遮挡墙。
+                const item = new THREE.Group();
+                item.position.set(tx + 0.5, 0, ty + 0.5);
+                item.userData.tile = tile.idx;
+                const trunk = makeTrunk(1.72, 0.11, 0.2);
+                trunk.position.y = 0.86;
+                const crown = makeCrown(0.72, leafAltMaterial);
+                crown.position.set(0, 2.08, 0);
+                crown.scale.set(1.02, 0.74, 0.94);
+                const crown2 = makeCrown(0.44, leafMaterial);
+                crown2.position.set(-0.32, 1.76, 0.1);
+                const crown3 = makeCrown(0.37, leafAltMaterial);
+                crown3.position.set(0.3, 1.9, -0.16);
+                crownMeshes = [crown, crown2, crown3];
+                item.add(trunk, crown, crown2, crown3);
+                item.scale.setScalar(s);
+                group.add(item);
+                this.naturalDecor.push(item);
+                const crowns = crownMeshes.map((crown) => {
+                    const radius = Number(crown.geometry?.parameters?.radius) || 0.5;
+                    const cs = crown.scale;
+                    return {
+                        x: tx + 0.5 + crown.position.x * s,
+                        y: crown.position.y * s,
+                        z: ty + 0.5 + crown.position.z * s,
+                        r: radius * Math.max(cs.x, cs.y, cs.z) * s,
+                    };
+                });
+                item.userData.occluder = { crowns, crownMeshes, opacity: 1, hidden: false };
+                this.occluderDecor.push(item);
+            } else if (kind === 'dead_tree') {
+                const item = new THREE.Group();
+                item.position.set(tx + 0.5, 0, ty + 0.5);
+                item.userData.tile = tile.idx;
+                const trunk = makeTrunk(1.9, 0.08, 0.2);
+                trunk.position.y = 0.95;
+                const branch = makeTrunk(0.95, 0.05, 0.11);
+                branch.position.set(0.28, 1.55, 0);
+                branch.rotation.z = -0.85;
+                const branch2 = makeTrunk(0.8, 0.04, 0.09);
+                branch2.position.set(-0.24, 1.4, 0.06);
+                branch2.rotation.z = 0.78;
+                branch2.rotation.x = 0.3;
+                item.add(trunk, branch, branch2);
+                item.scale.setScalar(s);
+                group.add(item);
+                this.naturalDecor.push(item);
             } else if (kind === 'bush') {
-                const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.35, 1), leafMaterial.clone());
-                bush.position.y = 0.32;
-                const bush2 = bush.clone();
-                bush2.position.set(0.25, 0.24, 0.06);
-                bush2.scale.setScalar(0.72);
-                item.add(bush, bush2);
+                pushBatch('bushA', this.shared.ico, leafMaterial, tile.idx, tx, ty, [0, 0.32, 0], [0, 0, 0], [0.35 * s, 0.35 * s, 0.35 * s]);
+                pushBatch('bushB', this.shared.ico, leafAltMaterial, tile.idx, tx, ty, [0.25, 0.24, 0.06], [0, 0, 0], [0.35 * 0.72 * s, 0.35 * 0.72 * s, 0.35 * 0.72 * s]);
             } else if (kind === 'rock') {
-                const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.27, 0), rockMaterial.clone());
-                rock.position.y = 0.22;
-                rock.scale.set(1.25, 0.72, 0.9);
-                item.add(rock);
-            } else {
-                const glow = new THREE.Sprite(new THREE.SpriteMaterial({
-                    map: this.glowTexture, color: cssColor(pack.blockedRenderer.glowColor, '#b5e8d5'),
-                    transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false,
-                }));
-                glow.scale.setScalar(0.18);
+                pushBatch('rock', this.shared.dodeca, rockMaterial, tile.idx, tx, ty, [0, 0.22, 0], [0, 0, 0],
+                    [0.27 * 1.25 * s, 0.27 * 0.72 * s, 0.27 * 0.9 * s]);
+            } else if (kind === 'log') {
+                const rotY = hash2(tx + 7, ty + 13) * Math.PI;
+                pushBatch('log', this.shared.cyl8, barkMaterial, tile.idx, tx, ty, [0, 0.15, 0], [0, rotY, Math.PI / 2], [0.15 * s, 1.0 * s, 0.15 * s]);
+            } else if (kind === 'reed') {
+                for (let i = 0; i < 4; i++) {
+                    const h = 0.55 + hash2(tx + i * 13, ty + i * 7) * 0.35;
+                    pushBatch('reed', this.shared.cyl5, leafAltMaterial, tile.idx, tx, ty,
+                        [-0.18 + i * 0.12, h / 2, (i % 2) * 0.1 - 0.05],
+                        [0, 0, (i - 1.5) * 0.08],
+                        [0.025 * s, h * s, 0.025 * s]);
+                }
+            } else if (kind === 'mushroom') {
+                pushBatch('shroomStem', this.shared.cyl6, shroomStemMat, tile.idx, tx, ty, [0, 0.1, 0], [0, 0, 0], [0.05 * s, 0.2 * s, 0.05 * s]);
+                pushBatch('shroomCap', this.shared.cap, shroomCapMat, tile.idx, tx, ty, [0, 0.2, 0], [0, 0, 0], [0.14 * s, 0.14 * 0.72 * s, 0.14 * s]);
+                pushBatch('shroomCap2', this.shared.cap, shroomCapMat, tile.idx, tx, ty, [0.17, 0.14, 0.08], [0, 0, 0], [0.14 * 0.62 * s, 0.14 * 0.62 * s, 0.14 * 0.62 * s]);
+            } else if (kind === 'lily') {
+                const spin = hash2(tx * 3 + 11, ty * 5 + 23) * Math.PI * 2;
+                const lilyScale = 0.88 + hash2(tx + 41, ty + 17) * 0.26;
+                const cx = -0.04;
+                const cz = 0.04;
+                pushBatch('lilyPad', lilyPadGeo, lilyPadMat, tile.idx, tx, ty, [cx, 0.035, cz], [-Math.PI / 2, 0, spin], [lilyScale, lilyScale, lilyScale]);
+                pushBatch('lilyHeart', lilyHeartGeo, lilyHeartMat, tile.idx, tx, ty, [cx, 0.042, cz], [-Math.PI / 2, 0, spin], [lilyScale, lilyScale, lilyScale]);
+                for (let k = 0; k < 6; k++) {
+                    const phi = spin + k * (Math.PI / 3);
+                    pushBatch('lilyVein', lilyVeinGeo, lilyVeinMat, tile.idx, tx, ty,
+                        [cx + Math.cos(phi) * 0.195, 0.039, cz + Math.sin(phi) * 0.195],
+                        [-Math.PI / 2, 0, -phi - Math.PI / 2],
+                        [lilyScale, lilyScale, lilyScale]);
+                }
+                pushBatch('lilyBud', this.shared.sphere, lilyBudMat, tile.idx, tx, ty, [cx, 0.07, cz], [0, 0, 0], [0.07 * lilyScale, 0.05 * lilyScale, 0.07 * lilyScale]);
+                const angle2 = spin + 1.7;
+                pushBatch('lilyPad2', lilyPadGeo, lilyPadMat, tile.idx, tx, ty,
+                    [Math.cos(angle2) * 0.33 + cx, 0.033, Math.sin(angle2) * 0.33 + cz],
+                    [-Math.PI / 2, 0, spin + 2.1],
+                    [0.58 * lilyScale, 0.58 * lilyScale, 0.58 * lilyScale]);
+                // 花苞微光为精灵（Sprite 无法实例化），保留独立节点挂在本地块。
+                const item = new THREE.Group();
+                item.position.set(tx + 0.5, 0, ty + 0.5);
+                item.userData.tile = tile.idx;
+                const budGlow = makeGlowSprite(glowColor, 0.3, 0.34);
+                budGlow.position.set(cx, 0.085, cz);
+                item.add(budGlow);
+                item.scale.setScalar(lilyScale);
+                group.add(item);
+                this.naturalDecor.push(item);
+            } else if (kind === 'ember_mote') {
+                const item = new THREE.Group();
+                item.position.set(tx + 0.5, 0, ty + 0.5);
+                item.userData.tile = tile.idx;
+                const moteColor = cssColor(palette.particle || '#d9a06a', '#d9a06a');
+                const mote2Color = moteColor.clone().lerp(cssColor(palette.glow || '#bfae86', '#bfae86'), 0.45);
+                const mote = makeGlowSprite(moteColor, 0.16, 0.55);
+                mote.position.set(0.16, 0.45, 0.1);
+                const mote2 = makeGlowSprite(mote2Color, 0.1, 0.42);
+                mote2.position.set(-0.2, 0.62, -0.12);
+                item.add(mote, mote2);
+                item.scale.setScalar(s);
+                group.add(item);
+                this.naturalDecor.push(item);
+            } else if (kind === 'wisp') {
+                const item = new THREE.Group();
+                item.position.set(tx + 0.5, 0, ty + 0.5);
+                item.userData.tile = tile.idx;
+                const wisp = makeGlowSprite(particleColor, 0.28, 0.72);
+                wisp.position.set(0.1, 0.75, 0);
+                const core = makeGlowSprite(cssColor('#ffffff'), 0.11, 0.85);
+                core.position.set(0.1, 0.75, 0);
+                item.add(wisp, core);
+                item.scale.setScalar(s);
+                group.add(item);
+                this.naturalDecor.push(item);
+            } else if (kind === 'firefly') {
+                const item = new THREE.Group();
+                item.position.set(tx + 0.5, 0, ty + 0.5);
+                item.userData.tile = tile.idx;
+                const glow = makeGlowSprite(particleColor, 0.18, 0.65);
                 glow.position.set(0.16, 0.45, 0.1);
                 item.add(glow);
+                item.scale.setScalar(s);
+                group.add(item);
+                this.naturalDecor.push(item);
+            } else {
+                // 未知模型：保留一个柔和光点，避免出现空装饰。
+                const item = new THREE.Group();
+                item.position.set(tx + 0.5, 0, ty + 0.5);
+                item.userData.tile = tile.idx;
+                const glow = makeGlowSprite(glowColor, 0.18, 0.6);
+                glow.position.set(0.16, 0.45, 0.1);
+                item.add(glow);
+                item.scale.setScalar(s);
+                group.add(item);
+                this.naturalDecor.push(item);
             }
-            item.scale.setScalar(scale);
-            group.add(item);
-            this.naturalDecor.push(item);
+        }
+        // 合批实例：每种部件一张 InstancedMesh，整图一次性上传矩阵。
+        this.decorBatches = [];
+        for (const b of batches.values()) {
+            if (!b.parts.length) continue;
+            const mesh = new THREE.InstancedMesh(b.geo, b.material, b.parts.length);
+            mesh.frustumCulled = false;
+            mesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
+            const bases = [];
+            const tiles = [];
+            for (let i = 0; i < b.parts.length; i++) {
+                const p = b.parts[i];
+                batchDummy.position.set(p.tx + 0.5 + p.pos[0], p.pos[1], p.ty + 0.5 + p.pos[2]);
+                batchDummy.rotation.set(p.rot[0], p.rot[1], p.rot[2]);
+                batchDummy.scale.set(p.scale[0], p.scale[1], p.scale[2]);
+                batchDummy.updateMatrix();
+                mesh.setMatrixAt(i, batchDummy.matrix);
+                bases.push(batchDummy.matrix.clone());
+                tiles.push(p.tile);
+            }
+            mesh.instanceMatrix.needsUpdate = true;
+            mesh.userData.batch = { tiles, bases };
+            group.add(mesh);
+            this.decorBatches.push(mesh);
         }
         this.mapGroup.add(group);
         this.updateNaturalLandscape(run);
@@ -1431,6 +1731,26 @@ export class ThreeWorldRenderer {
         for (const item of this.naturalDecor) {
             const idx = item.userData.tile;
             item.visible = !!(map.visible[idx] === 1 || (map.lit && map.lit[idx] === 1) || map.explored[idx] === 1);
+        }
+        // 合批装饰：按地块迷雾恢复/隐藏实例（隐藏实例沉到地表下，避免参与视锥与绘制）。
+        const batchDummy = this.batchDummy || (this.batchDummy = new THREE.Object3D());
+        for (const mesh of this.decorBatches || []) {
+            const data = mesh.userData.batch;
+            if (!data) continue;
+            for (let i = 0; i < data.tiles.length; i++) {
+                const idx = data.tiles[i];
+                const visible = map.visible[idx] === 1 || (map.lit && map.lit[idx] === 1) || map.explored[idx] === 1;
+                if (visible) {
+                    mesh.setMatrixAt(i, data.bases[i]);
+                } else {
+                    batchDummy.position.set(-50, -20, -50);
+                    batchDummy.rotation.set(0, 0, 0);
+                    batchDummy.scale.setScalar(0.001);
+                    batchDummy.updateMatrix();
+                    mesh.setMatrixAt(i, batchDummy.matrix);
+                }
+            }
+            mesh.instanceMatrix.needsUpdate = true;
         }
     }
 
@@ -1948,7 +2268,7 @@ export class ThreeWorldRenderer {
         const cls = getClass(world.profile?.classId || 'sorceress');
         const accent = cssColor(cls.accent, '#f2d45c');
         // 元素光环分支下，周身光圈由特效层（圣冰/圣电/圣火光圈）独立表现，隐藏实体常驻的旧圣火圈，避免多叠一圈火。
-        const elementalAuraBranch = world.profile?.skillBranches?.aura === 'elemental_aura';
+        const elementalAuraBranch = (world.profile?.skills?.aura || 0) > 0 && world.profile?.skillBranches?.aura === 'elemental_aura';
         const auraOn = !!run.stats?.aura && !elementalAuraBranch;
         const auraColor = cssColor(run.stats?.aura?.color, '#f2d45c');
         // 圣火半径与玩法结算保持一致：有效光环等级决定从 1.5 格扩散到 3 倍普攻距离。
@@ -2171,6 +2491,8 @@ export class ThreeWorldRenderer {
         this.exitPortal = null;
         this.naturalLandscape = null;
         this.naturalDecor = [];
+        this.occluderDecor = [];
+        this.decorBatches = [];
     }
 
     /** 棘缚的持续表现：亮绿色螺旋丝线缠住怪物身体，与定身状态同步显示。 */
@@ -4229,7 +4551,8 @@ export class ThreeWorldRenderer {
             const holder = new THREE.Group();
             holder.rotation.y = -(e.angle || 0);
             // 末端斧面：锥形几何顶点在起点，朝前方展开到分裂范围；推进过半后才显现。
-            const fan = new THREE.Mesh(this.shared.cone, this.makeFxMaterial(color, 0.22));
+            const fanArc = Math.max(0.2, Math.min(Math.PI * 2, e.arc || 1.1));
+            const fan = new THREE.Mesh(new THREE.CircleGeometry(1, 40, -fanArc / 2, fanArc), this.makeFxMaterial(color, 0.22));
             fan.rotation.x = -Math.PI / 2;
             fan.visible = false;
             fan.scale.setScalar(0.2);
@@ -4842,6 +5165,56 @@ export class ThreeWorldRenderer {
         );
         this.tmpVec2.set(this.camAnchor.x, 0.6, this.camAnchor.z - lookAhead);
         this.camera.lookAt(this.tmpVec2);
+        this.updateDecorOcclusion(run, dt);
+    }
+
+    /**
+     * 树冠级遮挡淡出：固定相机下只筛玩家南侧走廊内的高大装饰，
+     * 树冠球与「玩家胸口 → 相机」视线相交时淡到 28%（低配直接隐藏树冠）。
+     * 不做射线检测、不新增 draw call，每帧只有个位数树冠进入判定。
+     */
+    updateDecorOcclusion(run, dtMs) {
+        const list = this.occluderDecor;
+        if (!list || !list.length) return;
+        const p = run.player;
+        const px = p.x * U;
+        const pz = p.y * U;
+        const player = this.occPlayerPoint || (this.occPlayerPoint = { x: 0, y: 0, z: 0 });
+        const camera = this.occCameraPoint || (this.occCameraPoint = { x: 0, y: 0, z: 0 });
+        player.x = px;
+        player.y = OCCLUSION_PLAYER_HEIGHT;
+        player.z = pz;
+        camera.x = this.camera.position.x;
+        camera.y = this.camera.position.y;
+        camera.z = this.camera.position.z;
+        const dtSeconds = Math.min(0.06, Math.max(0, Number(dtMs) || 0) / 1000);
+        for (let i = 0; i < list.length; i++) {
+            const item = list[i];
+            const state = item.userData.occluder;
+            if (!state) continue;
+            if (!item.visible) continue;
+            // 粗筛：只检查玩家周围可能进入画面轮廓的树，再交给轮廓多点判定。
+            const dx = item.position.x - px;
+            let occluding = false;
+            if (dx >= -4 && dx <= 4) {
+                const dz = item.position.z - pz;
+                if (dz >= -1 && dz <= 4.5) occluding = crownsOccludePlayer(state.crowns, player, camera);
+            }
+            if (this.lowPower) {
+                // 低配档：直接隐藏被遮挡的树冠，零透明混合开销。
+                if (state.hidden !== occluding) {
+                    state.hidden = occluding;
+                    for (const mesh of state.crownMeshes) mesh.visible = !occluding;
+                }
+                continue;
+            }
+            const target = occlusionTargetOpacity(occluding);
+            if (state.opacity === target) continue;
+            const stepped = stepOcclusionOpacity(state.opacity, target, dtSeconds);
+            const opacity = stepped.value;
+            state.opacity = opacity;
+            applyCrownOpacity(state.crownMeshes, opacity);
+        }
     }
 
     /* -------------------------------------------------------------- */
@@ -5274,17 +5647,17 @@ export class ThreeWorldRenderer {
             ctx.save();
             ctx.globalAlpha = Math.max(0, Math.min(1, f.ttl / 400));
             const mastery = f.style === 'crit_mastery';
-            ctx.font = `${mastery ? 'bold 28px' : f.crit ? 'bold 22px' : 'bold 15px'} "Noto Serif SC", Georgia, serif`;
+            ctx.font = `${mastery ? 'bold 20px' : f.crit ? 'bold 22px' : 'bold 15px'} "Noto Serif SC", Georgia, serif`;
             ctx.textAlign = 'center';
             if (mastery) {
-                // 会心爆：金底发光 + 放大橙红字。
+                // 会心爆：金底发光 + 橙红字（字号收敛，略小于普通暴击，避免满屏刷屏）。
                 const tw = ctx.measureText(f.text).width;
-                ctx.shadowColor = 'rgba(255,205,80,0.95)';
-                ctx.shadowBlur = 14;
-                ctx.fillStyle = 'rgba(210,150,30,0.92)';
-                ctx.fillRect(fx - tw / 2 - 10, fy - 21, tw + 20, 27);
+                ctx.shadowColor = 'rgba(255,205,80,0.9)';
+                ctx.shadowBlur = 10;
+                ctx.fillStyle = 'rgba(210,150,30,0.88)';
+                ctx.fillRect(fx - tw / 2 - 7, fy - 16, tw + 14, 21);
                 ctx.shadowBlur = 0;
-                ctx.lineWidth = 3;
+                ctx.lineWidth = 2;
                 ctx.strokeStyle = 'rgba(80,20,0,0.85)';
                 ctx.strokeText(f.text, fx, fy);
                 ctx.fillStyle = f.color;

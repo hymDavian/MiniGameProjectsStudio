@@ -3,28 +3,38 @@
  * 每次进入新层都使用新种子，布局和怪物分布会改变。
  */
 
-import { landscapePackForDepth } from './dungeonLandscape.js';
+import { landscapePackForDepth, landscapePackForTheme } from './dungeonLandscape.js';
 
 export const TILE = 64;
 export const MAP_W = 66;
 export const MAP_H = 66;
 
+/** 主题调色板单一真源：全部从 landscapePack 派生，避免 dungeon.js 另写第二份色值。 */
+function themeFromPack(key, pack) {
+    const p = pack.palette || {};
+    return Object.freeze({
+        key,
+        name: pack.name,
+        floorA: p.land || '#536f45',
+        floorB: p.landAlt || '#6f8b50',
+        wallTop: p.wallTop || '#444a55',
+        wallSide: p.wallSide || '#1b1e25',
+        accent: p.glow || '#83c7bb',
+        torch: p.torch || '#ffd58a',
+        fog: p.fog || '#101a16',
+        blood: p.blood || '#421a1a',
+        glow: p.glow || '#83c7bb',
+        particle: p.particle || '#d9ffb0',
+        waterDeep: p.waterDeep || '#1c4f58',
+        waterShallow: p.waterShallow || '#4f8f86',
+        shoreFoam: p.foam || '#e8f0d8',
+    });
+}
+
 const THEMES = {
-    crypt: {
-        key: 'crypt', name: '暮林湖岸',
-        floorA: '#536f45', floorB: '#6f8b50', wallTop: '#6f8b50', wallSide: '#284334',
-        accent: '#83c7bb', torch: '#ffd58a', fog: '#101a16', blood: '#421a1a', glow: '#83c7bb',
-    },
-    ember: {
-        key: 'ember', name: '秋林湿地',
-        floorA: '#5f6543', floorB: '#8a6a45', wallTop: '#8a6a45', wallSide: '#3e3323',
-        accent: '#d5b56b', torch: '#ffc06a', fog: '#1c1712', blood: '#541f12', glow: '#d5b56b',
-    },
-    abyss: {
-        key: 'abyss', name: '月影林泽',
-        floorA: '#2e5b58', floorB: '#426f76', wallTop: '#6a8390', wallSide: '#152b34',
-        accent: '#83b8e8', torch: '#b5e8d5', fog: '#0b1220', blood: '#34144a', glow: '#83b8e8',
-    },
+    crypt: themeFromPack('crypt', landscapePackForTheme('crypt')),
+    ember: themeFromPack('ember', landscapePackForTheme('ember')),
+    abyss: themeFromPack('abyss', landscapePackForTheme('abyss')),
 };
 
 export function themeForDepth(depth) {
@@ -87,13 +97,16 @@ export function generateDungeon(rng, depth) {
     const tiles = new Uint8Array(MAP_W * MAP_H);
     const rooms = [];
     const attempts = 90;
+    // 房间块整体放大：单房 8–15 格宽、8–14 格高，房间距压到 2 格，
+    // 让房间与走廊连成更大片的连续陆地，而不是零散小隔间。
+    const ROOM_MIN_W = 8, ROOM_MAX_W = 15, ROOM_MIN_H = 8, ROOM_MAX_H = 14, ROOM_GAP = 2;
     for (let i = 0; i < attempts && rooms.length < 11; i++) {
-        const w = rng.int(6, 12);
-        const h = rng.int(6, 11);
+        const w = rng.int(ROOM_MIN_W, ROOM_MAX_W);
+        const h = rng.int(ROOM_MIN_H, ROOM_MAX_H);
         const x = rng.int(2, MAP_W - w - 3);
         const y = rng.int(2, MAP_H - h - 3);
         const overlaps = rooms.some((r) => (
-            x < r.x + r.w + 3 && x + w + 3 > r.x && y < r.y + r.h + 3 && y + h + 3 > r.y
+            x < r.x + r.w + ROOM_GAP && x + w + ROOM_GAP > r.x && y < r.y + r.h + ROOM_GAP && y + h + ROOM_GAP > r.y
         ));
         if (overlaps) continue;
         rooms.push({ x, y, w, h, cx: x + Math.floor(w / 2), cy: y + Math.floor(h / 2) });
@@ -103,11 +116,11 @@ export function generateDungeon(rng, depth) {
         rooms.length = 0;
         for (let gy = 0; gy < 3; gy++) {
             for (let gx = 0; gx < 4; gx++) {
-                const w = 10;
-                const h = 9;
+                const w = 12;
+                const h = 10;
                 rooms.push({
                     x: 3 + gx * 15, y: 3 + gy * 18, w, h,
-                    cx: 3 + gx * 15 + 5, cy: 3 + gy * 18 + 4,
+                    cx: 3 + gx * 15 + 6, cy: 3 + gy * 18 + 5,
                 });
             }
         }

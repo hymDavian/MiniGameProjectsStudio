@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T11:34:46.709Z",
+  "generatedAt": "2026-12-18T00:43:36.201Z",
   "quickStart": {
     "readme": "README.md",
     "htmlEntry": "index.html",
@@ -654,6 +654,17 @@
       ]
     },
     {
+      "path": "src/game/floatingCategories.js",
+      "purpose": "暗黑回响 · 飘字分类与显示开关",
+      "exports": [
+        "FLOATING_CATEGORIES",
+        "defaultFloatingSettings",
+        "sanitizeFloatingSettings",
+        "isFloatingEnabled"
+      ],
+      "imports": []
+    },
+    {
       "path": "src/game/guidance.js",
       "purpose": "暗黑回响 · 渐进式成长引导（S06）",
       "exports": [
@@ -840,6 +851,25 @@
       ]
     },
     {
+      "path": "src/game/occlusionFade.js",
+      "purpose": "固定镜头遮挡淡出（Occlusion Fade）。",
+      "exports": [
+        "OCCLUSION_FADE_OPACITY",
+        "OCCLUSION_FADE_SECONDS",
+        "OCCLUSION_MARGIN",
+        "OCCLUSION_PLAYER_HEIGHT",
+        "TALL_DECOR_SPACING",
+        "isTallDecorKind",
+        "pointSegmentDistanceSq",
+        "crownsOccludePlayer",
+        "occlusionTargetOpacity",
+        "applyCrownOpacity",
+        "stepOcclusionOpacity",
+        "hasTallDecorNear"
+      ],
+      "imports": []
+    },
+    {
       "path": "src/game/paidServices.js",
       "purpose": "暗黑回响 · 余烬服务",
       "exports": [
@@ -910,6 +940,7 @@
         "MAX_LEVEL",
         "stashCapacity",
         "expToNext",
+        "sprintStaminaMax",
         "createBlessingCodex",
         "createRunGuard",
         "createItemCodex",
@@ -965,7 +996,9 @@
         "./data/blessings.js",
         "./ember.js",
         "./weeklyRift.js",
-        "./skillBranches.js"
+        "./skillBranches.js",
+        "./floatingCategories.js",
+        "./subAttributes.js"
       ]
     },
     {
@@ -1059,6 +1092,7 @@
         "./dungeon.js",
         "./camp.js",
         "./dungeonLandscape.js",
+        "./occlusionFade.js",
         "../ui/publicAsset.js",
         "./data/classes.js",
         "./echoHandbook.js",
@@ -1104,6 +1138,21 @@
       "imports": [
         "./audioMixer.js",
         "./audioCatalog.js"
+      ]
+    },
+    {
+      "path": "src/game/sharedStash.js",
+      "purpose": "玩家公共库：账号级（跨角色槽共享）装备仓库。",
+      "exports": [
+        "sharedStashCapacity",
+        "sanitizeSharedStash",
+        "moveToSharedStash",
+        "takeFromSharedStash"
+      ],
+      "imports": [
+        "../config/tuning.js",
+        "./itemFactory.js",
+        "./player.js"
       ]
     },
     {
@@ -1165,6 +1214,31 @@
       "imports": []
     },
     {
+      "path": "src/game/subAttributes.js",
+      "purpose": "40 级后副属性加点：从 41 级起每升一级获得 1 点副属性点（不再发放技能点）。",
+      "exports": [
+        "SUB_ATTR_RESPEC_CODE",
+        "SUB_ATTR_RESPEC_FALLBACK_COST",
+        "SUB_ATTRIBUTE_GROUPS",
+        "SUB_ATTRIBUTES",
+        "SUB_ATTRIBUTE_BY_ID",
+        "subAttrStartLevel",
+        "subAttrPointsPerLevel",
+        "totalSubAttrPoints",
+        "allocatedSubAttrPoints",
+        "availableSubAttrPoints",
+        "sanitizeSubAttributes",
+        "subAttrMods",
+        "spendSubAttrPoint",
+        "respecSubAttributes",
+        "subAttrEffectText"
+      ],
+      "imports": [
+        "../config/tuning.js",
+        "./data/core.js"
+      ]
+    },
+    {
       "path": "src/game/tutorial.js",
       "purpose": "营地相关教学不在地牢里用营地面板硬切区域。",
       "exports": [
@@ -1224,6 +1298,9 @@
         "./paidServices.js",
         "./artAssets.js",
         "./skillDetail.js",
+        "./subAttributes.js",
+        "./sharedStash.js",
+        "./floatingCategories.js",
         "./styles.js",
         "./dungeon.js",
         "./quests.js",
@@ -1333,7 +1410,10 @@
         "../services/CloudSaveService.js",
         "./data/core.js",
         "./data/items.js",
-        "../config/tuning.js"
+        "../config/tuning.js",
+        "./floatingCategories.js",
+        "./subAttributes.js",
+        "./sharedStash.js"
       ]
     },
     {
@@ -1886,7 +1966,9 @@
       "economy",
       "player",
       "camp",
-      "classBase"
+      "classBase",
+      "passive",
+      "subAttr"
     ]
   },
   "assetIds": []

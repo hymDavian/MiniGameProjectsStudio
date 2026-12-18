@@ -20,6 +20,8 @@ import { BLESSING_RARITY_ORDER } from './data/blessings.js';
 import { addEmberXp, createEmberTrail, emberMods, legacyEmberXp, sanitizeEmberTrail } from './ember.js';
 import { createWeeklyState, sanitizeWeeklyState, weeklyThemeMods } from './weeklyRift.js';
 import { sanitizeSkillBranches } from './skillBranches.js';
+import { defaultFloatingSettings, sanitizeFloatingSettings } from './floatingCategories.js';
+import { sanitizeSubAttributes, subAttrMods, subAttrStartLevel } from './subAttributes.js';
 
 export const INVENTORY_SIZE = 50;
 export const STASH_SIZE = TUNING.progression.stashBase;
@@ -33,6 +35,14 @@ export function stashCapacity(profile) {
 export function expToNext(level) {
     const cfg = TUNING.progression;
     return Math.round(cfg.expBase + level * cfg.expLinear + level * level * cfg.expQuadratic);
+}
+
+/** 跑动体力上限：基础比例 + 副属性「气息」加成（百分点），按最大生命折算。 */
+export function sprintStaminaMax(stats) {
+    const base = Number(TUNING.player.sprintStaminaMaxLifeRatio) || 0.5;
+    const bonus = Math.max(0, Number(stats?.sprintStaminaLifeRatioBonus) || 0) / 100;
+    const ratio = Math.max(0.05, base + bonus);
+    return Math.max(1, Math.round((Number(stats?.maxLife) || 1) * ratio));
 }
 
 export function createBlessingCodex() {
@@ -284,11 +294,13 @@ export function createProfile(classId) {
     const cls = getClass(classId);
     const rng = createRng((Date.now() ^ (classId.length * 977)) >>> 0);
     const profile = {
-        version: 5,
+        version: 6,
         classId: cls.id,
         level: 1,
         xp: 0,
         skillPoints: 0,
+        // 副属性加点：只存已分配点数，剩余点数由等级推导（见 subAttributes.js）。
+        subAttributes: {},
         skills: {},
         // 技能分支装配：skillId -> branchId；缺省 original，旧档读取时兜底。
         skillBranches: {},
@@ -310,7 +322,7 @@ export function createProfile(classId) {
         itemsFound: 0,
         bestItem: null,
         benefits: { emberBlessingUntil: 0, stashExpanded: false },
-        settings: { sound: true },
+        settings: { sound: true, floating: defaultFloatingSettings(), autoCloudUpload: true },
         tutorial: newTutorial(),
         quest: createQuestProfile(),
         blessingCodex: createBlessingCodex(),
@@ -349,12 +361,14 @@ export function sanitizeProfile(raw) {
         || rawMaxDepth > 1 || codex.runs > 0 || (quest.firstClears || []).length > 0;
     const milestones = sanitizeMilestones(raw.milestones, usedByProgress);
     const legacyEmber = legacyEmberXp(raw);
+    const level = clamp(Math.round(Number(raw.level) || 1), 1, MAX_LEVEL);
     const profile = {
-        version: 5,
+        version: 6,
         classId,
-        level: clamp(Math.round(Number(raw.level) || 1), 1, MAX_LEVEL),
+        level,
         xp: Math.max(0, Math.round(Number(raw.xp) || 0)),
         skillPoints: 0,
+        subAttributes: sanitizeSubAttributes(raw.subAttributes, level),
         skills: {},
         skillBranches: sanitizeSkillBranches(raw.skillBranches, classId),
         gold: Math.max(0, Math.round(Number(raw.gold) || 0)),
@@ -378,7 +392,12 @@ export function sanitizeProfile(raw) {
             emberBlessingUntil: Math.max(0, Number(raw.benefits?.emberBlessingUntil) || 0),
             stashExpanded: raw.benefits?.stashExpanded === true,
         },
-        settings: { sound: raw.settings?.sound !== false },
+        settings: {
+            sound: raw.settings?.sound !== false,
+            floating: sanitizeFloatingSettings(raw.settings?.floating),
+            // 自动上传默认开启（老存档无字段时保持原有保护力度）；关闭后仍可手动上传。
+            autoCloudUpload: raw.settings?.autoCloudUpload !== false,
+        },
         tutorial: sanitizeTutorial(raw.tutorial),
         quest,
         blessingCodex: codex,
@@ -449,6 +468,7 @@ export function sanitizeProfile(raw) {
         profile.skills[cls.skills[0].id] = 1;
         spent = 1;
     }
+    // 技能点池封顶到副属性起始等级（默认 40 级，恰好点满四技能）；超出部分自然释放为未分配副属性点。
     profile.skillPoints = clamp(totalSkillPointsForLevel(profile.level) - spent, 0, 999);
     profile.selectedDepth = clamp(Math.round(Number(raw.selectedDepth) || 1), 1, profile.maxDepth);
     if (raw.bestItem && typeof raw.bestItem === 'object') {
@@ -504,6 +524,7 @@ function zeroStats() {
         lightRadius: 0,
         revealBonus: 0,
         revealRadius: 8.5,
+        sprintStaminaLifeRatioBonus: 0,
         emberBlessingUntil: 0,
         emberBlessing: false,
         summonPower: 0,
@@ -677,6 +698,9 @@ export function deriveStats(profile, options = {}) {
     // 周常裂隙主题：只在当前周期有效时提供体验加成。
     for (const mod of weeklyThemeMods(profile)) addStat(stats, mod.stat, mod.value);
 
+    // 40 级后副属性加点：统一在此汇总，自动享受下方固定/百分比与全部上限钳制。
+    for (const mod of subAttrMods(profile)) addStat(stats, mod.stat, mod.value);
+
     // 装备、套装与增益的固定生命/法力先相加，再应用百分比。
     stats.maxLife = Math.max(1, Math.round((stats.maxLife + (stats.life || 0)) * (1 + (stats.lifePercent || 0) / 100)));
     stats.maxMana = Math.max(1, Math.round((stats.maxMana + (stats.mana || 0)) * (1 + (stats.manaPercent || 0) / 100)));
@@ -685,8 +709,9 @@ export function deriveStats(profile, options = {}) {
     const damageMult = 1 + (stats.enhancedDamage || 0) / 100 + (stats.damagePercent || 0) / 100;
     // 武器掌握（狂战被动）：武器攻击收益百分比，按 bloodlust 技能等级成长，封顶。
     let weaponMasteryMult = damageMult;
-    if (profile.classId === 'berserker' && profile.skillBranches?.bloodlust === 'weapon_mastery') {
-        const wmRank = Math.max(1, profile.skills?.bloodlust || 1);
+    if (profile.classId === 'berserker' && profile.skillBranches?.bloodlust === 'weapon_mastery'
+        && (Number(profile.skills?.bloodlust) || 0) > 0) {
+        const wmRank = Math.max(1, Number(profile.skills?.bloodlust) || 0);
         const wmPct = clamp(
             TUNING.passive.weaponMasteryAttackBase + wmRank * TUNING.passive.weaponMasteryAttackPerRank,
             0,
@@ -757,7 +782,8 @@ export function addExperience(profile, amount) {
     while (profile.level < MAX_LEVEL && profile.xp >= expToNext(profile.level)) {
         profile.xp -= expToNext(profile.level);
         profile.level++;
-        profile.skillPoints += TUNING.progression.skillPointsPerLevel;
+        // 40 级及以前发放技能点；41 级起改为副属性点（由等级推导，不在此处累加计数）。
+        if (profile.level <= subAttrStartLevel()) profile.skillPoints += TUNING.progression.skillPointsPerLevel;
         ups++;
     }
     if (profile.level >= MAX_LEVEL) profile.xp = 0;

@@ -58,6 +58,29 @@ function numericOverrides(category, id) {
     return out;
 }
 
+function subAttrMap(defaults) {
+    const out = {};
+    const read = (raw, fallback, min, max) => {
+        const entry = raw && typeof raw === 'object' && !Array.isArray(raw) && 'value' in raw ? raw.value : raw;
+        const value = Number(entry);
+        if (!Number.isFinite(value)) return fallback;
+        return Math.max(min, Math.min(max, value));
+    };
+    for (const id of Object.keys(defaults)) {
+        const def = defaults[id];
+        const nested = rawValue('subAttr', id);
+        const perRaw = nested && typeof nested === 'object' && !Array.isArray(nested)
+            ? nested.perPoint : rawValue('subAttr', `${id}PerPoint`);
+        const maxRaw = nested && typeof nested === 'object' && !Array.isArray(nested)
+            ? nested.maxPoints : rawValue('subAttr', `${id}MaxPoints`);
+        out[id] = Object.freeze({
+            perPoint: read(perRaw, def.perPoint, 0, 1000),
+            maxPoints: Math.round(read(maxRaw, def.maxPoints, 0, 99)),
+        });
+    }
+    return Object.freeze(out);
+}
+
 const DEFAULT_RARITY = {
     normal: { normal: 1000, superior: 120, magic: 190, rare: 44, set: 3, unique: 2 },
     champion: { normal: 320, superior: 100, magic: 500, rare: 220, set: 14, unique: 8 },
@@ -224,6 +247,8 @@ export const TUNING = Object.freeze({
         light: Object.freeze({
             jitter: num('status', 'lightJitter', 0.20, 0, 0.5),
             disableDuration: num('status', 'lightDisableDuration', 1400, 200, 4000),
+            // 同一目标两次缴械的最短间隔（ms）：期间闪电伤害不再刷新/叠加禁普攻。
+            disableLock: num('status', 'lightDisableLock', 1500, 0, 5000),
         }),
         // 控制时长折算：Boss 减半，精英 / 冠军按 0.75，普通怪 1。
         bossControlFactor: num('status', 'bossControlFactor', 0.5, 0.1, 1),
@@ -291,17 +316,21 @@ export const TUNING = Object.freeze({
         blessedBladeStrikeDamageMult: num('passive', 'blessedBladeStrikeDamageMult', 0.75, 0.2, 1),
         // 狂战·双刃剑（开关）：附加按最大生命比例的额外物理伤害；每次攻击自损生命比例（不致死）。
         doubleEdgeLifeRatio: num('passive', 'doubleEdgeLifeRatio', 0.025, 0.005, 0.06),
-        doubleEdgeSelfLossRatio: num('passive', 'doubleEdgeSelfLossRatio', 0.025, 0.01, 0.06),
+        doubleEdgeSelfLossRatio: num('passive', 'doubleEdgeSelfLossRatio', 0.04, 0.02, 0.08),
         // 狂战·狂战斧（被动）：分裂半径与每级成长、分裂倍率。
-        axeSplitRadius: num('passive', 'axeSplitRadius', 70, 40, 120),
-        axeSplitRadiusPerRank: num('passive', 'axeSplitRadiusPerRank', 4, 0, 10),
+        axeSplitRadius: num('passive', 'axeSplitRadius', 90, 40, 160),
+        axeSplitRadiusPerRank: num('passive', 'axeSplitRadiusPerRank', 5, 0, 12),
+        axeSplitArcDeg: num('passive', 'axeSplitArcDeg', 110, 60, 160),
         axeSplitDamageMult: num('passive', 'axeSplitDamageMult', 0.55, 0.3, 0.8),
         // 狂战·伤害转化（开关）：最终伤害倍率；防御归零。
         damageConvertMult: num('passive', 'damageConvertMult', 1.9, 1.5, 2.2),
+        damageConvertManaPerHitRatio: num('passive', 'damageConvertManaPerHitRatio', 0.04, 0.01, 0.15),
         // 狂战·武器掌握（被动）：武器攻击收益百分比（基础 / 每级成长 / 封顶）。
         weaponMasteryAttackBase: num('passive', 'weaponMasteryAttackBase', 15, 0, 50),
         weaponMasteryAttackPerRank: num('passive', 'weaponMasteryAttackPerRank', 1.5, 0, 6),
         weaponMasteryAttackCap: num('passive', 'weaponMasteryAttackCap', 30, 0, 60),
+        // 武器掌握暴击后二次判定概率（百分比）：通过则全额税前吸血且暴伤再翻倍。
+        weaponMasterySecondChance: num('passive', 'weaponMasterySecondChance', 10, 0, 100),
     }),
     progression: Object.freeze({
         maxLevel: integer('progression', 'maxLevel', 50, 1, 200),
@@ -314,6 +343,21 @@ export const TUNING = Object.freeze({
         startingMpPotions: integer('progression', 'startingMpPotions', 2, 0, 99),
         stashBase: integer('progression', 'stashBase', 60, 0, 600),
         stashBonus: integer('progression', 'stashBonus', 30, 0, 600),
+        subAttrStartLevel: integer('progression', 'subAttrStartLevel', 40, 1, 99),
+        subAttrPointsPerLevel: integer('progression', 'subAttrPointsPerLevel', 1, 0, 5),
+        sharedStashBase: integer('progression', 'sharedStashBase', 60, 0, 600),
+    }),
+    subAttr: subAttrMap({
+        vitality: { perPoint: 2, maxPoints: 10 },
+        spirit: { perPoint: 3, maxPoints: 10 },
+        iron_skin: { perPoint: 2.5, maxPoints: 10 },
+        resilience: { perPoint: 1, maxPoints: 10 },
+        breath: { perPoint: 2, maxPoints: 5 },
+        brutality: { perPoint: 4, maxPoints: 10 },
+        slayer: { perPoint: 2, maxPoints: 10 },
+        bloodthirst: { perPoint: 0.5, maxPoints: 6 },
+        agility: { perPoint: 0.6, maxPoints: 10 },
+        fortune: { perPoint: 3, maxPoints: 10 },
     }),
     economy: Object.freeze({
         maxPotions: integer('economy', 'maxPotions', 12, 1, 99),
@@ -323,6 +367,8 @@ export const TUNING = Object.freeze({
         potionCooldownMs: num('economy', 'potionCooldownMs', 900, 0, 60000),
         buyPotionCost: num('economy', 'buyPotionCost', 65, 0, 100000),
         townPortalCost: num('economy', 'townPortalCost', 200, 0, 100000),
+        // 战斗内卷轴为 0 张时，确认购买并立即使用的紧急价格（不入库、即用即消）。
+        townPortalEmergencyCost: num('economy', 'townPortalEmergencyCost', 500, 0, 100000),
         townPortalMax: integer('economy', 'townPortalMax', 30, 1, 99),
         shopRefreshCost: num('economy', 'shopRefreshCost', 80, 0, 100000),
         shopItemCount: integer('economy', 'shopItemCount', 5, 0, 20),

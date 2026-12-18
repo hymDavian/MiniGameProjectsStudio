@@ -176,21 +176,24 @@ export function describeSkillDetail(skill, branch, rank, stats, level) {
             break;
         case 'double_edge':
             out.push(row('附加伤害', `+${pct(P.doubleEdgeLifeRatio, 1)} 最大生命（物理）`));
-            out.push(row('每次自损', `${pct(P.doubleEdgeSelfLossRatio, 1)} 最大生命`));
+            out.push(row('每次挥击自损', `${pct(P.doubleEdgeSelfLossRatio, 1)} 最大生命（只扣一次，不致死）`));
             out.push(row('伤害加成', `+${num(18 + r * 2)}%`));
             break;
         case 'battle_axe_split':
             out.push(row('分裂伤害', `${pct(P.axeSplitDamageMult)} 主目标伤害`));
-            out.push(row('分裂半径', `${num(P.axeSplitRadius)} + ${num(P.axeSplitRadiusPerRank)}/级`));
+            out.push(row('分裂扇角', `${num(P.axeSplitArcDeg)}°（朝普攻方向）`));
+            out.push(row('分裂范围', `普攻距离 + ${num(P.axeSplitRadius)}（+${num(P.axeSplitRadiusPerRank)}/级）`));
             break;
         case 'damage_convert':
             out.push(row('最终伤害', `${num(P.damageConvertMult, 2)}×`));
+            out.push(row('开启耗蓝', '15'));
+            out.push(row('每次普攻命中耗蓝', `${pct(P.damageConvertManaPerHitRatio)} 最大法力（蓝尽自动关闭）`));
             out.push(row('代价', '防御归零'));
             break;
         case 'weapon_mastery': {
             const gain = Math.min(P.weaponMasteryAttackCap, P.weaponMasteryAttackBase + r * P.weaponMasteryAttackPerRank);
             out.push(row('武器攻击收益', `+${num(gain, 1)}%（上限 ${num(P.weaponMasteryAttackCap)}%）`));
-            out.push(row('暴击二次判定', '15% 通过则全额吸血、暴伤翻倍'));
+            out.push(row('暴击二次判定', `${num(P.weaponMasterySecondChance, 10)}% 通过则全额吸血、暴伤翻倍`));
             break;
         }
         case 'blessed_blade':

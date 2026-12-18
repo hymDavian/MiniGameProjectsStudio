@@ -52,7 +52,7 @@ import {
 } from './stackInventory.js';
 import {
     INVENTORY_SIZE, addExperience, addToInventory, createProfile, currentAura, cycleAura,
-    deriveStats, effectiveSkillRank, equipItem, equipToBear, unequipBearSlot, expToNext, moveToStash, sanitizeProfile, spendSkillPoint, takeFromStash,
+    deriveStats, effectiveSkillRank, equipItem, equipToBear, unequipBearSlot, expToNext, moveToStash, sanitizeProfile, spendSkillPoint, takeFromStash, sprintStaminaMax,
     trackBestItem, unequipSlot, removeFromInventory, activeSetBonuses, addToStash, stashCapacity,
     getSetAwake, addSetAwakeProgress, SET_AWAKE_MAX_TIER,
     hasMilestoneClaim, markMilestoneClaimed,
@@ -99,6 +99,12 @@ import {
 import { clamp, RARITIES } from './data/core.js';
 import { GEM_TIER_NAMES, RUNES, RUNE_INDEX, BASE_BY_KEY, SETS, UNIQUES } from './data/items.js';
 import { TUNING } from '../config/tuning.js';
+import { isFloatingEnabled, sanitizeFloatingSettings, FLOATING_CATEGORIES } from './floatingCategories.js';
+import {
+    SUB_ATTR_RESPEC_CODE, SUB_ATTR_RESPEC_FALLBACK_COST, SUB_ATTRIBUTE_BY_ID,
+    allocatedSubAttrPoints, availableSubAttrPoints, respecSubAttributes, spendSubAttrPoint, subAttrStartLevel, totalSubAttrPoints,
+} from './subAttributes.js';
+import { moveToSharedStash, sanitizeSharedStash, takeFromSharedStash } from './sharedStash.js';
 
 const SAVE_KEY = 'darkEchoProfile';
 const SAVE_SLOTS_KEY = 'darkEchoProfiles';
@@ -109,6 +115,9 @@ const BASE_SLOT_COUNT = 3;
 const MAX_SLOT_COUNT = 6;
 const CHARACTER_SLOT_CODE = 'character_slot';
 const CHARACTER_SLOT_TOKEN = 'character_slot_token';
+// 伤害回血飘字：同批（短窗口内多次命中）合并一条；合并后实际回血超过该值才显示。
+const HEAL_FLOAT_MERGE_MS = 160;
+const HEAL_FLOAT_MIN_POINTS = 10;
 
 function emptySlots() {
     return new Array(MAX_SLOT_COUNT).fill(null);
@@ -292,6 +301,8 @@ export class WorldSystem {
         this.offs = [];
         this.savedProfile = null;
         this.savedProfiles = emptySlots();
+        // 账号级公共库：跨角色槽共享，随角色槽负载保存到 SAVE_SLOTS_KEY。
+        this.sharedStash = [];
         // 本地存档最近一次写入时间；用于与云端 savedAt 做冲突判定，绝不静默覆盖更新的本地进度。
         this.localSavedAt = 0;
         this.activeSlot = 0;
@@ -492,6 +503,7 @@ export class WorldSystem {
                 this.savedProfiles[index] = sanitizeProfile(raw);
             });
             this.activeSlot = clamp(Math.round(Number(stored.data.activeSlot) || 0), 0, MAX_SLOT_COUNT - 1);
+            this.sharedStash = sanitizeSharedStash(stored.data.sharedStash);
         }
         if (!hadStored) {
             const legacyRead = loadJsonDetailed(SAVE_KEY, null);
@@ -533,10 +545,11 @@ export class WorldSystem {
         }
         const savedAt = Date.now();
         const slotsResult = saveJson(SAVE_SLOTS_KEY, {
-            version: 2,
+            version: 3,
             savedAt,
             activeSlot: this.activeSlot,
             slots: this.savedProfiles,
+            sharedStash: this.sharedStash,
         });
         results.push(slotsResult);
         if (slotsResult.ok !== false) this.localSavedAt = savedAt;
@@ -570,10 +583,11 @@ export class WorldSystem {
 
     serializeCloudPayload() {
         return JSON.stringify({
-            version: 2,
+            version: 3,
             savedAt: Date.now(),
             activeSlot: this.activeSlot,
             slots: this.savedProfiles,
+            sharedStash: this.sharedStash,
         });
     }
 
@@ -596,6 +610,7 @@ export class WorldSystem {
         this.savedProfiles = slots;
         this.activeSlot = clamp(Number.isInteger(payload.activeSlot) ? payload.activeSlot : 0, 0, MAX_SLOT_COUNT - 1);
         this.savedProfile = this.savedProfiles[this.activeSlot] || null;
+        this.sharedStash = sanitizeSharedStash(payload.sharedStash);
         this.saveSlots(false);
         this.refreshSlotMeta();
         this.refreshRunCheckpoint();
@@ -656,8 +671,12 @@ export class WorldSystem {
         if (hasLocal && this.localSavedAt >= remoteAt) {
             this.cloud.status = 'ready';
             this.cloud.message = '云端存档不比本地新，已保留本地存档';
-            const uploaded = await this.uploadCloudProfile('auto');
-            if (uploaded.ok && uploaded.reason === '') this.cloud.message = '云端存档已与本地同步';
+            if (this.isAutoCloudUploadEnabled()) {
+                const uploaded = await this.uploadCloudProfile('auto');
+                if (uploaded.ok && uploaded.reason === '') this.cloud.message = '云端存档已与本地同步';
+            } else {
+                this.cloud.message = '已保留本地进度（自动上传已关闭）';
+            }
             this.world.ui?.refreshUI?.();
             return;
         }
@@ -682,7 +701,7 @@ export class WorldSystem {
         const wait = Math.max(1000, Math.round(Number(delayMs) || 60000) + 500);
         this.cloud.retryTimer = setTimeout(() => {
             this.cloud.retryTimer = 0;
-            if (this.demoActive || !this.cloud.available || !this.cloud.authed) return;
+            if (this.demoActive || !this.cloud.available || !this.cloud.authed || !this.isAutoCloudUploadEnabled()) return;
             void this.uploadCloudProfile('auto');
         }, wait);
     }
@@ -695,6 +714,11 @@ export class WorldSystem {
                 this.toast('本地已清除，但云端存档未能同步；请稍后重新同步，避免旧档被恢复。', 'warn');
             }
         });
+    }
+
+    /** 自动上传总闸门：读取角色偏好。手动上传不经过此判断，永远可用。 */
+    isAutoCloudUploadEnabled() {
+        return this.world?.profile?.settings?.autoCloudUpload !== false;
     }
 
     async uploadCloudProfile(reason = 'auto') {
@@ -803,7 +827,8 @@ export class WorldSystem {
         }
         this.lastSave = { ok: result.ok, reason: result.reason || '', at: Date.now() };
         this.world.lastSave = this.lastSave;
-        if (result.ok) void this.uploadCloudProfile('auto');
+        // 自动上传受设置闸门控制；关闭后本地存档照常写入，只是不再主动推云端。
+        if (result.ok && this.isAutoCloudUploadEnabled()) void this.uploadCloudProfile('auto');
         return this.lastSave;
     }
 
@@ -991,6 +1016,8 @@ export class WorldSystem {
         this.on('game:deathAdvice', () => this.runDeathAdvice());
         this.on('game:usePotion', (p) => this.usePotion(p?.kind));
         this.on('game:useSkillPoint', (p) => this.useSkillPoint(p?.skillId));
+        this.on('game:allocateSubAttr', (p) => this.allocateSubAttr(p?.key));
+        this.on('game:respecSubAttr', () => this.respecSubAttr());
         this.on('game:setSkillBranch', (p) => this.setSkillBranch(p?.skillId, p?.branchId));
         this.on('game:equip', (p) => this.equip(p?.itemId));
         this.on('game:unequip', (p) => this.unequip(p?.slot));
@@ -1015,9 +1042,14 @@ export class WorldSystem {
         this.on('game:socket', (p) => this.socketGem(p?.itemId, p?.socketableId));
         this.on('game:stash', (p) => this.stashItem(p?.itemId));
         this.on('game:takeStash', (p) => this.takeStashItem(p?.itemId));
+        this.on('game:stashShared', (p) => this.stashSharedItem(p?.itemId));
+        this.on('game:takeShared', (p) => this.takeSharedItem(p?.itemId));
         this.on('game:dropItem', (p) => this.dropItem(p?.itemId));
         this.on('game:setDepth', (p) => this.setDepth(p?.depth));
         this.on('game:toggleSound', () => this.toggleSound());
+        this.on('game:toggleFloating', (p) => this.toggleFloating(p?.category));
+        this.on('game:setAllFloating', (p) => this.setAllFloating(!!p?.on));
+        this.on('game:toggleAutoCloudUpload', () => this.toggleAutoCloudUpload());
         this.on('game:sortInventory', () => this.sortInventory());
         this.on('game:refreshShop', () => this.refreshShop());
         this.on('game:cast', (p) => this.castSkill(p?.index, p?.aim, p || {}));
@@ -1270,6 +1302,7 @@ export class WorldSystem {
         removeSave(SAVE_KEY);
         removeSave(SAVE_SLOTS_KEY);
         this.savedProfiles = emptySlots();
+        this.sharedStash = [];
         this.activeSlot = 0;
         this.savedProfile = null;
         this.world.profile = null;
@@ -2733,7 +2766,7 @@ export class WorldSystem {
                 run.blessingNewDiscoveries = (run.blessingNewDiscoveries || 0) + this.recordBlessingDiscovery(profile, result);
                 if (result.fallback) {
                     profile.gold += result.gold || 50;
-                    this.addFloating(run.player.x, run.player.y - 30, `+${result.gold || 50} 金币`, '#f2d45c', 0.8);
+                    this.addFloating(run.player.x, run.player.y - 30, `+${result.gold || 50} 金币`, '#f2d45c', 0.8, false, { category: 'gold' });
                 }
                 markBlessingShrine(run.blessings);
                 this.markShrineDone(run, draft.shrineUid);
@@ -2950,7 +2983,7 @@ export class WorldSystem {
                 if (added > 0) {
                     p.blessingShieldUntil = this.time + 15000;
                     this.effect('barrier', p.x, p.y, '#f2d45c', 0.8, 60);
-                    this.addFloating(p.x, p.y - 32, `余烬护盾 +${added}`, '#f2d45c', 0.8);
+                    this.addFloating(p.x, p.y - 32, `余烬护盾 +${added}`, '#f2d45c', 0.8, false, { category: 'shield' });
                 }
             }
         }
@@ -2972,6 +3005,46 @@ export class WorldSystem {
         this.sfx?.setMuted?.(!enabled);
         if (enabled) this.sfx?.ensure?.();
         this.toast(enabled ? '音乐与音效已开启' : '音乐与音效已静音', 'info');
+        this.refreshUI();
+    }
+
+    /** 切换单类飘字显示；未知类别忽略。 */
+    toggleFloating(category) {
+        const profile = this.world.profile;
+        if (!profile || !category) return;
+        const known = FLOATING_CATEGORIES.some((c) => c.id === category);
+        if (!known) return;
+        const cfg = sanitizeFloatingSettings(profile.settings.floating);
+        cfg[category] = cfg[category] === false;
+        profile.settings.floating = cfg;
+        this.queueSave();
+        this.refreshUI();
+    }
+
+    /** 一键全开 / 全关所有飘字。 */
+    setAllFloating(on) {
+        const profile = this.world.profile;
+        if (!profile) return;
+        const cfg = sanitizeFloatingSettings(profile.settings.floating);
+        for (const c of FLOATING_CATEGORIES) cfg[c.id] = !!on;
+        profile.settings.floating = cfg;
+        this.queueSave();
+        this.toast(on ? '已开启全部飘字' : '已关闭全部飘字', 'info');
+        this.refreshUI();
+    }
+
+    /** 切换自动上传偏好：手动上传不受影响；重新开启时立即补传一次，让开关有即时反馈。 */
+    toggleAutoCloudUpload() {
+        const profile = this.world?.profile;
+        if (!profile) {
+            this.toast('请先进入角色再设置自动上传', 'warn');
+            return;
+        }
+        const enabled = profile.settings.autoCloudUpload === false;
+        profile.settings.autoCloudUpload = enabled;
+        if (enabled) void this.uploadCloudProfile('auto');
+        this.queueSave();
+        this.toast(enabled ? '已开启自动上传云端存档' : '已关闭自动上传，仍可手动上传', 'info');
         this.refreshUI();
     }
 
@@ -3638,7 +3711,7 @@ export class WorldSystem {
             blessingShield: 0,
             blessingShieldUntil: 0,
             shields: {},
-            stamina: Math.max(1, Math.round(stats.maxLife * TUNING.player.sprintStaminaMaxLifeRatio)),
+            stamina: sprintStaminaMax(stats),
             sprinting: false,
             sprintLocked: false,
             // 狂战灰血濒死：used 每 run 一次；active 灰血进行中；until 灰血截止时刻。
@@ -4356,7 +4429,7 @@ export class WorldSystem {
             x: map.start.x, y: map.start.y, radius: 13, hp: stats.maxLife, mana: stats.maxMana,
             facing: { x: 1, y: 0 }, attackCd: 0, skillCd: {}, buffs: [], potionCd: 0, smiteMark: null,
             whirlwind: null, invuln: 0, hurt: 0, level: 1,
-            stamina: Math.max(1, Math.round(stats.maxLife * TUNING.player.sprintStaminaMaxLifeRatio)),
+            stamina: sprintStaminaMax(stats),
             sprinting: false,
             sprintLocked: false,
             deathSave: { used: false, active: false, until: 0, fadeUntil: 0 },
@@ -4661,6 +4734,7 @@ export class WorldSystem {
             weakenUntil: 0,
             weakenAmount: 0,
             disableUntil: 0,
+            disableLockUntil: 0,
             castWindup: 0,
             hookWindup: 0,
             blinkWindup: 0,
@@ -4731,6 +4805,7 @@ export class WorldSystem {
             weakenUntil: 0,
             weakenAmount: 0,
             disableUntil: 0,
+            disableLockUntil: 0,
             castWindup: 0,
             hookWindup: 0,
             blinkWindup: 0,
@@ -4869,7 +4944,7 @@ export class WorldSystem {
         }
         const skillPressed = !!frame.skills?.some((value) => value > 0);
         run.skillHeld = Array.isArray(frame.skillHeld) ? frame.skillHeld : [];
-        const staminaMax = Math.max(1, stats.maxLife * TUNING.player.sprintStaminaMaxLifeRatio);
+        const staminaMax = sprintStaminaMax(stats);
         const wantsMove = !!(move.x || move.y);
         if (!frame.sprintHeld || !wantsMove) p.sprintLocked = false;
         if ((p.stamina || 0) >= staminaMax) p.sprintLocked = false;
@@ -5012,7 +5087,7 @@ export class WorldSystem {
         const dmg = Math.max(1, Math.round(amount * mult));
         ally.hp -= dmg;
         ally.lastHitAt = this.time;
-        this.addFloating(ally.x, ally.y - ally.radius - 10, `-${dmg}`, '#c9d8b8', 0.6);
+        this.addFloating(ally.x, ally.y - ally.radius - 10, `-${dmg}`, '#c9d8b8', 0.6, false, { category: 'normalDamage' });
         if (ally.hp <= 0) {
             ally.hp = 0;
             this.effect('death', ally.x, ally.y, '#9ad88a', 0.5, 30);
@@ -5099,7 +5174,9 @@ export class WorldSystem {
                 const edgeBonus = Math.max(1, Math.round(stats.maxLife * TUNING.passive.doubleEdgeLifeRatio));
                 parts.push({ amount: edgeBonus, element: 'physical' });
             }
+            const damageConvert = p.buffs.some((b) => b.id === 'damage_convert');
             let hits = 0;
+            const hitIds = new Set();
             for (const m of run.monsters) {
                 if (m.dead) continue;
                 const mx = m.x - p.x;
@@ -5119,21 +5196,36 @@ export class WorldSystem {
                 } else {
                     this.damageMonster(run, m, parts, { source: 'basic' });
                 }
-                // 狂战斧被动：主目标周围分裂物理伤害；双刃剑自损生命（不致死）。
-                if (this.activeBranchForSkill({ id: 'whirlwind' }).id === 'battle_axe_split') {
-                    this.splitDamageAround(run, 'basic', m, parts[0]?.amount || 0, this.world.profile?.skills.whirlwind || 0);
-                }
-                if (doubleEdge) {
-                    const selfLoss = Math.max(1, Math.round(stats.maxLife * TUNING.passive.doubleEdgeSelfLossRatio));
-                    p.hp = Math.max(1, p.hp - selfLoss);
-                }
                 // 狼人变形：攻击叠加撕裂 DoT（物理，持续 4 秒）。
                 if (this.activeBranchForSkill({ id: 'thorn_bind' }).id === 'werewolf_form' || p.buffs.some((b) => b.id === 'werewolf_form')) {
                     m.burn = { dps: 6 + (this.world.profile?.skills.thorn_bind || 0) * 2, until: this.time + 4000, element: 'physical' };
                     m.burnAccum = 0;
                     m.burnFloatTimer = 0;
                 }
+                hitIds.add(m.id);
                 hits++;
+            }
+            // 狂战斧被动：每次挥击命中至少 1 个目标后，以玩家为顶点朝普攻方向 110° 扇形分裂一次；
+            // 本次已被普攻命中的目标不再重复吃分裂。
+            if (hits > 0 && this.activeBranchForSkill({ id: 'whirlwind' }).id === 'battle_axe_split') {
+                this.splitDamageAround(run, parts[0]?.amount || 0, this.world.profile?.skills.whirlwind || 0, angle, hitIds);
+            }
+            // 双刃剑：按挥击结算，每次普攻挥击只扣一次 4% 最大生命（多目标不叠加、不致死）。
+            if (doubleEdge && hits > 0) {
+                const selfLoss = Math.max(1, Math.round(stats.maxLife * TUNING.passive.doubleEdgeSelfLossRatio));
+                p.hp = Math.max(1, p.hp - selfLoss);
+            }
+            // 伤害转化：每次普攻命中至少 1 个目标消耗 4% 最大法力（多目标只扣一次）；蓝尽自动关闭。
+            if (damageConvert && hits > 0) {
+                const cost = Math.max(1, Math.round((run.stats.maxMana || 30) * TUNING.passive.damageConvertManaPerHitRatio));
+                if (p.mana < cost) {
+                    p.mana = 0;
+                    p.buffs = p.buffs.filter((b) => b.id !== 'damage_convert');
+                    this.refreshStats(run);
+                    this.toast('伤害转化因法力不足自动关闭', 'info');
+                } else {
+                    p.mana -= cost;
+                }
             }
             // 祝福之剑：每次命中扣蓝；蓝量耗尽自动关闭。
             if (blessed && hits > 0) {
@@ -5299,6 +5391,20 @@ export class WorldSystem {
             }
             p.lastToggleCast = { skillId: skill.id, time: this.time };
         }
+        // 关闭开关不耗蓝、不做蓝量检查：直接走关闭分支，修复低蓝时关不掉的体验。
+        const toggleBuffId = {
+            holy_shield: 'blessed_blade', frenzy: 'double_edge',
+            battle_cry: 'damage_convert', thorn_bind: 'werewolf_form',
+        }[skill.id];
+        if (isToggle && toggleBuffId && p.buffs.some((b) => b.id === toggleBuffId)) {
+            const closeRank = effectiveSkillRank(profile, run.stats, skill.id);
+            if (skill.id === 'holy_shield') this.toggleBlessedBlade(run, skill, closeRank);
+            else if (skill.id === 'frenzy') this.toggleDoubleEdge(run, skill, closeRank);
+            else if (skill.id === 'battle_cry') this.toggleDamageConvert(run, skill, closeRank);
+            else if (skill.id === 'thorn_bind') this.toggleWerewolf(run, skill, closeRank);
+            this.notify();
+            return { ok: true, skill: skill.id, branch: branch.id, closed: true };
+        }
         const ready = p.skillCd[skill.id] || 0;
         if (!isToggle && this.time < ready) return { ok: false, reason: 'cooldown', skill: skill.id };
         if (skill.mana > 0 && p.mana < skill.mana) {
@@ -5344,7 +5450,7 @@ export class WorldSystem {
             if (Math.random() * 100 >= chance) continue;
             p.skillCd[skill.id] = this.time;
             this.effect('nova', p.x, p.y, '#b68cff', 0.55, 110);
-            this.addFloating(p.x, p.y - 34, '回响', '#b68cff', 0.8);
+            this.addFloating(p.x, p.y - 34, '回响', '#b68cff', 0.8, false, { category: 'status' });
             markBlessingProc(run.blessings, proc, this.time);
             break;
         }
@@ -6171,22 +6277,36 @@ export class WorldSystem {
             mods: [{ stat: 'damagePercent', value: 18 + rank * 2 }],
             color: '#ff6b4a',
         });
-        this.toast('双刃剑已开启：攻击按最大生命附加物理伤害，每次攻击自损生命', 'good');
+        this.toast('双刃剑已开启：提高伤害，每次普攻挥击附加伤害并自损最大生命 4%（每次挥击只扣一次，不致死）', 'good');
     }
 
-    /** 狂战斧被动分裂：近战命中主目标后，对周围敌人分裂物理伤害（无目标上限，可被护甲减免）。 */
-    splitDamageAround(run, source, target, baseAmount, rank) {
-        const radius = TUNING.passive.axeSplitRadius + rank * TUNING.passive.axeSplitRadiusPerRank;
-        const mult = TUNING.passive.axeSplitDamageMult;
+    /** 狂战斧被动分裂：以玩家为顶点、朝普攻方向的扇形分裂物理伤害（无目标上限，可被护甲减免）。 */
+    splitDamageAround(run, baseAmount, rank, dirAngle, hitIds = null) {
+        const p = run.player;
+        const cfg = TUNING.passive;
+        const cls = getClass(this.world.profile.classId);
+        const basicRange = Number(cls?.basic?.range) || 70;
+        const radius = basicRange + cfg.axeSplitRadius + rank * cfg.axeSplitRadiusPerRank;
+        const arcDeg = Math.max(1, Number(cfg.axeSplitArcDeg) || 110);
+        const halfArc = (arcDeg * Math.PI / 180) / 2;
+        const center = Number.isFinite(dirAngle) ? dirAngle : Math.atan2(p.facing?.y || 0, p.facing?.x || 1);
+        const exclude = hitIds || new Set();
+        const mult = cfg.axeSplitDamageMult;
         for (const m of run.monsters) {
-            if (m.dead || m.id === target.id) continue;
-            if (dist(target, m) > radius + m.radius) continue;
+            if (m.dead || exclude.has(m.id)) continue;
+            const dx = m.x - p.x;
+            const dy = m.y - p.y;
+            const d = Math.hypot(dx, dy);
+            if (d > radius + (m.radius || 0)) continue;
+            if (d > 0.001) {
+                const off = angleDiff(Math.atan2(dy, dx), center);
+                const edge = Math.asin(Math.min(1, (m.radius || 0) / d));
+                if (off > halfArc + edge) continue;
+            }
             this.damageMonster(run, m, [{ amount: Math.max(1, Math.round(baseAmount * mult)), element: 'physical' }], { source: 'battle_axe_split' });
         }
-        // 狂战斧横扫表现：单道斧风朝攻击方向向前飞过，尺寸随推进放大，末端展开到分裂范围。
-        const p = run.player;
-        const sweepAngle = Math.atan2(target.y - p.y, target.x - p.x);
-        this.effect('axe_sweep', target.x, target.y, '#ffffff', 0.36, radius, sweepAngle, { length: radius, arc: 1.2 });
+        // 狂战斧扇形表现：以玩家为起点、沿普攻方向展开。
+        this.effect('axe_sweep', p.x, p.y, '#ffffff', 0.36, radius, center, { length: radius, arc: arcDeg * Math.PI / 180 });
     }
 
     /** 伤害转化：持续 Buff，防御归零，普攻按目标抗性转最优伤害类型，最终伤害翻倍。 */
@@ -6204,7 +6324,7 @@ export class WorldSystem {
             mods: [],
             color: '#ffb08a',
         });
-        this.toast('伤害转化已开启：防御归零，攻击按目标抗性转为最优元素，最终伤害翻倍', 'good');
+        this.toast('伤害转化已开启：防御归零，最终伤害提升；每次普攻命中消耗最大法力 4%，蓝尽自动关闭', 'good');
     }
 
     /* 德鲁伊分支：巨熊召唤与持久化装备 / 野性狂暴 / 狼人变形 / 自然精灵。 */
@@ -6578,7 +6698,7 @@ export class WorldSystem {
         const quiet = opts.quiet === true;
         const noStatus = opts.noStatus === true;
         if (m.dodge && Math.random() < m.dodge) {
-            this.addFloating(m.x, m.y - 20, '闪避', '#b8b8c8', 0.6);
+            this.addFloating(m.x, m.y - 20, '闪避', '#b8b8c8', 0.6, false, { category: 'status' });
             return 0;
         }
         const stats = run.stats;
@@ -6594,9 +6714,10 @@ export class WorldSystem {
         const blessedBlade = hasBuff('blessed_blade');
         const damageConvert = hasBuff('damage_convert');
         let crit = Math.random() * 100 < clamp(stats.critChance, 0, 90);
-        // 武器掌握：暴击后 15% 二次判定，通过则本次全额税前吸血且暴伤再翻倍。
+        // 武器掌握：暴击后按配置概率二次判定，通过则本次全额税前吸血且暴伤再翻倍。
+        // 注意用 *100 与百分比比较，切勿写成 Math.random() < 10（恒真，导致每次暴击都会心爆）。
         let masterySecondRoll = false;
-        if (crit && weaponMastery && Math.random() < 15) {
+        if (crit && weaponMastery && Math.random() * 100 < TUNING.passive.weaponMasterySecondChance) {
             masterySecondRoll = true;
         }
         const critMult = crit ? (1 + stats.critDamage / 100) * (masterySecondRoll ? 2 : 1) : 1;
@@ -6634,7 +6755,7 @@ export class WorldSystem {
             }
             color = {
                 physical: '#e9e2d2', fire: '#ff7a3c', cold: '#7cc8ff', light: '#ffe36e',
-                poison: '#7fe06e', magic: '#b68cff', holy: '#ffe9a8',
+                poison: '#5c8f3e', magic: '#b68cff', holy: '#ffe9a8',
             }[element] || '#e9e2d2';
             if (element === 'physical') {
                 const armor = Math.max(0, (m.defense || 0) * (1 - armorPen / 100));
@@ -6669,10 +6790,10 @@ export class WorldSystem {
         m.aggroed = true;
         run.damageDealt += total;
         if (!quiet) {
-            this.addFloating(m.x, m.y - m.radius - 12, `${total}`, color, crit ? 1.05 : 0.82, crit);
+            this.addFloating(m.x, m.y - m.radius - 12, `${total}`, color, crit ? 1.05 : 0.82, crit, { category: crit ? 'critDamage' : 'normalDamage' });
             this.effect('hit', m.x, m.y - 4, color, 0.22, crit ? 20 : 12);
             if (masterySecondRoll) {
-                this.addFloating(m.x, m.y - m.radius - 32, `会心爆:${total}`, '#ff6a3c', 1.2, true, { style: 'crit_mastery' });
+                this.addFloating(m.x, m.y - m.radius - 32, `会心爆:${total}`, '#ff6a3c', 1.2, true, { style: 'crit_mastery', category: 'critMastery' });
             }
             if (crit) this.world.view.shake = Math.min(7, this.world.view.shake + 2.5);
         }
@@ -6708,7 +6829,11 @@ export class WorldSystem {
             if (elemHit.light > 0) {
                 const k = statusResistFactor('light');
                 const dur = TUNING.status.light.disableDuration * ctrlFactor * k;
-                m.disableUntil = Math.max(m.disableUntil, this.time + dur);
+                // 缴械内置冷却：同一目标 1.5 秒内再次被闪电命中，不刷新、不叠加禁普攻时长。
+                if (this.time >= (m.disableLockUntil || 0)) {
+                    m.disableUntil = Math.max(m.disableUntil, this.time + dur);
+                    m.disableLockUntil = this.time + TUNING.status.light.disableLock;
+                }
                 this.sfx?.playFx?.('lightning');
             }
         }
@@ -6718,7 +6843,10 @@ export class WorldSystem {
         if (masterySecondRoll) lifesteal = Math.max(lifesteal, 100);
         if (lifesteal > 0 && total > 0) {
             const heal = Math.max(1, Math.round(total * lifesteal / 100));
-            p.hp = Math.min(stats.maxLife, p.hp + heal);
+            const before = p.hp;
+            p.hp = Math.min(stats.maxLife, before + heal);
+            // 伤害吸血飘字：只计实际回复量，同批合并，超过阈值才显示。
+            this.queueHealFloat(run, p.hp - before);
         }
         if (blessingHas(run.blessings, 'elementStatus') && !m.burn) {
             m.burn = { dps: Math.max(1, total * 0.08), until: this.time + 3000, element: 'fire' };
@@ -6733,7 +6861,7 @@ export class WorldSystem {
                 this.effect('nova', m.x, m.y, m.accent, 0.35, 40);
             } else {
                 m.shieldUp = true;
-                this.addFloating(m.x, m.y - 26, '镜壳', '#b68cff', 0.6, true);
+                this.addFloating(m.x, m.y - 26, '镜壳', '#b68cff', 0.6, true, { category: 'status' });
             }
         }
         if (!quiet) this.sfx?.play(crit ? 'crit' : 'hit');
@@ -6743,7 +6871,7 @@ export class WorldSystem {
             const maxHp = Math.max(1, m.maxHp || m.hp);
             if (execute > 0 && m.hp <= maxHp * execute / 100) {
                 m.hp = 0;
-                this.addFloating(m.x, m.y - m.radius - 26, '处决', '#ffcf5c', 0.9, true);
+                this.addFloating(m.x, m.y - m.radius - 26, '处决', '#ffcf5c', 0.9, true, { category: 'status' });
             }
         }
         if (m.hp <= 0) {
@@ -6789,12 +6917,12 @@ export class WorldSystem {
         const ctx = { depth: run.depth, hpRatio: p.hp / Math.max(1, stats.maxLife) };
         const dodge = clamp(blessingQuery(run.blessings, 'defense.dodgeChance', ctx), 0, 40);
         if (dodge > 0 && Math.random() * 100 < dodge) {
-            this.addFloating(p.x, p.y - 26, '闪避', '#7fd8d0', 0.6);
+            this.addFloating(p.x, p.y - 26, '闪避', '#7fd8d0', 0.6, false, { category: 'status' });
             this.effect('block', p.x, p.y, '#7fd8d0', 0.2, 20);
             return 0;
         }
         if (Math.random() * 100 < stats.blockChance) {
-            this.addFloating(p.x, p.y - 26, '格挡', '#f2d45c', 0.6);
+            this.addFloating(p.x, p.y - 26, '格挡', '#f2d45c', 0.6, false, { category: 'status' });
             this.effect('block', p.x, p.y, '#f2d45c', 0.2, 20);
             this.sfx?.play('block');
             return 0;
@@ -6817,7 +6945,7 @@ export class WorldSystem {
             const absorbed = Math.min(dmg, shield);
             this.absorbShield(p, absorbed);
             dmg -= absorbed;
-            if (absorbed > 0) this.addFloating(p.x, p.y - 42, `护盾 -${absorbed}`, '#f2d45c', 0.6);
+            if (absorbed > 0) this.addFloating(p.x, p.y - 42, `护盾 -${absorbed}`, '#f2d45c', 0.6, false, { category: 'shield' });
         }
         // 不灭余烬：每局一次，1 HP、2 秒无敌并击退周围敌人。
         if (dmg > 0 && p.hp - dmg <= 0 && blessingHas(run.blessings, 'deathPrevent')
@@ -6826,7 +6954,7 @@ export class WorldSystem {
             p.hp = 1;
             p.invuln = 2000;
             this.effect('nova', p.x, p.y, '#ffcf5c', 1.2, 180);
-            this.addFloating(p.x, p.y - 34, '不灭余烬', '#ffcf5c', 1.1, true);
+            this.addFloating(p.x, p.y - 34, '不灭余烬', '#ffcf5c', 1.1, true, { category: 'status' });
             this.world.view.shake = 10;
             for (const m of run.monsters) {
                 if (m.dead) continue;
@@ -6849,7 +6977,7 @@ export class WorldSystem {
             p.hp = 1;
             p.invuln = Math.max(p.invuln, 500);
             this.effect('grayblood', p.x, p.y, '#b03a3a', 1.0, 40);
-            this.addFloating(p.x, p.y - 34, '血战不屈', '#ff6b5a', 1.1, true);
+            this.addFloating(p.x, p.y - 34, '血战不屈', '#ff6b5a', 1.1, true, { category: 'status' });
             this.sfx?.playFx?.('grayblood');
             run.damageTaken += Math.max(0, dmg);
             run.lastDamageSource = sourceName || '';
@@ -6864,7 +6992,7 @@ export class WorldSystem {
         if (dmg > 0) {
             this.world.view.damageFlash = Math.min(1, this.world.view.damageFlash + 0.28);
             this.world.view.shake = Math.min(9, this.world.view.shake + 3);
-            this.addFloating(p.x, p.y - 30, `-${dmg}`, '#ff5a4b', 0.7);
+            this.addFloating(p.x, p.y - 30, `-${dmg}`, '#ff5a4b', 0.7, false, { category: 'normalDamage' });
             this.effect('blood', p.x, p.y, '#8a1a1a', 0.35, 18);
             this.sfx?.play('hurt');
             this.wearEquippedArmor();
@@ -6877,7 +7005,7 @@ export class WorldSystem {
                 if (added > 0) {
                     p.blessingShieldUntil = this.time + 12000;
                     this.effect('barrier', p.x, p.y, '#8a9bb8', 0.8, 60);
-                    this.addFloating(p.x, p.y - 44, `护盾 +${added}`, '#8a9bb8', 0.7);
+                    this.addFloating(p.x, p.y - 44, `护盾 +${added}`, '#8a9bb8', 0.7, false, { category: 'shield' });
                 }
                 markBlessingProc(run.blessings, proc, this.time);
             } else if (proc.effect === 'thorns' && dmg > 0) {
@@ -6915,14 +7043,14 @@ export class WorldSystem {
         if (this.world.profile?.classId === 'berserker' && (m.isChampion || m.isBoss)) {
             run.bloodbathHpPct += TUNING.passive.berserkerKillHpPerKill;
             this.refreshStats(run, true);
-            this.addFloating(run.player.x, run.player.y - 44, `生命上限 +${TUNING.passive.berserkerKillHpPerKill}%`, '#ff6b5a', 0.7);
+            this.addFloating(run.player.x, run.player.y - 44, `生命上限 +${TUNING.passive.berserkerKillHpPerKill}%`, '#ff6b5a', 0.7, false, { category: 'healResource' });
             this.sfx?.playFx?.('boss_growth');
         }
         // 击杀回蓝：装备词条按点恢复法力，Boss/小怪统一结算。
         const manaOnKill = Math.round(run.stats.manaOnKill || 0);
         if (manaOnKill > 0 && !run.player.dead) {
             run.player.mana = Math.min(run.stats.maxMana, run.player.mana + manaOnKill);
-            this.addFloating(run.player.x, run.player.y - 40, `+${manaOnKill} 法力`, '#5b9bff', 0.6);
+            this.addFloating(run.player.x, run.player.y - 40, `+${manaOnKill} 法力`, '#5b9bff', 0.6, false, { category: 'healResource' });
         }
         this.effect(m.isBoss ? 'bossDeath' : 'death', m.x, m.y, m.accent || '#d6a04a', 0.7, m.radius * 2);
         if (m.onDeath) this.eliteDeathEffect(run, m);
@@ -6945,7 +7073,7 @@ export class WorldSystem {
                 if (run.player.deathSave?.active) { markBlessingProc(run.blessings, proc, this.time); continue; }
                 const heal = Math.max(1, Math.round(run.stats.maxLife * (Number(proc.value) || 0) / 100));
                 run.player.hp = Math.min(run.stats.maxLife, run.player.hp + heal);
-                this.addFloating(run.player.x, run.player.y - 28, `+${heal}`, '#66e07a', 0.6);
+                this.addFloating(run.player.x, run.player.y - 28, `+${heal}`, '#66e07a', 0.6, false, { category: 'healResource' });
                 markBlessingProc(run.blessings, proc, this.time);
             } else if (proc.effect === 'nova') {
                 const chance = proc.chance ? clamp(Number(proc.value) || 0, 0, 100) : 100;
@@ -7040,10 +7168,22 @@ export class WorldSystem {
         run.player.mana = run.stats.maxMana;
         this.world.view.levelUpFlash = 1;
         this.effect('levelup', run.player.x, run.player.y, '#f2d45c', 1.2, 90);
-        this.toast(`等级提升！等级 ${this.world.profile.level}，获得 ${count} 点技能点。`, 'good', true);
+        const profile = this.world.profile;
+        const startLevel = subAttrStartLevel();
+        const before = Math.max(1, profile.level - count);
+        const skillGained = (Math.min(profile.level, startLevel) - Math.min(before, startLevel)) * TUNING.progression.skillPointsPerLevel;
+        const attrGained = Math.max(0, totalSubAttrPoints(profile.level) - totalSubAttrPoints(before));
+        const gains = [];
+        if (skillGained > 0) gains.push(`${skillGained} 点技能点`);
+        if (attrGained > 0) gains.push(`${attrGained} 点副属性点`);
+        this.toast(`等级提升！等级 ${profile.level}，${gains.length ? `获得 ${gains.join('、')}` : '属性已成长'}。`, 'good', true);
         this.sfx?.play('levelup');
         this.queueSave();
-        this.emitTest('game:levelUp', { level: this.world.profile.level, skillPoints: this.world.profile.skillPoints });
+        this.emitTest('game:levelUp', {
+            level: profile.level,
+            skillPoints: profile.skillPoints,
+            subAttrPoints: availableSubAttrPoints(profile),
+        });
         this.emitTest('game:levelup', { level: this.world.profile.level });
         // 一次升级链只发一条事实，任务系统不订阅两个大小写不同的 UI 事件。
         this.emitQuestFact('player.leveled', {
@@ -7109,8 +7249,8 @@ export class WorldSystem {
                     m.burnFloatTimer += tickMs;
                     if (floatInterval <= 0 || m.burnFloatTimer >= floatInterval) {
                         if (m.burnAccum > 0) {
-                            const dotColor = { physical: '#e9e2d2', fire: '#ff7a3c', poison: '#7fe06e' }[m.burn.element] || '#ff7a3c';
-                            this.addFloating(m.x, m.y - m.radius - 12, `${m.burnAccum}`, dotColor, 0.6, false, { quiet: false });
+                            const dotColor = { physical: '#e9e2d2', fire: '#ff7a3c', poison: '#5c8f3e' }[m.burn.element] || '#ff7a3c';
+                            this.addFloating(m.x, m.y - m.radius - 12, `${m.burnAccum}`, dotColor, 0.6, false, { quiet: false, category: 'dotDamage' });
                         }
                         m.burnAccum = 0;
                         m.burnFloatTimer = 0;
@@ -7118,8 +7258,8 @@ export class WorldSystem {
                 }
             } else if (m.burn) {
                 if (m.burnAccum > 0) {
-                    const dotColor = { physical: '#e9e2d2', fire: '#ff7a3c', poison: '#7fe06e' }[m.burn.element] || '#ff7a3c';
-                    this.addFloating(m.x, m.y - m.radius - 12, `${m.burnAccum}`, dotColor, 0.6, false, { quiet: false });
+                    const dotColor = { physical: '#e9e2d2', fire: '#ff7a3c', poison: '#5c8f3e' }[m.burn.element] || '#ff7a3c';
+                    this.addFloating(m.x, m.y - m.radius - 12, `${m.burnAccum}`, dotColor, 0.6, false, { quiet: false, category: 'dotDamage' });
                 }
                 m.burn = null;
                 m.burnAccum = 0;
@@ -7392,7 +7532,7 @@ export class WorldSystem {
         if (hpRatio < 0.25) {
             m.doomed = true;
             m.countdown = 1200;
-            this.addFloating(m.x, m.y - 26, '殉燃', '#ffb06a', 0.8, true);
+            this.addFloating(m.x, m.y - 26, '殉燃', '#ffb06a', 0.8, true, { category: 'status' });
         }
     }
 
@@ -7430,7 +7570,7 @@ export class WorldSystem {
         if (m.flayerCd <= 0 && d >= 105 && d <= 240) {
             m.flayerCd = 6500;
             m.hookWindup = 380;
-            this.addFloating(m.x, m.y - 26, '钩锁', '#c9a27a', 0.7, true);
+            this.addFloating(m.x, m.y - 26, '钩锁', '#c9a27a', 0.7, true, { category: 'status' });
         }
     }
 
@@ -7490,7 +7630,7 @@ export class WorldSystem {
         if (m.key === 'ethelin') {
             if (hpRatio < 0.6 && m.phase < 2) {
                 m.phase = 2;
-                this.addFloating(m.x, m.y - m.radius - 16, '涨潮', '#7cc8ff', 1.1, true);
+                this.addFloating(m.x, m.y - m.radius - 16, '涨潮', '#7cc8ff', 1.1, true, { category: 'status' });
                 this.effect('nova', m.x, m.y, m.accent, 1.0, 120);
                 // 二阶段：技能冷却 −30%（水牢半径 / 击退倍率在 zone 与普攻处按 phase 取值）。
                 m.abilities.forEach((a) => { a.cooldown *= 0.7; });
@@ -7503,7 +7643,7 @@ export class WorldSystem {
             if (hpRatio < 0.4 && !m.condemnUsed) {
                 m.condemnUsed = true;
                 m.condemnWindup = 1000;
-                this.addFloating(m.x, m.y - m.radius - 16, '逆誓', '#b68cff', 1.1, true);
+                this.addFloating(m.x, m.y - m.radius - 16, '逆誓', '#b68cff', 1.1, true, { category: 'status' });
             }
             if (m.condemnWindup) {
                 m.condemnWindup -= dt;
@@ -7973,7 +8113,9 @@ export class WorldSystem {
                         // 狼攻回血：按狼本次命中伤害比例返还主人；灰血期除外。
                         if (wolfHit > 0 && !p.deathSave?.active) {
                             const heal = Math.max(1, Math.round(wolfHit * TUNING.passive.druidWolfHealRatio));
-                            p.hp = Math.min(run.stats.maxLife, p.hp + heal);
+                            const before = p.hp;
+                            p.hp = Math.min(run.stats.maxLife, before + heal);
+                            this.queueHealFloat(run, p.hp - before);
                         }
                     });
                     if (state === 'unreachable') {
@@ -8309,11 +8451,45 @@ export class WorldSystem {
             if (f.ttl > 0) fl.push(f);
         }
         run.floating = fl;
+        if (run.healFloat && this.time - run.healFloat.born >= HEAL_FLOAT_MERGE_MS) {
+            this.flushHealFloat(run);
+        }
+    }
+
+    /**
+     * 伤害回血飘字入队：只累计实际回复的生命（已按生命上限截断），
+     * HEAL_FLOAT_MERGE_MS 窗口内同一批多次回血合并为一条；冲刷时实际回血超过
+     * HEAL_FLOAT_MIN_POINTS 才显示，避免小额高频吸血刷屏。
+     */
+    queueHealFloat(run, healed, now = this.time) {
+        if (!run || !(healed > 0)) return;
+        const pending = run.healFloat;
+        if (pending && now - pending.born < HEAL_FLOAT_MERGE_MS) {
+            pending.amount += healed;
+            return;
+        }
+        if (pending) this.flushHealFloat(run);
+        run.healFloat = { amount: healed, born: now };
+    }
+
+    /** 冲刷待显示的伤害回血飘字；返回本次显示的整数回复量（0 表示未显示）。 */
+    flushHealFloat(run) {
+        const pending = run?.healFloat;
+        if (!pending) return 0;
+        run.healFloat = null;
+        const amount = Math.round(pending.amount || 0);
+        if (amount <= HEAL_FLOAT_MIN_POINTS) return 0;
+        const p = run.player;
+        if (!p) return 0;
+        this.addFloating(p.x, p.y - 26, `+${amount}`, '#66e07a', 0.7, false, { category: 'healResource' });
+        return amount;
     }
 
     addFloating(x, y, text, color, ttl = 0.7, crit = false, opts = {}) {
         const run = this.world.run;
         if (!run) return;
+        // 玩家在「设置」里按类别关闭的飘字直接跳过；未标注类别一律显示，安全降级。
+        if (!isFloatingEnabled(this.world.profile, opts.category)) return;
         // 纯数字跳字：同一锚点短时已有 5 条以上时，忽略个位数小伤害跳字，避免群怪 DoT 刷屏。
         const numeric = /^[+-]?\d+%?$/.test(String(text).trim());
         if (numeric && !crit && opts.quiet !== false) {
@@ -8372,7 +8548,7 @@ export class WorldSystem {
         const stats = run.stats;
         if (p.hp > 0 && p.hp < stats.maxLife && !p.deathSave?.active) p.hp = Math.min(stats.maxLife, p.hp + stats.lifeRegen * dtSec);
         // 体力按最大生命值折算：跑动消耗，停下后按生命比例回复；0 后不再进入跑动。
-        const staminaMax = Math.max(1, stats.maxLife * TUNING.player.sprintStaminaMaxLifeRatio);
+        const staminaMax = sprintStaminaMax(stats);
         if (p.sprinting && (p.stamina || 0) > 0) {
             p.stamina = Math.max(0, p.stamina - stats.maxLife * TUNING.player.sprintDrainLifeRatioPerSec * dtSec);
             if (p.stamina <= 0) {
@@ -8401,7 +8577,7 @@ export class WorldSystem {
             if (ratio >= TUNING.passive.berserkerReviveRatio) {
                 p.deathSave.active = false;
                 p.deathSave.fadeUntil = this.time + 1200;
-                this.addFloating(p.x, p.y - 30, '血战稳住', '#66e07a', 0.9, true);
+                this.addFloating(p.x, p.y - 30, '血战稳住', '#66e07a', 0.9, true, { category: 'status' });
             } else if (this.time > p.deathSave.until) {
                 p.hp = 0;
                 this.playerDeath(run);
@@ -8534,7 +8710,7 @@ export class WorldSystem {
         const gold = Math.max(1, Math.round(goldBase));
         this.world.profile.gold += gold;
         run.goldEarned += gold;
-        this.addFloating(m.x, m.y - 10, `+${gold} 金币`, '#f2d45c', 0.8);
+        this.addFloating(m.x, m.y - 10, `+${gold} 金币`, '#f2d45c', 0.8, false, { category: 'gold' });
         this.queueSave();
 
         let itemCount = 0;
@@ -8618,7 +8794,7 @@ export class WorldSystem {
         if (rng.chance(potionChance)) {
             const kind = rng.chance(cfg.potionHpChance) ? 'hp' : 'mp';
             this.addPotion(kind, 1);
-            this.addFloating(m.x + 10, m.y - 24, kind === 'hp' ? '+治疗药水' : '+法力药水', kind === 'hp' ? '#ff6b6b' : '#6b9bff', 0.8);
+            this.addFloating(m.x + 10, m.y - 24, kind === 'hp' ? '+治疗药水' : '+法力药水', kind === 'hp' ? '#ff6b6b' : '#6b9bff', 0.8, false, { category: 'healResource' });
         }
         // SID09 保底：被标记的真实怪物死亡时额外掉一枚任务符文，仍须玩家拾取。
         if (m.questGuaranteedRune && !m.questRuneDropped) {
@@ -8635,7 +8811,7 @@ export class WorldSystem {
         if (!profile || !gold) return 0;
         profile.gold += gold;
         if (run) run.goldEarned = (run.goldEarned || 0) + gold;
-        this.addFloating(x ?? run?.player?.x ?? 0, (y ?? run?.player?.y ?? 0) - 18, `+${gold} 金币`, '#f2d45c', 0.9);
+        this.addFloating(x ?? run?.player?.x ?? 0, (y ?? run?.player?.y ?? 0) - 18, `+${gold} 金币`, '#f2d45c', 0.9, false, { category: 'gold' });
         this.sfx?.play('coin');
         this.queueSave();
         return gold;
@@ -9270,12 +9446,12 @@ export class WorldSystem {
         if (key === 'hp') {
             const heal = Math.max(1, Math.round(run.stats.maxLife * TUNING.economy.hpPotionRatio * potionPower));
             p.hp = Math.min(run.stats.maxLife, p.hp + heal);
-            this.addFloating(p.x, p.y - 26, `+${heal}`, '#66e07a', 0.7);
+            this.addFloating(p.x, p.y - 26, `+${heal}`, '#66e07a', 0.7, false, { category: 'healResource' });
             this.sfx?.play('potion');
         } else {
             const mana = Math.max(1, Math.round(run.stats.maxMana * TUNING.economy.mpPotionRatio * potionPower));
             p.mana = Math.min(run.stats.maxMana, p.mana + mana);
-            this.addFloating(p.x, p.y - 26, `+${mana}`, '#6b9bff', 0.7);
+            this.addFloating(p.x, p.y - 26, `+${mana}`, '#6b9bff', 0.7, false, { category: 'healResource' });
             this.sfx?.play('potion');
         }
         this.queueSave();
@@ -9326,6 +9502,7 @@ export class WorldSystem {
     /**
      * 回程卷轴：保存当前远征检查点（层/祝福/生命与法力比例保留），
      * 结束挂起的本次 run 并返回营地；下次从检查点续接。Boss 房同样可用。
+     * 卷轴为 0 张时不直接失败：弹确认框花紧急价格购买一张并立即使用；金币不足则不可用。
      */
     useTownScroll() {
         const w = this.world;
@@ -9337,12 +9514,48 @@ export class WorldSystem {
             return { ok: false, reason: 'not_running' };
         }
         if ((profile.townScrolls || 0) <= 0) {
-            this.toast('没有回程卷轴', 'warn');
-            return { ok: false, reason: 'empty' };
+            const cost = TUNING.economy.townPortalEmergencyCost;
+            if (profile.gold < cost) {
+                this.toast(`金币不足，紧急购买回程卷轴需要 ${cost} 金币`, 'warn');
+                return { ok: false, reason: 'poor' };
+            }
+            this.events.emit('ui:confirm', {
+                title: '购买并使用回程卷轴？',
+                message: `当前没有回程卷轴，消耗 ${cost} 金币购买一张并立即使用，保留当前远征进度返回灰烬营地（当前金币 ${profile.gold}）。`,
+                confirmLabel: '购买并使用',
+                onConfirm: () => this.confirmEmergencyTownScroll(),
+            });
+            return { ok: false, reason: 'needs_confirm' };
         }
+        return this.executeTownScroll();
+    }
+
+    /** 确认战斗内紧急购买：扣紧急价格（卷轴即用即消，不进背包）后传送回营地。 */
+    confirmEmergencyTownScroll() {
+        const w = this.world;
+        const run = w.run;
+        const profile = w.profile;
+        if (!profile) return { ok: false, reason: 'no_profile' };
+        if (!run || w.screen !== 'playing' || run.player.dead) {
+            this.toast('当前无法使用回程卷轴', 'warn');
+            return { ok: false, reason: 'not_running' };
+        }
+        const cost = TUNING.economy.townPortalEmergencyCost;
+        if (profile.gold < cost) {
+            this.toast('金币不足', 'warn');
+            return { ok: false, reason: 'poor' };
+        }
+        profile.gold -= cost;
+        return this.executeTownScroll();
+    }
+
+    executeTownScroll() {
+        const w = this.world;
+        const run = w.run;
+        const profile = w.profile;
         const saved = this.saveCurrentRunCheckpoint('portal');
         if (!saved.ok) this.toast('当前远征无法保存检查点，回程后本层将重新生成。', 'warn');
-        profile.townScrolls--;
+        if ((profile.townScrolls || 0) > 0) profile.townScrolls--;
         this.effect('portal', run.player.x, run.player.y, '#b68cff', 0.4, 30);
         this.sfx?.playFx?.('town_portal');
         // 收尾本次挂起 run；进度已由检查点落盘，续接走 resumeRunCheckpoint。
@@ -9768,6 +9981,106 @@ export class WorldSystem {
         this.emitTest('game.skillupgraded', { skillId, rank: result.rank, skillPoints: profile.skillPoints });
     }
 
+    /** 40 级后副属性加点：校验、写档案、地牢内立即刷新属性、存档并刷新面板。 */
+    allocateSubAttr(key) {
+        const profile = this.world.profile;
+        if (!profile) return { ok: false, reason: 'no_profile' };
+        const def = SUB_ATTRIBUTE_BY_ID[key];
+        const result = spendSubAttrPoint(profile, key);
+        if (!result.ok) {
+            this.toast(result.reason || '无法分配副属性点', 'warn');
+            this.refreshUI();
+            return result;
+        }
+        if (this.world.area === 'dungeon' && this.world.run) this.refreshStats(this.world.run, true);
+        const effect = def ? `+${def.perPoint}%` : '';
+        this.toast(`副属性点已分配：${def?.name || key} ${effect}`, 'good');
+        this.sfx?.play('levelup');
+        this.queueSave();
+        this.refreshUI();
+        this.emitTest('game.subattrallocated', {
+            key, points: result.value, available: result.available,
+        });
+        return result;
+    }
+
+    /** 读取当前余烬目录中的副属性洗点价格；目录没有该 code 视为渠道未开放。 */
+    subAttrRespecOffer() {
+        const paid = this.world.ui.paid;
+        const product = (paid.catalog || [])
+            .find((item) => item.kind === 'exchange' && item.code === SUB_ATTR_RESPEC_CODE);
+        if (!product) return { open: false, cost: 0, product: null };
+        const rawCost = (product.costs || [])
+            .filter((item) => item.kind === 'currency' && item.key === 'ember')
+            .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+        const cost = rawCost > 0 ? rawCost : SUB_ATTR_RESPEC_FALLBACK_COST;
+        return { open: true, cost, product };
+    }
+
+    /**
+     * 副属性洗点（只收余烬币）：校验 → 目录扣费成功 → 清空并全额返还 → 存档。
+     * 扣费失败绝不先清空已分配点数；paid.busy 防重复点击。
+     */
+    async respecSubAttr() {
+        const profile = this.world.profile;
+        const paid = this.world.ui.paid;
+        if (!profile) return { ok: false, reason: 'no_profile' };
+        if (paid.busy || paid.starting) return { ok: false, reason: 'busy' };
+        const allocated = allocatedSubAttrPoints(profile);
+        if (allocated <= 0) {
+            this.toast('没有已分配的副属性点', 'warn');
+            this.refreshUI();
+            return { ok: false, reason: 'nothing_to_respec' };
+        }
+        if (!paid.ready) {
+            this.toast(paid.error || '内购服务尚未就绪，请稍后重试', 'warn');
+            this.refreshUI();
+            return { ok: false, reason: 'not_ready' };
+        }
+        const offer = this.subAttrRespecOffer();
+        if (!offer.open) {
+            this.toast('当前渠道暂未开放余烬洗点', 'warn');
+            this.refreshUI();
+            return { ok: false, reason: 'not_available' };
+        }
+        const balance = walletAmount(paid.wallet, 'currency', 'ember');
+        if (balance < offer.cost) {
+            this.toast(`余烬币不足，需要 ${offer.cost}`, 'warn');
+            this.refreshUI();
+            return { ok: false, reason: 'insufficient' };
+        }
+        paid.busy = true;
+        this.refreshUI();
+        const result = await exchangeProduct(SUB_ATTR_RESPEC_CODE);
+        paid.busy = false;
+        if (!result.ok) {
+            this.toast(result.error || '洗点扣费失败，未返还点数', 'warn');
+            this.refreshUI();
+            return { ok: false, reason: 'exchange_failed', error: result.error || '' };
+        }
+        // 扣费已成功：先同步余额，再清空已分配点数并全额返还。
+        paid.wallet = result.wallet || paid.wallet;
+        this.applyPaidWallet(paid.wallet);
+        let refunded = 0;
+        try {
+            refunded = respecSubAttributes(profile).refunded;
+        } catch (error) {
+            // 纯内存操作理论不会失败；若异常，保留付费结果并明确告警，禁止二次扣费重试。
+            console.error('[GM] respecSubAttributes failed after payment', error);
+            this.toast('扣费成功但洗点返还异常，请刷新后确认点数并联系客服', 'warn', true);
+            this.queueSave();
+            this.refreshUI();
+            return { ok: false, reason: 'local_reset_failed', cost: offer.cost };
+        }
+        if (this.world.area === 'dungeon' && this.world.run) this.refreshStats(this.world.run, true);
+        this.queueSave();
+        this.toast(`洗点完成：返还 ${refunded} 点副属性点`, 'good', true);
+        this.sfx?.play('levelup');
+        this.refreshUI();
+        this.emitTest('game.subattrrespec', { ok: true, refunded, cost: offer.cost });
+        return { ok: true, refunded, cost: offer.cost };
+    }
+
     /**
      * 营地装配技能分支。门禁：只有营地/菜单层可写；地牢/远征战斗内只读，不可切换。
      * 进入地牢时分支已快照到 run.skillBranches，此处回写档案不影响进行中的战斗。
@@ -9822,6 +10135,37 @@ export class WorldSystem {
             return;
         }
         this.toast('已取回背包', 'good');
+        this.queueSave();
+        this.refreshUI();
+    }
+
+    /** 背包装备存入账号级公共库（全角色共享；固定容量，不吃扩容）。 */
+    stashSharedItem(itemId) {
+        if (this.tutorial.protect(itemId)) { this.toast('教学材料先留在背包中，完成后即可存入公共库。', 'warn'); return; }
+        const profile = this.world.profile;
+        if (!profile) return;
+        const result = moveToSharedStash(profile, this.sharedStash, itemId);
+        if (!result.ok) {
+            this.toast(result.reason, 'warn');
+            return;
+        }
+        this.world.ui.cube = this.world.ui.cube.filter((id) => id !== itemId);
+        this.toast('已存入公共库', 'good');
+        this.updateCubeRecipe();
+        this.queueSave();
+        this.refreshUI();
+    }
+
+    /** 公共库物品取回到当前角色背包（装备限制仍按 canEquip 在穿戴时校验）。 */
+    takeSharedItem(itemId) {
+        const profile = this.world.profile;
+        if (!profile) return;
+        const result = takeFromSharedStash(profile, this.sharedStash, itemId);
+        if (!result.ok) {
+            this.toast(result.reason, 'warn');
+            return;
+        }
+        this.toast('已从公共库取回背包', 'good');
         this.queueSave();
         this.refreshUI();
     }

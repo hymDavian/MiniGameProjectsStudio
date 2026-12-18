@@ -439,13 +439,13 @@ function drawFloors(ctx, map, theme, minTx, maxTx, minTy, maxTy) {
                     ctx.stroke();
                 }
                 if (theme.key === 'ember' && n > 0.9) {
-                    ctx.fillStyle = rgba('#ff5a2a', 0.16);
+                    ctx.fillStyle = rgba(theme.particle || '#ffb45c', 0.16);
                     ctx.beginPath();
                     ctx.arc(x + 32, y + 32, 13, 0, Math.PI * 2);
                     ctx.fill();
                 }
                 if (theme.key === 'abyss' && n < 0.06) {
-                    ctx.fillStyle = rgba('#b68cff', 0.14);
+                    ctx.fillStyle = rgba(theme.particle || '#9ad0ff', 0.14);
                     ctx.beginPath();
                     ctx.arc(x + 24, y + 40, 22, 0, Math.PI * 2);
                     ctx.fill();
@@ -745,7 +745,7 @@ function drawPlayer(ctx, run, world) {
     ctx.fill();
     // 圣火：一圈会呼吸扩散的火焰，而不是单色描边圆。
     // 元素光环分支下由特效层光圈独立表现，隐藏常驻旧圣火圈，避免多叠一圈火。
-    const elementalAuraBranch = world.profile?.skillBranches?.aura === 'elemental_aura';
+    const elementalAuraBranch = (world.profile?.skills?.aura || 0) > 0 && world.profile?.skillBranches?.aura === 'elemental_aura';
     if (run.stats.aura && !elementalAuraBranch) {
         const aur = run.stats.aura;
         const auraSkill = cls.skills.find((s) => s.id === 'aura');
@@ -2161,16 +2161,16 @@ function drawFloating(ctx, run) {
         ctx.save();
         ctx.globalAlpha = clamp(f.ttl / 400, 0, 1);
         const mastery = f.style === 'crit_mastery';
-        ctx.font = `${mastery ? 'bold 28px' : f.crit ? 'bold 22px' : 'bold 15px'} "Noto Serif SC", Georgia, serif`;
+        ctx.font = `${mastery ? 'bold 20px' : f.crit ? 'bold 22px' : 'bold 15px'} "Noto Serif SC", Georgia, serif`;
         ctx.textAlign = 'center';
         if (mastery) {
             const tw = ctx.measureText(f.text).width;
-            ctx.shadowColor = 'rgba(255,205,80,0.95)';
-            ctx.shadowBlur = 14;
-            ctx.fillStyle = 'rgba(210,150,30,0.92)';
-            ctx.fillRect(fx - tw / 2 - 10, fy - 21, tw + 20, 27);
+            ctx.shadowColor = 'rgba(255,205,80,0.9)';
+            ctx.shadowBlur = 10;
+            ctx.fillStyle = 'rgba(210,150,30,0.88)';
+            ctx.fillRect(fx - tw / 2 - 7, fy - 16, tw + 14, 21);
             ctx.shadowBlur = 0;
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 2;
             ctx.strokeStyle = 'rgba(80,20,0,0.85)';
             ctx.strokeText(f.text, fx, fy);
             ctx.fillStyle = f.color;

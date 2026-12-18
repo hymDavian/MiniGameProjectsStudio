@@ -45,6 +45,8 @@ export function getBranchDef(skill, branchId) {
  * 优先 run 快照（战斗内锁定），其次 profile 档案（营地装配），缺省 original。
  */
 export function resolveBranchId(profile, run, skillId) {
+    // 未学习（基础等级 0）的技能不装配任何分支：未投点时 B 路线被动与特效必须保持关闭。
+    if (!((Number(profile?.skills?.[skillId]) || 0) > 0)) return DEFAULT_BRANCH_ID;
     const fromRun = run && run.skillBranches ? run.skillBranches[skillId] : undefined;
     if (fromRun) return fromRun;
     const fromProfile = profile && profile.skillBranches ? profile.skillBranches[skillId] : undefined;

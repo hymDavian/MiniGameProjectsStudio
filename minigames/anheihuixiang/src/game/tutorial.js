@@ -168,7 +168,7 @@ export class TutorialGuide {
         if (!p || !r?.stats) return;
         // 让红药有真实用途：只把当前生命压到 60%，仍由玩家亲自使用药水。
         p.hp = Math.max(1, Math.round((r.stats.maxLife || 1) * 0.6));
-        this.w.addFloating(p.x, p.y - 28, '试炼余波', '#ff8a6a', 0.7);
+        this.w.addFloating(p.x, p.y - 28, '试炼余波', '#ff8a6a', 0.7, false, { category: 'status' });
         this.w.effect?.('spark', p.x, p.y, '#ff8a6a', 0.5, 20);
     }
     drankPotion(kind) {

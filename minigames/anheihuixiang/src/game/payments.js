@@ -55,6 +55,11 @@ const LOCAL_EXCHANGES = Object.freeze([
         costs: [{ kind: 'currency', key: 'ember', amount: 20 }],
         rewards: [],
     },
+    {
+        kind: 'exchange', code: 'subattr_respec', name: '副属性洗点', version: 1,
+        costs: [{ kind: 'currency', key: 'ember', amount: 50 }],
+        rewards: [],
+    },
 ]);
 
 /**

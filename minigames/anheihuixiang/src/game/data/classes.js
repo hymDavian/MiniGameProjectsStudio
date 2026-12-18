@@ -214,7 +214,7 @@ export const CLASSES = [
             }), [
                 {
                     id: 'double_edge', name: '双刃剑', icon: '狂', type: 'buff', element: 'physical',
-                    desc: '开关技能：每次攻击自损生命（不致死），并附加按最大生命比例的额外物理伤害；开启后普攻刀光变为红色。',
+                    desc: '开关技能：开启后提高伤害；每次普攻挥击附加按最大生命比例的额外物理伤害，并自损 4% 最大生命（每次挥击只扣一次、不致死）；普攻刀光变为红色。',
                 },
             ]),
             withBranches(skill({
@@ -225,7 +225,7 @@ export const CLASSES = [
             }), [
                 {
                     id: 'battle_axe_split', name: '狂战斧', icon: '旋', type: 'passive', element: 'physical',
-                    desc: '被动：近战命中主目标后，对周围范围内敌人分裂物理伤害（无目标上限），副目标爆发白色刀痕，分裂伤害可被护甲减免。',
+                    desc: '被动：近战普攻命中目标后，朝前方扇形范围内的其他敌人分裂物理伤害（无目标上限），副目标爆发白色刀痕，分裂伤害可被护甲减免。',
                 },
             ]),
             withBranches(skill({
@@ -236,7 +236,7 @@ export const CLASSES = [
             }), [
                 {
                     id: 'damage_convert', name: '伤害转化', icon: '吼', type: 'shout', element: 'physical',
-                    desc: '开关 Buff：期间防御归零，普攻按目标抗性转为减伤最低的元素，最终伤害翻倍。',
+                    desc: '开关 Buff：期间防御归零，普攻按目标抗性转为减伤最低的元素，最终伤害翻倍；每次普攻命中消耗 4% 最大法力，蓝尽自动关闭。',
                 },
             ]),
             withBranches(skill({
@@ -250,7 +250,7 @@ export const CLASSES = [
             }), [
                 {
                     id: 'weapon_mastery', name: '武器掌握', icon: '血', type: 'passive', element: 'physical',
-                    desc: '被动：提升武器攻击收益；暴击后 15% 二次判定，通过则全额税前吸血、暴伤再翻倍，并跳出「会心爆」大字。',
+                    desc: '被动：提升武器攻击收益；暴击后 10% 二次判定，通过则全额税前吸血、暴伤再翻倍，并跳出「会心爆」大字。',
                 },
             ]),
         ],
@@ -334,6 +334,8 @@ export function getClass(classId) {
 }
 
 export function totalSkillPointsForLevel(level) {
-    // 1 级自带首个技能 1 级，之后每级按配置发放技能点。
-    return 1 + Math.max(0, level - 1) * TUNING.progression.skillPointsPerLevel;
+    // 1 级自带首个技能 1 级，之后每级按配置发放技能点；40 级后封顶（改为副属性点）。
+    const cap = Math.max(1, Math.round(Number(TUNING.progression.subAttrStartLevel) || 40));
+    const effective = Math.min(Math.max(1, Math.round(Number(level) || 1)), cap);
+    return 1 + Math.max(0, effective - 1) * TUNING.progression.skillPointsPerLevel;
 }

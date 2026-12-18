@@ -1791,6 +1791,38 @@
         "max": 600,
         "step": 10
       }
+    },
+    "subAttrStartLevel": {
+      "title": "副属性起始等级",
+      "type": "number",
+      "value": 40,
+      "ui": {
+        "min": 1,
+        "max": 99,
+        "step": 1
+      },
+      "description": "该等级及以前按技能点发放，之后每级改为发放副属性点。"
+    },
+    "subAttrPointsPerLevel": {
+      "title": "每级副属性点",
+      "type": "number",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 5,
+        "step": 1
+      }
+    },
+    "sharedStashBase": {
+      "title": "公共库固定格数",
+      "type": "number",
+      "value": 60,
+      "ui": {
+        "min": 0,
+        "max": 600,
+        "step": 10
+      },
+      "description": "全角色共享，固定格数，不享受仓库扩容权益。"
     }
   },
   "economy": {
@@ -2035,13 +2067,13 @@
     "moveSpeed": {
       "title": "基础移动速度",
       "type": "number",
-	"value": 240,
-	"ui": {
-		"min": 60,
-		"max": 400,
-		"step": 1
-	}
-},
+      "value": 240,
+      "ui": {
+        "min": 60,
+        "max": 400,
+        "step": 1
+      }
+    },
     "sprintStaminaMaxLifeRatio": {
       "title": "体力上限（最大生命比例）",
       "type": "float",
@@ -2075,13 +2107,13 @@
       },
       "description": "停止跑动后每秒回复最大生命的该比例。0.06 表示每秒回复 6%。"
     }
-},
-"camp": {
-"categoryName": "营地数值",
-"categoryPriority": 67,
-"moveSpeed": {
-	"title": "营地移动速度",
-	"type": "number",
+  },
+  "camp": {
+    "categoryName": "营地数值",
+    "categoryPriority": 67,
+    "moveSpeed": {
+      "title": "营地移动速度",
+      "type": "number",
       "value": 216,
       "ui": {
         "min": 60,
@@ -2795,6 +2827,307 @@
             "step": 0.5
           }
         }
+      }
+    }
+  },
+  "passive": {
+    "categoryName": "职业分支数值",
+    "categoryPriority": 62,
+    "doubleEdgeSelfLossRatio": {
+      "title": "双刃剑每次挥击自损",
+      "type": "float",
+      "value": 0.04,
+      "ui": {
+        "min": 0.02,
+        "max": 0.08,
+        "step": 0.005
+      },
+      "description": "每次普攻挥击只扣一次；不致死，最低保留 1 点生命。"
+    },
+    "doubleEdgeLifeRatio": {
+      "title": "双刃剑附加伤害",
+      "type": "float",
+      "value": 0.025,
+      "ui": {
+        "min": 0.005,
+        "max": 0.06,
+        "step": 0.005
+      }
+    },
+    "axeSplitRadius": {
+      "title": "狂战斧分裂附加半径",
+      "type": "number",
+      "value": 90,
+      "ui": {
+        "min": 40,
+        "max": 160,
+        "step": 1
+      },
+      "description": "扇形半径 = 普攻距离 + 附加半径 + 每级成长。"
+    },
+    "axeSplitRadiusPerRank": {
+      "title": "狂战斧每级成长",
+      "type": "number",
+      "value": 5,
+      "ui": {
+        "min": 0,
+        "max": 12,
+        "step": 1
+      }
+    },
+    "axeSplitArcDeg": {
+      "title": "狂战斧分裂扇角（度）",
+      "type": "number",
+      "value": 110,
+      "ui": {
+        "min": 60,
+        "max": 160,
+        "step": 1
+      }
+    },
+    "axeSplitDamageMult": {
+      "title": "狂战斧分裂倍率",
+      "type": "float",
+      "value": 0.55,
+      "ui": {
+        "min": 0.3,
+        "max": 0.8,
+        "step": 0.05
+      }
+    },
+    "damageConvertMult": {
+      "title": "伤害转化最终倍率",
+      "type": "float",
+      "value": 1.9,
+      "ui": {
+        "min": 1.5,
+        "max": 2.2,
+        "step": 0.1
+      }
+    },
+    "damageConvertManaPerHitRatio": {
+      "title": "伤害转化每次命中耗蓝",
+      "type": "float",
+      "value": 0.04,
+      "ui": {
+        "min": 0.01,
+        "max": 0.15,
+        "step": 0.01
+      },
+      "description": "按最大法力比例，最低 1；每次普攻命中至少一个目标扣一次。"
+    }
+  },
+  "subAttr": {
+    "categoryName": "副属性加点",
+    "categoryPriority": 64,
+    "vitalityPerPoint": {
+      "title": "体魄每点效果",
+      "type": "float",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "最大生命百分比/点"
+    },
+    "vitalityMaxPoints": {
+      "title": "体魄上限点数",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "spiritPerPoint": {
+      "title": "灵泉每点效果",
+      "type": "float",
+      "value": 3,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "最大法力百分比/点"
+    },
+    "spiritMaxPoints": {
+      "title": "灵泉上限点数",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "iron_skinPerPoint": {
+      "title": "铁壁每点效果",
+      "type": "float",
+      "value": 2.5,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "防御百分比/点"
+    },
+    "iron_skinMaxPoints": {
+      "title": "铁壁上限点数",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "resiliencePerPoint": {
+      "title": "抗性每点效果",
+      "type": "float",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "全元素抗性百分比/点"
+    },
+    "resilienceMaxPoints": {
+      "title": "抗性上限点数",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "breathPerPoint": {
+      "title": "气息每点效果",
+      "type": "float",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "跑动体力上限（最大生命百分比）/点"
+    },
+    "breathMaxPoints": {
+      "title": "气息上限点数",
+      "type": "number",
+      "value": 5,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "brutalityPerPoint": {
+      "title": "重击每点效果",
+      "type": "float",
+      "value": 4,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "暴击伤害百分比/点"
+    },
+    "brutalityMaxPoints": {
+      "title": "重击上限点数",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "slayerPerPoint": {
+      "title": "猎首每点效果",
+      "type": "float",
+      "value": 2,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "对首领/精英伤害百分比/点"
+    },
+    "slayerMaxPoints": {
+      "title": "猎首上限点数",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "bloodthirstPerPoint": {
+      "title": "嗜血每点效果",
+      "type": "float",
+      "value": 0.5,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "吸血百分比/点"
+    },
+    "bloodthirstMaxPoints": {
+      "title": "嗜血上限点数",
+      "type": "number",
+      "value": 6,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "agilityPerPoint": {
+      "title": "轻身每点效果",
+      "type": "float",
+      "value": 0.6,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "移动速度百分比/点"
+    },
+    "agilityMaxPoints": {
+      "title": "轻身上限点数",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      }
+    },
+    "fortunePerPoint": {
+      "title": "寻宝每点效果",
+      "type": "float",
+      "value": 3,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "description": "魔法装备寻找百分比/点"
+    },
+    "fortuneMaxPoints": {
+      "title": "寻宝上限点数",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 0,
+        "max": 30,
+        "step": 1
       }
     }
   }

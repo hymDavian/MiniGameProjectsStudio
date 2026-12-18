@@ -30,6 +30,12 @@ import {
     passiveBadgeKey, preloadArt, qualityFrameKey, skillIconKey,
 } from './artAssets.js';
 import { describeSkillDetail, describeSkillText } from './skillDetail.js';
+import {
+    SUB_ATTR_RESPEC_CODE, SUB_ATTR_RESPEC_FALLBACK_COST, SUB_ATTRIBUTES, SUB_ATTRIBUTE_GROUPS,
+    allocatedSubAttrPoints, availableSubAttrPoints, subAttrEffectText, subAttrStartLevel, totalSubAttrPoints,
+} from './subAttributes.js';
+import { sharedStashCapacity } from './sharedStash.js';
+import { FLOATING_CATEGORIES } from './floatingCategories.js';
 import { installStyles } from './styles.js';
 import { TILE } from './dungeon.js';
 import { floorQuestSnapshot, findMainTarget } from './quests.js';
@@ -268,6 +274,7 @@ export class GameUI {
         this.local = {
             campTab: 'expedition',
             stashTab: 'general',
+            attrPopOpen: false,
             selectedItemId: null,
             selectedSlot: null,
             socketTargetId: null,
@@ -294,6 +301,8 @@ export class GameUI {
             safeInsets: { left: 0, right: 0, top: 0, bottom: 0 },
             questCardCollapsed: false,
             questCardTouched: false,
+            // 最近一次由 pointerup 直接分发 UI 动作的时间戳（全局，不随节点重建丢失）。
+            lastUiPointerActionAt: 0,
         };
         this.refs = {};
     }
@@ -346,6 +355,8 @@ export class GameUI {
         this.refs.panelLayer = el.querySelector('#de-panel-layer');
         this.refs.skillPop = el.querySelector('#de-skill-pop');
         this.refs.skillPopCard = el.querySelector('#de-skill-pop-card');
+        this.refs.attrPop = el.querySelector('#de-attr-pop');
+        this.refs.attrPopCard = el.querySelector('#de-attr-pop-card');
         this.refs.death = el.querySelector('#de-death');
         this.refs.blessing = el.querySelector('#de-blessing');
         this.refs.blessingCard = el.querySelector('#de-blessing-card');
@@ -379,10 +390,12 @@ export class GameUI {
         el.addEventListener('pointercancel', this.uiPointerCancel);
         el.addEventListener('change', (e) => this.onChange(e));
         this.refs.panelLayer.addEventListener('click', (e) => {
+            if (this.isGhostClick()) return;
             if (e.target === this.refs.panelLayer) this.events.emit('game:closePanel');
         });
         // 技能详情悬浮窗：点遮罩/关闭按钮关闭；点卡片内空白处透传给全局关闭。
         this.refs.skillPop.addEventListener('click', (e) => {
+            if (this.isGhostClick()) return;
             if (e.target.closest('[data-skill-pop-close]')) {
                 this.hideSkillPop();
                 return;
@@ -390,13 +403,29 @@ export class GameUI {
             if (e.target === this.refs.skillPopCard) this.hideSkillPop();
         });
         this.unsubs.push(this.events.on('ui:skillPopClose', () => this.hideSkillPop()));
+        // 副属性加点悬浮窗：点遮罩/关闭按钮/卡片空白处关闭；点 +、洗点按钮透传全局动作。
+        this.refs.attrPop.addEventListener('click', (e) => {
+            if (this.isGhostClick()) return;
+            if (e.target.closest('[data-attr-pop-close]')) {
+                this.hideAttrPop();
+                return;
+            }
+            if (e.target === this.refs.attrPopCard) this.hideAttrPop();
+        });
+        this.unsubs.push(this.events.on('ui:attrPopClose', () => this.hideAttrPop()));
         this.skillPopKeyHandler = (e) => {
-            if (e.key === 'Escape' && this.refs.skillPop?.style.display !== 'none') this.hideSkillPop();
+            if (e.key !== 'Escape') return;
+            if (this.refs.attrPop?.style.display !== 'none' && this.local.attrPopOpen) {
+                this.hideAttrPop();
+                return;
+            }
+            if (this.refs.skillPop?.style.display !== 'none') this.hideSkillPop();
         };
         window.addEventListener('keydown', this.skillPopKeyHandler);
         this.unsubs.push(() => window.removeEventListener('keydown', this.skillPopKeyHandler));
         if (this.refs.blessing) {
             this.refs.blessing.addEventListener('click', (e) => {
+                if (this.isGhostClick()) return;
                 if (e.target === this.refs.blessing) this.events.emit('game:blessingClose');
             });
         }
@@ -404,6 +433,8 @@ export class GameUI {
         this.unsubs.push(this.store.subscribe(() => this.onStore()));
         this.unsubs.push(this.state.subscribe(() => this.renderAll()));
         this.unsubs.push(this.events.on('ui:toast', (p) => this.showToast(p)));
+        // 世界侧（快捷键/触屏/按钮共用入口）需要弹确认框时，走与 toast 相同的事件桥。
+        this.unsubs.push(this.events.on('ui:confirm', (p) => this.showConfirm(p)));
         this.unsubs.push(this.events.on('audio:changed', () => this.renderAudioStatus()));
         this.unsubs.push(this.events.on('ui:openCamp', () => this.events.emit('game:openPanel', { panel: 'camp' })));
         // 营地站点打开服务页时指定初始分页；状态仍由 world 打开面板。
@@ -570,11 +601,11 @@ export class GameUI {
         <button class="de-hud-btn" data-action="openPanel" data-panel="quest" data-ui-id="hud.questBtn"><span>目标</span> O</button>
         <button class="de-hud-btn" data-action="openPanel" data-panel="camp" id="de-camp-btn" data-ui-id="hud.campBtn"><span>营地</span> B</button>
         <button class="de-hud-btn is-hidden" data-action="blessingPanel" id="de-blessing-btn" data-ui-id="hud.blessingBtn"><span>祝福</span> V</button>
-        <button class="de-hud-btn" data-action="openPanel" data-panel="help" data-ui-id="hud.helpBtn">?</button>
-        <button class="de-hud-btn" data-action="toggleSound" id="de-sound-btn" data-ui-id="hud.soundBtn">音效</button>
+        <button class="de-hud-btn" data-action="openPanel" data-panel="settings" data-ui-id="hud.settingsBtn"><span>设置</span> S</button>
       </div>
       <div class="de-hud__radar" id="de-hud-radar" data-ui-id="hud.radar">
         <canvas width="96" height="96" aria-label="Boss 雷达"></canvas>
+        <button class="de-radar-town" data-mobile-potion="town" id="de-mobile-town" data-ui-id="controls.townScroll" title="回程卷轴：保留进度返回营地">城<span class="de-mobile-small__count" id="de-mobile-town-count"></span></button>
       </div>
     </div>
     <div class="de-blessing-bar" id="de-blessing-bar" data-ui-id="hud.blessingBar"></div>
@@ -626,7 +657,6 @@ export class GameUI {
     <div class="de-mobile-potions">
       <button class="de-mobile-small" data-mobile-potion="hp" id="de-mobile-hp" data-ui-id="controls.hpPotion">红<span class="de-mobile-small__count" id="de-mobile-hp-count"></span></button>
       <button class="de-mobile-small" data-mobile-potion="mp" id="de-mobile-mp" data-ui-id="controls.mpPotion">蓝<span class="de-mobile-small__count" id="de-mobile-mp-count"></span></button>
-      <button class="de-mobile-small" data-mobile-potion="town" id="de-mobile-town" data-ui-id="controls.townScroll" title="回程卷轴：保留进度返回营地">城<span class="de-mobile-small__count" id="de-mobile-town-count"></span></button>
     </div>
     <button class="de-pickup-btn" id="de-pickup-btn" data-ui-id="controls.pickupBtn">拾取</button>
   </div>
@@ -646,6 +676,11 @@ export class GameUI {
 <div class="de-skill-pop" id="de-skill-pop" data-ui-id="skill.pop" style="display:none">
   <div class="de-skill-pop__scrim" data-skill-pop-close></div>
   <div class="de-skill-pop__card" id="de-skill-pop-card" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="de-attr-pop" id="de-attr-pop" data-ui-id="subattr.pop" style="display:none">
+  <div class="de-attr-pop__scrim" data-attr-pop-close></div>
+  <div class="de-attr-pop__card" id="de-attr-pop-card" role="dialog" aria-modal="true"></div>
 </div>
 
 <div class="de-blessing" id="de-blessing" data-ui-id="blessing.overlay">
@@ -728,6 +763,13 @@ export class GameUI {
             menuButton.setAttribute('aria-pressed', !muted && unlocked ? 'true' : 'false');
             menuButton.setAttribute('data-audio-status', muted ? 'muted' : !unlocked ? 'locked' : sound.musicRunning ? 'playing' : 'loading');
             menuButton.title = sound.supported === false ? '当前浏览器不支持音频播放，游戏仍可正常运行' : '统一控制背景音乐、技能音效和商店语音；首次点击解锁声音';
+        }
+        const settingsButton = this.el.querySelector('[data-ui-id="settings.soundBtn"]');
+        if (settingsButton) {
+            const label = sound.supported === false ? '不可用' : muted ? '已静音' : !unlocked ? '未开启' : '已开启';
+            settingsButton.textContent = label;
+            settingsButton.classList.toggle('is-on', !muted);
+            settingsButton.setAttribute('aria-pressed', !muted ? 'true' : 'false');
         }
         const hudButton = this.el.querySelector('[data-ui-id="hud.soundBtn"]');
         if (hudButton) {
@@ -1064,7 +1106,7 @@ export class GameUI {
             light: { name: '圣电光环', color: '#ffe36e' },
         };
         // 已装配元素分支但档案尚未释放过（auraId 仍是旧威能 id）时，按圣火兜底，不露出旧描述。
-        const elementalBranch = profile.skillBranches?.aura === 'elemental_aura';
+        const elementalBranch = (profile.skills?.aura || 0) > 0 && profile.skillBranches?.aura === 'elemental_aura';
         const elementalAura = elementalMap[profile.auraId] || (elementalBranch ? elementalMap.fire : null);
         if (elementalAura && profile.classId === 'paladin') {
             auraEl.classList.add('is-visible');
@@ -2002,6 +2044,12 @@ ${upgradeButton(s, i, 'hud')}
             this.local.paidService.craftBase, this.local.emberTab, paid.lastService?.at || 0,
             ads.ready ? 1 : 0, ads.busy ? 1 : 0, ads.count || 0, ads.limit || 0,
             ads.last?.status || '', ads.last?.message || '', JSON.stringify(p.echoHandbook || null), floor,
+            JSON.stringify(p.subAttributes || {}),
+            (this.worldSystem?.sharedStash || []).map((i) => i.id).join(','),
+            JSON.stringify(p.settings?.floating || {}),
+            p.settings?.autoCloudUpload !== false ? 1 : 0,
+            this.worldSystem?.cloud?.status || '', this.worldSystem?.cloud?.authed ? 1 : 0,
+            this.worldSystem?.cloud?.lastUploadAt || 0, this.worldSystem?.cloud?.message || '',
         ].join('|');
     }
 
@@ -2022,11 +2070,114 @@ ${upgradeButton(s, i, 'hud')}
         this.local.openSkillId = null;
     }
 
+    /* ---------------------- 40 级后副属性加点悬浮窗 ---------------------- */
+
+    sharedStashList() {
+        const stash = this.worldSystem?.sharedStash;
+        return Array.isArray(stash) ? stash : [];
+    }
+
+    /** 当前余烬目录里的副属性洗点报价：只读目录，不写死价格；目录无该 code 视为未开放。 */
+    subAttrRespecInfo(w) {
+        const paid = w.ui.paid || {};
+        const balance = walletAmount(paid.wallet, 'currency', 'ember');
+        const product = (paid.catalog || [])
+            .find((item) => item.kind === 'exchange' && item.code === SUB_ATTR_RESPEC_CODE);
+        if (!product) return { open: false, cost: 0, balance };
+        const rawCost = (product.costs || [])
+            .filter((item) => item.kind === 'currency' && item.key === 'ember')
+            .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+        const cost = rawCost > 0 ? rawCost : SUB_ATTR_RESPEC_FALLBACK_COST;
+        return { open: true, cost, balance };
+    }
+
+    showAttrPop() {
+        if (!this.refs.attrPop) return;
+        this.local.attrPopOpen = true;
+        this.renderAttrPop();
+    }
+
+    /** 原地重建副属性浮窗内容（保持打开与滚动位置），用于加点/洗点/支付状态变化后的刷新。 */
+    renderAttrPop() {
+        const pop = this.refs.attrPop;
+        const card = this.refs.attrPopCard;
+        if (!pop || !card) return;
+        const w = this.store.get();
+        if (!this.local.attrPopOpen || !w.profile) {
+            this.hideAttrPop();
+            return;
+        }
+        const scroll = card.scrollTop;
+        card.innerHTML = `<button class="de-attr-pop__close" data-attr-pop-close aria-label="关闭副属性加点">×</button>${this.attrPopHTML(w)}`;
+        pop.style.display = 'flex';
+        card.scrollTop = scroll;
+    }
+
+    hideAttrPop() {
+        this.local.attrPopOpen = false;
+        if (this.refs.attrPop) this.refs.attrPop.style.display = 'none';
+        if (this.refs.attrPopCard) this.refs.attrPopCard.innerHTML = '';
+    }
+
+    attrPopHTML(w) {
+        const p = w.profile;
+        const start = subAttrStartLevel();
+        const allocated = allocatedSubAttrPoints(p);
+        const available = availableSubAttrPoints(p);
+        const assigned = p.subAttributes || {};
+        const groups = SUB_ATTRIBUTE_GROUPS.map((group) => {
+            const rows = SUB_ATTRIBUTES.filter((def) => def.group === group).map((def) => {
+                const points = Math.max(0, Math.min(def.maxPoints, Math.round(Number(assigned[def.id]) || 0)));
+                const full = points >= def.maxPoints;
+                const canAdd = !full && available > 0;
+                const reason = full ? '已达上限' : (available > 0 ? '投入 1 点' : '没有剩余副属性点');
+                const current = points > 0 ? subAttrEffectText(def, points) : '尚未投入';
+                return `<div class="de-attr-row" data-ui-id="subattr.row.${def.id}">
+  <div class="de-attr-row__info">
+    <div class="de-attr-row__name">${esc(def.name)} <span class="de-attr-row__pts">${points}/${def.maxPoints}</span></div>
+    <div class="de-attr-row__effect">每点 ${esc(subAttrEffectText(def, 1))} · 当前 ${esc(current)}</div>
+  </div>
+  <button class="de-attr-row__plus" data-action="spendSubAttr" data-attr-key="${def.id}" data-ui-id="subattr.plus.${def.id}" ${canAdd ? '' : 'disabled'} title="${esc(reason)}">+</button>
+</div>`;
+            }).join('');
+            return `<div class="de-attr-pop__section-title">${esc(group)}</div>${rows}`;
+        }).join('');
+        const paid = w.ui.paid || {};
+        const respec = this.subAttrRespecInfo(w);
+        let respecNote = '';
+        if (allocated <= 0) respecNote = '没有已分配副属性点，无需洗点。';
+        else if (!paid.ready) respecNote = '内购服务尚未就绪，请稍后重试。';
+        else if (!respec.open) respecNote = '当前渠道暂未开放余烬洗点。';
+        else if (respec.balance < respec.cost) respecNote = `余烬币不足，需要 ${respec.cost}（持有 ${respec.balance}）。`;
+        else if (paid.busy) respecNote = '支付处理中，请稍候…';
+        const respecBlocked = allocated <= 0 || !paid.ready || !respec.open || respec.balance < respec.cost || paid.busy;
+        const priceLabel = respec.open ? respec.cost : SUB_ATTR_RESPEC_FALLBACK_COST;
+        const respecTitle = respecNote || `清空全部 ${allocated} 点已分配副属性并全额返还，消耗 ${respec.cost} 余烬币`;
+        const capTotal = SUB_ATTRIBUTES.reduce((sum, def) => sum + def.maxPoints, 0);
+        return `<div class="de-attr-pop__head">
+  <div class="de-attr-pop__title">副属性加点</div>
+  <div class="de-attr-pop__sub">Lv.${p.level} · 剩余副属性点 ${available} · ${start} 级后每级 +1（技能点不再溢出）</div>
+</div>
+<div class="de-attr-pop__list">${groups}</div>
+<div class="de-attr-respec">
+  <div class="de-attr-respec__info">
+    <div>洗点返还已分配的 ${allocated} 点</div>
+    <div class="de-attr-respec__wallet">持有 ${respec.balance} 余烬币</div>
+  </div>
+  <button class="de-btn de-btn--small de-attr-respec__btn" data-action="respecSubAttr" data-ui-id="subattr.respecBtn" ${respecBlocked ? 'disabled' : ''} title="${esc(respecTitle)}">洗点（${priceLabel} 余烬币）</button>
+</div>
+${respecNote ? `<div class="de-attr-respec__note">${esc(respecNote)}</div>` : ''}
+<div class="de-attr-pop__hint">点数由等级推导：${start} 级起每升 1 级获得 1 点副属性点，已分配合计上限 ${capTotal} 点；洗点只消耗余烬币，并全额返还。</div>`;
+    }
+
     renderPanel(force = false) {
-        // 面板重绘会重建技能行（缓存随之刷新）；关闭任何已打开的悬浮窗，避免展示过期数值。
-        if (this.local.openSkillId) this.hideSkillPop();
         const w = this.store.get();
         const panel = w.ui.openPanel;
+        const panelVisible = !!panel && !!w.profile && !this.state.is('menu') && !this.state.is('gameOver');
+        // 面板重绘会重建技能行（缓存随之刷新）；关闭任何已打开的悬浮窗，避免展示过期数值。
+        if (this.local.openSkillId) this.hideSkillPop();
+        // 副属性浮窗：角色面板内操作（加点/洗点）时保持打开并原地刷新；换面板或面板关闭时收起。
+        if (this.local.attrPopOpen && !(panelVisible && panel === 'character')) this.hideAttrPop();
         const layer = this.refs.panelLayer;
         const shopVisible = panel === 'camp' && w.profile && !this.state.is('menu') && !this.state.is('gameOver');
         const shop = shopVisible && ['merchant', 'ember'].indexOf(this.local.campTab) >= 0 ? this.local.campTab : '';
@@ -2050,6 +2201,7 @@ ${upgradeButton(s, i, 'hud')}
         else if (panel === 'codex') inner = this.codexHTML(w);
         else if (panel === 'collection') inner = this.collectionHTML(w);
         else if (panel === 'help') inner = this.helpHTML();
+        else if (panel === 'settings') inner = this.settingsHTML(w);
         else inner = this.helpHTML();
         const panelBg = artUrl('ui_panel_bg');
         const prevScroll = this.capturePanelScrollState(layer);
@@ -2067,6 +2219,7 @@ ${upgradeButton(s, i, 'hud')}
         if (prevScroll && nextPanel && nextPanel.dataset.uiId === prevScroll.uiId) {
             this.restorePanelScrollState(nextPanel, prevScroll);
         }
+        if (this.local.attrPopOpen) this.renderAttrPop();
     }
 
     capturePanelScrollState(layer) {
@@ -2265,6 +2418,7 @@ ${upgradeButton(s, i, 'hud')}
             actions.push(`<button class="de-btn de-btn--small" data-action="sell" data-item-id="${item.id}">出售 ${sellPrice(item)} 金币</button>`);
             if (w.ui.campAccess || w.screen === 'camp') {
                 actions.push(`<button class="de-btn de-btn--small" data-action="stash" data-item-id="${item.id}">存入仓库</button>`);
+                actions.push(`<button class="de-btn de-btn--small" data-action="stashShared" data-item-id="${item.id}" data-ui-id="inventory.stashShared">存入公共库</button>`);
                 actions.push(`<button class="de-btn de-btn--small" data-action="cubeAdd" data-item-id="${item.id}" data-ui-id="inventory.cubeAdd">放入方块</button>`);
             }
             if (w.run && w.area !== 'camp') actions.push(`<button class="de-btn de-btn--small de-btn--ghost" data-action="dropItem" data-item-id="${item.id}">丢下</button>`);
@@ -2446,7 +2600,7 @@ ${skillDetailHTML(detailRows) || '<div class="de-skill-pop__empty">该技能无�
             light: { id: 'light', name: '圣电光环', desc: '', color: '#ffe36e' },
         };
         const elementalPanel = elementalPanelMap[p.auraId]
-            || (p.skillBranches?.aura === 'elemental_aura' ? elementalPanelMap.fire : null);
+            || ((p.skills?.aura || 0) > 0 && p.skillBranches?.aura === 'elemental_aura' ? elementalPanelMap.fire : null);
         const aura = elementalPanel || currentAura(p, baseStats.skillBonus || 0);
         const stats = activeRun ? activeRun.stats : deriveStats(p, { auraId: aura?.id, buffs: [] });
         const sets = activeSetBonuses(p);
@@ -2480,6 +2634,18 @@ ${skillDetailHTML(detailRows) || '<div class="de-skill-pop__empty">该技能无�
             ['无尽回响', p.quest?.endless?.unlocked ? '已解锁' : '未解锁'],
         ];
         const setInfo = sets.active.length ? sets.active.map((a) => `<div class="de-set-row">${esc(a.set.name)}（${a.pieces} 件）：${a.mods.map((m) => formatStat(m.stat, m.value)).join(' · ')}</div>`).join('') : '<div class="de-panel__hint">尚未激活套装效果。</div>';
+        // 40 级后副属性：入口只在有副属性点池（或已过起始等级）时显示，避免 0 点空按钮。
+        const subStart = subAttrStartLevel();
+        const subTotal = totalSubAttrPoints(p.level);
+        const subAllocated = allocatedSubAttrPoints(p);
+        const subAvailable = availableSubAttrPoints(p);
+        const showSubAttr = p.level > subStart || subTotal > 0;
+        const subBadge = subAvailable > 0
+            ? `<span class="de-attr-badge de-attr-badge--ready" data-ui-id="character.subAttrBadge">剩余 ${subAvailable}</span>`
+            : `<span class="de-attr-badge" data-ui-id="character.subAttrBadge">已分配 ${subAllocated}/${subTotal}</span>`;
+        const subEntry = showSubAttr
+            ? `<button class="de-btn de-btn--small de-attr-entry" data-action="openSubAttr" data-ui-id="character.subAttrBtn" title="${subStart} 级后升级获得副属性点，点击分配">副属性加点${subBadge}</button>`
+            : '';
         // 战斗内只读分支；营地/菜单层可在两条路线间装配。
         const branchLocked = w.area === 'dungeon' && !!w.run;
         const popupCache = (this.local.skillPopups = {});
@@ -2512,7 +2678,7 @@ ${skillDetailHTML(detailRows) || '<div class="de-skill-pop__empty">该技能无�
   <button class="de-skill-row__plus" data-action="spendSkill" data-skill-id="${s.id}" data-ui-id="character.skillUpgrade.${index}" ${canAdd ? '' : 'disabled'} title="${canAdd ? '投入技能点' : (unlocked ? (baseRank >= s.maxRank ? '已满级' : '没有技能点') : '等级不足')}">+</button>
 </div>`;
         }).join('');
-        return `${this.panelHead('角色', `${cls.name} · Lv.${p.level} · 技能点 ${p.skillPoints}`, `<div class="de-panel__row"><button class="de-btn de-btn--small" data-action="openPanel" data-panel="collection" data-ui-id="character.collectionBtn">图鉴</button><button class="de-btn de-btn--small" data-action="openPanel" data-panel="inventory">背包</button></div>`, `<button class="de-btn de-btn--small de-panel__lead-btn" data-action="toMenu" data-ui-id="character.toMenuBtn">返回角色选择</button>`)}
+        return `${this.panelHead('角色', `${cls.name} · Lv.${p.level} · 技能点 ${p.skillPoints}`, `<div class="de-panel__row">${subEntry}<button class="de-btn de-btn--small" data-action="openPanel" data-panel="collection" data-ui-id="character.collectionBtn">图鉴</button><button class="de-btn de-btn--small" data-action="openPanel" data-panel="inventory">背包</button></div>`, `<button class="de-btn de-btn--small de-panel__lead-btn" data-action="toMenu" data-ui-id="character.toMenuBtn">返回角色选择</button>`)}
 <div class="de-character-banner"${portraitStyle(p.classId)}>
   <div class="de-character-banner__shade"></div>
   <div class="de-character-banner__text">
@@ -2524,7 +2690,7 @@ ${skillDetailHTML(detailRows) || '<div class="de-skill-pop__empty">该技能无�
 </div>
 <div class="de-panel__grid">
   <div>
-    <div class="de-panel__section"><div class="de-panel__section-title">属性</div><div class="de-stat-grid">${rows.map((r) => `<div class="de-stat-row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></div>
+    <div class="de-panel__section"><div class="de-panel__section-title">属性</div>${showSubAttr ? `<div class="de-panel__hint de-attr-summary" data-ui-id="character.subAttrSummary">副属性点：剩余 ${subAvailable} · 已分配 ${subAllocated}/${subTotal}</div>` : ''}<div class="de-stat-grid">${rows.map((r) => `<div class="de-stat-row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div></div>
     <div class="de-panel__section"><div class="de-panel__section-title">套装</div>${setInfo}</div>
     <div class="de-panel__section"><div class="de-panel__section-title">光环</div><div class="de-panel__hint">${aura ? `${esc(aura.name)}${aura.desc ? '：' + esc(aura.desc) : ''}` : (cls.id === 'paladin' ? '尚未学习光环，或当前没有可用光环。' : '该职业没有光环。')}</div></div>
     <div class="de-panel__section"><div class="de-panel__section-title">被动</div><div class="de-passive-row">${passiveBadgeHTML(p.classId)}<div class="de-passive-row__text">${esc(cls.passive)}</div></div></div>
@@ -3134,11 +3300,17 @@ ${boardCards}
     }
 
     campStashHTML(w) {
+        // 旧 session 的 stashTab 可能是空值/未知值，统一兜底到一般仓库。
+        const tab = this.local.stashTab === 'stack' ? 'stack' : (this.local.stashTab === 'shared' ? 'shared' : 'general');
+        this.local.stashTab = tab;
         const tabs = `<div class="de-tabs de-tabs--inner" data-ui-id="stash.tabs">
-  <button class="de-tab ${this.local.stashTab === 'general' ? 'is-active' : ''}" data-action="stashTab" data-tab="general" data-ui-id="stash.tab.general">一般仓库</button>
-  <button class="de-tab ${this.local.stashTab === 'stack' ? 'is-active' : ''}" data-action="stashTab" data-tab="stack" data-ui-id="stash.tab.stack">堆叠物</button>
+  <button class="de-tab ${tab === 'general' ? 'is-active' : ''}" data-action="stashTab" data-tab="general" data-ui-id="stash.tab.general">一般仓库</button>
+  <button class="de-tab ${tab === 'stack' ? 'is-active' : ''}" data-action="stashTab" data-tab="stack" data-ui-id="stash.tab.stack">堆叠物</button>
+  <button class="de-tab ${tab === 'shared' ? 'is-active' : ''}" data-action="stashTab" data-tab="shared" data-ui-id="stash.tab.shared">公共库</button>
 </div>`;
-        return tabs + (this.local.stashTab === 'stack' ? this.stackStashHTML(w) : this.generalStashHTML(w));
+        if (tab === 'stack') return tabs + this.stackStashHTML(w);
+        if (tab === 'shared') return tabs + this.sharedStashHTML(w);
+        return tabs + this.generalStashHTML(w);
     }
 
     stackStashHTML(w) {
@@ -3186,6 +3358,41 @@ ${boardCards}
   <div class="de-panel__hint">点击仓库物品取回背包。装备与极品词缀值得长期保留。${p.benefits?.stashExpanded ? ' 已通过余烬扩容 +30 格。' : ''}</div>
   <div class="de-inv-scroll de-inv-scroll--stash" data-ui-id="stash.scroll">
     <div class="de-stash-grid" data-ui-id="stash.grid" style="margin-top:2px">${cells.join('')}</div>
+  </div>
+  <div class="de-panel__row" style="margin-top:10px"><button class="de-btn de-btn--small" data-action="openPanel" data-panel="inventory">打开背包</button></div>
+</div>`;
+    }
+
+    /** 账号级公共库：全角色共享；固定容量、不可直接出售，点击取回到当前角色背包。 */
+    sharedStashHTML(w) {
+        const p = w.profile;
+        const stash = this.sharedStashList();
+        const capacity = sharedStashCapacity();
+        const cellCount = Math.max(capacity, stash.length);
+        const cells = [];
+        for (let i = 0; i < cellCount; i++) {
+            const item = stash[i];
+            if (!item) {
+                cells.push('<div class="de-inv-cell"></div>');
+                continue;
+            }
+            const color = itemRarityColor(item);
+            const check = canEquip(item, p.classId, p.level);
+            const flag = check.ok ? '' : '<span class="de-inv-cell__flag">限</span>';
+            const title = check.ok
+                ? `${item.name} · 点击取回到当前角色背包`
+                : `${item.name} · ${check.reason}（仍可取回背包，装备时校验）`;
+            cells.push(`<button class="de-inv-cell${check.ok ? '' : ' is-restricted'}" data-action="takeShared" data-item-id="${item.id}" data-ui-id="sharedStash.cell.${i}" title="${esc(title)}" style="--rarity:${color}">
+  <span class="de-inv-cell__dot" style="background:${color}"></span>
+  ${itemArtHTML(item, 'de-item-art--cell')}
+  ${item.stack > 1 ? `<span class="de-inv-cell__stack">${item.stack}</span>` : ''}${flag}
+</button>`);
+        }
+        return `<div class="de-panel__section" data-ui-id="sharedStash.section">
+  <div class="de-panel__section-title">公共库 ${stash.length}/${capacity} · 所有角色共享</div>
+  <div class="de-panel__hint">存入方式与仓库一致；点击物品取回到当前角色背包。职业与等级限制在装备时生效；公共库内不可直接出售。</div>
+  <div class="de-inv-scroll de-inv-scroll--stash" data-ui-id="sharedStash.scroll">
+    <div class="de-stash-grid" data-ui-id="sharedStash.grid" style="margin-top:2px">${cells.join('')}</div>
   </div>
   <div class="de-panel__row" style="margin-top:10px"><button class="de-btn de-btn--small" data-action="openPanel" data-panel="inventory">打开背包</button></div>
 </div>`;
@@ -3589,6 +3796,82 @@ ${boardCards}
 </div>`;
     }
 
+    settingsHTML(w) {
+        const sound = this.audio?.snapshot?.() || {};
+        const muted = this.audio ? !!sound.muted : w.profile?.settings?.sound === false;
+        const unlocked = !!sound.unlocked;
+        const soundLabel = sound.supported === false ? '不可用' : muted ? '已静音' : !unlocked ? '未开启' : '已开启';
+        const floating = w.profile?.settings?.floating || {};
+        const cloud = this.worldSystem?.cloud || {};
+        const autoUpload = w.profile?.settings?.autoCloudUpload !== false;
+        const cloudSupported = cloud.status !== 'unsupported';
+        const cloudBusy = cloud.status === 'logging' || cloud.status === 'loading' || !!cloud.pendingUpload;
+        const cloudLabel = !cloudSupported ? '当前平台不支持云存档'
+            : !cloud.authed ? '未登录 · 登录后进度可跨设备保存'
+            : `已登录${cloud.name ? `：${cloud.name}` : ''}`;
+        const lastUpload = cloud.lastUploadAt
+            ? new Date(cloud.lastUploadAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+            : '尚未上传';
+        const rows = FLOATING_CATEGORIES.map((c) => {
+            const on = floating[c.id] !== false;
+            return `<div class="de-setting-row" data-ui-id="settings.floating.${c.id}">
+  <div class="de-setting-row__text"><b>${esc(c.name)}</b><span>${esc(c.desc)}</span></div>
+  <button class="de-setting-toggle ${on ? 'is-on' : ''}" data-action="toggleFloating" data-category="${c.id}" aria-pressed="${on}" title="${on ? '点击关闭' : '点击开启'}">${on ? '开' : '关'}</button>
+</div>`;
+        }).join('');
+        return `${this.panelHead('设置', '声音、帮助、飘字与存档管理')}
+<div class="de-panel__grid">
+  <div>
+    <div class="de-panel__section">
+      <div class="de-panel__section-title">声音</div>
+      <div class="de-setting-row">
+        <div class="de-setting-row__text"><b>音乐与音效</b><span>背景音乐、技能音效与商店语音总开关</span></div>
+        <button class="de-setting-toggle ${muted ? '' : 'is-on'}" data-action="toggleSound" data-ui-id="settings.soundBtn" aria-pressed="${!muted}">${soundLabel}</button>
+      </div>
+    </div>
+    <div class="de-panel__section">
+      <div class="de-panel__section-title">帮助</div>
+      <div class="de-help">
+        <button type="button" class="de-btn de-btn--small de-btn--primary" data-action="openPanel" data-panel="help" data-ui-id="settings.helpBtn">查看操作与规则</button>
+      </div>
+    </div>
+    <div class="de-panel__section">
+      <div class="de-panel__section-title">战斗说明</div>
+      <div class="de-help">
+        自动普攻；移动与主动技能仍手动操作。横屏布局，竖屏时会提示旋转并自动暂停。键鼠 WASD 移动、鼠标瞄准、1/2/3/4 释放技能；手机横屏左摇杆移动、按住攻击球指定方向。
+      </div>
+    </div>
+    <div class="de-panel__section">
+      <div class="de-panel__section-title">存档管理 <span style="font-size:11px;color:#a9a294;font-weight:normal">（云端同步）</span></div>
+      <div class="de-setting-rows">
+        <div class="de-setting-row">
+          <div class="de-setting-row__text"><b>自动上传云端</b><span>${cloudSupported ? '本地存档成功后自动同步云端；关闭后仍可手动上传' : '当前平台不支持云存档'}</span></div>
+          <button class="de-setting-toggle ${autoUpload ? 'is-on' : ''}" data-action="toggleAutoCloudUpload" aria-pressed="${autoUpload}" ${cloudSupported ? '' : 'disabled'} title="${autoUpload ? '点击关闭' : '点击开启'}">${autoUpload ? '开' : '关'}</button>
+        </div>
+        <div class="de-setting-row">
+          <div class="de-setting-row__text"><b>云端状态</b><span>${esc(cloudLabel)} · 上次上传 ${esc(lastUpload)}</span></div>
+        </div>
+      </div>
+      <div class="de-panel__row" style="margin-top:10px;justify-content:flex-start;gap:8px;flex-wrap:wrap">
+        <button class="de-btn de-btn--small de-btn--primary" data-action="cloudUpload" ${cloudSupported && cloud.authed && !cloudBusy ? '' : 'disabled'} data-ui-id="settings.cloudUploadBtn">主动上传云端</button>
+        <button class="de-btn de-btn--small" data-action="cloudLogin" ${cloudSupported && !cloudBusy ? '' : 'disabled'} data-ui-id="settings.cloudLoginBtn">${cloud.authed ? '重新登录同步' : 'TapTap 登录同步'}</button>
+      </div>
+      <div class="de-cloud-status de-cloud-status--${esc(cloud.status || '')}" style="margin-top:8px">${esc(cloud.message || '')}</div>
+    </div>
+  </div>
+  <div>
+    <div class="de-panel__section">
+      <div class="de-panel__section-title">飘字设定 <span style="font-size:11px;color:#a9a294;font-weight:normal">（选择要显示的飘字类型）</span></div>
+      <div class="de-setting-rows">${rows}</div>
+      <div class="de-panel__row" style="margin-top:10px;justify-content:flex-start;gap:8px">
+        <button class="de-btn de-btn--small" data-action="setAllFloating" data-on="true" data-ui-id="settings.floatingAllOn">全部开启</button>
+        <button class="de-btn de-btn--small" data-action="setAllFloating" data-on="false" data-ui-id="settings.floatingAllOff">全部关闭</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+    }
+
     helpHTML() {
         return `${this.panelHead('操作与规则', '自动普攻；移动与主动技能仍手动，没有自动寻路')}
 <div class="de-panel__grid">
@@ -3602,7 +3885,8 @@ ${boardCards}
         <b>自动普攻</b>：近战自动朝向并攻击进入原普攻范围的最近无遮挡敌人；法师自动朝向并普攻当前屏幕内已照亮且无遮挡的最近敌人。手动指定方向优先，移动与主动技能仍由你手动操作。<br>
         <b>自动药水</b>：存活且生命低于 30% 时自动喝红药；合法技能缺蓝时尝试一瓶蓝药并按原方向释放。红蓝共享 0.9 秒冷却，一瓶不足不连喝、不延迟补放；死亡、暂停、加载和面板期间不执行。<br>
         <b>材料仓库</b>：仓库分一般仓库与堆叠物；符文、宝石直接计数，不占格位。镶嵌使用可用数量；熔炉放入只预留，合成成功才扣。<br>
-        <b>伤害飘字</b>：普通伤害显示 1.6 秒，暴击显示 1.8 秒；缓慢上浮，末尾淡出。
+        <b>伤害飘字</b>：普通伤害显示 1.6 秒，暴击显示 1.8 秒；缓慢上浮，末尾淡出。各类飘字可在「设置 → 飘字设定」中单独开启或关闭。<br>
+        <b>云端存档</b>：登录 TapTap 后进度可跨设备保存；自动上传默认开启，每次本地存档成功后同步云端。可在「设置 → 存档管理」关闭自动上传或随时手动上传。
       </div>
     </div>
     <div class="de-panel__section">
@@ -3707,10 +3991,20 @@ ${boardCards}
         const c = this.local.confirm;
         const el = this.refs.confirm;
         if (!c) {
-            el.style.display = 'none';
-            el.innerHTML = '';
+            // 按当前 DOM 实际状态判断隐藏，不能挂在签名上：关闭时签名已先置空，
+            // 否则旧卡片节点会残留，确认框关不掉（取消/确认后都不消失）。
+            if (el.childElementCount > 0 || el.style.display !== 'none') {
+                el.style.display = 'none';
+                el.innerHTML = '';
+            }
+            this.local.confirmSig = null;
             return;
         }
+        // 战斗内 renderAll 约每 90ms 跑一次：内容未变就保留已渲染的按钮节点，
+        // 否则 innerHTML 重建会在 pointerdown/up 之间销毁按钮，抬手 contains 判定失败，点不动且闪烁。
+        const sig = [c.title, c.message, c.confirmLabel, c.danger ? 1 : 0].join('|');
+        if (sig === this.local.confirmSig) return;
+        this.local.confirmSig = sig;
         el.style.display = 'flex';
         el.innerHTML = `<div class="de-confirm__card">
   <div class="de-confirm__title">${esc(c.title)}</div>
@@ -3752,6 +4046,7 @@ ${boardCards}
             danger: !!opts.danger,
             onConfirm: opts.onConfirm,
         };
+        this.local.confirmSig = null;
         this.renderConfirm();
     }
 
@@ -3760,6 +4055,8 @@ ${boardCards}
     /* ------------------------------------------------------------------ */
 
     onUiPointerDown(e) {
+        // 新的按下代表新的操作意图，清掉上一次按键抬手留下的幽灵点击拦截窗口。
+        this.local.lastUiPointerActionAt = 0;
         const btn = e.target instanceof Element ? e.target.closest('[data-action]') : null;
         if (!btn || !this.el || !this.el.contains(btn)) return;
         if (btn.disabled || btn.hidden) return;
@@ -3778,7 +4075,12 @@ ${boardCards}
         if (moved > 12) return;
         // 多点触控 / 指针捕获期间浏览器可能不合成 click，抬手直接分发动作；
         // 时间戳用于抑制随后冗余的合成 click，避免重复触发。
-        btn.dataset.lastTouchAt = String(Date.now());
+        const now = Date.now();
+        btn.dataset.lastTouchAt = String(now);
+        // 合成 click 的落点会按“当前 DOM”重新命中：面板关闭后同一坐标可能是下面的
+        // HUD 按钮（如设置 × 与顶部设置键重叠），原按钮已销毁导致逐按钮时间戳失效，
+        // 因此再记一份全局时间戳，onClick 统一拦截紧随其后的幽灵点击。
+        this.local.lastUiPointerActionAt = now;
         this.runAction(btn, e);
     }
 
@@ -3786,10 +4088,19 @@ ${boardCards}
         this.uiPress = null;
     }
 
+    /** 指针抬手已分发过 UI 动作；随后 450ms 内的合成 click 视为幽灵点击（不区分落点）。 */
+    isGhostClick() {
+        const last = this.local.lastUiPointerActionAt || 0;
+        return last > 0 && Date.now() - last < 450;
+    }
+
     onClick(e) {
         const target = e.target.closest('[data-action]');
         if (!target || !this.el.contains(target)) return;
-        // 指针抬起已直接分发动作；400ms 内冗余的合成 click 不再重复触发。
+        // 指针抬起已直接分发动作；紧随其后的合成 click 不再触发，哪怕落点已换成别的按钮
+        // （例如点设置面板的 × 关闭后，同一坐标露出下面的顶部设置按钮）。
+        if (this.isGhostClick()) return;
+        // 兜底：极老环境下若只有 click 路径，仍按原按钮自身时间戳去重。
         const lastTouch = Number(target.dataset.lastTouchAt || 0);
         if (lastTouch && Date.now() - lastTouch < 400) return;
         this.runAction(target, e);
@@ -3846,6 +4157,7 @@ ${boardCards}
             this.showToast({ text: '正在等待 TapTap 授权…', tone: 'info' });
             void this.worldSystem.loginCloud().then((result) => {
                 this.renderCloudStatus();
+                this.renderPanel(true);
                 if (!result.ok) this.showToast({ text: result.message || '登录未完成，本地进度不受影响', tone: 'warn' });
                 else this.showToast({ text: this.worldSystem.cloud.message || '登录成功', tone: 'good' });
             });
@@ -3856,6 +4168,7 @@ ${boardCards}
             this.showToast({ text: '正在上传云端存档…', tone: 'info' });
             void this.worldSystem.uploadCloudProfile('manual').then((result) => {
                 this.renderCloudStatus();
+                this.renderPanel(true); // 设置面板里也显示最新云端状态与上传时间
                 // 冷却中请求没有真正落到云端，不能提示"已更新"。
                 const uploaded = result.ok && result.reason === '';
                 const text = !result.ok
@@ -3911,12 +4224,14 @@ ${boardCards}
         if (action === 'confirmYes') {
             const c = this.local.confirm;
             this.local.confirm = null;
+            this.local.confirmSig = null;
             this.renderConfirm();
             if (c?.onConfirm) c.onConfirm();
             return;
         }
         if (action === 'confirmNo') {
             this.local.confirm = null;
+            this.local.confirmSig = null;
             this.renderConfirm();
             return;
         }
@@ -3992,6 +4307,9 @@ ${boardCards}
         }
         if (action === 'usePotion') { this.events.emit('game:usePotion', { kind: ds.kind }); return; }
         if (action === 'toggleSound') { this.events.emit('game:toggleSound'); return; }
+        if (action === 'toggleFloating') { this.events.emit('game:toggleFloating', { category: ds.category }); return; }
+        if (action === 'setAllFloating') { this.events.emit('game:setAllFloating', { on: ds.on === 'true' }); return; }
+        if (action === 'toggleAutoCloudUpload') { this.events.emit('game:toggleAutoCloudUpload'); return; }
         if (action === 'requestLandscape') { this.requestLandscape(); return; }
         if (action === 'revive') { this.events.emit('game:revive'); return; }
         if (action === 'reviveGold') { this.events.emit('game:reviveGold'); return; }
@@ -4042,7 +4360,9 @@ ${boardCards}
         if (action === 'echoEquip') { this.events.emit('game:echoEquip', { id: ds.id }); return; }
         if (action === 'repairAll') { this.events.emit('game:repairAll'); return; }
         if (action === 'stash') { this.events.emit('game:stash', { itemId: ds.itemId }); this.local.selectedItemId = null; return; }
+        if (action === 'stashShared') { this.events.emit('game:stashShared', { itemId: ds.itemId }); this.local.selectedItemId = null; return; }
         if (action === 'takeStash') { this.events.emit('game:takeStash', { itemId: ds.itemId }); return; }
+        if (action === 'takeShared') { this.events.emit('game:takeShared', { itemId: ds.itemId }); return; }
         if (action === 'cubeAdd') { this.events.emit('game:cubeAdd', { itemId: ds.itemId }); return; }
         if (action === 'cubeAddMaterial') { this.events.emit('game:cubeAddMaterial', { materialKey: ds.materialKey }); return; }
         if (action === 'openStack') {
@@ -4053,7 +4373,7 @@ ${boardCards}
             return;
         }
         if (action === 'stashTab') {
-            this.local.stashTab = ds.tab === 'stack' ? 'stack' : 'general';
+            this.local.stashTab = ds.tab === 'stack' ? 'stack' : (ds.tab === 'shared' ? 'shared' : 'general');
             this.renderPanel(true);
             return;
         }
@@ -4098,6 +4418,27 @@ ${boardCards}
         if (action === 'spendSkill') { this.events.emit('game:useSkillPoint', { skillId: ds.skillId }); return; }
         if (action === 'setSkillBranch') { this.events.emit('game:setSkillBranch', { skillId: ds.skillId, branchId: ds.branchId }); return; }
         if (action === 'skillDetail') { this.showSkillPop(ds.skillId); return; }
+        if (action === 'openSubAttr') { this.showAttrPop(); return; }
+        if (action === 'spendSubAttr') { this.events.emit('game:allocateSubAttr', { key: ds.attrKey }); return; }
+        if (action === 'respecSubAttr') {
+            if (!p) return;
+            const allocated = allocatedSubAttrPoints(p);
+            if (allocated <= 0) { this.showToast({ text: '没有已分配的副属性点', tone: 'warn' }); return; }
+            const paid = w.ui.paid || {};
+            if (!paid.ready) { this.showToast({ text: paid.error || '内购服务尚未就绪，请稍后重试', tone: 'warn' }); return; }
+            const info = this.subAttrRespecInfo(w);
+            if (!info.open) { this.showToast({ text: '当前渠道暂未开放余烬洗点', tone: 'warn' }); return; }
+            if (info.balance < info.cost) { this.showToast({ text: `余烬币不足，需要 ${info.cost}`, tone: 'warn' }); return; }
+            if (paid.busy) return;
+            // 付费操作必须二次确认；确认后由 world 统一走 exchangeProduct 扣费再清空返还。
+            this.showConfirm({
+                title: '洗点确认',
+                message: `将清空全部已分配副属性点（共 ${allocated} 点）并全额返还，消耗 ${info.cost} 余烬币。确认洗点？`,
+                confirmLabel: '确认洗点',
+                onConfirm: () => this.events.emit('game:respecSubAttr'),
+            });
+            return;
+        }
         if (action === 'setDepth') { this.events.emit('game:setDepth', { depth: Number(ds.depth) }); return; }
         if (action === 'enterDungeon') {
             const depth = Number(ds.depth) || 1;
