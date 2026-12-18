@@ -68,7 +68,8 @@ export const CLASSES = [
             }), [
                 {
                     id: 'blizzard', name: '暴风雪', icon: '冰', type: 'ground', element: 'cold',
-                    desc: '脱手指定区域持续降冰：多波伤害与减速，累计 3 波冻结。机制待 M2 落地。',
+                    range: 285,
+                    desc: '脱手指定区域持续降冰：轻触自动锁定最近敌人脚下，超出 285 距离时在射程边缘爆发；明显拖拽可手动选点。多波伤害与减速，累计 3 波冻结。',
                 },
             ]),
             withBranches(skill({

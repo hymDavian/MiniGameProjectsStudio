@@ -4695,12 +4695,12 @@ export class ThreeWorldRenderer {
                     const a = f.userData.angle;
                     f.position.set(
                         Math.cos(a) * r,
-                        0.16 + p * 0.4 + 0.05 * Math.sin(this.time * 0.02 + f.userData.phase * 6),
+                        0.26 + p * 0.68 + 0.06 * Math.sin(this.time * 0.02 + f.userData.phase * 6),
                         Math.sin(a) * r,
                     );
                     const flick = 0.8 + 0.2 * Math.sin(this.time * 0.02 + f.userData.phase * 7);
                     const s = f.userData.baseScale * (0.7 + p * 0.7) * flick;
-                    f.scale.set(s, s * 1.25, 1);
+                    f.scale.set(s, s * 1.5, 1);
                     f.material.opacity = fade * Math.sin(p * Math.PI) * 0.85;
                 }
             } else if (entry.kind === 'lightning') {

@@ -47,6 +47,11 @@ import {
 } from './camp.js';
 import { materialKey, stackItemFromMaterialKey } from './itemFactory.js';
 import {
+    WORLDSTONE_KEY, applyWorldstoneEnhance, applyWorldstoneUnbind, challengeDeepest,
+    emptyWorldstone, hasWorldstoneInvestment, matchWorldstoneRecipe, rememberWorldstoneDepth,
+    rollWorldstoneShard, worldstoneCycleCount, worldstoneMonsterMultipliers, worldstoneSkillBonus,
+} from './worldstone.js';
+import {
     addStackMaterial, availableCount, consumeMaterialUnits, materialUnit, resolveCubeItems,
     markTutorialReceived, stackCount,
 } from './stackInventory.js';
@@ -271,6 +276,7 @@ function isValuableItem(item) {
         || !!item.runeword
         || (item.kind === 'rune' && Number(item.tier) + 1 >= 15)
         || (item.kind === 'gem' && Number(item.tier) >= 3)
+        || item.kind === 'shard'
     );
 }
 
@@ -1038,7 +1044,7 @@ export class WorldSystem {
         this.on('game:cubeAddMaterial', (p) => this.cubeAddMaterial(p?.materialKey));
         this.on('game:cubeRemove', (p) => this.cubeRemove(p?.itemId));
         this.on('game:cubeClear', () => this.cubeClear());
-        this.on('game:cubeCraft', () => this.cubeCraft());
+        this.on('game:cubeCraft', (p) => this.cubeCraft(p));
         this.on('game:socket', (p) => this.socketGem(p?.itemId, p?.socketableId));
         this.on('game:stash', (p) => this.stashItem(p?.itemId));
         this.on('game:takeStash', (p) => this.takeStashItem(p?.itemId));
@@ -2091,6 +2097,7 @@ export class WorldSystem {
         const nextDepth = Math.min(TUNING.monster.maxDepth, depth + 1);
         profile.maxDepth = Math.max(profile.maxDepth || 1, nextDepth);
         profile.selectedDepth = Math.min(profile.maxDepth, nextDepth);
+        rememberWorldstoneDepth(profile);
         run.exitActive = true;
         // 真实通关结算：把本层用时、本局祝福数与最深层数提交到平台展示榜。
         // 平台不校验单机存档，成绩仅作为展示型排行，不构成可信竞技排名。
@@ -2098,7 +2105,7 @@ export class WorldSystem {
         if (!this.demoActive && run.challengeClearSubmitted !== true) {
             run.challengeClearSubmitted = true;
             this.queueChallengeSubmission({
-                deepest: profile.maxDepth,
+                deepest: challengeDeepest(profile),
                 clearMs: Math.round(run.clockMs || 0),
                 clearDepth: depth,
                 blessingCount: challengeBlessings,
@@ -4682,8 +4689,9 @@ export class WorldSystem {
             hpMult *= cfg.eliteHpMult;
             dmgMult *= cfg.eliteDamageMult;
         }
-        const hp = Math.round(template.hp * (1 + level * cfg.hpLevelScale) * hpMult * cfg.hpGlobalMult);
-        const damage = template.damage * (1 + level * cfg.damageLevelScale) * dmgMult * cfg.damageGlobalMult;
+        const wsMods = worldstoneMonsterMultipliers(this.world?.profile);
+        const hp = Math.round(template.hp * (1 + level * cfg.hpLevelScale) * hpMult * cfg.hpGlobalMult * wsMods.hp);
+        const damage = template.damage * (1 + level * cfg.damageLevelScale) * dmgMult * cfg.damageGlobalMult * wsMods.damage;
         const name = elite
             ? `精英 · ${template.name}`
             : champion ? `强化 · ${template.name}` : template.name;
@@ -4700,7 +4708,7 @@ export class WorldSystem {
             hp,
             maxHp: hp,
             damage,
-            defense: template.defense * (1 + level * cfg.defenseLevelScale) * defenseMult,
+            defense: template.defense * (1 + level * cfg.defenseLevelScale) * defenseMult * wsMods.defense,
             speed: template.speed * speedMult,
             attackRange: template.attackRange,
             attackCd: Math.max(0.9, template.attackCd * (champion ? cfg.championAttackCdMult : 1) / attackSpeedMult),
@@ -4761,8 +4769,9 @@ export class WorldSystem {
 
     createBoss(def, x, y, depth, rng) {
         const cfg = TUNING.monster;
-        const hp = Math.round(def.hp * (cfg.bossHpBase + depth * cfg.bossHpDepthScale) * cfg.hpGlobalMult);
-        const damage = def.damage * (1 + depth * cfg.bossDamageDepthScale) * cfg.damageGlobalMult;
+        const wsMods = worldstoneMonsterMultipliers(this.world?.profile);
+        const hp = Math.round(def.hp * (cfg.bossHpBase + depth * cfg.bossHpDepthScale) * cfg.hpGlobalMult * wsMods.hp);
+        const damage = def.damage * (1 + depth * cfg.bossDamageDepthScale) * cfg.damageGlobalMult * wsMods.damage;
         const abilities = def.abilities.map((a) => ({ ...a, timer: a.cooldown * rng.range(0.55, 0.85) }));
         return {
             id: uid('boss'),
@@ -4777,7 +4786,7 @@ export class WorldSystem {
             hp,
             maxHp: hp,
             damage,
-            defense: def.defense * (1 + depth * cfg.bossDefenseDepthScale),
+            defense: def.defense * (1 + depth * cfg.bossDefenseDepthScale) * wsMods.defense,
             speed: def.speed,
             attackRange: def.attackRange,
             attackCd: def.attackCd,
@@ -4887,6 +4896,7 @@ export class WorldSystem {
         this.updateBlizzard(run, dt);
         this.updateHolyFire(run);
         this.tryAutoHpPotion(run);
+        this.tryAutoMpPotion(run);
         this.updateRegen(run, dtSec);
         this.updateMonsters(run, dt, dtSec);
         this.updateRoomRespawn(run);
@@ -5215,9 +5225,10 @@ export class WorldSystem {
                 const selfLoss = Math.max(1, Math.round(stats.maxLife * TUNING.passive.doubleEdgeSelfLossRatio));
                 p.hp = Math.max(1, p.hp - selfLoss);
             }
-            // 伤害转化：每次普攻命中至少 1 个目标消耗 4% 最大法力（多目标只扣一次）；蓝尽自动关闭。
+            // 伤害转化：每次普攻命中至少 1 个目标消耗 4% 最大法力（多目标只扣一次）；先尝试自动蓝药，仍不足才关闭。
             if (damageConvert && hits > 0) {
                 const cost = Math.max(1, Math.round((run.stats.maxMana || 30) * TUNING.passive.damageConvertManaPerHitRatio));
+                if (p.mana < cost) this.usePotion('mp', true);
                 if (p.mana < cost) {
                     p.mana = 0;
                     p.buffs = p.buffs.filter((b) => b.id !== 'damage_convert');
@@ -5227,9 +5238,10 @@ export class WorldSystem {
                     p.mana -= cost;
                 }
             }
-            // 祝福之剑：每次命中扣蓝；蓝量耗尽自动关闭。
+            // 祝福之剑：每次命中扣蓝；扣前先尝试自动蓝药，蓝量耗尽自动关闭。
             if (blessed && hits > 0) {
                 const cost = Math.max(1, Math.round((run.stats.maxMana || 30) * TUNING.passive.blessedBladeManaPerHitRatio));
+                if (p.mana < cost) this.usePotion('mp', true);
                 p.mana -= cost;
                 if (p.mana <= 0) {
                     p.mana = 0;
@@ -5304,6 +5316,19 @@ export class WorldSystem {
         return closest;
     }
 
+    /**
+     * 分支改变施法形态时的有效释放定义：暴风雪沿用霜环的伤害/半径，
+     * 但按「地面落点技能」参与辅助锁敌、射程截断与拖拽选点。
+     */
+    effectiveCastSkill(skill, branch) {
+        if (skill?.id === 'frost_nova' && branch?.id === 'blizzard') {
+            const range = Number(branch.range) > 0 ? Number(branch.range) : 285;
+            const radius = Number(branch.radius) > 0 ? Number(branch.radius) : (skill.radius || 165);
+            return { ...skill, type: 'ground', range, radius };
+        }
+        return skill;
+    }
+
     /** 预览与释放共用：方向技能辅助锁敌，落点技能额外按最大射程截断。 */
     resolveSkillCast(run, skill, aim, options = {}) {
         const p = run.player;
@@ -5336,8 +5361,9 @@ export class WorldSystem {
 
     previewSkillAim(run, aimState) {
         if (!aimState || !aimState.directional) return null;
-        const skill = getClass(this.world.profile.classId).skills[aimState.index];
-        if (!skill) return null;
+        const base = getClass(this.world.profile.classId).skills[aimState.index];
+        if (!base) return null;
+        const skill = this.effectiveCastSkill(base, this.activeBranchForSkill(base));
         const resolved = this.resolveSkillCast(run, skill, aimState.dir, {
             assist: aimState.assisted, power: aimState.power,
         });
@@ -5423,7 +5449,13 @@ export class WorldSystem {
             }
         }
         this.quests.cancelChannels(run, 'attack');
-        const cast = this.resolveSkillCast(run, skill, aim, options);
+        // 暴风雪：轻触（无拖拽力度）一律走辅助锁敌，锁定射程内最近敌人脚下；
+        // 即使旧按钮仍上报 assist:false，只要没有拖拽力度也按智能施法处理。
+        const blizzardBranch = skill.id === 'frost_nova' && branch.id === 'blizzard';
+        const castSkillDef = this.effectiveCastSkill(skill, branch);
+        const castOptions = blizzardBranch && !(Number(options.power) > 0)
+            ? { ...options, assist: true } : options;
+        const cast = this.resolveSkillCast(run, castSkillDef, aim, castOptions);
         const dir = cast.dir;
         p.facing = dir;
         const isInferno = skill.id === 'fireball' && branch.id === 'inferno';
@@ -6678,17 +6710,38 @@ export class WorldSystem {
         };
     }
 
-    /** 伤害转化：在物理/火/冷/光/毒中选目标抗性最低（减伤最少）的元素；全抗极差小于 8% 时默认物理。 */
-    bestConvertElement(m) {
-        const elems = ['physical', 'fire', 'cold', 'light', 'poison'];
-        const res = Object.fromEntries(elems.map((e) => [e, m.resist?.[e] || 0]));
-        let best = 'physical';
-        let bestRes = res.physical;
-        for (const e of ['fire', 'cold', 'light', 'poison']) {
-            if (res[e] < bestRes) { best = e; bestRes = res[e]; }
+    /** 伤害转化：按穿透/易伤后的有效留存率选元素（留存越高=减伤越少）；各系留存接近时保留物理。 */
+    bestConvertElement(m, run) {
+        const stats = run?.stats || {};
+        const p = run?.player;
+        const ctx = {
+            depth: run?.depth || 1,
+            hpRatio: p ? p.hp / Math.max(1, stats.maxLife || 1) : 1,
+            target: m,
+        };
+        const armorPen = clamp(
+            blessingQuery(run?.blessings, 'offense.armorPen', ctx) + this.berserkerLowHp(run).pen, 0, 60,
+        );
+        const elemPen = clamp(stats.elemPen || 0, 0, 75);
+        const retention = {};
+        for (const e of ['physical', 'fire', 'cold', 'light', 'poison']) {
+            if (e === 'physical') {
+                const armor = Math.max(0, (m.defense || 0) * (1 - armorPen / 100));
+                const armorMit = Math.min(0.65, armor / (armor + 160 + (m.level || 1) * 10));
+                const physRes = clamp(m.resist?.physical || 0, -50, 90) / 100;
+                retention[e] = (1 - armorMit) * (1 - physRes);
+            } else {
+                const effRes = clamp(((m.resist?.[e] || 0) + this.vulnResist(m, e)) - elemPen, -50, 90) / 100;
+                retention[e] = 1 - effRes;
+            }
         }
-        const vals = Object.values(res);
-        if (Math.max(...vals) - Math.min(...vals) < 8) return 'physical';
+        const vals = Object.values(retention);
+        if (Math.max(...vals) - Math.min(...vals) < 0.08) return 'physical';
+        let best = 'physical';
+        let bestKeep = retention.physical;
+        for (const e of ['fire', 'cold', 'light', 'poison']) {
+            if (retention[e] > bestKeep) { best = e; bestKeep = retention[e]; }
+        }
         return best;
     }
 
@@ -6730,7 +6783,7 @@ export class WorldSystem {
         const convert = clamp(blessingQuery(run.blessings, 'element.convert', ctx), 0, 80);
         const sourceParts = [];
         // 伤害转化：普攻物理伤害重定向到目标抗性最低（减伤最少）的元素；全抗接近时默认物理。
-        const convertElem = damageConvert && opts.source === 'basic' ? this.bestConvertElement(m) : null;
+        const convertElem = damageConvert && opts.source === 'basic' ? this.bestConvertElement(m, run) : null;
         for (const part of parts) {
             if (!part || !part.amount) continue;
             let element = part.element || 'physical';
@@ -8796,6 +8849,7 @@ export class WorldSystem {
             this.addPotion(kind, 1);
             this.addFloating(m.x + 10, m.y - 24, kind === 'hp' ? '+治疗药水' : '+法力药水', kind === 'hp' ? '#ff6b6b' : '#6b9bff', 0.8, false, { category: 'healResource' });
         }
+        this.dropWorldstoneShard(run, m);
         // SID09 保底：被标记的真实怪物死亡时额外掉一枚任务符文，仍须玩家拾取。
         if (m.questGuaranteedRune && !m.questRuneDropped) {
             m.questRuneDropped = true;
@@ -8837,9 +8891,25 @@ export class WorldSystem {
         return ground;
     }
 
+    dropWorldstoneShard(run, m) {
+        const profile = this.world.profile;
+        const result = rollWorldstoneShard(profile, m, run?.depth, run?.rng);
+        if (!result.drop) return;
+        const item = stackItemFromMaterialKey(WORLDSTONE_KEY, 1);
+        if (!item) return;
+        item.id = uid('ws');
+        this.dropGroundItem(run, item, m.x, m.y);
+    }
+
     announceItem(item, x, y) {
         if (!item) return;
         const color = itemRarityColor(item);
+        if (item.kind === 'shard') {
+            this.toast('掉落：世界之石碎片', 'legend', true);
+            this.effect('pillar', x || this.world.run?.player?.x, y || this.world.run?.player?.y, color, 1.2, 40);
+            this.sfx?.play('rune');
+            return;
+        }
         if (isValuableItem(item)) {
             const label = item.rarity === 'set'
                 ? '套装'
@@ -8911,7 +8981,7 @@ export class WorldSystem {
         if (result.codexNew) this.bumpWeeklyGoal('codex');
         trackBestItem(this.world.profile, g.item);
         this.toast(`拾取：${g.item.name}`, isValuableItem(g.item) ? 'legend' : 'good', isValuableItem(g.item));
-        this.sfx?.play(g.item.kind === 'rune' || g.item.kind === 'gem' ? 'rune' : 'pickup');
+        this.sfx?.play(g.item.kind === 'rune' || g.item.kind === 'gem' || g.item.kind === 'shard' ? 'rune' : 'pickup');
         this.queueSave();
         this.refreshUI();
         const tutorialItem = this.isTutorialItem(g.item);
@@ -9236,12 +9306,13 @@ export class WorldSystem {
         // 覆盖层的解锁已在 commitFloorClear 完成；legacy 层沿用旧路径。
         if (run.quests?.mode !== QUEST_MODE.FULL) {
             w.profile.maxDepth = Math.max(w.profile.maxDepth, next);
+            rememberWorldstoneDepth(w.profile);
             // legacy 层没有 commitFloorClear；在真实下楼前按本层结果提交一次。
             const legacyBlessings = this.recordRunBestBlessings(w.profile, run, run.depth);
             if (!this.demoActive && run.challengeClearSubmitted !== true) {
                 run.challengeClearSubmitted = true;
                 this.queueChallengeSubmission({
-                    deepest: w.profile.maxDepth,
+                    deepest: challengeDeepest(w.profile),
                     clearMs: Math.round(run.clockMs || 0),
                     clearDepth: run.depth,
                     blessingCount: legacyBlessings,
@@ -9318,6 +9389,7 @@ export class WorldSystem {
             const nextDepth = Math.min(TUNING.monster.maxDepth, run.depth + 1);
             profile.maxDepth = Math.max(profile.maxDepth, nextDepth);
             profile.selectedDepth = Math.min(profile.maxDepth, nextDepth);
+            rememberWorldstoneDepth(profile);
             this.queueSave();
             this.toast(`击败 ${m.name}！${firstGuardianText}传送门已开启，可深入第 ${run.depth + 1} 层。`, 'legend', true);
         }
@@ -9409,6 +9481,15 @@ export class WorldSystem {
             || (this.world.profile.potions.hp || 0) <= 0
             || this.time < p.potionCd) return;
         return this.usePotion('hp', true);
+    }
+
+    tryAutoMpPotion(run) {
+        if (!this.canCombatAct(run)) return;
+        const p = run.player;
+        if (!(p.mana < run.stats.maxMana * TUNING.economy.autoMpThreshold)
+            || (this.world.profile.potions.mp || 0) <= 0
+            || this.time < p.potionCd) return;
+        return this.usePotion('mp', true);
     }
 
     usePotion(kind, silent = false) {
@@ -9706,7 +9787,8 @@ export class WorldSystem {
         let count = 0;
         const keep = [];
         for (const item of profile.inventory) {
-            const junk = !this.tutorial.protect(item.id) && !item.runeword && (item.rarity === 'normal' || item.rarity === 'superior' || item.rarity === 'magic');
+            const junk = !this.tutorial.protect(item.id) && !item.runeword && !hasWorldstoneInvestment(item)
+                && (item.rarity === 'normal' || item.rarity === 'superior' || item.rarity === 'magic');
             if (junk) {
                 total += sellPrice(item);
                 count++;
@@ -10255,7 +10337,8 @@ export class WorldSystem {
             type: recipe.type,
             name: recipe.name,
             desc: recipe.desc,
-            valid: true,
+            valid: recipe.valid !== false,
+            reason: recipe.reason || '',
         } : null;
     }
 
@@ -10283,7 +10366,7 @@ export class WorldSystem {
         if (!items.length) return null;
         const gems = items.filter((i) => i.kind === 'gem');
         const runes = items.filter((i) => i.kind === 'rune');
-        const equips = items.filter((i) => i.kind !== 'gem' && i.kind !== 'rune');
+        const equips = items.filter((i) => i.kind !== 'gem' && i.kind !== 'rune' && i.kind !== 'shard');
         const perfect = gems.filter((g) => g.tier === 4);
 
         if (items.length === 3 && gems.length === 3 && gems.every((g) => g.gemKey === gems[0].gemKey && g.tier === gems[0].tier) && gems[0].tier < 4) {
@@ -10352,18 +10435,82 @@ export class WorldSystem {
                 };
             }
         }
-        return null;
+        return matchWorldstoneRecipe(profile, items, this.world?.area || '');
     }
 
-    cubeCraft() {
+    craftWorldstone(recipe) {
+        if (this.worldstoneBusy) return { ok: false, reason: 'busy' };
+        this.worldstoneBusy = true;
+        try {
+            const profile = this.world.profile;
+            const shards = (recipe.items || []).filter((item) => item?.kind === 'shard');
+            const equip = (recipe.items || []).find((item) => item && item.kind !== 'shard');
+            if (!profile.worldstone) profile.worldstone = emptyWorldstone();
+            if (recipe.type !== 'worldstoneCycle') {
+                const live = findItemById(profile.inventory, equip?.id);
+                if (!live) {
+                    this.toast('当前放入的物品不构成有效配方', 'warn');
+                    return { ok: false, reason: 'missing_item' };
+                }
+                if (!consumeMaterialUnits(profile, shards)) {
+                    this.toast('世界之石碎片不足', 'warn');
+                    return { ok: false, reason: 'materials' };
+                }
+                if (recipe.type === 'worldstoneEnhance') {
+                    applyWorldstoneEnhance(live);
+                    this.toast(`强化成功：${live.name} +${live.worldstoneTier}`, 'legend', true);
+                } else {
+                    applyWorldstoneUnbind(live);
+                    this.toast(`解缚成功：${live.name} 需求等级变为 1`, 'legend', true);
+                }
+                this.sfx?.play('craft');
+            } else {
+                const previousDepth = Math.max(1, Math.round(Number(profile.maxDepth) || 1));
+                if (!consumeMaterialUnits(profile, shards)) {
+                    this.toast('世界之石碎片不足', 'warn');
+                    return { ok: false, reason: 'materials' };
+                }
+                profile.worldstone.bestDepth = Math.max(profile.worldstone.bestDepth || 1, previousDepth);
+                profile.worldstone.cycles = worldstoneCycleCount(profile) + 1;
+                profile.maxDepth = 1;
+                profile.selectedDepth = 1;
+                this.world.run = null;
+                this.clearRunCheckpointForSlot(this.activeSlot);
+                const bonus = worldstoneSkillBonus(profile);
+                const mods = worldstoneMonsterMultipliers(profile);
+                const hp = Math.round((mods.hp - 1) * 100);
+                const damage = Math.round((mods.damage - 1) * 100);
+                const defense = Math.round((mods.defense - 1) * 100);
+                this.toast(`世界轮回完成：第 ${profile.worldstone.cycles} 阶 · 全技能额外 +${bonus} · 怪物生命 +${hp}% / 伤害 +${damage}% / 防御 +${defense}%`, 'legend', true);
+                this.sfx?.play('levelup');
+                this.sfx?.play('craft');
+            }
+            this.world.ui.cube = [];
+            this.world.ui.cubeRecipe = null;
+            this.queueSave();
+            if (recipe.type === 'worldstoneCycle') this.flushSave(true);
+            this.refreshUI();
+            return { ok: true, type: recipe.type };
+        } finally {
+            this.worldstoneBusy = false;
+        }
+    }
+
+    cubeCraft(options = {}) {
         const profile = this.world.profile;
         if (!profile) return;
         const items = this.cubeItems();
         if (!this.tutorial.allowCraft(items)) return;
         const recipe = this.detectCubeRecipe(profile, items);
-        if (!recipe) {
-            this.toast('当前放入的物品不构成有效配方', 'warn');
-            return;
+        if (!recipe || recipe.valid === false) {
+            this.toast(recipe?.reason || '当前放入的物品不构成有效配方', 'warn');
+            return { ok: false, reason: recipe ? 'invalid_recipe' : 'no_recipe' };
+        }
+        if (recipe.type === 'worldstoneCycle' && options?.confirmed !== true) {
+            return { ok: false, reason: 'need_confirm' };
+        }
+        if (recipe.type === 'worldstoneEnhance' || recipe.type === 'worldstoneUnbind' || recipe.type === 'worldstoneCycle') {
+            return this.craftWorldstone(recipe);
         }
         // 营地合成不写挂起远征的地面物；背包与仓库都满时在消耗前明确拦截。
         if (this.world.area === 'camp' && !canStorePaidItem(profile)) {
@@ -10385,6 +10532,10 @@ export class WorldSystem {
         } else if (recipe.type === 'rerollRare') {
             const eq = recipe.items.find((i) => i.kind !== 'gem' && i.kind !== 'rune');
             result = createEquipment(rng, eq.ilvl, 'rare', eq.baseKey);
+            if (eq.reqRemoved === true) {
+                result.reqRemoved = true;
+                result.req = 1;
+            }
             this.consumeCubeItems(recipe.items);
         } else if (recipe.type === 'socket') {
             const eq = recipe.items.find((i) => i.kind !== 'gem' && i.kind !== 'rune');

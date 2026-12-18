@@ -177,6 +177,7 @@ export const ART = {
 
     /* 扩充材料 */
     mat_ember_shard: 'public/images/icon/mat_ember_shard.webp',
+    shard_worldstone: 'public/images/icon/shard_worldstone.webp',
     mat_set_seal: 'public/images/icon/mat_set_seal.webp',
     mat_crafter_hammer: 'public/images/icon/mat_crafter_hammer.webp',
 
@@ -576,6 +577,7 @@ export function setBadgeKey(setKey) {
 export function itemArtKey(item) {
     if (!item) return '';
     if (item.uniqueKey && ART[`unique_${item.uniqueKey}`]) return `unique_${item.uniqueKey}`;
+    if (item.kind === 'shard') return 'shard_worldstone';
     if (item.kind === 'rune') return runeArtKey(item.runeKey);
     if (item.kind === 'gem') return item.gemKey ? `gem_${item.gemKey}` : '';
     // tier3 及以上底材优先使用高档变体图标，未登记时回退到类别通用图标

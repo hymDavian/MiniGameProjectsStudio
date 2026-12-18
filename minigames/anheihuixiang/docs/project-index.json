@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T00:43:36.201Z",
+  "generatedAt": "2026-12-18T08:15:49.508Z",
   "quickStart": {
     "readme": "README.md",
     "htmlEntry": "index.html",
@@ -709,7 +709,8 @@
       ],
       "imports": [
         "../components/controls/GameControls.js",
-        "./loading.js"
+        "./loading.js",
+        "./mobilePotionBindings.js"
       ]
     },
     {
@@ -758,7 +759,8 @@
       "imports": [
         "./data/items.js",
         "./data/core.js",
-        "../config/tuning.js"
+        "../config/tuning.js",
+        "./worldstone.js"
       ]
     },
     {
@@ -790,6 +792,14 @@
       "imports": [
         "./loading.js"
       ]
+    },
+    {
+      "path": "src/game/mobilePotionBindings.js",
+      "purpose": "手机端快捷按钮 → 输入动作绑定。",
+      "exports": [
+        "resolveMobilePotionButtons"
+      ],
+      "imports": []
     },
     {
       "path": "src/game/modelLab/labConfig.js",
@@ -998,7 +1008,8 @@
         "./weeklyRift.js",
         "./skillBranches.js",
         "./floatingCategories.js",
-        "./subAttributes.js"
+        "./subAttributes.js",
+        "./worldstone.js"
       ]
     },
     {
@@ -1164,6 +1175,7 @@
         "skillBranches",
         "getBranchDef",
         "resolveBranchId",
+        "skillAimable",
         "resolveBranch",
         "setProfileBranch",
         "snapshotBranchesToRun",
@@ -1282,6 +1294,7 @@
       "path": "src/game/ui.js",
       "purpose": "暗黑回响 · DOM 界面",
       "exports": [
+        "skillShownRank",
         "GameUI"
       ],
       "imports": [
@@ -1294,6 +1307,7 @@
         "./data/bossLoot.js",
         "./itemFactory.js",
         "./stackInventory.js",
+        "./worldstone.js",
         "./payments.js",
         "./paidServices.js",
         "./artAssets.js",
@@ -1397,6 +1411,7 @@
         "./loading.js",
         "./camp.js",
         "./itemFactory.js",
+        "./worldstone.js",
         "./stackInventory.js",
         "./player.js",
         "./skillBranches.js",
@@ -1414,6 +1429,38 @@
         "./floatingCategories.js",
         "./subAttributes.js",
         "./sharedStash.js"
+      ]
+    },
+    {
+      "path": "src/game/worldstone.js",
+      "purpose": "世界之石碎片：掉落保底、熔炉三配方、轮回与怪物倍率。",
+      "exports": [
+        "WORLDSTONE_KEY",
+        "WORLDSTONE_NAME",
+        "worldstoneConfig",
+        "worldstoneCycleCount",
+        "worldstoneSkillBonus",
+        "worldstoneMonsterMultipliers",
+        "worldstoneDropChance",
+        "emptyWorldstone",
+        "rollWorldstoneShard",
+        "resolveWorldstoneProgress",
+        "rememberWorldstoneDepth",
+        "challengeDeepest",
+        "hasWorldstoneInvestment",
+        "worldstoneTierOf",
+        "enhanceCostForTier",
+        "sanitizeWorldstoneItem",
+        "enhanceBlockReason",
+        "unbindBlockReason",
+        "cycleBlockReason",
+        "worldstoneStatSuffix",
+        "matchWorldstoneRecipe",
+        "applyWorldstoneEnhance",
+        "applyWorldstoneUnbind"
+      ],
+      "imports": [
+        "../config/tuning.js"
       ]
     },
     {
@@ -1587,12 +1634,18 @@
         "../game/tutorial.js",
         "../game/player.js",
         "../game/itemFactory.js",
+        "../game/sharedStash.js",
+        "../game/paidServices.js",
+        "../game/ui.js",
+        "../game/worldstone.js",
         "../game/stackInventory.js",
         "../game/data/classes.js",
         "../game/data/items.js",
         "../game/rng.js",
         "../game/dungeon.js",
-        "../game/loading.js"
+        "../game/loading.js",
+        "../game/data/monsters.js",
+        "../config/tuning.js"
       ]
     },
     {
@@ -1968,7 +2021,8 @@
       "camp",
       "classBase",
       "passive",
-      "subAttr"
+      "subAttr",
+      "worldstone"
     ]
   },
   "assetIds": []

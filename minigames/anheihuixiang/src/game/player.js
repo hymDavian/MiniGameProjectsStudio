@@ -22,6 +22,7 @@ import { createWeeklyState, sanitizeWeeklyState, weeklyThemeMods } from './weekl
 import { sanitizeSkillBranches } from './skillBranches.js';
 import { defaultFloatingSettings, sanitizeFloatingSettings } from './floatingCategories.js';
 import { sanitizeSubAttributes, subAttrMods, subAttrStartLevel } from './subAttributes.js';
+import { emptyWorldstone, resolveWorldstoneProgress, worldstoneSkillBonus } from './worldstone.js';
 
 export const INVENTORY_SIZE = 50;
 export const STASH_SIZE = TUNING.progression.stashBase;
@@ -294,7 +295,7 @@ export function createProfile(classId) {
     const cls = getClass(classId);
     const rng = createRng((Date.now() ^ (classId.length * 977)) >>> 0);
     const profile = {
-        version: 6,
+        version: 7,
         classId: cls.id,
         level: 1,
         xp: 0,
@@ -316,6 +317,7 @@ export function createProfile(classId) {
         stackInventory: createStackInventory(),
         maxDepth: 1,
         selectedDepth: 1,
+        worldstone: emptyWorldstone(),
         auraId: cls.id === 'paladin' ? 'might' : null,
         kills: 0,
         deaths: 0,
@@ -354,7 +356,10 @@ export function sanitizeProfile(raw) {
     // 旧档 maxDepth 只表示解锁深度；首通记录只补足解锁，不补发历史奖励。
     const rawMaxDepth = clamp(Math.round(Number(raw.maxDepth) || 1), 1, TUNING.monster.maxDepth);
     const quest = sanitizeQuestProfile(raw.quest, { maxDepth: rawMaxDepth });
-    const maxDepth = reconcileMaxDepth(rawMaxDepth, quest.firstClears);
+    const reconciledDepth = reconcileMaxDepth(rawMaxDepth, quest.firstClears);
+    // 轮回后保留终身首通，但不能再把当前层数拉回历史最高层。
+    const progress = resolveWorldstoneProgress(raw.worldstone, rawMaxDepth, reconciledDepth);
+    const maxDepth = progress.maxDepth;
     const codex = sanitizeBlessingCodex(raw.blessingCodex);
     // 老档已有进度时视为已经历过首局，不补发一次性保底；真正的新角色保持 false。
     const usedByProgress = (Number(raw.level) || 1) > 1 || (Number(raw.kills) || 0) > 0
@@ -363,7 +368,7 @@ export function sanitizeProfile(raw) {
     const legacyEmber = legacyEmberXp(raw);
     const level = clamp(Math.round(Number(raw.level) || 1), 1, MAX_LEVEL);
     const profile = {
-        version: 6,
+        version: 7,
         classId,
         level,
         xp: Math.max(0, Math.round(Number(raw.xp) || 0)),
@@ -383,6 +388,7 @@ export function sanitizeProfile(raw) {
         stackInventory: createStackInventory(raw.stackInventory),
         maxDepth,
         selectedDepth: 1,
+        worldstone: progress.worldstone,
         auraId: typeof raw.auraId === 'string' ? raw.auraId : (classId === 'paladin' ? 'might' : null),
         kills: Math.max(0, Math.round(Number(raw.kills) || 0)),
         deaths: Math.max(0, Math.round(Number(raw.deaths) || 0)),
@@ -624,7 +630,7 @@ export function deriveStats(profile, options = {}) {
     }
 
     if (!hasShield) stats.blockChance = 0;
-    stats.skillBonus = (stats.allSkills || 0) + (stats.classSkills || 0);
+    stats.skillBonus = (stats.allSkills || 0) + (stats.classSkills || 0) + worldstoneSkillBonus(profile);
     stats.revealRadius = (base.revealRadius || 8.5) + helmRevealBonus;
 
     const setInfo = activeSetBonuses(profile);
@@ -632,7 +638,7 @@ export function deriveStats(profile, options = {}) {
         for (const m of active.mods) addStat(stats, m.stat, m.value);
     }
     // 套装同样可能提供全技能/职业技能；后续光环等派生效果先用最新汇总值。
-    stats.skillBonus = (stats.allSkills || 0) + (stats.classSkills || 0);
+    stats.skillBonus = (stats.allSkills || 0) + (stats.classSkills || 0) + worldstoneSkillBonus(profile);
 
     // 余烬祝福是服务器权益；客户端只读取已同步的到期时间并应用玩法效果。
     const blessingUntil = Math.max(0, Number(profile.benefits?.emberBlessingUntil) || 0);
@@ -661,7 +667,7 @@ export function deriveStats(profile, options = {}) {
         stats.summonPower += 0.15;
     }
 
-    // 圣骑士光环：光环强度使用“基础等级 + 装备技能加成”的有效等级。
+    // 圣骑士光环：有效等级 = 已学等级 + 装备技能加成 + 世界轮回。
     if (profile.classId === 'paladin' && options.auraId && (profile.skills?.aura || 0) > 0) {
         const rank = Math.max(1, effectiveSkillRank(profile, stats, 'aura'));
         if (options.auraId === 'might') {
@@ -745,7 +751,7 @@ export function deriveStats(profile, options = {}) {
     stats.goldFind = Math.max(0, stats.goldFind);
     // 装备「勤奋」经验获取：多部位可叠加，全局封顶 350%。
     stats.xpGain = clamp(stats.xpGain, 0, 350);
-    stats.skillBonus = (stats.allSkills || 0) + (stats.classSkills || 0);
+    stats.skillBonus = (stats.allSkills || 0) + (stats.classSkills || 0) + worldstoneSkillBonus(profile);
     stats.buffs = options.buffs || [];
     stats.blessings = options.blessings || [];
     return stats;
@@ -937,7 +943,7 @@ export function cycleAura(profile, skillBonus = 0) {
 }
 
 export function trackBestItem(profile, item) {
-    if (!item || item.kind === 'rune' || item.kind === 'gem') return;
+    if (!item || item.kind === 'rune' || item.kind === 'gem' || item.kind === 'shard') return;
     const score = (item.value || 0) + (item.rarity === 'unique' ? 5000 : item.rarity === 'set' ? 3000 : 0);
     const oldScore = profile.bestItem
         ? (profile.bestItem.value || 0) + (profile.bestItem.rarity === 'unique' ? 5000 : profile.bestItem.rarity === 'set' ? 3000 : 0)

@@ -5,6 +5,7 @@
 
 import { GameControls } from '../components/controls/GameControls.js';
 import { isLoadingBlocking } from './loading.js';
+import { resolveMobilePotionButtons } from './mobilePotionBindings.js';
 
 function norm(x, y) {
     const d = Math.hypot(x, y);
@@ -186,9 +187,10 @@ export class InputController {
         // 技能按钮由 root 上的事件委托处理：触摸按住拖拽瞄准、松开释放；
         // 鼠标点击仍走 UI 的 click 分支，避免按下即施法导致方向固定。
         if (potionBtns) {
-            if (potionBtns[0]) this.disposers.push(this.controls.bindButton('potion1', potionBtns[0]));
-            if (potionBtns[1]) this.disposers.push(this.controls.bindButton('potion2', potionBtns[1]));
-            if (potionBtns[2]) this.disposers.push(this.controls.bindButton('townScroll', potionBtns[2]));
+            // 按 data-mobile-potion 语义绑定，不能依赖 DOM 顺序（回程按钮在雷达区，排在药水栏之前）。
+            for (const [action, button] of resolveMobilePotionButtons(potionBtns)) {
+                this.disposers.push(this.controls.bindButton(action, button));
+            }
         }
         if (interactBtn) this.disposers.push(this.controls.bindButton('interact', interactBtn));
     }

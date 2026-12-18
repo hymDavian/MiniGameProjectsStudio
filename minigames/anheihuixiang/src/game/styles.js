@@ -1372,7 +1372,7 @@ export const GAME_CSS = `
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.7);
 }
 .de-confirm__title { font-family: "Noto Serif SC", Georgia, serif; font-size: 17px; color: #f4ead1; margin-bottom: 8px; }
-.de-confirm__msg { font-size: 11px; line-height: 1.75; color: #b9b2a2; margin-bottom: 14px; }
+.de-confirm__msg { font-size: 11px; line-height: 1.75; color: #b9b2a2; margin-bottom: 14px; white-space: pre-line; }
 .de-confirm__actions { display: flex; gap: 8px; justify-content: flex-end; }
 
 /* Toast */
@@ -2520,6 +2520,7 @@ const STACK_CSS = `
 #de-root .de-stack-material { display: flex; align-items: center; min-width: 0; min-height: 52px; padding: 5px; border: 1px solid var(--line); background: rgba(12, 12, 16, .85); text-align: left; border-radius: 2px; }
 #de-root .de-stack-material:not(:disabled):hover { border-color: var(--gold-bright); background: #272019; }
 #de-root .de-stack-material.is-unavailable { color: var(--muted); cursor: not-allowed; }
+#de-root .de-stack-material--shard { border-color: #d4b15a; box-shadow: inset 0 0 0 1px rgba(126, 200, 227, 0.55); }
 .de-stack-material .de-item-art { width: 36px; height: 36px; flex: 0 0 36px; margin-right: 5px; }
 .de-stack-material__main { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; font-size: 12px; }
 .de-stack-material__quantity { display: block; color: #bdb7a8; font-size: 10px; line-height: 1.5; }

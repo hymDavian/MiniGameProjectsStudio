@@ -1849,6 +1849,17 @@
       },
       "description": "0.3 表示生命低于 30% 自动喝治疗药水。"
     },
+    "autoMpThreshold": {
+      "title": "自动喝药法力阈值",
+      "type": "float",
+      "value": 0.3,
+      "ui": {
+        "min": 0,
+        "max": 1,
+        "step": 0.01
+      },
+      "description": "0.3 表示法力低于 30% 自动喝法力药水；命中后扣蓝的技能同样先尝试一瓶。"
+    },
     "hpPotionRatio": {
       "title": "治疗药水恢复比例",
       "type": "float",
@@ -3129,6 +3140,115 @@
         "max": 30,
         "step": 1
       }
+    }
+  },
+  "worldstone": {
+    "categoryName": "世界之石",
+    "categoryPriority": 70,
+    "dropMinDepth": {
+      "title": "碎片起始层",
+      "type": "number",
+      "value": 20,
+      "ui": { "min": 1, "max": 200, "step": 1 },
+      "description": "含该层在内，真实 Boss 才可能掉落世界之石碎片。"
+    },
+    "dropBaseChance": {
+      "title": "碎片基础掉率",
+      "type": "float",
+      "value": 0.06,
+      "ui": { "min": 0, "max": 1, "step": 0.01 }
+    },
+    "dropChancePerDepth": {
+      "title": "碎片每层掉率增量",
+      "type": "float",
+      "value": 0.003,
+      "ui": { "min": 0, "max": 1, "step": 0.001 }
+    },
+    "dropChanceCap": {
+      "title": "碎片掉率上限",
+      "type": "float",
+      "value": 0.24,
+      "ui": { "min": 0, "max": 1, "step": 0.01 }
+    },
+    "dropPityKills": {
+      "title": "碎片保底击杀",
+      "type": "number",
+      "value": 12,
+      "ui": { "min": 1, "max": 99, "step": 1 },
+      "description": "连续这么多次 20 层以上 Boss 未掉后，下一次必掉。"
+    },
+    "enhanceCost1": {
+      "title": "强化到 +1 消耗",
+      "type": "number",
+      "value": 1,
+      "ui": { "min": 1, "max": 7, "step": 1 }
+    },
+    "enhanceCost2": {
+      "title": "强化到 +2 消耗",
+      "type": "number",
+      "value": 2,
+      "ui": { "min": 1, "max": 7, "step": 1 }
+    },
+    "enhanceCost3": {
+      "title": "强化到 +3 消耗",
+      "type": "number",
+      "value": 4,
+      "ui": { "min": 1, "max": 7, "step": 1 }
+    },
+    "enhanceStageMult": {
+      "title": "每阶基础倍率",
+      "type": "number",
+      "value": 2,
+      "ui": { "min": 1, "max": 8, "step": 1 },
+      "description": "+1/+2/+3 的基础攻防倍率是该值的 1/2/3 次方。"
+    },
+    "levelReqCost": {
+      "title": "解缚消耗",
+      "type": "number",
+      "value": 3,
+      "ui": { "min": 1, "max": 7, "step": 1 }
+    },
+    "cycleCost": {
+      "title": "轮回消耗",
+      "type": "number",
+      "value": 7,
+      "ui": { "min": 1, "max": 7, "step": 1 }
+    },
+    "cycleMax": {
+      "title": "轮回上限",
+      "type": "number",
+      "value": 20,
+      "ui": { "min": 1, "max": 99, "step": 1 }
+    },
+    "cycleMinDepth": {
+      "title": "轮回最低层数",
+      "type": "number",
+      "value": 20,
+      "ui": { "min": 1, "max": 200, "step": 1 }
+    },
+    "cycleSkillBonus": {
+      "title": "每阶全技能加成",
+      "type": "number",
+      "value": 1,
+      "ui": { "min": 0, "max": 10, "step": 1 }
+    },
+    "cycleMonsterHp": {
+      "title": "每阶怪物生命",
+      "type": "float",
+      "value": 0.08,
+      "ui": { "min": 0, "max": 2, "step": 0.01 }
+    },
+    "cycleMonsterDamage": {
+      "title": "每阶怪物伤害",
+      "type": "float",
+      "value": 0.05,
+      "ui": { "min": 0, "max": 2, "step": 0.01 }
+    },
+    "cycleMonsterDefense": {
+      "title": "每阶怪物防御",
+      "type": "float",
+      "value": 0.05,
+      "ui": { "min": 0, "max": 2, "step": 0.01 }
     }
   }
 }

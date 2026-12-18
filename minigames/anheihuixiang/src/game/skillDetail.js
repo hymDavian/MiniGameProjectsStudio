@@ -211,6 +211,8 @@ export function describeSkillDetail(skill, branch, rank, stats, level) {
             out.push(row('攻速加成', '自身与召唤物大幅提升'));
             break;
         case 'blizzard':
+            out.push(row('施法距离', num(branch?.range || 285)));
+            out.push(row('作用半径', num(skill.radius || 165)));
             out.push(row('累计冻结', '3 波后冻结'));
             break;
         case 'werewolf_form':

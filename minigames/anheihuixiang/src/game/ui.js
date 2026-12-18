@@ -4,7 +4,7 @@
  */
 
 import { CLASSES, getClass } from './data/classes.js';
-import { DEFAULT_BRANCH_ID, getBranchDef, skillBranches, skillHasBranches } from './skillBranches.js';
+import { DEFAULT_BRANCH_ID, getBranchDef, skillAimable, skillBranches, skillHasBranches } from './skillBranches.js';
 import { platformKicker, platformName, isLeyuanChannel } from './platformLabels.js';
 import {
     EQUIP_SLOTS, RARITIES, SLOT_LABELS, SLOT_ICONS, formatStat, clamp,
@@ -20,6 +20,9 @@ import {
     repairCost, sellPrice, canRerollAffixes, affixRerollCost,
 } from './itemFactory.js';
 import { materialUnit, resolveCubeItems, stackEntries } from './stackInventory.js';
+import {
+    hasWorldstoneInvestment, worldstoneCycleCount, worldstoneSkillBonus, worldstoneStatSuffix, WORLDSTONE_KEY,
+} from './worldstone.js';
 import { isProductAvailable, TEST_EMBER_PRODUCT_CODE, walletAmount, walletEntitlement } from './payments.js';
 import {
     CRAFT_SLOTS, PAID_SERVICE, basesForSlot, eligibleSocketItems, fixedRuneByCode,
@@ -101,6 +104,7 @@ function romanRank(n) {
 function glyph(item) {
     if (!item) return '';
     if (item.kind === 'weapon') return { staff: '杖', sword: '剑', axe: '斧', mace: '锤', polearm: '戟' }[item.weaponType] || '刃';
+    if (item.kind === 'shard') return '石';
     if (item.kind === 'rune') return '文';
     if (item.kind === 'gem') return '晶';
     return { armor: '甲', helm: '盔', shield: '盾', gloves: '手', boots: '靴', belt: '带', amulet: '符', ring: '戒' }[item.kind] || '物';
@@ -141,6 +145,7 @@ function passiveBadgeHTML(classId) {
 function kindLine(item) {
     if (!item) return '';
     if (item.kind === 'weapon') return `武器 · ${WEAPON_LABELS[item.weaponType] || '近战'} · 物等 ${item.ilvl}`;
+    if (item.kind === 'shard') return '世界之石 · 堆叠材料';
     if (item.kind === 'rune') return `符文 · ${RUNE_BY_KEY[item.runeKey]?.name || ''}`;
     if (item.kind === 'gem') return `宝石 · ${GEM_TIER_NAMES[item.tier] || ''}`;
     const base = BASE_BY_KEY[item.baseKey];
@@ -164,9 +169,10 @@ function itemStatLines(item) {
         return lines;
     }
     if (item.baseDamage) {
-        lines.push({ text: `伤害 ${item.baseDamage[0]}-${item.baseDamage[1]}`, cls: 'muted' });
+        lines.push({ text: `伤害 ${item.baseDamage[0]}-${item.baseDamage[1]}${worldstoneStatSuffix(item, 'damage')}`, cls: 'muted' });
     }
-    if (item.baseDefense) lines.push({ text: `基础防御 ${item.baseDefense}`, cls: 'muted' });
+    if (item.baseDefense) lines.push({ text: `基础防御 ${item.baseDefense}${worldstoneStatSuffix(item, 'defense')}`, cls: 'muted' });
+    if ((item.worldstoneTier || 0) > 0) lines.push({ text: `世界之石强化 +${item.worldstoneTier}`, cls: 'gold' });
     if (item.ethereal) lines.push({ text: '无形：基础伤害/防御提高，无法修理', cls: 'gold' });
     const dur = durabilityStatus(item);
     if (dur) {
@@ -238,7 +244,7 @@ function itemSummary(item) {
 }
 
 /** 面板展示用有效技能等级：未学习的技能仍显示 0，不会被装备加成直接解锁。 */
-function skillShownRank(profile, skill, stats) {
+export function skillShownRank(profile, skill, stats) {
     const base = profile.skills?.[skill.id] || 0;
     return base > 0 ? effectiveSkillRank(profile, stats || {}, skill.id) : 0;
 }
@@ -1897,7 +1903,8 @@ export class GameUI {
         if (this.builtClass !== profile.classId) {
             this.builtClass = profile.classId;
             const keys = ['1', '2', '3', '4'];
-            const aimable = (skill) => ['projectile', 'beam', 'ground', 'blink', 'charge'].indexOf(skill.type) >= 0;
+            const branchIdFor = (skill) => (run.skillBranches && run.skillBranches[skill.id]) || DEFAULT_BRANCH_ID;
+            const aimable = (skill) => skillAimable(skill, branchIdFor(skill));
             // 学习按钮与施法按钮是兄弟节点，不进入技能拖拽/松手施法路径。
             const upgradeButton = (s, i, prefix) => `<button type="button" class="de-skill-upgrade" data-action="spendSkill" data-skill-id="${s.id}" data-upgrade-index="${i}" data-ui-id="${prefix}.skillUpgrade.${i}" hidden aria-label="学习${esc(s.name)}"><span aria-hidden="true">+</span></button>`;
             const buildBranch = (s) => getBranchDef(s, (run.skillBranches && run.skillBranches[s.id]) || DEFAULT_BRANCH_ID);
@@ -1947,6 +1954,7 @@ ${upgradeButton(s, i, 'hud')}
                 const hudBranch = getBranchDef(s, hudBranchId);
                 const detail = describeSkillText(s, hudBranch, shown, run.stats, profile.level);
                 slot.title = `${hudBranch.name || s.name}${rank > 0 && shown > rank ? `（基础 ${rank} + 装备 ${shown - rank} 级）` : ''}\n${detail}`;
+                slot.dataset.skillAim = skillAimable(s, hudBranchId) ? 'true' : 'false';
                 this.renderSkillCooldown(slot, s, left);
             }
             const mSlot = this.refs.mobileSkills.querySelector(`[data-ui-id="controls.skill.${i}"]`);
@@ -1954,6 +1962,7 @@ ${upgradeButton(s, i, 'hud')}
                 mSlot.classList.toggle('is-locked', rank <= 0 || profile.level < s.unlock);
                 const r = mSlot.querySelector('.de-mobile-skill__rank');
                 if (r) r.textContent = shown;
+                mSlot.dataset.skillAim = skillAimable(s, (run.skillBranches && run.skillBranches[s.id]) || DEFAULT_BRANCH_ID) ? 'true' : 'false';
                 this.renderSkillCooldown(mSlot, s, left);
             }
         });
@@ -2497,7 +2506,7 @@ ${respecNote ? `<div class="de-attr-respec__note">${esc(respecNote)}</div>` : ''
     ${itemArtHTML(item, 'de-item-art--detail')}
     <div class="de-item-head__text">
       <div class="de-item-name" style="color:${color}">${esc(item.name)}</div>
-      <div class="de-item-sub">${esc(kindLine(item))}${item.ethereal ? ' · 无形' : ''}${item.runeword ? ' · 符文之语' : ''}</div>
+      <div class="de-item-sub">${esc(kindLine(item))}${item.ethereal ? ' · 无形' : ''}${item.runeword ? ' · 符文之语' : ''}${(item.worldstoneTier || 0) > 0 ? ` · 世界之石强化 +${item.worldstoneTier}` : ''}</div>
       ${badges ? `<div class="de-affix-badges">${badges}</div>` : ''}
     </div>
   </div>
@@ -2509,7 +2518,7 @@ ${respecNote ? `<div class="de-attr-respec__note">${esc(respecNote)}</div>` : ''
   ${setHTML}
   ${uniqueHTML}
   ${compare}
-  <div class="de-item-line de-item-line--muted" style="margin-top:8px">需求等级 ${item.req || 1} · 出售价 ${sellPrice(item)} 金币</div>
+  <div class="de-item-line de-item-line--muted" style="margin-top:8px">${item.reqRemoved ? '需求等级 1（世界之石解缚）' : `需求等级 ${item.req || 1}`} · 出售价 ${sellPrice(item)} 金币</div>
   <div class="de-item-actions">${actions.join('')}</div>
 </div>`;
     }
@@ -2557,8 +2566,13 @@ ${parts || '<div class="de-item-line de-item-line--muted">主要属性相近</di
      * 生成技能详情悬浮窗内容：标题 + 机制描述 + 当前分支数值 + 各分支数值对比。
      * 由 characterHTML 渲染技能表面时一并缓存，点击图标/名称时取出展示。
      */
-    skillPopupHTML(s, activeDef, branches, activeBranchId, rank, maxRank, stats, level, gearBonus, baseRank) {
-        const levelText = `${rank}/${maxRank}${gearBonus > 0 ? `（基础 ${baseRank} + 装备 ${gearBonus}）` : ''}`;
+    skillPopupHTML(s, activeDef, branches, activeBranchId, rank, maxRank, stats, level, gearBonus, baseRank, cycleBonusShown = 0) {
+        const cycleBonus = Math.min(Math.max(0, cycleBonusShown), Math.max(0, gearBonus));
+        const gearOnly = Math.max(0, gearBonus - cycleBonus);
+        const bonusText = gearOnly > 0 || cycleBonus > 0
+            ? `（基础 ${baseRank}${gearOnly > 0 ? ` + 装备 ${gearOnly}` : ''}${cycleBonus > 0 ? ` + 轮回 ${cycleBonus}` : ''}）`
+            : '';
+        const levelText = `${rank}/${maxRank}${bonusText}`;
         const mechDesc = esc(activeDef?.desc || s.desc || '');
         const activeName = activeDef?.name || branches.find((b) => b.id === activeBranchId)?.name || s.name;
         const detailRows = describeSkillDetail(s, activeDef, rank, stats, level);
@@ -2630,6 +2644,7 @@ ${skillDetailHTML(detailRows) || '<div class="de-skill-pop__empty">该技能无�
             ['金币寻找', `${Math.round(stats.goldFind)}%`],
             ['生命/法力回复', `${stats.lifeRegen.toFixed(1)} / ${stats.manaRegen.toFixed(1)} 每秒`],
             ['技能等级加成', `+${Math.round(stats.skillBonus || 0)}`],
+            ...(worldstoneCycleCount(p) > 0 ? [['世界轮回', `${worldstoneCycleCount(p)} 阶 · 全技能额外 +${worldstoneSkillBonus(p)}`]] : []),
             ['称号', (p.quest?.titles || []).join(' · ') || '尚无'],
             ['无尽回响', p.quest?.endless?.unlocked ? '已解锁' : '未解锁'],
         ];
@@ -2653,6 +2668,12 @@ ${skillDetailHTML(detailRows) || '<div class="de-skill-pop__empty">该技能无�
             const baseRank = p.skills[s.id] || 0;
             const rank = skillShownRank(p, s, stats);
             const gearBonus = Math.max(0, rank - baseRank);
+            const cycleShown = baseRank > 0 ? worldstoneSkillBonus(p) : 0;
+            const gearOnly = Math.max(0, gearBonus - cycleShown);
+            const cycleBonus = Math.min(cycleShown, gearBonus);
+            const bonusText = gearOnly > 0 || cycleBonus > 0
+                ? `（基础 ${baseRank}${gearOnly > 0 ? ` + 装备 ${gearOnly}` : ''}${cycleBonus > 0 ? ` + 轮回 ${cycleBonus}` : ''}）`
+                : '';
             const unlocked = p.level >= s.unlock;
             const canAdd = unlocked && baseRank < s.maxRank && p.skillPoints > 0;
             const branches = skillHasBranches(s) ? skillBranches(s) : [];
@@ -2667,11 +2688,11 @@ ${skillDetailHTML(detailRows) || '<div class="de-skill-pop__empty">该技能无�
                 return `<button class="de-branch-chip ${active ? 'is-active' : ''}" ${btnAttrs} data-ui-id="character.branch.${s.id}.${branch.id}" title="${esc(branch.name || branch.id)}">${esc(branch.name || branch.id)}</button>`;
             }).join('');
             // 完整详情缓存给悬浮窗：标题、机制描述、当前分支数值、各分支数值对比。
-            popupCache[s.id] = this.skillPopupHTML(s, activeDef, branches, activeBranchId, rank, s.maxRank, stats, p.level, gearBonus, baseRank);
+            popupCache[s.id] = this.skillPopupHTML(s, activeDef, branches, activeBranchId, rank, s.maxRank, stats, p.level, gearBonus, baseRank, cycleBonus);
             return `<div class="de-skill-row ${unlocked ? '' : 'is-locked'}" data-ui-id="character.skill.${s.id}">
   <button class="de-skill-row__icon de-skill-row__icon--btn" data-action="skillDetail" data-skill-id="${s.id}" data-ui-id="character.skillDetail.${s.id}" title="查看${esc(s.name)}详细数值">${skillArtHTML(p.classId, s)}</button>
   <div class="de-skill-row__main">
-    <div class="de-skill-row__name" data-action="skillDetail" data-skill-id="${s.id}">${esc(s.name)} <span style="color:#c9a227">${rank}/${s.maxRank}${gearBonus > 0 ? `（基础 ${baseRank} + 装备 ${gearBonus}）` : ''}</span></div>
+    <div class="de-skill-row__name" data-action="skillDetail" data-skill-id="${s.id}">${esc(s.name)} <span style="color:#c9a227">${rank}/${s.maxRank}${bonusText}</span></div>
     <div class="de-skill-row__meta">解锁 ${s.unlock} · 法力 ${s.mana} · 冷却 ${(s.cooldown / 1000).toFixed(1)} 秒${activeDef?.name ? ` · ${esc(activeDef.name)}` : ''}</div>
     ${branchChips ? `<div class="de-branch-chips">${branchChips}</div>` : ''}
   </div>
@@ -2812,6 +2833,7 @@ ${content}`;
         <button class="de-btn de-btn--small" data-action="setDepth" data-depth="${Math.min(p.maxDepth, d + 1)}">＋</button>
         <span class="de-panel__hint">/ 最高 ${p.maxDepth}</span>
       </div>
+      <div class="de-panel__hint" data-ui-id="camp.worldstone">当前最深：${p.maxDepth} 层 · 历史最深：${Math.max(p.maxDepth || 1, p.worldstone?.bestDepth || 1)} 层 · 世界轮回：${worldstoneCycleCount(p)} 阶${worldstoneCycleCount(p) > 0 ? ` · 怪物生命 +${Math.round(TUNING.worldstone.cycleMonsterHp * worldstoneCycleCount(p) * 100)}% / 伤害 +${Math.round(TUNING.worldstone.cycleMonsterDamage * worldstoneCycleCount(p) * 100)}% / 防御 +${Math.round(TUNING.worldstone.cycleMonsterDefense * worldstoneCycleCount(p) * 100)}%` : ''}</div>
       <div class="de-panel__row">
         <button class="de-btn de-btn--primary" data-action="enterDungeon" data-depth="${d}" data-ui-id="camp.enterDungeonBtn">进入地牢</button>
         <button class="de-btn de-btn--ghost" data-action="toMenu">主菜单</button>
@@ -2994,17 +3016,19 @@ ${boardCards}
             }
         }
         const recipe = w.ui.cubeRecipe;
+        const recipeOk = !!(recipe && recipe.valid !== false);
+        const craftLabel = recipeOk && recipe.type === 'worldstoneCycle' ? '世界轮回' : '合成';
         return `<div class="de-panel__grid">
   <div>
     <div class="de-panel__section">
       <div class="de-panel__section-title">秘法熔炉</div>
-      <div class="de-panel__hint">装备从背包放入；符文与宝石从「仓库 → 堆叠物」逐份加入，同一种可连续添加。最多 7 份。材料先预留，合成成功才扣除；移除或清空只解除预留。材料产物直接计入堆叠库存。</div>
+      <div class="de-panel__hint">装备从背包放入；符文、宝石与世界之石碎片从「仓库 → 堆叠物」逐份加入，同一种可连续添加。最多 7 份。材料先预留，合成成功才扣除；移除或清空只解除预留。材料产物直接计入堆叠库存。熔炉共 7 格。强化/解缚：1 件装备 + 当阶碎片（强化占 2/3/5 格）；世界轮回：7 枚碎片放满 7 格且不放装备。强化后的底材可继续做成符文之语。</div>
       <div class="de-cube-slots" style="margin-top:10px">${slots.join('')}</div>
-      <div class="de-recipe ${recipe ? '' : 'is-invalid'}" data-ui-id="camp.recipe">
+      <div class="de-recipe ${recipeOk ? '' : 'is-invalid'}" data-ui-id="camp.recipe">
         ${recipe ? `<b>${esc(recipe.name)}</b><br>${esc(recipe.desc)}` : '当前放入的物品不匹配任何配方。'}
       </div>
       <div class="de-panel__row">
-        <button class="de-btn de-btn--primary" data-action="craft" ${recipe ? '' : 'disabled'} data-ui-id="camp.craftBtn">合成</button>
+        <button class="de-btn de-btn--primary" data-action="craft" ${recipeOk ? '' : 'disabled'} data-ui-id="camp.craftBtn">${craftLabel}</button>
         <button class="de-btn de-btn--small" data-action="cubeClear" data-ui-id="camp.cubeClear">清空</button>
         <button class="de-btn de-btn--small" data-action="openStack" data-ui-id="camp.openStack">堆叠物</button>
         <button class="de-btn de-btn--small" data-action="openPanel" data-panel="inventory">打开背包</button>
@@ -3020,6 +3044,9 @@ ${boardCards}
         <div><b>重铸稀有</b>：稀有装备 + 2 颗完美宝石 → 同底材新词缀</div>
         <div><b>打孔</b>：白色/灰色无孔装备 + 1 符文 + 1 完美宝石 → 1～3 孔</div>
         <div><b>暗金铸造</b>：5 件稀有装备 + 2 颗完美宝石 → 随机暗金</div>
+        <div><b>世界之石强化</b>：普通/精良且非符文之语装备 + 当阶 1/2/4 枚碎片（逐阶，单次占 2/3/5 格）→ 基础攻防 ×2/×4/×8（最高 +3；强化底材可继续做成符文之语，但已形成的符文之语不能再强化）</div>
+        <div><b>世界之石解缚</b>：任意装备 + 3 枚碎片（占 4 格）→ 移除等级需求（需求等级变为 1）</div>
+        <div><b>世界轮回</b>：7 枚世界之石碎片（占满 7 格，不放装备）→ 重置通关层数到 1；每阶全技能额外 +1，怪物生命 +8%/伤害 +5%/防御 +5%（上限 20 阶）</div>
       </div>
       <div class="de-panel__hint" style="margin-top:10px">符文之语：在白色/灰色带孔底材中按顺序镶嵌符文。例：法杖 星砂 + 火印 = 萌芽；剑/盾 毒枝 + 冰魄 + 雷骨 + 血契 = 灵息。</div>
     </div>
@@ -3321,15 +3348,16 @@ ${boardCards}
             const full = w.ui.cube.length >= 7;
             const canAdd = !noStock && !full;
             const label = noStock ? (entry.count > 0 ? '已预留' : '未拥有') : full ? '熔炉已满' : '加入一份';
-            return `<button class="de-stack-material ${canAdd ? '' : 'is-unavailable'}" data-action="cubeAddMaterial" data-material-key="${entry.key}" data-ui-id="stash.material.${entry.key}" ${canAdd ? '' : 'disabled'} title="${esc(item.name)}：总数 ${entry.count}，可用 ${entry.available}，预留 ${entry.reserved}">
+            const shardClass = entry.key === WORLDSTONE_KEY ? ' de-stack-material--shard' : '';
+            return `<button class="de-stack-material${shardClass} ${canAdd ? '' : 'is-unavailable'}" data-action="cubeAddMaterial" data-material-key="${entry.key}" data-ui-id="stash.material.${entry.key}" ${canAdd ? '' : 'disabled'} title="${esc(item.name)}：总数 ${entry.count}，可用 ${entry.available}，预留 ${entry.reserved}">
   ${itemArtHTML(item, 'de-item-art--row')}
   <span class="de-stack-material__main"><span style="color:${itemRarityColor(item)}">${esc(item.name)}</span><span class="de-stack-material__quantity">数量 <b>${entry.count}</b> · 可用 ${entry.available}${entry.reserved ? ` · 预留 ${entry.reserved}` : ''}</span></span>
   <span class="de-stack-material__add">${label}</span>
 </button>`;
         });
         return `<div class="de-panel__section de-stack-section">
-  <div class="de-panel__section-title">堆叠物 · 固定 63 项 · 当前角色独享</div>
-  <div class="de-panel__hint">符文与宝石不占背包或一般仓库格位。点击一次向秘法熔炉预留一份，可连续加入；成功合成才扣库存。</div>
+  <div class="de-panel__section-title">堆叠物 · 固定 64 项 · 当前角色独享</div>
+  <div class="de-panel__hint">符文、宝石与世界之石碎片不占背包或一般仓库格位。点击一次向秘法熔炉预留一份，可连续加入；成功合成才扣库存。</div>
   <div class="de-stack-scroll" data-ui-id="stash.stack.scroll"><div class="de-stack-grid" data-ui-id="stash.stack.grid">${rows.join('')}</div></div>
   <div class="de-panel__row de-stack-footer"><span data-ui-id="stash.reserved">熔炉已放入 ${w.ui.cube.length}/7 份</span><button class="de-btn de-btn--small" data-action="campTab" data-tab="cube" data-ui-id="stash.gotoCube">查看秘法熔炉</button><button class="de-btn de-btn--small" data-action="cubeClear">解除全部预留</button></div>
 </div>`;
@@ -3883,7 +3911,7 @@ ${boardCards}
         <b>键鼠</b>：WASD/方向键移动；鼠标瞄准，按住左键或空格可手动指定方向并普攻；1/2/3/4 手动释放主动技能；Z/X 喝药；F 拾取/交互；I 背包；C 角色；O 目标；B 营地；Esc 关闭面板。<br>
         <b>手机横屏</b>：左摇杆移动；按住右侧攻击球可手动指定方向并持续普攻；按住技能图标拖动出现方向指示器，松开后按拖拽方向释放；轻点则按当前朝向释放。拖拽技能时，自动普攻不抢朝向。<br>
         <b>自动普攻</b>：近战自动朝向并攻击进入原普攻范围的最近无遮挡敌人；法师自动朝向并普攻当前屏幕内已照亮且无遮挡的最近敌人。手动指定方向优先，移动与主动技能仍由你手动操作。<br>
-        <b>自动药水</b>：存活且生命低于 30% 时自动喝红药；合法技能缺蓝时尝试一瓶蓝药并按原方向释放。红蓝共享 0.9 秒冷却，一瓶不足不连喝、不延迟补放；死亡、暂停、加载和面板期间不执行。<br>
+        <b>自动药水</b>：存活且生命低于阈值自动喝红药、法力低于阈值自动喝蓝药；合法技能缺蓝、以及命中后按次扣蓝的技能（伤害转化、祝福之剑）付费前也会先尝试一瓶蓝药。红蓝共享 0.9 秒冷却，一瓶不足不连喝、不延迟补放；死亡、暂停、加载和面板期间不执行。<br>
         <b>材料仓库</b>：仓库分一般仓库与堆叠物；符文、宝石直接计数，不占格位。镶嵌使用可用数量；熔炉放入只预留，合成成功才扣。<br>
         <b>伤害飘字</b>：普通伤害显示 1.6 秒，暴击显示 1.8 秒；缓慢上浮，末尾淡出。各类飘字可在「设置 → 飘字设定」中单独开启或关闭。<br>
         <b>云端存档</b>：登录 TapTap 后进度可跨设备保存；自动上传默认开启，每次本地存档成功后同步云端。可在「设置 → 存档管理」关闭自动上传或随时手动上传。
@@ -4379,7 +4407,27 @@ ${boardCards}
         }
         if (action === 'cubeRemove') { this.events.emit('game:cubeRemove', { itemId: ds.itemId }); return; }
         if (action === 'cubeClear') { this.events.emit('game:cubeClear'); return; }
-        if (action === 'craft') { this.events.emit('game:cubeCraft'); return; }
+        if (action === 'craft') {
+            const recipe = w.ui?.cubeRecipe;
+            if (recipe?.type === 'worldstoneCycle' && recipe.valid !== false) {
+                const next = worldstoneCycleCount(p) + 1;
+                const cfg = TUNING.worldstone;
+                const hp = Math.round(cfg.cycleMonsterHp * next * 100);
+                const dmg = Math.round(cfg.cycleMonsterDamage * next * 100);
+                const def = Math.round(cfg.cycleMonsterDefense * next * 100);
+                const bonus = Math.round(cfg.cycleSkillBonus * next);
+                this.showConfirm({
+                    title: '世界轮回确认',
+                    message: `将消耗 ${cfg.cycleCost} 枚世界之石碎片，重置当前角色通关层数（当前最深 ${p.maxDepth} 层 → 1 层），并清空未完成的远征与检查点。\n世界轮回将升至 ${next} 阶：全技能额外 +${bonus}；怪物生命 +${hp}%、伤害 +${dmg}%、防御 +${def}%。\n角色等级、装备、仓库、公共库、首通与一次性奖励记录保留。`,
+                    confirmLabel: '确认轮回',
+                    danger: true,
+                    onConfirm: () => this.events.emit('game:cubeCraft', { confirmed: true }),
+                });
+                return;
+            }
+            this.events.emit('game:cubeCraft');
+            return;
+        }
         if (action === 'socketMenu') {
             this.local.socketTargetId = ds.itemId;
             this.refreshInventoryDetail();
@@ -4392,10 +4440,11 @@ ${boardCards}
         }
         if (action === 'sell') {
             const item = p?.inventory.find((i) => i.id === ds.itemId);
-            if (item && (item.rarity === 'unique' || item.rarity === 'set' || item.runeword)) {
+            if (item && (item.rarity === 'unique' || item.rarity === 'set' || item.runeword || hasWorldstoneInvestment(item))) {
+                const invested = hasWorldstoneInvestment(item);
                 this.showConfirm({
                     title: '出售高价值装备？',
-                    message: `${item.name} 会以 ${sellPrice(item)} 金币出售。出售后无法找回。`,
+                    message: `${item.name} 会以 ${sellPrice(item)} 金币出售。${invested ? '该装备带有世界之石强化/解缚，出售后无法找回。' : '出售后无法找回。'}`,
                     confirmLabel: '出售',
                     danger: true,
                     onConfirm: () => this.events.emit('game:sell', { itemId: item.id, source: 'inventory' }),

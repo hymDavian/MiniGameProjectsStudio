@@ -5,6 +5,7 @@
 import { BASES, BASE_BY_KEY, AFFIXES, UNIQUES, UNIQUE_BY_KEY, SETS, GEM_BY_KEY, GEM_TIER_NAMES, RUNES, RUNE_BY_KEY, RUNEWORDS, RUNEWORD_BY_KEY, RARE_PREFIX_NAMES, RARE_SUFFIX_NAMES } from './data/items.js';
 import { clamp, RARITIES, rarityOf } from './data/core.js';
 import { TUNING } from '../config/tuning.js';
+import { sanitizeWorldstoneItem, WORLDSTONE_KEY, WORLDSTONE_NAME } from './worldstone.js';
 
 let itemSeq = 1;
 function nextItemId() {
@@ -499,16 +500,17 @@ export function rollGem(rng, depth) {
 export const STACKED_RUNE_KEYS = RUNES.map((rune) => rune.key);
 export const STACKED_GEM_KEYS = Object.keys(GEM_BY_KEY);
 
-/** 堆叠页的稳定材料键；只覆盖 33 种符文与 6×5 种宝石。 */
+/** 堆叠页的稳定材料键：世界之石碎片、33 种符文与 6×5 种宝石。 */
 export function materialKey(item) {
     if (!item) return '';
+    if (item.kind === 'shard') return WORLDSTONE_KEY;
     if (item.kind === 'rune' && RUNE_BY_KEY[item.runeKey]) return `rune:${item.runeKey}`;
     if (item.kind === 'gem' && GEM_BY_KEY[item.gemKey]) return `gem:${item.gemKey}:${clamp(item.tier | 0, 0, 4)}`;
     return '';
 }
 
 export function createStackInventory(raw = null) {
-    const result = {};
+    const result = { [WORLDSTONE_KEY]: 0 };
     for (const key of STACKED_RUNE_KEYS) result[`rune:${key}`] = 0;
     for (const key of STACKED_GEM_KEYS) {
         for (let tier = 0; tier < 5; tier++) result[`gem:${key}:${tier}`] = 0;
@@ -524,6 +526,17 @@ export function createStackInventory(raw = null) {
 
 export function stackItemFromMaterialKey(key, count = 1) {
     if (typeof key !== 'string') return null;
+    if (key === WORLDSTONE_KEY) {
+        return {
+            id: `stack:${key}`,
+            kind: 'shard',
+            name: WORLDSTONE_NAME,
+            materialKey: key,
+            stack: Math.max(1, Math.floor(count) || 1),
+            rarity: 'normal',
+            value: 0,
+        };
+    }
     if (key.indexOf('rune:') === 0) {
         const runeKey = key.slice(5);
         if (!RUNE_BY_KEY[runeKey]) return null;
@@ -710,6 +723,7 @@ export function sellPrice(item) {
 
 export function itemRarityColor(item) {
     if (!item) return RARITIES.normal.color;
+    if (item.kind === 'shard') return '#e0c36a';
     if (item.runeword) return '#e0a83f';
     if (item.rarity === 'normal' && item.sockets && item.sockets.length > 0) return '#a9a9a9';
     return rarityOf(item).color;
@@ -726,6 +740,17 @@ export function sanitizeItem(raw) {
         const def = GEM_BY_KEY[raw.gemKey];
         if (!def) return null;
         return Object.assign({}, raw, { tier: clamp(raw.tier | 0, 0, 4), stack: clamp(raw.stack || 1, 1, 99) });
+    }
+    if (raw.kind === 'shard') {
+        return {
+            id: String(raw.id || `stack:${WORLDSTONE_KEY}`),
+            kind: 'shard',
+            name: WORLDSTONE_NAME,
+            materialKey: WORLDSTONE_KEY,
+            stack: Math.max(1, Math.floor(Number(raw.stack) || 1)),
+            rarity: 'normal',
+            value: 0,
+        };
     }
     const base = BASE_BY_KEY[raw.baseKey];
     if (!base) return null;
@@ -791,6 +816,7 @@ export function sanitizeItem(raw) {
         item.name = `${runeword.name} ${base.name}`;
     }
     ensureDurability(item);
+    sanitizeWorldstoneItem(item);
     return item;
 }
 

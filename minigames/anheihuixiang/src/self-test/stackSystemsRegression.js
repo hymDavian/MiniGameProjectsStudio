@@ -9,14 +9,22 @@ import { Store } from '../core/store.js';
 import { StateMachine } from '../core/stateMachine.js';
 import { WorldSystem, createInitialWorld } from '../game/world.js';
 import { TutorialGuide } from '../game/tutorial.js';
-import { createProfile, sanitizeProfile, deriveStats, addToInventory, addToStash } from '../game/player.js';
-import { createEquipment, makeGem, makeRune, materialKey, createStackInventory } from '../game/itemFactory.js';
+import { createProfile, sanitizeProfile, deriveStats, effectiveSkillRank, addToInventory, addToStash, stashCapacity, INVENTORY_SIZE } from '../game/player.js';
+import { createEquipment, makeGem, makeRune, materialKey, createStackInventory, sellPrice, socketItem, sanitizeItem, stackItemFromMaterialKey } from '../game/itemFactory.js';
+import { sanitizeSharedStash } from '../game/sharedStash.js';
+import { canStorePaidItem } from '../game/paidServices.js';
+import { skillShownRank } from '../game/ui.js';
+import {
+    WORLDSTONE_KEY, rollWorldstoneShard, worldstoneDropChance, challengeDeepest,
+} from '../game/worldstone.js';
 import { availableCount, reservedCount, stackCount } from '../game/stackInventory.js';
 import { getClass } from '../game/data/classes.js';
 import { BASE_BY_KEY, GEM_BY_KEY, RUNES } from '../game/data/items.js';
 import { createRng } from '../game/rng.js';
 import { generateDungeon, markVisibility } from '../game/dungeon.js';
 import { loadingPort, loadingSnapshot } from '../game/loading.js';
+import { BOSSES, MONSTERS } from '../game/data/monsters.js';
+import { TUNING } from '../config/tuning.js';
 
 const SEED = 0x51ac7e57;
 const REWARDS = ['sample', 'base', 'rune1', 'rune2', 'gem1', 'gem2', 'gem3'];
@@ -191,7 +199,7 @@ export function runStackSystemsRegression() {
         const characters = ['sorceress', 'paladin', 'berserker', 'druid'].map((classId) => createProfile(classId));
         for (const profile of characters) {
             const keys = Object.keys(profile.stackInventory);
-            check(profile.version === 4 && keys.length === 63, `${profile.classId}: 63 v4 material entries`);
+            check(profile.version === 7 && keys.length === 64 && keys[0] === WORLDSTONE_KEY, `${profile.classId}: 64 v7 material entries`);
             check(keys.filter((key) => key.startsWith('rune:')).length === 33, `${profile.classId}: 33 runes`);
             check(keys.filter((key) => key.startsWith('gem:')).length === 30, `${profile.classId}: 30 gems`);
             check(Object.values(profile.stackInventory).every((count) => count === 0), `${profile.classId}: zero starting materials`);
@@ -259,7 +267,7 @@ export function runStackSystemsRegression() {
             if (key) expected[key] += item.stack || 1;
         }
         const migrated = sanitizeProfile(raw);
-        check(migrated?.version === 4, 'v3 becomes v4');
+        check(migrated?.version === 7, 'v3 becomes v7');
         check(same(migrated.stackInventory, expected), 'bag + stash totals conserved, including >99 before slot truncation');
         check(migrated.inventory.length === 50 && migrated.stash.length === 60, 'all legal equipment slots retained');
         check(same(migrated.inventory.map((i) => i.id), raw.inventory.filter((i) => !materialKey(i)).map((i) => i.id))
@@ -761,6 +769,78 @@ export function runStackSystemsRegression() {
         check(used.ok && redBlocked.reason === 'cooldown' && same(afterBlue, resources(blue)), 'blue blocks both automatic and manual red');
     });
 
+    test('potion', 'automatic blue potion follows mana threshold', () => {
+        const f = fixture({ run: true });
+        combatReady(f);
+        const maxMana = f.run.stats.maxMana;
+        f.profile.potions.mp = 2;
+        f.run.player.mana = Math.max(1, Math.round(maxMana * TUNING.economy.autoMpThreshold - 1));
+        const res = f.system.tryAutoMpPotion(f.run);
+        check(res?.ok && f.profile.potions.mp === 1
+            && f.run.player.mana > maxMana * TUNING.economy.autoMpThreshold, 'below threshold drinks one blue');
+        const mp = f.profile.potions.mp;
+        f.run.player.mana = maxMana;
+        f.system.tryAutoMpPotion(f.run);
+        check(f.profile.potions.mp === mp, 'full mana does not drink');
+    });
+
+    test('potion', 'hit-drain conversion tries blue bottle before closing', () => {
+        const target = MONSTERS.find((entry) => entry.key === 'fallen') || MONSTERS[0];
+        const f = fixture({ classId: 'berserker', run: true });
+        combatReady(f);
+        const m = f.system.createMonster(target, f.run.player.x + 30, f.run.player.y, 1, 'normal', f.system.rng);
+        f.run.monsters.push(m);
+        f.run.player.facing = { x: 1, y: 0 };
+        f.system.addBuff(f.run, { id: 'damage_convert', name: '伤害转化', duration: Number.POSITIVE_INFINITY, mods: [], color: '#ffb08a' });
+        const cost = Math.max(1, Math.round(f.run.stats.maxMana * TUNING.passive.damageConvertManaPerHitRatio));
+        f.run.player.mana = cost - 1;
+        f.profile.potions.mp = 2;
+        f.system.basicAttack(f.run, { x: 1, y: 0 });
+        check(f.run.player.buffs.some((b) => b.id === 'damage_convert'), 'bottle keeps conversion active');
+        check(f.profile.potions.mp === 1, 'hit drain consumed one bottle');
+        check(f.run.player.mana > 0, 'mana not emptied');
+
+        const f2 = fixture({ classId: 'berserker', run: true });
+        combatReady(f2);
+        const m2 = f2.system.createMonster(target, f2.run.player.x + 30, f2.run.player.y, 1, 'normal', f2.system.rng);
+        f2.run.monsters.push(m2);
+        f2.run.player.facing = { x: 1, y: 0 };
+        f2.system.addBuff(f2.run, { id: 'damage_convert', name: '伤害转化', duration: Number.POSITIVE_INFINITY, mods: [], color: '#ffb08a' });
+        const cost2 = Math.max(1, Math.round(f2.run.stats.maxMana * TUNING.passive.damageConvertManaPerHitRatio));
+        f2.run.player.mana = cost2 - 1;
+        f2.profile.potions.mp = 0;
+        f2.system.basicAttack(f2.run, { x: 1, y: 0 });
+        check(!f2.run.player.buffs.some((b) => b.id === 'damage_convert'), 'no bottle closes conversion');
+        check(f2.run.player.mana === 0, 'insufficient mana emptied');
+    });
+
+    test('potion', 'conversion element accounts for penetration, vulnerability and armor', () => {
+        const f = fixture({ run: true });
+        f.run.stats.elemPen = 25;
+        const vulnTarget = {
+            defense: 10, level: 5,
+            resist: { physical: 30, fire: 30, cold: 30, light: 30, poison: 20 },
+            vuln: { until: f.system.time + 5000, poison: 40 },
+        };
+        check(f.system.bestConvertElement(vulnTarget, f.run) === 'fire', 'vulnerability flips poison away');
+        const penTarget = {
+            defense: 10, level: 5,
+            resist: { physical: 30, fire: 40, cold: 30, light: 30, poison: 20 },
+        };
+        check(f.system.bestConvertElement(penTarget, f.run) === 'poison', 'penetration flips to weak poison');
+        f.run.stats.elemPen = 0;
+        const armorTarget = {
+            defense: 100, level: 5,
+            resist: { physical: 0, fire: 20, cold: 30, light: 30, poison: 30 },
+        };
+        check(f.system.bestConvertElement(armorTarget, f.run) === 'fire', 'heavy armor loses to fire');
+        const close = {
+            defense: 10, level: 5,
+            resist: { physical: 10, fire: 12, cold: 10, light: 11, poison: 12 },
+        };
+        check(f.system.bestConvertElement(close, f.run) === 'physical', 'near ties keep physical');
+    });
+
     for (const guard of ['paused', 'openPanel', 'dead', 'deadScreen', 'loadingState']) {
         test('potion', `combat protection ${guard}`, () => {
             const f = fixture({ run: true, state: guard === 'loadingState' ? 'loading' : 'playing' });
@@ -789,6 +869,328 @@ export function runStackSystemsRegression() {
             check(same(before, resources(f)) && f.system.time === time && f.run.elapsed === elapsed, 'blocked potion/cast/update cannot spend, act, or advance cooldown time');
         });
     }
+
+    test('inventory', 'worldstone shard, forge and cycle', () => {
+        const failRng = { chance: () => false };
+        const boss = { isBoss: true };
+        check(worldstoneDropChance(19) === 0 && worldstoneDropChance(20) === 0.06
+            && worldstoneDropChance(30) === 0.09 && worldstoneDropChance(80) === 0.24
+            && worldstoneDropChance(200) === 0.24, 'shard chance follows depth curve and cap');
+        const pity = createProfile('sorceress');
+        check(pity.stackInventory[WORLDSTONE_KEY] === 0 && pity.worldstone.dryKills === 0, 'new profile starts with zero shards and dry kills');
+        for (let i = 0; i < 11; i++) {
+            const miss = rollWorldstoneShard(pity, boss, 25, failRng);
+            check(!miss.drop && !miss.ignored && pity.worldstone.dryKills === i + 1, `dry kill ${i + 1}`);
+        }
+        const guaranteed = rollWorldstoneShard(pity, boss, 25, failRng);
+        check(guaranteed.drop && pity.worldstone.dryKills === 0, '12th boss kill drops and resets pity');
+        const dry = pity.worldstone.dryKills;
+        const shallow = rollWorldstoneShard(pity, boss, 19, failRng);
+        const trash = rollWorldstoneShard(pity, { isBoss: false }, 40, { chance: () => true });
+        check(shallow.ignored && !shallow.drop && trash.ignored && pity.worldstone.dryKills === dry, 'shallow and non-boss rolls do not move pity');
+
+        const legacy = createProfile('sorceress');
+        legacy.version = 6;
+        delete legacy.worldstone;
+        const oldStacks = createStackInventory();
+        delete oldStacks[WORLDSTONE_KEY];
+        oldStacks['rune:El'] = 4;
+        legacy.stackInventory = oldStacks;
+        const sibling = createProfile('paladin');
+        const loadedLegacy = sanitizeProfile(copy(legacy));
+        check(loadedLegacy.version === 7 && loadedLegacy.stackInventory[WORLDSTONE_KEY] === 0
+            && loadedLegacy.stackInventory['rune:El'] === 4
+            && Object.keys(loadedLegacy.stackInventory).length === 64
+            && loadedLegacy.worldstone.cycles === 0 && loadedLegacy.worldstone.dryKills === 0, 'old 63-key save gains a zero shard stack');
+        check(sibling.stackInventory['rune:El'] === 0 && sibling.stackInventory[WORLDSTONE_KEY] === 0, 'sibling character stacks stay independent');
+        const piled = stackItemFromMaterialKey(WORLDSTONE_KEY);
+        piled.stack = 137;
+        check(addToInventory(legacy, piled).ok && legacy.stackInventory[WORLDSTONE_KEY] === 137
+            && !legacy.inventory.some((item) => item.kind === 'shard'), 'shard stacks above 99 and does not take a bag slot');
+
+        function camp(classId = 'sorceress') {
+            const f = fixture({ classId, run: true });
+            f.data.area = 'camp';
+            return f;
+        }
+        function white(f, baseKey, rarity = 'normal') {
+            const base = BASE_BY_KEY[baseKey];
+            const item = equipment(f, baseKey, rarity, 40, 0);
+            item.ethereal = false;
+            item.baseDamage = base.damage ? [base.damage[0], base.damage[1]] : null;
+            item.baseDefense = base.defense || 0;
+            item.req = base.req;
+            item.value = base.value;
+            item.sockets = [];
+            item.maxSockets = 0;
+            item.runeword = null;
+            if (rarity !== 'superior') item.mods = [];
+            delete item.worldstoneTier;
+            delete item.worldstoneBase;
+            delete item.reqRemoved;
+            return item;
+        }
+        function put(f, item, shards) {
+            f.system.cubeClear();
+            if (item && !f.profile.inventory.some((entry) => entry.id === item.id)) grant(f, item);
+            material(f, WORLDSTONE_KEY, shards);
+            if (item) f.system.cubeAdd(item.id);
+            reserve(f, WORLDSTONE_KEY, shards);
+        }
+        function damageOf(item) {
+            return `${item.baseDamage[0]}-${item.baseDamage[1]}`;
+        }
+
+        const f = camp();
+        material(f, WORLDSTONE_KEY, 8);
+        for (let i = 0; i < 8; i++) f.system.cubeAddMaterial(WORLDSTONE_KEY);
+        check(f.data.ui.cube.length === 7, 'eighth shard reservation is blocked by the 7-slot cube');
+        f.system.cubeClear();
+
+        const sword = white(f, 'sword1');
+        const swordPrice = sellPrice(sword);
+        put(f, sword, 2);
+        check(!f.data.ui.cubeRecipe, 'wrong shard count is not a recipe');
+        check(f.system.cubeCraft()?.reason === 'no_recipe' && stackCount(f.profile, WORLDSTONE_KEY) === 2, 'mismatch craft consumes nothing');
+
+        put(f, sword, 1);
+        check(f.system.cubeCraft()?.ok === true && damageOf(sword) === '26-48' && sword.worldstoneTier === 1, 'sword +1 doubles 13-24');
+        check(sellPrice(sword) === swordPrice && sword.value === BASE_BY_KEY.sword1.value, 'enhance does not change sell price');
+        put(f, sword, 2);
+        check(f.system.cubeCraft()?.ok === true && damageOf(sword) === '52-96' && sword.worldstoneTier === 2, 'sword +2 is x4');
+        put(f, sword, 4);
+        check(f.system.cubeCraft()?.ok === true && damageOf(sword) === '104-192' && sword.worldstoneTier === 3, 'sword +3 is x8');
+        const beforeCap = stackCount(f.profile, WORLDSTONE_KEY);
+        put(f, sword, 4);
+        check(f.data.ui.cubeRecipe?.valid === false && /上限/.test(f.data.ui.cubeRecipe.reason || ''), '+3 sword explains the cap');
+        check(f.system.cubeCraft()?.reason === 'invalid_recipe' && stackCount(f.profile, WORLDSTONE_KEY) === beforeCap + 4, 'cap rejection does not consume shards');
+
+        const armor = white(f, 'armor3');
+        put(f, armor, 1);
+        check(f.system.cubeCraft()?.ok === true && armor.baseDefense === 600, 'armor +1 doubles 300');
+        put(f, armor, 2);
+        check(f.system.cubeCraft()?.ok === true && armor.baseDefense === 1200, 'armor +2 is x4');
+        put(f, armor, 4);
+        check(f.system.cubeCraft()?.ok === true && armor.baseDefense === 2400 && armor.worldstoneBase.defense === 300, 'armor +3 is x8 from the snapshot');
+
+        const superior = white(f, 'armor3', 'superior');
+        superior.mods = [{ stat: 'enhancedDefense', value: 12 }];
+        put(f, superior, 1);
+        check(f.system.cubeCraft()?.ok === true && superior.baseDefense === 600
+            && superior.mods[0].value === 12, 'superior enhanced defense stays on the doubled base');
+
+        const holed = white(f, 'sword1');
+        holed.sockets = [null];
+        holed.maxSockets = 1;
+        put(f, holed, 1);
+        check(f.system.cubeCraft()?.ok === true && holed.worldstoneTier === 1
+            && holed.sockets.length === 1 && !holed.sockets[0] && !holed.runeword, 'socketed non-runeword white can be enhanced');
+
+        const magic = white(f, 'sword1', 'magic');
+        magic.rarity = 'magic';
+        put(f, magic, 1);
+        check(/魔法/.test(f.data.ui.cubeRecipe?.reason || '') && f.system.cubeCraft()?.reason === 'invalid_recipe'
+            && stackCount(f.profile, WORLDSTONE_KEY) === 1 && !magic.worldstoneTier, 'magic gear is rejected without spending shards');
+        const ring = white(f, 'ring0');
+        put(f, ring, 1);
+        check(/没有可翻倍/.test(f.data.ui.cubeRecipe?.reason || ''), 'jewelry cannot be enhanced');
+        const word = white(f, 'staff0');
+        word.runeword = { key: 'leaf', name: '萌芽', mods: [], desc: '' };
+        put(f, word, 1);
+        check(/符文之语/.test(f.data.ui.cubeRecipe?.reason || '') && f.system.cubeCraft()?.reason === 'invalid_recipe'
+            && stackCount(f.profile, WORLDSTONE_KEY) === 1, 'existing runeword cannot be enhanced');
+
+        const unbound = white(f, 'sword1');
+        put(f, unbound, 3);
+        check(f.data.ui.cubeRecipe?.type === 'worldstoneUnbind' && f.system.cubeCraft()?.ok === true
+            && unbound.req === 1 && unbound.reqRemoved === true, 'three shards remove level requirement');
+        put(f, unbound, 3);
+        check(/已解除等级需求/.test(f.data.ui.cubeRecipe?.reason || '') && f.system.cubeCraft()?.reason === 'invalid_recipe'
+            && stackCount(f.profile, WORLDSTONE_KEY) === 3, 'already unbound item is not a recipe');
+        const bare = white(f, 'staff0');
+        put(f, bare, 3);
+        check(/已无等级需求/.test(f.data.ui.cubeRecipe?.reason || ''), 'requirement 1 is not an unbind recipe');
+
+        const rare = white(f, 'armor3', 'rare');
+        rare.rarity = 'rare';
+        rare.reqRemoved = true;
+        rare.req = 1;
+        grant(f, rare);
+        material(f, 'gem:ruby:4', 2);
+        f.system.cubeClear();
+        f.system.cubeAdd(rare.id);
+        reserve(f, 'gem:ruby:4', 2);
+        const rareIds = new Set(f.profile.inventory.map((item) => item.id));
+        check(f.system.cubeCraft()?.type === 'rerollRare' || f.data.ui.cube.length === 0, 'reroll of an unbound rare runs');
+        const rerolled = f.profile.inventory.find((item) => item.baseKey === 'armor3' && !rareIds.has(item.id));
+        check(!!rerolled && rerolled.reqRemoved === true && rerolled.req === 1 && rerolled.rarity === 'rare', 'reroll keeps the unbound flag');
+
+        const staff = white(f, 'staff0');
+        put(f, staff, 1);
+        check(f.system.cubeCraft()?.ok === true && damageOf(staff) === '8-16', 'staff +1');
+        put(f, staff, 2);
+        check(f.system.cubeCraft()?.ok === true && damageOf(staff) === '16-32', 'staff +2');
+        put(f, staff, 4);
+        check(f.system.cubeCraft()?.ok === true && damageOf(staff) === '32-64' && staff.worldstoneTier === 3, 'staff +3');
+        staff.sockets = [null, null];
+        staff.maxSockets = 2;
+        check(socketItem(staff, makeRune('Tir'), f.system.rng).ok, 'leaf first rune sockets');
+        const leaf = socketItem(staff, makeRune('Ral'), f.system.rng);
+        check(leaf.runeword?.key === 'leaf' && damageOf(staff) === '32-64' && staff.worldstoneTier === 3, 'runeword keeps the enhanced base');
+        put(f, staff, 4);
+        check(/符文之语/.test(f.data.ui.cubeRecipe?.reason || '') && f.system.cubeCraft()?.reason === 'invalid_recipe', 'finished runeword cannot be enhanced further');
+        const savedStaff = sanitizeItem(copy(staff));
+        const shared = sanitizeSharedStash([copy(staff)]);
+        check(savedStaff.worldstoneTier === 3 && savedStaff.runeword?.key === 'leaf' && damageOf(savedStaff) === '32-64', 'sanitize keeps tier and runeword');
+        check(shared.length === 1 && shared[0].worldstoneTier === 3 && shared[0].runeword?.key === 'leaf', 'shared stash keeps tier and runeword');
+        const untouched = sanitizeItem(white(f, 'helm0'));
+        check(untouched && !Object.prototype.hasOwnProperty.call(untouched, 'worldstoneTier')
+            && !Object.prototype.hasOwnProperty.call(untouched, 'reqRemoved'), 'untouched items do not grow worldstone fields');
+
+        const junk = white(f, 'helm0');
+        const junkMagic = white(f, 'helm0', 'magic');
+        junkMagic.rarity = 'magic';
+        const invested = white(f, 'armor0');
+        invested.worldstoneTier = 1;
+        invested.worldstoneBase = { damage: null, defense: invested.baseDefense };
+        invested.baseDefense *= 2;
+        const freed = white(f, 'helm1', 'magic');
+        freed.rarity = 'magic';
+        freed.reqRemoved = true;
+        freed.req = 1;
+        for (const item of [junk, junkMagic, invested, freed]) grant(f, item);
+        const goldBefore = f.profile.gold;
+        f.system.sellJunk();
+        check(!f.profile.inventory.some((item) => item.id === junk.id || item.id === junkMagic.id), 'plain white and magic still sell as junk');
+        check(f.profile.inventory.some((item) => item.id === invested.id)
+            && f.profile.inventory.some((item) => item.id === freed.id), 'enhanced and unbound items stay out of junk sale');
+        check(f.profile.gold > goldBefore, 'junk sale still pays for the unprotected items');
+
+        const packed = camp();
+        const packedSword = white(packed, 'sword1');
+        grant(packed, packedSword);
+        while (packed.profile.inventory.length < INVENTORY_SIZE) grant(packed, equipment(packed));
+        while (packed.profile.stash.length < stashCapacity(packed.profile)) grant(packed, equipment(packed), true);
+        check(!canStorePaidItem(packed.profile), 'bag and stash are both full');
+        put(packed, packedSword, 1);
+        check(packed.system.cubeCraft()?.ok === true && packedSword.worldstoneTier === 1, 'full storage does not block enhance');
+        put(packed, packedSword, 3);
+        check(packed.system.cubeCraft()?.ok === true && packedSword.reqRemoved === true, 'full storage does not block unbind');
+
+        const cycle = camp();
+        cycle.profile.maxDepth = 24;
+        cycle.profile.selectedDepth = 18;
+        cycle.profile.worldstone.bestDepth = 30;
+        cycle.profile.quest.firstClears = [20];
+        cycle.data.runCheckpoint = { depth: 12, savedAt: 1, source: 'expedition', blessingCount: 0 };
+        material(cycle, WORLDSTONE_KEY, 7);
+        reserve(cycle, WORLDSTONE_KEY, 7);
+        cycle.data.area = 'menu';
+        cycle.system.updateCubeRecipe();
+        check(/营地/.test(cycle.data.ui.cubeRecipe?.reason || ''), 'cycle outside camp explains itself');
+        const outside = cycle.system.cubeCraft({ confirmed: true });
+        check(outside?.reason === 'invalid_recipe' && stackCount(cycle.profile, WORLDSTONE_KEY) === 7 && cycle.profile.worldstone.cycles === 0, 'blocked cycle spends nothing');
+        cycle.data.area = 'camp';
+        cycle.profile.maxDepth = 19;
+        cycle.system.updateCubeRecipe();
+        check(/解锁/.test(cycle.data.ui.cubeRecipe?.reason || ''), 'cycle below depth 20 explains itself');
+        cycle.profile.maxDepth = 24;
+        cycle.system.updateCubeRecipe();
+        const toasts = cycle.toasts.length;
+        check(cycle.system.cubeCraft()?.reason === 'need_confirm' && cycle.toasts.length === toasts
+            && stackCount(cycle.profile, WORLDSTONE_KEY) === 7, 'cycle without confirm does not consume or toast');
+        cycle.system.worldstoneBusy = true;
+        check(cycle.system.cubeCraft({ confirmed: true })?.reason === 'busy'
+            && stackCount(cycle.profile, WORLDSTONE_KEY) === 7, 'busy cycle does not double-apply');
+        cycle.system.worldstoneBusy = false;
+        const done = cycle.system.cubeCraft({ confirmed: true });
+        check(done?.ok === true && cycle.profile.worldstone.cycles === 1 && cycle.profile.maxDepth === 1
+            && cycle.profile.selectedDepth === 1 && cycle.profile.worldstone.bestDepth === 30
+            && cycle.data.run === null && cycle.data.runCheckpoint === null
+            && same(cycle.profile.quest.firstClears, [20]) && stackCount(cycle.profile, WORLDSTONE_KEY) === 0, 'cycle resets depth and keeps history');
+        check(challengeDeepest(cycle.profile) === 30, 'leaderboard depth uses the historical best');
+        check(cycle.system.cubeCraft({ confirmed: true })?.reason === 'no_recipe'
+            && cycle.profile.worldstone.cycles === 1, 'immediate second craft does not add another cycle');
+        const reborn = sanitizeProfile(copy(cycle.profile));
+        check(reborn.maxDepth === 1 && reborn.worldstone.cycles === 1 && reborn.worldstone.bestDepth === 30
+            && same(reborn.quest.firstClears, [20]), 'sanitize keeps a cycled depth instead of restoring first clears');
+        const fresh = createProfile('sorceress');
+        fresh.maxDepth = 1;
+        fresh.quest.firstClears = [9];
+        fresh.worldstone.cycles = 0;
+        check(sanitizeProfile(fresh).maxDepth === 10, 'uncycled profiles still reconcile from first clears');
+
+        const capped = camp();
+        capped.profile.worldstone.cycles = 20;
+        capped.profile.maxDepth = 20;
+        const cappedSword = white(capped, 'sword1');
+        put(capped, null, 7);
+        material(capped, WORLDSTONE_KEY, 7);
+        reserve(capped, WORLDSTONE_KEY, 7);
+        check(/上限/.test(capped.data.ui.cubeRecipe?.reason || '') && capped.system.cubeCraft({ confirmed: true })?.reason === 'invalid_recipe'
+            && capped.profile.worldstone.cycles === 20 && stackCount(capped.profile, WORLDSTONE_KEY) === 7, 'cycle 20 cannot cycle again');
+        put(capped, cappedSword, 1);
+        check(capped.system.cubeCraft()?.ok === true && cappedSword.worldstoneTier === 1, 'cycle cap still allows enhance');
+
+        const paladin = createProfile('paladin');
+        paladin.skills.aura = 1;
+        for (const slot of Object.keys(paladin.equipment)) paladin.equipment[slot] = null;
+        const echoed = copy(paladin);
+        echoed.worldstone.cycles = 1;
+        const calm = deriveStats(paladin, { auraId: 'might' });
+        const loud = deriveStats(echoed, { auraId: 'might' });
+        check(loud.skillBonus === calm.skillBonus + 1 && loud.damagePercent === calm.damagePercent + 5, 'one cycle adds +1 skill and +5 might');
+        const mage = createProfile('sorceress');
+        mage.worldstone.cycles = 1;
+        mage.skills.fireball = 0;
+        mage.skills.frost_nova = 1;
+        const mageStats = deriveStats(mage);
+        check(skillShownRank(mage, { id: 'fireball' }, mageStats) === 0 && mageStats.skillBonus === 1, 'unlearned skills stay at 0 while the bonus exists');
+        mage.skills.fireball = 10;
+        const cappedSkill = deriveStats(mage);
+        check(effectiveSkillRank(mage, cappedSkill, 'fireball') === 11, 'manual rank cap does not absorb the cycle bonus');
+
+        const quiet = fixture({ run: true });
+        const loudWorld = fixture({ run: true });
+        loudWorld.profile.worldstone.cycles = 1;
+        const rngA = createRng(SEED);
+        const rngB = createRng(SEED);
+        const mobA = quiet.system.createMonster(MONSTERS[0], 10, 10, 12, 'normal', rngA);
+        const mobB = loudWorld.system.createMonster(MONSTERS[0], 10, 10, 12, 'normal', rngB);
+        check(near(mobB.damage / mobA.damage, 1.05) && near(mobB.defense / mobA.defense, 1.05)
+            && Math.abs(mobB.hp - mobA.hp * 1.08) <= 1.5
+            && mobB.exp === mobA.exp && mobB.gold === mobA.gold && mobB.speed === mobA.speed, 'cycle scales monster life, damage and defense only');
+        const bossA = quiet.system.createBoss(BOSSES[0], 10, 10, 20, createRng(SEED));
+        const bossB = loudWorld.system.createBoss(BOSSES[0], 10, 10, 20, createRng(SEED));
+        check(near(bossB.damage / bossA.damage, 1.05) && near(bossB.defense / bossA.defense, 1.05)
+            && Math.abs(bossB.hp - bossA.hp * 1.08) <= 1.5
+            && bossB.exp === bossA.exp && bossB.gold === bossA.gold, 'bosses use the same cycle multipliers');
+
+        const hunt = fixture({ run: true });
+        hunt.profile.milestones.firstGuardian = true;
+        hunt.profile.bossExclusiveKeys = BOSSES.map((entry) => entry.key);
+        hunt.profile.worldstone.dryKills = 5;
+        hunt.run.depth = 19;
+        hunt.system.dropLoot(hunt.run, { isBoss: true, x: hunt.run.player.x, y: hunt.run.player.y, gold: 10, name: '守门者', key: 'azrael' });
+        check(hunt.profile.worldstone.dryKills === 5 && !hunt.run.groundItems.some((ground) => ground.item.kind === 'shard'), 'depth 19 boss does not roll a shard');
+        hunt.run.depth = 30;
+        hunt.system.dropLoot(hunt.run, { isBoss: false, x: hunt.run.player.x, y: hunt.run.player.y, gold: 4, name: '杂兵', key: 'fallen' });
+        check(hunt.profile.worldstone.dryKills === 5 && !hunt.run.groundItems.some((ground) => ground.item.kind === 'shard'), 'non-boss kills do not roll a shard');
+        hunt.run.depth = 20;
+        hunt.profile.worldstone.dryKills = 11;
+        hunt.run.stats.magicFind = 400;
+        hunt.system.dropLoot(hunt.run, { isBoss: true, x: hunt.run.player.x, y: hunt.run.player.y, gold: 10, name: '守门者', key: 'azrael' });
+        const shardGround = hunt.run.groundItems.find((ground) => ground.item.kind === 'shard');
+        check(!!shardGround && hunt.profile.worldstone.dryKills === 0
+            && hunt.toasts.some((toast) => toast.text === '掉落：世界之石碎片'), 'pity drop announces the shard');
+        while (hunt.profile.inventory.length < INVENTORY_SIZE) grant(hunt, equipment(hunt));
+        hunt.run.player.x = shardGround.x;
+        hunt.run.player.y = shardGround.y;
+        hunt.system.pickup(shardGround.id);
+        check(hunt.profile.stackInventory[WORLDSTONE_KEY] === 1
+            && hunt.profile.inventory.length === INVENTORY_SIZE
+            && !hunt.profile.inventory.some((item) => item.kind === 'shard'), 'a full bag still picks the shard into the stack');
+    });
 
     test('inventory', 'coverage and isolation invariants', () => {
         check(result.gemUpgrades === 24, 'all six gem families / four upgrades actually succeeded', String(result.gemUpgrades));

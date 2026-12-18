@@ -12,6 +12,8 @@ import { getClass } from './data/classes.js';
 
 export const DEFAULT_BRANCH_ID = 'original';
 
+const AIMABLE_TYPES = ['projectile', 'beam', 'ground', 'blink', 'charge'];
+
 /** 技能是否存在可选分支（除默认 original 外还有至少一条 B 路线）。 */
 export function skillHasBranches(skill) {
     if (!skill || !Array.isArray(skill.branches) || skill.branches.length === 0) return false;
@@ -51,6 +53,13 @@ export function resolveBranchId(profile, run, skillId) {
     if (fromRun) return fromRun;
     const fromProfile = profile && profile.skillBranches ? profile.skillBranches[skillId] : undefined;
     return fromProfile || DEFAULT_BRANCH_ID;
+}
+
+/** 某技能在当前分支下是否需要拖拽瞄准（分支可把近身技能变成地面落点技能）。 */
+export function skillAimable(skill, branchId) {
+    if (!skill) return false;
+    const def = getBranchDef(skill, branchId);
+    return AIMABLE_TYPES.indexOf(def?.type || skill.type) >= 0;
 }
 
 /** 读取当前分支定义（合一兜底）。 */

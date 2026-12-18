@@ -12,7 +12,7 @@ const { sanitizeSharedStash, sharedStashCapacity, moveToSharedStash, takeFromSha
 const { LANDSCAPE_PACKS, landscapePackForDepth, decorKindForTile } = await import('../src/game/dungeonLandscape.js');
 const { themeForDepth, createDungeonMap } = await import('../src/game/dungeon.js');
 const { sanitizeItem } = await import('../src/game/itemFactory.js');
-const { resolveBranch } = await import('../src/game/skillBranches.js');
+const { resolveBranch, skillAimable } = await import('../src/game/skillBranches.js');
 const {
     OCCLUSION_FADE_OPACITY, applyCrownOpacity, crownsOccludePlayer, hasTallDecorNear, isTallDecorKind,
     occlusionTargetOpacity, stepOcclusionOpacity,
@@ -32,6 +32,10 @@ check('tuning passive defaults', () => {
     assert.equal(TUNING.progression.subAttrStartLevel, 40);
     assert.equal(TUNING.progression.subAttrPointsPerLevel, 1);
     assert.equal(TUNING.progression.sharedStashBase, 60);
+    // 地狱火：加长射程并抬高扇形覆盖。
+    assert.equal(TUNING.passive.infernoRangeBase, 260);
+    assert.equal(TUNING.passive.infernoRangePerRank, 8);
+    assert.equal(TUNING.passive.infernoConeHalfDeg, 40);
     const ids = SA.SUB_ATTRIBUTES.map((d) => d.id).join(',');
     assert.equal(ids, 'vitality,spirit,iron_skin,resilience,breath,brutality,slayer,bloodthirst,agility,fortune');
     assert.equal(SA.SUB_ATTRIBUTES.reduce((s, d) => s + d.maxPoints, 0), 91);
@@ -60,7 +64,7 @@ check('legacy profile migration', () => {
     delete full.subAttributes;
     delete full.version;
     const clean = sanitizeProfile(full);
-    assert.equal(clean.version, 6);
+    assert.equal(clean.version, 7);
     assert.equal(clean.skillPoints, 0);
     assert.deepEqual(clean.subAttributes, {});
     assert.equal(SA.availableSubAttrPoints(clean), 5);
@@ -580,5 +584,79 @@ check('town scroll: empty prompts emergency buy, poor gold blocked, owned scroll
     assert.equal(drained.world.profile.gold, 100);
     assert.equal(drained.enteredCamp, false);
 });
+
+// --- blizzard smart cast ---
+check('blizzard single tap locks nearest enemy within range', () => {
+    const sorc = createProfile('sorceress');
+    sorc.skills.frost_nova = 3;
+    sorc.skillBranches = { frost_nova: 'blizzard' };
+    const base = getClass('sorceress').skills.find((s) => s.id === 'frost_nova');
+    const branch = resolveBranch(sorc, null, 'frost_nova');
+    assert.equal(branch.id, 'blizzard');
+    // 暴风雪分支需要拖拽瞄准（原霜环为近身瞬发，不需要）。
+    assert.equal(skillAimable(base, 'blizzard'), true);
+    assert.equal(skillAimable(base, 'original'), false);
+
+    const castDef = WorldSystem.prototype.effectiveCastSkill.call({}, base, branch);
+    assert.equal(castDef.type, 'ground');
+    assert.equal(castDef.range, 285);
+    assert.equal(castDef.radius, 165);
+
+    const run = {
+        player: { x: 100, y: 100, facing: { x: 1, y: 0 } },
+        stats: { revealRadius: 10.5 },
+        map: {},
+    };
+    const ctx = {
+        target: null,
+        nearestSkillTarget() { return this.target; },
+    };
+    const resolve = (aim, options) => WorldSystem.prototype.resolveSkillCast.call(ctx, run, castDef, aim, options);
+
+    // 单点：范围内最近敌人 → 落点就是敌人脚下，而不是身前固定距离。
+    ctx.target = { id: 'm1', x: 180, y: 140 };
+    let out = resolve(null, { assist: true, power: 0 });
+    assert.deepEqual(out.point, { x: 180, y: 140 });
+    assert.equal(out.assisted, true);
+    assert.equal(out.targetId, 'm1');
+
+    // 敌人在射程外 → 沿敌人方向截断到 285 射程边缘。
+    ctx.target = { id: 'm2', x: 700, y: 100 };
+    out = resolve(null, { assist: true, power: 0 });
+    assert.ok(Math.abs(out.point.x - 385) < 1e-6);
+    assert.ok(Math.abs(out.point.y - 100) < 1e-6);
+
+    // 没有敌人 → 沿当前朝向落在最大射程。
+    ctx.target = null;
+    out = resolve(null, { assist: true, power: 0 });
+    assert.deepEqual(out.point, { x: 385, y: 100 });
+
+    // 明显拖拽 → 手动选点，按力度决定远近，不再锁敌。
+    ctx.target = { id: 'm3', x: 180, y: 100 };
+    out = resolve({ x: 0, y: 1 }, { assist: false, power: 0.5 });
+    assert.ok(Math.abs(out.point.x - 100) < 1e-6);
+    assert.ok(Math.abs(out.point.y - 242.5) < 1e-6);
+    assert.equal(out.assisted, false);
+});
+
+// --- mobile potion buttons ---
+{
+    const { resolveMobilePotionButtons } = await import('../src/game/mobilePotionBindings.js');
+    check('mobile potion button mapping', () => {
+        const mk = (kind) => ({ dataset: { mobilePotion: kind }, kind });
+        // 真实 DOM 顺序：雷达角落的回程按钮排在左下红/蓝药之前。
+        const domOrder = [mk('town'), mk('hp'), mk('mp')];
+        const bindings = resolveMobilePotionButtons(domOrder);
+        assert.deepEqual(bindings.map(([action]) => action), ['potion1', 'potion2', 'townScroll']);
+        assert.equal(bindings[0][1].kind, 'hp');
+        assert.equal(bindings[1][1].kind, 'mp');
+        assert.equal(bindings[2][1].kind, 'town');
+        // 没有 data 属性时保留旧的按下标顺序绑定。
+        const legacy = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+        assert.deepEqual(resolveMobilePotionButtons(legacy).map(([action, btn]) => [action, btn.id]), [
+            ['potion1', 'a'], ['potion2', 'b'], ['townScroll', 'c'],
+        ]);
+    });
+}
 
 if (!process.exitCode) console.log(`ALL PASS (${ok.length})`);
