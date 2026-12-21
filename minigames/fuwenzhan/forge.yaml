@@ -1,0 +1,87 @@
+- generic [ref=e53]:
+  - button "‹" [ref=e55] [cursor=pointer]
+  - generic [ref=e56]:
+    - generic [ref=e57]:
+      - generic [ref=e58]: 法术台
+      - generic [ref=e59]: 元素球在熔盘里融合 · 选中技能槽 · 按「装备」装机
+    - generic [ref=e60]:
+      - button "↶" [ref=e61] [cursor=pointer]
+      - button "✕" [ref=e62] [cursor=pointer]
+      - button "?" [ref=e63] [cursor=pointer]
+  - generic [ref=e64]:
+    - generic [ref=e65]:
+      - generic [ref=e68]: 熔盘 火2 · 雷2 · 共 4 颗
+      - generic [ref=e86]: ⚒
+    - generic [ref=e88]:
+      - generic [ref=e89]:
+        - generic [ref=e90]:
+          - generic [ref=e91]: 火·链闪
+          - generic [ref=e92]: 发散型 · 三相共振
+        - button "i" [ref=e93] [cursor=pointer]
+      - generic [ref=e94]: 直射木桩 · 预计 56 伤害
+      - generic [ref=e96]:
+        - generic [ref=e97]:
+          - generic [ref=e98]: 伤害
+          - emphasis [ref=e101]: "56"
+        - generic [ref=e102]:
+          - generic [ref=e103]: 耗魔
+          - emphasis [ref=e106]: "44"
+        - generic [ref=e107]:
+          - generic [ref=e108]: 压力
+          - emphasis [ref=e111]: "14"
+        - generic [ref=e112]:
+          - generic [ref=e113]: 范围
+          - emphasis [ref=e116]: "13"
+      - generic [ref=e117]:
+        - generic [ref=e118]:
+          - text: 热
+          - generic [ref=e119]: "50"
+        - generic [ref=e120]:
+          - text: 扩散
+          - generic [ref=e121]: "50"
+        - generic [ref=e122]:
+          - text: 持续
+          - generic [ref=e123]: "50"
+        - generic [ref=e124]:
+          - text: 附着低
+          - generic [ref=e125]: "50"
+        - generic [ref=e126]:
+          - text: 电荷
+          - generic [ref=e127]: "50"
+        - generic [ref=e128]: 链闪
+        - generic [ref=e129]: 贯穿风暴
+        - generic [ref=e130]: 贯穿放电
+        - generic [ref=e131]: 掠过
+      - button "装备「火·链闪」 先选下方技能槽" [ref=e132] [cursor=pointer]:
+        - generic [ref=e134]: 装备「火·链闪」
+        - generic [ref=e135]: 先选下方技能槽
+  - generic [ref=e136]:
+    - generic [ref=e137]:
+      - generic [ref=e138]: 元素来源
+      - generic [ref=e139]:
+        - button "冰" [ref=e140]
+        - button "火" [ref=e142]
+        - button "雷" [ref=e144]
+        - button "人体" [ref=e146]
+    - generic [ref=e148]:
+      - generic [ref=e149]:
+        - text: 技能槽
+        - generic [ref=e150]: 未选目标
+      - generic [ref=e151]:
+        - button "火·链闪 1" [ref=e152] [cursor=pointer]:
+          - generic [ref=e153]: 火·链闪
+          - generic [ref=e154]: "1"
+        - button "冰·雷雨 2" [ref=e155] [cursor=pointer]:
+          - generic [ref=e156]: 冰·雷雨
+          - generic [ref=e157]: "2"
+        - button "冰·熔地 3" [ref=e158] [cursor=pointer]:
+          - generic [ref=e159]: 冰·熔地
+          - generic [ref=e160]: "3"
+        - button "雷·风暴 4" [ref=e161] [cursor=pointer]:
+          - generic [ref=e162]: 雷·风暴
+          - generic [ref=e163]: "4"
+    - generic [ref=e164]:
+      - generic [ref=e165]: 装备位
+      - generic [ref=e166]:
+        - button "粗铁" [ref=e167] [cursor=pointer]
+        - button "粗铁" [ref=e169] [cursor=pointer]

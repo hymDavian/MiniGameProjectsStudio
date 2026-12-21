@@ -1,0 +1,19 @@
+{
+  "id": "ice/frost-nova",
+  "key": "frost_nova",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    288,
+    192
+  ],
+  "columns": 6,
+  "frames": 42,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 3486,
+  "pivot": [
+    144,
+    150
+  ],
+  "loop": false
+}

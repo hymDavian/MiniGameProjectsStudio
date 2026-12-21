@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>末法余烬 · 战斗特效序列帧验货</title>
+<style>
+body{margin:0;padding:18px;background:#171325;color:#fff7e8;font:14px/1.5 -apple-system,"Microsoft YaHei",sans-serif}
+h1{font-size:18px;margin:0 0 4px;letter-spacing:1px}p.sub{color:#c9b9d8;font-size:12px;margin:0 0 14px}
+.grid{display:flex;flex-wrap:wrap;gap:12px}
+figure{margin:0;width:300px;background:#241d38;border:1px solid rgba(255,216,92,.35);border-radius:10px;padding:8px}
+figcaption{font-size:12px;color:#ffd85c;margin-bottom:6px}
+canvas{width:284px;height:200px;display:block;background:radial-gradient(ellipse at 50% 75%,#3c3050,#151121 70%);border-radius:6px;image-rendering:pixelated}
+small{display:block;color:#a99cbb;font-size:10px;margin-top:5px}
+</style></head><body>
+<h1>战斗特效序列帧 · 接触帧验货</h1>
+<p class="sub">来源 pixelfx (MIT) → 12fps WebP 无损 → 运行时按帧网格 drawImage。每张取生命期 40% 处的一帧，叠在暗色场地上。</p>
+<div class="grid" id="grid"></div>
+<script>
+const SHEETS = ['hit_spark','crit_hit','blunt_hit','small_explosion','magic_circle','mana_burst',
+  'frost_nova','lightning_strike','heal','level_up','confetti','chest_open'];
+const grid = document.getElementById('grid');
+(async () => {
+for (const key of SHEETS) {
+  const meta = await fetch('public/effect_assets/pixelfx/'+key+'/frames.json').then(r=>r.json());
+  const { columns: cols, frameSize: [w,h], frames: count, id } = meta;
+  const fig = document.createElement('figure');
+  const cap = document.createElement('figcaption'); cap.textContent = key + ' · ' + id;
+  const cv = document.createElement('canvas'); cv.width = 284; cv.height = 200;
+  const small = document.createElement('small'); small.textContent = `${w}×${h} / ${cols} 列 / ${count} 帧`;
+  fig.append(cap,cv,small); grid.appendChild(fig);
+  const img = new Image();
+  img.onload = () => {
+    const ctx = cv.getContext('2d');
+    const index = Math.floor(count*0.4);
+    const sx = (index%cols)*w, sy = Math.floor(index/cols)*h;
+    const scale = Math.min(272/w, 180/h, 2.2);
+    const dw = w*scale, dh = h*scale;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, sx, sy, w, h, (284-dw)/2, (200-dh)/2, dw, dh);
+    small.textContent += ` · 取第 ${index} 帧 · 源图 ${img.naturalWidth}×${img.naturalHeight}`;
+  };
+  img.onerror = () => { small.textContent += ' · 加载失败'; };
+  img.src = 'public/effect_assets/pixelfx/'+key+'/sheet.webp';
+}
+})();
+</script></body></html>

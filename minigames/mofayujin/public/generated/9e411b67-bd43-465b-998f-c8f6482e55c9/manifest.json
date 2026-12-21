@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/00.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1536,
+      "height": 1536,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 2359296
+    },
+    {
+      "path": "public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/01.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "骸骨小怪左腿",
+      "description": "提取骸骨小怪的左侧腿部骨骼，不包含其他身体部件",
+      "bounding_box": {
+        "absolute": [
+          313,
+          957,
+          673,
+          1295
+        ],
+        "normalized": [
+          204,
+          623,
+          438,
+          843
+        ]
+      },
+      "width": 1182,
+      "height": 1112,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1314384
+    },
+    {
+      "path": "public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/02.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "骸骨小怪右腿",
+      "description": "提取骸骨小怪的右侧腿部骨骼，不包含其他身体部件",
+      "bounding_box": {
+        "absolute": [
+          901,
+          949,
+          1193,
+          1347
+        ],
+        "normalized": [
+          587,
+          618,
+          777,
+          877
+        ]
+      },
+      "width": 943,
+      "height": 1286,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1212698
+    },
+    {
+      "path": "public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/03.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "骸骨小怪右臂",
+      "description": "提取骸骨小怪的右侧手臂骨骼，不包含其他身体部件",
+      "bounding_box": {
+        "absolute": [
+          179,
+          593,
+          555,
+          777
+        ],
+        "normalized": [
+          117,
+          386,
+          361,
+          506
+        ]
+      },
+      "width": 1404,
+      "height": 685,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 961740
+    },
+    {
+      "path": "public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/04.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "骸骨小怪左臂",
+      "description": "提取骸骨小怪的左侧手臂骨骼，不包含其他身体部件",
+      "bounding_box": {
+        "absolute": [
+          911,
+          559,
+          1404,
+          775
+        ],
+        "normalized": [
+          593,
+          364,
+          914,
+          505
+        ]
+      },
+      "width": 1393,
+      "height": 612,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 852516
+    },
+    {
+      "path": "public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/05.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/9e411b67-bd43-465b-998f-c8f6482e55c9/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "骸骨小怪身体主体（头部与躯干）",
+      "description": "提取骸骨小怪的头部与躯干部分，包含骷髅头、胸腔骨骼和紫色破布服饰，不包含四肢部件",
+      "bounding_box": {
+        "absolute": [
+          428,
+          246,
+          1111,
+          1088
+        ],
+        "normalized": [
+          279,
+          160,
+          723,
+          708
+        ]
+      },
+      "width": 1019,
+      "height": 1255,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1278845
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1536,
+    "height": 1536
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "arcane/mana-burst",
+  "key": "mana_burst",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    208,
+    150
+  ],
+  "columns": 5,
+  "frames": 23,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 1909,
+  "pivot": [
+    104,
+    124
+  ],
+  "loop": false
+}

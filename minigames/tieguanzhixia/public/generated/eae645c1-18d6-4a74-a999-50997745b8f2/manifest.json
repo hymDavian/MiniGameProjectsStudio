@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "后腿",
+      "description": "提取Q版二次元士兵的后腿，包含蓝色裤装、棕色绑腿与鞋子，保持原有像素画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          248,
+          728,
+          445,
+          939
+        ],
+        "normalized": [
+          242,
+          711,
+          435,
+          917
+        ]
+      },
+      "width": 405,
+      "height": 435,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 176175
+    },
+    {
+      "path": "public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "躯干（含护甲与披挂）",
+      "description": "提取Q版二次元士兵的躯干部分，包含金属护甲、蓝色围巾、蓝色衣摆、棕色腰带，保持原有像素画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          280,
+          398,
+          685,
+          845
+        ],
+        "normalized": [
+          273,
+          389,
+          669,
+          825
+        ]
+      },
+      "width": 774,
+      "height": 852,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 659448
+    },
+    {
+      "path": "public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "头部（含头盔）",
+      "description": "提取Q版二次元士兵的头部，包含头盔、头盔顶部白色羽饰、露出的脸部与头发，保持原有像素画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          343,
+          85,
+          686,
+          462
+        ],
+        "normalized": [
+          335,
+          83,
+          670,
+          451
+        ]
+      },
+      "width": 686,
+      "height": 755,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 517930
+    },
+    {
+      "path": "public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "后侧手臂",
+      "description": "提取Q版二次元士兵的后侧持盾手臂，保持原有像素画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          584,
+          458,
+          672,
+          658
+        ],
+        "normalized": [
+          570,
+          447,
+          656,
+          643
+        ]
+      },
+      "width": 177,
+      "height": 400,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 70800
+    },
+    {
+      "path": "public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "前腿",
+      "description": "提取Q版二次元士兵的前腿，包含蓝色裤装、棕色绑腿与鞋子，保持原有像素画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          556,
+          727,
+          721,
+          932
+        ],
+        "normalized": [
+          543,
+          710,
+          704,
+          910
+        ]
+      },
+      "width": 362,
+      "height": 448,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 162176
+    },
+    {
+      "path": "public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "前侧手臂",
+      "description": "提取Q版二次元士兵的前侧持剑手臂，包含棕色绑带，保持原有像素画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          191,
+          428,
+          487,
+          718
+        ],
+        "normalized": [
+          187,
+          418,
+          476,
+          701
+        ]
+      },
+      "width": 592,
+      "height": 580,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 343360
+    },
+    {
+      "path": "public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/eae645c1-18d6-4a74-a999-50997745b8f2/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "武器与盾牌",
+      "description": "提取Q版二次元士兵手中的短剑与带金色星纹的蓝色盾牌，保持原有像素画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          190,
+          449,
+          834,
+          774
+        ],
+        "normalized": [
+          186,
+          438,
+          814,
+          756
+        ]
+      },
+      "width": 987,
+      "height": 498,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 491526
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "profile": "auto",
+  "profiles": {
+    "phonePortrait": { "top": 56, "right": 16, "bottom": 28, "left": 16 },
+    "phoneLandscape": { "top": 16, "right": 56, "bottom": 28, "left": 56 },
+    "tablet": { "top": 24, "right": 24, "bottom": 24, "left": 24 },
+    "desktop": { "top": 16, "right": 16, "bottom": 16, "left": 16 }
+  }
+}

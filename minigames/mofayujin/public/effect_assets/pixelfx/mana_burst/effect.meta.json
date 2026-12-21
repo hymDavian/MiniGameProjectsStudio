@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.mana_burst",
+  "title": "pixelfx · Mana burst",
+  "purpose_zh": "收益入账 / 波次能量",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "arcane/mana-burst"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 23,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

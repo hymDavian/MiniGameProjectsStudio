@@ -1,0 +1,515 @@
+{
+  "version": 1,
+  "slots": [
+    {
+      "id": "generated_20261210_151735_52f397",
+      "category": "icon",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/icon/generated_20261210_151735_52f397.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261210_151736_2a139e",
+      "category": "background",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/bg/generated_20261210_151736_2a139e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "arena_backdrop_cel_20261213",
+      "category": "background",
+      "purpose_zh": "战斗与营地背景：无文字遗迹石台环境图，赛璐璐动画风",
+      "kind": "webp",
+      "path": "public/generated/3ef42a91-39c4-411c-b1c0-845ab2ecb0aa/00.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "audio-gen-87695344-3aa7-4509-b095-f3e8430f86ec-1",
+      "path": "public/audio/sfx/ai_sfx_793d96ab0146.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "游戏音效：魔法施放，短促的能量蓄积后向上喷发，合成器滑音加轻微空气撕裂，无音乐无旋律，干净利落，1 秒内结束",
+      "provenance": "audio_gen",
+      "user_prompt": "游戏音效：魔法施放，短促的能量蓄积后向上喷发，合成器滑音加轻微空气撕裂，无音乐无旋律，干净利落，1 秒内结束",
+      "generation_prompt": "游戏音效：魔法施放，短促的能量蓄积后向上喷发，合成器滑音加轻微空气撕裂，无音乐无旋律，干净利落，1 秒内结束",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-12-11T00:13:31",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-864ce5fa-9727-4667-b623-5b1265afa98c-1",
+      "path": "public/audio/sfx/ai_sfx_9f4f4761c1ae.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "游戏音效：敌人被击碎消散，轻质碎裂后迅速衰减的沙沙声，带一点能量溃散的余韵，不刺耳",
+      "provenance": "audio_gen",
+      "user_prompt": "游戏音效：敌人被击碎消散，轻质碎裂后迅速衰减的沙沙声，带一点能量溃散的余韵，不刺耳",
+      "generation_prompt": "游戏音效：敌人被击碎消散，轻质碎裂后迅速衰减的沙沙声，带一点能量溃散的余韵，不刺耳",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-12-11T00:13:32",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-3ae635b8-d3d3-4ce6-b95b-5378886c272a-1",
+      "path": "public/audio/sfx/ai_sfx_c23514bd6f55.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "游戏音效：玩家受到伤害，低沉的钝击与闷响，短促压迫感，无尖叫无人声",
+      "provenance": "audio_gen",
+      "user_prompt": "游戏音效：玩家受到伤害，低沉的钝击与闷响，短促压迫感，无尖叫无人声",
+      "generation_prompt": "游戏音效：玩家受到伤害，低沉的钝击与闷响，短促压迫感，无尖叫无人声",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-12-11T00:13:33",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-ec094cf3-ec59-4d04-902e-f3eccf402071-1",
+      "path": "public/audio/sfx/ai_sfx_14c923ece962.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "游戏音效：厚重守卫倒下，金属崩裂伴随下坠低鸣，尾声有短促的空间回响，庄重有力",
+      "provenance": "audio_gen",
+      "user_prompt": "游戏音效：厚重守卫倒下，金属崩裂伴随下坠低鸣，尾声有短促的空间回响，庄重有力",
+      "generation_prompt": "游戏音效：厚重守卫倒下，金属崩裂伴随下坠低鸣，尾声有短促的空间回响，庄重有力",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-12-11T00:13:33",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-54f03605-f01d-4935-b4b8-8b9034ccc3fc-1",
+      "path": "public/audio/sfx/ai_sfx_6df0fb0ec16b.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "游戏音效：法术命中，短促有力的冲击爆裂，中低频打击感强，带一点颗粒质感，无尾音拖长，干脆",
+      "provenance": "audio_gen",
+      "user_prompt": "游戏音效：法术命中，短促有力的冲击爆裂，中低频打击感强，带一点颗粒质感，无尾音拖长，干脆",
+      "generation_prompt": "游戏音效：法术命中，短促有力的冲击爆裂，中低频打击感强，带一点颗粒质感，无尾音拖长，干脆",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-12-11T00:14:44",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "audio-gen-558ee1b4-11d0-4907-9284-cf8e77c79ea8-1",
+      "path": "public/audio/sfx/ai_sfx_c5ee7368b6da.wav",
+      "category": "audio",
+      "kind": "sfx",
+      "purpose_zh": "游戏界面音效：轻快的点击确认声，短促清脆的木质敲击加一点电子泛音，干净不吵",
+      "provenance": "audio_gen",
+      "user_prompt": "游戏界面音效：轻快的点击确认声，短促清脆的木质敲击加一点电子泛音，干净不吵",
+      "generation_prompt": "游戏界面音效：轻快的点击确认声，短促清脆的木质敲击加一点电子泛音，干净不吵",
+      "prompt_template_version": "audio-gen-v1",
+      "created_at": "2026-12-11T00:14:44",
+      "audio_spec": {
+        "duration_ms": 1000,
+        "loop_intent": false,
+        "voice_id": null,
+        "usage_group": null,
+        "usage_key": null
+      }
+    },
+    {
+      "id": "generated_20261213_100850_5f7127",
+      "category": "配比台整屏背景",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_100850_5f7127.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_100850_a6e4c0",
+      "category": "营地主页整屏背景",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_100850_a6e4c0.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_100850_6ac196",
+      "category": "装备台整屏背景",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_100850_6ac196.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_100907_c37917",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_100907_c37917.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_100906_d3a823",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_100906_d3a823.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_101010_56f6a6",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_101010_56f6a6.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_101017_834c3c",
+      "category": "长文本悬浮黑板底板",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_101017_834c3c.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_101132_36e9d6",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_101132_36e9d6.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_101107_ed21d8",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_101107_ed21d8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_101610_abcbb1",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_101610_abcbb1.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_101740_e22270",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_101740_e22270.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_101825_ea3d82",
+      "category": "game asset sheet",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_101825_ea3d82.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261213_101948_48177f",
+      "category": "技能预览卡与装备详情卡底板",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261213_101948_48177f.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_143610_e42467",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_143610_e42467.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "agent-9faeccc070c35349bf84f38e",
+      "category": "sprite",
+      "purpose_zh": "火系爆发校准",
+      "kind": "atlas",
+      "path": "public/sprite/agent-9faeccc070c35349bf84f38e/agent-9faeccc070c35349bf84f38e-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 1/1 项；宫格位置第 1行第 1列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "3200x3200",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-9faeccc070c35349bf84f38e/agent-9faeccc070c35349bf84f38e-animation.json",
+      "preview_path": "public/sprite/agent-9faeccc070c35349bf84f38e/agent-9faeccc070c35349bf84f38e-preview.webp",
+      "fps": 24.0,
+      "frame_count": 24,
+      "loop": false,
+      "playback_duration_seconds": 1.000008,
+      "frame_size": {
+        "width": 640,
+        "height": 640
+      },
+      "sheet_size": {
+        "width": 3200,
+        "height": 3200
+      }
+    },
+    {
+      "id": "generated_20261214_145124_3fe7b5",
+      "category": "法术贴图层",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_145124_3fe7b5.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_145124_8d9bf8",
+      "category": "法术贴图层",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_145124_8d9bf8.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_145154_6e75a9",
+      "category": "法术贴图层",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_145154_6e75a9.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_145124_46340d",
+      "category": "法术贴图层",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_145124_46340d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "agent-f5e71a50aa235df8a0ff3d3a",
+      "category": "sprite",
+      "purpose_zh": "重甲盾兵动作",
+      "kind": "atlas",
+      "path": "public/sprite/agent-f5e71a50aa235df8a0ff3d3a/agent-f5e71a50aa235df8a0ff3d3a-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 1/2 项；宫格位置第 1行第 1列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "2095x2480",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-f5e71a50aa235df8a0ff3d3a/agent-f5e71a50aa235df8a0ff3d3a-animation.json",
+      "preview_path": "public/sprite/agent-f5e71a50aa235df8a0ff3d3a/agent-f5e71a50aa235df8a0ff3d3a-preview.webp",
+      "fps": 24.0,
+      "frame_count": 24,
+      "loop": true,
+      "playback_duration_seconds": 1.000008,
+      "frame_size": {
+        "width": 419,
+        "height": 496
+      },
+      "sheet_size": {
+        "width": 2095,
+        "height": 2480
+      }
+    },
+    {
+      "id": "agent-f5e71a50aa235df8a0ff3d3a-swing",
+      "category": "sprite",
+      "purpose_zh": "重甲盾兵动作 · 盾兵重剑挥击",
+      "kind": "atlas",
+      "path": "public/sprite/agent-f5e71a50aa235df8a0ff3d3a-swing/agent-f5e71a50aa235df8a0ff3d3a-swing-sprite-sheet.webp",
+      "visual_spec": "序列帧资源包第 2/2 项；宫格位置第 1行第 2列",
+      "style_tags": [
+        "sprite",
+        "transparent",
+        "animation",
+        "sequence-pack"
+      ],
+      "recommended_replacement_size": "2095x2480",
+      "provenance": {
+        "tier": "T0",
+        "strategy": "video_to_sprite",
+        "editable_via": [
+          "replace_file"
+        ]
+      },
+      "animation_manifest_path": "public/sprite/agent-f5e71a50aa235df8a0ff3d3a-swing/agent-f5e71a50aa235df8a0ff3d3a-swing-animation.json",
+      "preview_path": "public/sprite/agent-f5e71a50aa235df8a0ff3d3a-swing/agent-f5e71a50aa235df8a0ff3d3a-swing-preview.webp",
+      "fps": 24.0,
+      "frame_count": 24,
+      "loop": false,
+      "playback_duration_seconds": 1.000008,
+      "frame_size": {
+        "width": 419,
+        "height": 496
+      },
+      "sheet_size": {
+        "width": 2095,
+        "height": 2480
+      }
+    },
+    {
+      "id": "generated_20261214_152011_84991e",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_152011_84991e.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_161101_200a95",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_161101_200a95.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261214_161101_44757a",
+      "category": "character",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261214_161101_44757a.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    }
+  ]
+}

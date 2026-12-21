@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "后腿",
+      "description": "提取Q版治疗师的后腿，包含白色裤装与带金色装饰的白色靴子，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          481,
+          744,
+          635,
+          918
+        ],
+        "normalized": [
+          470,
+          727,
+          620,
+          896
+        ]
+      },
+      "width": 319,
+      "height": 358,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 114202
+    },
+    {
+      "path": "public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "前腿",
+      "description": "提取Q版治疗师的前腿，包含白色裤装与带金色装饰的白色靴子，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          322,
+          738,
+          457,
+          936
+        ],
+        "normalized": [
+          314,
+          721,
+          446,
+          914
+        ]
+      },
+      "width": 279,
+      "height": 410,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 114390
+    },
+    {
+      "path": "public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "躯干（白长袍与青绿披肩）",
+      "description": "提取Q版治疗师的躯干部分，包含白长袍、红色十字标识、青绿披肩、棕色腰带与两侧腰包，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          300,
+          337,
+          615,
+          804
+        ],
+        "normalized": [
+          293,
+          329,
+          601,
+          785
+        ]
+      },
+      "width": 561,
+      "height": 831,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 466191
+    },
+    {
+      "path": "public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "后侧手臂",
+      "description": "提取Q版治疗师的后侧手臂，包含绿色袖口，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          575,
+          481,
+          666,
+          642
+        ],
+        "normalized": [
+          562,
+          470,
+          650,
+          627
+        ]
+      },
+      "width": 182,
+      "height": 321,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 58422
+    },
+    {
+      "path": "public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "前侧手臂",
+      "description": "提取Q版治疗师的前侧手臂，包含绿色袖口，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          277,
+          485,
+          398,
+          668
+        ],
+        "normalized": [
+          271,
+          474,
+          389,
+          652
+        ]
+      },
+      "width": 243,
+      "height": 366,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 88938
+    },
+    {
+      "path": "public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "手提的医疗箱",
+      "description": "提取Q版治疗师手提的带红色十字的白色医疗箱，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          569,
+          605,
+          744,
+          797
+        ],
+        "normalized": [
+          556,
+          591,
+          727,
+          778
+        ]
+      },
+      "width": 349,
+      "height": 384,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 134016
+    },
+    {
+      "path": "public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/df8554b6-44c4-4633-a67d-e0906a9cbda9/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "头部（含白色兜帽）",
+      "description": "提取Q版治疗师的头部，包含白色兜帽、蓝绿色头带、金色菱形装饰、金发与脸部，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          291,
+          86,
+          605,
+          389
+        ],
+        "normalized": [
+          284,
+          84,
+          591,
+          380
+        ]
+      },
+      "width": 608,
+      "height": 589,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 358112
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

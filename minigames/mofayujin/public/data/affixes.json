@@ -1,0 +1,82 @@
+[
+  {
+    "id": "iron_wall", "name": "铁壁", "description": "敌人护甲提高30%。", "counter": "使用魔伤塔或破甲遗物。", "unlock": { "kind": "initial" },
+    "rarity": "common", "weight": 18, "minDepth": 1, "penalty": false, "tutorial": true, "exclusiveGroup": null,
+    "effects": [{ "stat": "enemyArmor", "op": "mul", "value": 1.3 }]
+  },
+  {
+    "id": "gale", "name": "疾风", "description": "敌人移速提高35%，血量降低15%。", "counter": "冰霜塔减速争取输出时间。", "unlock": { "kind": "initial" },
+    "rarity": "common", "weight": 16, "minDepth": 1, "penalty": false, "tutorial": true, "exclusiveGroup": "tempo",
+    "effects": [{ "stat": "enemySpeed", "op": "mul", "value": 1.35 }, { "stat": "enemyHp", "op": "mul", "value": 0.85 }]
+  },
+  {
+    "id": "overgrowth", "name": "增生", "description": "敌人死亡分裂两只小怪，各继承原怪30%血量；分裂体不再分裂。", "counter": "炮塔范围伤害清理分裂体。", "unlock": { "kind": "initial" },
+    "rarity": "common", "weight": 12, "minDepth": 1, "penalty": false, "tutorial": false, "exclusiveGroup": null,
+    "effects": [{ "stat": "splitCount", "op": "add", "value": 2, "hook": "enemyDeath" }, { "stat": "splitHp", "op": "max", "value": 0.3, "hook": "enemyDeath" }]
+  },
+  {
+    "id": "corrosion", "name": "蚀甲", "description": "每8秒一座随机塔攻速降低8%，上限40%；修复可以清除。", "counter": "修理塔或手动修复清除蚀甲。", "unlock": { "kind": "codex", "count": 10 },
+    "rarity": "common", "weight": 12, "minDepth": 2, "penalty": true, "tutorial": false, "exclusiveGroup": "survival",
+    "effects": [{ "stat": "corrosion", "op": "max", "value": 1, "hook": "interval" }, { "stat": "corrosionInterval", "op": "max", "value": 480, "hook": "interval" }, { "stat": "corrosionStep", "op": "max", "value": 0.08 }, { "stat": "corrosionCap", "op": "max", "value": 0.4 }]
+  },
+  {
+    "id": "void_harvest", "name": "空蚀", "description": "采集读条速度降低20%。", "counter": "建造采集增幅塔，或提前收工。", "unlock": { "kind": "initial" },
+    "rarity": "common", "weight": 10, "minDepth": 2, "penalty": true, "tutorial": false, "exclusiveGroup": null,
+    "effects": [{ "stat": "harvestSpeed", "op": "mul", "value": 0.8 }]
+  },
+  {
+    "id": "scavenger", "name": "拾荒者", "description": "敌人血量提高20%，击杀材料掉落提高15%。", "counter": "提高持续伤害，换取额外临时材料。", "unlock": { "kind": "initial" },
+    "rarity": "uncommon", "weight": 8, "minDepth": 1, "penalty": false, "tutorial": false, "exclusiveGroup": "reward",
+    "effects": [{ "stat": "enemyHp", "op": "mul", "value": 1.2 }, { "stat": "killYield", "op": "mul", "value": 1.15, "hook": "kill" }]
+  },
+  {
+    "id": "greed", "name": "贪婪", "description": "本批稀有概率提高60%；每波一只窃贼，存活20秒偷走本趟一堆战利品。", "counter": "优先击杀带窃贼标记的敌人。", "unlock": { "kind": "initial" },
+    "rarity": "rare", "weight": 5, "minDepth": 1, "penalty": false, "tutorial": false, "exclusiveGroup": "reward",
+    "effects": [{ "stat": "rareMultiplier", "op": "mul", "value": 1.6, "duration": "batch" }, { "stat": "thiefCount", "op": "add", "value": 1, "hook": "waveStart" }, { "stat": "thiefEscape", "op": "max", "value": 1200 }]
+  },
+  {
+    "id": "mirror", "name": "镜像", "description": "每波额外复制当前最弱的两只怪。", "counter": "均衡输出，避免薄弱侧漏怪。", "unlock": { "kind": "codex", "count": 45 },
+    "rarity": "uncommon", "weight": 7, "minDepth": 1, "penalty": false, "tutorial": false, "exclusiveGroup": null,
+    "effects": [{ "stat": "mirrorCount", "op": "add", "value": 2, "hook": "waveStart" }]
+  },
+  {
+    "id": "reflux", "name": "回流", "description": "每12秒一只小怪从随机方位入场，不占强度预算。", "counter": "预留反向防守与射程覆盖。", "unlock": { "kind": "codex", "count": 70 },
+    "rarity": "rare", "weight": 5, "minDepth": 1, "penalty": false, "tutorial": false, "exclusiveGroup": "survival",
+    "effects": [{ "stat": "refluxInterval", "op": "max", "value": 720, "hook": "interval" }]
+  },
+  {
+    "id": "void_bite", "name": "虚空噬塔", "description": "每波结束随机一座塔损失25耐久，但不会因此被摧毁。", "counter": "及时维修，避免摊薄防守资源。", "unlock": { "kind": "codex", "count": 25 },
+    "rarity": "rare", "weight": 4, "minDepth": 2, "penalty": true, "tutorial": false, "exclusiveGroup": "survival",
+    "effects": [{ "stat": "voidBite", "op": "add", "value": 25, "hook": "waveEnd" }]
+  },
+  {
+    "id": "long_night", "name": "长夜", "description": "本批波次数增加1，每波强度降低20%。", "counter": "利用较弱波次稳定收割与修复。", "unlock": { "kind": "initial" },
+    "rarity": "uncommon", "weight": 6, "minDepth": 1, "penalty": false, "tutorial": true, "exclusiveGroup": "tempo",
+    "effects": [{ "stat": "waveCount", "op": "add", "value": 1, "duration": "batch" }, { "stat": "waveBudget", "op": "mul", "value": 0.8, "duration": "batch" }]
+  },
+  {
+    "id": "tide", "name": "潮汐反转", "description": "接下来的这一批从相反方向来袭。", "counter": "进入该批前调整双侧防线。", "unlock": { "kind": "codex", "count": 25 },
+    "rarity": "rare", "weight": 4, "minDepth": 2, "penalty": true, "tutorial": false, "exclusiveGroup": null,
+    "effects": [{ "stat": "tide", "op": "max", "value": 1, "hook": "waveStart", "duration": "nextBatch" }]
+  },
+  {
+    "id": "plated_skin", "name": "镀层硬皮", "description": "敌人护甲提高15%。", "counter": "集中魔伤输出，或叠破甲遗物。", "unlock": { "kind": "initial" },
+    "rarity": "common", "weight": 10, "minDepth": 2, "penalty": true, "tutorial": false, "exclusiveGroup": null,
+    "effects": [{ "stat": "enemyArmor", "op": "mul", "value": 1.15 }]
+  },
+  {
+    "id": "swift_pack", "name": "疾行群", "description": "敌人移速提高20%。", "counter": "冰霜陷阱与减速塔争取输出窗口。", "unlock": { "kind": "initial" },
+    "rarity": "common", "weight": 10, "minDepth": 2, "penalty": true, "tutorial": false, "exclusiveGroup": "tempo",
+    "effects": [{ "stat": "enemySpeed", "op": "mul", "value": 1.2 }]
+  },
+  {
+    "id": "hefty_hide", "name": "厚皮猎物", "description": "敌人血量提高15%，击杀材料掉落提高10%。", "counter": "提高持续输出，换取额外临时材料。", "unlock": { "kind": "initial" },
+    "rarity": "uncommon", "weight": 8, "minDepth": 1, "penalty": false, "tutorial": false, "exclusiveGroup": "reward",
+    "effects": [{ "stat": "enemyHp", "op": "mul", "value": 1.15 }, { "stat": "killYield", "op": "mul", "value": 1.1, "hook": "kill" }]
+  },
+  {
+    "id": "brittle_shell", "name": "脆壳", "description": "敌人血量降低10%，移速提高20%。", "counter": "用范围伤害快速清场，别让漏怪贴核。", "unlock": { "kind": "initial" },
+    "rarity": "common", "weight": 9, "minDepth": 1, "penalty": false, "tutorial": false, "exclusiveGroup": null,
+    "effects": [{ "stat": "enemyHp", "op": "mul", "value": 0.9 }, { "stat": "enemySpeed", "op": "mul", "value": 1.2 }]
+  }
+]

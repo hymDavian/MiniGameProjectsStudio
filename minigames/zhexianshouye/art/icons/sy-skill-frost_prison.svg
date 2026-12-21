@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="">
+  <defs>
+    <radialGradient id="pm-bg" cx="50%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#7fd3ea" stop-opacity=".26"/>
+      <stop offset="100%" stop-color="#10131a" stop-opacity=".96"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="106" fill="url(#pm-bg)" stroke="#7fd3ea" stroke-opacity=".55" stroke-width="5"/>
+  <circle cx="128" cy="128" r="88" fill="none" stroke="#7fd3ea" stroke-opacity=".18" stroke-width="2"/>
+  <g fill="none" stroke="#7fd3ea" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#7fd3ea22" stroke="#7fd3ea" stroke-width="8">
+        <path d="M70 92 L86 184 L104 92 Z"/>
+        <path d="M112 72 L128 198 L144 72 Z"/>
+        <path d="M152 92 L170 184 L186 92 Z"/>
+      </g>
+  </g>
+</svg>

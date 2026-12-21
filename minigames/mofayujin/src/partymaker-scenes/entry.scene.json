@@ -1,0 +1,194 @@
+{
+  "format": "partymaker-scene-2d",
+  "version": 1,
+  "revision": 1,
+  "sceneId": "scene-entry",
+  "name": "余烬法核·入口",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "backgroundColor": "#172128",
+    "gridSize": 32,
+    "gridVisible": false
+  },
+  "camera": {
+    "mode": "fit-scene",
+    "zoom": 1,
+    "followSmoothing": 0.18,
+    "deadZoneWidth": 0,
+    "deadZoneHeight": 0
+  },
+  "perspective": {
+    "enabled": false,
+    "farY": 0,
+    "nearY": 1080,
+    "farScale": 1,
+    "nearScale": 1,
+    "scaleMovementSpeed": false
+  },
+  "layers": [
+    {
+      "id": "background",
+      "name": "满幅世界背景",
+      "order": 0,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "objects",
+      "name": "中央稳定世界物件",
+      "order": 100,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "entry",
+      "name": "入口传送门",
+      "order": 200,
+      "visible": true,
+      "locked": false
+    }
+  ],
+  "sortGroups": [
+    {
+      "id": "fixed",
+      "name": "固定顺序",
+      "mode": "fixed"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "entry-background",
+      "type": "sprite",
+      "name": "入口封面",
+      "layerId": "background",
+      "parentId": null,
+      "order": 0,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 960,
+        "y": 540,
+        "width": 1920,
+        "height": 1080,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/brand/brand_cover.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "entry.background",
+        "tags": [
+          "full-bleed"
+        ]
+      }
+    },
+    {
+      "id": "entry-start",
+      "type": "sprite",
+      "name": "进入余烬法核",
+      "layerId": "entry",
+      "parentId": null,
+      "order": 0,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 960,
+        "y": 820,
+        "width": 420,
+        "height": 140,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/ui/ui_btn_main_normal.webp"
+      },
+      "gameplay": {
+        "role": "portal",
+        "logicKey": "entry.start",
+        "tags": [
+          "start-portal"
+        ],
+        "portalAction": "exit-game",
+        "targetSceneId": ""
+      },
+      "collider": {
+        "enabled": true,
+        "shape": "rect",
+        "bodyType": "static",
+        "offsetX": 0,
+        "offsetY": 0,
+        "rotation": 0,
+        "width": 420,
+        "height": 140,
+        "isTrigger": true,
+        "group": "interactive",
+        "mask": [
+          "player"
+        ]
+      }
+    },
+    {
+      "id": "entry-start-label",
+      "type": "text",
+      "name": "开始文字",
+      "layerId": "entry",
+      "parentId": null,
+      "order": 1,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 960,
+        "y": 820,
+        "width": 360,
+        "height": 72,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "entry.start.label",
+        "tags": []
+      },
+      "content": {
+        "text": "进入营地",
+        "fontSize": 38,
+        "fontWeight": 700,
+        "color": "#fff6d6",
+        "textAlign": "center"
+      }
+    }
+  ]
+}

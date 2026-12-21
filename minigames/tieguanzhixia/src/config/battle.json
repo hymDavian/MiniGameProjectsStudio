@@ -1,0 +1,666 @@
+{
+  "battle": {
+    "categoryName": "战场初稿",
+    "categoryPriority": 10,
+    "heroSpeed": {
+      "title": "铁卫移动速度",
+      "type": "float",
+      "value": 134.4,
+      "ui": {
+        "min": 60,
+        "max": 240,
+        "step": 1
+      }
+    },
+    "heroHealth": {
+      "title": "铁卫生命上限",
+      "type": "number",
+      "value": 460,
+      "ui": {
+        "min": 100,
+        "max": 1000,
+        "step": 10
+      }
+    },
+    "heroAttack": {
+      "title": "铁卫攻击初稿",
+      "type": "number",
+      "value": 30,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      }
+    },
+    "skillCooldowns": {
+      "title": "盾击突进冷却与历史预留槽",
+      "type": "array_number",
+      "value": [
+        8,
+        12,
+        20
+      ],
+      "description": "前两槽为盾击/突进冷却；第三槽保留旧军旗输入演示值，尚未作为正式技能使用。实际回城补给采用战斗分类独立回城冷却。"
+    },
+    "dashDistance": {
+      "title": "突进距离",
+      "type": "number",
+      "value": 100,
+      "ui": {
+        "min": 30,
+        "max": 180,
+        "step": 5
+      }
+    },
+    "formationLimits": {
+      "title": "三级主城编制上限",
+      "type": "array_number",
+      "value": [
+        12,
+        20,
+        28
+      ],
+      "description": "供M1及后续城主AI使用；M0只登记初稿。"
+    },
+    "workerLimit": {
+      "title": "工人上限",
+      "type": "number",
+      "value": 6,
+      "ui": {
+        "min": 1,
+        "max": 12,
+        "step": 1
+      }
+    },
+    "workerCost": {
+      "title": "工人招募金币",
+      "type": "number",
+      "value": 30,
+      "ui": {
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    },
+    "workerTrainSeconds": {
+      "title": "工人训练秒数",
+      "type": "number",
+      "value": 8,
+      "ui": {
+        "min": 1,
+        "max": 60,
+        "step": 1
+      }
+    },
+    "workerIncomePerMinute": {
+      "title": "旧版每分采集（已停用）",
+      "type": "array_number",
+      "value": [
+        12,
+        15,
+        10
+      ],
+      "description": "保留旧值用于历史配置兼容，不再按时间自动增加资源。当前采集量与作业/卸货时间在“工人采集与运输”分类配置。"
+    },
+    "mineIncomePerMinute": {
+      "title": "旧版矿点每分收入（已停用）",
+      "type": "number",
+      "value": 25,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      "description": "保留历史值，不再凭占矿自动发钱；己方矿点按“己方矿点采金加成”提高携带量，送回基地卸货才入库。"
+    },
+    "towerCost": {
+      "title": "箭塔木金币成本",
+      "type": "array_number",
+      "value": [
+        80,
+        20
+      ]
+    },
+    "barracksCost": {
+      "title": "兵营木金币成本",
+      "type": "array_number",
+      "value": [
+        120,
+        40
+      ]
+    },
+    "teamUnitLimits": {
+      "title": "我方敌方单位上限",
+      "type": "array_number",
+      "value": [
+        40,
+        40
+      ]
+    },
+    "waveSeconds": {
+      "title": "三波出兵秒数",
+      "type": "array_number",
+      "value": [
+        180,
+        480,
+        840
+      ]
+    },
+    "waveSizes": {
+      "title": "三波基础敌兵数",
+      "type": "array_number",
+      "value": [
+        4,
+        8,
+        12
+      ]
+    },
+    "finalWaveCommanders": {
+      "title": "末波敌将数量",
+      "type": "number",
+      "value": 1,
+      "ui": {
+        "min": 0,
+        "max": 5,
+        "step": 1
+      }
+    },
+    "aiEvaluationSeconds": {
+      "title": "城主评估间隔秒数",
+      "type": "float",
+      "value": 0.5,
+      "ui": {
+        "min": 0.1,
+        "max": 2,
+        "step": 0.1
+      }
+    },
+    "quotaResponseSeconds": {
+      "title": "指标响应上限秒数",
+      "type": "number",
+      "value": 1,
+      "ui": {
+        "min": 1,
+        "max": 3,
+        "step": 1
+      }
+    }
+  },
+  "combat": {
+    "categoryName": "铁卫与清野战斗",
+    "categoryPriority": 15,
+    "heroAttackInterval": {
+      "title": "普攻间隔秒数",
+      "type": "float",
+      "value": 0.8,
+      "ui": {
+        "min": 0.2,
+        "max": 3,
+        "step": 0.05
+      }
+    },
+    "heroAttackRange": {
+      "title": "普攻距离",
+      "type": "number",
+      "value": 90,
+      "ui": {
+        "min": 30,
+        "max": 180,
+        "step": 5
+      }
+    },
+    "heroAttackWindup": {
+      "title": "普攻命中前蓄力秒数",
+      "type": "float",
+      "value": 0.18,
+      "ui": {
+        "min": 0.05,
+        "max": 0.8,
+        "step": 0.01
+      }
+    },
+    "heroAttackDuration": {
+      "title": "普攻动作总秒数",
+      "type": "float",
+      "value": 0.42,
+      "ui": {
+        "min": 0.15,
+        "max": 1.5,
+        "step": 0.01
+      }
+    },
+    "shieldDamage": {
+      "title": "盾击伤害",
+      "type": "number",
+      "value": 65,
+      "ui": {
+        "min": 1,
+        "max": 300,
+        "step": 1
+      }
+    },
+    "shieldRange": {
+      "title": "盾击范围",
+      "type": "number",
+      "value": 135,
+      "ui": {
+        "min": 50,
+        "max": 250,
+        "step": 5
+      }
+    },
+    "shieldStun": {
+      "title": "盾击眩晕秒数",
+      "type": "float",
+      "value": 1.1,
+      "ui": {
+        "min": 0,
+        "max": 3,
+        "step": 0.1
+      }
+    },
+    "shieldKnockback": {
+      "title": "盾击击退距离",
+      "type": "number",
+      "value": 35,
+      "ui": {
+        "min": 0,
+        "max": 100,
+        "step": 5
+      }
+    },
+    "dashSeconds": {
+      "title": "突进持续秒数",
+      "type": "float",
+      "value": 0.16,
+      "ui": {
+        "min": 0.08,
+        "max": 0.5,
+        "step": 0.01
+      }
+    },
+    "heroRespawnSeconds": {
+      "title": "倒地回城复活秒数",
+      "type": "number",
+      "value": 10,
+      "ui": {
+        "min": 5,
+        "max": 30,
+        "step": 1
+      },
+      "description": "按D4默认10秒，倒地不判整局失败。"
+    },
+    "recallSeconds": {
+      "title": "回城引导秒数",
+      "type": "number",
+      "value": 5,
+      "ui": {
+        "min": 2,
+        "max": 10,
+        "step": 1
+      }
+    },
+    "recallCooldown": {
+      "title": "成功回城冷却秒数",
+      "type": "number",
+      "value": 60,
+      "ui": {
+        "min": 15,
+        "max": 120,
+        "step": 5
+      }
+    },
+    "recallDisengageSeconds": {
+      "title": "回城前脱战秒数",
+      "type": "number",
+      "value": 3,
+      "ui": {
+        "min": 1,
+        "max": 8,
+        "step": 1
+      }
+    },
+    "beastHealth": {
+      "title": "野怪生命",
+      "type": "number",
+      "value": 100,
+      "ui": {
+        "min": 30,
+        "max": 500,
+        "step": 10
+      }
+    },
+    "beastAttack": {
+      "title": "野怪攻击",
+      "type": "number",
+      "value": 16,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      }
+    },
+    "beastSpeed": {
+      "title": "野怪移动速度",
+      "type": "number",
+      "value": 74,
+      "ui": {
+        "min": 20,
+        "max": 160,
+        "step": 2
+      }
+    },
+    "beastAggroRange": {
+      "title": "野怪警戒范围",
+      "type": "number",
+      "value": 220,
+      "ui": {
+        "min": 80,
+        "max": 500,
+        "step": 10
+      }
+    },
+    "beastLeashRange": {
+      "title": "野怪脱战范围",
+      "type": "number",
+      "value": 340,
+      "ui": {
+        "min": 120,
+        "max": 800,
+        "step": 10
+      }
+    },
+    "beastAttackRange": {
+      "title": "野怪攻击距离",
+      "type": "number",
+      "value": 48,
+      "ui": {
+        "min": 20,
+        "max": 100,
+        "step": 2
+      }
+    },
+    "beastAttackInterval": {
+      "title": "野怪攻击间隔秒数",
+      "type": "float",
+      "value": 1.4,
+      "ui": {
+        "min": 0.5,
+        "max": 4,
+        "step": 0.1
+      }
+    },
+    "beastAttackWindup": {
+      "title": "野怪命中前蓄力秒数",
+      "type": "float",
+      "value": 0.32,
+      "ui": {
+        "min": 0.1,
+        "max": 1,
+        "step": 0.02
+      }
+    },
+    "beastAttackDuration": {
+      "title": "野怪攻击动作总秒数",
+      "type": "float",
+      "value": 0.7,
+      "ui": {
+        "min": 0.25,
+        "max": 2,
+        "step": 0.05
+      }
+    },
+    "shieldArcDegrees": {
+      "title": "盾击扇形角度",
+      "type": "number",
+      "value": 120,
+      "ui": {
+        "min": 45,
+        "max": 180,
+        "step": 15
+      },
+      "description": "命中判定与工程扇形表现读取同一角度。"
+    }
+  },
+  "economy": {
+    "categoryName": "工人采集与运输",
+    "categoryPriority": 12,
+    "workerGoldLoad": {
+      "title": "每次携带金币",
+      "type": "number",
+      "value": 9,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      "description": "工人采金完成后背负的基础金币量，送回基地卸货前不计入库存。"
+    },
+    "workerWoodLoad": {
+      "title": "每次携带木材",
+      "type": "number",
+      "value": 14,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      "description": "每次伐木收集的基础木材量，树木消耗一个采集阶段，送回基地才入库。"
+    },
+    "workerGoldGatherSeconds": {
+      "title": "采金作业秒数",
+      "type": "float",
+      "value": 2.5,
+      "ui": {
+        "min": 0.5,
+        "max": 30,
+        "step": 0.25
+      }
+    },
+    "workerWoodGatherSeconds": {
+      "title": "伐木作业秒数",
+      "type": "float",
+      "value": 3,
+      "ui": {
+        "min": 0.5,
+        "max": 30,
+        "step": 0.25
+      }
+    },
+    "workerStoneLoad": {
+      "title": "每次携带石料",
+      "type": "number",
+      "value": 28,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      "description": "工人采石完成后背着的基础石料量，送回王城卸货才入库。地图上的岩石离王城有一段山路，所以单趟背得比木材多。"
+    },
+    "workerFoodLoad": {
+      "title": "每次携带口粮",
+      "type": "number",
+      "value": 12,
+      "ui": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      "description": "工人从麦田收割后背着的基础口粮，运回王城卸货才入库。"
+    },
+    "workerStoneGatherSeconds": {
+      "title": "采石作业秒数",
+      "type": "float",
+      "value": 4,
+      "ui": {
+        "min": 0.5,
+        "max": 30,
+        "step": 0.25
+      }
+    },
+    "workerFoodGatherSeconds": {
+      "title": "收割作业秒数",
+      "type": "float",
+      "value": 2.6,
+      "ui": {
+        "min": 0.5,
+        "max": 30,
+        "step": 0.25
+      }
+    },
+    "rockStoneReserve": {
+      "title": "单块岩石石料储量",
+      "type": "number",
+      "value": 200,
+      "ui": {
+        "min": 8,
+        "max": 5000,
+        "step": 8
+      },
+      "description": "地图上每块岩石能采出的石料总量，采完只能等其它岩石；石料没有被动收入。"
+    },
+    "farmFoodReserve": {
+      "title": "麦田口粮储量上限",
+      "type": "number",
+      "value": 240,
+      "ui": {
+        "min": 12,
+        "max": 5000,
+        "step": 12
+      },
+      "description": "王城旁麦田最多能长到多少口粮；收割后要等它慢慢长回来。"
+    },
+    "farmFoodRegrowPerSecond": {
+      "title": "麦田每秒回粮",
+      "type": "float",
+      "value": 1.2,
+      "ui": {
+        "min": 0,
+        "max": 20,
+        "step": 0.1
+      },
+      "description": "麦田只长回自己的储量，不直接入库；仍然要工人收割并运回王城。"
+    },
+    "stoneStockTarget": {
+      "title": "石料目标储量",
+      "type": "number",
+      "value": 120,
+      "ui": {
+        "min": 0,
+        "max": 2000,
+        "step": 10
+      },
+      "description": "库存低于目标时城主保留一名采石工，达到目标就收回岗位。"
+    },
+    "foodStockTarget": {
+      "title": "口粮目标储量",
+      "type": "number",
+      "value": 60,
+      "ui": {
+        "min": 0,
+        "max": 2000,
+        "step": 10
+      },
+      "description": "库存低于目标时城主保留一名收粮工，够吃后收回岗位。"
+    },
+    "workerUnloadSeconds": {
+      "title": "基地卸货秒数",
+      "type": "float",
+      "value": 0.75,
+      "ui": {
+        "min": 0.25,
+        "max": 5,
+        "step": 0.25
+      }
+    },
+    "ownedMineLoadBonus": {
+      "title": "己方矿点采金加成",
+      "type": "float",
+      "value": 0.4,
+      "ui": {
+        "min": 0,
+        "max": 2,
+        "step": 0.1
+      },
+      "description": "己方矿点提高每袋金币量，不提供被动收入；携带量在采集完成时确定。"
+    },
+    "treeWoodReserve": {
+      "title": "单棵树木材总储量",
+      "type": "number",
+      "value": 420,
+      "ui": {
+        "min": 14,
+        "max": 14000,
+        "step": 14
+      },
+      "description": "每棵树的总可采木材量；与每趟携带量独立。默认420木，基础14木每趟可采30趟，采空后才移除。"
+    },
+    "homeMineWorkerSlots": {
+      "title": "家矿可容纳工人",
+      "type": "number",
+      "value": 2,
+      "ui": {
+        "min": 1,
+        "max": 12,
+        "step": 1
+      },
+      "description": "王城金矿同时可容纳的采金工人数；超出的工人由城主考虑派往已占领外矿。"
+    },
+    "mineWorkerSlots": {
+      "title": "外矿可容纳工人",
+      "type": "number",
+      "value": 4,
+      "ui": {
+        "min": 1,
+        "max": 12,
+        "step": 1
+      },
+      "description": "部队占领的外矿同时可容纳的采金工人数。"
+    },
+    "woodStockTarget": {
+      "title": "木材目标储量",
+      "type": "number",
+      "value": 180,
+      "ui": {
+        "min": 0,
+        "max": 2000,
+        "step": 10
+      },
+      "description": "库存低于目标时城主保留伐木工；低于一半时再加派一名。"
+    },
+    "mineRouteSafeRadius": {
+      "title": "外矿派工安全半径",
+      "type": "number",
+      "value": 220,
+      "ui": {
+        "min": 0,
+        "max": 900,
+        "step": 10
+      },
+      "description": "敌军进入外矿或运输路线该距离内时，城主暂停外矿派工并撤回工人。"
+    },
+    "mineTripMaxSeconds": {
+      "title": "外矿单趟时限秒数",
+      "type": "float",
+      "value": 90,
+      "ui": {
+        "min": 10,
+        "max": 300,
+        "step": 5
+      },
+      "description": "预计往返超过该秒数时判定外矿派工不划算，工人留在家矿。"
+    },
+    "blockedSourceRetrySeconds": {
+      "title": "不可达来源重试秒数",
+      "type": "integer",
+      "value": 15,
+      "ui": {
+        "min": 2,
+        "max": 120,
+        "step": 1
+      },
+      "description": "矿点或树林的路被真正挡住时，暂不派工到该来源，到期后自动重试。"
+    }
+  }
+}

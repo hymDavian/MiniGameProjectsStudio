@@ -1,0 +1,19 @@
+{
+  "id": "holy/heal",
+  "key": "heal",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    80,
+    104
+  ],
+  "columns": 6,
+  "frames": 24,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 1992,
+  "pivot": [
+    40,
+    92
+  ],
+  "loop": false
+}

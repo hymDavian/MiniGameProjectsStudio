@@ -1,0 +1,19 @@
+{
+  "id": "impacts/crit-hit",
+  "key": "crit_hit",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    216,
+    136
+  ],
+  "columns": 3,
+  "frames": 12,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 996,
+  "pivot": [
+    84,
+    106
+  ],
+  "loop": false
+}

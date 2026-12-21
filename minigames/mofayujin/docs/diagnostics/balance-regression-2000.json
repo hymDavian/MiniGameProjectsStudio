@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "status": "completed_targets_not_met",
+  "sourceSha": "b4359d974c66400b00a3aa34d3538869a25d6c87bbeb8cb844e258131928a8a3",
+  "artifactId": "74321165-2d2d-4e2f-8555-60197a495bfc",
+  "policy": "capacity-stability-v1",
+  "simulationKind": "真实领域固定步进，开发用合法布局夹具，不是玩家操作或真机性能证据",
+  "seedPrefix": "regression-v1-",
+  "batches": [
+    {"startIndex":0,"count":500,"firstSeed":"regression-v1-0","lastSeed":"regression-v1-499","decisions":712,"continues":660,"averageWorldSecondsRounded":115.479033,"failures":281,"simulationTimeouts":0,"jobId":"8e5b218c-8d3a-4d0a-b624-b8717b5019af","browserStatus":"passed"},
+    {"startIndex":500,"count":500,"firstSeed":"regression-v1-500","lastSeed":"regression-v1-999","decisions":708,"continues":657,"averageWorldSecondsRounded":115.346400,"failures":282,"simulationTimeouts":0,"jobId":"c5521a4c-2679-4fa7-b5b8-05dab5db5e85","browserStatus":"passed"},
+    {"startIndex":1000,"count":500,"firstSeed":"regression-v1-1000","lastSeed":"regression-v1-1499","decisions":711,"continues":671,"averageWorldSecondsRounded":115.534800,"failures":294,"simulationTimeouts":0,"jobId":"28e2b28f-4452-4d72-b6e0-bf3fc691760d","browserStatus":"passed"},
+    {"startIndex":1500,"count":500,"firstSeed":"regression-v1-1500","lastSeed":"regression-v1-1999","decisions":722,"continues":670,"averageWorldSecondsRounded":116.532500,"failures":281,"simulationTimeouts":0,"jobId":"5cb04548-1137-4c8a-9140-eeb0f6d1f8d4","browserStatus":"passed"}
+  ],
+  "totals": {"count":2000,"decisions":2853,"continues":2658,"continueRatePercentRounded":93.1651,"averageWorldSecondsRounded":115.723183,"failures":1138,"simulationTimeouts":0},
+  "targets": {"continueRatePercent":[35,65],"averageSeconds":[180,360],"continueRateMet":false,"averageWorldSecondsMet":false,"unsolvableSearchVerified":false},
+  "scopeNotes": [
+    "四批在同一测试入口通过实际批次选择控件运行；根据startIndex与固定递增循环生成0至1999的互不重复种子，不用入口查询参数。",
+    "浏览器passed仅表明相应500次执行完成及断言通过，不代表平衡目标通过。",
+    "该策略使用开局四箭塔、容量与稳定度决策，不含完整探索策略或人类思考时间；模拟秒与真人会话时长分开。",
+    "失败1138趟不等于发现1138个无解局面；尚未进行备选合法布局求解，不能证明所有种子可解。",
+    "未通过改变目标比例掷骰、清空失败样本、改写结算或补造数据达到目标。"
+  ]
+}

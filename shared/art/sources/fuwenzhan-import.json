@@ -1,0 +1,61 @@
+{
+  "importedAt": "2026-12-19T16:44:34.824Z",
+  "sourceGame": "fuwenzhan",
+  "sourcePath": "G:\\MyProjects\\agent-work\\MiniGameProjects\\minigames\\fuwenzhan\\public",
+  "apply": true,
+  "entryCount": 122,
+  "added": 122,
+  "updated": 0,
+  "counts": {
+    "vfx": 9,
+    "terrain": 16,
+    "characters": 42,
+    "data": 7,
+    "icons": 25,
+    "maps": 6,
+    "ui": 9,
+    "audio": 6,
+    "promo": 2
+  },
+  "directories": {
+    "vfx/fwz/fx": 4,
+    "terrain/fwz/props": 6,
+    "terrain/fwz/tiles": 8,
+    "characters/fwz/units/boss-warden": 7,
+    "characters/fwz/units/melee": 7,
+    "characters/fwz/units/player": 9,
+    "characters/fwz/units/ranged": 1,
+    "characters/fwz/sequence/melee-idle": 2,
+    "characters/fwz/sequence/melee-swing": 2,
+    "characters/fwz/sprites/agent-9faeccc070c35349bf84f38e": 4,
+    "characters/fwz/sprites/agent-9faeccc070c35349bf84f38e/references": 1,
+    "characters/fwz/sprites/agent-f5e71a50aa235df8a0ff3d3a": 4,
+    "characters/fwz/sprites/agent-f5e71a50aa235df8a0ff3d3a/references": 1,
+    "characters/fwz/sprites/agent-f5e71a50aa235df8a0ff3d3a-swing": 3,
+    "icons/fwz/items": 24,
+    "maps/fwz/scenes": 5,
+    "ui/fwz/sheets": 7,
+    "characters/fwz/characters": 5,
+    "ui/fwz/panels": 2,
+    "vfx/fwz/layers": 4,
+    "icons/fwz/icon": 1,
+    "maps/fwz/concepts": 1,
+    "characters/fwz/sheets": 2,
+    "characters/fwz/concepts": 1,
+    "vfx/fwz/frames": 1,
+    "terrain/fwz/sheets": 2,
+    "audio/fwz/sfx": 6,
+    "promo": 2
+  },
+  "excluded": {
+    "buildCopies": "dist/、node_modules/、vendor/ 为构建或依赖副本",
+    "processed": "images/processed 的圆角图标与 project-icons 重复",
+    "generatedCache": "generated/ 下其余 10 个未被清单或文档引用的 uuid 目录视为生成缓存",
+    "projectData": "public/data/*.json、public/audio/README.md 为工程数据/说明"
+  },
+  "notes": {
+    "origin": "minigames/fuwenzhan/public",
+    "naming": "公共库文件名 fwz- 前缀，路径 characters/fwz、icons/fwz、ui/fwz、vfx/fwz、terrain/fwz、maps/fwz、audio/fwz、promo/fwz-*；catalog 前缀按 kind + .fwz."
+  },
+  "usage": "node tools/pipeline.mjs copy-art --game <id> --asset <catalog id>"
+}

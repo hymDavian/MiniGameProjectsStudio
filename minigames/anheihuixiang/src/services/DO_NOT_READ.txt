@@ -1,7 +1,0 @@
-sensitiveWords.js = 完整可上线编码词表（xor+base64），禁止 Read/grep/cat。
-
-线上：
-  - 新建项目用模板 src/services/ 内已有文件
-  - 补装：cp .skills/sensitive-word-filter/assets/... → src/services/...
-
-严禁手写占位（「正式词表请通过 Skill 复制替换」）。

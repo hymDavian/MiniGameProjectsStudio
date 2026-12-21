@@ -1,0 +1,1606 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T04:40:51.074Z",
+  "quickStart": {
+    "readme": "README.md",
+    "htmlEntry": "index.html",
+    "codeEntry": "src/main.js",
+    "hostSelector": "#app",
+    "interfaces": {
+      "app": "src/core/gameApp.js",
+      "system": "src/systems/systemPort.js",
+      "renderer": "src/adapters/rendererPort.js",
+      "canvas2d": "src/adapters/canvas2dRendererAdapter.js",
+      "layout": "src/runtime/gameLayout.js",
+      "ui": "src/ui/componentBase.js",
+      "selfTest": "src/self-test/projectSelfTestContract.js"
+    },
+    "localBuild": "pnpm run build"
+  },
+  "modules": [
+    {
+      "path": "src/adapters/canvas2dRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "Canvas2dRendererAdapter"
+      ],
+      "imports": [
+        "../runtime/gameLayout.js"
+      ]
+    },
+    {
+      "path": "src/adapters/domRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "DomRendererAdapter"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/drillRenderer.js",
+      "purpose": "英雄美术缩放：原尺寸比小兵大一倍多，收小一档让主角和队伍比例更协调；碰撞与技能范围不变。",
+      "exports": [
+        "DrillRenderer"
+      ],
+      "imports": [
+        "./canvas2dRendererAdapter.js",
+        "../systems/campaignOrders.js",
+        "../systems/campaignChapters.js",
+        "./heroCombatPainter.js",
+        "../systems/projectiles.js",
+        "../world/terrainArt.js",
+        "../world/structureArt.js",
+        "../world/unitArt.js",
+        "../world/heroArt.js",
+        "../world/propArt.js",
+        "../world/unitRig.js",
+        "../world/terrainPaint.js"
+      ]
+    },
+    {
+      "path": "src/adapters/heroCombatPainter.js",
+      "purpose": "我方兵种在战场上的名字标签（工人不标，避免和运货读数叠在一起）。",
+      "exports": [
+        "drawCombatHero",
+        "drawCombatEnemy",
+        "drawCombatEffects",
+        "drawCombatLabels"
+      ],
+      "imports": [
+        "../systems/campaignOrders.js",
+        "../world/unitArt.js",
+        "../world/unitRig.js",
+        "../world/heroArt.js"
+      ]
+    },
+    {
+      "path": "src/adapters/rendererPort.js",
+      "purpose": "引擎无关的渲染适配器约定。实现可使用 DOM、Canvas、Phaser 或 Three.js。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/audio/CampaignAudio.js",
+      "purpose": "配乐与音效：playback 优先播放生成的音频文件（public/audio），文件缺失或解码失败时退回原有程序合成，保持无声可玩。",
+      "exports": [
+        "CampaignAudio"
+      ],
+      "imports": [
+        "../core/save.js",
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/boot.js",
+      "purpose": "Load configuration before APM, SDK wrappers and game initialization.",
+      "exports": [],
+      "imports": [
+        "./runtime/gameLayout.js"
+      ]
+    },
+    {
+      "path": "src/characters/cutoutRig.js",
+      "purpose": "刚性分件试验运行时：只求姿态/绘图，没有rAF、计时器或玩法状态写入。",
+      "exports": [
+        "CutoutRig"
+      ],
+      "imports": [
+        "./ironGuardSouthRig.js"
+      ]
+    },
+    {
+      "path": "src/characters/ironGuardNorthRig.js",
+      "purpose": "北向独立试装，不镜像南向、不补造披风下的隐藏面。",
+      "exports": [
+        "IRON_GUARD_NORTH_RIG",
+        "NORTH_SAMPLE_ACTIONS",
+        "sampleNorthPose",
+        "sampleNorthPhase",
+        "NORTH_MOTION"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/characters/ironGuardSouthRig.js",
+      "purpose": "南向试验绑定：轴心来自当前静态回贴的人工校准起点，未作为正式角色发布。",
+      "exports": [
+        "IRON_GUARD_SOUTH_RIG",
+        "SAMPLE_ACTIONS",
+        "sampleActionPhase",
+        "sampleSouthPose"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/characters/southAtlas.js",
+      "purpose": "确定性图集的加载/切片校验；不改变原分件画幅、试验轴心或动作曲线。",
+      "exports": [
+        "SOUTH_ATLAS_MANIFEST",
+        "SOUTH_ATLAS_IMAGE",
+        "validateSouthAtlasHeader",
+        "validateCutoutAtlasHeader",
+        "prepareSouthAtlasLayers",
+        "prepareCutoutAtlasLayers"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/components/controls/GameControls.js",
+      "purpose": "只打字控件挡移动键；下拉框（战役面板的指挥目标）只抢方向键，不该建英雄的 WASD。",
+      "exports": [
+        "radialMove",
+        "InputState",
+        "GameControls",
+        "topDownVelocity",
+        "PlatformerJump"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/components/layout/GameLayout.js",
+      "purpose": "",
+      "exports": [
+        "resolveGameLayout",
+        "GameLayout"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/campaign.js",
+      "purpose": "战役数据：英雄原型、兵种、关卡变数、天赋与圣物。数值仅从配置读取，不写进系统。",
+      "exports": [
+        "CAMPAIGN_VERSION",
+        "HERO_ARCHETYPES",
+        "UNIT_TYPES",
+        "RANGED_RANGE",
+        "isDefenseFire",
+        "canStrikeFlying",
+        "PRIORITY_OPTIONS",
+        "MIX_LEVELS",
+        "MIX_KINDS",
+        "mixFromPreset",
+        "TALENT_TREE",
+        "RELICS",
+        "ENEMY_BASE",
+        "LEVELS",
+        "levelById",
+        "talentEffectList",
+        "relicEffectList",
+        "DEVELOP_RULES",
+        "DEVELOP_LADDER",
+        "SUBBASE_RULES",
+        "SUBBASE_WORKS",
+        "subBaseWork",
+        "RUINS_RULES",
+        "LUMBER_RULES",
+        "PASS_RULES",
+        "POINT_GUARD_RULES",
+        "pointGuardPost",
+        "pointGuardPostByRole",
+        "POINT_BUILD_RULES",
+        "pointBuildChoice",
+        "KEEP_TOWER_RULES",
+        "UNIT_UPGRADE_RULES",
+        "ROCK_OBSTACLE_RULES",
+        "TREE_OBSTACLE_RULES",
+        "FOG_RULES",
+        "ENEMY_SIGHT_RULES",
+        "CLIFF_RULES",
+        "MUD_RULES",
+        "AMPHIBIOUS_RULES",
+        "DEVELOP_PLANS",
+        "TECH_LINES",
+        "KEEP_UPGRADES",
+        "techNodeById"
+      ],
+      "imports": [
+        "./campaignExpansion.js"
+      ]
+    },
+    {
+      "path": "src/config/campaignExpansion.js",
+      "purpose": "完整英雄系统的固定内容；局内物品绝不作为付费资产。",
+      "exports": [
+        "ROSTER_RULES",
+        "SLOT_UPGRADE_RULES",
+        "slotUpgradeCost",
+        "slotUpgradeMul",
+        "RANK_RULES",
+        "rankCost",
+        "rankName",
+        "SMELT_RULES",
+        "OVERFLOW_RULES",
+        "unitMasteryMedals",
+        "heroMasteryMedals",
+        "XP_LEVELS",
+        "EQUIPMENT",
+        "SLOT_NAMES",
+        "SKILL_NAMES",
+        "EXTRA_RELICS",
+        "gearDefinition",
+        "gearPower",
+        "gearSellPrice",
+        "freshMeta",
+        "normalizeMeta"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/chapterTactics.js",
+      "purpose": "仅战术、意图与阶段内容；波次时间、人数、基础属性仍只读原campaign配置。",
+      "exports": [
+        "CHAPTER_TACTICS",
+        "chapterTactic",
+        "waveTactic"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/game.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/config/heroCombatDefaults.js",
+      "purpose": "旧配置缺少战斗分类时的唯一兼容默认源；正常运行优先读取面板保存值。",
+      "exports": [
+        "readHeroCombatConfig"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/ironCrown.js",
+      "purpose": "配置由原 boot 链统一加载；兼容字段包装与旧版原始值。",
+      "exports": [
+        "readBattleConfig"
+      ],
+      "imports": [
+        "./heroCombatDefaults.js"
+      ]
+    },
+    {
+      "path": "src/config/randomBattle.js",
+      "purpose": "随机对战规则与数值：随机地形、营寨、兵种与产出节奏都从这里读取，不写进玩法代码。",
+      "exports": [
+        "RANDOM_BATTLE",
+        "clampBattleOption"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/eventBus.js",
+      "purpose": "",
+      "exports": [
+        "EventBus"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/gameApp.js",
+      "purpose": "GameApp:游戏统一入口与主循环(架构骨架固定件)。",
+      "exports": [
+        "GameApp"
+      ],
+      "imports": [
+        "./eventBus.js",
+        "./stateMachine.js",
+        "./store.js",
+        "../runtime/gameLayout.js"
+      ]
+    },
+    {
+      "path": "src/core/save.js",
+      "purpose": "",
+      "exports": [
+        "getSaveStatus",
+        "saveJson",
+        "loadJson",
+        "removeSave",
+        "registerSaveLabels"
+      ],
+      "imports": [
+        "../runtime/projectId.js"
+      ]
+    },
+    {
+      "path": "src/core/stateMachine.js",
+      "purpose": "唯一状态切换入口。",
+      "exports": [
+        "StateMachine"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/store.js",
+      "purpose": "唯一写入口(仅 systems 层调用)。",
+      "exports": [
+        "Store"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ironCrown.js",
+      "purpose": "",
+      "exports": [],
+      "imports": [
+        "./core/gameApp.js",
+        "./components/controls/GameControls.js",
+        "./adapters/drillRenderer.js",
+        "./systems/drillSystem.js",
+        "./ui/game/DrillUi.js",
+        "./config/ironCrown.js",
+        "./runtime/ironCrownStatus.js",
+        "./runtime/mapCamera.js",
+        "./world/sceneMap.js",
+        "./systems/campaignSystem.js",
+        "./ui/game/CampaignUi.js",
+        "./systems/progress.js",
+        "./ui/game/CampaignExpansionUi.js",
+        "./audio/CampaignAudio.js",
+        "./ui/game/CampaignCommerce.js",
+        "./systems/randomBattleSystem.js",
+        "./ui/game/RandomBattleUi.js"
+      ]
+    },
+    {
+      "path": "src/local/partySceneRuntime.js",
+      "purpose": "本地测试台场景运行时（仅在没有平台注入 PartyMakerSceneRuntime 时启用）。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/main.js",
+      "purpose": "APM 监控必须最先导入：抢在游戏引擎与业务逻辑之前启动错误/崩溃/性能采集。",
+      "exports": [],
+      "imports": [
+        "./runtime/apm.js",
+        "./config/game.js",
+        "./utils/registerManifestAssets.js",
+        "./utils/renderAsset.js",
+        "./self-test/projectSelfTestContract.js",
+        "./ironCrown.js"
+      ]
+    },
+    {
+      "path": "src/platformHost.js",
+      "purpose": "233 工具链装进本目录、并读完 .233-agent/233-skill.md 之后，",
+      "exports": [
+        "host"
+      ],
+      "imports": [
+        "../vendor/platform/hosts.js"
+      ]
+    },
+    {
+      "path": "src/runtime/apm.js",
+      "purpose": "APM 监控接入（mta-apm-aig / @ai-game-apm/sdk ^0.1.7）。",
+      "exports": [
+        "initAPM",
+        "trackStage",
+        "markContentReady"
+      ],
+      "imports": [
+        "../config/game.js",
+        "./projectId.js"
+      ]
+    },
+    {
+      "path": "src/runtime/gameLayout.js",
+      "purpose": "",
+      "exports": [
+        "getGameLayout"
+      ],
+      "imports": [
+        "../components/layout/GameLayout.js"
+      ]
+    },
+    {
+      "path": "src/runtime/ironCrownStatus.js",
+      "purpose": "",
+      "exports": [
+        "bindIronCrownStatus",
+        "getIronCrownStatus"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/runtime/mapCamera.js",
+      "purpose": "",
+      "exports": [
+        "MapCamera"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/runtime/project-meta.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/runtime/projectId.js",
+      "purpose": "项目 ID 运行时注入。",
+      "exports": [
+        "getProjectId"
+      ],
+      "imports": [
+        "./project-meta.js"
+      ]
+    },
+    {
+      "path": "src/runtime/selfTestAdapter.js",
+      "purpose": "Register a closed-world Adapter only when the authenticated preview bridge",
+      "exports": [
+        "registerPreviewSelfTestAdapter",
+        "emitPreviewSelfTestEvent"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/self-test/projectSelfTestContract.js",
+      "purpose": "Project-owned preview test contract.",
+      "exports": [
+        "createProjectSelfTestContract",
+        "registerProjectSelfTestContract"
+      ],
+      "imports": [
+        "../runtime/selfTestAdapter.js",
+        "../runtime/ironCrownStatus.js"
+      ]
+    },
+    {
+      "path": "src/services/AssetClient.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "AssetError",
+        "createAssetService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/AssetService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "AssetError",
+        "AssetService",
+        "createAssetService",
+        "getAssetService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/cloudSave.js",
+      "purpose": "TapTap 云存档同步（本地存档始终兜底，云端异步对齐）。",
+      "exports": [
+        "cloudSaveAvailable",
+        "cloudSaveStatus",
+        "subscribeCloudStatus",
+        "initCloudSave",
+        "uploadCloudNow"
+      ],
+      "imports": [
+        "../runtime/projectId.js",
+        "../core/save.js",
+        "../systems/progress.js"
+      ]
+    },
+    {
+      "path": "src/services/FunctionsClient.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "FunctionError",
+        "createFunctionsService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/FunctionsDependencyAssetClient.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "AssetError",
+        "createAssetService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/FunctionsDependencyLeaderboardClient.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "LeaderboardError",
+        "applyPlayerRestriction",
+        "showPlayerRestriction",
+        "signLeaderboardRequest"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/FunctionsDependencyLeaderboardPanel.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "openLeaderboardPanel"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/FunctionsDependencyLeyuanBridge.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "BRIDGE_EMPTY_PARAM",
+        "execBridgeAsync",
+        "isLeyuanBridgeAvailable"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/FunctionsDependencyManagedLeaderboard.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "LeaderboardError",
+        "createLeaderboardManager",
+        "createRuntimeTransport"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/FunctionsDependencyUserInfoService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "GENDER",
+        "getBuildProfile",
+        "isLikelyLeyuanApp",
+        "isPreviewBuild",
+        "leyuanProfile",
+        "shouldAutoMockOnFailure"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/FunctionsService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "FunctionError",
+        "FunctionsService",
+        "createFunctionsService",
+        "getFunctionsService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/iaaDebugPanel.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "bootstrapIaaDebug",
+        "mountIaaDebugPanel"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/iapDebugPanel.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "bootstrapIapDebug",
+        "mountIapDebugPanel"
+      ],
+      "imports": [
+        "../config/game.js"
+      ]
+    },
+    {
+      "path": "src/services/IapDelivery.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "IapDeliveryError",
+        "createIapDeliveryService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/IapDeliveryService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "IapDeliveryError",
+        "IapDeliveryService",
+        "createIapDeliveryService",
+        "getIapDeliveryService"
+      ],
+      "imports": [
+        "../config/game.js"
+      ]
+    },
+    {
+      "path": "src/services/IapPendingPurchase.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "showPendingPurchase"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/IapService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "PAY_RESULT",
+        "getBuildProfile",
+        "iap",
+        "iapHasServer",
+        "isLikelyLeyuanApp",
+        "isPreviewBuild",
+        "isPreviewOrDebugMode",
+        "shouldAutoMockOnFailure",
+        "shouldShowIapDebugPanel"
+      ],
+      "imports": [
+        "../config/game.js"
+      ]
+    },
+    {
+      "path": "src/services/RewardAdService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "AD_STATUS",
+        "AD_TYPE",
+        "getBuildProfile",
+        "isLikelyLeyuanApp",
+        "isPreviewBuild",
+        "rewardAd",
+        "shouldAutoMockOnFailure",
+        "shouldShowIaaDebugPanel"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/adRewards.js",
+      "purpose": "只有广告真的完整观看（status=4）后由界面调用一次：先按同一份规则复核，再发奖励并记账。",
+      "exports": [
+        "AD_DAILY_LIMIT",
+        "AD_PLACEMENTS",
+        "SUPPLY_REWARD",
+        "MATERIAL_REWARD",
+        "loadQuota",
+        "saveQuota",
+        "refreshQuota",
+        "placementLeft",
+        "dailyLeft",
+        "adBlockReason",
+        "commitAdReward"
+      ],
+      "imports": [
+        "../core/save.js",
+        "./workerEconomy.js",
+        "./progress.js"
+      ]
+    },
+    {
+      "path": "src/systems/campaign.js",
+      "purpose": "P6 精修第二件：兵种升级Ⅰ。主城升到 3 级才排；走主城营建位，一次投入给全部兵种提一档。",
+      "exports": [
+        "TUTORIAL_STEPS",
+        "skipTutorial",
+        "heroEffectiveConfig",
+        "createCampaignWorld",
+        "pointGuardLimit",
+        "chooseTrainKind",
+        "localRecruitSeconds",
+        "recruitLocal",
+        "setPlan",
+        "setTechPriority",
+        "rushDevelop",
+        "cancelDevelop",
+        "cancelTraining",
+        "updateCampaign",
+        "setQuota",
+        "setPointQuota",
+        "recallPointQuota",
+        "setPointBuild",
+        "setPointGuardMode",
+        "setPriority",
+        "setMix",
+        "useKingOrder",
+        "buildTower",
+        "surrenderCampaign",
+        "settleCampaign"
+      ],
+      "imports": [
+        "./heroCombat.js",
+        "./projectiles.js",
+        "../world/campaignNavigation.js",
+        "../world/campaignCrowd.js",
+        "../config/campaign.js",
+        "./progress.js",
+        "./workerEconomy.js",
+        "./campaignOrders.js",
+        "./campaignObjectives.js",
+        "../world/campaignSight.js",
+        "../world/campaignTerrain.js",
+        "../world/campaignLayout.js",
+        "./chapterTactics.js",
+        "./campaignRoster.js",
+        "./campaignChapters.js"
+      ]
+    },
+    {
+      "path": "src/systems/campaignChapters.js",
+      "purpose": "",
+      "exports": [
+        "sceneNodeActive",
+        "initializeChapter",
+        "chapterKill",
+        "tickChapter",
+        "chapterMissionTarget"
+      ],
+      "imports": [
+        "./campaignOrders.js",
+        "./workerEconomy.js"
+      ]
+    },
+    {
+      "path": "src/systems/campaignCollection.js",
+      "purpose": "免费收藏只记录真实本地战役事实；不签发宝石、券、月卡或付费资格。",
+      "exports": [
+        "CAMPAIGN_TITLES",
+        "SHOP_TITLES",
+        "recordCampaignCollection",
+        "collectionSummary"
+      ],
+      "imports": [
+        "../config/campaign.js",
+        "../config/campaignExpansion.js",
+        "./progress.js"
+      ]
+    },
+    {
+      "path": "src/systems/campaignObjectives.js",
+      "purpose": "唯一胜利条件：仅本关目标完成才返回true；建筑伤害事件不能直接判胜。",
+      "exports": [
+        "updateCampaignObjective",
+        "campaignVictoryCause"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/campaignOrders.js",
+      "purpose": "目标指挥只影响机动部队；守备与城主生产不被玩家接管。",
+      "exports": [
+        "campaignTargetVisible",
+        "campaignEnemyVisible",
+        "defaultCampaignCommandTarget",
+        "getFollowAttackTarget",
+        "getCampaignTargets",
+        "canCampaignCommand",
+        "setCampaignCommand",
+        "campaignOrderAnchor",
+        "campaignStation"
+      ],
+      "imports": [
+        "../config/campaign.js",
+        "../world/campaignSight.js"
+      ]
+    },
+    {
+      "path": "src/systems/campaignRoster.js",
+      "purpose": "英雄队伍、局内成长和永久选择。只从既有主循环调用，不创建另一套战斗循环。",
+      "exports": [
+        "initializeRoster",
+        "refreshHero",
+        "rosterKill",
+        "officerTarget",
+        "nearOwnedPoint",
+        "heroReach",
+        "heroEngaged",
+        "tickRoster",
+        "forgeBlockers",
+        "rosterAction",
+        "settleRoster",
+        "metaAction"
+      ],
+      "imports": [
+        "../config/campaign.js",
+        "../config/campaignExpansion.js",
+        "./campaignOrders.js",
+        "../world/campaignSight.js",
+        "../world/campaignNavigation.js",
+        "./progress.js",
+        "./workerEconomy.js",
+        "./campaignCollection.js"
+      ]
+    },
+    {
+      "path": "src/systems/campaignSystem.js",
+      "purpose": "战役系统：把战役世界接进唯一主循环，处理开局、指标指令、暂停与结算。",
+      "exports": [
+        "CampaignSystem"
+      ],
+      "imports": [
+        "./heroCombat.js",
+        "./campaign.js",
+        "./campaignRoster.js"
+      ]
+    },
+    {
+      "path": "src/systems/chapterTactics.js",
+      "purpose": "追击先交给原视线/锁敌系统；无接敌时才沿本关真实Scene路线行军。",
+      "exports": [
+        "initializeTactics",
+        "announceTacticalWave",
+        "tacticalLane",
+        "tickTactics",
+        "tacticalRouteTarget"
+      ],
+      "imports": [
+        "../config/chapterTactics.js"
+      ]
+    },
+    {
+      "path": "src/systems/drillSystem.js",
+      "purpose": "",
+      "exports": [
+        "SKILL_IDS",
+        "SKILL_NAMES",
+        "createDrillWorld",
+        "DrillSystem"
+      ],
+      "imports": [
+        "./heroCombat.js",
+        "../world/campaignLayout.js"
+      ]
+    },
+    {
+      "path": "src/systems/gacha.js",
+      "purpose": "王城征募（常驻池）：招募券由服务器扣除，抽取、保底与记录在本地结算。",
+      "exports": [
+        "GACHA_POOL",
+        "heroChance",
+        "pityInfo",
+        "heroName",
+        "rollOne",
+        "applyResult"
+      ],
+      "imports": [
+        "../config/campaign.js",
+        "../config/campaignExpansion.js"
+      ]
+    },
+    {
+      "path": "src/systems/heroCombat.js",
+      "purpose": "仅原地修改传入的 world；deltaSeconds 为秒。宿主不调用时即完全冻结。",
+      "exports": [
+        "createCombatState",
+        "applyDamageToEnemy",
+        "applyDamageToHero",
+        "spawnEffect",
+        "updateHeroCombat"
+      ],
+      "imports": [
+        "../components/controls/GameControls.js",
+        "../world/sceneMap.js",
+        "../world/campaignNavigation.js",
+        "../config/campaign.js"
+      ]
+    },
+    {
+      "path": "src/systems/progress.js",
+      "purpose": "局外进度：战勋、通关、天赋、圣物、英雄与威胁等级。存储沿用项目隔离的存档封装。",
+      "exports": [
+        "getSharedProgress",
+        "loadProgress",
+        "saveProgress",
+        "levelUnlocked",
+        "heroUnlocked",
+        "unlockedHeroes",
+        "unlockedRelics",
+        "talentNode",
+        "talentState",
+        "buyTalent",
+        "progressBonus",
+        "rankState",
+        "buyRank",
+        "smeltMaterials",
+        "equipRelic",
+        "selectHero",
+        "recordClear",
+        "resetProgress",
+        "importProgressBackup"
+      ],
+      "imports": [
+        "../core/save.js",
+        "../config/campaign.js",
+        "../config/campaignExpansion.js"
+      ]
+    },
+    {
+      "path": "src/systems/projectiles.js",
+      "purpose": "远程攻击的可见投射物：箭矢（弓手）、弩矢（箭塔 / 王城 / 寨门火力）、投掷物（飞行兵）、治疗光点（医疗兵）。",
+      "exports": [
+        "SHOT_RANGE",
+        "shotStyle",
+        "fireShot",
+        "tickShots",
+        "clearShots",
+        "drawShots"
+      ],
+      "imports": [
+        "./campaignOrders.js"
+      ]
+    },
+    {
+      "path": "src/systems/randomBattle.js",
+      "purpose": "随机对战：随机地形上的多方混战。玩家带部队与盟友一起推掉敌方营寨，",
+      "exports": [
+        "createRandomBattleWorld",
+        "spawnBattleUnit",
+        "updateRandomBattle"
+      ],
+      "imports": [
+        "./heroCombat.js",
+        "./projectiles.js",
+        "../world/campaignNavigation.js",
+        "../world/campaignCrowd.js",
+        "./campaign.js",
+        "../config/campaign.js",
+        "../world/campaignSight.js",
+        "./campaignOrders.js",
+        "./progress.js",
+        "../config/campaignExpansion.js",
+        "../config/randomBattle.js",
+        "./randomBattleOrders.js",
+        "./randomBattleEconomy.js",
+        "./randomBattleDevelop.js",
+        "./randomBattleHeroes.js"
+      ]
+    },
+    {
+      "path": "src/systems/randomBattleDevelop.js",
+      "purpose": "随机战场的城主自动发展：三条科技线（军备/城防/民生）自己排队、自己推进，",
+      "exports": [
+        "createBattleDevelop",
+        "updateBattleDevelop",
+        "setBattlePlan",
+        "rushBattleDevelop",
+        "accelerateBattleDevelop",
+        "cancelBattleDevelop"
+      ],
+      "imports": [
+        "../config/randomBattle.js",
+        "../config/campaign.js",
+        "./randomBattleOrders.js",
+        "./randomBattleEconomy.js"
+      ]
+    },
+    {
+      "path": "src/systems/randomBattleEconomy.js",
+      "purpose": "随机对战的采运经济：工人只在王城与已占分点干活，背回的货要送回王城卸完才入库。",
+      "exports": [
+        "createBattleEconomy",
+        "spawnBattleWorker",
+        "recordBattleSpending",
+        "recordBattleWorkerLoss",
+        "updateBattleEconomy"
+      ],
+      "imports": [
+        "../world/campaignNavigation.js",
+        "../config/randomBattle.js",
+        "./randomBattleOrders.js"
+      ]
+    },
+    {
+      "path": "src/systems/randomBattleHeroes.js",
+      "purpose": "随机战场的英雄队伍与装备：一名带队官跟着英雄或守王城，击杀掉落装备可以拾取、装备；强度套用局外槽位强化。",
+      "exports": [
+        "createBattleHeroes",
+        "noteBattleKill",
+        "officerDown",
+        "updateBattleHeroes",
+        "setOfficerMode",
+        "equipGear",
+        "scrapGear",
+        "heroSummary"
+      ],
+      "imports": [
+        "../config/randomBattle.js",
+        "../world/campaignNavigation.js",
+        "./randomBattleOrders.js",
+        "../config/campaignExpansion.js"
+      ]
+    },
+    {
+      "path": "src/systems/randomBattleOrders.js",
+      "purpose": "随机对战的指挥层：军令、守备额度、兵种配比、招募训练、修建箭塔、国王令与军需。",
+      "exports": [
+        "pushLog",
+        "costText",
+        "initBattleOrders",
+        "randomTargets",
+        "setRandomCommand",
+        "setRandomQuota",
+        "syncPointGuards",
+        "setRandomMix",
+        "pickProductionKind",
+        "recruitCost",
+        "recruitSeconds",
+        "recruitRandom",
+        "cancelRandomTraining",
+        "buildRandomTower",
+        "buildPointTower",
+        "useRandomKingOrder",
+        "stepBattleOrders",
+        "rewardSupply",
+        "battleUnitPost",
+        "battleStation"
+      ],
+      "imports": [
+        "../config/campaign.js",
+        "./campaign.js",
+        "./randomBattleEconomy.js",
+        "../config/randomBattle.js",
+        "./campaignOrders.js"
+      ]
+    },
+    {
+      "path": "src/systems/randomBattleSystem.js",
+      "purpose": "随机对战系统：把随机战场接进唯一主循环，处理开局、暂停与结算。",
+      "exports": [
+        "RandomBattleSystem"
+      ],
+      "imports": [
+        "./heroCombat.js",
+        "./randomBattle.js",
+        "../world/randomBattleMap.js",
+        "../config/randomBattle.js",
+        "./randomBattleOrders.js",
+        "./campaign.js",
+        "./randomBattleDevelop.js",
+        "./randomBattleHeroes.js"
+      ]
+    },
+    {
+      "path": "src/systems/systemPort.js",
+      "purpose": "玩法系统约定：经 store.mutate 修改世界，使用 EventBus 收发指令；不操作 DOM、画布或引擎。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/systems/workerEconomy.js",
+      "purpose": "真实采集物流：资源从来源进入工人货物，只有抵达王城并卸货完成才进入库存。",
+      "exports": [
+        "createWorkerEconomy",
+        "recordSupplementIncome",
+        "recordWorkerSpending",
+        "recordWorkerLoss",
+        "tickWorkerEconomy",
+        "initializeWorker",
+        "updateWorkerEconomy",
+        "subBasePayback",
+        "workerDemand",
+        "updateWorkerDispatch"
+      ],
+      "imports": [
+        "./campaignOrders.js",
+        "../world/campaignNavigation.js"
+      ]
+    },
+    {
+      "path": "src/ui/componentBase.js",
+      "purpose": "UI 组件基类(架构骨架固定件,同构模式)。",
+      "exports": [
+        "UiComponent"
+      ],
+      "imports": [
+        "./uiId.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/CampaignCommerce.js",
+      "purpose": "军需与广告：进大厅军需页签与战场军需抽屉，分「资产 / 商品 / 订单」小页签，长订单翻页，不滚动。",
+      "exports": [
+        "CampaignCommerce"
+      ],
+      "imports": [
+        "../../core/save.js",
+        "./CampaignShop.js",
+        "../../systems/progress.js",
+        "../../systems/adRewards.js",
+        "../../systems/campaignCollection.js",
+        "./CampaignGacha.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/CampaignExpansionUi.js",
+      "purpose": "成长与队伍界面：全部收进大厅与战场抽屉的分区卡片，长列表分页显示，不使用滚动容器。",
+      "exports": [
+        "CampaignExpansionUi"
+      ],
+      "imports": [
+        "../../config/campaign.js",
+        "../../config/campaignExpansion.js",
+        "../../systems/campaignRoster.js",
+        "../../systems/progress.js",
+        "../../core/save.js",
+        "../../systems/campaignCollection.js",
+        "./panelPager.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/CampaignGacha.js",
+      "purpose": "王城征募页签：招募入口、保底进度与记录。券由服务器扣除，抽取与保底在本地结算。",
+      "exports": [
+        "CampaignGacha"
+      ],
+      "imports": [
+        "../../core/save.js",
+        "../../config/campaignExpansion.js",
+        "../../systems/progress.js",
+        "../../systems/gacha.js",
+        "./GachaStage.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/campaignLayout.js",
+      "purpose": "战役界面版式真源：大厅分区页签、战场顶部条与图标坞抽屉、结算卡片。",
+      "exports": [
+        "ICON",
+        "hallMarkup",
+        "hudMarkup",
+        "resultMarkup",
+        "campaignMarkup"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/game/campaignMapThumb.js",
+      "purpose": "关卡选框里的真实布局缩略图：直接读取静态场景文档，按 level-{id} 标签筛出本关的",
+      "exports": [
+        "drawLevelThumb"
+      ],
+      "imports": [
+        "../../partymaker-scenes/borderlands.scene.json"
+      ]
+    },
+    {
+      "path": "src/ui/game/CampaignShop.js",
+      "purpose": "商店只调用锁版托管内购；TapTap 渠道把宝石包转为看广告领取（内购服务由渠道 adapter 替换）。",
+      "exports": [
+        "CampaignShop"
+      ],
+      "imports": [
+        "../../core/save.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/CampaignUi.js",
+      "purpose": "战役界面：大厅（选关/英雄/天赋/圣物）、战场指标面板与结算报告。",
+      "exports": [
+        "CampaignUi"
+      ],
+      "imports": [
+        "../componentBase.js",
+        "../../config/campaign.js",
+        "../../config/randomBattle.js",
+        "../../systems/campaignOrders.js",
+        "../../systems/progress.js",
+        "../../systems/campaignRoster.js",
+        "../../systems/campaign.js",
+        "./campaignLayout.js",
+        "../publicAsset.js",
+        "./panelPager.js",
+        "./campaignMapThumb.js",
+        "../../config/campaignExpansion.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/CharacterSampleViewer.js",
+      "purpose": "正式尺寸口径：设计文档中英雄总高（尖冠顶至足底）约60px（1080p逻辑像素），远景档为0.65。",
+      "exports": [
+        "CharacterSampleViewer"
+      ],
+      "imports": [
+        "../componentBase.js",
+        "../publicAsset.js",
+        "../../characters/cutoutRig.js",
+        "../../characters/ironGuardSouthRig.js",
+        "../../characters/ironGuardNorthRig.js",
+        "../../characters/southAtlas.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/CloudSavePanel.js",
+      "purpose": "TapTap 云存档设置页卡片：仅在渠道注入云存档桥时显示。",
+      "exports": [
+        "CloudSavePanel"
+      ],
+      "imports": [
+        "../../services/cloudSave.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/DrillUi.js",
+      "purpose": "交互/拾取没有单独生成图片，用同色描线的手袋矢量图补齐，避免按钮出现裸符号。",
+      "exports": [
+        "DrillUi"
+      ],
+      "imports": [
+        "../componentBase.js",
+        "./CharacterSampleViewer.js",
+        "../uiId.js",
+        "../../systems/drillSystem.js",
+        "../../config/campaignExpansion.js",
+        "../../world/skillIcons.js",
+        "../publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/GachaStage.js",
+      "purpose": "招募演出：暗幕 + 召唤法阵 + 卡片翻面。只用 CSS 变换与 Canvas 粒子，兼容旧 WebView。",
+      "exports": [
+        "showGachaStage"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/game/panelPager.js",
+      "purpose": "面板分页器：把长列表按固定格数分页，手机端一屏只看固定几张卡片，用翻页替代滚动。",
+      "exports": [
+        "createPager"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/game/RandomBattleUi.js",
+      "purpose": "随机对战界面：大厅选营寨数量与结算面板。",
+      "exports": [
+        "RandomBattleUi"
+      ],
+      "imports": [
+        "../componentBase.js",
+        "../../config/randomBattle.js",
+        "../publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/ui/injectPublicImage.js",
+      "purpose": "统一把 manifest / public 下的图片挂到 DOM：支持 SVG（内联）与 PNG/WebP/JPEG 等（<img>）。",
+      "exports": [
+        "inferPublicImageKind",
+        "injectPublicSvg"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js",
+        "./publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/ui/publicAsset.js",
+      "purpose": "将 manifest / 磁盘上的 `public/...` 路径转为 Vite 预览与 dist 下的合法 URL。",
+      "exports": [
+        "manifestPathToUrl",
+        "publicAsset"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js"
+      ]
+    },
+    {
+      "path": "src/ui/uiId.js",
+      "purpose": "uiId:UI 元素稳定标识(架构骨架固定件,UI 精确定位机制核心)。",
+      "exports": [
+        "applyUiId",
+        "findByUiId",
+        "listLiveUiIds"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/asset.js",
+      "purpose": "与 assetRegistry 相同入口，便于按规范文档路径引用。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetCacheBust.js",
+      "purpose": "",
+      "exports": [
+        "pmBuildCacheToken",
+        "appendCacheBust"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetRegistry.js",
+      "purpose": "统一资源注册：业务按 id 取资源，首轮可用 svg，后续可换 PNG 不改键名。",
+      "exports": [
+        "registerAsset",
+        "getAsset",
+        "clearAssets",
+        "markAssetUsed",
+        "listUsedAssets",
+        "listRegisteredAssets",
+        "getAtlasFrameStyle"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/frameBudget.js",
+      "purpose": "单帧/存活名额。特效、飘字、命中音在伤害结算后按名额生成，禁止命中多少就创建多少。",
+      "exports": [
+        "FrameBudget"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/objectPool.js",
+      "purpose": "",
+      "exports": [
+        "ObjectPool"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/registerManifestAssets.js",
+      "purpose": "将 `public/data/asset_manifest.json` 中的文件类槽位注册到 assetRegistry，",
+      "exports": [],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/publicAsset.js",
+        "./renderAsset.js"
+      ]
+    },
+    {
+      "path": "src/utils/renderAsset.js",
+      "purpose": "资源 id 维度的统一加载入口：业务只引用 manifest id，扩展名变化由 injectPublicImage 处理。",
+      "exports": [
+        "assetsReady",
+        "markAssetsReady",
+        "assetUrl"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/injectPublicImage.js"
+      ]
+    },
+    {
+      "path": "src/utils/spatialHash.js",
+      "purpose": "均匀格子空间哈希。范围伤害只查邻格，禁止对全表算距离。",
+      "exports": [
+        "SpatialHash"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/spriteAnimation.js",
+      "purpose": "Published sprite-animation runtime.",
+      "exports": [
+        "parseSpriteAnimationManifest",
+        "getSpriteAnimationFrameIndex",
+        "getSpriteAnimationFrame",
+        "drawSpriteAnimationFrame",
+        "spriteAnimationFrameStyle"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "./renderAsset.js"
+      ]
+    },
+    {
+      "path": "src/world/campaignCrowd.js",
+      "purpose": "单位局部避让与圆形身体分离，不建立第二套地形/寻路真源。",
+      "exports": [
+        "prepareCampaignCrowd",
+        "steerCampaignMove",
+        "nearestCrowdNeighbour",
+        "resolveCampaignCrowd"
+      ],
+      "imports": [
+        "../utils/spatialHash.js"
+      ]
+    },
+    {
+      "path": "src/world/campaignLayout.js",
+      "purpose": "分关位置只来自原Scene中的anchor-*节点；不复制坐标、不改文档及版本回执。",
+      "exports": [
+        "placeName",
+        "deriveCampaignLayout",
+        "deriveDrillLayout"
+      ],
+      "imports": [
+        "../systems/campaignChapters.js"
+      ]
+    },
+    {
+      "path": "src/world/campaignNavigation.js",
+      "purpose": "战役单位共用寻路：仍以 Scene Document 的 canStand 和当前水/桥状态为通行真源。",
+      "exports": [
+        "campaignCliffAt",
+        "campaignRampAt",
+        "campaignRushAt",
+        "campaignMudAt",
+        "campaignCanWalk",
+        "campaignTreeAt",
+        "campaignDeepWaterAt",
+        "moveCampaignUnit"
+      ],
+      "imports": [
+        "./sceneMap.js",
+        "./campaignCrowd.js",
+        "../config/campaign.js"
+      ]
+    },
+    {
+      "path": "src/world/campaignSight.js",
+      "purpose": "视线只消费 Scene 派生的树冠与碰撞体；迷雾、锁敌、命中共用，不构建第二份地图。",
+      "exports": [
+        "treeBlocksSight",
+        "campaignLineOfSight"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/world/campaignTerrain.js",
+      "purpose": "可编辑关卡区域只存于同一 Scene Document；消费节点变换，不复制布局。",
+      "exports": [
+        "applySceneCampaignTerrain"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/world/heroArt.js",
+      "purpose": "英雄美术：public/images/heroes 下的透明底静态单图（Q版二头身，面朝右）。",
+      "exports": [
+        "ensureHeroArt",
+        "heroArtKey",
+        "heroSprite"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/world/propArt.js",
+      "purpose": "环境物件美术：public/images/props 下的透明底静态单图（杉树两版、树桩、岩石两版、落石堆、巨岩）。",
+      "exports": [
+        "ensurePropArt",
+        "propSprite",
+        "propArtReady"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/world/randomBattleMap.js",
+      "purpose": "随机对战地图：每次开局按种子重新生成地形、营寨与散布物件。",
+      "exports": [
+        "terrainWalkable",
+        "generateRandomBattleMap"
+      ],
+      "imports": [
+        "../config/randomBattle.js",
+        "../config/campaign.js"
+      ]
+    },
+    {
+      "path": "src/world/sceneMap.js",
+      "purpose": "Scene Document 是稳定地图的唯一数据源；此处只校验、派生运行时读模型。",
+      "exports": [
+        "deriveSceneMap",
+        "canStand",
+        "moveWithinMap"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/world/skillIcons.js",
+      "purpose": "技能图标：单张静态图标，按钮下的闪光与冷却反馈仍由程序实时计算。",
+      "exports": [
+        "SKILL_ICON_PATHS",
+        "skillIconUrl"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/world/structureArt.js",
+      "purpose": "建筑美术：public/images/structures 下的透明底静态单图，按建筑种类登记。",
+      "exports": [
+        "ensureStructureArt",
+        "structureArtKey",
+        "structureSprite",
+        "structureArtReady"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/world/terrainArt.js",
+      "purpose": "地形美术资源：读取 public/images/terrain 下的平铺纹理，转成画布平铺块并缓存成画布图案。",
+      "exports": [
+        "ensureTerrainArt",
+        "terrainPattern",
+        "terrainArtReady"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/world/terrainPaint.js",
+      "purpose": "战场地形绘制：只读 world.terrain 的矩形区域，用有机轮廓、平铺纹理与程序化水波",
+      "exports": [
+        "withAlpha",
+        "organicPath",
+        "paintRegionOverlay",
+        "paintRoad",
+        "paintCampaignTerrain"
+      ],
+      "imports": [
+        "./terrainArt.js"
+      ]
+    },
+    {
+      "path": "src/world/unitArt.js",
+      "purpose": "小兵美术：public/images/units 下的透明底静态单图。",
+      "exports": [
+        "ensureUnitArt",
+        "allyArtKey",
+        "foeArtKey",
+        "unitSprite",
+        "unitArtReady"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/world/unitRig.js",
+      "purpose": "小兵分部件骨骼动画：按既有资源方案（静态分件图片 + 程序驱动的 2D 骨骼）驱动。",
+      "exports": [
+        "ensureUnitRigs",
+        "unitRigReady",
+        "drawUnitRig"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    }
+  ],
+  "uiRegistry": {},
+  "duplicateUiIds": [],
+  "configKeys": {
+    "src/config/battle.json": [
+      "battle",
+      "combat",
+      "economy"
+    ],
+    "src/config/game.json": [
+      "gameplay",
+      "ui",
+      "iap"
+    ],
+    "src/config/layout.json": [
+      "profile",
+      "profiles"
+    ]
+  },
+  "assetIds": []
+}

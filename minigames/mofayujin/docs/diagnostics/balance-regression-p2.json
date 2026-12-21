@@ -1,0 +1,44 @@
+{
+  "record": "P2 开放战场数值基线（2026-12-19）",
+  "policy": "capacity-stability-v2",
+  "ruleVersion": 1,
+  "count": 2000,
+  "batches": [
+    { "seedRange": "0-499", "decisions": 693, "continues": 511, "continueRate": 0.7374, "averageSeconds": 143.42, "failures": 151, "extract": 349, "maxTicks": 19273, "longest": "321.2s" },
+    { "seedRange": "500-999", "decisions": 701, "continues": 509, "continueRate": 0.7261, "averageSeconds": 144.01, "failures": 141, "extract": 359, "maxTicks": 19513, "longest": "325.2s" },
+    { "seedRange": "1000-1499", "decisions": 707, "continues": 513, "continueRate": 0.7256, "averageSeconds": 144.59, "failures": 140, "extract": 360, "maxTicks": 20710, "longest": "345.2s" },
+    { "seedRange": "1500-1999", "decisions": 691, "continues": 492, "continueRate": 0.7120, "averageSeconds": 141.24, "failures": 134, "extract": 366, "maxTicks": 17816, "longest": "296.9s" }
+  ],
+  "aggregate": {
+    "decisions": 2792,
+    "continues": 2025,
+    "continueRate": 0.7253,
+    "averageSeconds": 143.31,
+    "failures": 566,
+    "failureRate": 0.283,
+    "extract": 1434,
+    "timeouts": 0,
+    "depthBreakdown": { "1": 667, "2": 693, "3": 588, "4": 52 }
+  },
+  "targets": {
+    "continueRate": [0.35, 0.65],
+    "averageWorldSeconds": [480, 600],
+    "continueRateMet": false,
+    "averageWorldSecondsMet": false
+  },
+  "steeringKnobsExposed": {
+    "obstacleRepel": 90,
+    "obstacleForce": 1.6,
+    "separationRange": 56,
+    "separationForce": 1.2,
+    "stuckProbe": 0.8,
+    "blockerRadius": { "tower": 40, "collector": 44 }
+  },
+  "notes": [
+    "模拟策略为固定基础自动机：每波前把可负担升级投入，选择阶段按稳定性/容量/法核耐久决策；不代表人类继续率、真实会话时长或全局可解。",
+    "目标区间未达标：继续率 72.5%（目标 35–65%，偏高），平均 143.3 秒（目标 480–600 秒，偏短）；失败趟 28.3%。",
+    "时长偏短主要来自早期失败与提前封存撤离；收敛需要波次预算成长、塔 DPS、法核耐久、经济回收的联合调优，属后续数值专项，本轮未盲调核心数值。",
+    "开放战场手感旋钮（斥力/分离/脱困/阻挡半径）已暴露到 balance.json steering 段，默认值与 P1 一致。",
+    "本趟未做真机与浏览器长局验收。"
+  ]
+}

@@ -1,0 +1,630 @@
+{
+  "format": "partymaker-scene-manifest",
+  "version": 1,
+  "revision": 4,
+  "entrySceneId": "scene-entry",
+  "startupMode": "scene",
+  "editorPreferences": {
+    "previewLandscape": true,
+    "snapToObjects": true,
+    "snapToGrid": false,
+    "showSafeArea": false
+  },
+  "editorPreviewPolicy": {
+    "version": 1,
+    "requireStableNodePreview": true
+  },
+  "presets": [],
+  "resources": [
+    {
+      "path": "public/images/brand/brand_cover.webp",
+      "name": "入口全景",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/ui/ui_btn_main_normal.webp",
+      "name": "入口开始传送门",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/env/env_ruins.webp",
+      "name": "晶矿废墟",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/env/env_forest.webp",
+      "name": "腐化森林",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/env/env_library.webp",
+      "name": "古代书库",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/env/env_rift.webp",
+      "name": "裂隙",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/core/core_crystal_ok.webp",
+      "name": "法核",
+      "category": "object"
+    },
+    {
+      "path": "public/images/device/device_collector_crystal.webp",
+      "name": "晶矿采集器",
+      "category": "object"
+    },
+    {
+      "path": "public/images/device/device_collector_wood.webp",
+      "name": "木材采集器",
+      "category": "object"
+    },
+    {
+      "path": "public/images/device/device_collector_herb.webp",
+      "name": "草药采集器",
+      "category": "object"
+    },
+    {
+      "path": "public/images/tower/tower_slot_glow.webp",
+      "name": "塔位候选底座",
+      "category": "object"
+    },
+    {
+      "path": "public/images/ui/ui_panel_bg.webp",
+      "name": "ui_panel_bg",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_panel_bg.webp",
+      "name": "ui_layout_panel_bg",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_top_bar.webp",
+      "name": "ui_top_bar",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_top_bar.webp",
+      "name": "ui_layout_top_bar",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_bottom_bar.webp",
+      "name": "ui_bottom_bar",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_bottom_bar.webp",
+      "name": "ui_layout_bottom_bar",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_btn_main_normal.webp",
+      "name": "ui_layout_btn_main_normal",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_btn_main_pressed.webp",
+      "name": "ui_btn_main_pressed",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_btn_main_pressed.webp",
+      "name": "ui_layout_btn_main_pressed",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_btn_main_disabled.webp",
+      "name": "ui_btn_main_disabled",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_btn_main_disabled.webp",
+      "name": "ui_layout_btn_main_disabled",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_btn_secondary_normal.webp",
+      "name": "ui_btn_secondary_normal",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_btn_secondary_normal.webp",
+      "name": "ui_layout_btn_secondary_normal",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_btn_secondary_pressed.webp",
+      "name": "ui_btn_secondary_pressed",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_btn_secondary_pressed.webp",
+      "name": "ui_layout_btn_secondary_pressed",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_btn_secondary_disabled.webp",
+      "name": "ui_btn_secondary_disabled",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_btn_secondary_disabled.webp",
+      "name": "ui_layout_btn_secondary_disabled",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_bar_core_slot.webp",
+      "name": "ui_bar_core_slot",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_bar_core_slot.webp",
+      "name": "ui_layout_bar_core_slot",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_bar_core_fill.webp",
+      "name": "ui_bar_core_fill",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_bar_core_fill.webp",
+      "name": "ui_layout_bar_core_fill",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_bar_collect_slot.webp",
+      "name": "ui_bar_collect_slot",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_bar_collect_slot.webp",
+      "name": "ui_layout_bar_collect_slot",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_bar_collect_fill.webp",
+      "name": "ui_bar_collect_fill",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_bar_collect_fill.webp",
+      "name": "ui_layout_bar_collect_fill",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_relic_slot_empty.webp",
+      "name": "ui_relic_slot_empty",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_relic_slot_empty.webp",
+      "name": "ui_layout_relic_slot_empty",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_relic_slot_filled.webp",
+      "name": "ui_relic_slot_filled",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_relic_slot_filled.webp",
+      "name": "ui_layout_relic_slot_filled",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_ring_slot_empty.webp",
+      "name": "ui_ring_slot_empty",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_ring_slot_empty.webp",
+      "name": "ui_layout_ring_slot_empty",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_ring_slot_used.webp",
+      "name": "ui_ring_slot_used",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_ring_slot_used.webp",
+      "name": "ui_layout_ring_slot_used",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/battle-parts/atmosphere_ruins.webp",
+      "name": "旧景降清晰度/饱和度/亮度的氛围远景",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/atmosphere_forest.webp",
+      "name": "旧景降清晰度/饱和度/亮度的氛围远景",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/atmosphere_library.webp",
+      "name": "旧景降清晰度/饱和度/亮度的氛围远景",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/atmosphere_rift.webp",
+      "name": "旧景降清晰度/饱和度/亮度的氛围远景",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/world_core_crystal_danger.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_core_crystal_ok.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_device_collector_crystal.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_device_collector_herb.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_device_collector_wood.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_slot_glow.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_hero_mage_battle.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_hero_second_battle.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_hero_third_battle.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_amp_lv1.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_amp_lv2.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_amp_lv3.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_arrow_lv1.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_arrow_lv2.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_arrow_lv3.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_cannon_lv1.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_cannon_lv2.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_cannon_lv3.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_frost_lv1.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_frost_lv2.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_frost_lv3.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_repair_lv1.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_repair_lv2.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/world_tower_repair_lv3.webp",
+      "name": "原物件无损紧裁；统一脚底锚点",
+      "category": "object"
+    },
+    {
+      "path": "public/images/battle-parts/battle_ground_stone_tile.webp",
+      "name": "独立AI表面材质，去展示边并做周期边缘混合，按实际实例拼接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/battle_route_dust_tile.webp",
+      "name": "独立AI表面材质，去展示边并做周期边缘混合，按实际实例拼接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/ground_board_ruins.webp",
+      "name": "可编辑战斗地面：由独立岩石纹理重复拼接，无烘焙玩法物件",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_392_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_354_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_352_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_332_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_309_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_446_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_498_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_355_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_285_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_308_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_294_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_678_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_420_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_248_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_407_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_422_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/ground_board_forest.webp",
+      "name": "可编辑战斗地面：由独立岩石纹理重复拼接，无烘焙玩法物件",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_353_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_448_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_348_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_302_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_400_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_424_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/ground_board_library.webp",
+      "name": "可编辑战斗地面：由独立岩石纹理重复拼接，无烘焙玩法物件",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_445_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_362_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_286_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_415_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_421_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/ground_board_rift.webp",
+      "name": "可编辑战斗地面：由独立岩石纹理重复拼接，无烘焙玩法物件",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_450_112.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_344_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_395_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/battle-parts/road_strip_426_88.webp",
+      "name": "真实道路段：重复土路纹理与柔和圆帽连接",
+      "category": "scene"
+    },
+    {
+      "path": "public/images/ui/ui_result_decor_ok.webp",
+      "name": "结算装饰框 ok",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_result_decor_ok.webp",
+      "name": "结算装饰框 ok",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui/ui_result_decor_fail.webp",
+      "name": "结算装饰框 fail",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/ui-layout/ui_layout_result_decor_fail.webp",
+      "name": "结算装饰框 fail",
+      "category": "ui"
+    }
+  ],
+  "folders": [],
+  "scenes": [
+    {
+      "sceneId": "scene-entry",
+      "name": "余烬法核·入口",
+      "documentPath": "src/partymaker-scenes/entry.scene.json",
+      "folderId": null,
+      "order": 0
+    },
+    {
+      "sceneId": "scene-ruins",
+      "name": "晶矿废墟",
+      "documentPath": "src/partymaker-scenes/ruins.scene.json",
+      "folderId": null,
+      "order": 1
+    },
+    {
+      "sceneId": "scene-forest",
+      "name": "腐化森林",
+      "documentPath": "src/partymaker-scenes/forest.scene.json",
+      "folderId": null,
+      "order": 2
+    },
+    {
+      "sceneId": "scene-library",
+      "name": "古代书库",
+      "documentPath": "src/partymaker-scenes/library.scene.json",
+      "folderId": null,
+      "order": 3
+    },
+    {
+      "sceneId": "scene-rift",
+      "name": "裂隙",
+      "documentPath": "src/partymaker-scenes/rift.scene.json",
+      "folderId": null,
+      "order": 4
+    },
+    {
+      "sceneId": "scene-crypt",
+      "name": "地下石室",
+      "documentPath": "src/partymaker-scenes/crypt.scene.json",
+      "folderId": null,
+      "order": 5
+    }
+  ]
+}

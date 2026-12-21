@@ -1,0 +1,31 @@
+- generic [ref=e12]:
+  - generic [ref=e14]:
+    - generic [ref=e15]: "3"
+    - generic [ref=e17]: "2"
+    - generic [ref=e19]: "0"
+    - generic [ref=e21]: "0"
+    - generic [ref=e23]: "0"
+  - generic [ref=e25]:
+    - button "?" [ref=e26] [cursor=pointer]
+    - button "♪" [ref=e28] [cursor=pointer]
+  - generic:
+    - button "法术台 融合元素" [ref=e30] [cursor=pointer]:
+      - generic [ref=e31]: 法术台
+      - generic [ref=e32]: 融合元素
+    - button "装备台 穿上与刻铭" [ref=e33] [cursor=pointer]:
+      - generic [ref=e34]: 装备台
+      - generic [ref=e35]: 穿上与刻铭
+    - button "传送站 小站往返" [ref=e36] [cursor=pointer]:
+      - generic [ref=e37]: 传送站
+      - generic [ref=e38]: 小站往返
+    - button "章节门 挑战塔心" [ref=e39] [cursor=pointer]:
+      - generic [ref=e40]: 章节门
+      - generic [ref=e41]: 挑战塔心
+    - button "无尽裂缝 未开启" [disabled] [ref=e42] [cursor=pointer]:
+      - generic [ref=e43]: 无尽裂缝
+      - generic [ref=e44]: 未开启
+  - button "塔基 启程" [ref=e46] [cursor=pointer]:
+    - generic [ref=e48]:
+      - generic [ref=e49]: 塔基
+      - emphasis [ref=e50]: 启程
+  - generic [ref=e51]: 1 / 9

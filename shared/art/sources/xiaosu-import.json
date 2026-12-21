@@ -1,0 +1,44 @@
+{
+  "importedAt": "2026-12-19T01:07:41.531Z",
+  "sourceGame": "xiaosu",
+  "sourcePath": "G:\\MyProjects\\资源\\像素素材包-小苏早睡",
+  "apply": true,
+  "entryCount": 112,
+  "added": 112,
+  "updated": 0,
+  "counts": {
+    "characters": 104,
+    "data": 7,
+    "terrain": 1
+  },
+  "directories": {
+    "characters/xs/knight/with-shadows": 7,
+    "characters/xs/knight/base": 9,
+    "characters/xs/knight/shadow": 6,
+    "characters/xs/skeleton/with-shadows": 7,
+    "characters/xs/skeleton/base": 7,
+    "characters/xs/skeleton/shadow": 6,
+    "characters/xs/slime/with-shadows": 4,
+    "characters/xs/slime/base": 4,
+    "characters/xs/slime/shadow": 3,
+    "characters/xs/wizard/with-shadows": 7,
+    "characters/xs/wizard/base": 6,
+    "characters/xs/wizard/shadow": 7,
+    "characters/xs/boss/base": 7,
+    "characters/xs/boss/shadow": 5,
+    "characters/xs/boss/with-shadows": 6,
+    "characters/xs/mushroom/with-shadows": 5,
+    "characters/xs/mushroom/base": 8,
+    "art-source/xs/characters": 6,
+    "art-source/xs/tilemaps": 1,
+    "terrain/xs/tilemaps": 1
+  },
+  "excluded": {
+    "licenseNotice": "免费使用条款 PNG 归档到 sources/licenses/xiaosu-free-terms.png，不作为美术资源登记"
+  },
+  "notes": {
+    "origin": "G:\\MyProjects\\资源\\像素素材包-小苏早睡",
+    "naming": "公共库路径 characters/xs、terrain/xs、art-source/xs，catalog 前缀 characters.xs. / terrain.xs. / data.xs."
+  },
+  "usage": "node tools/pipeline.mjs copy-art --game <id> --asset <catalog id>"
+}

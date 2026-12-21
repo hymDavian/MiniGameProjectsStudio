@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "copied": [
+    {
+      "id": "audio.sy.sfx.ui_click",
+      "path": "audio/sy-sfx-ui_click.m4a",
+      "sha256": "46d394bd8f1af6ad51b981d5cf5b5050c015685bba6d548fdd35f75e52a1a796",
+      "copiedAt": "2026-12-19T18:32:27.677Z"
+    },
+    {
+      "id": "audio.sy.sfx.ui_back",
+      "path": "audio/sy-sfx-ui_back.m4a",
+      "sha256": "14f601f2b37539ebc85c8b9cfbcd216230c39389fa34bebff219a83a22a2421b",
+      "copiedAt": "2026-12-19T18:32:27.823Z"
+    },
+    {
+      "id": "audio.sy.sfx.coin",
+      "path": "audio/sy-sfx-coin.m4a",
+      "sha256": "2567101b3a130bd1a664e0ed17b2125b6af0f139b43c0e22c6c204e8b859b766",
+      "copiedAt": "2026-12-19T18:32:27.953Z"
+    },
+    {
+      "id": "audio.sy.sfx.crit",
+      "path": "audio/sy-sfx-crit.m4a",
+      "sha256": "28671d2973990d5ea87972842b1a82cc1d5ab7e49fa570ffed17b4689a1f9bba",
+      "copiedAt": "2026-12-19T18:32:28.071Z"
+    },
+    {
+      "id": "audio.sy.sfx.hit",
+      "path": "audio/sy-sfx-hit.m4a",
+      "sha256": "ef8faba8cd414ed4acd4656984e49ca3f72983e0f19891e5bbb4b5247b215a17",
+      "copiedAt": "2026-12-19T18:32:28.189Z"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_die",
+      "path": "audio/sy-sfx-enemy_die.m4a",
+      "sha256": "da0fc53a80f9144ce42a02225568575a52b033873e212eec5661e7b284448525",
+      "copiedAt": "2026-12-19T18:32:28.324Z"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_blast",
+      "path": "audio/sy-sfx-enemy_blast.m4a",
+      "sha256": "2a14efce5713a1af30d522f876a57249ab79d5c9682c93cc53f64343dca6c1ad",
+      "copiedAt": "2026-12-19T18:32:28.465Z"
+    },
+    {
+      "id": "audio.sy.sfx.chest_open",
+      "path": "audio/sy-sfx-chest_open.m4a",
+      "sha256": "69fa50052c4004a9e50c8bbbcd78457a8e9d33e855b7dd617b7725a53e9f7b4d",
+      "copiedAt": "2026-12-19T18:32:28.588Z"
+    },
+    {
+      "id": "audio.sy.sfx.skill_cast",
+      "path": "audio/sy-sfx-skill_cast.m4a",
+      "sha256": "c20ceba6a0217dba43abd55b755f2a04276aed90840f6500b79ea6dc66312860",
+      "copiedAt": "2026-12-19T18:32:28.729Z"
+    },
+    {
+      "id": "audio.sy.sfx.raise_stele",
+      "path": "audio/sy-sfx-raise_stele.m4a",
+      "sha256": "5fc5845f6ceb15a2312dd8efd1d3f90bfd16d298fd17f36974848cc763e8fd53",
+      "copiedAt": "2026-12-19T18:32:28.881Z"
+    },
+    {
+      "id": "audio.sy.sfx.shield_wall",
+      "path": "audio/sy-sfx-shield_wall.m4a",
+      "sha256": "1d5b613f0771b9fb44995e9df59eefcd4b8adbe7674e41eb1ec35034fcde5fb5",
+      "copiedAt": "2026-12-19T18:32:29.001Z"
+    },
+    {
+      "id": "audio.sy.sfx.frost_prison",
+      "path": "audio/sy-sfx-frost_prison.m4a",
+      "sha256": "002afe31bd2f1e27b2a2aa4da7cbcee451ab11f19b9f56b29f3c4f7e783b9f98",
+      "copiedAt": "2026-12-19T18:32:29.121Z"
+    },
+    {
+      "id": "audio.sy.sfx.heal",
+      "path": "audio/sy-sfx-heal.m4a",
+      "sha256": "8d8d31401ed9596d1dada687e8d2b8d7e322755129e2b4c8c72ba5b167210cf9",
+      "copiedAt": "2026-12-19T18:32:29.239Z"
+    },
+    {
+      "id": "audio.sy.sfx.victory",
+      "path": "audio/sy-sfx-victory.m4a",
+      "sha256": "e6cbd683155db701080785271bdd61dd306b4b91dfc67c9f6ab215eb1621a1c8",
+      "copiedAt": "2026-12-19T18:32:29.365Z"
+    },
+    {
+      "id": "audio.sy.sfx.defeat",
+      "path": "audio/sy-sfx-defeat.m4a",
+      "sha256": "77463b776ac498f10667beca70e1e9d4ed8c9949172381033304cbda1f53021d",
+      "copiedAt": "2026-12-19T18:32:29.496Z"
+    },
+    {
+      "id": "audio.sy.sfx.start_game",
+      "path": "audio/sy-sfx-start_game.m4a",
+      "sha256": "fccd9ddf7c5cffc6c13c4306995f8b8631acd598a11a1bc25bf35b41b1a6d47b",
+      "copiedAt": "2026-12-19T18:32:29.639Z"
+    },
+    {
+      "id": "audio.sy.sfx.event_open",
+      "path": "audio/sy-sfx-event_open.m4a",
+      "sha256": "5cb3d8562c60845166b8c0dcdace4ea8c8e2eccb51e0b9d7f008a12bd43e94bf",
+      "copiedAt": "2026-12-19T18:32:29.770Z"
+    },
+    {
+      "id": "audio.sy.sfx.hammer_smash",
+      "path": "audio/sy-sfx-hammer_smash.m4a",
+      "sha256": "3d8c577bf881d41ea2c54b32d3aefbb7e633fb893137edf319b46de3af6dd985",
+      "copiedAt": "2026-12-19T18:32:29.898Z"
+    },
+    {
+      "id": "audio.sy.sfx.star_dust",
+      "path": "audio/sy-sfx-star_dust.m4a",
+      "sha256": "1864f4b6222121b8f21c89db13b1b537bd6c8f24db14c95e9346a51dc5f7b54c",
+      "copiedAt": "2026-12-19T18:32:30.024Z"
+    },
+    {
+      "id": "audio.sy.sfx.bell_chime",
+      "path": "audio/sy-sfx-bell_chime.m4a",
+      "sha256": "b4edf96a73029ce5c8b893c271f936bfbfe081a20fc65a3e182352c5a6d96f1b",
+      "copiedAt": "2026-12-19T18:32:30.164Z"
+    },
+    {
+      "id": "audio.sy.sfx.gacha_draw",
+      "path": "audio/sy-sfx-gacha_draw.m4a",
+      "sha256": "0ba42b7c2f66ebfd0a31d589ea5882840a7242b9930c0616d361cba4bebb51c2",
+      "copiedAt": "2026-12-19T21:52:28.688Z"
+    },
+    {
+      "id": "audio.sy.sfx.group_heal",
+      "path": "audio/sy-sfx-group_heal.m4a",
+      "sha256": "7e9fc65021d71555536683a3644eccbcc6b55f7c69643c8049cc7cc52c2f5441",
+      "copiedAt": "2026-12-19T21:52:32.161Z"
+    },
+    {
+      "id": "audio.sy.sfx.holy_light",
+      "path": "audio/sy-sfx-holy_light.m4a",
+      "sha256": "f1e0eaba377b726ac8046f61b62b87fd9a8b236bf5658a2291fe53c2a4d49fec",
+      "copiedAt": "2026-12-19T21:52:32.277Z"
+    },
+    {
+      "id": "audio.sy.sfx.fire_bolt",
+      "path": "audio/sy-sfx-fire_bolt.m4a",
+      "sha256": "1752e1e632f8171baa25468efd206b6852be98cab3eae8b52e7debe81dd7c829",
+      "copiedAt": "2026-12-19T21:52:32.395Z"
+    },
+    {
+      "id": "audio.sy.sfx.frost_arrow",
+      "path": "audio/sy-sfx-frost_arrow.m4a",
+      "sha256": "59a53068560a7ccd9a0618a263d36d968556a9542685dca2556b54fc12b48bb7",
+      "copiedAt": "2026-12-19T21:52:32.518Z"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_charge",
+      "path": "audio/sy-sfx-enemy_charge.m4a",
+      "sha256": "f53573aa3640d4a62198f2d767ce790a2438c7b86367a6bfebce285f07e38026",
+      "copiedAt": "2026-12-19T21:52:32.639Z"
+    },
+    {
+      "id": "audio.sy.sfx.stairs",
+      "path": "audio/sy-sfx-stairs.m4a",
+      "sha256": "4fe40e65602c6e96907ba8d63394ae9d60d82553d6cab84ce3af4ba19a6e7bfa",
+      "copiedAt": "2026-12-19T21:52:32.758Z"
+    },
+    {
+      "id": "audio.sy.sfx.chisel_tap",
+      "path": "audio/sy-sfx-chisel_tap.m4a",
+      "sha256": "71388b75f6eff9338cc027a6560224c7a5460b090d7e1e78fe98d124eed85456",
+      "copiedAt": "2026-12-19T21:52:32.878Z"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_poison",
+      "path": "audio/sy-sfx-enemy_poison.m4a",
+      "sha256": "344fc4465a442f9571db670de9fe61944730bd6020260a8573cb812450cccd10",
+      "copiedAt": "2026-12-19T21:52:32.994Z"
+    },
+    {
+      "id": "audio.sy.sfx.story.story_ember",
+      "path": "audio/sy-sfx-story-story-ember.m4a",
+      "sha256": "3f7162635b220987c2040bb84110f31f05dd5ce8b114c05e5605782a55e3da25",
+      "copiedAt": "2026-12-19T21:52:33.111Z"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_hub.m4a",
+      "path": "audio/sy-bgm-bgm-hub.m4a",
+      "sha256": "bc8af99e11a2de3865a019abfc6c45fdc741e7f6fe89a565a6f17b55665670e8",
+      "copiedAt": "2026-12-19T21:53:41.208Z"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_battle.m4a",
+      "path": "audio/sy-bgm-bgm-battle.m4a",
+      "sha256": "62dd2d90fd5d9809c0005907c098d7446ee7672dbe7669614b4540754102b746",
+      "copiedAt": "2026-12-19T21:53:41.329Z"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_explore.m4a",
+      "path": "audio/sy-bgm-bgm-explore.m4a",
+      "sha256": "8877c3116278ae5c3b4f0f42d74bdebff209c1355aa47ad02f58865d48505f04",
+      "copiedAt": "2026-12-19T21:53:41.446Z"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_boss.m4a",
+      "path": "audio/sy-bgm-bgm-boss.m4a",
+      "sha256": "b40da8bc49a178afc1c024aa37691861202f98d1f0f924f806ee941777e856d7",
+      "copiedAt": "2026-12-19T21:53:41.561Z"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_result.m4a",
+      "path": "audio/sy-bgm-bgm-result.m4a",
+      "sha256": "fb4fc3e3fddca274c08d8aa3fc67b10e305352d4cfa4cb45871d4ff6d595ec7c",
+      "copiedAt": "2026-12-19T21:53:41.682Z"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "importedAt": "2026-12-19T16:44:33.678Z",
+  "sourceGame": "chengbaozhengfeng",
+  "sourcePath": "G:\\MyProjects\\agent-work\\MiniGameProjects\\minigames\\chengbaozhengfeng\\public",
+  "apply": true,
+  "entryCount": 161,
+  "added": 161,
+  "updated": 0,
+  "counts": {
+    "characters": 132,
+    "icons": 22,
+    "ui": 2,
+    "audio": 3,
+    "promo": 2
+  },
+  "directories": {
+    "characters/cbzf/units": 9,
+    "characters/cbzf/buildings": 19,
+    "characters/cbzf/castles": 3,
+    "icons/cbzf/skills": 18,
+    "characters/cbzf/character": 101,
+    "icons/cbzf/items": 3,
+    "ui/cbzf/bg": 2,
+    "icons/cbzf/icon": 1,
+    "audio/cbzf/bgm": 3,
+    "promo": 2
+  },
+  "excluded": {
+    "buildCopies": "dist/、channels/、node_modules/ 为构建或依赖副本",
+    "screenshots": "screenshots/ 为运行截图，不属于可复用素材",
+    "exports": "exports/ 为宣传截图与演示视频产物",
+    "processed": "images/processed 的圆角图标与 project-icons 重复",
+    "generatedCache": "generated/11df7d3a.../00.webp 未被引用且与 bld_witch_tent 重复",
+    "projectData": "public/data/*.json、platform-sdk/*、audio/README.md 为工程数据/说明"
+  },
+  "notes": {
+    "origin": "minigames/chengbaozhengfeng/public",
+    "naming": "公共库文件名 cbzf- 前缀，路径 characters/cbzf、icons/cbzf、ui/cbzf、audio/cbzf、promo/cbzf-*；catalog 前缀 characters.cbzf.* / icons.cbzf.* / ui.cbzf.* / audio.cbzf.* / promo.cbzf.*"
+  },
+  "usage": "node tools/pipeline.mjs copy-art --game <id> --asset <catalog id>"
+}

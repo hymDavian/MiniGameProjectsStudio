@@ -1,0 +1,677 @@
+/* 铁冠之下 · 战役界面版式
+   设计原则：信息按功能分区，一图一数一格；顶部只留资源与目标，其余收进图标坞抽屉与大厅页签；
+   面板内用小页签和翻页按钮，不出现滚动列表；全部沿用统一安全区四边变量。 */
+html.ic-hall-open .ic-menu { display: none !important; }
+html.ic-result-open .ic-pause { display: none !important; }
+html.ic-result-open .cc-hud { display: none !important; }
+html.ic-campaign-mode .ic-objective,
+html.ic-campaign-mode .ic-complete { display: none !important; }
+html.ic-campaign-mode .ic-map-box,
+html.ic-campaign-mode .ic-feedback { display: none !important; }
+html.ic-campaign-mode .ic-camera-tools {
+    top: 38px; right: 156px; left: auto; width: 58px; display: flex; flex-direction: column; gap: 4px;
+}
+html.ic-campaign-mode .ic-camera-tools button { flex: 1; }
+html.ic-campaign-mode .ic-camera-tools button + button { margin-left: 0; }
+html.ic-campaign-mode .ic-camera-tools button { min-width: 0; min-height: 24px; padding: 2px 4px; font-size: 10px; border-radius: 7px; background: rgba(12,24,30,.62); border: 1px solid rgba(226,202,131,.22); }
+html.ic-campaign-mode #drill-pause { position: absolute; top: 2px; right: 0; width: 34px; height: 26px; min-height: 26px; padding: 0; font-size: 11px; line-height: 1; }
+/* 装备确认是临时弹窗：右上竖列已排着小地图、关卡目标、「更多」与暂停，弹窗改到画面中下并置于最上层，不再压在目标卡上。 */
+html.ic-campaign-mode .ic-equip { left: 50%; right: auto; bottom: 200px; transform: translateX(-50%); z-index: 20; }
+/* 战役里不需要演练场的横屏提示。 */
+html.ic-campaign-mode .ic-portrait { display: none !important; }
+/* 竖屏底部一排放不下摇杆、四键与技能：常用四键改到摇杆上方靠左，避开右下技能区。 */
+@media (orientation: portrait) {
+    html.ic-campaign-mode .cc-dock { left: 0; transform: none; }
+}
+
+.cc-layer {
+    position: absolute; left: 16px; right: 16px; top: 16px; bottom: 16px;
+    left: var(--pm-ui-left,16px); right: var(--pm-ui-right,16px);
+    top: var(--pm-ui-top,16px); bottom: var(--pm-ui-bottom,16px);
+    pointer-events: none; z-index: 7;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #f1ece0; font-size: 11px; line-height: 1.4;
+}
+.cc-layer [hidden], .cc-layer [data-pager-off] { display: none !important; }
+.cc-layer button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+.cc-layer button:focus-visible, .cc-layer select:focus-visible { outline: 2px solid #a1dcf2; outline-offset: 1px; }
+.cc-ico, .cc-tab-ico svg, .cc-dock-ico svg, .cc-pill-ico svg { display: block; width: 15px; height: 15px; }
+.cc-danger { color: #f0c9c2; border-color: rgba(214,140,130,.5) !important; }
+
+/* ── 通用：卡片、行、提示、按钮 ───────────────────────────── */
+.cc-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+.cc-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.cc-line { margin: 0 0 3px; font-size: 11px; line-height: 1.4; color: #c6d4d0; overflow-wrap: anywhere; }
+.cc-line b { color: #e2ca83; margin-right: 4px; }
+.cc-line span { color: #f3e7c8; font-variant-numeric: tabular-nums; }
+.cc-hint { margin: 0 0 2px; font-size: 10px; line-height: 1.3; color: #9fb0ad; overflow-wrap: anywhere; }
+.cc-state { margin: 3px 0; font-size: 12px; line-height: 1.35; color: #f3e7c8; }
+.cc-note { font-size: 11px; color: #e2ca83; }
+.cc-note-alt { color: #c6d4d0; }
+.cc-card {
+    flex: 1 1 calc(50% - 2px); box-sizing: border-box; padding: 5px 7px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(226,202,131,.18); border-radius: 8px;
+}
+.cc-card b { display: inline-block; font-size: 11px; color: #efe9d8; margin-right: 6px; }
+.cc-card span { font-size: 10px; color: #9fb2af; }
+.cc-card small { display: block; font-size: 9px; line-height: 1.25; color: #8fa3a0; }
+.cc-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.cc-inline { align-items: center; }
+.cc-actions button, .cc-shop-action {
+    min-height: 34px; padding: 3px 10px; border-radius: 8px;
+    background: rgba(226,202,131,.14); border: 1px solid rgba(226,202,131,.42);
+    color: #f6ecd2; font-size: 11px; cursor: pointer;
+}
+.cc-actions button:disabled, .ce-shop-action:disabled { opacity: .45; cursor: default; }
+.cc-field { display: block; margin: 0 0 4px; font-size: 10px; color: #c6d4d0; }
+.cc-field select {
+    display: block; width: 100%; min-height: 34px; margin-top: 2px; padding: 3px 6px;
+    background: #182a31; color: #f6ecd2; border: 1px solid rgba(226,202,131,.42);
+    border-radius: 7px; font: inherit; font-size: 11px;
+}
+.cc-field input[type="range"] { display: block; width: 100%; min-height: 30px; margin-top: 2px; }
+.cc-field input[type="checkbox"] { width: 18px; height: 18px; vertical-align: middle; margin-right: 4px; }
+.cc-field input[type="file"] { display: block; width: 100%; margin-top: 2px; font-size: 10px; color: #c6d4d0; }
+.cc-slider { display: block; margin: 0 0 4px; font-size: 10px; color: #c6d4d0; }
+.cc-slider b { color: #f3e7c8; margin-left: 4px; }
+.cc-slider input[type="range"] { display: block; width: 100%; min-height: 32px; margin: 2px 0 0; }
+.cc-order {
+    min-height: 34px; padding: 3px 10px; font-size: 11px; border-radius: 8px;
+    background: rgba(226,202,131,.16); border: 1px solid rgba(226,202,131,.42);
+    color: #f6ecd2; cursor: pointer;
+}
+.cc-order:disabled { opacity: .45; cursor: default; }
+.cc-order.is-active { background: rgba(226,202,131,.3); border-color: #e2ca83; color: #fff6dd; }
+
+/* ── 翻页与页签 ──────────────────────────────────────────── */
+.cc-pager { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; }
+.cc-pager-btn {
+    min-width: 40px; min-height: 28px; padding: 2px 8px; font-size: 14px; line-height: 1;
+    background: rgba(255,255,255,.06); color: #efe9d8; border: 1px solid rgba(226,202,131,.3);
+    border-radius: 8px; cursor: pointer;
+}
+.cc-pager-btn:disabled { opacity: .35; cursor: default; }
+.cc-pager-info { font-size: 10px; color: #b9c6c4; }
+.cc-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 4px; }
+.cc-chip {
+    min-height: 30px; padding: 2px 10px; font-size: 11px; border-radius: 999px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(226,202,131,.22);
+    color: #dfe7e3; cursor: pointer;
+}
+.cc-chip.is-active { background: rgba(226,202,131,.22); border-color: #e2ca83; color: #fff6dd; }
+.cc-chip-body { display: none; }
+.cc-chip-body.is-open { display: block; }
+
+/* ── 大厅：顶部概览 + 图标页签 + 一屏分区 + 底部主按钮 ───── */
+.cc-hall {
+    pointer-events: auto; position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;
+    background-color: #10222a; background-size: cover; background-position: center;
+    border: 1px solid rgba(226,202,131,.42); border-radius: 14px;
+    box-shadow: 0 18px 48px rgba(6,12,14,.55);
+}
+.cc-hall::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background: linear-gradient(180deg, rgba(12,24,30,.70), rgba(10,20,25,.86)); }
+.cc-hall > * { position: relative; z-index: 1; }
+.cc-hall-top { position:relative; z-index:1; display: flex; align-items: center; gap: 8px; padding: 6px 10px; flex: 0 0 auto; }
+.cc-hall-titles { display:flex; flex-direction:column; align-items:center; text-align:center; gap:1px; flex:1 1 auto; min-width:0; }
+.cc-crest { font-size: 16px; color: #e2ca83; line-height: 1; }
+.cc-hall-name { font-size: 15px; letter-spacing: 2px; color: #f4e4b8; }
+.cc-hall-summary { margin: 0; min-width: 0; font-size: 10px; color: #b9c6c4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-close {
+    min-width: 34px; min-height: 34px; padding: 0; line-height: 1; font-size: 13px;
+    background: rgba(255,255,255,.06); color: #e9e2cf; border: 1px solid rgba(226,202,131,.35); border-radius: 8px; cursor: pointer;
+}
+/* 大厅：左侧详情面板 + 右侧树状导航，一屏分区不滚动长列表。 */
+.cc-hall-body { position:relative; z-index:1; flex:1 1 auto; min-height:0; display:flex; gap:10px; padding:0 10px 10px; }
+.cc-hall-detail { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; min-height:0; }
+.cc-stage { flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden; }
+.cc-page { display: none; height: 100%; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; }
+.cc-page.is-open { display: block; }
+/* 章节/英雄/圣物页由内部子区滚动，页签本身不滚，保证预览与翻页条常显。 */
+.cc-page[data-hall-page="levels"], .cc-page[data-hall-page="hero"], .cc-page[data-hall-page="relic"] { overflow: hidden; }
+.cc-slot { display: block; }
+/* 军需页签内容会随服务器商品、订单与广告说明变长：在大厅里可上下滑动，不再被裁掉。 */
+.cc-page[data-hall-page="shop"] { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; }
+.cc-detail-foot { flex: 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 0 0; }
+.cc-hall-foot {
+    display: flex; align-items: center; gap: 8px; padding: 4px 8px; flex: 0 0 auto;
+    border-top: 1px solid rgba(226,202,131,.18);
+}
+/* 右栏树状导航 */
+.cc-hall-nav { flex: 0 0 168px; display: flex; flex-direction: column; gap: 5px; min-height: 0; overflow-y: auto; }
+.cc-nav-root, .cc-nav-parent, .cc-nav-child {
+    display: flex; align-items: center; gap: 6px; width: 100%; min-height: 36px; padding: 4px 10px;
+    border-radius: 9px; background: rgba(255,255,255,.06); border: 1px solid rgba(226,202,131,.22);
+    color: #e6e0cf; font-size: 12px; cursor: pointer; text-align: left; font-family: inherit;
+}
+.cc-nav-ico { display: flex; flex: 0 0 auto; width: 15px; height: 15px; }
+.cc-nav-ico svg { display: block; width: 15px; height: 15px; }
+.cc-nav-root.is-active, .cc-nav-child.is-active { background: rgba(226,202,131,.22); border-color: #e2ca83; color: #fff6dd; }
+.cc-nav-parent { font-weight: 600; }
+.cc-nav-caret { margin-left: auto; font-size: 11px; transition: transform .15s; }
+.cc-nav-group:not(.is-open) .cc-nav-caret { transform: rotate(-90deg); }
+.cc-nav-children { display: flex; flex-direction: column; gap: 4px; padding-left: 10px; }
+.cc-nav-group:not(.is-open) .cc-nav-children { display: none; }
+.cc-nav-child { min-height: 32px; font-size: 11px; background: rgba(255,255,255,.04); }
+.cc-nav-foot { margin-top: auto; display: flex; flex-direction: column; gap: 6px; padding-top: 8px; }
+.cc-nav-chapter {
+    display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; border: none;
+    border-radius: 10px; background: linear-gradient(180deg, #e6cf8f, #c8a95e); color: #23323a;
+    font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
+}
+.cc-nav-foot .cc-ghost { min-height: 30px; font-size: 10px; }
+.cc-primary {
+    min-height: 36px; padding: 5px 16px; border: none; border-radius: 10px;
+    background: linear-gradient(180deg, #e6cf8f, #c8a95e); color: #23323a; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.cc-primary:disabled { opacity: .45; cursor: default; }
+.cc-ghost {
+    min-height: 36px; padding: 5px 12px; border-radius: 10px; background: rgba(255,255,255,.06);
+    color: #efe9d8; border: 1px solid rgba(226,202,131,.3); font-size: 12px; cursor: pointer;
+}
+.cc-hall-foot .cc-note { font-size: 10px; }
+
+/* 卡片：关卡、英雄、圣物、天赋。一屏固定张数，超出翻页。 */
+.cc-level, .cc-relic, .cc-node {
+    position: relative; box-sizing: border-box; text-align: left; cursor: pointer; color: #efe9d8;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(226,202,131,.22); border-radius: 9px;
+    padding: 4px 7px; font-size: 11px;
+}
+/* 章节选择：左关卡列表 + 右地图详情（魔兽式） */
+.cc-level-layout { display: flex; gap: 10px; height: 100%; min-height: 0; }
+.cc-level-list { flex: 0 0 44%; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; min-height: 0; padding-right: 2px; }
+.cc-level-detail { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 8px; background: rgba(0,0,0,.22); border: 1px solid rgba(226,202,131,.18); border-radius: 10px; padding: 10px; overflow-y: auto; }
+.cc-level-map { position: relative; aspect-ratio: 4 / 3; max-height: 46%; border-radius: 8px; background: radial-gradient(circle at 50% 30%, rgba(226,202,131,.18), rgba(0,0,0,.35)); border: 1px solid rgba(226,202,131,.25); overflow: hidden; }
+.cc-level-map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cc-level-map-no { position: absolute; right: 10px; bottom: 6px; font-size: 26px; font-weight: 700; letter-spacing: 2px; color: rgba(244, 228, 184, .55); text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+.cc-level-head b { font-size: 15px; color: #f4e4b8; }
+.cc-level-params { margin: 3px 0 0; font-size: 10px; color: #b9c6c4; line-height: 1.4; }
+.cc-level-list .cc-level { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 6px 9px; }
+.cc-level.is-selected { border-color: #e2ca83; background: rgba(226,202,131,.16); }
+.cc-level.is-locked { opacity: .45; }
+.cc-level.is-cleared .cc-level-no { color: #8fd9a4; }
+.cc-level .cc-level-no { flex: 0 0 22px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(226,202,131,.16); font-size: 10px; color: #e2ca83; }
+.cc-level .cc-level-name { flex: 1 1 auto; font-weight: 600; font-size: 12px; }
+.cc-level .cc-level-tag { flex: 0 0 auto; font-size: 9px; color: #9fb2af; }
+
+/* 英雄配置：左紧凑卡片网格（可滚）+ 右出战/副官立绘位（常显固定） */
+.cc-hero-layout { display: flex; gap: 10px; height: 100%; min-height: 0; align-items: stretch; }
+.cc-hero-grid { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 6px; overflow-y: auto; min-height: 0; align-content: flex-start; }
+.cc-hero-side { flex: 0 0 118px; display: flex; flex-direction: column; gap: 7px; }
+.cc-hero-card {
+    box-sizing: border-box; flex: 0 0 calc(50% - 3px);
+    background: rgba(255,255,255,.05); border: 1px solid rgba(226,202,131,.22); border-radius: 9px;
+    padding: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #efe9d8;
+}
+.cc-hero-card.is-active { border-color: #e2ca83; background: rgba(226,202,131,.16); }
+.cc-hero-card.is-standby { border-color: #7fb7c9; background: rgba(127,183,201,.1); }
+.cc-hero-card.is-locked { opacity: .45; }
+.cc-hero-portrait-sm { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 7px; overflow: hidden; background: rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; }
+.cc-hero-portrait-sm img { max-width: 80%; max-height: 80%; object-fit: contain; }
+.cc-hero-card-info { flex: 1 1 56%; min-width: 0; }
+.cc-hero-card-info b { display: block; font-size: 11px; }
+.cc-hero-card-info span { display: block; font-size: 9px; color: #a8bcb8; }
+.cc-hero-card-info small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 8px; color: #8fa3a0; line-height: 1.25; }
+.cc-hero-card-actions { flex: 1 1 100%; display: flex; gap: 4px; }
+.cc-hero-card-actions button, .cc-hero-side .cc-actions button {
+    flex: 1; font-size: 10px; padding: 3px 6px; border-radius: 6px; border: 1px solid rgba(226,202,131,.28);
+    background: rgba(255,255,255,.06); color: #efe9d8; cursor: pointer;
+}
+.cc-hero-card-actions button.is-on, .cc-hero-side .cc-actions button.is-on { border-color: #e2ca83; background: rgba(226,202,131,.22); }
+.cc-hero-card-actions button:disabled, .cc-hero-side .cc-actions button:disabled { opacity: .4; cursor: default; }
+
+.cc-hero-portrait {
+    display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+    background: rgba(0,0,0,.22); border: 1px solid rgba(226,202,131,.18); border-radius: 10px; padding: 7px 5px;
+}
+.cc-portrait-ring {
+    width: 60px; height: 60px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, rgba(226,202,131,.22), rgba(0,0,0,.35));
+    border: 1px solid rgba(226,202,131,.3); display: flex; align-items: flex-end; justify-content: center;
+}
+.cc-portrait-ring img { max-width: 86%; max-height: 92%; object-fit: contain; }
+.cc-hero-portrait b { font-size: 11px; }
+.cc-portrait-tag { font-size: 9px; color: #a8bcb8; }
+.cc-hero-portrait.is-empty .cc-portrait-ring { opacity: .35; }
+.cc-hero-portrait.is-empty b { color: #8fa3a0; }
+
+/* 圣物配置：上部网格可滚 + 底部翻页条常显 */
+.cc-relic-layout { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.cc-relic-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.cc-relics { display: flex; flex-wrap: wrap; gap: 6px; }
+.cc-relic-pager { flex: 0 0 auto; padding-top: 6px; }
+.cc-relic { flex: 0 0 calc(33.333% - 4px); display: flex; flex-direction: column; gap: 2px; align-items: center; text-align: center; padding: 6px 4px; }
+.cc-relic.is-locked, .cc-node.is-locked { opacity: .45; }
+.cc-relic-icon { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e2ca83, #6d5a2b); border: 1px solid rgba(226,202,131,.4); }
+.cc-relic b { display: block; font-size: 11px; }
+.cc-relic small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 9px; line-height: 1.25; color: #9db0ad; }
+.cc-relic.is-equipped { border-color: #8fd9a4; background: rgba(143,217,164,.14); }
+.cc-talents .cc-node { flex: 0 0 calc(33.333% - 4px); padding: 5px 6px; }
+.cc-node-line { display: block; font-style: normal; font-size: 9px; color: #8fb0ac; }
+.cc-node b { font-size: 11px; }
+.cc-node small { display: block; font-size: 9px; line-height: 1.25; color: #9db0ad; }
+.cc-node i { font-style: normal; font-size: 9px; color: #e2ca83; }
+.cc-node.is-owned { border-color: #8fd9a4; background: rgba(143,217,164,.14); }
+.cc-node.is-poor { opacity: .7; }
+.cc-hall .cc-grid + .cc-pager { margin-top: 2px; }
+.cc-hero-side .cc-slot { margin-top: 4px; }
+.cc-audio { align-items: center; }
+.cc-audio .cc-field { flex: 1 1 46%; margin: 0; }
+.cc-file { font-size: 10px; }
+
+/* ── 战场：左上头像与资源、右上竖列、底部常用四键 ──────────
+   战场只留三处：左上（英雄头像＋血条、资源胶囊）、右上竖列（小地图、镜头按钮、目标、更多与暂停）、
+   底部（摇杆、常用四键、技能）。其余功能进「更多」二级页与右侧抽屉，不铺满屏幕。 */
+.cc-hud { pointer-events: none; position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.cc-top { position: absolute; left: 0; right: 0; top: 0; }
+.cc-res { position: absolute; left: 166px; top: 0; display: flex; flex-wrap: nowrap; gap: 3px; }
+.cc-pill {
+    display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 8px;
+    background: rgba(12,24,30,.78); border: 1px solid rgba(226,202,131,.28);
+}
+.cc-pill-ico { display: block; color: #e2ca83; }
+.cc-pill b { font-size: 12px; color: #f3e7c8; font-variant-numeric: tabular-nums; }
+.cc-pill-keep b { color: #9fe0b2; }
+.cc-minimap {
+    position: absolute; right: 0; top: 32px; width: 150px; padding: 4px; box-sizing: border-box;
+    border-radius: 10px; background: rgba(12,24,30,.62); border: 1px solid rgba(226,202,131,.22);
+}
+.cc-minimap canvas {
+    display: block; width: 100%; height: 88px; border-radius: 6px;
+    border: 1px solid rgba(226,202,131,.24); background: #0d181d; image-rendering: pixelated;
+    pointer-events: auto; touch-action: none; cursor: crosshair;
+}
+.cc-minimap-note { margin: 3px 0 0; height: 24px; overflow: hidden; font-size: 9px; line-height: 12px; color: #b9c6c4; }
+.cc-mission {
+    position: absolute; right: 0; top: 163px; width: 150px; padding: 4px 7px;
+    border-radius: 9px; text-align: left; box-sizing: border-box;
+    background: rgba(12,24,30,.62); border: 1px solid rgba(226,202,131,.2);
+}
+.cc-level-name { margin: 0; font-size: 9px; color: #e2ca83; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-objective {
+    margin: 0; font-size: 10px; line-height: 1.3; color: #f1e6c8;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.cc-more-btn {
+    pointer-events: auto; position: absolute; right: 38px; top: 2px; width: 68px; height: 26px;
+    display: flex; align-items: center; justify-content: center; gap: 3px; padding: 0;
+    border-radius: 8px; background: rgba(12,24,30,.78); border: 1px solid rgba(226,202,131,.3);
+    color: #eae3cf; font-size: 10px; cursor: pointer;
+}
+.cc-more-btn.is-active { background: rgba(226,202,131,.24); border-color: #e2ca83; color: #fff6dd; }
+.cc-more-btn .cc-ico svg { width: 13px; height: 13px; }
+/* 强引导：整屏遮罩挖出目标洞，目标外的高亮框呼吸，卡片贴在高亮处并带指向尖角。 */
+.cc-guide { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 8; }
+.cc-guide-mask { position: fixed; pointer-events: auto; background: rgba(6,14,18,.6); }
+.cc-guide-ring {
+    position: fixed; pointer-events: none; box-sizing: border-box;
+    border: 2px solid #e8c87b; border-radius: 10px;
+    box-shadow: 0 0 0 2px rgba(232,200,123,.25), 0 0 16px rgba(232,200,123,.4);
+    animation: cc-guide-pulse 1.5s ease-in-out infinite;
+}
+@keyframes cc-guide-pulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(232,200,123,.22), 0 0 10px rgba(232,200,123,.3); }
+    50% { box-shadow: 0 0 0 3px rgba(232,200,123,.45), 0 0 20px rgba(232,200,123,.55); }
+}
+.cc-coach {
+    position: fixed; left: 0; top: 0; box-sizing: border-box; width: 256px; padding: 8px 10px;
+    pointer-events: auto; background: linear-gradient(180deg, rgba(28,44,50,.98), rgba(17,29,34,.98));
+    border: 1px solid rgba(232,200,123,.6); border-radius: 12px;
+    box-shadow: 0 14px 34px rgba(4,10,12,.6);
+}
+.cc-guide-arrow {
+    position: fixed; width: 9px; height: 9px; pointer-events: none;
+    background: #e8c87b; transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(232,200,123,.55);
+}
+.cc-coach.is-nudge { animation: cc-guide-nudge .28s ease-in-out 1; }
+@keyframes cc-guide-nudge {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+.cc-coach-line { margin: 0 0 3px; font-size: 10px; line-height: 1.4; color: #f3e7c8; }
+.cc-coach-line b { color: #e5c98a; margin-right: 4px; }
+.cc-coach-title { color: #f6efd8; font-weight: 600; }
+.cc-coach-text { margin: 0 0 5px; font-size: 11px; line-height: 1.5; color: #e7f0ea; }
+.cc-coach-foot { display: flex; align-items: center; gap: 6px; }
+.cc-coach-tip { font-size: 9px; line-height: 1.3; color: #9fb0ad; }
+.cc-coach-skip {
+    flex: 0 0 auto; min-height: 26px; padding: 2px 8px; font-size: 10px; border-radius: 7px;
+    background: rgba(255,255,255,.08); color: #dfe7e3; border: 1px solid rgba(226,202,131,.28); cursor: pointer;
+}
+.cc-drawer {
+    pointer-events: auto; position: absolute; right: 112px; top: 30px; bottom: 52px;
+    width: 300px; max-width: 50%; display: flex; flex-direction: column; overflow: hidden;
+    /* 抽屉打开时压在底部提示条之上，小屏上提示条不会盖住兵种面板。 */
+    z-index: 5;
+    background: linear-gradient(180deg, rgba(20,34,40,.95), rgba(15,26,31,.96));
+    border: 1px solid rgba(226,202,131,.32); border-radius: 12px;
+    box-shadow: 0 10px 26px rgba(6,12,14,.35);
+}
+.cc-drawer-head {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; padding: 3px 6px 3px 10px; border-bottom: 1px solid rgba(226,202,131,.2);
+    font-size: 12px; color: #e2ca83;
+}
+/* 抽屉内容可上下滑动：兵种配比、军令与战况内容都比一屏高，不能裁掉后面的兵种。 */
+.cc-drawer-body { flex: 1 1 auto; min-height: 0; position: relative; padding: 5px 8px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; }
+.cc-panel { display: none; height: auto; overflow: visible; }
+.cc-panel.is-open { display: block; }
+.cc-more-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.cc-more-item {
+    flex: 1 1 calc(50% - 6px); display: flex; align-items: center; gap: 4px;
+    min-height: 40px; padding: 4px 8px; border-radius: 9px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(226,202,131,.28);
+    color: #efe9d8; font-size: 11px; cursor: pointer;
+}
+.cc-more-item .cc-ico svg { width: 15px; height: 15px; }
+.cc-orders { margin: 0; }
+.cc-command-buttons { gap: 4px; }
+.cc-command-buttons .cc-order { flex: 1 1 calc(50% - 4px); }
+.cc-economy .cc-line { margin-bottom: 2px; }
+.cc-ledger p { display: flex; gap: 6px; margin: 0 0 2px; font-size: 11px; line-height: 1.35; }
+.cc-ledger span { flex: 0 0 44px; color: #93a5a2; }
+.cc-ledger b { font-weight: 600; color: #e9f1ec; overflow-wrap: anywhere; }
+.cc-plans { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.cc-plan {
+    flex: 1 1 calc(50% - 4px); min-height: 34px; padding: 3px 6px; font-size: 11px; line-height: 1.25;
+    background: rgba(255,255,255,.06); color: #dfe7e3; border: 1px solid rgba(226,202,131,.22);
+    border-radius: 8px; cursor: pointer;
+}
+.cc-plan.is-active { background: rgba(226,202,131,.22); border-color: #e2ca83; color: #fff6dd; }
+.cc-mix { display: block; }
+.cc-mix-row { display: flex; align-items: center; gap: 4px; margin-bottom: 2px; }
+.cc-mix-name { flex: 0 0 54px; font-size: 10px; color: #c6d4d0; }
+.cc-mix-levels { display: flex; gap: 3px; }
+.cc-mix-btn {
+    min-height: 30px; padding: 2px 8px; font-size: 10px; border-radius: 7px;
+    background: rgba(255,255,255,.06); color: #dfe7e3; border: 1px solid rgba(226,202,131,.2); cursor: pointer;
+}
+.cc-mix-btn.is-active { background: rgba(226,202,131,.22); border-color: #e2ca83; color: #fff6dd; }
+.cc-mix-btn:disabled { opacity: .4; cursor: default; }
+.cc-dock {
+    pointer-events: auto; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    display: flex; justify-content: center; gap: 6px; padding: 0;
+    max-width: 100%; box-sizing: border-box;
+}
+.cc-dock-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    width: 46px; height: 46px; padding: 0; border-radius: 50%;
+    background: rgba(12,24,30,.74); border: 1px solid rgba(226,202,131,.3);
+    color: #f0e9d6; font-size: 9px; line-height: 1; cursor: pointer;
+}
+.cc-dock-btn.is-active { background: rgba(226,202,131,.26); border-color: #e2ca83; color: #fff6dd; }
+.cc-dock-ico svg { width: 16px; height: 16px; }
+.cc-feedback {
+    position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%);
+    max-width: 44%; margin: 0; padding: 2px 8px; border-radius: 6px;
+    background: rgba(12,24,30,.72); text-align: center; font-size: 10px; line-height: 1.35;
+    color: #e5c98a; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.cc-feedback:empty { display: none; }
+
+/* ── 王城遇袭告警：只做边缘暗红闪烁 + 顶部红色提示，不调度部队 ── */
+.cc-alarm-edge {
+    position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+    pointer-events: none; z-index: 6; box-sizing: border-box;
+    border: 3px solid rgba(190, 40, 40, .28);
+    box-shadow: inset 0 0 18px rgba(190, 40, 40, .18);
+    animation: cc-alarm-blink 1.1s ease-in-out infinite;
+}
+@keyframes cc-alarm-blink {
+    0%, 100% { border-color: rgba(190, 40, 40, .28); box-shadow: inset 0 0 18px rgba(190, 40, 40, .18); }
+    50% { border-color: rgba(220, 60, 60, .62); box-shadow: inset 0 0 34px rgba(210, 50, 50, .38); }
+}
+.cc-alarm-banner {
+    position: fixed; left: 50%; top: 12px; transform: translateX(-50%);
+    z-index: 7; pointer-events: none; max-width: 72%; text-align: center;
+    padding: 5px 14px; border-radius: 8px;
+    background: rgba(120, 22, 22, .86); border: 1px solid rgba(230, 90, 90, .6);
+    color: #ffe3e0; font-size: 12px; font-weight: 600; letter-spacing: .5px;
+    animation: cc-alarm-pulse 1.1s ease-in-out infinite;
+}
+@keyframes cc-alarm-pulse {
+    0%, 100% { opacity: .92; } 50% { opacity: .62; }
+}
+
+/* ── 结算：汇总一屏 + 战报翻页 ───────────────────────────── */
+.cc-result {
+    pointer-events: auto; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 100%; max-width: 520px; max-height: 100%; box-sizing: border-box; overflow: hidden;
+    padding: 10px 14px; text-align: center; z-index: 4;
+    background: linear-gradient(180deg, rgba(26,42,48,.98), rgba(18,30,35,.99));
+    border: 1px solid rgba(226,202,131,.42); border-radius: 14px;
+    box-shadow: 0 18px 48px rgba(6,12,14,.55);
+}
+.cc-result h2 { margin: 2px 0 4px; font-size: 20px; letter-spacing: 2px; color: #f4e4b8; }
+.cc-result-cause { margin: 0 0 6px; font-size: 11px; color: #c3d0cc; line-height: 1.4; }
+.cc-result-list { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0 0 5px; padding: 0; text-align: left; }
+.cc-result-list li { flex: 1 1 46%; font-size: 11px; line-height: 1.35; color: #e7e0cc; }
+.cc-result-ledger { text-align: left; }
+.cc-ledger-row {
+    flex: 1 1 100%; display: flex; gap: 6px; margin: 0; padding: 2px 6px;
+    font-size: 10px; line-height: 1.35; color: #dfe7e3;
+    background: rgba(255,255,255,.05); border-radius: 6px;
+}
+.cc-ledger-row b { flex: 0 0 46px; color: #e2ca83; font-weight: 600; }
+.cc-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+
+/* ── 成长、军需面板（.ce-* 容器内的紧凑排布） ─────────────── */
+.ce-block { display: block; }
+.ce-tabs-title { margin: 0 0 4px; font-size: 11px; color: #e2ca83; }
+.ce-item {
+    flex: 1 1 calc(50% - 2px); box-sizing: border-box; padding: 5px 7px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(226,202,131,.18); border-radius: 8px;
+}
+.ce-item b { display: block; font-size: 11px; color: #efe9d8; }
+.ce-item small { display: block; font-size: 9px; line-height: 1.3; color: #9db0ad; }
+.ce-item p { margin: 2px 0; font-size: 10px; color: #c6d4d0; }
+.ce-item .cc-actions { margin-top: 3px; }
+#campaign-study-list .ce-item { flex: 1 1 100%; }
+.ce-shop, .ce-hall { color: #e8eee5; }
+.ce-shop > .cc-line, .ce-shop > .cc-hint { margin: 0 0 3px; }
+
+/* ── 窄屏与竖屏：图标坞折成两行，抽屉变宽但保留场景可见 ───── */
+@media (max-width: 720px) {
+    .cc-hall-nav { flex-basis: 132px; }
+    .cc-nav-root, .cc-nav-parent, .cc-nav-child { font-size: 11px; min-height: 32px; }
+    .cc-res { left: 0; top: 48px; right: 112px; flex-wrap: wrap; }
+    .cc-minimap { top: 32px; width: 106px; padding: 3px; }
+    .cc-minimap canvas { width: 100%; height: 60px; }
+    .cc-minimap-note { height: 24px; font-size: 8px; line-height: 12px; }
+    .cc-mission { top: 160px; width: 106px; padding: 3px 5px; }
+    html.ic-campaign-mode .ic-camera-tools {
+        top: 132px; right: 0; width: 106px; flex-direction: row; gap: 3px;
+    }
+    html.ic-campaign-mode .ic-camera-tools button { font-size: 8px; min-height: 20px; padding: 1px 2px; }
+    html.ic-campaign-mode #drill-pause { top: 2px; }
+    .cc-more-btn { top: 2px; width: 62px; right: 36px; }
+    .cc-drawer { right: 0; top: 30px; bottom: 104px; width: 62%; max-width: 62%; }
+    .cc-mix-row { margin-bottom: 3px; }
+    .cc-mix-btn { min-height: 26px; padding: 2px 6px; }
+    .cc-coach { width: 224px; }
+    .cc-dock { bottom: 104px; gap: 5px; }
+    .cc-dock-btn { width: 44px; height: 44px; font-size: 8px; }
+    .cc-feedback { bottom: 156px; max-width: 80%; }
+    .cc-pill { padding: 2px 4px; }
+    .cc-pill b { font-size: 11px; }
+    .cc-relics .cc-relic, .cc-talents .cc-node { flex: 0 0 calc(50% - 4px); }
+    .cc-level-layout { flex-direction: column; }
+    .cc-level-list { flex: 1 1 auto; width: 100%; }
+    .cc-hero-layout { flex-direction: column; }
+    .cc-hero-side { flex: 1 1 auto; width: 100%; }
+        .cc-result-list li { flex: 1 1 100%; }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+    .cc-dock-btn { height: 46px; }
+    /* 矮横屏：右上竖列整体压紧，让出右下技能区，暂停与「更多」不再被技能按钮压住。 */
+    html.ic-campaign-mode .cc-minimap { top: 30px; width: 122px; padding: 3px; }
+    html.ic-campaign-mode .cc-minimap canvas { width: 100%; height: 70px; }
+    html.ic-campaign-mode .cc-minimap-note { height: 12px; font-size: 8px; line-height: 12px; }
+    html.ic-campaign-mode .cc-mission { top: 130px; width: 122px; padding: 3px 6px; }
+    html.ic-campaign-mode .cc-more-btn { top: 2px; }
+    html.ic-campaign-mode .ic-camera-tools { top: 34px; right: 128px; width: 52px; flex-direction: column; }
+    html.ic-campaign-mode .ic-camera-tools button { font-size: 9px; min-height: 22px; }
+    html.ic-campaign-mode #drill-pause { top: 2px; }
+}
+
+/* ── 主界面常驻块：左上兵力条、兵种配比弹窗、底部装备栏、点位浮动菜单 ── */
+.cc-vitals {
+    pointer-events: auto; position: absolute; left: 0; top: 44px; width: 162px;
+    padding: 5px 7px; box-sizing: border-box; border-radius: 9px;
+    background: rgba(12,24,30,.72); border: 1px solid rgba(226,202,131,.26);
+}
+.cc-force { display: block; margin: 0 0 4px; font-size: 10px; color: #cfe0dc; }
+.cc-force-text { display: block; margin-bottom: 2px; }
+.cc-force-text b { color: #f3e7c8; font-variant-numeric: tabular-nums; }
+.cc-force input[type="range"] { display: block; width: 100%; height: 18px; margin: 0; accent-color: #e2ca83; pointer-events: auto; }
+.cc-vitals-actions { display: flex; gap: 4px; }
+.cc-vital-btn { flex: 1; min-height: 30px; padding: 2px 4px; font-size: 10px; border-radius: 7px; }
+.cc-vital-btn.is-active { background: rgba(226,202,131,.26); border-color: #e2ca83; color: #fff6dd; }
+.cc-mix-modal {
+    pointer-events: auto; position: absolute; left: 176px; top: 46px; width: 226px; padding: 8px 10px;
+    box-sizing: border-box; border-radius: 10px; background: rgba(12,24,30,.92);
+    border: 1px solid rgba(226,202,131,.34); box-shadow: 0 8px 20px rgba(6,16,20,.42);
+}
+.cc-mix-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.cc-mix-head b { font-size: 12px; color: #f4e6b9; }
+.cc-gear { display: flex; align-items: flex-end; gap: 4px; margin-right: 6px; }
+.cc-gear-slot {
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    width: 56px; padding: 2px 3px; box-sizing: border-box; border-radius: 8px;
+    background: rgba(12,24,30,.74); border: 1px solid rgba(226,202,131,.24);
+}
+.cc-gear-label { font-size: 8px; line-height: 1.1; color: #93a5a2; }
+.cc-gear-name { font-size: 9px; line-height: 1.2; color: #f3e7c8; max-width: 100%; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cc-gear-drop {
+    min-height: 22px; padding: 1px 4px; font-size: 9px; border-radius: 6px;
+    background: rgba(226,202,131,.14); border: 1px solid rgba(226,202,131,.4); color: #f6ecd2; cursor: pointer;
+}
+.cc-gear-drop:disabled { opacity: .4; cursor: default; }
+/* 随机战场专用的「花金币加速」：战役由城主自己排工期，没有这个入口，这里藏起来。 */
+html.ic-campaign-mode #campaign-accelerate-row,
+html.ic-campaign-mode #campaign-accelerate-note { display: none !important; }
+/* 随机战场的带队官与装备：战役用自己那套英雄面板，这三块只在随机对战里出现。 */
+html.ic-campaign-mode #campaign-officer-row,
+html.ic-campaign-mode #campaign-gear,
+html.ic-campaign-mode #campaign-gear-actions { display: none !important; }
+#campaign-gear-actions .cc-actions { flex-wrap: wrap; }
+#campaign-gear-actions .cc-line { margin: 2px 0 0; }
+#campaign-officer-follow.is-active, #campaign-officer-hold.is-active { outline: 1px solid rgba(226,202,131,.75); }
+.cc-point-menu {
+    pointer-events: auto; position: absolute; transform: translate(-50%, -100%);
+    display: flex; flex-direction: column; gap: 3px; padding: 5px 6px; max-width: 214px;
+    border-radius: 9px; background: rgba(12,24,30,.88); border: 1px solid rgba(226,202,131,.34);
+}
+.cc-point-title { font-size: 10px; color: #f4e6b9; text-align: center; }
+.cc-point-actions { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
+.cc-point-btn {
+    min-height: 26px; padding: 2px 6px; font-size: 10px; border-radius: 7px;
+    background: rgba(226,202,131,.16); border: 1px solid rgba(226,202,131,.42); color: #f6ecd2; cursor: pointer;
+}
+.cc-point-garrison { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.cc-point-garrison-text { min-width: 50px; text-align: center; font-size: 10px; color: #f4e6b9; white-space: nowrap; }
+.cc-point-step {
+    flex: 0 0 26px; width: 26px; min-width: 26px; height: 26px; min-height: 26px; padding: 0;
+    font-size: 14px; line-height: 1; border-radius: 7px;
+    background: rgba(226,202,131,.2); border: 1px solid rgba(226,202,131,.45); color: #fff6dd; cursor: pointer;
+}
+/* 回归按钮常显：「回归机动部队」固定宽度和位置，跟在驻守加减右侧；没驻军时置灰不可点。 */
+.cc-point-recall {
+    flex: 0 0 62px; width: 62px; min-width: 62px; height: 26px; min-height: 26px; padding: 0 3px;
+    font-size: 9px; line-height: 1; white-space: nowrap;
+    background: rgba(226,180,110,.22); border-color: rgba(240,196,120,.6);
+}
+.cc-point-recall:disabled { opacity: .38; cursor: default; background: rgba(226,180,110,.08); }
+@media (max-width: 720px) {
+    .cc-vitals { top: 92px; width: 152px; }
+    .cc-mix-modal { left: 158px; top: 92px; width: 194px; }
+    .cc-gear-slot { width: 46px; }
+    .cc-gear-drop { font-size: 8px; padding: 1px 2px; }
+    .cc-point-menu { max-width: 206px; }
+}
+
+/* ── 招募演出：暗幕、法阵与卡片翻面 ───────────────────────── */
+.gp-overlay {
+    position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 40; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 42%, rgba(30,44,52,.93), rgba(6,11,14,.98));
+}
+.gp-canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.gp-stage { position: relative; width: 100%; max-width: 560px; padding: 10px 12px; box-sizing: border-box; text-align: center; }
+.gp-pool { margin: 0 0 8px; font-size: 12px; letter-spacing: 4px; color: #e2ca83; }
+.gp-cards { display: flex; flex-wrap: wrap; justify-content: center; }
+.gp-card {
+    width: 92px; height: 128px; margin: 3px; perspective: 700px; -webkit-perspective: 700px;
+    opacity: 0; transform: translateY(14px); transition: opacity .25s ease, transform .25s ease;
+}
+.gp-card.is-shown { opacity: 1; transform: translateY(0); }
+.gp-cards.is-many .gp-card { width: 68px; height: 96px; }
+.gp-card-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
+    transition: transform .5s ease; -webkit-transition: -webkit-transform .5s ease;
+}
+.gp-card.is-flipped .gp-card-inner { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); }
+.gp-card-back, .gp-card-front {
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%; box-sizing: border-box;
+    border-radius: 10px; padding: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.gp-card-back { background: linear-gradient(160deg, #1d3038, #101c22); border: 1px solid rgba(226,202,131,.45); color: #e2ca83; }
+.gp-crest { font-size: 26px; }
+.gp-card-front { transform: rotateY(180deg); -webkit-transform: rotateY(180deg); background: linear-gradient(170deg, rgba(38,58,66,.96), rgba(16,26,32,.98)); border: 1px solid rgba(226,202,131,.4); color: #f2e6c6; }
+.gp-card.is-epic .gp-card-front {
+    border-color: #f0d48a; background: linear-gradient(170deg, rgba(70,52,20,.96), rgba(28,20,10,.98));
+    box-shadow: 0 0 22px rgba(240,212,138,.55), inset 0 0 18px rgba(240,212,138,.18);
+}
+.gp-rarity { font-size: 8px; color: #d8c089; letter-spacing: 1px; }
+.gp-name { font-size: 12px; margin: 2px 0; }
+.gp-cards.is-many .gp-name { font-size: 10px; }
+.gp-amount { font-size: 11px; color: #ffe9b0; }
+.gp-note { font-size: 8px; color: #a9bcb8; line-height: 1.25; margin-top: 2px; }
+.gp-card.is-burst { animation: gp-pop .5s ease; }
+@keyframes gp-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.gp-summary { margin: 8px 0 6px; font-size: 11px; color: #d7e2dd; }
+.gp-actions { display: flex; justify-content: center; }
+.gp-actions button { margin: 0 4px; }
+.gp-flash {
+    position: absolute; left: 50%; top: 42%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+    pointer-events: none; background: radial-gradient(circle, rgba(255,244,208,.95), rgba(240,212,138,.35) 45%, rgba(240,212,138,0) 70%);
+    animation: gp-flash .7s ease-out forwards;
+}
+@keyframes gp-flash { 0% { transform: scale(1); opacity: .95; } 100% { transform: scale(46); opacity: 0; } }
+
+
+/* ── 军需商品：棋盘格方块 + 点开看详情 ─────────────────────── */
+.ce-hall .ce-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 5px; }
+.ce-hall .ce-shop-grid > .cc-hint { grid-column: 1 / -1; }
+.ce-hall .ce-tile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box;
+    width: 100%; min-width: 0; min-height: 78px; padding: 4px 3px; border-radius: 8px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(226,202,131,.24); color: #efe9d8;
+    font: inherit; font-size: 10px; line-height: 1.25; text-align: center; cursor: pointer;
+}
+.ce-hall .ce-tile b { display: block; max-width: 100%; font-size: 11px; font-weight: 600; color: #f4ecd6; overflow-wrap: anywhere; }
+.ce-hall .ce-tile-sub { display: block; margin-top: 2px; font-size: 9px; color: #a7b9b5; overflow-wrap: anywhere; }
+.ce-hall .ce-tile-tag { display: block; margin-top: 2px; font-style: normal; font-size: 9px; color: #e2ca83; }
+.ce-hall .ce-tile.is-active { border-color: #e2ca83; background: rgba(226,202,131,.18); }
+.ce-shop-detail {
+    position: fixed; top: 16px; right: 16px; bottom: 16px; left: 16px;
+    top: var(--pm-ui-top,16px); right: var(--pm-ui-right,16px); bottom: var(--pm-ui-bottom,16px); left: var(--pm-ui-left,16px);
+    z-index: 1150; display: flex; align-items: center; justify-content: center;
+    background: rgba(5,13,17,.8); pointer-events: auto; color: #eef2e8;
+}
+.ce-shop-detail[hidden] { display: none; }
+.ce-shop-detail-card { box-sizing: border-box; width: 100%; max-width: 420px; max-height: 100%; overflow: auto; padding: 14px; border: 1px solid #d2bc7a; border-radius: 10px; background: #142a22; }
+.ce-shop-detail-card h3 { margin: 0 0 6px; font-size: 14px; color: #e9ce8b; }
+.ce-shop-detail-card .cc-line, .ce-shop-detail-card .cc-hint { margin: 0 0 4px; }
+.ce-shop-detail-card .cc-actions { margin-top: 8px; }
+.ce-shop-detail-card button { min-height: 38px; padding: 4px 12px; border: 1px solid rgba(226,202,131,.42); border-radius: 8px; background: rgba(226,202,131,.14); color: #f6ecd2; font: inherit; font-size: 11px; cursor: pointer; }
+.ce-shop-detail-card button:disabled { opacity: .45; cursor: default; }
+
+/* 精良档填充（战勋×8、材料×30、熟练奖励）用金色描边与史诗区分，但不过爆闪。 */
+.gp-card.is-rare .gp-card-front { border-color: rgba(226,202,131,.85); background: linear-gradient(170deg, rgba(60,66,42,.96), rgba(22,26,16,.98)); box-shadow: 0 0 14px rgba(226,202,131,.3); }
+.gp-card.is-rare .gp-rarity { color: #f0d48a; }

@@ -1,0 +1,715 @@
+{
+  "version": 1,
+  "tickRate": 60,
+  "threatWindow": 30,
+  "baseBudget": 90,
+  "tutorialBudget": 72,
+  "tutBudget": 72,
+  "growth": 1.32,
+  "waveInterval": 1100,
+  "wavesPerBatch": 3,
+  "spawnInterval": 26,
+  "harvestSeconds": 22,
+  "coreHp": 600,
+  "collectorHp": 180,
+  "collectorPlacement": {
+    "metal": {},
+    "wood": {
+      "metal": 30,
+      "wood": 10
+    },
+    "crystal": {
+      "metal": 40,
+      "crystal": 15
+    },
+    "herb": {
+      "metal": 25,
+      "wood": 8
+    }
+  },
+  "initialTemporary": {
+    "metal": 100,
+    "wood": 60,
+    "crystal": 30
+  },
+  "limits": {
+    "enemies": 96,
+    "projectiles": 128,
+    "effects": 64
+  },
+  "stack": [
+    20,
+    26,
+    32
+  ],
+  "materialValues": {
+    "metal": 1,
+    "wood": 1,
+    "herb": 2,
+    "crystal": 4
+  },
+  "salvageRates": [
+    0,
+    0.08,
+    0.14,
+    0.2,
+    0.25
+  ],
+  "ringCapacities": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16
+  ],
+  "sellRefund": 0.5,
+  "repairCost": {
+    "wood": 5
+  },
+  "manualRepair": 40,
+  "manualRepairsPerBatch": 1,
+  "firstLossProtection": 0.2,
+  "baseProtection": 0.2,
+  "maxProtection": 0.35,
+  "insuranceProtection": 0.35,
+  "rareDepthGrowth": 1.4,
+  "budgetRandom": [
+    0.85,
+    1.15
+  ],
+  "budgetTolerance": 0.15,
+  "waveMultipliers": [
+    1,
+    1
+  ],
+  "eliteChance": 0.35,
+  "eliteCostMultiplier": 2.2,
+  "eliteHpMultiplier": 2.2,
+  "eliteDamageMultiplier": 1.3,
+  "eliteSpeedMultiplier": 1,
+  "eliteCharge": {
+    "enabled": true,
+    "interval": 480,
+    "duration": 90,
+    "speedMul": 1.8,
+    "minDistance": 300
+  },
+  "waveRetries": 2,
+  "stability": {
+    "safe": 1.3,
+    "risky": 0.9,
+    "heroPresent": 1,
+    "heroAway": 0.72,
+    "durabilityFloor": 0.5,
+    "windowSeconds": 30
+  },
+  "harvest": {
+    "collectorCount": 3,
+    "baseYield": 20,
+    "thresholds": [
+      0,
+      0.33,
+      0.66,
+      1
+    ],
+    "yieldMultipliers": [
+      1,
+      1.25,
+      1.5,
+      1.8
+    ],
+    "rareChances": [
+      0,
+      0.03,
+      0.08,
+      0.15
+    ],
+    "tiers": [
+      "coarse",
+      "selected",
+      "essence",
+      "crystalized"
+    ],
+    "overcapSeconds": 10,
+    "overcapRareStep": 0.02,
+    "baseOvercap": 1,
+    "maxRareChance": 1,
+    "rareTreasureValue": 60,
+    "pauseWithEnemies": true
+  },
+  "terrain": {
+    "attempts": 20,
+    "minimumTowerSlots": 6,
+    "collectorCount": 3,
+    "coverageTowers": 2,
+    "coverageRange": 360,
+    "rosterWeightJitter": 0.2,
+    "slotToggleRange": [
+      1,
+      2
+    ]
+  },
+  "steering": {
+    "spawnBand": {
+      "leftX": 50,
+      "rightX": 1870,
+      "topY": 280,
+      "bottomY": 800,
+      "refluxY": 980
+    },
+    "obstacleRepel": 90,
+    "buildingRepel": 70,
+    "separationRange": 56,
+    "obstacleForce": 1.6,
+    "separationForce": 1.2,
+    "stuckProbe": 0.8,
+    "probeFrames": 8,
+    "stuckFrames": 24,
+    "blockerRadius": {
+      "tower": 40,
+      "collector": 44
+    }
+  },
+  "affixRules": {
+    "maxLayers": 3,
+    "maxStacks": 1,
+    "penaltyDepth": 2,
+    "deepPenaltyDepth": 3,
+    "deepPenaltyWeight": 1.5,
+    "deepPenaltyWeightCap": 1.5,
+    "historyRuns": 2,
+    "repeatWeight": 0.5,
+    "thiefEscape": 1200,
+    "splitRecursive": false,
+    "voidBiteMinimumHp": 1,
+    "repairCleansesCorrosion": true,
+    "tutorialPool": [
+      "iron_wall",
+      "gale",
+      "long_night"
+    ],
+    "exclusiveGroups": {
+      "survival": [
+        "corrosion",
+        "void_bite",
+        "reflux"
+      ],
+      "reward": [
+        "greed",
+        "scavenger",
+        "hefty_hide"
+      ],
+      "tempo": [
+        "long_night",
+        "gale",
+        "swift_pack"
+      ]
+    }
+  },
+  "relicRules": {
+    "offerCount": 3,
+    "maxHeld": 6,
+    "maxStacks": 2,
+    "rarityWeights": {
+      "common": 70,
+      "rare": 25,
+      "legendary": 5
+    },
+    "rareWeightDepthGrowth": 1.4,
+    "relevantWeight": 2,
+    "guaranteedRelevant": 1,
+    "rerolls": 1,
+    "rerollCostRate": 0.15,
+    "smeltCapacity": 1,
+    "temporaryOnly": true,
+    "tutorialPool": [
+      "sharpened_arrow",
+      "brisk_string",
+      "swift_hands",
+      "fertile_pouch",
+      "heart_shard",
+      "repair_sigil"
+    ],
+    "donationPool": [
+      "ember_crown",
+      "long_clock",
+      "citadel_core",
+      "phoenix_ember"
+    ]
+  },
+  "codexRules": {
+    "thresholds": [
+      10,
+      25,
+      45,
+      70
+    ],
+    "poolOnly": true
+  },
+  "incidentRules": {
+    "baseChance": 0.3,
+    "depthStep": 0.05,
+    "maxChance": 0.55,
+    "maxPerRun": 3,
+    "tutorialEnabled": false,
+    "merchantCost": 60
+  },
+  "tutorial": {
+    "runs": 3,
+    "firstChoiceExtractOnly": true,
+    "incidents": false,
+    "simpleRelicsOnly": true
+  },
+  "effects": {
+    "statWhitelist": [
+      "enemyHp",
+      "enemySpeed",
+      "enemyArmor",
+      "towerDamage",
+      "attackSpeed",
+      "harvestSpeed",
+      "yield",
+      "rare",
+      "rareMultiplier",
+      "capacity",
+      "coreHp",
+      "repair",
+      "skillCooldown",
+      "aoeRadius",
+      "pierce",
+      "killHeal",
+      "arrowShots",
+      "overcap",
+      "protection",
+      "salvage",
+      "waveBudget",
+      "waveCount",
+      "splitCount",
+      "splitHp",
+      "corrosion",
+      "corrosionInterval",
+      "corrosionStep",
+      "corrosionCap",
+      "killYield",
+      "thiefCount",
+      "thiefEscape",
+      "mirrorCount",
+      "refluxInterval",
+      "voidBite",
+      "tide",
+      "collectorCount",
+      "revive"
+    ],
+    "hookWhitelist": [
+      "enemyDeath",
+      "interval",
+      "waveStart",
+      "waveEnd",
+      "kill",
+      "batchStart",
+      "accept"
+    ],
+    "durationWhitelist": [
+      "run",
+      "batch",
+      "nextWave",
+      "nextBatch"
+    ],
+    "actionWhitelist": [
+      "relicOffer",
+      "hiddenCollector",
+      "pauseHarvest",
+      "echoDifficulty",
+      "skip"
+    ],
+    "opOrder": [
+      "add",
+      "mul",
+      "max"
+    ],
+    "defaults": {
+      "enemyHp": 1,
+      "enemySpeed": 1,
+      "enemyArmor": 1,
+      "towerDamage": 1,
+      "attackSpeed": 1,
+      "harvestSpeed": 1,
+      "yield": 1,
+      "rare": 0,
+      "rareMultiplier": 1,
+      "capacity": 0,
+      "coreHp": 1,
+      "repair": 1,
+      "skillCooldown": 1,
+      "aoeRadius": 1,
+      "pierce": 0,
+      "killHeal": 0,
+      "arrowShots": 1,
+      "overcap": 0,
+      "protection": 0,
+      "salvage": 0,
+      "waveBudget": 1,
+      "waveCount": 0,
+      "splitCount": 0,
+      "splitHp": 0,
+      "corrosion": 0,
+      "corrosionInterval": 480,
+      "corrosionStep": 0,
+      "corrosionCap": 0,
+      "killYield": 1,
+      "thiefCount": 0,
+      "thiefEscape": 1200,
+      "mirrorCount": 0,
+      "refluxInterval": 0,
+      "voidBite": 0,
+      "tide": 0,
+      "collectorCount": 0,
+      "revive": 0
+    },
+    "caps": {
+      "protection": 0.35,
+      "rare": 1,
+      "pierce": 1,
+      "salvage": 1
+    }
+  },
+  "modules": [
+    {
+      "id": "frost_ring",
+      "name": "预置·霜环",
+      "kind": "frost",
+      "slots": 2,
+      "cost": {
+        "metal": 120,
+        "crystal": 60
+      },
+      "level": 2,
+      "damage": 6,
+      "cooldown": 60,
+      "range": 425,
+      "hp": 270,
+      "damageType": "magic",
+      "flying": true,
+      "slow": 0.5,
+      "slowDuration": 150
+    },
+    {
+      "id": "skycannon",
+      "aliases": [
+        "rift_cannon"
+      ],
+      "name": "预置·裂空炮",
+      "kind": "cannon",
+      "slots": 2,
+      "cost": {
+        "metal": 180,
+        "crystal": 90
+      },
+      "level": 2,
+      "damage": 120,
+      "cooldown": 120,
+      "range": 490,
+      "hp": 320,
+      "damageType": "physical",
+      "flying": false,
+      "aoeRadius": 110
+    },
+    {
+      "id": "pillar",
+      "aliases": [
+        "temple_pillar"
+      ],
+      "name": "预置·圣殿柱",
+      "kind": "amp",
+      "slots": 1,
+      "cost": {
+        "metal": 90,
+        "crystal": 40
+      },
+      "level": 2,
+      "damage": 0,
+      "cooldown": 60,
+      "range": 1920,
+      "hp": 250,
+      "damageType": "none",
+      "flying": false,
+      "amp": 0.15,
+      "harvestAmp": 0
+    }
+  ],
+  "enemies": [
+    {
+      "kind": "bone_walker",
+      "name": "骸骨行者",
+      "cost": 10,
+      "hp": 90,
+      "damage": 12,
+      "speed": 42,
+      "range": 42,
+      "attackCooldown": 60,
+      "armor": 0.05,
+      "shield": 0,
+      "flying": false,
+      "drops": {
+        "metal": 4,
+        "wood": 1
+      }
+    },
+    {
+      "kind": "bomb_spore",
+      "name": "爆裂孢子",
+      "cost": 14,
+      "hp": 65,
+      "damage": 8,
+      "speed": 53,
+      "range": 38,
+      "attackCooldown": 90,
+      "armor": 0,
+      "shield": 0,
+      "flying": false,
+      "explosion": {
+        "damage": 42,
+        "radius": 100,
+        "onContact": true,
+        "onDeath": true
+      },
+      "drops": {
+        "metal": 5,
+        "crystal": 1
+      }
+    },
+    {
+      "kind": "scrap_crawler",
+      "name": "废铁爬虫",
+      "cost": 8,
+      "hp": 65,
+      "damage": 9,
+      "speed": 36,
+      "range": 38,
+      "attackCooldown": 60,
+      "armor": 0.12,
+      "shield": 0,
+      "flying": false,
+      "drops": {
+        "metal": 4,
+        "wood": 1
+      }
+    },
+    {
+      "kind": "blight_moth",
+      "name": "枯疫飞蛾",
+      "cost": 12,
+      "hp": 72,
+      "damage": 10,
+      "speed": 58,
+      "range": 70,
+      "attackCooldown": 72,
+      "armor": 0,
+      "shield": 0,
+      "flying": true,
+      "drops": {
+        "wood": 4,
+        "herb": 1
+      }
+    },
+    {
+      "kind": "miasma_shroom",
+      "name": "瘴气菌",
+      "cost": 16,
+      "hp": 135,
+      "damage": 13,
+      "speed": 30,
+      "range": 130,
+      "attackCooldown": 90,
+      "armor": 0.08,
+      "shield": 0,
+      "flying": false,
+      "drops": {
+        "wood": 5,
+        "herb": 2
+      }
+    },
+    {
+      "kind": "shield_guard",
+      "name": "护盾卫士",
+      "cost": 22,
+      "hp": 170,
+      "damage": 18,
+      "speed": 29,
+      "range": 45,
+      "attackCooldown": 90,
+      "armor": 0.25,
+      "shield": 80,
+      "flying": false,
+      "drops": {
+        "metal": 7,
+        "crystal": 2
+      }
+    },
+    {
+      "kind": "library_wraith",
+      "name": "书库怨灵",
+      "cost": 18,
+      "hp": 105,
+      "damage": 15,
+      "speed": 44,
+      "range": 150,
+      "attackCooldown": 84,
+      "armor": 0.05,
+      "shield": 45,
+      "flying": false,
+      "drops": {
+        "metal": 4,
+        "crystal": 2
+      }
+    },
+    {
+      "kind": "rift_spawn",
+      "name": "裂隙孳生体",
+      "cost": 25,
+      "hp": 210,
+      "damage": 22,
+      "speed": 40,
+      "range": 48,
+      "attackCooldown": 84,
+      "armor": 0.18,
+      "shield": 30,
+      "flying": false,
+      "drops": {
+        "metal": 8,
+        "crystal": 2
+      }
+    },
+    {
+      "kind": "moss_zombie",
+      "name": "苔藓殭尸",
+      "cost": 20,
+      "hp": 155,
+      "damage": 15,
+      "speed": 31,
+      "range": 44,
+      "attackCooldown": 90,
+      "armor": 0.16,
+      "shield": 35,
+      "flying": false,
+      "drops": {
+        "metal": 6,
+        "wood": 2
+      }
+    },
+    {
+      "kind": "crystal_bat",
+      "name": "蚀晶蝠",
+      "cost": 13,
+      "hp": 66,
+      "damage": 10,
+      "speed": 61,
+      "range": 64,
+      "attackCooldown": 72,
+      "armor": 0,
+      "shield": 0,
+      "flying": true,
+      "drops": {
+        "crystal": 2,
+        "herb": 2
+      }
+    }
+  ],
+  "units": {
+    "time": "ticks unless field ends in Seconds or Window",
+    "speed": "design pixels per second",
+    "range": "design pixels",
+    "damage": "per hit",
+    "repair": "hp per second",
+    "armor": "damage reduction ratio in [0,1)",
+    "cost": "incremental cost for each tower level; module cost is home crafting",
+    "harvestMultiplier": "duration multiplier, not speed",
+    "amp": "damage aura bonus; harvestAmp is harvest speed bonus",
+    "arrowShots": "total arrows per attack; base 1",
+    "corrosionInterval": "only active when corrosion > 0"
+  },
+  "tuningNotes": [
+    "一级塔造价、DPS、模块特性及核心成长遵循策划v1.0。",
+    "三级升级、八种敌人基础属性与完整32遗物由实施补齐，为待模拟标定数值，不代表已通过2000趟数值验收。",
+    "保护只适用于实物材料；遗物、临时戒指格与本趟效果不会跨局保留。",
+    "高级模块不消费局内稀有材料；表内cost为塔内制造成本。",
+    "26件遗物初始解锁；便携采集架/深脉罗盘分别在真实图鉴45/70条后加入下一趟池；4件圣所遗物仍由独立捐献凭证解锁，仅扩大随机池。"
+  ],
+  "fortify": {
+    "grid": {
+      "cell": 40,
+      "x0": 40,
+      "y0": 120,
+      "cols": 46,
+      "rows": 22
+    },
+    "wallCost": 30,
+    "wall": {
+      "cost": {
+        "wood": 6
+      },
+      "maxHp": 180,
+      "blockerRadius": 34,
+      "refundRate": 0.5,
+      "limit": 24
+    },
+    "traps": {
+      "limit": 10,
+      "cooldownTicks": 18,
+      "damage": {
+        "name": "伤害陷阱",
+        "role": "爆发·魔法",
+        "cost": {
+          "metal": 14,
+          "crystal": 4
+        },
+        "hp": 60,
+        "durabilityCost": {
+          "normal": 1,
+          "elite": 2,
+          "boss": 3
+        },
+        "radius": 60,
+        "damage": 120,
+        "antiAir": true
+      },
+      "slow": {
+        "name": "减速陷阱",
+        "role": "控场·减速",
+        "cost": {
+          "wood": 8,
+          "crystal": 3
+        },
+        "hp": 60,
+        "durabilityCost": {
+          "normal": 1,
+          "elite": 2,
+          "boss": 3
+        },
+        "radius": 70,
+        "slow": 0.5,
+        "durationTicks": 180,
+        "antiAir": false
+      },
+      "root": {
+        "name": "定身陷阱",
+        "role": "硬控·定身",
+        "cost": {
+          "crystal": 12,
+          "metal": 6
+        },
+        "hp": 40,
+        "durabilityCost": {
+          "normal": 1,
+          "elite": 2,
+          "boss": 3
+        },
+        "radius": 60,
+        "durationTicks": 90,
+        "eliteDurationTicks": 45,
+        "antiAir": false
+      }
+    }
+  }
+}

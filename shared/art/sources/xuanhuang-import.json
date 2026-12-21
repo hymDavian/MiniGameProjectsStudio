@@ -1,0 +1,23 @@
+{
+  "importedAt": "2026-12-19T01:05:15.962Z",
+  "sourceGame": "xuanhuang",
+  "sourcePath": "G:\\MyProjects\\gitee\\游戏人间\\Livingworld\\packs\\xuanhuang\\assets\\textures\\icons",
+  "apply": true,
+  "entryCount": 59,
+  "added": 59,
+  "updated": 0,
+  "counts": {
+    "icons": 59
+  },
+  "directories": {
+    "icons/xh/items": 26,
+    "icons/xh/skills": 22,
+    "icons/xh/status": 7,
+    "icons/xh/techniques": 4
+  },
+  "notes": {
+    "origin": "Livingworld packs/xuanhuang/assets/textures/icons（items / skills / status / techniques）",
+    "naming": "公共库文件名 xh- 前缀，catalog id 前缀 icons.xh."
+  },
+  "usage": "node tools/pipeline.mjs copy-art --game <id> --asset <catalog id>"
+}

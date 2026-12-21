@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "name": "agent-f5e71a50aa235df8a0ff3d3a",
+  "image": "sheet.png",
+  "frame_size": {
+    "width": 209,
+    "height": 248
+  },
+  "sheet_size": {
+    "width": 1047,
+    "height": 1240
+  },
+  "frame_count": 24,
+  "columns": 5,
+  "rows": 5,
+  "fps": 24.0,
+  "frame_duration_ms": 41.667,
+  "playback_duration_seconds": 1.0000080000000005,
+  "loop": true,
+  "pivot": {
+    "x": 0.5,
+    "y": 0.9,
+    "space": "normalized"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "source": "frames/f000.png",
+      "x": 0,
+      "y": 0,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 1,
+      "source": "frames/f001.png",
+      "x": 209,
+      "y": 0,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 2,
+      "source": "frames/f002.png",
+      "x": 418,
+      "y": 0,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 3,
+      "source": "frames/f003.png",
+      "x": 627,
+      "y": 0,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 4,
+      "source": "frames/f004.png",
+      "x": 836,
+      "y": 0,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 5,
+      "source": "frames/f005.png",
+      "x": 0,
+      "y": 248,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 6,
+      "source": "frames/f006.png",
+      "x": 209,
+      "y": 248,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 7,
+      "source": "frames/f007.png",
+      "x": 418,
+      "y": 248,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 8,
+      "source": "frames/f008.png",
+      "x": 627,
+      "y": 248,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 9,
+      "source": "frames/f009.png",
+      "x": 836,
+      "y": 248,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 10,
+      "source": "frames/f010.png",
+      "x": 0,
+      "y": 496,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 11,
+      "source": "frames/f011.png",
+      "x": 209,
+      "y": 496,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 12,
+      "source": "frames/f012.png",
+      "x": 418,
+      "y": 496,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 13,
+      "source": "frames/f013.png",
+      "x": 627,
+      "y": 496,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 14,
+      "source": "frames/f014.png",
+      "x": 836,
+      "y": 496,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 15,
+      "source": "frames/f015.png",
+      "x": 0,
+      "y": 744,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 16,
+      "source": "frames/f016.png",
+      "x": 209,
+      "y": 744,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 17,
+      "source": "frames/f017.png",
+      "x": 418,
+      "y": 744,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 18,
+      "source": "frames/f018.png",
+      "x": 627,
+      "y": 744,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 19,
+      "source": "frames/f019.png",
+      "x": 836,
+      "y": 744,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 20,
+      "source": "frames/f020.png",
+      "x": 0,
+      "y": 992,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 21,
+      "source": "frames/f021.png",
+      "x": 209,
+      "y": 992,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 22,
+      "source": "frames/f022.png",
+      "x": 418,
+      "y": 992,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    },
+    {
+      "index": 23,
+      "source": "frames/f023.png",
+      "x": 627,
+      "y": 992,
+      "width": 209,
+      "height": 248,
+      "duration_ms": 41.667
+    }
+  ]
+}

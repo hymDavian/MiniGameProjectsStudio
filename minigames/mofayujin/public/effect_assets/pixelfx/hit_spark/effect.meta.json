@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.hit_spark",
+  "title": "pixelfx · Hit spark",
+  "purpose_zh": "普通命中火花",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "impacts/hit-spark"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 7,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "lightning/lightning-strike",
+  "key": "lightning_strike",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    240,
+    264
+  ],
+  "columns": 7,
+  "frames": 37,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 3071,
+  "pivot": [
+    120,
+    228
+  ],
+  "loop": false
+}

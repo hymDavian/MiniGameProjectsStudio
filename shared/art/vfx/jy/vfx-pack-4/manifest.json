@@ -1,0 +1,17 @@
+{
+  "projectile_fireball_right": "projectile_fireball_right_2x5_f64.png",
+  "projectile_ice_bolt_right": "projectile_ice_bolt_right_2x5_f64.png",
+  "projectile_lightning_orb_right": "projectile_lightning_orb_right_2x5_f64.png",
+  "projectile_shadow_bolt_right": "projectile_shadow_bolt_right_2x5_f64.png",
+  "projectile_holy_ray_right": "projectile_holy_ray_right_2x5_f64.png",
+  "projectile_poison_dart_right": "projectile_poison_dart_right_2x5_f64.png",
+  "projectile_wind_blade_right": "projectile_wind_blade_right_2x5_f64.png",
+  "projectile_earth_spike_right": "projectile_earth_spike_right_2x5_f64.png",
+  "projectile_magic_missile_right": "projectile_magic_missile_right_2x5_f64.png",
+  "projectile_blood_drop_right": "projectile_blood_drop_right_2x5_f64.png",
+  "projectile_soul_orb_right": "projectile_soul_orb_right_2x5_f64.png",
+  "projectile_flaming_arrow_right": "projectile_flaming_arrow_right_2x5_f64.png",
+  "projectile_frost_wave_right": "projectile_frost_wave_right_2x5_f64.png",
+  "projectile_acid_glob_right": "projectile_acid_glob_right_2x5_f64.png",
+  "projectile_crystal_shard_right": "projectile_crystal_shard_right_2x5_f64.png"
+}

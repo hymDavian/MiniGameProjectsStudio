@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1536,
+      "height": 1536,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 2359296
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "原图底图",
+      "description": "提取完整浅白纹理背景底图，保留原始画面底色与纹理，不包含任何骑士角色部件",
+      "bounding_box": {
+        "absolute": [
+          265,
+          215,
+          1197,
+          1297
+        ],
+        "normalized": [
+          173,
+          140,
+          779,
+          844
+        ]
+      },
+      "width": 932,
+      "height": 1082,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1008424
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "背部躯干可见护甲",
+      "description": "只提取背部躯干的可见护甲，保留金属质感与中心金色菱形装饰，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          551,
+          680,
+          788,
+          911
+        ],
+        "normalized": [
+          359,
+          443,
+          513,
+          593
+        ]
+      },
+      "width": 762,
+      "height": 742,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 565404
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "腰胯护甲",
+      "description": "只提取腰胯部位的可见护甲，保留金属纹理与固定铆钉细节，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          813,
+          926,
+          907,
+          1121
+        ],
+        "normalized": [
+          529,
+          603,
+          590,
+          730
+        ]
+      },
+      "width": 342,
+      "height": 706,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 241452
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "头与头盔后部整体",
+      "description": "只提取头与头盔后部整体，保留完整轮廓、原始金属光泽与尖刺金色装饰，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          546,
+          45,
+          938,
+          637
+        ],
+        "normalized": [
+          355,
+          29,
+          611,
+          415
+        ]
+      },
+      "width": 594,
+      "height": 899,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 534006
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "人物右上臂（画面右）",
+      "description": "只提取画面右侧的人物右上臂肩甲与臂甲部分，保留金属光泽与铆钉细节，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          770,
+          582,
+          1021,
+          841
+        ],
+        "normalized": [
+          501,
+          379,
+          665,
+          548
+        ]
+      },
+      "width": 795,
+      "height": 823,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 654285
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "人物左上臂（画面左）",
+      "description": "只提取画面左侧的人物左上臂肩甲与臂甲部分，保留金属光泽与铆钉细节，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          417,
+          491,
+          573,
+          722
+        ],
+        "normalized": [
+          271,
+          320,
+          373,
+          470
+        ]
+      },
+      "width": 576,
+      "height": 851,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 490176
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "右腿可见甲片",
+      "description": "只提取右腿的可见甲片部分，保留金属纹理细节，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          813,
+          896,
+          917,
+          1125
+        ],
+        "normalized": [
+          529,
+          583,
+          597,
+          732
+        ]
+      },
+      "width": 396,
+      "height": 871,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 344916
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/08.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/08.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 8,
+      "name": "左腿可见甲片",
+      "description": "只提取左腿的可见甲片部分，保留金属纹理细节，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          518,
+          1123,
+          651,
+          1285
+        ],
+        "normalized": [
+          337,
+          731,
+          424,
+          837
+        ]
+      },
+      "width": 532,
+      "height": 650,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 345800
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/09.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/09.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 9,
+      "name": "右小腿与靴",
+      "description": "只提取右小腿护甲与金属靴整体，保留金色固定扣细节，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          725,
+          1207,
+          957,
+          1489
+        ],
+        "normalized": [
+          472,
+          786,
+          623,
+          969
+        ]
+      },
+      "width": 683,
+      "height": 829,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 566207
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/10.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/10.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 10,
+      "name": "左小腿与靴",
+      "description": "只提取左小腿护甲与金属靴整体，保留金色固定扣细节，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          515,
+          1142,
+          651,
+          1364
+        ],
+        "normalized": [
+          335,
+          743,
+          424,
+          888
+        ]
+      },
+      "width": 502,
+      "height": 821,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 412142
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/11.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/11.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 11,
+      "name": "右前臂含持剑手（画面右）",
+      "description": "只提取画面右侧的右前臂护甲与持剑手套部分，保留金属质感与手套深色纹理，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          836,
+          856,
+          1065,
+          1138
+        ],
+        "normalized": [
+          544,
+          557,
+          693,
+          741
+        ]
+      },
+      "width": 647,
+      "height": 798,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 516306
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/12.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/12.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 12,
+      "name": "左前臂含持盾手（画面左）",
+      "description": "只提取画面左侧的左前臂护甲与持盾手套部分，保留金属质感与手套深色纹理，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          394,
+          732,
+          518,
+          879
+        ],
+        "normalized": [
+          257,
+          477,
+          337,
+          572
+        ]
+      },
+      "width": 495,
+      "height": 586,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 290070
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/13.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/13.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 13,
+      "name": "短蓝披风整体",
+      "description": "只提取短蓝披风整体，保留布料褶皱与蓝色渐变纹理，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          441,
+          566,
+          895,
+          1289
+        ],
+        "normalized": [
+          287,
+          368,
+          583,
+          839
+        ]
+      },
+      "width": 574,
+      "height": 915,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 525210
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/14.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/14.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 14,
+      "name": "盾背及握带主体",
+      "description": "只提取盾背及握带主体，保留深蓝色盾面与金色固定件细节，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          213,
+          556,
+          482,
+          1091
+        ],
+        "normalized": [
+          139,
+          362,
+          314,
+          710
+        ]
+      },
+      "width": 457,
+      "height": 910,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 415870
+    },
+    {
+      "path": "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/15.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/15.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 15,
+      "name": "直刃剑",
+      "description": "只提取直刃剑整体，保留金属剑身光泽与金色剑柄细节，不包含其他角色部件",
+      "bounding_box": {
+        "absolute": [
+          886,
+          1004,
+          1458,
+          1338
+        ],
+        "normalized": [
+          577,
+          654,
+          949,
+          871
+        ]
+      },
+      "width": 882,
+      "height": 516,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 455112
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1536,
+    "height": 1536
+  }
+}

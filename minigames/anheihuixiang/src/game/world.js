@@ -46,6 +46,7 @@ import {
     nearestCampStation, campStationAtPoint, campStationById, campSnapshot,
 } from './camp.js';
 import { materialKey, stackItemFromMaterialKey } from './itemFactory.js';
+import { dropItemCount, guaranteedDropRarity } from './dropPolicy.js';
 import {
     WORLDSTONE_KEY, applyWorldstoneEnhance, applyWorldstoneUnbind, challengeDeepest,
     emptyWorldstone, hasWorldstoneInvestment, matchWorldstoneRecipe, rememberWorldstoneDepth,
@@ -8600,10 +8601,12 @@ export class WorldSystem {
         const p = run.player;
         const stats = run.stats;
         if (p.hp > 0 && p.hp < stats.maxLife && !p.deathSave?.active) p.hp = Math.min(stats.maxLife, p.hp + stats.lifeRegen * dtSec);
-        // 体力按最大生命值折算：跑动消耗，停下后按生命比例回复；0 后不再进入跑动。
+        // 体力按最大生命值折算：跑动消耗 = 最大生命 × 1% + 每秒固定 5 点，停下后按生命比例回复；0 后不再进入跑动。
         const staminaMax = sprintStaminaMax(stats);
         if (p.sprinting && (p.stamina || 0) > 0) {
-            p.stamina = Math.max(0, p.stamina - stats.maxLife * TUNING.player.sprintDrainLifeRatioPerSec * dtSec);
+            const drain = stats.maxLife * TUNING.player.sprintDrainLifeRatioPerSec
+                + TUNING.player.sprintDrainFlatPerSec;
+            p.stamina = Math.max(0, p.stamina - drain * dtSec);
             if (p.stamina <= 0) {
                 p.stamina = 0;
                 p.sprinting = false;
@@ -8766,11 +8769,7 @@ export class WorldSystem {
         this.addFloating(m.x, m.y - 10, `+${gold} 金币`, '#f2d45c', 0.8, false, { category: 'gold' });
         this.queueSave();
 
-        let itemCount = 0;
-        if (m.isBoss) itemCount = cfg.bossDropCount;
-        else if (m.isElite) itemCount = cfg.eliteDropCount;
-        else if (m.isChampion) itemCount = rng.chance(cfg.championDropChance) ? 1 : 0;
-        else itemCount = rng.chance(cfg.normalDropChance) ? 1 : 0;
+        let itemCount = dropItemCount(m, cfg, (p) => rng.chance(p));
         // 丰饶只影响装备/材料数量，不碰任务物品保底。
         const qtyBonus = blessingQuery(run.blessings, 'loot.quantity', { depth });
         if (qtyBonus > 0 && itemCount > 0) {
@@ -8781,12 +8780,11 @@ export class WorldSystem {
 
         for (let i = 0; i < itemCount; i++) {
             const importTier = m.isBoss && i === 0 ? 'boss' : tier;
-            let item;
-            if (m.isBoss && i === 0 && cfg.bossFirstRare) {
-                item = rollDropItem(rng, { ilvl, rarity: 'rare', mf, tier: 'boss' });
-            } else {
-                item = rollDropItem(rng, { ilvl, mf, tier: importTier });
-            }
+            // 精英/Boss 常规掉落走稀有保底，不再抽品阶权重轮盘；首杀专属奖励在下方独立结算。
+            const forcedRarity = guaranteedDropRarity(m, i, cfg);
+            const item = forcedRarity
+                ? rollDropItem(rng, { ilvl, rarity: forcedRarity, mf, tier: importTier })
+                : rollDropItem(rng, { ilvl, mf, tier: importTier });
             this.dropGroundItem(run, item, m.x, m.y);
         }
 

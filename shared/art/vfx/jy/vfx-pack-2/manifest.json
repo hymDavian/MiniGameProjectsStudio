@@ -1,0 +1,17 @@
+{
+  "melee_horizontal_slash": "melee_horizontal_slash_2x5_f64.png",
+  "melee_vertical_slash": "melee_vertical_slash_2x5_f64.png",
+  "melee_overhead_smash": "melee_overhead_smash_2x5_f64.png",
+  "melee_ground_slam": "melee_ground_slam_2x5_f64.png",
+  "melee_thrust_stab": "melee_thrust_stab_2x5_f64.png",
+  "melee_precision_strike": "melee_precision_strike_2x5_f64.png",
+  "melee_blunt_impact": "melee_blunt_impact_2x5_f64.png",
+  "melee_rake_slash": "melee_rake_slash_2x5_f64.png",
+  "melee_roundhouse_swing": "melee_roundhouse_swing_2x5_f64.png",
+  "melee_charge_collision": "melee_charge_collision_2x5_f64.png",
+  "melee_whirlwind_cleave": "melee_whirlwind_cleave_2x5_f64.png",
+  "melee_uppercut_launch": "melee_uppercut_launch_2x5_f64.png",
+  "melee_deflect_parry": "melee_deflect_parry_2x5_f64.png",
+  "melee_stomp_shockwave": "melee_stomp_shockwave_2x5_f64.png",
+  "melee_flurry_strikes": "melee_flurry_strikes_2x5_f64.png"
+}

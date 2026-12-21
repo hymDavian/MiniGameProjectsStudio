@@ -117,6 +117,24 @@ Thumbs.db
 **/Thumbs.db
 desktop.ini
 **/desktop.ini
+photorec.*
+**/*.debug-profile/
+
+# ---------- 渠道提测素材中间产物 / 草稿（可再生成，不入库） ----------
+**/material/**/_draft/
+**/material/**/*.webm
+**/material/**/*.mp4
+**/material/**/*.mp3
+**/material/taptap/
+**/升级材料/**/*.mp4
+DO_NOT_READ.txt
+**/DO_NOT_READ.txt
+**/.playwright-cli/
+**/.debug-profile/
+**/.cli/
+**/.installer/
+**/.maker-preview/
+**/*.debug-profile/
 
 # ---------- 软著个人隐私材料（身份证 / 签名 / 手抄承诺 / 申请表签章页），仅本地留存 ----------
 # 公共签章素材目录
@@ -124,7 +142,11 @@ desktop.ini
 **/copyright/signature-assets/
 **/copyright/_ink_layer.png
 **/copyright/_out_p*.png
+**/copyright/.tmp/
 **/copyright/身份证*.pdf
 **/copyright/申请表*.pdf
 **/copyright/签章页*.pdf
 **/copyright/*申请表及身份证*.pdf
+**/copyright/*身份证复印件*.pdf
+**/copyright/*源程序.pdf
+**/copyright/*用户手册.pdf

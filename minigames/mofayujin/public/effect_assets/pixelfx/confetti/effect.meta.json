@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.confetti",
+  "title": "pixelfx · Confetti",
+  "purpose_zh": "结算胜利彩带",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "ui/confetti"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 42,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

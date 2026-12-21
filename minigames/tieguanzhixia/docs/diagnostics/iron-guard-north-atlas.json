@@ -1,0 +1,615 @@
+{
+  "status": "north_grouped_trial",
+  "rig_status": "experimental",
+  "direction": "north",
+  "formal_character_ready": false,
+  "part_count": 14,
+  "tile_count": 14,
+  "excluded_layers": [
+    0,
+    1
+  ],
+  "excluded_sources_deleted": false,
+  "original_sword_comparison": false,
+  "original_region_present": false,
+  "atlas_size": [
+    512,
+    512
+  ],
+  "atlas_bytes": 232545,
+  "decoded_bytes": 1048576,
+  "atlas_sha256": "b2173029b82d6282399de76a64bb57da5ad4bbf47cd47fe1be8f7654a3dabb57",
+  "metadata_sha256": "f1240ac9dd009b082c4157d0cc659f4baae554c80b2bcf1b90eff42c4df2b773",
+  "transparent_margin_pixels": 8,
+  "validated_pixels": 14,
+  "validated_part_borders": 14,
+  "validated_in_bounds": 14,
+  "overlaps": 0,
+  "source_manifest_sha256": "861c2914bccdffd5dc12e160f7d1ece41248a40f929c66262c4c3f0197e079b6",
+  "source_manifest_unchanged": true,
+  "source_files_unchanged": true,
+  "source_hashes": {
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/02.webp": "68adb4753dc3801fa3bccd2511a8782c78abb4d6d039c9c3f57aa0431ca9ff34",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/03.webp": "ed10e855883e474cdbe3dcbdd0186fba0921e15c73fc85b1ef9ab1aeac39532e",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/04.webp": "e24f7c79567ccb477747d79be6ad828bfa1ff324a06ec5bc0ab45f876b7ebc42",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/05.webp": "1a837e9ca822e4716a4a5c57abd6a950e24dfaca042ca4723ad8dd2f67a107d5",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/06.webp": "52a2e652c628bb5b249579fc374fd9e494e12b248e595a658432539ef1453b8d",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/07.webp": "a3131ee1f58ea7bc86b7741a729f2caa1ec02c9f415fa28ed28dfbed04b38154",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/08.webp": "860e8cf01e45c23fef8a74cb3ec369ad0d7b9c88d4913db15ccb51453a959034",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/09.webp": "2e86518648d10ef8e71cdde765b320d148db312ec635825cb9fba90dfae25f8e",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/10.webp": "ff8c40aba6c61cc0e1596c1836d6b22d24fc1da60a0a59f59b0fdb09b73d7974",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/11.webp": "b71b701114c2b4decae3dbcfe16fef6c7b6fa9e2c7b82f626bac00527f5372a5",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/12.webp": "d0542b87b8eb2a7490a5d96f4b3956a5b9f203eaf4ad9793575c8973364a4280",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/13.webp": "64afb25ab359c6321e25573494dd91b51d38f3cf9e64a08a7029ae7f2c030311",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/14.webp": "75511027ae0291c3306c6f04d7bfe112e7d665cd78b3dcbfd2464d51f5dc7f82",
+    "public/generated/a4d8914a-0358-41c8-ad06-1e6f13fe917c/15.webp": "1a22371d8619138879793713838241b5c76effbd1d39d6069a3e37a59081651a"
+  },
+  "source_rig": {
+    "path": "src/characters/ironGuardNorthRig.js",
+    "sha256": "8e38a0f46e37d45d522e817246094acd05d67ba155c739577acc6ab3e9e1856c",
+    "unchanged": true
+  },
+  "binding_counts": {
+    "bones": 17,
+    "sprites": 14,
+    "groups": 1
+  },
+  "groups": [
+    {
+      "id": "overlap-03-07",
+      "layers": [
+        3,
+        7
+      ],
+      "bone": "rightArmorGroup",
+      "reason": "疑似同源可见护甲保守同骨试装，不当独立腰胯或完整大腿"
+    }
+  ],
+  "resize": {
+    "pillow_version": "13.0.0",
+    "filter": "LANCZOS",
+    "canvas_from": 1536,
+    "canvas_to": 512,
+    "content_size_rule": "ceil((x1-x0)/3), ceil((y1-y0)/3)",
+    "whole_source_pixels_scaled_only": true,
+    "rotation": false,
+    "mirror": false,
+    "hidden_faces_added": false,
+    "source_pixels_removed": 0,
+    "preview_pixels_removed": 0
+  },
+  "packing": {
+    "algorithm": "height-descending shelf; width-descending then id ties",
+    "rotation_allowed": false,
+    "attempts": [
+      {
+        "width": 512,
+        "height": 512,
+        "fits": true
+      }
+    ]
+  },
+  "preparation": [
+    {
+      "id": 2,
+      "endpoint_array": [
+        551,
+        680,
+        788,
+        911
+      ],
+      "bind_frame_aspect_error": 0.0009544261512766106,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        79,
+        77
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 3,
+      "endpoint_array": [
+        813,
+        926,
+        907,
+        1121
+      ],
+      "bind_frame_aspect_error": 0.004888289098815446,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        32,
+        65
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 4,
+      "endpoint_array": [
+        546,
+        45,
+        938,
+        637
+      ],
+      "bind_frame_aspect_error": 0.0021612521612521807,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        131,
+        198
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 5,
+      "endpoint_array": [
+        770,
+        582,
+        1021,
+        841
+      ],
+      "bind_frame_aspect_error": 0.00324421456496915,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        84,
+        87
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 6,
+      "endpoint_array": [
+        417,
+        491,
+        573,
+        722
+      ],
+      "bind_frame_aspect_error": 0.002254689754689787,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        52,
+        77
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 7,
+      "endpoint_array": [
+        813,
+        896,
+        917,
+        1125
+      ],
+      "bind_frame_aspect_error": 0.0011027303603722283,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        35,
+        77
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 8,
+      "endpoint_array": [
+        518,
+        1123,
+        651,
+        1285
+      ],
+      "bind_frame_aspect_error": 0.0030864197530864335,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        45,
+        54
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 9,
+      "endpoint_array": [
+        725,
+        1207,
+        957,
+        1489
+      ],
+      "bind_frame_aspect_error": 0.0014433610583263201,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        78,
+        94
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 10,
+      "endpoint_array": [
+        515,
+        1142,
+        651,
+        1364
+      ],
+      "bind_frame_aspect_error": 0.0019023007070815279,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        46,
+        74
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 11,
+      "endpoint_array": [
+        836,
+        856,
+        1065,
+        1138
+      ],
+      "bind_frame_aspect_error": 0.0015784800552467448,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        77,
+        94
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 12,
+      "endpoint_array": [
+        394,
+        732,
+        518,
+        879
+      ],
+      "bind_frame_aspect_error": 0.0013880299594585255,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        42,
+        49
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 13,
+      "endpoint_array": [
+        441,
+        566,
+        895,
+        1289
+      ],
+      "bind_frame_aspect_error": 0.0009831277921552584,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        152,
+        241
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 14,
+      "endpoint_array": [
+        213,
+        556,
+        482,
+        1091
+      ],
+      "bind_frame_aspect_error": 0.0012065686414854948,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        90,
+        179
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    },
+    {
+      "id": 15,
+      "endpoint_array": [
+        886,
+        1004,
+        1458,
+        1338
+      ],
+      "bind_frame_aspect_error": 0.001914538270398003,
+      "aspect_error_within_0_015": true,
+      "content_size": [
+        191,
+        112
+      ],
+      "pixel_equal_to_source_lanczos": true,
+      "padding_8px_alpha_strictly_zero": true
+    }
+  ],
+  "prepared_atlas_validation": {
+    "validated_pixels": 14,
+    "validated_part_borders": 14,
+    "validated_in_bounds": 14,
+    "overlaps": 0,
+    "region_pairs_checked": 91,
+    "unused_alpha_strictly_zero": true,
+    "parts": [
+      {
+        "id": 2,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "6ba85b23ac76996f98738d913eeeb17f087db94a2088574b9694ecaf96bcde6c",
+        "actual_rgba_sha256": "6ba85b23ac76996f98738d913eeeb17f087db94a2088574b9694ecaf96bcde6c",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 3,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "8dd83cc6d44aa4aa873664ade126d260308d2cf257e52efd9c21a040e4a4a985",
+        "actual_rgba_sha256": "8dd83cc6d44aa4aa873664ade126d260308d2cf257e52efd9c21a040e4a4a985",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 4,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "6cd8178dad5e6a4608391378cf6584e06da02ccf5997a141acaf5ca62948c9e9",
+        "actual_rgba_sha256": "6cd8178dad5e6a4608391378cf6584e06da02ccf5997a141acaf5ca62948c9e9",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 5,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "0fd13d461368dfdd180cd551e98b945ca96260941b836f87b88c1a4d46adc7bd",
+        "actual_rgba_sha256": "0fd13d461368dfdd180cd551e98b945ca96260941b836f87b88c1a4d46adc7bd",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 6,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "d6cfc7c8687ea9cf07422871e0868635660159706295c36a32dee46ef0977529",
+        "actual_rgba_sha256": "d6cfc7c8687ea9cf07422871e0868635660159706295c36a32dee46ef0977529",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 7,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "b0bc65659cd66e60609658061dd7e29d49b091af909c1172e7d9771c3d8f5520",
+        "actual_rgba_sha256": "b0bc65659cd66e60609658061dd7e29d49b091af909c1172e7d9771c3d8f5520",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 8,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "eede0bde12fba2879f4571e32d2ae5c1a17a31d424425cd2cd88d7c7fda5fb57",
+        "actual_rgba_sha256": "eede0bde12fba2879f4571e32d2ae5c1a17a31d424425cd2cd88d7c7fda5fb57",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 9,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "c7f9e7236cda8c17ff2ec11331a48569c68f9486603f4616dd5a8b3d2388ffb1",
+        "actual_rgba_sha256": "c7f9e7236cda8c17ff2ec11331a48569c68f9486603f4616dd5a8b3d2388ffb1",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 10,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "b85482c4697ef9b68b0ff3eaf93f05dd3a6b5d99e56733c0db1ae89103a0b969",
+        "actual_rgba_sha256": "b85482c4697ef9b68b0ff3eaf93f05dd3a6b5d99e56733c0db1ae89103a0b969",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 11,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "8c784c48344ca018ecdd145c7e9c55bcd2563a581967539664ab58e796d836ed",
+        "actual_rgba_sha256": "8c784c48344ca018ecdd145c7e9c55bcd2563a581967539664ab58e796d836ed",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 12,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "0977174fac538961a10312a8e971ed6e88abdcc4cffb4df8a83c1b37c49b76c6",
+        "actual_rgba_sha256": "0977174fac538961a10312a8e971ed6e88abdcc4cffb4df8a83c1b37c49b76c6",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 13,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "69f28b49657d6519b4d6d811fda8e3185081ba2d2088fd67d341088d8a88ba81",
+        "actual_rgba_sha256": "69f28b49657d6519b4d6d811fda8e3185081ba2d2088fd67d341088d8a88ba81",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 14,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "23bf7beb3472c308c352ac5866c46bd04beaaa9bc6bf06343848796cc54d3404",
+        "actual_rgba_sha256": "23bf7beb3472c308c352ac5866c46bd04beaaa9bc6bf06343848796cc54d3404",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 15,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "98ebb16741144fe5f5ceaa8d2bbb097eb0e56999eed51649e9e178073d971a8c",
+        "actual_rgba_sha256": "98ebb16741144fe5f5ceaa8d2bbb097eb0e56999eed51649e9e178073d971a8c",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      }
+    ]
+  },
+  "saved_png_validation": {
+    "validated_pixels": 14,
+    "validated_part_borders": 14,
+    "validated_in_bounds": 14,
+    "overlaps": 0,
+    "region_pairs_checked": 91,
+    "unused_alpha_strictly_zero": true,
+    "parts": [
+      {
+        "id": 2,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "6ba85b23ac76996f98738d913eeeb17f087db94a2088574b9694ecaf96bcde6c",
+        "actual_rgba_sha256": "6ba85b23ac76996f98738d913eeeb17f087db94a2088574b9694ecaf96bcde6c",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 3,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "8dd83cc6d44aa4aa873664ade126d260308d2cf257e52efd9c21a040e4a4a985",
+        "actual_rgba_sha256": "8dd83cc6d44aa4aa873664ade126d260308d2cf257e52efd9c21a040e4a4a985",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 4,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "6cd8178dad5e6a4608391378cf6584e06da02ccf5997a141acaf5ca62948c9e9",
+        "actual_rgba_sha256": "6cd8178dad5e6a4608391378cf6584e06da02ccf5997a141acaf5ca62948c9e9",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 5,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "0fd13d461368dfdd180cd551e98b945ca96260941b836f87b88c1a4d46adc7bd",
+        "actual_rgba_sha256": "0fd13d461368dfdd180cd551e98b945ca96260941b836f87b88c1a4d46adc7bd",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 6,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "d6cfc7c8687ea9cf07422871e0868635660159706295c36a32dee46ef0977529",
+        "actual_rgba_sha256": "d6cfc7c8687ea9cf07422871e0868635660159706295c36a32dee46ef0977529",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 7,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "b0bc65659cd66e60609658061dd7e29d49b091af909c1172e7d9771c3d8f5520",
+        "actual_rgba_sha256": "b0bc65659cd66e60609658061dd7e29d49b091af909c1172e7d9771c3d8f5520",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 8,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "eede0bde12fba2879f4571e32d2ae5c1a17a31d424425cd2cd88d7c7fda5fb57",
+        "actual_rgba_sha256": "eede0bde12fba2879f4571e32d2ae5c1a17a31d424425cd2cd88d7c7fda5fb57",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 9,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "c7f9e7236cda8c17ff2ec11331a48569c68f9486603f4616dd5a8b3d2388ffb1",
+        "actual_rgba_sha256": "c7f9e7236cda8c17ff2ec11331a48569c68f9486603f4616dd5a8b3d2388ffb1",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 10,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "b85482c4697ef9b68b0ff3eaf93f05dd3a6b5d99e56733c0db1ae89103a0b969",
+        "actual_rgba_sha256": "b85482c4697ef9b68b0ff3eaf93f05dd3a6b5d99e56733c0db1ae89103a0b969",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 11,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "8c784c48344ca018ecdd145c7e9c55bcd2563a581967539664ab58e796d836ed",
+        "actual_rgba_sha256": "8c784c48344ca018ecdd145c7e9c55bcd2563a581967539664ab58e796d836ed",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 12,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "0977174fac538961a10312a8e971ed6e88abdcc4cffb4df8a83c1b37c49b76c6",
+        "actual_rgba_sha256": "0977174fac538961a10312a8e971ed6e88abdcc4cffb4df8a83c1b37c49b76c6",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 13,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "69f28b49657d6519b4d6d811fda8e3185081ba2d2088fd67d341088d8a88ba81",
+        "actual_rgba_sha256": "69f28b49657d6519b4d6d811fda8e3185081ba2d2088fd67d341088d8a88ba81",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 14,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "23bf7beb3472c308c352ac5866c46bd04beaaa9bc6bf06343848796cc54d3404",
+        "actual_rgba_sha256": "23bf7beb3472c308c352ac5866c46bd04beaaa9bc6bf06343848796cc54d3404",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      },
+      {
+        "id": 15,
+        "pixel_equal_to_source_lanczos": true,
+        "expected_rgba_sha256": "98ebb16741144fe5f5ceaa8d2bbb097eb0e56999eed51649e9e178073d971a8c",
+        "actual_rgba_sha256": "98ebb16741144fe5f5ceaa8d2bbb097eb0e56999eed51649e9e178073d971a8c",
+        "padding_8px_alpha_strictly_zero": true,
+        "in_bounds": true,
+        "region_non_overlapping": true
+      }
+    ]
+  },
+  "outputs": [
+    "public/characters/iron-guard/north/parts-atlas.png",
+    "public/characters/iron-guard/north/parts-atlas.json",
+    "docs/diagnostics/iron-guard-north-atlas.json"
+  ],
+  "limitations": [
+    "仅北向候选资源整理与同骨保守试装，不改南向、动作、JS或UI，不接实战。",
+    "03和07保留原名并共同绑定rightArmorGroup，不独立挂腰胯或大腿。",
+    "同骨分组未解决03/07真实语义、同源重叠或隐藏面问题；所有部件仍是候选。",
+    "不裁源像素、不清理北向剑、不补造隐藏面，不代表正式四朝向角色或实战验收。"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "status": "completed_targets_not_met",
+  "phase": "P0-07 深度局数值基线（中间曲线，非最终平衡验收）",
+  "sourceSha": "eae8b00f63c6ae30d6861bdd21759726856f07ab",
+  "sourceNote": "子游戏目录尚未提交，sha 为工作区 HEAD；改动以工作区文件为准。",
+  "policy": "capacity-stability-v2",
+  "simulationKind": "真实领域固定步进，开发用合法布局夹具；策略为开局四箭塔、局内把可负担补给优先升级现有塔、容量/稳定度/耐久决策，不含完整探索策略或人类思考时间。",
+  "seedPrefix": "regression-v1-",
+  "catalogBalance": {
+    "baseBudget": 90, "tutorialBudget": 72, "growth": 1.55, "waveInterval": 1100,
+    "wavesPerBatch": 3, "spawnInterval": 26, "harvestSeconds": 22, "coreHp": 600
+  },
+  "totals": {
+    "count": 2000,
+    "decisions": 3851,
+    "continues": 3202,
+    "continueRatePercentRounded": 83.1472,
+    "averageWorldSecondsRounded": 167.3014,
+    "failures": 684,
+    "simulationTimeouts": 0,
+    "longestWorldSeconds": 428.9,
+    "shortestWorldSeconds": 47.8,
+    "maxTicks": 25735
+  },
+  "reasons": { "extract": 1316, "failure": 684 },
+  "depthBreakdown": { "1": 667, "2": 97, "3": 734, "4": 371, "5": 131 },
+  "previousBaseline": {
+    "source": "balance-regression-2000.json（P0 改造前旧规则）",
+    "continueRatePercentRounded": 93.1651,
+    "averageWorldSecondsRounded": 115.7232,
+    "failures": 1138,
+    "policy": "capacity-stability-v1"
+  },
+  "targets": {
+    "continueRatePercent": [35, 65],
+    "averageSeconds": [480, 600],
+    "batchesPerRun": [3, 5],
+    "continueRateMet": false,
+    "averageWorldSecondsMet": false,
+    "unsolvableSearchVerified": false
+  },
+  "movementFromPrevious": {
+    "continueRatePercentDelta": -10.0179,
+    "averageSecondsDelta": +51.5782,
+    "failuresDelta": -454,
+    "note": "失败趟数与早退比例下降，局内时长拉长；曲线方向朝深度局移动，但仍未进入目标区间。"
+  },
+  "scopeNotes": [
+    "本趟为 R1/R2/R3（分区、驻守、升级/专精循环、双路调度）落地前的原型中间基线；480–600 秒与 35%–65% 继续率是改造完成后的目标，不是本轮已达标值。",
+    "策略只做基础升级投入，不重构防线、不换塔种、不主动驻守；其防守强度低于真实玩家，失败数不能直接读作无解局面，尚未做备选合法布局求解。",
+    "采集时长现在由 balance.harvestSeconds 驱动（旧版为代码内写死 18 秒）；批内波次、生成间隔、开局预算与教程预算为本轮可调起点。",
+    "未通过改变目标比例掷骰、清空失败样本、改写结算或补造数据达到目标；未命中的目标在 targets 中保持 false。",
+    "2000 趟为开发策略模拟秒数，与真人会话时长、真机性能分别统计；正式平衡调优与真机验证列入 R4。"
+  ]
+}

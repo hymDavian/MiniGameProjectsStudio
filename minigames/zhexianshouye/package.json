@@ -1,0 +1,16 @@
+{
+  "name": "zhexianshouye",
+  "version": "0.1.0",
+  "description": "城头守夜 - 竖屏守城小游戏",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node src/self-test/simCheck.mjs && node src/self-test/balanceCheck.mjs",
+    "balance": "node src/self-test/balanceCheck.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.0.10"
+  }
+}

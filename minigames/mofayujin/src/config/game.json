@@ -1,0 +1,34 @@
+{
+  "gameplay": {
+    "categoryName": "核心逻辑",
+    "categoryPriority": 10,
+    "gameName": {
+      "title": "游戏名称",
+      "type": "string",
+      "value": "末法余烬"
+    }
+  },
+  "ui": {
+    "categoryName": "界面表现",
+    "categoryPriority": 20,
+    "backgroundGradient": {
+      "title": "背景渐变",
+      "type": "gradient",
+      "value": {
+        "type": "linear",
+        "angle": 155,
+        "from": "#6cd5ea",
+        "to": "#a359e3"
+      }
+    }
+  },
+  "iap": {
+    "categoryName": "内购配置",
+    "categoryPriority": 90,
+    "hasServer": {
+      "title": "是否有服务端发货",
+      "type": "boolean",
+      "value": true
+    }
+  }
+}

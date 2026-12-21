@@ -1,0 +1,42 @@
+{
+  "status": "prepared_not_formal_character",
+  "part_count": 14,
+  "tile_count": 15,
+  "original_sword_comparison": true,
+  "atlas_size": [
+    512,
+    1024
+  ],
+  "atlas_bytes": 286969,
+  "decoded_bytes": 2097152,
+  "transparent_margin_pixels": 8,
+  "validated_part_borders": 14,
+  "overlaps": 0,
+  "source_files_unchanged": true,
+  "source_hashes": {
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/01.webp": "c21241483a75026437039a02e5ea676eefed6dc1a256b745804605e2c89a259b",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/02.webp": "10ea873b7f7b11b670494658050230608226c7267d3c954b70c95b83e0967ce7",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/03.webp": "ebed4861911244492a3c8588aed40f0e97c71d044ea684be51ef1f39fbf6290f",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/04.webp": "8858d0dd7868a1632c2f783607d37563679183b0a92d68a7ca3bd5dbfff90bfb",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/05.webp": "0dd2b8a618a5bb56dbd697de75f4f3f254aba57f1abc619e2357b046897df5c8",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/06.webp": "ec807c081fb43639d7ce017eb05a40a2ed48b77768c91b0fbf3a24c0d85f0baf",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/07.webp": "de1a4976f74d2decd82e8af08c8aaec23917a53cfefe5e8d48e7fe497be88824",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/08.webp": "e6288618eacbeb1b6c9b339a2a6dc5e22eb2d984ad8c2d535382e3250bac8500",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/09.webp": "4b0a11e55ad99b133cfb231f7df0a128e267e05c35e45799a9a84f183ee35034",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/10.webp": "0a2b88eea57109d8bb47573cd369da9bce6e2c6f3fad4011bd5e11d6d4af7a1a",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/11.webp": "689d04a0c16762b31b7865ac9a85b30cc6eb55f3626b35f4f9fb014d507e9d81",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/12.webp": "1eda3f872bf69078e7558642cb1bfb988fcc918b6f5589d664ccad2306a99661",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/13.webp": "bf6d813f7a0f85f5ae372e31380ad54d7063c96df883f5a2e4a783059d506288",
+    "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/14.webp": "4f806f0eee9aadd3814a29eb8b0f7792a6d09b7a7e7b2ea797892052726c7651"
+  },
+  "atlas_sha256": "a9c62c5b6713859e13649f50bc806d6f7cbe29128af32916bfd258f9441db909",
+  "sword_cleaning": {
+    "source_pixels_removed": 10319,
+    "preview_pixels_removed": 244
+  },
+  "limitations": [
+    "仅南向小样",
+    "图04/05语义和隐藏面仍待核",
+    "不代表正式四朝向或实战验收"
+  ]
+}

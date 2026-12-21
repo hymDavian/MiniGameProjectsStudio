@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "label": "图片生成",
+  "artifacts": [
+    {
+      "path": "public/generated/c18a0bb5-86bb-4b19-87a0-09b190c13ae5/00.webp",
+      "artifact_ref": "artifact://project/b1d80a70-b830-4029-aa99-1425695637a5/public/generated/c18a0bb5-86bb-4b19-87a0-09b190c13ae5/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "width": 1024,
+      "height": 1024,
+      "size_validation": {
+        "requested_size": "1024x1024",
+        "actual_size": "1024x1024",
+        "dimensions_match": true,
+        "aspect_ratio_matches": true,
+        "aspect_ratio_tolerance": 0.01
+      },
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    }
+  ],
+  "kind": "image",
+  "canvas": null
+}

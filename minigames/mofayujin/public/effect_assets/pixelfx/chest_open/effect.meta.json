@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.chest_open",
+  "title": "pixelfx · Chest open",
+  "purpose_zh": "远古宝箱掀盖",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "pickups/chest-open"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 56,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

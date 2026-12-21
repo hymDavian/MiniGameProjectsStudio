@@ -1,0 +1,396 @@
+{
+  "schema": "ember-world-presentation/v1",
+  "originals_retained": true,
+  "atmospheres": [
+    {
+      "id": "atmosphere_ruins",
+      "source": "public/images/env/env_ruins.webp",
+      "path": "public/images/battle-parts/atmosphere_ruins.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "atmosphere_forest",
+      "source": "public/images/env/env_forest.webp",
+      "path": "public/images/battle-parts/atmosphere_forest.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "atmosphere_library",
+      "source": "public/images/env/env_library.webp",
+      "path": "public/images/battle-parts/atmosphere_library.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "atmosphere_rift",
+      "source": "public/images/env/env_rift.webp",
+      "path": "public/images/battle-parts/atmosphere_rift.webp",
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "sprites": [
+    {
+      "id": "world_core_crystal_danger",
+      "sourceId": "core_crystal_danger",
+      "source": "public/images/core/core_crystal_danger.webp",
+      "path": "public/images/battle-parts/world_core_crystal_danger.webp",
+      "width": 409,
+      "height": 645,
+      "crop": [
+        158,
+        152,
+        567,
+        797
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_core_crystal_ok",
+      "sourceId": "core_crystal_ok",
+      "source": "public/images/core/core_crystal_ok.webp",
+      "path": "public/images/battle-parts/world_core_crystal_ok.webp",
+      "width": 409,
+      "height": 645,
+      "crop": [
+        158,
+        153,
+        567,
+        798
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_device_collector_crystal",
+      "sourceId": "device_collector_crystal",
+      "source": "public/images/device/device_collector_crystal.webp",
+      "path": "public/images/battle-parts/world_device_collector_crystal.webp",
+      "width": 141,
+      "height": 170,
+      "crop": [
+        152,
+        137,
+        293,
+        307
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_device_collector_herb",
+      "sourceId": "device_collector_herb",
+      "source": "public/images/device/device_collector_herb.webp",
+      "path": "public/images/battle-parts/world_device_collector_herb.webp",
+      "width": 161,
+      "height": 199,
+      "crop": [
+        140,
+        121,
+        301,
+        320
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_device_collector_wood",
+      "sourceId": "device_collector_wood",
+      "source": "public/images/device/device_collector_wood.webp",
+      "path": "public/images/battle-parts/world_device_collector_wood.webp",
+      "width": 143,
+      "height": 168,
+      "crop": [
+        149,
+        138,
+        292,
+        306
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_slot_glow",
+      "sourceId": "tower_slot_glow",
+      "source": "public/images/tower/tower_slot_glow.webp",
+      "path": "public/images/battle-parts/world_tower_slot_glow.webp",
+      "width": 73,
+      "height": 48,
+      "crop": [
+        61,
+        76,
+        134,
+        124
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_hero_mage_battle",
+      "sourceId": "hero_mage_battle",
+      "source": "public/images/hero/hero_mage_battle.webp",
+      "path": "public/images/battle-parts/world_hero_mage_battle.webp",
+      "width": 124,
+      "height": 170,
+      "crop": [
+        94,
+        74,
+        218,
+        244
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_hero_second_battle",
+      "sourceId": "hero_second_battle",
+      "source": "public/images/hero/hero_second_battle.webp",
+      "path": "public/images/battle-parts/world_hero_second_battle.webp",
+      "width": 254,
+      "height": 286,
+      "crop": [
+        35,
+        18,
+        289,
+        304
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_hero_third_battle",
+      "sourceId": "hero_third_battle",
+      "source": "public/images/hero/hero_third_battle.webp",
+      "path": "public/images/battle-parts/world_hero_third_battle.webp",
+      "width": 167,
+      "height": 287,
+      "crop": [
+        76,
+        21,
+        243,
+        308
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_amp_lv1",
+      "sourceId": "tower_amp_lv1",
+      "source": "public/images/tower/tower_amp_lv1.webp",
+      "path": "public/images/battle-parts/world_tower_amp_lv1.webp",
+      "width": 159,
+      "height": 230,
+      "crop": [
+        108,
+        82,
+        267,
+        312
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_amp_lv2",
+      "sourceId": "tower_amp_lv2",
+      "source": "public/images/tower/tower_amp_lv2.webp",
+      "path": "public/images/battle-parts/world_tower_amp_lv2.webp",
+      "width": 246,
+      "height": 290,
+      "crop": [
+        69,
+        47,
+        315,
+        337
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_amp_lv3",
+      "sourceId": "tower_amp_lv3",
+      "source": "public/images/tower/tower_amp_lv3.webp",
+      "path": "public/images/battle-parts/world_tower_amp_lv3.webp",
+      "width": 251,
+      "height": 270,
+      "crop": [
+        70,
+        56,
+        321,
+        326
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_arrow_lv1",
+      "sourceId": "tower_arrow_lv1",
+      "source": "public/images/tower/tower_arrow_lv1.webp",
+      "path": "public/images/battle-parts/world_tower_arrow_lv1.webp",
+      "width": 178,
+      "height": 234,
+      "crop": [
+        97,
+        73,
+        275,
+        307
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_arrow_lv2",
+      "sourceId": "tower_arrow_lv2",
+      "source": "public/images/tower/tower_arrow_lv2.webp",
+      "path": "public/images/battle-parts/world_tower_arrow_lv2.webp",
+      "width": 183,
+      "height": 290,
+      "crop": [
+        105,
+        57,
+        288,
+        347
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_arrow_lv3",
+      "sourceId": "tower_arrow_lv3",
+      "source": "public/images/tower/tower_arrow_lv3.webp",
+      "path": "public/images/battle-parts/world_tower_arrow_lv3.webp",
+      "width": 246,
+      "height": 302,
+      "crop": [
+        68,
+        40,
+        314,
+        342
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_cannon_lv1",
+      "sourceId": "tower_cannon_lv1",
+      "source": "public/images/tower/tower_cannon_lv1.webp",
+      "path": "public/images/battle-parts/world_tower_cannon_lv1.webp",
+      "width": 169,
+      "height": 153,
+      "crop": [
+        104,
+        120,
+        273,
+        273
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_cannon_lv2",
+      "sourceId": "tower_cannon_lv2",
+      "source": "public/images/tower/tower_cannon_lv2.webp",
+      "path": "public/images/battle-parts/world_tower_cannon_lv2.webp",
+      "width": 202,
+      "height": 175,
+      "crop": [
+        91,
+        102,
+        293,
+        277
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_cannon_lv3",
+      "sourceId": "tower_cannon_lv3",
+      "source": "public/images/tower/tower_cannon_lv3.webp",
+      "path": "public/images/battle-parts/world_tower_cannon_lv3.webp",
+      "width": 173,
+      "height": 166,
+      "crop": [
+        105,
+        113,
+        278,
+        279
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_frost_lv1",
+      "sourceId": "tower_frost_lv1",
+      "source": "public/images/tower/tower_frost_lv1.webp",
+      "path": "public/images/battle-parts/world_tower_frost_lv1.webp",
+      "width": 167,
+      "height": 236,
+      "crop": [
+        108,
+        72,
+        275,
+        308
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_frost_lv2",
+      "sourceId": "tower_frost_lv2",
+      "source": "public/images/tower/tower_frost_lv2.webp",
+      "path": "public/images/battle-parts/world_tower_frost_lv2.webp",
+      "width": 173,
+      "height": 287,
+      "crop": [
+        106,
+        43,
+        279,
+        330
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_frost_lv3",
+      "sourceId": "tower_frost_lv3",
+      "source": "public/images/tower/tower_frost_lv3.webp",
+      "path": "public/images/battle-parts/world_tower_frost_lv3.webp",
+      "width": 210,
+      "height": 276,
+      "crop": [
+        88,
+        52,
+        298,
+        328
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_repair_lv1",
+      "sourceId": "tower_repair_lv1",
+      "source": "public/images/tower/tower_repair_lv1.webp",
+      "path": "public/images/battle-parts/world_tower_repair_lv1.webp",
+      "width": 119,
+      "height": 157,
+      "crop": [
+        134,
+        117,
+        253,
+        274
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_repair_lv2",
+      "sourceId": "tower_repair_lv2",
+      "source": "public/images/tower/tower_repair_lv2.webp",
+      "path": "public/images/battle-parts/world_tower_repair_lv2.webp",
+      "width": 166,
+      "height": 226,
+      "crop": [
+        110,
+        80,
+        276,
+        306
+      ],
+      "footAnchorY": 0.9
+    },
+    {
+      "id": "world_tower_repair_lv3",
+      "sourceId": "tower_repair_lv3",
+      "source": "public/images/tower/tower_repair_lv3.webp",
+      "path": "public/images/battle-parts/world_tower_repair_lv3.webp",
+      "width": 183,
+      "height": 195,
+      "crop": [
+        101,
+        90,
+        284,
+        285
+      ],
+      "footAnchorY": 0.9
+    }
+  ]
+}

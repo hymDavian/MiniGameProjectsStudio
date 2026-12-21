@@ -1,0 +1,3805 @@
+{
+  "schema": "asset-manifest/v1",
+  "source": "docs/art-asset-list.md v1.1",
+  "note": "怪物部件按 assembly 锚点在 288x288 装配空间内拼接；UI 面板与条板按九宫格拉伸",
+  "slots": [
+    {
+      "id": "affix_01",
+      "path": "public/images/affix/affix_01.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P0",
+      "note": "魔潮词缀：铁壁"
+    },
+    {
+      "id": "affix_02",
+      "path": "public/images/affix/affix_02.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P0",
+      "note": "魔潮词缀：疾风"
+    },
+    {
+      "id": "affix_03",
+      "path": "public/images/affix/affix_03.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：蚀骨（塔耐久持续腐蚀）"
+    },
+    {
+      "id": "affix_04",
+      "path": "public/images/affix/affix_04.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：逆潮（波次反向来袭）"
+    },
+    {
+      "id": "affix_05",
+      "path": "public/images/affix/affix_05.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：再生（怪物持续回血）"
+    },
+    {
+      "id": "affix_06",
+      "path": "public/images/affix/affix_06.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：增殖（击杀后分裂）"
+    },
+    {
+      "id": "affix_07",
+      "path": "public/images/affix/affix_07.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：幽雾（塔射程缩短）"
+    },
+    {
+      "id": "affix_08",
+      "path": "public/images/affix/affix_08.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：静默（技能冷却延长）"
+    },
+    {
+      "id": "affix_09",
+      "path": "public/images/affix/affix_09.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：迟滞（采集读条变慢）"
+    },
+    {
+      "id": "affix_10",
+      "path": "public/images/affix/affix_10.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：尖啸（塔攻速下降）"
+    },
+    {
+      "id": "affix_11",
+      "path": "public/images/affix/affix_11.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：巨压（精英概率提升）"
+    },
+    {
+      "id": "affix_12",
+      "path": "public/images/affix/affix_12.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：崩解（法核额外受损）"
+    },
+    {
+      "id": "brand_cover",
+      "path": "public/images/brand/brand_cover.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "brand",
+      "priority": "P1",
+      "note": "品牌：游戏封面 1920×1080（≤2MB，供列表与分享）"
+    },
+    {
+      "id": "brand_icon",
+      "path": "public/images/brand/brand_icon.webp",
+      "kind": "image",
+      "width": 512,
+      "height": 512,
+      "category": "brand",
+      "priority": "P1",
+      "note": "品牌：游戏应用图标 512×512"
+    },
+    {
+      "id": "brand_loading",
+      "path": "public/images/brand/brand_loading.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "brand",
+      "priority": "P1",
+      "note": "品牌：加载图 1920×1080"
+    },
+    {
+      "id": "brand_result_fail",
+      "path": "public/images/brand/brand_result_fail.webp",
+      "kind": "image",
+      "width": 1024,
+      "height": 576,
+      "category": "brand",
+      "priority": "P2",
+      "note": "品牌：失败结算插图 1024×576"
+    },
+    {
+      "id": "brand_result_ok",
+      "path": "public/images/brand/brand_result_ok.webp",
+      "kind": "image",
+      "width": 1024,
+      "height": 576,
+      "category": "brand",
+      "priority": "P2",
+      "note": "品牌：成功结算插图 1024×576"
+    },
+    {
+      "id": "brand_share",
+      "path": "public/images/brand/brand_share.webp",
+      "kind": "image",
+      "width": 1200,
+      "height": 630,
+      "category": "brand",
+      "priority": "P2",
+      "note": "品牌：分享卡片 1200×630"
+    },
+    {
+      "id": "core_crystal_danger",
+      "path": "public/images/core/core_crystal_danger.webp",
+      "kind": "image",
+      "width": 720,
+      "height": 880,
+      "category": "core",
+      "priority": "P0",
+      "note": "法核（告急）"
+    },
+    {
+      "id": "core_crystal_ok",
+      "path": "public/images/core/core_crystal_ok.webp",
+      "kind": "image",
+      "width": 720,
+      "height": 880,
+      "category": "core",
+      "priority": "P0",
+      "note": "法核（完好）"
+    },
+    {
+      "id": "device_collector_crystal",
+      "path": "public/images/device/device_collector_crystal.webp",
+      "kind": "image",
+      "width": 440,
+      "height": 440,
+      "category": "device",
+      "priority": "P0",
+      "note": "晶矿采集器"
+    },
+    {
+      "id": "device_collector_herb",
+      "path": "public/images/device/device_collector_herb.webp",
+      "kind": "image",
+      "width": 440,
+      "height": 440,
+      "category": "device",
+      "priority": "P2",
+      "note": "采集器（草药型）"
+    },
+    {
+      "id": "device_collector_wood",
+      "path": "public/images/device/device_collector_wood.webp",
+      "kind": "image",
+      "width": 440,
+      "height": 440,
+      "category": "device",
+      "priority": "P2",
+      "note": "采集器（木材型）"
+    },
+    {
+      "id": "device_collector_metal",
+      "path": "public/images/device/device_collector_metal.webp",
+      "kind": "image",
+      "width": 311,
+      "height": 358,
+      "category": "device",
+      "priority": "P0",
+      "note": "采集器（金属型）"
+    },
+    {
+      "id": "tower_slot_glow",
+      "path": "public/images/tower/tower_slot_glow.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "device",
+      "priority": "P2",
+      "note": "塔位待建底座标记（场景标记，叠在背景塔位上）"
+    },
+    {
+      "id": "enemy_blight_moth_body",
+      "path": "public/images/enemy/enemy_blight_moth_body.webp",
+      "kind": "image",
+      "width": 108,
+      "height": 145,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "腐化飞蛾 主体",
+      "assembly": {
+        "group": "enemy_blight_moth",
+        "canvas": 288,
+        "x": 85.5,
+        "y": 73.7,
+        "w": 108,
+        "h": 145
+      }
+    },
+    {
+      "id": "enemy_blight_moth_wing_1",
+      "path": "public/images/enemy/enemy_blight_moth_wing_1.webp",
+      "kind": "image",
+      "width": 93,
+      "height": 162,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "腐化飞蛾 左翅部件",
+      "assembly": {
+        "group": "enemy_blight_moth",
+        "canvas": 288,
+        "x": 25.9,
+        "y": 58.7,
+        "w": 93,
+        "h": 162
+      }
+    },
+    {
+      "id": "enemy_blight_moth_wing_2",
+      "path": "public/images/enemy/enemy_blight_moth_wing_2.webp",
+      "kind": "image",
+      "width": 98,
+      "height": 163,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "腐化飞蛾 右翅部件",
+      "assembly": {
+        "group": "enemy_blight_moth",
+        "canvas": 288,
+        "x": 168,
+        "y": 62.2,
+        "w": 98,
+        "h": 163
+      }
+    },
+    {
+      "id": "enemy_bomb_spore_body",
+      "path": "public/images/enemy/enemy_bomb_spore_body.webp",
+      "kind": "image",
+      "width": 112,
+      "height": 142,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "自爆孢子 主体",
+      "assembly": {
+        "group": "enemy_bomb_spore",
+        "canvas": 288,
+        "x": 86.8,
+        "y": 66.2,
+        "w": 112,
+        "h": 142
+      }
+    },
+    {
+      "id": "enemy_bomb_spore_foot_1",
+      "path": "public/images/enemy/enemy_bomb_spore_foot_1.webp",
+      "kind": "image",
+      "width": 46,
+      "height": 40,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "自爆孢子 左触足部件",
+      "assembly": {
+        "group": "enemy_bomb_spore",
+        "canvas": 288,
+        "x": 77.6,
+        "y": 181.3,
+        "w": 46,
+        "h": 40
+      }
+    },
+    {
+      "id": "enemy_bomb_spore_foot_2",
+      "path": "public/images/enemy/enemy_bomb_spore_foot_2.webp",
+      "kind": "image",
+      "width": 42,
+      "height": 33,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "自爆孢子 右触足部件",
+      "assembly": {
+        "group": "enemy_bomb_spore",
+        "canvas": 288,
+        "x": 170.8,
+        "y": 181.3,
+        "w": 42,
+        "h": 33
+      }
+    },
+    {
+      "id": "enemy_bone_walker_arm_1",
+      "path": "public/images/enemy/enemy_bone_walker_arm_1.webp",
+      "kind": "image",
+      "width": 70,
+      "height": 34,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "蚀骨行者 左臂部件",
+      "assembly": {
+        "group": "enemy_bone_walker",
+        "canvas": 288,
+        "x": 33.6,
+        "y": 111.2,
+        "w": 70,
+        "h": 34
+      }
+    },
+    {
+      "id": "enemy_bone_walker_arm_2",
+      "path": "public/images/enemy/enemy_bone_walker_arm_2.webp",
+      "kind": "image",
+      "width": 92,
+      "height": 40,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "蚀骨行者 右臂部件",
+      "assembly": {
+        "group": "enemy_bone_walker",
+        "canvas": 288,
+        "x": 170.8,
+        "y": 104.8,
+        "w": 92,
+        "h": 40
+      }
+    },
+    {
+      "id": "enemy_bone_walker_body",
+      "path": "public/images/enemy/enemy_bone_walker_body.webp",
+      "kind": "image",
+      "width": 128,
+      "height": 158,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "蚀骨行者 主体",
+      "assembly": {
+        "group": "enemy_bone_walker",
+        "canvas": 288,
+        "x": 80.2,
+        "y": 46.1,
+        "w": 128,
+        "h": 158
+      }
+    },
+    {
+      "id": "enemy_bone_walker_leg_1",
+      "path": "public/images/enemy/enemy_bone_walker_leg_1.webp",
+      "kind": "image",
+      "width": 68,
+      "height": 63,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "蚀骨行者 左腿部件",
+      "assembly": {
+        "group": "enemy_bone_walker",
+        "canvas": 288,
+        "x": 58.7,
+        "y": 179.4,
+        "w": 68,
+        "h": 63
+      }
+    },
+    {
+      "id": "enemy_bone_walker_leg_2",
+      "path": "public/images/enemy/enemy_bone_walker_leg_2.webp",
+      "kind": "image",
+      "width": 55,
+      "height": 75,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "蚀骨行者 右腿部件",
+      "assembly": {
+        "group": "enemy_bone_walker",
+        "canvas": 288,
+        "x": 168.9,
+        "y": 177.9,
+        "w": 55,
+        "h": 75
+      }
+    },
+    {
+      "id": "enemy_library_wraith_body",
+      "path": "public/images/enemy/enemy_library_wraith_body.webp",
+      "kind": "image",
+      "width": 152,
+      "height": 157,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "书库幽灵 主体",
+      "assembly": {
+        "group": "enemy_library_wraith",
+        "canvas": 288,
+        "x": 64.7,
+        "y": 36.6,
+        "w": 152,
+        "h": 157
+      }
+    },
+    {
+      "id": "enemy_library_wraith_tail_1",
+      "path": "public/images/enemy/enemy_library_wraith_tail_1.webp",
+      "kind": "image",
+      "width": 78,
+      "height": 79,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "书库幽灵 左摆尾部件",
+      "assembly": {
+        "group": "enemy_library_wraith",
+        "canvas": 288,
+        "x": 54.9,
+        "y": 180.9,
+        "w": 78,
+        "h": 79
+      }
+    },
+    {
+      "id": "enemy_library_wraith_tail_2",
+      "path": "public/images/enemy/enemy_library_wraith_tail_2.webp",
+      "kind": "image",
+      "width": 55,
+      "height": 77,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "书库幽灵 右摆尾部件",
+      "assembly": {
+        "group": "enemy_library_wraith",
+        "canvas": 288,
+        "x": 159,
+        "y": 184.1,
+        "w": 55,
+        "h": 77
+      }
+    },
+    {
+      "id": "enemy_miasma_shroom_body",
+      "path": "public/images/enemy/enemy_miasma_shroom_body.webp",
+      "kind": "image",
+      "width": 100,
+      "height": 74,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "毒雾蘑菇 主体",
+      "assembly": {
+        "group": "enemy_miasma_shroom",
+        "canvas": 288,
+        "x": 93.2,
+        "y": 113.2,
+        "w": 100,
+        "h": 74
+      }
+    },
+    {
+      "id": "enemy_miasma_shroom_cap_1",
+      "path": "public/images/enemy/enemy_miasma_shroom_cap_1.webp",
+      "kind": "image",
+      "width": 174,
+      "height": 116,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "毒雾蘑菇 菌盖部件",
+      "assembly": {
+        "group": "enemy_miasma_shroom",
+        "canvas": 288,
+        "x": 62.1,
+        "y": 43.9,
+        "w": 174,
+        "h": 116
+      }
+    },
+    {
+      "id": "enemy_miasma_shroom_stalk_1",
+      "path": "public/images/enemy/enemy_miasma_shroom_stalk_1.webp",
+      "kind": "image",
+      "width": 86,
+      "height": 68,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "毒雾蘑菇 菌柄部件",
+      "assembly": {
+        "group": "enemy_miasma_shroom",
+        "canvas": 288,
+        "x": 99,
+        "y": 181.9,
+        "w": 86,
+        "h": 68
+      }
+    },
+    {
+      "id": "enemy_rift_spawn_body",
+      "path": "public/images/enemy/enemy_rift_spawn_body.webp",
+      "kind": "image",
+      "width": 126,
+      "height": 138,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "裂隙幼体 主体",
+      "assembly": {
+        "group": "enemy_rift_spawn",
+        "canvas": 288,
+        "x": 80.1,
+        "y": 71.6,
+        "w": 126,
+        "h": 138
+      }
+    },
+    {
+      "id": "enemy_rift_spawn_tentacle_1",
+      "path": "public/images/enemy/enemy_rift_spawn_tentacle_1.webp",
+      "kind": "image",
+      "width": 80,
+      "height": 76,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "裂隙幼体 左触手部件",
+      "assembly": {
+        "group": "enemy_rift_spawn",
+        "canvas": 288,
+        "x": 39.8,
+        "y": 139.7,
+        "w": 80,
+        "h": 76
+      }
+    },
+    {
+      "id": "enemy_rift_spawn_tentacle_2",
+      "path": "public/images/enemy/enemy_rift_spawn_tentacle_2.webp",
+      "kind": "image",
+      "width": 71,
+      "height": 68,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "裂隙幼体 右触手部件",
+      "assembly": {
+        "group": "enemy_rift_spawn",
+        "canvas": 288,
+        "x": 177.2,
+        "y": 136.9,
+        "w": 71,
+        "h": 68
+      }
+    },
+    {
+      "id": "enemy_scrap_crawler_body",
+      "path": "public/images/enemy/enemy_scrap_crawler_body.webp",
+      "kind": "image",
+      "width": 116,
+      "height": 132,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "碎石爬虫 主体",
+      "assembly": {
+        "group": "enemy_scrap_crawler",
+        "canvas": 288,
+        "x": 83.1,
+        "y": 66.4,
+        "w": 116,
+        "h": 132
+      }
+    },
+    {
+      "id": "enemy_scrap_crawler_limb_1",
+      "path": "public/images/enemy/enemy_scrap_crawler_limb_1.webp",
+      "kind": "image",
+      "width": 58,
+      "height": 70,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "碎石爬虫 左肢足部件",
+      "assembly": {
+        "group": "enemy_scrap_crawler",
+        "canvas": 288,
+        "x": 59.1,
+        "y": 145.7,
+        "w": 58,
+        "h": 70
+      }
+    },
+    {
+      "id": "enemy_scrap_crawler_limb_2",
+      "path": "public/images/enemy/enemy_scrap_crawler_limb_2.webp",
+      "kind": "image",
+      "width": 51,
+      "height": 67,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "碎石爬虫 右肢足部件",
+      "assembly": {
+        "group": "enemy_scrap_crawler",
+        "canvas": 288,
+        "x": 193.9,
+        "y": 136.7,
+        "w": 51,
+        "h": 67
+      }
+    },
+    {
+      "id": "enemy_shield_guard_arm_1",
+      "path": "public/images/enemy/enemy_shield_guard_arm_1.webp",
+      "kind": "image",
+      "width": 54,
+      "height": 66,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "盾卫 持杖臂部件",
+      "assembly": {
+        "group": "enemy_shield_guard",
+        "canvas": 288,
+        "x": 206.4,
+        "y": 132.6,
+        "w": 54,
+        "h": 66
+      }
+    },
+    {
+      "id": "enemy_shield_guard_body",
+      "path": "public/images/enemy/enemy_shield_guard_body.webp",
+      "kind": "image",
+      "width": 112,
+      "height": 206,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "盾卫 主体",
+      "assembly": {
+        "group": "enemy_shield_guard",
+        "canvas": 288,
+        "x": 90,
+        "y": 50.8,
+        "w": 112,
+        "h": 206
+      }
+    },
+    {
+      "id": "enemy_shield_guard_shield_1",
+      "path": "public/images/enemy/enemy_shield_guard_shield_1.webp",
+      "kind": "image",
+      "width": 82,
+      "height": 126,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "盾卫 盾牌部件",
+      "assembly": {
+        "group": "enemy_shield_guard",
+        "canvas": 288,
+        "x": 32.8,
+        "y": 111.9,
+        "w": 82,
+        "h": 126
+      }
+    },
+    {
+      "id": "enemy_moss_zombie_body",
+      "path": "public/images/enemy/enemy_moss_zombie_body.webp",
+      "kind": "image",
+      "width": 486,
+      "height": 467,
+      "category": "enemy",
+      "priority": "P0",
+      "note": "苔藓殭尸 主体（全身单体）",
+      "assembly": {
+        "group": "enemy_moss_zombie",
+        "canvas": 288,
+        "x": 79,
+        "y": 58,
+        "w": 130,
+        "h": 125
+      }
+    },
+    {
+      "id": "enemy_crystal_bat_body",
+      "path": "public/images/enemy/enemy_crystal_bat_body.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 430,
+      "category": "enemy",
+      "priority": "P1",
+      "note": "蚀晶蝠 主体（全身单体）",
+      "assembly": {
+        "group": "enemy_crystal_bat",
+        "canvas": 288,
+        "x": 85,
+        "y": 56,
+        "w": 118,
+        "h": 127
+      }
+    },
+    {
+      "id": "env_forest",
+      "path": "public/images/env/env_forest.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "env",
+      "priority": "P2",
+      "note": "关卡点背景：腐化森林（毒雾、腐木、菌类）"
+    },
+    {
+      "id": "env_library",
+      "path": "public/images/env/env_library.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "env",
+      "priority": "P2",
+      "note": "关卡点背景：古代书库（倾倒书架与石阶）"
+    },
+    {
+      "id": "env_rift",
+      "path": "public/images/env/env_rift.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "env",
+      "priority": "P2",
+      "note": "关卡点背景：裂隙（空间裂纹与悬空碎块）"
+    },
+    {
+      "id": "env_ruins",
+      "path": "public/images/env/env_ruins.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "env",
+      "priority": "P0",
+      "note": "晶矿废墟战场背景 1920x1080"
+    },
+    {
+      "id": "node_battle",
+      "path": "public/images/explore/node_battle.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "explore",
+      "priority": "P1",
+      "note": "探索节点图标：战斗"
+    },
+    {
+      "id": "node_chest",
+      "path": "public/images/explore/node_chest.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "explore",
+      "priority": "P1",
+      "note": "探索节点图标：宝箱"
+    },
+    {
+      "id": "node_event",
+      "path": "public/images/explore/node_event.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "explore",
+      "priority": "P1",
+      "note": "探索节点图标：事件"
+    },
+    {
+      "id": "node_merchant",
+      "path": "public/images/explore/node_merchant.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "explore",
+      "priority": "P1",
+      "note": "探索节点图标：商人"
+    },
+    {
+      "id": "node_shortcut",
+      "path": "public/images/explore/node_shortcut.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "explore",
+      "priority": "P1",
+      "note": "探索节点图标：捷径"
+    },
+    {
+      "id": "node_trap",
+      "path": "public/images/explore/node_trap.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "explore",
+      "priority": "P1",
+      "note": "探索节点图标：陷阱"
+    },
+    {
+      "id": "hero_mage_avatar",
+      "path": "public/images/hero/hero_mage_avatar.webp",
+      "kind": "image",
+      "width": 320,
+      "height": 320,
+      "category": "hero",
+      "priority": "P1",
+      "note": "主角法师头像"
+    },
+    {
+      "id": "hero_mage_battle",
+      "path": "public/images/hero/hero_mage_battle.webp",
+      "kind": "image",
+      "width": 320,
+      "height": 320,
+      "category": "hero",
+      "priority": "P0",
+      "note": "主角法师战场小人"
+    },
+    {
+      "id": "hero_mage_portrait",
+      "path": "public/images/hero/hero_mage_portrait.webp",
+      "kind": "image",
+      "width": 1024,
+      "height": 1408,
+      "category": "hero",
+      "priority": "P0",
+      "note": "主角法师立绘"
+    },
+    {
+      "id": "hero_second_avatar",
+      "path": "public/images/hero/hero_second_avatar.webp",
+      "kind": "image",
+      "width": 320,
+      "height": 320,
+      "category": "hero",
+      "priority": "P1",
+      "note": "第二英雄（铜锤铁匠）头像"
+    },
+    {
+      "id": "hero_second_battle",
+      "path": "public/images/hero/hero_second_battle.webp",
+      "kind": "image",
+      "width": 320,
+      "height": 320,
+      "category": "hero",
+      "priority": "P1",
+      "note": "第二英雄（铜锤铁匠）战场小人"
+    },
+    {
+      "id": "hero_second_portrait",
+      "path": "public/images/hero/hero_second_portrait.webp",
+      "kind": "image",
+      "width": 1024,
+      "height": 1408,
+      "category": "hero",
+      "priority": "P1",
+      "note": "第二英雄（铜锤铁匠）立绘"
+    },
+    {
+      "id": "hero_third_avatar",
+      "path": "public/images/hero/hero_third_avatar.webp",
+      "kind": "image",
+      "width": 320,
+      "height": 320,
+      "category": "hero",
+      "priority": "P1",
+      "note": "第三英雄（霜晶猎手）头像"
+    },
+    {
+      "id": "hero_third_battle",
+      "path": "public/images/hero/hero_third_battle.webp",
+      "kind": "image",
+      "width": 320,
+      "height": 320,
+      "category": "hero",
+      "priority": "P1",
+      "note": "第三英雄（霜晶猎手）战场小人"
+    },
+    {
+      "id": "hero_third_portrait",
+      "path": "public/images/hero/hero_third_portrait.webp",
+      "kind": "image",
+      "width": 1024,
+      "height": 1408,
+      "category": "hero",
+      "priority": "P1",
+      "note": "第三英雄（霜晶猎手）立绘"
+    },
+    {
+      "id": "home_base_full",
+      "path": "public/images/home/home_base_full.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "home",
+      "priority": "P1",
+      "note": "地下魔法空间全景（剖面，横屏 1920×1080）"
+    },
+    {
+      "id": "home_module_altar",
+      "path": "public/images/home/home_module_altar.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "home",
+      "priority": "P1",
+      "note": "模块图标：祭坛"
+    },
+    {
+      "id": "home_module_greenhouse",
+      "path": "public/images/home/home_module_greenhouse.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "home",
+      "priority": "P1",
+      "note": "模块图标：温室"
+    },
+    {
+      "id": "home_module_library",
+      "path": "public/images/home/home_module_library.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "home",
+      "priority": "P1",
+      "note": "模块图标：图书馆"
+    },
+    {
+      "id": "home_module_ring_workshop",
+      "path": "public/images/home/home_module_ring_workshop.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "home",
+      "priority": "P1",
+      "note": "模块图标：戒指工坊"
+    },
+    {
+      "id": "home_module_training_ground",
+      "path": "public/images/home/home_module_training_ground.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "home",
+      "priority": "P1",
+      "note": "模块图标：训练场"
+    },
+    {
+      "id": "home_module_warehouse",
+      "path": "public/images/home/home_module_warehouse.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "home",
+      "priority": "P1",
+      "note": "模块图标：仓库"
+    },
+    {
+      "id": "home_module_workshop",
+      "path": "public/images/home/home_module_workshop.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "home",
+      "priority": "P1",
+      "note": "模块图标：工坊"
+    },
+    {
+      "id": "tech_auto_lv1",
+      "path": "public/images/home/tech_auto_lv1.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：自动分支 lv1"
+    },
+    {
+      "id": "tech_auto_lv2",
+      "path": "public/images/home/tech_auto_lv2.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：自动分支 lv2"
+    },
+    {
+      "id": "tech_auto_lv3",
+      "path": "public/images/home/tech_auto_lv3.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：自动分支 lv3"
+    },
+    {
+      "id": "tech_gather_lv1",
+      "path": "public/images/home/tech_gather_lv1.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：采集分支 lv1"
+    },
+    {
+      "id": "tech_gather_lv2",
+      "path": "public/images/home/tech_gather_lv2.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：采集分支 lv2"
+    },
+    {
+      "id": "tech_gather_lv3",
+      "path": "public/images/home/tech_gather_lv3.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：采集分支 lv3"
+    },
+    {
+      "id": "tech_hero_lv1",
+      "path": "public/images/home/tech_hero_lv1.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：英雄分支 lv1"
+    },
+    {
+      "id": "tech_hero_lv2",
+      "path": "public/images/home/tech_hero_lv2.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：英雄分支 lv2"
+    },
+    {
+      "id": "tech_hero_lv3",
+      "path": "public/images/home/tech_hero_lv3.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：英雄分支 lv3"
+    },
+    {
+      "id": "tech_insurance_lv1",
+      "path": "public/images/home/tech_insurance_lv1.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：保险分支 lv1"
+    },
+    {
+      "id": "tech_insurance_lv2",
+      "path": "public/images/home/tech_insurance_lv2.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：保险分支 lv2"
+    },
+    {
+      "id": "tech_insurance_lv3",
+      "path": "public/images/home/tech_insurance_lv3.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：保险分支 lv3"
+    },
+    {
+      "id": "tech_ring_lv1",
+      "path": "public/images/home/tech_ring_lv1.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：戒指分支 lv1"
+    },
+    {
+      "id": "tech_ring_lv2",
+      "path": "public/images/home/tech_ring_lv2.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：戒指分支 lv2"
+    },
+    {
+      "id": "tech_ring_lv3",
+      "path": "public/images/home/tech_ring_lv3.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：戒指分支 lv3"
+    },
+    {
+      "id": "tech_salvage_lv1",
+      "path": "public/images/home/tech_salvage_lv1.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：回收分支 lv1"
+    },
+    {
+      "id": "tech_salvage_lv2",
+      "path": "public/images/home/tech_salvage_lv2.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：回收分支 lv2"
+    },
+    {
+      "id": "tech_salvage_lv3",
+      "path": "public/images/home/tech_salvage_lv3.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "home",
+      "priority": "P2",
+      "note": "科技节点图标：回收分支 lv3"
+    },
+    {
+      "id": "incident_01",
+      "path": "public/images/incident/incident_01.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "incident",
+      "priority": "P1",
+      "note": "变局卡插画：潮汐反转（波次反向来袭）"
+    },
+    {
+      "id": "incident_02",
+      "path": "public/images/incident/incident_02.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "incident",
+      "priority": "P1",
+      "note": "变局卡插画：毒雾封锁（毒雾压低塔射程与读数）"
+    },
+    {
+      "id": "incident_03",
+      "path": "public/images/incident/incident_03.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "incident",
+      "priority": "P2",
+      "note": "变局卡插图：血月临空（血月当空，怪物增强）"
+    },
+    {
+      "id": "incident_04",
+      "path": "public/images/incident/incident_04.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "incident",
+      "priority": "P2",
+      "note": "变局卡插图：矿脉枯竭（晶矿产量下降）"
+    },
+    {
+      "id": "incident_05",
+      "path": "public/images/incident/incident_05.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "incident",
+      "priority": "P2",
+      "note": "变局卡插图：地脉震颤（塔位随机塌陷）"
+    },
+    {
+      "id": "incident_06",
+      "path": "public/images/incident/incident_06.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "incident",
+      "priority": "P2",
+      "note": "变局卡插图：魔潮汹涌（波次强度提升）"
+    },
+    {
+      "id": "item_blueprint",
+      "path": "public/images/item/item_blueprint.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "item",
+      "priority": "P1",
+      "note": "建筑图纸（不占格，成功撤离才生效）"
+    },
+    {
+      "id": "item_hero_shard",
+      "path": "public/images/item/item_hero_shard.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "item",
+      "priority": "P1",
+      "note": "英雄碎片（3 张可招募，三名英雄共用）"
+    },
+    {
+      "id": "item_treasure_01",
+      "path": "public/images/item/item_treasure_01.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "item",
+      "priority": "P1",
+      "note": "特殊宝物：星陨砂"
+    },
+    {
+      "id": "item_treasure_02",
+      "path": "public/images/item/item_treasure_02.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "item",
+      "priority": "P1",
+      "note": "特殊宝物：古树之心"
+    },
+    {
+      "id": "item_treasure_03",
+      "path": "public/images/item/item_treasure_03.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "item",
+      "priority": "P1",
+      "note": "特殊宝物：熔金锭"
+    },
+    {
+      "id": "item_treasure_04",
+      "path": "public/images/item/item_treasure_04.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "item",
+      "priority": "P1",
+      "note": "特殊宝物：霜蓝珍珠"
+    },
+    {
+      "id": "item_treasure_05",
+      "path": "public/images/item/item_treasure_05.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "item",
+      "priority": "P1",
+      "note": "特殊宝物：遗忘星盘"
+    },
+    {
+      "id": "item_treasure_06",
+      "path": "public/images/item/item_treasure_06.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "item",
+      "priority": "P1",
+      "note": "特殊宝物：龙牙化石"
+    },
+    {
+      "id": "mat_crystal",
+      "path": "public/images/item/mat_crystal.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "item",
+      "priority": "P0",
+      "note": "魔晶材料"
+    },
+    {
+      "id": "mat_herb",
+      "path": "public/images/item/mat_herb.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "item",
+      "priority": "P0",
+      "note": "草药材料"
+    },
+    {
+      "id": "mat_metal",
+      "path": "public/images/item/mat_metal.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "item",
+      "priority": "P0",
+      "note": "金属材料"
+    },
+    {
+      "id": "mat_wood",
+      "path": "public/images/item/mat_wood.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "item",
+      "priority": "P0",
+      "note": "木材材料"
+    },
+    {
+      "id": "module_icon_frost_ring",
+      "path": "public/images/module/module_icon_frost_ring.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "module",
+      "priority": "P1",
+      "note": "预置模块图标：霜环"
+    },
+    {
+      "id": "module_icon_pillar",
+      "path": "public/images/module/module_icon_pillar.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "module",
+      "priority": "P1",
+      "note": "预置模块图标：圣殿柱"
+    },
+    {
+      "id": "module_icon_skycannon",
+      "path": "public/images/module/module_icon_skycannon.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "module",
+      "priority": "P1",
+      "note": "预置模块图标：裂空炮"
+    },
+    {
+      "id": "relic_01",
+      "path": "public/images/relic/relic_01.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P0",
+      "note": "遗物：箭塔双发"
+    },
+    {
+      "id": "relic_02",
+      "path": "public/images/relic/relic_02.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P0",
+      "note": "遗物：穿甲"
+    },
+    {
+      "id": "relic_03",
+      "path": "public/images/relic/relic_03.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P0",
+      "note": "遗物：读条加速"
+    },
+    {
+      "id": "relic_04",
+      "path": "public/images/relic/relic_04.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P0",
+      "note": "遗物：过采上限+1档"
+    },
+    {
+      "id": "relic_05",
+      "path": "public/images/relic/relic_05.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P0",
+      "note": "遗物：临时戒指格+2"
+    },
+    {
+      "id": "relic_06",
+      "path": "public/images/relic/relic_06.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P0",
+      "note": "遗物：法核耐久+30%"
+    },
+    {
+      "id": "relic_07",
+      "path": "public/images/relic/relic_07.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：全塔伤害 +15%"
+    },
+    {
+      "id": "relic_08",
+      "path": "public/images/relic/relic_08.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：攻速 +20%"
+    },
+    {
+      "id": "relic_09",
+      "path": "public/images/relic/relic_09.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：溅射范围 +25%"
+    },
+    {
+      "id": "relic_10",
+      "path": "public/images/relic/relic_10.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：对精英怪伤害 +30%"
+    },
+    {
+      "id": "relic_11",
+      "path": "public/images/relic/relic_11.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：技能冷却 -20%"
+    },
+    {
+      "id": "relic_12",
+      "path": "public/images/relic/relic_12.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：穿透护甲"
+    },
+    {
+      "id": "relic_13",
+      "path": "public/images/relic/relic_13.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：草药产出 +25%"
+    },
+    {
+      "id": "relic_14",
+      "path": "public/images/relic/relic_14.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：木材产出 +25%"
+    },
+    {
+      "id": "relic_15",
+      "path": "public/images/relic/relic_15.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：金属产出 +25%"
+    },
+    {
+      "id": "relic_16",
+      "path": "public/images/relic/relic_16.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：魔晶产出 +25%"
+    },
+    {
+      "id": "relic_17",
+      "path": "public/images/relic/relic_17.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：采集器护盾与修复"
+    },
+    {
+      "id": "relic_18",
+      "path": "public/images/relic/relic_18.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：探索收益 +15%"
+    },
+    {
+      "id": "relic_19",
+      "path": "public/images/relic/relic_19.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：战利品格 +1"
+    },
+    {
+      "id": "relic_20",
+      "path": "public/images/relic/relic_20.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：失败保护 +15%"
+    },
+    {
+      "id": "relic_21",
+      "path": "public/images/relic/relic_21.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：遗物三选一变四选一"
+    },
+    {
+      "id": "relic_22",
+      "path": "public/images/relic/relic_22.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：商店与祭坛折扣"
+    },
+    {
+      "id": "relic_23",
+      "path": "public/images/relic/relic_23.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：防线残骸回收提升"
+    },
+    {
+      "id": "relic_24",
+      "path": "public/images/relic/relic_24.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：高稀有掉落概率"
+    },
+    {
+      "id": "tower_amp_lv1",
+      "path": "public/images/tower/tower_amp_lv1.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "采集增幅塔 1 级"
+    },
+    {
+      "id": "tower_amp_lv2",
+      "path": "public/images/tower/tower_amp_lv2.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "采集增幅塔 2 级"
+    },
+    {
+      "id": "tower_amp_lv3",
+      "path": "public/images/tower/tower_amp_lv3.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "采集增幅塔 3 级"
+    },
+    {
+      "id": "tower_arrow_lv1",
+      "path": "public/images/tower/tower_arrow_lv1.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P0",
+      "note": "箭塔 1 级"
+    },
+    {
+      "id": "tower_arrow_lv2",
+      "path": "public/images/tower/tower_arrow_lv2.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "箭塔 2 级"
+    },
+    {
+      "id": "tower_arrow_lv3",
+      "path": "public/images/tower/tower_arrow_lv3.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "箭塔 3 级"
+    },
+    {
+      "id": "tower_cannon_lv1",
+      "path": "public/images/tower/tower_cannon_lv1.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P0",
+      "note": "炮塔 1 级"
+    },
+    {
+      "id": "tower_cannon_lv2",
+      "path": "public/images/tower/tower_cannon_lv2.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "炮塔 2 级"
+    },
+    {
+      "id": "tower_cannon_lv3",
+      "path": "public/images/tower/tower_cannon_lv3.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "炮塔 3 级"
+    },
+    {
+      "id": "tower_frost_lv1",
+      "path": "public/images/tower/tower_frost_lv1.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P0",
+      "note": "冰霜塔 1 级"
+    },
+    {
+      "id": "tower_frost_lv2",
+      "path": "public/images/tower/tower_frost_lv2.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "冰霜塔 2 级"
+    },
+    {
+      "id": "tower_frost_lv3",
+      "path": "public/images/tower/tower_frost_lv3.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "冰霜塔 3 级"
+    },
+    {
+      "id": "tower_repair_lv1",
+      "path": "public/images/tower/tower_repair_lv1.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "修理塔 1 级"
+    },
+    {
+      "id": "tower_repair_lv2",
+      "path": "public/images/tower/tower_repair_lv2.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "修理塔 2 级"
+    },
+    {
+      "id": "tower_repair_lv3",
+      "path": "public/images/tower/tower_repair_lv3.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "修理塔 3 级"
+    },
+    {
+      "id": "ui_bar_collect_fill",
+      "path": "public/images/ui/ui_bar_collect_fill.webp",
+      "kind": "image",
+      "width": 800,
+      "height": 96,
+      "category": "ui",
+      "priority": "P0",
+      "note": "采集读条 填充"
+    },
+    {
+      "id": "ui_bar_collect_slot",
+      "path": "public/images/ui/ui_bar_collect_slot.webp",
+      "kind": "image",
+      "width": 800,
+      "height": 96,
+      "category": "ui",
+      "priority": "P0",
+      "note": "采集读条 空槽"
+    },
+    {
+      "id": "ui_bar_core_fill",
+      "path": "public/images/ui/ui_bar_core_fill.webp",
+      "kind": "image",
+      "width": 800,
+      "height": 96,
+      "category": "ui",
+      "priority": "P0",
+      "note": "法核耐久条 填充"
+    },
+    {
+      "id": "ui_bar_core_slot",
+      "path": "public/images/ui/ui_bar_core_slot.webp",
+      "kind": "image",
+      "width": 800,
+      "height": 96,
+      "category": "ui",
+      "priority": "P0",
+      "note": "法核耐久条 空槽"
+    },
+    {
+      "id": "ui_bottom_bar",
+      "path": "public/images/ui/ui_bottom_bar.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 160,
+      "category": "ui",
+      "priority": "P0",
+      "note": "底部操作条底板（九宫格）"
+    },
+    {
+      "id": "ui_btn_main_disabled",
+      "path": "public/images/ui/ui_btn_main_disabled.webp",
+      "kind": "image",
+      "width": 720,
+      "height": 240,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主按钮 禁用态"
+    },
+    {
+      "id": "ui_btn_main_normal",
+      "path": "public/images/ui/ui_btn_main_normal.webp",
+      "kind": "image",
+      "width": 720,
+      "height": 240,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主按钮 普通态"
+    },
+    {
+      "id": "ui_btn_main_pressed",
+      "path": "public/images/ui/ui_btn_main_pressed.webp",
+      "kind": "image",
+      "width": 720,
+      "height": 240,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主按钮 按下态"
+    },
+    {
+      "id": "ui_btn_secondary_disabled",
+      "path": "public/images/ui/ui_btn_secondary_disabled.webp",
+      "kind": "image",
+      "width": 600,
+      "height": 200,
+      "category": "ui",
+      "priority": "P0",
+      "note": "次按钮 禁用态"
+    },
+    {
+      "id": "ui_btn_secondary_normal",
+      "path": "public/images/ui/ui_btn_secondary_normal.webp",
+      "kind": "image",
+      "width": 600,
+      "height": 200,
+      "category": "ui",
+      "priority": "P0",
+      "note": "次按钮 普通态"
+    },
+    {
+      "id": "ui_btn_secondary_pressed",
+      "path": "public/images/ui/ui_btn_secondary_pressed.webp",
+      "kind": "image",
+      "width": 600,
+      "height": 200,
+      "category": "ui",
+      "priority": "P0",
+      "note": "次按钮 按下态"
+    },
+    {
+      "id": "ui_icon_build",
+      "path": "public/images/ui/ui_icon_build.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "圆形图标按钮：建造"
+    },
+    {
+      "id": "ui_icon_continue",
+      "path": "public/images/ui/ui_icon_continue.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "圆形图标按钮：继续"
+    },
+    {
+      "id": "ui_icon_pause",
+      "path": "public/images/ui/ui_icon_pause.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "圆形图标按钮：暂停"
+    },
+    {
+      "id": "ui_icon_repair",
+      "path": "public/images/ui/ui_icon_repair.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "圆形图标按钮：修复"
+    },
+    {
+      "id": "ui_icon_retreat",
+      "path": "public/images/ui/ui_icon_retreat.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "圆形图标按钮：撤离"
+    },
+    {
+      "id": "ui_icon_ring",
+      "path": "public/images/ui/ui_icon_ring.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "圆形图标按钮：戒指"
+    },
+    {
+      "id": "ui_icon_settings",
+      "path": "public/images/ui/ui_icon_settings.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "圆形图标按钮：设置"
+    },
+    {
+      "id": "ui_icon_skill",
+      "path": "public/images/ui/ui_icon_skill.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "圆形图标按钮：技能"
+    },
+    {
+      "id": "ui_light_green",
+      "path": "public/images/ui/ui_light_green.webp",
+      "kind": "image",
+      "width": 112,
+      "height": 112,
+      "category": "ui",
+      "priority": "P0",
+      "note": "稳定度绿灯（可探索）"
+    },
+    {
+      "id": "ui_light_red",
+      "path": "public/images/ui/ui_light_red.webp",
+      "kind": "image",
+      "width": 112,
+      "height": 112,
+      "category": "ui",
+      "priority": "P0",
+      "note": "稳定度红灯（不建议离场）"
+    },
+    {
+      "id": "ui_light_yellow",
+      "path": "public/images/ui/ui_light_yellow.webp",
+      "kind": "image",
+      "width": 112,
+      "height": 112,
+      "category": "ui",
+      "priority": "P0",
+      "note": "稳定度黄灯（高风险）"
+    },
+    {
+      "id": "ui_panel_bg",
+      "path": "public/images/ui/ui_panel_bg.webp",
+      "kind": "image",
+      "width": 512,
+      "height": 512,
+      "category": "ui",
+      "priority": "P0",
+      "note": "面板底板（九宫格）"
+    },
+    {
+      "id": "ui_prompt_landscape",
+      "path": "public/images/ui/ui_prompt_landscape.webp",
+      "kind": "image",
+      "width": 1080,
+      "height": 1920,
+      "category": "ui",
+      "priority": "P1",
+      "note": "竖持时的横屏游玩提示图 1080×1920（文字由界面层叠）"
+    },
+    {
+      "id": "ui_relic_slot_empty",
+      "path": "public/images/ui/ui_relic_slot_empty.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "ui",
+      "priority": "P0",
+      "note": "遗物槽 空槽"
+    },
+    {
+      "id": "ui_relic_slot_filled",
+      "path": "public/images/ui/ui_relic_slot_filled.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "ui",
+      "priority": "P0",
+      "note": "遗物槽 已装底板"
+    },
+    {
+      "id": "ui_result_decor_fail",
+      "path": "public/images/ui/ui_result_decor_fail.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "ui",
+      "priority": "P1",
+      "note": "失败结算面板描边装饰 1280×800（透明中空，叠在面板上层）"
+    },
+    {
+      "id": "ui_result_decor_ok",
+      "path": "public/images/ui/ui_result_decor_ok.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "ui",
+      "priority": "P1",
+      "note": "成功结算面板描边装饰 1280×800（透明中空，叠在面板上层）"
+    },
+    {
+      "id": "ui_ring_slot_empty",
+      "path": "public/images/ui/ui_ring_slot_empty.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "戒指格 空槽"
+    },
+    {
+      "id": "ui_ring_slot_used",
+      "path": "public/images/ui/ui_ring_slot_used.webp",
+      "kind": "image",
+      "width": 192,
+      "height": 192,
+      "category": "ui",
+      "priority": "P0",
+      "note": "戒指格 已占用"
+    },
+    {
+      "id": "ui_top_bar",
+      "path": "public/images/ui/ui_top_bar.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 120,
+      "category": "ui",
+      "priority": "P0",
+      "note": "顶部状态条底板（九宫格）"
+    },
+    {
+      "id": "ui_layout_panel_bg",
+      "path": "public/images/ui-layout/ui_layout_panel_bg.webp",
+      "kind": "image",
+      "width": 396,
+      "height": 381,
+      "category": "ui",
+      "priority": "P0",
+      "note": "面板底板（九宫格）；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_panel_bg.webp",
+      "sourceId": "ui_panel_bg",
+      "sourcePath": "public/images/ui/ui_panel_bg.webp",
+      "crop": [
+        58,
+        66,
+        396,
+        381
+      ]
+    },
+    {
+      "id": "ui_layout_top_bar",
+      "path": "public/images/ui-layout/ui_layout_top_bar.webp",
+      "kind": "image",
+      "width": 1702,
+      "height": 55,
+      "category": "ui",
+      "priority": "P0",
+      "note": "顶部状态条底板（九宫格）；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_top_bar.webp",
+      "sourceId": "ui_top_bar",
+      "sourcePath": "public/images/ui/ui_top_bar.webp",
+      "crop": [
+        109,
+        31,
+        1702,
+        55
+      ]
+    },
+    {
+      "id": "ui_layout_bottom_bar",
+      "path": "public/images/ui-layout/ui_layout_bottom_bar.webp",
+      "kind": "image",
+      "width": 1685,
+      "height": 118,
+      "category": "ui",
+      "priority": "P0",
+      "note": "底部操作条底板（九宫格）；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_bottom_bar.webp",
+      "sourceId": "ui_bottom_bar",
+      "sourcePath": "public/images/ui/ui_bottom_bar.webp",
+      "crop": [
+        119,
+        23,
+        1685,
+        118
+      ]
+    },
+    {
+      "id": "ui_layout_btn_main_normal",
+      "path": "public/images/ui-layout/ui_layout_btn_main_normal.webp",
+      "kind": "image",
+      "width": 416,
+      "height": 148,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主按钮 普通态；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_btn_main_normal.webp",
+      "sourceId": "ui_btn_main_normal",
+      "sourcePath": "public/images/ui/ui_btn_main_normal.webp",
+      "crop": [
+        154,
+        48,
+        416,
+        148
+      ]
+    },
+    {
+      "id": "ui_layout_btn_main_pressed",
+      "path": "public/images/ui-layout/ui_layout_btn_main_pressed.webp",
+      "kind": "image",
+      "width": 312,
+      "height": 122,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主按钮 按下态；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_btn_main_pressed.webp",
+      "sourceId": "ui_btn_main_pressed",
+      "sourcePath": "public/images/ui/ui_btn_main_pressed.webp",
+      "crop": [
+        204,
+        59,
+        312,
+        122
+      ]
+    },
+    {
+      "id": "ui_layout_btn_main_disabled",
+      "path": "public/images/ui-layout/ui_layout_btn_main_disabled.webp",
+      "kind": "image",
+      "width": 480,
+      "height": 159,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主按钮 禁用态；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_btn_main_disabled.webp",
+      "sourceId": "ui_btn_main_disabled",
+      "sourcePath": "public/images/ui/ui_btn_main_disabled.webp",
+      "crop": [
+        120,
+        41,
+        480,
+        159
+      ]
+    },
+    {
+      "id": "ui_layout_btn_secondary_normal",
+      "path": "public/images/ui-layout/ui_layout_btn_secondary_normal.webp",
+      "kind": "image",
+      "width": 343,
+      "height": 109,
+      "category": "ui",
+      "priority": "P0",
+      "note": "次按钮 普通态；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_btn_secondary_normal.webp",
+      "sourceId": "ui_btn_secondary_normal",
+      "sourcePath": "public/images/ui/ui_btn_secondary_normal.webp",
+      "crop": [
+        129,
+        47,
+        343,
+        109
+      ]
+    },
+    {
+      "id": "ui_layout_btn_secondary_pressed",
+      "path": "public/images/ui-layout/ui_layout_btn_secondary_pressed.webp",
+      "kind": "image",
+      "width": 495,
+      "height": 127,
+      "category": "ui",
+      "priority": "P0",
+      "note": "次按钮 按下态；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_btn_secondary_pressed.webp",
+      "sourceId": "ui_btn_secondary_pressed",
+      "sourcePath": "public/images/ui/ui_btn_secondary_pressed.webp",
+      "crop": [
+        53,
+        37,
+        495,
+        127
+      ]
+    },
+    {
+      "id": "ui_layout_btn_secondary_disabled",
+      "path": "public/images/ui-layout/ui_layout_btn_secondary_disabled.webp",
+      "kind": "image",
+      "width": 345,
+      "height": 109,
+      "category": "ui",
+      "priority": "P0",
+      "note": "次按钮 禁用态；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_btn_secondary_disabled.webp",
+      "sourceId": "ui_btn_secondary_disabled",
+      "sourcePath": "public/images/ui/ui_btn_secondary_disabled.webp",
+      "crop": [
+        128,
+        47,
+        345,
+        109
+      ]
+    },
+    {
+      "id": "ui_layout_bar_core_slot",
+      "path": "public/images/ui-layout/ui_layout_bar_core_slot.webp",
+      "kind": "image",
+      "width": 655,
+      "height": 48,
+      "category": "ui",
+      "priority": "P0",
+      "note": "法核耐久条 空槽；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_bar_core_slot.webp",
+      "sourceId": "ui_bar_core_slot",
+      "sourcePath": "public/images/ui/ui_bar_core_slot.webp",
+      "crop": [
+        75,
+        29,
+        655,
+        48
+      ]
+    },
+    {
+      "id": "ui_layout_bar_core_fill",
+      "path": "public/images/ui-layout/ui_layout_bar_core_fill.webp",
+      "kind": "image",
+      "width": 723,
+      "height": 51,
+      "category": "ui",
+      "priority": "P0",
+      "note": "法核耐久条 填充；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_bar_core_fill.webp",
+      "sourceId": "ui_bar_core_fill",
+      "sourcePath": "public/images/ui/ui_bar_core_fill.webp",
+      "crop": [
+        42,
+        26,
+        723,
+        51
+      ]
+    },
+    {
+      "id": "ui_layout_bar_collect_slot",
+      "path": "public/images/ui-layout/ui_layout_bar_collect_slot.webp",
+      "kind": "image",
+      "width": 661,
+      "height": 52,
+      "category": "ui",
+      "priority": "P0",
+      "note": "采集读条 空槽；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_bar_collect_slot.webp",
+      "sourceId": "ui_bar_collect_slot",
+      "sourcePath": "public/images/ui/ui_bar_collect_slot.webp",
+      "crop": [
+        70,
+        22,
+        661,
+        52
+      ]
+    },
+    {
+      "id": "ui_layout_bar_collect_fill",
+      "path": "public/images/ui-layout/ui_layout_bar_collect_fill.webp",
+      "kind": "image",
+      "width": 570,
+      "height": 48,
+      "category": "ui",
+      "priority": "P0",
+      "note": "采集读条 填充；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_bar_collect_fill.webp",
+      "sourceId": "ui_bar_collect_fill",
+      "sourcePath": "public/images/ui/ui_bar_collect_fill.webp",
+      "crop": [
+        115,
+        23,
+        570,
+        48
+      ]
+    },
+    {
+      "id": "ui_layout_relic_slot_empty",
+      "path": "public/images/ui-layout/ui_layout_relic_slot_empty.webp",
+      "kind": "image",
+      "width": 173,
+      "height": 182,
+      "category": "ui",
+      "priority": "P0",
+      "note": "遗物槽 空槽；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_relic_slot_empty.webp",
+      "sourceId": "ui_relic_slot_empty",
+      "sourcePath": "public/images/ui/ui_relic_slot_empty.webp",
+      "crop": [
+        42,
+        37,
+        173,
+        182
+      ]
+    },
+    {
+      "id": "ui_layout_relic_slot_filled",
+      "path": "public/images/ui-layout/ui_layout_relic_slot_filled.webp",
+      "kind": "image",
+      "width": 102,
+      "height": 102,
+      "category": "ui",
+      "priority": "P0",
+      "note": "遗物槽 已装底板；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_relic_slot_filled.webp",
+      "sourceId": "ui_relic_slot_filled",
+      "sourcePath": "public/images/ui/ui_relic_slot_filled.webp",
+      "crop": [
+        77,
+        76,
+        102,
+        102
+      ]
+    },
+    {
+      "id": "ui_layout_ring_slot_empty",
+      "path": "public/images/ui-layout/ui_layout_ring_slot_empty.webp",
+      "kind": "image",
+      "width": 82,
+      "height": 84,
+      "category": "ui",
+      "priority": "P0",
+      "note": "戒指格 空槽；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_ring_slot_empty.webp",
+      "sourceId": "ui_ring_slot_empty",
+      "sourcePath": "public/images/ui/ui_ring_slot_empty.webp",
+      "crop": [
+        55,
+        54,
+        82,
+        84
+      ]
+    },
+    {
+      "id": "ui_layout_ring_slot_used",
+      "path": "public/images/ui-layout/ui_layout_ring_slot_used.webp",
+      "kind": "image",
+      "width": 82,
+      "height": 84,
+      "category": "ui",
+      "priority": "P0",
+      "note": "戒指格 已占用；原美术透明外边规范化派生，不缩放；源图：public/images/ui/ui_ring_slot_used.webp",
+      "sourceId": "ui_ring_slot_used",
+      "sourcePath": "public/images/ui/ui_ring_slot_used.webp",
+      "crop": [
+        55,
+        54,
+        82,
+        84
+      ]
+    },
+    {
+      "id": "generated_20261217_055733_185148",
+      "category": "战斗场景前景地面的重复纹理，铺在Scene Document的实际地面实例上；与独立路面组合，不包含游戏物件。",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261217_055733_185148.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261217_055733_7c8b84",
+      "category": "真实敌人进攻路线的循环表面纹理，按Scene Document道路节点拼接、转向和裁切，与实际行军路径保持一致。",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261217_055733_7c8b84.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "atmosphere_ruins",
+      "path": "public/images/battle-parts/atmosphere_ruins.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "env",
+      "priority": "P0",
+      "note": "旧景降清晰度/饱和度/亮度的氛围远景"
+    },
+    {
+      "id": "atmosphere_forest",
+      "path": "public/images/battle-parts/atmosphere_forest.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "env",
+      "priority": "P0",
+      "note": "旧景降清晰度/饱和度/亮度的氛围远景"
+    },
+    {
+      "id": "atmosphere_library",
+      "path": "public/images/battle-parts/atmosphere_library.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "env",
+      "priority": "P0",
+      "note": "旧景降清晰度/饱和度/亮度的氛围远景"
+    },
+    {
+      "id": "atmosphere_rift",
+      "path": "public/images/battle-parts/atmosphere_rift.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "env",
+      "priority": "P0",
+      "note": "旧景降清晰度/饱和度/亮度的氛围远景"
+    },
+    {
+      "id": "world_core_crystal_danger",
+      "path": "public/images/battle-parts/world_core_crystal_danger.webp",
+      "kind": "image",
+      "width": 409,
+      "height": 645,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_core_crystal_ok",
+      "path": "public/images/battle-parts/world_core_crystal_ok.webp",
+      "kind": "image",
+      "width": 409,
+      "height": 645,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_device_collector_crystal",
+      "path": "public/images/battle-parts/world_device_collector_crystal.webp",
+      "kind": "image",
+      "width": 141,
+      "height": 170,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_device_collector_herb",
+      "path": "public/images/battle-parts/world_device_collector_herb.webp",
+      "kind": "image",
+      "width": 161,
+      "height": 199,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_device_collector_wood",
+      "path": "public/images/battle-parts/world_device_collector_wood.webp",
+      "kind": "image",
+      "width": 143,
+      "height": 168,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_device_collector_metal",
+      "path": "public/images/battle-parts/world_device_collector_metal.webp",
+      "kind": "image",
+      "width": 311,
+      "height": 358,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "金属采集器原物件；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_slot_glow",
+      "path": "public/images/battle-parts/world_tower_slot_glow.webp",
+      "kind": "image",
+      "width": 73,
+      "height": 48,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_hero_mage_battle",
+      "path": "public/images/battle-parts/world_hero_mage_battle.webp",
+      "kind": "image",
+      "width": 124,
+      "height": 170,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_hero_second_battle",
+      "path": "public/images/battle-parts/world_hero_second_battle.webp",
+      "kind": "image",
+      "width": 254,
+      "height": 286,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_hero_third_battle",
+      "path": "public/images/battle-parts/world_hero_third_battle.webp",
+      "kind": "image",
+      "width": 167,
+      "height": 287,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_amp_lv1",
+      "path": "public/images/battle-parts/world_tower_amp_lv1.webp",
+      "kind": "image",
+      "width": 159,
+      "height": 230,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_amp_lv2",
+      "path": "public/images/battle-parts/world_tower_amp_lv2.webp",
+      "kind": "image",
+      "width": 246,
+      "height": 290,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_amp_lv3",
+      "path": "public/images/battle-parts/world_tower_amp_lv3.webp",
+      "kind": "image",
+      "width": 251,
+      "height": 270,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_arrow_lv1",
+      "path": "public/images/battle-parts/world_tower_arrow_lv1.webp",
+      "kind": "image",
+      "width": 178,
+      "height": 234,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_arrow_lv2",
+      "path": "public/images/battle-parts/world_tower_arrow_lv2.webp",
+      "kind": "image",
+      "width": 183,
+      "height": 290,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_arrow_lv3",
+      "path": "public/images/battle-parts/world_tower_arrow_lv3.webp",
+      "kind": "image",
+      "width": 246,
+      "height": 302,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_cannon_lv1",
+      "path": "public/images/battle-parts/world_tower_cannon_lv1.webp",
+      "kind": "image",
+      "width": 169,
+      "height": 153,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_cannon_lv2",
+      "path": "public/images/battle-parts/world_tower_cannon_lv2.webp",
+      "kind": "image",
+      "width": 202,
+      "height": 175,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_cannon_lv3",
+      "path": "public/images/battle-parts/world_tower_cannon_lv3.webp",
+      "kind": "image",
+      "width": 173,
+      "height": 166,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_frost_lv1",
+      "path": "public/images/battle-parts/world_tower_frost_lv1.webp",
+      "kind": "image",
+      "width": 167,
+      "height": 236,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_frost_lv2",
+      "path": "public/images/battle-parts/world_tower_frost_lv2.webp",
+      "kind": "image",
+      "width": 173,
+      "height": 287,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_frost_lv3",
+      "path": "public/images/battle-parts/world_tower_frost_lv3.webp",
+      "kind": "image",
+      "width": 210,
+      "height": 276,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_repair_lv1",
+      "path": "public/images/battle-parts/world_tower_repair_lv1.webp",
+      "kind": "image",
+      "width": 119,
+      "height": 157,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_repair_lv2",
+      "path": "public/images/battle-parts/world_tower_repair_lv2.webp",
+      "kind": "image",
+      "width": 166,
+      "height": 226,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "world_tower_repair_lv3",
+      "path": "public/images/battle-parts/world_tower_repair_lv3.webp",
+      "kind": "image",
+      "width": 183,
+      "height": 195,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "原物件无损紧裁；统一脚底锚点"
+    },
+    {
+      "id": "battle_ground_stone_tile",
+      "path": "public/images/battle-parts/battle_ground_stone_tile.webp",
+      "kind": "image",
+      "width": 512,
+      "height": 512,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "独立AI表面材质，去展示边并做周期边缘混合，按实际实例拼接"
+    },
+    {
+      "id": "battle_route_dust_tile",
+      "path": "public/images/battle-parts/battle_route_dust_tile.webp",
+      "kind": "image",
+      "width": 512,
+      "height": 512,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "独立AI表面材质，去展示边并做周期边缘混合，按实际实例拼接"
+    },
+    {
+      "id": "ground_board_ruins",
+      "path": "public/images/battle-parts/ground_board_ruins.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "可编辑战斗地面：由独立岩石纹理重复拼接，无烘焙玩法物件"
+    },
+    {
+      "id": "road_strip_392_112",
+      "path": "public/images/battle-parts/road_strip_392_112.webp",
+      "kind": "image",
+      "width": 392,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_354_112",
+      "path": "public/images/battle-parts/road_strip_354_112.webp",
+      "kind": "image",
+      "width": 354,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_352_112",
+      "path": "public/images/battle-parts/road_strip_352_112.webp",
+      "kind": "image",
+      "width": 352,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_332_112",
+      "path": "public/images/battle-parts/road_strip_332_112.webp",
+      "kind": "image",
+      "width": 332,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_309_112",
+      "path": "public/images/battle-parts/road_strip_309_112.webp",
+      "kind": "image",
+      "width": 309,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_446_112",
+      "path": "public/images/battle-parts/road_strip_446_112.webp",
+      "kind": "image",
+      "width": 446,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_498_88",
+      "path": "public/images/battle-parts/road_strip_498_88.webp",
+      "kind": "image",
+      "width": 498,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_355_88",
+      "path": "public/images/battle-parts/road_strip_355_88.webp",
+      "kind": "image",
+      "width": 355,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_285_88",
+      "path": "public/images/battle-parts/road_strip_285_88.webp",
+      "kind": "image",
+      "width": 285,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_308_88",
+      "path": "public/images/battle-parts/road_strip_308_88.webp",
+      "kind": "image",
+      "width": 308,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_294_88",
+      "path": "public/images/battle-parts/road_strip_294_88.webp",
+      "kind": "image",
+      "width": 294,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_678_88",
+      "path": "public/images/battle-parts/road_strip_678_88.webp",
+      "kind": "image",
+      "width": 678,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_420_88",
+      "path": "public/images/battle-parts/road_strip_420_88.webp",
+      "kind": "image",
+      "width": 420,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_248_88",
+      "path": "public/images/battle-parts/road_strip_248_88.webp",
+      "kind": "image",
+      "width": 248,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_407_88",
+      "path": "public/images/battle-parts/road_strip_407_88.webp",
+      "kind": "image",
+      "width": 407,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_422_88",
+      "path": "public/images/battle-parts/road_strip_422_88.webp",
+      "kind": "image",
+      "width": 422,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "ground_board_forest",
+      "path": "public/images/battle-parts/ground_board_forest.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "可编辑战斗地面：由独立岩石纹理重复拼接，无烘焙玩法物件"
+    },
+    {
+      "id": "road_strip_353_112",
+      "path": "public/images/battle-parts/road_strip_353_112.webp",
+      "kind": "image",
+      "width": 353,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_448_112",
+      "path": "public/images/battle-parts/road_strip_448_112.webp",
+      "kind": "image",
+      "width": 448,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_348_88",
+      "path": "public/images/battle-parts/road_strip_348_88.webp",
+      "kind": "image",
+      "width": 348,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_302_88",
+      "path": "public/images/battle-parts/road_strip_302_88.webp",
+      "kind": "image",
+      "width": 302,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_400_88",
+      "path": "public/images/battle-parts/road_strip_400_88.webp",
+      "kind": "image",
+      "width": 400,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_424_88",
+      "path": "public/images/battle-parts/road_strip_424_88.webp",
+      "kind": "image",
+      "width": 424,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "ground_board_library",
+      "path": "public/images/battle-parts/ground_board_library.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "可编辑战斗地面：由独立岩石纹理重复拼接，无烘焙玩法物件"
+    },
+    {
+      "id": "road_strip_445_112",
+      "path": "public/images/battle-parts/road_strip_445_112.webp",
+      "kind": "image",
+      "width": 445,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_362_88",
+      "path": "public/images/battle-parts/road_strip_362_88.webp",
+      "kind": "image",
+      "width": 362,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_286_88",
+      "path": "public/images/battle-parts/road_strip_286_88.webp",
+      "kind": "image",
+      "width": 286,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_415_88",
+      "path": "public/images/battle-parts/road_strip_415_88.webp",
+      "kind": "image",
+      "width": 415,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_421_88",
+      "path": "public/images/battle-parts/road_strip_421_88.webp",
+      "kind": "image",
+      "width": 421,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "ground_board_rift",
+      "path": "public/images/battle-parts/ground_board_rift.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "可编辑战斗地面：由独立岩石纹理重复拼接，无烘焙玩法物件"
+    },
+    {
+      "id": "road_strip_450_112",
+      "path": "public/images/battle-parts/road_strip_450_112.webp",
+      "kind": "image",
+      "width": 450,
+      "height": 112,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_344_88",
+      "path": "public/images/battle-parts/road_strip_344_88.webp",
+      "kind": "image",
+      "width": 344,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_395_88",
+      "path": "public/images/battle-parts/road_strip_395_88.webp",
+      "kind": "image",
+      "width": 395,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "road_strip_426_88",
+      "path": "public/images/battle-parts/road_strip_426_88.webp",
+      "kind": "image",
+      "width": 426,
+      "height": 88,
+      "category": "terrain",
+      "priority": "P0",
+      "note": "真实道路段：重复土路纹理与柔和圆帽连接"
+    },
+    {
+      "id": "ui_layout_result_decor_ok",
+      "path": "public/images/ui-layout/ui_layout_result_decor_ok.webp",
+      "kind": "image",
+      "width": 1018,
+      "height": 663,
+      "category": "ui",
+      "priority": "P1",
+      "note": "结算边框原图无损紧裁；九宫格包围完整插画，保留原图"
+    },
+    {
+      "id": "ui_layout_result_decor_fail",
+      "path": "public/images/ui-layout/ui_layout_result_decor_fail.webp",
+      "kind": "image",
+      "width": 994,
+      "height": 651,
+      "category": "ui",
+      "priority": "P1",
+      "note": "结算边框原图无损紧裁；九宫格包围完整插画，保留原图"
+    },
+    {
+      "id": "generated_20261217_070726_a0929d",
+      "category": "出发准备子界面的整张地图底图，四个点击地标和右侧滑出准备控件由真实UI覆盖。",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261217_070726_a0929d.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "generated_20261217_070726_1cd137",
+      "category": "替代首页普通字号标题，独立放在左上，不作为全屏或大矩形顶栏。",
+      "purpose_zh": "",
+      "kind": "webp",
+      "path": "public/images/character/generated_20261217_070726_1cd137.webp",
+      "provenance": "image_gen_single",
+      "editable_via": [
+        "t0_image_gen",
+        "replace_file"
+      ]
+    },
+    {
+      "id": "home_wordmark_ember",
+      "path": "public/images/home-navigation/home_wordmark_ember.webp",
+      "kind": "image",
+      "width": 1451,
+      "height": 418,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "departure_world_map",
+      "path": "public/images/home-navigation/departure_world_map.webp",
+      "kind": "image",
+      "width": 1427,
+      "height": 998,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_base_landscape",
+      "path": "public/images/home-navigation/home_base_landscape.webp",
+      "kind": "image",
+      "width": 1887,
+      "height": 717,
+      "category": "env",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_node_battle",
+      "path": "public/images/home-navigation/home_ui_node_battle.webp",
+      "kind": "image",
+      "width": 158,
+      "height": 169,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_node_chest",
+      "path": "public/images/home-navigation/home_ui_node_chest.webp",
+      "kind": "image",
+      "width": 174,
+      "height": 170,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_node_event",
+      "path": "public/images/home-navigation/home_ui_node_event.webp",
+      "kind": "image",
+      "width": 154,
+      "height": 140,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_node_merchant",
+      "path": "public/images/home-navigation/home_ui_node_merchant.webp",
+      "kind": "image",
+      "width": 175,
+      "height": 180,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_node_shortcut",
+      "path": "public/images/home-navigation/home_ui_node_shortcut.webp",
+      "kind": "image",
+      "width": 188,
+      "height": 177,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_node_trap",
+      "path": "public/images/home-navigation/home_ui_node_trap.webp",
+      "kind": "image",
+      "width": 185,
+      "height": 157,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_hero_mage_avatar",
+      "path": "public/images/home-navigation/home_ui_hero_mage_avatar.webp",
+      "kind": "image",
+      "width": 272,
+      "height": 310,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_hero_second_avatar",
+      "path": "public/images/home-navigation/home_ui_hero_second_avatar.webp",
+      "kind": "image",
+      "width": 297,
+      "height": 297,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_hero_third_avatar",
+      "path": "public/images/home-navigation/home_ui_hero_third_avatar.webp",
+      "kind": "image",
+      "width": 262,
+      "height": 308,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_home_module_altar",
+      "path": "public/images/home-navigation/home_ui_home_module_altar.webp",
+      "kind": "image",
+      "width": 135,
+      "height": 164,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_home_module_greenhouse",
+      "path": "public/images/home-navigation/home_ui_home_module_greenhouse.webp",
+      "kind": "image",
+      "width": 144,
+      "height": 164,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_home_module_library",
+      "path": "public/images/home-navigation/home_ui_home_module_library.webp",
+      "kind": "image",
+      "width": 142,
+      "height": 164,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_home_module_ring_workshop",
+      "path": "public/images/home-navigation/home_ui_home_module_ring_workshop.webp",
+      "kind": "image",
+      "width": 145,
+      "height": 164,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_home_module_training_ground",
+      "path": "public/images/home-navigation/home_ui_home_module_training_ground.webp",
+      "kind": "image",
+      "width": 129,
+      "height": 164,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_home_module_warehouse",
+      "path": "public/images/home-navigation/home_ui_home_module_warehouse.webp",
+      "kind": "image",
+      "width": 149,
+      "height": 164,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_home_module_workshop",
+      "path": "public/images/home-navigation/home_ui_home_module_workshop.webp",
+      "kind": "image",
+      "width": 151,
+      "height": 164,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_auto_lv1",
+      "path": "public/images/home-navigation/home_ui_tech_auto_lv1.webp",
+      "kind": "image",
+      "width": 104,
+      "height": 102,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_auto_lv2",
+      "path": "public/images/home-navigation/home_ui_tech_auto_lv2.webp",
+      "kind": "image",
+      "width": 105,
+      "height": 115,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_auto_lv3",
+      "path": "public/images/home-navigation/home_ui_tech_auto_lv3.webp",
+      "kind": "image",
+      "width": 153,
+      "height": 162,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_gather_lv1",
+      "path": "public/images/home-navigation/home_ui_tech_gather_lv1.webp",
+      "kind": "image",
+      "width": 112,
+      "height": 107,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_gather_lv2",
+      "path": "public/images/home-navigation/home_ui_tech_gather_lv2.webp",
+      "kind": "image",
+      "width": 122,
+      "height": 129,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_gather_lv3",
+      "path": "public/images/home-navigation/home_ui_tech_gather_lv3.webp",
+      "kind": "image",
+      "width": 90,
+      "height": 104,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_hero_lv1",
+      "path": "public/images/home-navigation/home_ui_tech_hero_lv1.webp",
+      "kind": "image",
+      "width": 117,
+      "height": 121,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_hero_lv2",
+      "path": "public/images/home-navigation/home_ui_tech_hero_lv2.webp",
+      "kind": "image",
+      "width": 103,
+      "height": 104,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_hero_lv3",
+      "path": "public/images/home-navigation/home_ui_tech_hero_lv3.webp",
+      "kind": "image",
+      "width": 111,
+      "height": 98,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_insurance_lv1",
+      "path": "public/images/home-navigation/home_ui_tech_insurance_lv1.webp",
+      "kind": "image",
+      "width": 118,
+      "height": 145,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_insurance_lv2",
+      "path": "public/images/home-navigation/home_ui_tech_insurance_lv2.webp",
+      "kind": "image",
+      "width": 116,
+      "height": 138,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_insurance_lv3",
+      "path": "public/images/home-navigation/home_ui_tech_insurance_lv3.webp",
+      "kind": "image",
+      "width": 118,
+      "height": 117,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_ring_lv1",
+      "path": "public/images/home-navigation/home_ui_tech_ring_lv1.webp",
+      "kind": "image",
+      "width": 118,
+      "height": 98,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_ring_lv2",
+      "path": "public/images/home-navigation/home_ui_tech_ring_lv2.webp",
+      "kind": "image",
+      "width": 125,
+      "height": 121,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_ring_lv3",
+      "path": "public/images/home-navigation/home_ui_tech_ring_lv3.webp",
+      "kind": "image",
+      "width": 104,
+      "height": 100,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_salvage_lv1",
+      "path": "public/images/home-navigation/home_ui_tech_salvage_lv1.webp",
+      "kind": "image",
+      "width": 101,
+      "height": 144,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_salvage_lv2",
+      "path": "public/images/home-navigation/home_ui_tech_salvage_lv2.webp",
+      "kind": "image",
+      "width": 95,
+      "height": 103,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_tech_salvage_lv3",
+      "path": "public/images/home-navigation/home_ui_tech_salvage_lv3.webp",
+      "kind": "image",
+      "width": 150,
+      "height": 150,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_module_icon_frost_ring",
+      "path": "public/images/home-navigation/home_ui_module_icon_frost_ring.webp",
+      "kind": "image",
+      "width": 162,
+      "height": 149,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_module_icon_pillar",
+      "path": "public/images/home-navigation/home_ui_module_icon_pillar.webp",
+      "kind": "image",
+      "width": 53,
+      "height": 74,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_module_icon_skycannon",
+      "path": "public/images/home-navigation/home_ui_module_icon_skycannon.webp",
+      "kind": "image",
+      "width": 125,
+      "height": 116,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_ui_icon_ring",
+      "path": "public/images/home-navigation/home_ui_ui_icon_ring.webp",
+      "kind": "image",
+      "width": 158,
+      "height": 160,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "home_ui_ui_icon_settings",
+      "path": "public/images/home-navigation/home_ui_ui_icon_settings.webp",
+      "kind": "image",
+      "width": 170,
+      "height": 171,
+      "category": "ui",
+      "priority": "P0",
+      "note": "主界面与子页用紧裁派生，保留原资源"
+    },
+    {
+      "id": "relic_025",
+      "path": "public/images/relic/relic_025.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：铁制尾羽（进攻）"
+    },
+    {
+      "id": "relic_026",
+      "path": "public/images/relic/relic_026.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：双联机括（进攻）"
+    },
+    {
+      "id": "relic_027",
+      "path": "public/images/relic/relic_027.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：铆钉囊（进攻）"
+    },
+    {
+      "id": "relic_028",
+      "path": "public/images/relic/relic_028.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：露滴虹吸管（采集）"
+    },
+    {
+      "id": "relic_029",
+      "path": "public/images/relic/relic_029.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：鹿角耙（采集）"
+    },
+    {
+      "id": "relic_030",
+      "path": "public/images/relic/relic_030.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：加固货箱（采集）"
+    },
+    {
+      "id": "relic_031",
+      "path": "public/images/relic/relic_031.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：铁壁护符（筹码）"
+    },
+    {
+      "id": "relic_032",
+      "path": "public/images/relic/relic_032.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "relic",
+      "priority": "P1",
+      "note": "遗物：信标导线（筹码）"
+    },
+    {
+      "id": "affix_013",
+      "path": "public/images/affix/affix_013.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：镀层硬皮"
+    },
+    {
+      "id": "affix_014",
+      "path": "public/images/affix/affix_014.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：疾行群"
+    },
+    {
+      "id": "affix_015",
+      "path": "public/images/affix/affix_015.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：厚皮猎物"
+    },
+    {
+      "id": "affix_016",
+      "path": "public/images/affix/affix_016.webp",
+      "kind": "image",
+      "width": 256,
+      "height": 256,
+      "category": "affix",
+      "priority": "P1",
+      "note": "魔潮词缀：脆壳"
+    },
+    {
+      "id": "incident_07",
+      "path": "public/images/incident/incident_07.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "incident",
+      "priority": "P1",
+      "note": "变局卡插画：余烬低语"
+    },
+    {
+      "id": "incident_08",
+      "path": "public/images/incident/incident_08.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "incident",
+      "priority": "P1",
+      "note": "变局卡插画：锈蚀石冢"
+    },
+    {
+      "id": "incident_09",
+      "path": "public/images/incident/incident_09.webp",
+      "kind": "image",
+      "width": 1280,
+      "height": 800,
+      "category": "incident",
+      "priority": "P1",
+      "note": "变局卡插画：棘丛阻路"
+    },
+    {
+      "id": "env_crypt",
+      "path": "public/images/env/env_crypt.webp",
+      "kind": "image",
+      "width": 1920,
+      "height": 1080,
+      "category": "env",
+      "priority": "P2",
+      "note": "地下石室战场背景 1920x1080（第 5 地图点 crypt）"
+    },
+    {
+      "id": "tower_sorcery_lv1",
+      "path": "public/images/tower/tower_sorcery_lv1.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "法术塔 1 级外观"
+    },
+    {
+      "id": "tower_sorcery_lv2",
+      "path": "public/images/tower/tower_sorcery_lv2.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "法术塔 2 级外观"
+    },
+    {
+      "id": "tower_sorcery_lv3",
+      "path": "public/images/tower/tower_sorcery_lv3.webp",
+      "kind": "image",
+      "width": 384,
+      "height": 384,
+      "category": "tower",
+      "priority": "P1",
+      "note": "法术塔 3 级外观"
+    },
+    {
+      "id": "obstacle_blood_stone",
+      "path": "public/images/battle-parts/obstacle_blood_stone.webp",
+      "kind": "image",
+      "width": 128,
+      "height": 128,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "阻挡区岩体：暗红结晶石板（复用共享库 jy 岩石变体，过渡素材，暗色洞窟专属岩体待生成）"
+    },
+    {
+      "id": "obstacle_moss_rock",
+      "path": "public/images/battle-parts/obstacle_moss_rock.webp",
+      "kind": "image",
+      "width": 128,
+      "height": 128,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "阻挡区岩体：苔藓圆岩（过渡素材，草绿调与洞窟地面略有偏差）"
+    },
+    {
+      "id": "obstacle_boulder",
+      "path": "public/images/battle-parts/obstacle_boulder.webp",
+      "kind": "image",
+      "width": 128,
+      "height": 128,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "阻挡区岩体：圆巨石（过渡素材，草底待替换为洞窟暗调）"
+    },
+    {
+      "id": "obstacle_slab",
+      "path": "public/images/battle-parts/obstacle_slab.webp",
+      "kind": "image",
+      "width": 128,
+      "height": 128,
+      "category": "world-sprite",
+      "priority": "P0",
+      "note": "阻挡区岩体：立石碑（过渡素材，草底待替换为洞窟暗调）"
+    }
+  ]
+}

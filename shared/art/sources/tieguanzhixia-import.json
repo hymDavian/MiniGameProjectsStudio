@@ -1,0 +1,44 @@
+{
+  "importedAt": "2026-12-20T10:01:20.955Z",
+  "sourceGame": "tieguanzhixia",
+  "sourcePath": "G:\\MyProjects\\agent-work\\MiniGameProjects\\minigames\\tieguanzhixia\\public",
+  "apply": true,
+  "entryCount": 49,
+  "added": 49,
+  "updated": 0,
+  "counts": {
+    "terrain": 3,
+    "characters": 31,
+    "icons": 5,
+    "audio": 9,
+    "ui": 1
+  },
+  "directories": {
+    "terrain/tgx": 3,
+    "characters/tgx/units": 12,
+    "characters/tgx/buildings": 19,
+    "icons/tgx/skills": 5,
+    "audio/tgx/sfx": 8,
+    "audio/tgx/bgm": 1,
+    "ui/tgx/bg": 1
+  },
+  "excluded": {
+    "heroPortraits": "images/heroes 3 张职业英雄形象（盾卫/游侠/法师），按英雄立绘惯例不入库",
+    "characterMix": "images/character 27 张未被源码引用，混杂徽章与立绘，不入库",
+    "generatedSamples": "generated/<uuid>/ 为角色样例查看器（CharacterSampleViewer）调试图",
+    "generatedAssetsCopy": "images/generated-assets 为 units/structures 的带哈希重复副本",
+    "fallbackIcon": "images/icon 单张英雄 fallback 图标，未纳入通用库",
+    "promoMaterials": "images/processed、project-covers、project-icons 为提审物料",
+    "titledBackgrounds": "images/bg 两张带“铁冠之下”标题文字的主视觉背景，含品牌字样",
+    "terrainSource": "images/terrain/src 为带哈希源副本，只取根目录成品纹理",
+    "unusedAudio": "audio/sfx/ai_sfx_* 与 audio/bgm/ai_music_* 未被源码引用",
+    "characterAtlas": "characters/iron-guard 为本游戏专属角色部件图集与清单配置",
+    "buildCopy": "channels/taptap/public 为渠道构建副本，与 public 逐文件同哈希",
+    "diagnostics": "docs/diagnostics、material/ 为调试图与提审草稿/截图"
+  },
+  "notes": {
+    "origin": "minigames/tieguanzhixia/public",
+    "naming": "公共库文件名 tgx- 前缀，路径 terrain/tgx、characters/tgx/{units,buildings}、icons/tgx/skills、audio/tgx/{sfx,bgm}、ui/tgx/bg；catalog 前缀 terrain.tgx.* / characters.tgx.* / icons.tgx.* / audio.tgx.* / ui.tgx.*"
+  },
+  "usage": "node tools/pipeline.mjs copy-art --game <id> --asset <catalog id>"
+}

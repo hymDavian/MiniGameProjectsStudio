@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.heal",
+  "title": "pixelfx · Heal",
+  "purpose_zh": "回复 / 治疗",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "holy/heal"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 24,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

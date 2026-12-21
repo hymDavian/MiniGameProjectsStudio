@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.lightning_strike",
+  "title": "pixelfx · Lightning strike",
+  "purpose_zh": "英雄技能 / 落雷",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "lightning/lightning-strike"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 37,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

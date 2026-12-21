@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/d3c8dceb-9870-4d7c-9730-85bc8da48b13/00.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/d3c8dceb-9870-4d7c-9730-85bc8da48b13/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1536,
+      "height": 1536,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 2359296
+    },
+    {
+      "path": "public/generated/d3c8dceb-9870-4d7c-9730-85bc8da48b13/01.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/d3c8dceb-9870-4d7c-9730-85bc8da48b13/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "右侧触手",
+      "description": "提取画面右侧的紫色触手，不包含圆球身体主体部分",
+      "bounding_box": {
+        "absolute": [
+          945,
+          730,
+          1325,
+          1090
+        ],
+        "normalized": [
+          615,
+          475,
+          863,
+          710
+        ]
+      },
+      "width": 1155,
+      "height": 1094,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1263570
+    },
+    {
+      "path": "public/generated/d3c8dceb-9870-4d7c-9730-85bc8da48b13/02.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/d3c8dceb-9870-4d7c-9730-85bc8da48b13/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "左侧触手",
+      "description": "提取画面左侧的紫色触手，不包含圆球身体主体部分",
+      "bounding_box": {
+        "absolute": [
+          212,
+          745,
+          641,
+          1152
+        ],
+        "normalized": [
+          138,
+          485,
+          417,
+          750
+        ]
+      },
+      "width": 1203,
+      "height": 1138,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1369014
+    },
+    {
+      "path": "public/generated/d3c8dceb-9870-4d7c-9730-85bc8da48b13/03.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/d3c8dceb-9870-4d7c-9730-85bc8da48b13/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "裂隙幼体圆球身体主体",
+      "description": "提取裂隙幼体的圆球身体主体，包含双眼、两根小尖角与所有发光蓝色裂纹，不包含左右两侧的触手",
+      "bounding_box": {
+        "absolute": [
+          427,
+          382,
+          1099,
+          1116
+        ],
+        "normalized": [
+          278,
+          249,
+          715,
+          727
+        ]
+      },
+      "width": 1112,
+      "height": 1214,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1349968
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1536,
+    "height": 1536
+  }
+}

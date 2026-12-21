@@ -1,0 +1,19 @@
+{
+  "id": "arcane/magic-circle-cast",
+  "key": "magic_circle",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    200,
+    220
+  ],
+  "columns": 8,
+  "frames": 48,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 3984,
+  "pivot": [
+    100,
+    192
+  ],
+  "loop": false
+}

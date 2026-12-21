@@ -1,0 +1,70 @@
+{
+    "size": [
+        128,
+        128
+    ],
+    "animations": [
+        {
+            "name": "idle",
+            "totalFrame": 32,
+            "frameLength": 8,
+            "faceDirection": [
+                "east",
+                "north",
+                "west",
+                "south"
+            ],
+            "loop": true
+        },
+        {
+            "name": "walk",
+            "totalFrame": 32,
+            "frameLength": 8,
+            "faceDirection": [
+                "south",
+                "east",
+                "north",
+                "west"
+            ],
+            "loop": true
+        },
+        {
+            "name": "hurt",
+            "totalFrame": 32,
+            "frameLength": 8,
+            "faceDirection": [
+                "south",
+                "east",
+                "north",
+                "west"
+            ],
+            "loop": true
+        },
+        {
+            "name": "dead",
+            "totalFrame": 32,
+            "frameLength": 8,
+            "faceDirection": [
+                "south",
+                "east",
+                "north",
+                "west"
+            ],
+            "loop": false
+        },
+        {
+            "name": "skill-1",
+            "totalFrame": 16,
+            "frameLength": 8,
+            "faceDirection": [
+                "east",
+                "west"
+            ],
+            "loop": false
+        },
+        {
+            "name": "head",
+            "frame": 8
+        }
+    ]
+}

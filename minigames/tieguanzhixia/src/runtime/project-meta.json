@@ -1,0 +1,7 @@
+{
+  "projectId": "64abf8e8-e85f-43bd-b332-21e0f38ccd82",
+  "runtimeServices": {
+    "iap": true,
+    "assets": true
+  }
+}

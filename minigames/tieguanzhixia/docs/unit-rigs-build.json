@@ -1,0 +1,2403 @@
+{
+ "ally_shield": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     62,
+     182,
+     49,
+     53
+    ]
+   },
+   {
+    "name": "躯干（含护甲与披挂）",
+    "kind": "torso",
+    "bone": "torso",
+    "rect": [
+     70,
+     100,
+     101,
+     112
+    ]
+   },
+   {
+    "name": "头部（含头盔）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     86,
+     21,
+     86,
+     94
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     146,
+     114,
+     22,
+     50
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     139,
+     182,
+     41,
+     51
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     48,
+     107,
+     74,
+     72
+    ]
+   },
+   {
+    "name": "武器与盾牌",
+    "kind": "accessory",
+    "bone": "armBack",
+    "rect": [
+     160,
+     112,
+     49,
+     81
+    ]
+   },
+   {
+    "name": "武器与盾牌",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     48,
+     152,
+     74,
+     27
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   219
+  ],
+  "foot": [
+   128,
+   235
+  ],
+  "contentHeight": 214,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 235
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 120,
+    "y": 212
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 120,
+    "y": 212
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 136,
+    "y": 105
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 90,
+    "y": 144
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 157,
+    "y": 136
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 156,
+    "y": 198
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 90,
+    "y": 200
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 85,
+    "y": 179
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 157,
+    "y": 164
+   }
+  ]
+ },
+ "ally_rider": {
+  "layers": [
+   {
+    "name": "马的后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     68,
+     178,
+     48,
+     51
+    ]
+   },
+   {
+    "name": "马的前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     136,
+     178,
+     40,
+     57
+    ]
+   },
+   {
+    "name": "马的躯干",
+    "kind": "torso",
+    "bone": "torso",
+    "rect": [
+     37,
+     86,
+     181,
+     139
+    ]
+   },
+   {
+    "name": "骑手的腿",
+    "kind": "other",
+    "bone": "torso",
+    "rect": [
+     97,
+     130,
+     36,
+     58
+    ]
+   },
+   {
+    "name": "骑手的躯干（蓝白铠甲）",
+    "kind": "torso",
+    "bone": "torso",
+    "rect": [
+     82,
+     89,
+     72,
+     65
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     139,
+     103,
+     18,
+     27
+    ]
+   },
+   {
+    "name": "骑手的头部（含蓝头盔与羽饰）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     90,
+     21,
+     60,
+     74
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     82,
+     106,
+     28,
+     34
+    ]
+   },
+   {
+    "name": "长矛",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     56,
+     40,
+     158,
+     131
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   343
+  ],
+  "foot": [
+   128,
+   235
+  ],
+  "contentHeight": 214,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 235
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 128,
+    "y": 225
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 128,
+    "y": 225
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 121,
+    "y": 89
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 96,
+    "y": 122
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 146,
+    "y": 117
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 155,
+    "y": 201
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 90,
+    "y": 200
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 96,
+    "y": 140
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 148,
+    "y": 130
+   }
+  ]
+ },
+ "ally_worker": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     151,
+     190,
+     47,
+     43
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     172,
+     109,
+     27,
+     63
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     94,
+     185,
+     44,
+     50
+    ]
+   },
+   {
+    "name": "躯干（棕色上衣与围裙）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     100,
+     86,
+     89,
+     115
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     90,
+     91,
+     49,
+     80
+    ]
+   },
+   {
+    "name": "头部（含米色头巾）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     103,
+     21,
+     92,
+     73
+    ]
+   },
+   {
+    "name": "肩扛的镐子",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     56,
+     72,
+     91,
+     83
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   194
+  ],
+  "foot": [
+   128,
+   235
+  ],
+  "contentHeight": 214,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 235
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 126,
+    "y": 163
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 126,
+    "y": 163
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 149,
+    "y": 94
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 114,
+    "y": 125
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 185,
+    "y": 109
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 116,
+    "y": 185
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 174,
+    "y": 190
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 114,
+    "y": 171
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 185,
+    "y": 172
+   }
+  ]
+ },
+ "ally_medic": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     120,
+     186,
+     38,
+     44
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     80,
+     184,
+     34,
+     50
+    ]
+   },
+   {
+    "name": "躯干（白长袍与青绿披肩）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     75,
+     84,
+     79,
+     117
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     144,
+     120,
+     23,
+     40
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     69,
+     121,
+     30,
+     46
+    ]
+   },
+   {
+    "name": "头部（含白色兜帽）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     73,
+     22,
+     78,
+     76
+    ]
+   },
+   {
+    "name": "手提的医疗箱",
+    "kind": "accessory",
+    "bone": "armBack",
+    "rect": [
+     142,
+     151,
+     44,
+     48
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   169
+  ],
+  "foot": [
+   128,
+   234
+  ],
+  "contentHeight": 212,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 234
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 127,
+    "y": 162
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 127,
+    "y": 162
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 112,
+    "y": 98
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 84,
+    "y": 121
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 151,
+    "y": 138
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 97,
+    "y": 184
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 139,
+    "y": 186
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 84,
+    "y": 167
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 155,
+    "y": 160
+   }
+  ]
+ },
+ "ally_archer": {
+  "layers": [
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     51,
+     186,
+     40,
+     48
+    ]
+   },
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     128,
+     186,
+     41,
+     47
+    ]
+   },
+   {
+    "name": "躯干（含蓝衣与绿披风）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     26,
+     87,
+     142,
+     119
+    ]
+   },
+   {
+    "name": "箭袋",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     56,
+     132,
+     30,
+     54
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     52,
+     92,
+     61,
+     23
+    ]
+   },
+   {
+    "name": "头部（含棕色头盔）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     84,
+     42,
+     70,
+     62
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     151,
+     110,
+     52,
+     24
+    ]
+   },
+   {
+    "name": "长弓与箭矢",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     108,
+     21,
+     123,
+     180
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   355
+  ],
+  "foot": [
+   128,
+   234
+  ],
+  "contentHeight": 213,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 234
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 128,
+    "y": 163
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 128,
+    "y": 163
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 122,
+    "y": 96
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 166,
+    "y": 124
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 93,
+    "y": 105
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 71,
+    "y": 186
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 148,
+    "y": 186
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 177,
+    "y": 134
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 82,
+    "y": 115
+   }
+  ]
+ },
+ "ally_flyer": {
+  "layers": [
+   {
+    "name": "背上的白色翅膀",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     22,
+     23,
+     186,
+     135
+    ]
+   },
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     91,
+     192,
+     30,
+     40
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     121,
+     193,
+     33,
+     30
+    ]
+   },
+   {
+    "name": "躯干",
+    "kind": "torso",
+    "bone": "torso",
+    "rect": [
+     70,
+     120,
+     97,
+     80
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     165,
+     138,
+     32,
+     18
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     125,
+     130,
+     46,
+     19
+    ]
+   },
+   {
+    "name": "头部（含头盔）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     122,
+     59,
+     58,
+     70
+    ]
+   },
+   {
+    "name": "手中的长弓与箭矢",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     161,
+     116,
+     74,
+     42
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   263
+  ],
+  "foot": [
+   128,
+   232
+  ],
+  "contentHeight": 209,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 232
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 118,
+    "y": 200
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 118,
+    "y": 200
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 152,
+    "y": 123
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 146,
+    "y": 140
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 166,
+    "y": 150
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 140,
+    "y": 197
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 108,
+    "y": 196
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 148,
+    "y": 149
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 181,
+    "y": 156
+   }
+  ]
+ },
+ "ally_wader": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     139,
+     181,
+     38,
+     49
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     157,
+     113,
+     20,
+     58
+    ]
+   },
+   {
+    "name": "躯干（绿色斗篷与腰带皮囊）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     96,
+     112,
+     80,
+     77
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     105,
+     182,
+     34,
+     53
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     83,
+     108,
+     44,
+     42
+    ]
+   },
+   {
+    "name": "头部（含绿色兜帽）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     95,
+     39,
+     77,
+     85
+    ]
+   },
+   {
+    "name": "手中的长矛",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     78,
+     20,
+     25,
+     214
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   269
+  ],
+  "foot": [
+   128,
+   235
+  ],
+  "contentHeight": 215,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 235
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 126,
+    "y": 162
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 126,
+    "y": 162
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 129,
+    "y": 104
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 112,
+    "y": 127
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 167,
+    "y": 113
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 122,
+    "y": 182
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 158,
+    "y": 181
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 105,
+    "y": 150
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 167,
+    "y": 171
+   }
+  ]
+ },
+ "foe_grunt": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     56,
+     187,
+     42,
+     48
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     146,
+     186,
+     42,
+     46
+    ]
+   },
+   {
+    "name": "躯干（红色束腰衣与肩甲）",
+    "kind": "torso",
+    "bone": "torso",
+    "rect": [
+     72,
+     76,
+     104,
+     132
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     152,
+     94,
+     28,
+     64
+    ]
+   },
+   {
+    "name": "头部（含金属头盔）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     99,
+     21,
+     82,
+     76
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     50,
+     77,
+     68,
+     68
+    ]
+   },
+   {
+    "name": "手中的短剑",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     41,
+     135,
+     81,
+     52
+    ]
+   },
+   {
+    "name": "手中的圆盾",
+    "kind": "accessory",
+    "bone": "armBack",
+    "rect": [
+     173,
+     114,
+     43,
+     76
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   254
+  ],
+  "foot": [
+   128,
+   235
+  ],
+  "contentHeight": 214,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 235
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 124,
+    "y": 208
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 124,
+    "y": 208
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 145,
+    "y": 84
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 93,
+    "y": 104
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 166,
+    "y": 127
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 161,
+    "y": 197
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 82,
+    "y": 200
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 84,
+    "y": 145
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 166,
+    "y": 158
+   }
+  ]
+ },
+ "foe_brute": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     64,
+     182,
+     48,
+     50
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     137,
+     176,
+     54,
+     58
+    ]
+   },
+   {
+    "name": "躯干（铆钉铠甲与红色披风）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     76,
+     73,
+     151,
+     136
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     148,
+     108,
+     52,
+     69
+    ]
+   },
+   {
+    "name": "头部（含尖刺金属头盔）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     89,
+     21,
+     63,
+     75
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     44,
+     89,
+     43,
+     56
+    ]
+   },
+   {
+    "name": "肩扛的狼牙棒",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     24,
+     26,
+     207,
+     104
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   375
+  ],
+  "foot": [
+   128,
+   234
+  ],
+  "contentHeight": 213,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 234
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 126,
+    "y": 163
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 126,
+    "y": 163
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 103,
+    "y": 93
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 79,
+    "y": 125
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 168,
+    "y": 132
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 164,
+    "y": 176
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 88,
+    "y": 182
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 65,
+    "y": 145
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 174,
+    "y": 177
+   }
+  ]
+ },
+ "foe_archer": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     32,
+     182,
+     51,
+     53
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     112,
+     175,
+     50,
+     58
+    ]
+   },
+   {
+    "name": "腰侧箭袋",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     33,
+     124,
+     39,
+     69
+    ]
+   },
+   {
+    "name": "躯干（绿色束腰外衣与腰带）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     36,
+     81,
+     116,
+     122
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     36,
+     84,
+     71,
+     34
+    ]
+   },
+   {
+    "name": "头部（含红色兜帽）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     68,
+     28,
+     80,
+     77
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     126,
+     110,
+     68,
+     29
+    ]
+   },
+   {
+    "name": "手中的长弓与箭矢",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     100,
+     21,
+     124,
+     169
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   288
+  ],
+  "foot": [
+   128,
+   235
+  ],
+  "contentHeight": 214,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 235
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 128,
+    "y": 163
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 128,
+    "y": 163
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 115,
+    "y": 97
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 152,
+    "y": 124
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 92,
+    "y": 106
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 137,
+    "y": 175
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 57,
+    "y": 182
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 160,
+    "y": 139
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 71,
+    "y": 118
+   }
+  ]
+ },
+ "foe_medic": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     87,
+     198,
+     34,
+     38
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     76,
+     99,
+     37,
+     68
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     128,
+     197,
+     39,
+     33
+    ]
+   },
+   {
+    "name": "躯干（红褐色长袍与腰带）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     76,
+     92,
+     92,
+     116
+    ]
+   },
+   {
+    "name": "头部（含红褐色兜帽）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     56,
+     20,
+     105,
+     127
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     148,
+     111,
+     25,
+     48
+    ]
+   },
+   {
+    "name": "手提的红十字医疗箱",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     151,
+     150,
+     48,
+     54
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   187
+  ],
+  "foot": [
+   128,
+   236
+  ],
+  "contentHeight": 216,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 236
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 126,
+    "y": 164
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 126,
+    "y": 164
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 122,
+    "y": 96
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 155,
+    "y": 135
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 99,
+    "y": 124
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 147,
+    "y": 197
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 104,
+    "y": 198
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 160,
+    "y": 159
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 94,
+    "y": 167
+   }
+  ]
+ },
+ "foe_flyer": {
+  "layers": [
+   {
+    "name": "背上的蝙蝠翅膀",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     21,
+     34,
+     213,
+     114
+    ]
+   },
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     134,
+     170,
+     38,
+     43
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     92,
+     175,
+     42,
+     47
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     164,
+     143,
+     32,
+     16
+    ]
+   },
+   {
+    "name": "躯干（斗篷）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     88,
+     118,
+     81,
+     72
+    ]
+   },
+   {
+    "name": "头部（含兜帽）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     124,
+     79,
+     60,
+     54
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     118,
+     132,
+     49,
+     20
+    ]
+   },
+   {
+    "name": "手中的弩与箭",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     158,
+     124,
+     72,
+     38
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   232
+  ],
+  "foot": [
+   128,
+   222
+  ],
+  "contentHeight": 188,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 222
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 127,
+    "y": 158
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 127,
+    "y": 158
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 155,
+    "y": 112
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 140,
+    "y": 142
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 172,
+    "y": 150
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 113,
+    "y": 175
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 153,
+    "y": 170
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 142,
+    "y": 152
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 180,
+    "y": 159
+   }
+  ]
+ },
+ "hero_ranger": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     127,
+     187,
+     36,
+     43
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     88,
+     184,
+     33,
+     50
+    ]
+   },
+   {
+    "name": "躯干（绿色披风与皮甲）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     44,
+     95,
+     124,
+     126
+    ]
+   },
+   {
+    "name": "背后的箭袋",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     146,
+     135,
+     36,
+     45
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     144,
+     132,
+     29,
+     42
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     95,
+     122,
+     39,
+     38
+    ]
+   },
+   {
+    "name": "头部（含绿色兜帽）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     67,
+     21,
+     102,
+     93
+    ]
+   },
+   {
+    "name": "手中的长弓与箭矢",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     85,
+     60,
+     126,
+     128
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   267
+  ],
+  "foot": [
+   128,
+   234
+  ],
+  "contentHeight": 213,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 234
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 126,
+    "y": 163
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 126,
+    "y": 163
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 126,
+    "y": 99
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 112,
+    "y": 141
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 156,
+    "y": 147
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 104,
+    "y": 184
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 145,
+    "y": 187
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 114,
+    "y": 160
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 158,
+    "y": 174
+   }
+  ]
+ },
+ "hero_mage": {
+  "layers": [
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     64,
+     211,
+     30,
+     24
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     110,
+     210,
+     36,
+     24
+    ]
+   },
+   {
+    "name": "躯干（紫色斗篷）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     32,
+     88,
+     110,
+     129
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     46,
+     80,
+     64,
+     52
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     89,
+     112,
+     80,
+     47
+    ]
+   },
+   {
+    "name": "头部（含紫色兜帽与发光紫眼）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     56,
+     21,
+     106,
+     100
+    ]
+   },
+   {
+    "name": "顶端带橙色火球的法杖",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     190,
+     34,
+     24,
+     38
+    ]
+   },
+   {
+    "name": "顶端带橙色火球的法杖",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     97,
+     56,
+     128,
+     162
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   317
+  ],
+  "foot": [
+   128,
+   235
+  ],
+  "contentHeight": 214,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 235
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 128,
+    "y": 163
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 128,
+    "y": 163
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 127,
+    "y": 103
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 129,
+    "y": 133
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 92,
+    "y": 111
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 128,
+    "y": 210
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 79,
+    "y": 211
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 129,
+    "y": 159
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 78,
+    "y": 132
+   }
+  ]
+ },
+ "hero_guard": {
+  "layers": [
+   {
+    "name": "躯干（蓝金盔甲与披风）",
+    "kind": "cloth",
+    "bone": "torso",
+    "rect": [
+     46,
+     89,
+     128,
+     132
+    ]
+   },
+   {
+    "name": "后侧手臂",
+    "kind": "armBack",
+    "bone": "armBack",
+    "rect": [
+     68,
+     100,
+     55,
+     40
+    ]
+   },
+   {
+    "name": "后腿",
+    "kind": "legBack",
+    "bone": "legBack",
+    "rect": [
+     132,
+     183,
+     42,
+     50
+    ]
+   },
+   {
+    "name": "前腿",
+    "kind": "legFront",
+    "bone": "legFront",
+    "rect": [
+     80,
+     184,
+     42,
+     51
+    ]
+   },
+   {
+    "name": "头部（含金色王冠）",
+    "kind": "head",
+    "bone": "head",
+    "rect": [
+     84,
+     22,
+     74,
+     84
+    ]
+   },
+   {
+    "name": "前侧手臂",
+    "kind": "armFront",
+    "bone": "armFront",
+    "rect": [
+     66,
+     132,
+     38,
+     56
+    ]
+   },
+   {
+    "name": "手中的短剑",
+    "kind": "accessory",
+    "bone": "armFront",
+    "rect": [
+     66,
+     132,
+     90,
+     55
+    ]
+   },
+   {
+    "name": "手中的盾牌",
+    "kind": "accessory",
+    "bone": "armBack",
+    "rect": [
+     146,
+     85,
+     64,
+     120
+    ]
+   }
+  ],
+  "atlas": [
+   256,
+   274
+  ],
+  "foot": [
+   128,
+   235
+  ],
+  "contentHeight": 213,
+  "bones": [
+   {
+    "id": "root",
+    "parent": null,
+    "x": 128,
+    "y": 235
+   },
+   {
+    "id": "hip",
+    "parent": "root",
+    "x": 128,
+    "y": 164
+   },
+   {
+    "id": "torso",
+    "parent": "hip",
+    "x": 128,
+    "y": 164
+   },
+   {
+    "id": "head",
+    "parent": "torso",
+    "x": 133,
+    "y": 98
+   },
+   {
+    "id": "armFront",
+    "parent": "torso",
+    "x": 92,
+    "y": 151
+   },
+   {
+    "id": "armBack",
+    "parent": "torso",
+    "x": 102,
+    "y": 118
+   },
+   {
+    "id": "legFront",
+    "parent": "root",
+    "x": 101,
+    "y": 184
+   },
+   {
+    "id": "legBack",
+    "parent": "root",
+    "x": 153,
+    "y": 183
+   },
+   {
+    "id": "weapon",
+    "parent": "armFront",
+    "x": 85,
+    "y": 188
+   },
+   {
+    "id": "shield",
+    "parent": "armBack",
+    "x": 95,
+    "y": 140
+   }
+  ]
+ }
+}

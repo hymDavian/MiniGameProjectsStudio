@@ -1,0 +1,19 @@
+{
+  "id": "ui/confetti",
+  "key": "confetti",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    200,
+    140
+  ],
+  "columns": 6,
+  "frames": 42,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 3486,
+  "pivot": [
+    100,
+    126
+  ],
+  "loop": false
+}

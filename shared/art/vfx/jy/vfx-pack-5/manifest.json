@@ -1,0 +1,17 @@
+{
+  "impact_fire_burst": "impact_fire_burst_2x5_f64.png",
+  "impact_ice_shatter": "impact_ice_shatter_2x5_f64.png",
+  "impact_lightning_blast": "impact_lightning_blast_2x5_f64.png",
+  "impact_poison_cloud": "impact_poison_cloud_2x5_f64.png",
+  "impact_holy_explosion": "impact_holy_explosion_2x5_f64.png",
+  "impact_shadow_burst": "impact_shadow_burst_2x5_f64.png",
+  "impact_earth_shatter": "impact_earth_shatter_2x5_f64.png",
+  "impact_wind_burst": "impact_wind_burst_2x5_f64.png",
+  "impact_arcane_explosion": "impact_arcane_explosion_2x5_f64.png",
+  "impact_water_splash": "impact_water_splash_2x5_f64.png",
+  "impact_blood_spray": "impact_blood_spray_2x5_f64.png",
+  "impact_metal_spark": "impact_metal_spark_2x5_f64.png",
+  "impact_psychic_ripple": "impact_psychic_ripple_2x5_f64.png",
+  "impact_necrotic_touch": "impact_necrotic_touch_2x5_f64.png",
+  "impact_crystal_burst": "impact_crystal_burst_2x5_f64.png"
+}

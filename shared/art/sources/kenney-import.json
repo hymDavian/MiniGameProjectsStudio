@@ -1,0 +1,52 @@
+{
+  "importedAt": "2026-12-19T01:07:47.601Z",
+  "sourceGame": "kenney",
+  "sourcePath": "G:\\MyProjects\\资源",
+  "apply": true,
+  "entryCount": 577,
+  "added": 577,
+  "updated": 0,
+  "counts": {
+    "terrain": 424,
+    "data": 4,
+    "promo": 3,
+    "characters": 50,
+    "vfx": 96
+  },
+  "directories": {
+    "terrain/kn/foliage/default/leaves": 44,
+    "terrain/kn/foliage/default/base": 62,
+    "terrain/kn/foliage/retina/leaves": 44,
+    "terrain/kn/foliage/retina/base": 62,
+    "terrain/kn/foliage/sheet": 4,
+    "terrain/kn/foliage/tilesheet": 2,
+    "terrain/kn/foliage/vector": 1,
+    "promo": 3,
+    "terrain/kn/medieval-rts/default/environment": 21,
+    "terrain/kn/medieval-rts/default/structure": 23,
+    "terrain/kn/medieval-rts/default/tile": 58,
+    "characters/kn/medieval-rts/default/unit": 24,
+    "terrain/kn/medieval-rts/retina/environment": 21,
+    "terrain/kn/medieval-rts/retina/structure": 23,
+    "terrain/kn/medieval-rts/retina/tile": 58,
+    "characters/kn/medieval-rts/retina/unit": 24,
+    "characters/kn/medieval-rts/sheet": 4,
+    "terrain/kn/medieval-rts/tilesheet": 2,
+    "terrain/kn/medieval-rts/vector": 1,
+    "vfx/kn/particle/rotated": 16,
+    "vfx/kn/particle": 80
+  },
+  "excluded": {
+    "thumbsDb": "Windows Thumbs.db 缓存",
+    "swf": "SWF 旧格式，矢量已收 SVG",
+    "blackBackgroundParticle": "PNG (Black background) 与透明底粒子图同图异底，只收透明底版本",
+    "unityPackage": "Unity samples/*.unitypackage 为引擎专用示例工程",
+    "previewsBranding": "Preview_KenneyNL.png 为品牌预览，不入库",
+    "licenseTxt": "License.txt / Tilesheet info.txt 归档到 sources/licenses/"
+  },
+  "notes": {
+    "origin": "G:\\MyProjects\\资源\\kenney_foliage-pack、kenney_medieval-rts、kenney_particle-pack",
+    "naming": "公共库路径 terrain/kn、characters/kn、vfx/kn、promo/kn-*，catalog 前缀 terrain.kn.* / characters.kn.* / vfx.kn.* / data.kn.* / promo.kn.*"
+  },
+  "usage": "node tools/pipeline.mjs copy-art --game <id> --asset <catalog id>"
+}

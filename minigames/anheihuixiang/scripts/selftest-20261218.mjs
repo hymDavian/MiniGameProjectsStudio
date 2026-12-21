@@ -659,4 +659,62 @@ check('blizzard single tap locks nearest enemy within range', () => {
     });
 }
 
+// --- stamina drain + loot rebalance (2026-12-19) ---
+{
+    const { dropItemCount, guaranteedDropRarity } = await import('../src/game/dropPolicy.js');
+    check('stamina drain is 1% max life + 5 flat per second', () => {
+        assert.equal(TUNING.player.sprintDrainLifeRatioPerSec, 0.01);
+        assert.equal(TUNING.player.sprintDrainFlatPerSec, 5);
+        const ctx = { time: 0, addFloating() {}, playerDeath() {} };
+        const mk = (stamina, sprinting) => ({
+            player: { hp: 1000, mana: 500, stamina, sprinting, sprintLocked: false, deathSave: { active: false } },
+            stats: { maxLife: 1000, maxMana: 500, lifeRegen: 0, manaRegen: 0, manaRegenPercent: 0 },
+        });
+        const a = mk(500, true);
+        WorldSystem.prototype.updateRegen.call(ctx, a, 1);
+        assert.equal(a.player.stamina, 485);
+        const b = mk(5, true);
+        WorldSystem.prototype.updateRegen.call(ctx, b, 1);
+        assert.equal(b.player.stamina, 0);
+        assert.equal(b.player.sprinting, false);
+        assert.equal(b.player.sprintLocked, true);
+        const c = mk(0, false);
+        WorldSystem.prototype.updateRegen.call(ctx, c, 1);
+        assert.equal(c.player.stamina, 60);
+    });
+
+    check('elite/boss rare guarantee with single-item floors', () => {
+        assert.equal(TUNING.loot.eliteDropCount, 1);
+        assert.equal(TUNING.loot.bossDropCount, 2);
+        assert.equal(TUNING.loot.eliteRareGuarantee, true);
+        assert.equal(TUNING.loot.bossRareGuarantee, true);
+        const cfg = TUNING.loot;
+        const elite = { isElite: true }, boss = { isBoss: true };
+        const champ = { isChampion: true }, normal = {};
+        assert.equal(dropItemCount(elite, cfg, () => false), 1);
+        assert.equal(dropItemCount(boss, cfg, () => false), 2);
+        assert.equal(dropItemCount(champ, cfg, () => false), 0);
+        assert.equal(dropItemCount(champ, cfg, () => true), 1);
+        assert.equal(dropItemCount(normal, cfg, () => false), 0);
+        assert.equal(dropItemCount(normal, cfg, () => true), 1);
+        assert.equal(guaranteedDropRarity(elite, 0, cfg), 'rare');
+        assert.equal(guaranteedDropRarity(boss, 0, cfg), 'rare');
+        assert.equal(guaranteedDropRarity(boss, 1, cfg), 'rare');
+        assert.equal(guaranteedDropRarity(champ, 0, cfg), null);
+        assert.equal(guaranteedDropRarity(normal, 0, cfg), null);
+        // 关掉保底开关后回到权重轮盘，bossFirstRare 仍保首件。
+        const off = { ...cfg, eliteRareGuarantee: false, bossRareGuarantee: false };
+        assert.equal(guaranteedDropRarity(elite, 0, off), null);
+        assert.equal(guaranteedDropRarity(boss, 0, off), 'rare');
+        assert.equal(guaranteedDropRarity(boss, 1, off), null);
+    });
+
+    check('magic+ weights lowered on champion/elite/boss, normal untouched', () => {
+        assert.deepEqual(TUNING.rarity.normal, { normal: 1000, superior: 90, magic: 50, rare: 10, set: 3, unique: 2 });
+        assert.deepEqual(TUNING.rarity.champion, { normal: 350, superior: 90, magic: 25, rare: 4, set: 1, unique: 1 });
+        assert.deepEqual(TUNING.rarity.elite, { normal: 100, superior: 100, magic: 42, rare: 32, set: 11, unique: 4 });
+        assert.deepEqual(TUNING.rarity.boss, { normal: 0, superior: 20, magic: 112, rare: 210, set: 63, unique: 56 });
+    });
+}
+
 if (!process.exitCode) console.log(`ALL PASS (${ok.length})`);

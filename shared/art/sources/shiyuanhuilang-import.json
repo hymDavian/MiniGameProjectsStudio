@@ -1,20 +1,63 @@
 {
-  "importedAt": "2026-12-07T14:59:50.946Z",
+  "importedAt": "2026-12-19T01:05:44.965Z",
   "sourceGame": "shiyuanhuilang",
   "sourcePath": "G:\\MyProjects\\233\\shiyuanhuilang\\public",
-  "added": 0,
-  "updated": 202,
+  "apply": true,
+  "entryCount": 1362,
+  "added": 1161,
+  "updated": 201,
   "counts": {
+    "icons": 154,
+    "characters": 117,
+    "ui": 40,
+    "data": 14,
+    "vfx": 89,
+    "audio": 945,
+    "promo": 3
+  },
+  "directories": {
     "icons": 87,
-    "audio": 109,
-    "sceneTiles": 6
+    "icons/sy/equipment": 24,
+    "icons/sy/relic": 20,
+    "icons/sy/event": 23,
+    "characters/sy/portraits": 43,
+    "ui/sy/9slice": 2,
+    "characters/sy/enemy": 18,
+    "characters/sy/attack": 42,
+    "characters/sy/animations/bell-shaman/attack": 2,
+    "characters/sy/animations/bell-shaman/walk": 2,
+    "characters/sy/animations/chanter/walk": 2,
+    "characters/sy/animations/fire-mage/walk": 2,
+    "characters/sy/animations/frost-fox/attack": 2,
+    "characters/sy/animations/frost-fox/walk": 2,
+    "characters/sy/animations/hound-guard/attack": 2,
+    "characters/sy/animations/hound-guard/walk": 2,
+    "characters/sy/animations/night-stalker/attack": 2,
+    "characters/sy/animations/priest/walk": 2,
+    "characters/sy/animations/ranger/walk": 2,
+    "characters/sy/animations/shield-guard/walk": 2,
+    "characters/sy/animations/summoner/walk": 2,
+    "characters/sy/animations/warlock/walk": 2,
+    "vfx/sy": 89,
+    "ui/sy/bg": 2,
+    "ui/sy/seal": 10,
+    "ui/sy/generated": 19,
+    "ui/sy": 1,
+    "ui": 6,
+    "audio": 130,
+    "audio/voice": 815,
+    "promo": 3
   },
   "excluded": {
-    "voice": "角色语音，绑定英灵人设，不入库",
-    "characterEnemyImages": "立绘/敌怪立绘/装备图，玩法与题材绑定",
-    "battleFx": "战斗特效序列帧体积大且与技能 ID 强绑定",
-    "bgm": "曲目与噬渊氛围强绑定，其他游戏需单独选曲",
-    "animations": "Spine/行走动画包按英雄 ID 组织，非通用"
+    "optAndRuntime": "images/opt、images/runtime 是原图的压缩副本，与原图重复",
+    "processed": "images/processed 的圆角图标与 project-icons 重复",
+    "screenshots": "screenshots 为运行截图，不属于可复用素材",
+    "vendorAndSdk": "vendor/*.js、platform-sdk/*.json、data/asset_manifest.json 为运行时引擎/平台配置",
+    "generatedTemp": "generated/<uuid> 为一次性生成缓存"
+  },
+  "notes": {
+    "origin": "shiyuanhuilang/public（images / audio / animations / project-covers / project-icons）",
+    "naming": "保留原有 sy- 前缀与 icons.sy.* / audio.sy.* / ui.sy.* 既有 id；新增资源按类别放入 characters/sy、icons/sy、ui/sy、vfx/sy、promo/"
   },
   "usage": "node tools/pipeline.mjs copy-art --game <id> --asset <catalog id>"
 }

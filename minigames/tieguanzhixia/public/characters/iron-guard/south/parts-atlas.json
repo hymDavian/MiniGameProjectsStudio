@@ -1,0 +1,598 @@
+{
+  "format": "iron-crown-cutout-atlas",
+  "version": 1,
+  "status": "south_prototype_creator_accepted",
+  "direction": "south",
+  "formal_character_ready": false,
+  "coordinate_status": "experimental_endpoint_reconstruction",
+  "source_manifest_sha256": "29db2e9a5e1570984bf09a141d9336b82a4e0fc59d705a6cc8dd7b03cb1c2434",
+  "atlas": {
+    "path": "public/characters/iron-guard/south/parts-atlas.png",
+    "width": 512,
+    "height": 1024,
+    "sha256": "a9c62c5b6713859e13649f50bc806d6f7cbe29128af32916bfd258f9441db909",
+    "decoded_bytes": 2097152
+  },
+  "binding": {
+    "canvas_size": 1536,
+    "texture_padding": 8,
+    "bones": [
+      {
+        "id": "root",
+        "parent": null,
+        "x": 790.0,
+        "y": 1500.0
+      },
+      {
+        "id": "hips",
+        "parent": "root",
+        "x": 790.0,
+        "y": 1030.0
+      },
+      {
+        "id": "torso",
+        "parent": "hips",
+        "x": 795.0,
+        "y": 970.0
+      },
+      {
+        "id": "cape",
+        "parent": "torso",
+        "x": 780.0,
+        "y": 720.0
+      },
+      {
+        "id": "head",
+        "parent": "torso",
+        "x": 800.0,
+        "y": 710.0
+      },
+      {
+        "id": "rightUpper",
+        "parent": "torso",
+        "x": 618.0,
+        "y": 700.0
+      },
+      {
+        "id": "rightLower",
+        "parent": "rightUpper",
+        "x": 560.0,
+        "y": 790.0
+      },
+      {
+        "id": "sword",
+        "parent": "rightLower",
+        "x": 500.0,
+        "y": 845.0
+      },
+      {
+        "id": "leftUpper",
+        "parent": "torso",
+        "x": 980.0,
+        "y": 720.0
+      },
+      {
+        "id": "leftLower",
+        "parent": "leftUpper",
+        "x": 1045.0,
+        "y": 880.0
+      },
+      {
+        "id": "shield",
+        "parent": "leftLower",
+        "x": 1090.0,
+        "y": 930.0
+      },
+      {
+        "id": "rightThigh",
+        "parent": "hips",
+        "x": 680.0,
+        "y": 1040.0
+      },
+      {
+        "id": "rightShin",
+        "parent": "rightThigh",
+        "x": 665.0,
+        "y": 1110.0
+      },
+      {
+        "id": "leftThigh",
+        "parent": "hips",
+        "x": 880.0,
+        "y": 1040.0
+      },
+      {
+        "id": "leftShin",
+        "parent": "leftThigh",
+        "x": 900.0,
+        "y": 1160.0
+      }
+    ],
+    "draw_order": [
+      {
+        "layer": 1,
+        "bone": "cape"
+      },
+      {
+        "layer": 4,
+        "bone": "rightThigh"
+      },
+      {
+        "layer": 5,
+        "bone": "leftThigh"
+      },
+      {
+        "layer": 10,
+        "bone": "rightShin"
+      },
+      {
+        "layer": 11,
+        "bone": "leftShin"
+      },
+      {
+        "layer": 2,
+        "bone": "hips"
+      },
+      {
+        "layer": 3,
+        "bone": "torso"
+      },
+      {
+        "layer": 6,
+        "bone": "rightUpper"
+      },
+      {
+        "layer": 7,
+        "bone": "leftUpper"
+      },
+      {
+        "layer": 8,
+        "bone": "rightLower"
+      },
+      {
+        "layer": 9,
+        "bone": "leftLower"
+      },
+      {
+        "layer": 12,
+        "bone": "head"
+      },
+      {
+        "layer": 13,
+        "bone": "sword"
+      },
+      {
+        "layer": 14,
+        "bone": "shield"
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": 1,
+      "name": "披风",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/01.webp",
+        "sha256": "c21241483a75026437039a02e5ea676eefed6dc1a256b745804605e2c89a259b",
+        "width": 989,
+        "height": 1159
+      },
+      "bind_frame": {
+        "x": 524,
+        "y": 593,
+        "width": 510,
+        "height": 597
+      },
+      "content_width": 170,
+      "content_height": 199,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 163,
+        "y": 0,
+        "width": 186,
+        "height": 215
+      }
+    },
+    {
+      "id": 2,
+      "name": "腰胯",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/02.webp",
+        "sha256": "10ea873b7f7b11b670494658050230608226c7267d3c954b70c95b83e0967ce7",
+        "width": 994,
+        "height": 1271
+      },
+      "bind_frame": {
+        "x": 678,
+        "y": 951,
+        "width": 196,
+        "height": 250
+      },
+      "content_width": 66,
+      "content_height": 84,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 65,
+        "y": 244,
+        "width": 82,
+        "height": 100
+      }
+    },
+    {
+      "id": 3,
+      "name": "躯干胸甲",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/03.webp",
+        "sha256": "ebed4861911244492a3c8588aed40f0e97c71d044ea684be51ef1f39fbf6290f",
+        "width": 1186,
+        "height": 1051
+      },
+      "bind_frame": {
+        "x": 627,
+        "y": 698,
+        "width": 342,
+        "height": 303
+      },
+      "content_width": 114,
+      "content_height": 101,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 356,
+        "y": 322,
+        "width": 130,
+        "height": 117
+      }
+    },
+    {
+      "id": 4,
+      "name": "右大腿",
+      "semantic_status": "needs_review",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/04.webp",
+        "sha256": "8858d0dd7868a1632c2f783607d37563679183b0a92d68a7ca3bd5dbfff90bfb",
+        "width": 757,
+        "height": 842
+      },
+      "bind_frame": {
+        "x": 607,
+        "y": 1013,
+        "width": 126,
+        "height": 140
+      },
+      "content_width": 42,
+      "content_height": 47,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 298,
+        "y": 350,
+        "width": 58,
+        "height": 63
+      }
+    },
+    {
+      "id": 5,
+      "name": "左大腿",
+      "semantic_status": "needs_review",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/05.webp",
+        "sha256": "0dd2b8a618a5bb56dbd697de75f4f3f254aba57f1abc619e2357b046897df5c8",
+        "width": 981,
+        "height": 1096
+      },
+      "bind_frame": {
+        "x": 818,
+        "y": 998,
+        "width": 164,
+        "height": 183
+      },
+      "content_width": 55,
+      "content_height": 61,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 381,
+        "y": 439,
+        "width": 71,
+        "height": 77
+      }
+    },
+    {
+      "id": 6,
+      "name": "右上臂",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/06.webp",
+        "sha256": "ec807c081fb43639d7ce017eb05a40a2ed48b77768c91b0fbf3a24c0d85f0baf",
+        "width": 815,
+        "height": 1415
+      },
+      "bind_frame": {
+        "x": 504,
+        "y": 477,
+        "width": 147,
+        "height": 254
+      },
+      "content_width": 49,
+      "content_height": 85,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 0,
+        "y": 244,
+        "width": 65,
+        "height": 101
+      }
+    },
+    {
+      "id": 7,
+      "name": "左上臂",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/07.webp",
+        "sha256": "de1a4976f74d2decd82e8af08c8aaec23917a53cfefe5e8d48e7fe497be88824",
+        "width": 1069,
+        "height": 1160
+      },
+      "bind_frame": {
+        "x": 911,
+        "y": 588,
+        "width": 267,
+        "height": 289
+      },
+      "content_width": 89,
+      "content_height": 97,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 193,
+        "y": 350,
+        "width": 105,
+        "height": 113
+      }
+    },
+    {
+      "id": 8,
+      "name": "右前臂与手",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/08.webp",
+        "sha256": "e6288618eacbeb1b6c9b339a2a6dc5e22eb2d984ad8c2d535382e3250bac8500",
+        "width": 855,
+        "height": 1240
+      },
+      "bind_frame": {
+        "x": 455,
+        "y": 706,
+        "width": 158,
+        "height": 228
+      },
+      "content_width": 53,
+      "content_height": 76,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 439,
+        "y": 186,
+        "width": 69,
+        "height": 92
+      }
+    },
+    {
+      "id": 9,
+      "name": "左前臂与手",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/09.webp",
+        "sha256": "4b0a11e55ad99b133cfb231f7df0a128e267e05c35e45799a9a84f183ee35034",
+        "width": 1188,
+        "height": 995
+      },
+      "bind_frame": {
+        "x": 977,
+        "y": 847,
+        "width": 192,
+        "height": 160
+      },
+      "content_width": 64,
+      "content_height": 54,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 193,
+        "y": 463,
+        "width": 80,
+        "height": 70
+      }
+    },
+    {
+      "id": 10,
+      "name": "右小腿与靴",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/10.webp",
+        "sha256": "0a2b88eea57109d8bb47573cd369da9bce6e2c6f3fad4011bd5e11d6d4af7a1a",
+        "width": 1144,
+        "height": 1352
+      },
+      "bind_frame": {
+        "x": 557,
+        "y": 1046,
+        "width": 201,
+        "height": 236
+      },
+      "content_width": 67,
+      "content_height": 79,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 298,
+        "y": 439,
+        "width": 83,
+        "height": 95
+      }
+    },
+    {
+      "id": 11,
+      "name": "左小腿与靴",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/11.webp",
+        "sha256": "689d04a0c16762b31b7865ac9a85b30cc6eb55f3626b35f4f9fb014d507e9d81",
+        "width": 791,
+        "height": 1425
+      },
+      "bind_frame": {
+        "x": 832,
+        "y": 1140,
+        "width": 199,
+        "height": 359
+      },
+      "content_width": 67,
+      "content_height": 120,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 356,
+        "y": 186,
+        "width": 83,
+        "height": 136
+      }
+    },
+    {
+      "id": 12,
+      "name": "头与头盔整体",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/12.webp",
+        "sha256": "1eda3f872bf69078e7558642cb1bfb988fcc918b6f5589d664ccad2306a99661",
+        "width": 905,
+        "height": 1411
+      },
+      "bind_frame": {
+        "x": 612,
+        "y": 45,
+        "width": 439,
+        "height": 684
+      },
+      "content_width": 147,
+      "content_height": 228,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 0,
+        "y": 0,
+        "width": 163,
+        "height": 244
+      }
+    },
+    {
+      "id": 13,
+      "name": "直刃剑",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/13.webp",
+        "sha256": "bf6d813f7a0f85f5ae372e31380ad54d7063c96df883f5a2e4a783059d506288",
+        "width": 1303,
+        "height": 871
+      },
+      "bind_frame": {
+        "x": 77,
+        "y": 824,
+        "width": 531,
+        "height": 355
+      },
+      "content_width": 177,
+      "content_height": 119,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 10319,
+        "preview_pixels_removed": 244
+      },
+      "region": {
+        "x": 163,
+        "y": 215,
+        "width": 193,
+        "height": 135
+      },
+      "original_region": {
+        "x": 0,
+        "y": 350,
+        "width": 193,
+        "height": 135
+      }
+    },
+    {
+      "id": 14,
+      "name": "方盾",
+      "semantic_status": "candidate",
+      "source": {
+        "path": "public/generated/6db40ec7-5c3d-4797-9341-a07050253633/14.webp",
+        "sha256": "4f806f0eee9aadd3814a29eb8b0f7792a6d09b7a7e7b2ea797892052726c7651",
+        "width": 817,
+        "height": 1204
+      },
+      "bind_frame": {
+        "x": 993,
+        "y": 787,
+        "width": 344,
+        "height": 508
+      },
+      "content_width": 115,
+      "content_height": 170,
+      "padding": 8,
+      "cleaning": {
+        "source_pixels_removed": 0,
+        "preview_pixels_removed": 0
+      },
+      "region": {
+        "x": 356,
+        "y": 0,
+        "width": 131,
+        "height": 186
+      }
+    }
+  ]
+}

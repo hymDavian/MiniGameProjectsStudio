@@ -1,0 +1,473 @@
+{
+  "schema": "expedition-rooms/v1",
+  "algorithm": "expedition-v1",
+  "tickRate": 60,
+  "blueprintIds": [
+    "书库遗志",
+    "温室秘卷",
+    "裂隙航图"
+  ],
+  "blueprintAsset": "item_blueprint",
+  "weights": {
+    "battle": 40,
+    "event": 25,
+    "chest": 15,
+    "merchant": 10,
+    "trap": 10
+  },
+  "events": [
+    {
+      "id": "event_supply",
+      "name": "遗落补给",
+      "reward": {
+        "materials": {
+          "metal": 18,
+          "wood": 12
+        }
+      }
+    },
+    {
+      "id": "event_spring",
+      "name": "净化泉水",
+      "heal": 24,
+      "reward": {
+        "materials": {
+          "herb": 8
+        }
+      }
+    },
+    {
+      "id": "event_archive",
+      "name": "残存档案",
+      "reward": {
+        "blueprints": [
+          "书库遗志"
+        ]
+      },
+      "blueprintPool": [
+        "书库遗志",
+        "温室秘卷",
+        "裂隙航图"
+      ],
+      "blueprintAsset": "item_blueprint"
+    },
+    {
+      "id": "event_shrine",
+      "name": "无名神龛",
+      "damage": 12,
+      "reward": {
+        "treasures": [
+          "item_treasure_01"
+        ]
+      }
+    },
+    {
+      "id": "event_scavenger",
+      "name": "拾荒者求援",
+      "cost": {
+        "materials": {
+          "wood": 15
+        }
+      },
+      "reward": {
+        "materials": {
+          "metal": 30
+        }
+      }
+    },
+    {
+      "id": "event_herbalist",
+      "name": "迷途药师",
+      "cost": {
+        "materials": {
+          "metal": 12
+        }
+      },
+      "heal": 35,
+      "reward": {
+        "materials": {
+          "herb": 10
+        }
+      }
+    },
+    {
+      "id": "event_crystal",
+      "name": "晶簇回声",
+      "damage": 8,
+      "reward": {
+        "materials": {
+          "crystal": 15
+        }
+      }
+    },
+    {
+      "id": "event_forge",
+      "name": "废弃锻炉",
+      "cost": {
+        "materials": {
+          "metal": 20
+        }
+      },
+      "reward": {
+        "treasures": [
+          "item_treasure_02"
+        ]
+      }
+    },
+    {
+      "id": "event_fragment",
+      "name": "英雄遗痕",
+      "reward": {
+        "shards": 1
+      }
+    },
+    {
+      "id": "event_caravan",
+      "name": "受困商队",
+      "damage": 10,
+      "reward": {
+        "materials": {
+          "wood": 20,
+          "herb": 10
+        }
+      }
+    },
+    {
+      "id": "event_observatory",
+      "name": "坍塌观测台",
+      "delayTicks": 120,
+      "reward": {
+        "treasures": [
+          "item_treasure_03"
+        ]
+      }
+    },
+    {
+      "id": "event_encounter",
+      "name": "英雄邂逅",
+      "encounterChance": 65,
+      "materialPrice": 200,
+      "shardPrice": 3
+    },
+    {
+      "id": "event_bell",
+      "name": "残钟鸣响",
+      "heal": 18,
+      "reward": {
+        "materials": {
+          "herb": 10,
+          "crystal": 6
+        }
+      }
+    },
+    {
+      "id": "event_mossy",
+      "name": "苔蚀石台",
+      "cost": {
+        "materials": {
+          "wood": 12
+        }
+      },
+      "reward": {
+        "materials": {
+          "metal": 22
+        }
+      }
+    },
+    {
+      "id": "event_chime",
+      "name": "风蚀铃铎",
+      "damage": 6,
+      "reward": {
+        "materials": {
+          "crystal": 12
+        }
+      }
+    },
+    {
+      "id": "event_grove",
+      "name": "野薮丛",
+      "cost": {
+        "materials": {
+          "metal": 10
+        }
+      },
+      "heal": 20,
+      "reward": {
+        "materials": {
+          "herb": 12
+        }
+      }
+    },
+    {
+      "id": "event_cache",
+      "name": "封存藏匣",
+      "damage": 10,
+      "reward": {
+        "treasures": [
+          "item_treasure_02"
+        ]
+      }
+    },
+    {
+      "id": "event_map",
+      "name": "残损海图",
+      "reward": {
+        "blueprints": [
+          "书库遗志"
+        ]
+      },
+      "blueprintPool": [
+        "书库遗志",
+        "温室秘卷",
+        "裂隙航图"
+      ],
+      "blueprintAsset": "item_blueprint"
+    }
+  ],
+  "chests": [
+    {
+      "id": "chest_common",
+      "name": "普通宝箱",
+      "weight": 60,
+      "slots": 1,
+      "reward": {
+        "materials": {
+          "metal": 12
+        },
+        "treasures": [
+          "item_treasure_01"
+        ]
+      }
+    },
+    {
+      "id": "chest_fine",
+      "name": "精良宝箱",
+      "weight": 30,
+      "slots": 1,
+      "reward": {
+        "treasures": [
+          "item_treasure_03"
+        ],
+        "shards": 1
+      }
+    },
+    {
+      "id": "chest_ancient",
+      "name": "远古宝箱",
+      "weight": 10,
+      "slots": 2,
+      "reward": {
+        "treasures": [
+          "item_treasure_06"
+        ],
+        "blueprints": [
+          "书库遗志"
+        ]
+      },
+      "blueprintPool": [
+        "书库遗志",
+        "温室秘卷",
+        "裂隙航图"
+      ],
+      "blueprintAsset": "item_blueprint"
+    },
+    {
+      "id": "chest_herbal",
+      "name": "苔香宝箱",
+      "weight": 20,
+      "slots": 1,
+      "reward": {
+        "materials": {
+          "herb": 14
+        },
+        "shards": 1
+      }
+    },
+    {
+      "id": "chest_rune",
+      "name": "符文宝箱",
+      "weight": 8,
+      "slots": 2,
+      "reward": {
+        "treasures": [
+          "item_treasure_05"
+        ],
+        "materials": {
+          "crystal": 12
+        }
+      }
+    }
+  ],
+  "merchants": [
+    {
+      "id": "merchant_treasure",
+      "name": "宝物贩子",
+      "cost": {
+        "materials": {
+          "metal": 60
+        }
+      },
+      "reward": {
+        "treasures": [
+          "item_treasure_04"
+        ]
+      }
+    },
+    {
+      "id": "merchant_blueprint",
+      "name": "图纸抄写员",
+      "cost": {
+        "materials": {
+          "wood": 40,
+          "crystal": 10
+        }
+      },
+      "reward": {
+        "blueprints": [
+          "书库遗志"
+        ]
+      },
+      "blueprintPool": [
+        "书库遗志",
+        "温室秘卷",
+        "裂隙航图"
+      ],
+      "blueprintAsset": "item_blueprint"
+    },
+    {
+      "id": "merchant_shard",
+      "name": "碎片行商",
+      "cost": {
+        "materials": {
+          "herb": 30
+        }
+      },
+      "reward": {
+        "shards": 1
+      }
+    },
+    {
+      "id": "merchant_herb",
+      "name": "草药婆婆",
+      "cost": {
+        "materials": {
+          "herb": 24
+        }
+      },
+      "reward": {
+        "materials": {
+          "metal": 26
+        }
+      }
+    },
+    {
+      "id": "merchant_crystal",
+      "name": "晶簇商贩",
+      "cost": {
+        "materials": {
+          "crystal": 12
+        }
+      },
+      "reward": {
+        "materials": {
+          "wood": 24,
+          "herb": 10
+        }
+      }
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap_spikes",
+      "name": "隐蔽尖刺",
+      "damage": 18,
+      "reward": {
+        "materials": {
+          "metal": 16
+        }
+      }
+    },
+    {
+      "id": "trap_delay",
+      "name": "迷失回廊",
+      "delayTicks": 180,
+      "reward": {
+        "materials": {
+          "wood": 18
+        }
+      }
+    },
+    {
+      "id": "trap_loss",
+      "name": "贪婪机关",
+      "loseTreasure": true,
+      "reward": {
+        "treasures": [
+          "item_treasure_05"
+        ],
+        "materials": {
+          "metal": 14
+        }
+      }
+    },
+    {
+      "id": "trap_alarm",
+      "name": "惊动魔群",
+      "waveBudgetBps": 3500,
+      "reward": {
+        "materials": {
+          "crystal": 18
+        }
+      }
+    },
+    {
+      "id": "trap_vine",
+      "name": "缠足藤蔓",
+      "damage": 14,
+      "reward": {
+        "materials": {
+          "wood": 16
+        }
+      }
+    },
+    {
+      "id": "trap_drain",
+      "name": "抽能裂隙",
+      "delayTicks": 150,
+      "reward": {
+        "materials": {
+          "crystal": 14
+        }
+      }
+    }
+  ],
+  "skipCost": {
+    "materials": {
+      "metal": 5
+    }
+  },
+  "treasureSlots": {
+    "item_treasure_01": 1,
+    "item_treasure_02": 1,
+    "item_treasure_03": 1,
+    "item_treasure_04": 2,
+    "item_treasure_05": 2,
+    "item_treasure_06": 2
+  },
+  "assets": {
+    "battle": "node_battle",
+    "event": "node_event",
+    "chest": "node_chest",
+    "merchant": "node_merchant",
+    "trap": "node_trap",
+    "shortcut": "node_shortcut"
+  },
+  "donationRelics": [
+    "ember_crown",
+    "long_clock",
+    "citadel_core",
+    "phoenix_ember"
+  ],
+  "donationChanceBps": 1200
+}

@@ -1,0 +1,122 @@
+{
+  "enemy_blight_moth_body": {
+    "group": "enemy_blight_moth",
+    "canvas": 288,
+    "x": 85.5,
+    "y": 73.7,
+    "w": 108,
+    "h": 145
+  },
+  "enemy_blight_moth_wing_1": {
+    "group": "enemy_blight_moth",
+    "canvas": 288,
+    "x": 25.9,
+    "y": 58.7,
+    "w": 93,
+    "h": 162
+  },
+  "enemy_blight_moth_wing_2": {
+    "group": "enemy_blight_moth",
+    "canvas": 288,
+    "x": 168.0,
+    "y": 62.2,
+    "w": 98,
+    "h": 163
+  },
+  "enemy_miasma_shroom_body": {
+    "group": "enemy_miasma_shroom",
+    "canvas": 288,
+    "x": 93.2,
+    "y": 113.2,
+    "w": 100,
+    "h": 74
+  },
+  "enemy_miasma_shroom_cap_1": {
+    "group": "enemy_miasma_shroom",
+    "canvas": 288,
+    "x": 62.1,
+    "y": 43.9,
+    "w": 174,
+    "h": 116
+  },
+  "enemy_miasma_shroom_stalk_1": {
+    "group": "enemy_miasma_shroom",
+    "canvas": 288,
+    "x": 99.0,
+    "y": 181.9,
+    "w": 86,
+    "h": 68
+  },
+  "enemy_shield_guard_body": {
+    "group": "enemy_shield_guard",
+    "canvas": 288,
+    "x": 90.0,
+    "y": 50.8,
+    "w": 112,
+    "h": 206
+  },
+  "enemy_shield_guard_shield_1": {
+    "group": "enemy_shield_guard",
+    "canvas": 288,
+    "x": 32.8,
+    "y": 111.9,
+    "w": 82,
+    "h": 126
+  },
+  "enemy_shield_guard_arm_1": {
+    "group": "enemy_shield_guard",
+    "canvas": 288,
+    "x": 206.4,
+    "y": 132.6,
+    "w": 54,
+    "h": 66
+  },
+  "enemy_library_wraith_body": {
+    "group": "enemy_library_wraith",
+    "canvas": 288,
+    "x": 64.7,
+    "y": 36.6,
+    "w": 152,
+    "h": 157
+  },
+  "enemy_library_wraith_tail_1": {
+    "group": "enemy_library_wraith",
+    "canvas": 288,
+    "x": 54.9,
+    "y": 180.9,
+    "w": 78,
+    "h": 79
+  },
+  "enemy_library_wraith_tail_2": {
+    "group": "enemy_library_wraith",
+    "canvas": 288,
+    "x": 159.0,
+    "y": 184.1,
+    "w": 55,
+    "h": 77
+  },
+  "enemy_rift_spawn_body": {
+    "group": "enemy_rift_spawn",
+    "canvas": 288,
+    "x": 80.1,
+    "y": 71.6,
+    "w": 126,
+    "h": 138
+  },
+  "enemy_rift_spawn_tentacle_1": {
+    "group": "enemy_rift_spawn",
+    "canvas": 288,
+    "x": 39.8,
+    "y": 139.7,
+    "w": 80,
+    "h": 76
+  },
+  "enemy_rift_spawn_tentacle_2": {
+    "group": "enemy_rift_spawn",
+    "canvas": 288,
+    "x": 177.2,
+    "y": 136.9,
+    "w": 71,
+    "h": 68
+  }
+}

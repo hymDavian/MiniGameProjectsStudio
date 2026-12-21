@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.level_up",
+  "title": "pixelfx · Level up",
+  "purpose_zh": "防御塔升级里程碑",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "ui/level-up"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 39,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

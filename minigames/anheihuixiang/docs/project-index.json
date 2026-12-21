@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T08:15:49.508Z",
+  "generatedAt": "2026-12-18T21:11:26.662Z",
   "quickStart": {
     "readme": "README.md",
     "htmlEntry": "index.html",
@@ -544,6 +544,15 @@
         "sealVoiceHint",
         "QUEST_CODEX",
         "QUEST_SEAL_ORDER"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/dropPolicy.js",
+      "purpose": "暗黑回响 · 掉落策略纯函数",
+      "exports": [
+        "dropItemCount",
+        "guaranteedDropRarity"
       ],
       "imports": []
     },
@@ -1411,6 +1420,7 @@
         "./loading.js",
         "./camp.js",
         "./itemFactory.js",
+        "./dropPolicy.js",
         "./worldstone.js",
         "./stackInventory.js",
         "./player.js",

@@ -1,0 +1,19 @@
+{
+  "id": "explosions/small-explosion",
+  "key": "small_explosion",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    300,
+    240
+  ],
+  "columns": 8,
+  "frames": 66,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 5478,
+  "pivot": [
+    150,
+    196
+  ],
+  "loop": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.blunt_hit",
+  "title": "pixelfx · Blunt hit",
+  "purpose_zh": "重击 / 法核受击 / 立墙",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "impacts/blunt-hit"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 12,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

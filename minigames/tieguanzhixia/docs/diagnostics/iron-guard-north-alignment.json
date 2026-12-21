@@ -1,0 +1,469 @@
+{
+  "status": "north_pivot_calibration",
+  "formal_character_ready": false,
+  "canvas_size": 1536,
+  "bone_count": 17,
+  "sprite_count": 14,
+  "rest_bounds": {
+    "min_x": 213,
+    "min_y": 45,
+    "max_x": 1458,
+    "max_y": 1489,
+    "width": 1245,
+    "height": 1444
+  },
+  "pivots": [
+    {
+      "bone": "root",
+      "parent": null,
+      "x": 740,
+      "y": 1490,
+      "bound_layers": [],
+      "coverage": "no_sprite"
+    },
+    {
+      "bone": "hips",
+      "parent": "root",
+      "x": 740,
+      "y": 1090,
+      "bound_layers": [],
+      "coverage": "no_sprite"
+    },
+    {
+      "bone": "torso",
+      "parent": "hips",
+      "x": 710,
+      "y": 875,
+      "bound_layers": [],
+      "coverage": "no_sprite"
+    },
+    {
+      "bone": "collar",
+      "parent": "torso",
+      "x": 669,
+      "y": 700,
+      "bound_layers": [
+        2
+      ],
+      "previous": [
+        685,
+        725
+      ],
+      "delta": [
+        -16,
+        -25
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 20
+    },
+    {
+      "bone": "cape",
+      "parent": "torso",
+      "x": 668,
+      "y": 590,
+      "bound_layers": [
+        13
+      ],
+      "previous": [
+        720,
+        600
+      ],
+      "delta": [
+        -52,
+        -10
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 24
+    },
+    {
+      "bone": "head",
+      "parent": "torso",
+      "x": 742,
+      "y": 655,
+      "bound_layers": [
+        4
+      ],
+      "previous": [
+        738,
+        610
+      ],
+      "delta": [
+        4,
+        45
+      ],
+      "coverage": "outside",
+      "distance_to_box_edge": -18
+    },
+    {
+      "bone": "rightUpper",
+      "parent": "torso",
+      "x": 860,
+      "y": 600,
+      "bound_layers": [
+        5
+      ],
+      "previous": [
+        820,
+        675
+      ],
+      "delta": [
+        40,
+        -75
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 18
+    },
+    {
+      "bone": "rightLower",
+      "parent": "rightUpper",
+      "x": 952,
+      "y": 864,
+      "bound_layers": [
+        11
+      ],
+      "previous": [
+        917,
+        856
+      ],
+      "delta": [
+        35,
+        8
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 8
+    },
+    {
+      "bone": "sword",
+      "parent": "rightLower",
+      "x": 985,
+      "y": 1101,
+      "bound_layers": [
+        15
+      ],
+      "previous": [
+        997,
+        1044
+      ],
+      "delta": [
+        -12,
+        57
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 97
+    },
+    {
+      "bone": "leftUpper",
+      "parent": "torso",
+      "x": 500,
+      "y": 505,
+      "bound_layers": [
+        6
+      ],
+      "previous": [
+        542,
+        621
+      ],
+      "delta": [
+        -42,
+        -116
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 14
+    },
+    {
+      "bone": "leftLower",
+      "parent": "leftUpper",
+      "x": 458,
+      "y": 735,
+      "bound_layers": [
+        12
+      ],
+      "previous": [
+        495,
+        730
+      ],
+      "delta": [
+        -37,
+        5
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 3
+    },
+    {
+      "bone": "shield",
+      "parent": "leftLower",
+      "x": 347,
+      "y": 824,
+      "bound_layers": [
+        14
+      ],
+      "previous": [
+        452,
+        834
+      ],
+      "delta": [
+        -105,
+        -10
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 134
+    },
+    {
+      "bone": "rightArmorGroup",
+      "parent": "torso",
+      "x": 863,
+      "y": 950,
+      "bound_layers": [
+        3,
+        7
+      ],
+      "previous": [
+        865,
+        1000
+      ],
+      "delta": [
+        -2,
+        -50
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 50
+    },
+    {
+      "bone": "rightThigh",
+      "parent": "hips",
+      "x": 835,
+      "y": 1120,
+      "bound_layers": [],
+      "coverage": "no_sprite"
+    },
+    {
+      "bone": "leftThigh",
+      "parent": "hips",
+      "x": 583,
+      "y": 1128,
+      "bound_layers": [
+        8
+      ],
+      "previous": [
+        585,
+        1135
+      ],
+      "delta": [
+        -2,
+        -7
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 5
+    },
+    {
+      "bone": "rightShin",
+      "parent": "rightThigh",
+      "x": 843,
+      "y": 1210,
+      "bound_layers": [
+        9
+      ],
+      "previous": [
+        843,
+        1220
+      ],
+      "delta": [
+        0,
+        -10
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 3
+    },
+    {
+      "bone": "leftShin",
+      "parent": "leftThigh",
+      "x": 583,
+      "y": 1150,
+      "bound_layers": [
+        10
+      ],
+      "previous": [
+        585,
+        1210
+      ],
+      "delta": [
+        -2,
+        -60
+      ],
+      "coverage": "inside",
+      "distance_to_box_edge": 8
+    }
+  ],
+  "rest_seams": [
+    {
+      "pair": "head/collar",
+      "x_overlap": 237,
+      "y_overlap": -43,
+      "joined_at_rest": false,
+      "gap_px": 43
+    },
+    {
+      "pair": "rightUpper/rightLower",
+      "x_overlap": 185,
+      "y_overlap": -15,
+      "joined_at_rest": false,
+      "gap_px": 15
+    },
+    {
+      "pair": "leftUpper/leftLower",
+      "x_overlap": 101,
+      "y_overlap": -10,
+      "joined_at_rest": false,
+      "gap_px": 10
+    },
+    {
+      "pair": "rightLower/sword",
+      "x_overlap": 179,
+      "y_overlap": 134,
+      "joined_at_rest": true,
+      "gap_px": 0
+    },
+    {
+      "pair": "leftLower/shield",
+      "x_overlap": 88,
+      "y_overlap": 147,
+      "joined_at_rest": true,
+      "gap_px": 0
+    },
+    {
+      "pair": "leftThigh/leftShin",
+      "x_overlap": 133,
+      "y_overlap": 143,
+      "joined_at_rest": true,
+      "gap_px": 0
+    },
+    {
+      "pair": "rightArmorGroup/rightShin",
+      "x_overlap": 104,
+      "y_overlap": -82,
+      "joined_at_rest": false,
+      "gap_px": 82
+    },
+    {
+      "pair": "cape/head",
+      "x_overlap": 349,
+      "y_overlap": 71,
+      "joined_at_rest": true,
+      "gap_px": 0
+    }
+  ],
+  "coverage_probes": [
+    {
+      "probe": "right_thigh_outer",
+      "rect": [
+        895,
+        1125,
+        957,
+        1207
+      ],
+      "covering_layers": [
+        11,
+        15
+      ],
+      "covered_by_bounding_box": true
+    },
+    {
+      "probe": "left_ankle_and_foot",
+      "rect": [
+        515,
+        1364,
+        651,
+        1489
+      ],
+      "covering_layers": [],
+      "covered_by_bounding_box": false
+    },
+    {
+      "probe": "back_center",
+      "rect": [
+        660,
+        700,
+        800,
+        900
+      ],
+      "covering_layers": [
+        2,
+        5,
+        13
+      ],
+      "covered_by_bounding_box": true
+    }
+  ],
+  "feet": {
+    "right_shin_layer_09_bottom": 1489,
+    "left_greave_layer_10_bottom": 1364,
+    "root_ground_y": 1490,
+    "right_foot_on_ground": false,
+    "left_foot_present": false,
+    "notes": "10号仅为护胫，无靴与足底；左脚素材缺失，本轮不做镜像或补画。"
+  },
+  "group_overlap_03_07": {
+    "group": "overlap-03-07",
+    "bone": "rightArmorGroup",
+    "contained": true,
+    "note": "03完全落在07框内，同骨同向，不据此删除原图或改判语义。"
+  },
+  "part_names": [
+    {
+      "layer": 2,
+      "name": "背部躯干可见护甲"
+    },
+    {
+      "layer": 3,
+      "name": "腰胯护甲"
+    },
+    {
+      "layer": 4,
+      "name": "头与头盔后部整体"
+    },
+    {
+      "layer": 5,
+      "name": "人物右上臂（画面右）"
+    },
+    {
+      "layer": 6,
+      "name": "人物左上臂（画面左）"
+    },
+    {
+      "layer": 7,
+      "name": "右腿可见甲片"
+    },
+    {
+      "layer": 8,
+      "name": "左腿可见甲片"
+    },
+    {
+      "layer": 9,
+      "name": "右小腿与靴"
+    },
+    {
+      "layer": 10,
+      "name": "左小腿与靴"
+    },
+    {
+      "layer": 11,
+      "name": "右前臂含持剑手（画面右）"
+    },
+    {
+      "layer": 12,
+      "name": "左前臂含持盾手（画面左）"
+    },
+    {
+      "layer": 13,
+      "name": "短蓝披风整体"
+    },
+    {
+      "layer": 14,
+      "name": "盾背及握带主体"
+    },
+    {
+      "layer": 15,
+      "name": "直刃剑"
+    }
+  ]
+}

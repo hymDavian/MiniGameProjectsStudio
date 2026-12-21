@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.small_explosion",
+  "title": "pixelfx · Explosion",
+  "purpose_zh": "敌人阵亡爆裂",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "explosions/small-explosion"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 66,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

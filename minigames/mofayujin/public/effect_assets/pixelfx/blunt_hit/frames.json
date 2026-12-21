@@ -1,0 +1,19 @@
+{
+  "id": "impacts/blunt-hit",
+  "key": "blunt_hit",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    128,
+    88
+  ],
+  "columns": 3,
+  "frames": 12,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 996,
+  "pivot": [
+    64,
+    72
+  ],
+  "loop": false
+}

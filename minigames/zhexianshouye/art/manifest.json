@@ -1,0 +1,1217 @@
+{
+  "version": 1,
+  "copied": [
+    {
+      "path": "scene/style_key.webp",
+      "source": "A-01 风格样张.webp",
+      "kind": "scene"
+    },
+    {
+      "path": "brand/icon_600.webp",
+      "source": "应用图标.webp",
+      "kind": "brand"
+    },
+    {
+      "path": "brand/cover_16x9.webp",
+      "source": "A-03 首页宣传图 16：9.webp",
+      "kind": "brand"
+    },
+    {
+      "path": "brand/title.webp",
+      "source": "标题图.webp",
+      "kind": "brand"
+    },
+    {
+      "path": "scene/town_dawn.webp",
+      "source": "白天上半屏背景.webp",
+      "kind": "scene"
+    },
+    {
+      "path": "scene/field_night.webp",
+      "source": "夜里战场背景.webp",
+      "kind": "scene"
+    },
+    {
+      "path": "ui/recruit_back.webp",
+      "source": "招募牌背.webp",
+      "kind": "ui"
+    },
+    {
+      "path": "unit/hero_knight.webp",
+      "source": "八名英雄战场立绘.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/hero_archer.webp",
+      "source": "八名英雄战场立绘.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/hero_spear.webp",
+      "source": "八名英雄战场立绘.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/hero_assassin.webp",
+      "source": "八名英雄战场立绘.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/hero_crossbow.webp",
+      "source": "八名英雄战场立绘.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/hero_priest.webp",
+      "source": "八名英雄战场立绘.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/hero_warlock.webp",
+      "source": "八名英雄战场立绘.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/hero_banner.webp",
+      "source": "八名英雄战场立绘.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_knight.webp",
+      "source": "八名英雄头像.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_archer.webp",
+      "source": "八名英雄头像.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_spear.webp",
+      "source": "八名英雄头像.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_assassin.webp",
+      "source": "八名英雄头像.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_crossbow.webp",
+      "source": "八名英雄头像.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_priest.webp",
+      "source": "八名英雄头像.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_warlock.webp",
+      "source": "八名英雄头像.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_banner.webp",
+      "source": "八名英雄头像.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_lion.webp",
+      "source": "characters/sy/portraits/sy-char-hero-lion-warden.webp",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_bird.webp",
+      "source": "characters/sy/portraits/sy-char-hero-bird-ranger.webp",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_hound.webp",
+      "source": "characters/sy/portraits/sy-char-hero-hound-guard.webp",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/face_chemist.webp",
+      "source": "characters/sy/portraits/sy-char-hero-alchemist.webp",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/down_knight.webp",
+      "source": "八名英雄倒地姿态.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/down_archer.webp",
+      "source": "八名英雄倒地姿态.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/down_spear.webp",
+      "source": "八名英雄倒地姿态.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/down_assassin.webp",
+      "source": "八名英雄倒地姿态.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/down_crossbow.webp",
+      "source": "八名英雄倒地姿态.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/down_priest.webp",
+      "source": "八名英雄倒地姿态.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/down_warlock.webp",
+      "source": "八名英雄倒地姿态.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/down_banner.webp",
+      "source": "八名英雄倒地姿态.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/enemy_beast.webp",
+      "source": "四只兽与城卫.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/enemy_fast.webp",
+      "source": "四只兽与城卫.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/enemy_giant.webp",
+      "source": "四只兽与城卫.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/enemy_king.webp",
+      "source": "四只兽与城卫.png",
+      "kind": "unit"
+    },
+    {
+      "path": "unit/medic.webp",
+      "source": "四只兽与城卫.png",
+      "kind": "unit"
+    },
+    {
+      "path": "build/gate.webp",
+      "source": "城门，三座工事，空位与锤子.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_barricade.webp",
+      "source": "城门，三座工事，空位与锤子.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_arrow.webp",
+      "source": "城门，三座工事，空位与锤子.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_oil.webp",
+      "source": "城门，三座工事，空位与锤子.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_slot.webp",
+      "source": "城门，三座工事，空位与锤子.png",
+      "kind": "build"
+    },
+    {
+      "path": "ui/slot_empty.webp",
+      "source": "城门，三座工事，空位与锤子.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/icon_hammer.webp",
+      "source": "城门，三座工事，空位与锤子.png",
+      "kind": "ui"
+    },
+    {
+      "path": "build/gate_hurt.webp",
+      "source": "城门，城卫扶人，工事二三级与拒马残骸.png",
+      "kind": "build"
+    },
+    {
+      "path": "unit/medic_carry.webp",
+      "source": "城门，城卫扶人，工事二三级与拒马残骸.png",
+      "kind": "unit"
+    },
+    {
+      "path": "build/work_barricade_lv2.webp",
+      "source": "城门，城卫扶人，工事二三级与拒马残骸.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_barricade_lv3.webp",
+      "source": "城门，城卫扶人，工事二三级与拒马残骸.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_arrow_lv2.webp",
+      "source": "城门，城卫扶人，工事二三级与拒马残骸.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_arrow_lv3.webp",
+      "source": "城门，城卫扶人，工事二三级与拒马残骸.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_oil_lv2.webp",
+      "source": "城门，城卫扶人，工事二三级与拒马残骸.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_oil_lv3.webp",
+      "source": "城门，城卫扶人，工事二三级与拒马残骸.png",
+      "kind": "build"
+    },
+    {
+      "path": "build/work_barricade_broken.webp",
+      "source": "城门，城卫扶人，工事二三级与拒马残骸.png",
+      "kind": "build"
+    },
+    {
+      "path": "ui/entry_sign.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/entry_notice.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/entry_codex.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/entry_patrol.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/entry_daily.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/entry_stall.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/entry_challenge.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/entry_endless.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/entry_achieve.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/entry_rank.webp",
+      "source": "营地入口十个图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/chest_closed.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/chest_open.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/node_lock.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/res_coin.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/node_clear.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/star_on.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/star_off.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/talent_edge.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/talent_gate.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/res_food.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/gear_blade.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/gear_armor.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/gear_trinket.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/frame_white.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/frame_green.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/frame_blue.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/shard.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tech_repair.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tech_reinforce.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tech_barricade.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tech_arrow.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tech_oil.webp",
+      "source": "箱子，关卡点，星，天赋，装备，品质框，碎片与科技图标.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/talent_food.webp",
+      "source": "derived from res_food",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/node_open.webp",
+      "source": "derived from node_clear",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tab_march.webp",
+      "source": "小旗+城门，头盔，墙垛，卡牌背，拒马，灯亮，灯灭，木材，兽牙.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tab_hero.webp",
+      "source": "小旗+城门，头盔，墙垛，卡牌背，拒马，灯亮，灯灭，木材，兽牙.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tab_wall.webp",
+      "source": "小旗+城门，头盔，墙垛，卡牌背，拒马，灯亮，灯灭，木材，兽牙.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tab_recruit.webp",
+      "source": "小旗+城门，头盔，墙垛，卡牌背，拒马，灯亮，灯灭，木材，兽牙.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/tab_defense.webp",
+      "source": "小旗+城门，头盔，墙垛，卡牌背，拒马，灯亮，灯灭，木材，兽牙.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/lamp_on.webp",
+      "source": "小旗+城门，头盔，墙垛，卡牌背，拒马，灯亮，灯灭，木材，兽牙.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/lamp_off.webp",
+      "source": "小旗+城门，头盔，墙垛，卡牌背，拒马，灯亮，灯灭，木材，兽牙.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/res_wood.webp",
+      "source": "小旗+城门，头盔，墙垛，卡牌背，拒马，灯亮，灯灭，木材，兽牙.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/res_tooth.webp",
+      "source": "小旗+城门，头盔，墙垛，卡牌背，拒马，灯亮，灯灭，木材，兽牙.png",
+      "kind": "ui"
+    },
+    {
+      "path": "fx/slash.webp",
+      "source": "战斗特效：挥砍，溅射，治疗，受击闪，火油，箭，弩矢.png",
+      "kind": "fx"
+    },
+    {
+      "path": "fx/splash.webp",
+      "source": "战斗特效：挥砍，溅射，治疗，受击闪，火油，箭，弩矢.png",
+      "kind": "fx"
+    },
+    {
+      "path": "fx/heal.webp",
+      "source": "战斗特效：挥砍，溅射，治疗，受击闪，火油，箭，弩矢.png",
+      "kind": "fx"
+    },
+    {
+      "path": "fx/hit.webp",
+      "source": "战斗特效：挥砍，溅射，治疗，受击闪，火油，箭，弩矢.png",
+      "kind": "fx"
+    },
+    {
+      "path": "fx/oil.webp",
+      "source": "战斗特效：挥砍，溅射，治疗，受击闪，火油，箭，弩矢.png",
+      "kind": "fx"
+    },
+    {
+      "path": "fx/arrow.webp",
+      "source": "战斗特效：挥砍，溅射，治疗，受击闪，火油，箭，弩矢.png",
+      "kind": "fx"
+    },
+    {
+      "path": "fx/bolt.webp",
+      "source": "战斗特效：挥砍，溅射，治疗，受击闪，火油，箭，弩矢.png",
+      "kind": "fx"
+    },
+    {
+      "path": "ui/btn_primary.webp",
+      "source": "主次按钮皮与浮层底：每块按钮下方那条是横向拉宽后的效果.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/btn_ghost.webp",
+      "source": "主次按钮皮与浮层底：每块按钮下方那条是横向拉宽后的效果.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/panel_pop.webp",
+      "source": "主次按钮皮与浮层底：每块按钮下方那条是横向拉宽后的效果.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/panel_sheet.webp",
+      "source": "主次按钮皮与浮层底：每块按钮下方那条是横向拉宽后的效果.png",
+      "kind": "ui"
+    },
+    {
+      "path": "scene/mood_tide.webp",
+      "source": "三张章节气氛叠在夜景上（左兽潮，中夜雾，右厚皮）.png",
+      "kind": "scene"
+    },
+    {
+      "path": "scene/mood_fog.webp",
+      "source": "三张章节气氛叠在夜景上（左兽潮，中夜雾，右厚皮）.png",
+      "kind": "scene"
+    },
+    {
+      "path": "scene/mood_hide.webp",
+      "source": "三张章节气氛叠在夜景上（左兽潮，中夜雾，右厚皮）.png",
+      "kind": "scene"
+    },
+    {
+      "path": "ui/res_gold.webp",
+      "source": "derived from res_coin",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/btn_primary_stretch.webp",
+      "source": "主次按钮皮与浮层底：每块按钮下方那条是横向拉宽后的效果.png",
+      "kind": "ui"
+    },
+    {
+      "path": "ui/btn_ghost_stretch.webp",
+      "source": "主次按钮皮与浮层底：每块按钮下方那条是横向拉宽后的效果.png",
+      "kind": "ui"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_hub.m4a",
+      "path": "audio/sy-bgm-bgm-hub.m4a",
+      "sha256": "bc8af99e11a2de3865a019abfc6c45fdc741e7f6fe89a565a6f17b55665670e8",
+      "copiedAt": "2026-12-19T04:09:09.329Z"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_explore.m4a",
+      "path": "audio/sy-bgm-bgm-explore.m4a",
+      "sha256": "8877c3116278ae5c3b4f0f42d74bdebff209c1355aa47ad02f58865d48505f04",
+      "copiedAt": "2026-12-19T04:09:09.434Z"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_battle.m4a",
+      "path": "audio/sy-bgm-bgm-battle.m4a",
+      "sha256": "62dd2d90fd5d9809c0005907c098d7446ee7672dbe7669614b4540754102b746",
+      "copiedAt": "2026-12-19T04:09:09.527Z"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_boss.m4a",
+      "path": "audio/sy-bgm-bgm-boss.m4a",
+      "sha256": "b40da8bc49a178afc1c024aa37691861202f98d1f0f924f806ee941777e856d7",
+      "copiedAt": "2026-12-19T04:09:09.627Z"
+    },
+    {
+      "id": "audio.sy.bgm.bgm_result.m4a",
+      "path": "audio/sy-bgm-bgm-result.m4a",
+      "sha256": "fb4fc3e3fddca274c08d8aa3fc67b10e305352d4cfa4cb45871d4ff6d595ec7c",
+      "copiedAt": "2026-12-19T04:09:09.727Z"
+    },
+    {
+      "id": "audio.sy.sfx.ui_click",
+      "path": "audio/sy-sfx-ui_click.m4a",
+      "sha256": "46d394bd8f1af6ad51b981d5cf5b5050c015685bba6d548fdd35f75e52a1a796",
+      "copiedAt": "2026-12-19T04:09:09.825Z"
+    },
+    {
+      "id": "audio.sy.sfx.ui_back",
+      "path": "audio/sy-sfx-ui_back.m4a",
+      "sha256": "14f601f2b37539ebc85c8b9cfbcd216230c39389fa34bebff219a83a22a2421b",
+      "copiedAt": "2026-12-19T04:09:09.925Z"
+    },
+    {
+      "id": "audio.sy.sfx.hit",
+      "path": "audio/sy-sfx-hit.m4a",
+      "sha256": "ef8faba8cd414ed4acd4656984e49ca3f72983e0f19891e5bbb4b5247b215a17",
+      "copiedAt": "2026-12-19T04:09:10.025Z"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_bite",
+      "path": "audio/sy-sfx-enemy_bite.m4a",
+      "sha256": "c86a3da209a1a4f288c0ff83f20775e3101cee858341d4786e78f2b778d3c81d",
+      "copiedAt": "2026-12-19T04:09:10.136Z"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_die",
+      "path": "audio/sy-sfx-enemy_die.m4a",
+      "sha256": "da0fc53a80f9144ce42a02225568575a52b033873e212eec5661e7b284448525",
+      "copiedAt": "2026-12-19T04:09:10.235Z"
+    },
+    {
+      "id": "audio.sy.sfx.enemy_arrow",
+      "path": "audio/sy-sfx-enemy_arrow.m4a",
+      "sha256": "4279e6e522e1db86a4d62db6b3ecf1bef7320e6966649a69a8ba854e97c83fd3",
+      "copiedAt": "2026-12-19T04:09:10.333Z"
+    },
+    {
+      "id": "audio.sy.sfx.piercing_arrow",
+      "path": "audio/sy-sfx-piercing_arrow.m4a",
+      "sha256": "c15e3e4bf5878c670832a8f41adbc5d42281ce06eb6f9b18ae3c3e9c58fa8505",
+      "copiedAt": "2026-12-19T04:09:10.453Z"
+    },
+    {
+      "id": "audio.sy.sfx.heal_direct",
+      "path": "audio/sy-sfx-heal_direct.m4a",
+      "sha256": "20bfc9cc8c418de7a586034bda0747788c9f92704c61dc597c8d3acd686feaeb",
+      "copiedAt": "2026-12-19T04:09:10.637Z"
+    },
+    {
+      "id": "audio.sy.sfx.fireball",
+      "path": "audio/sy-sfx-fireball.m4a",
+      "sha256": "3271493fb3747363fdc0ae5e9868c6bd108934b56b487a3bafaaba8a4599aa0d",
+      "copiedAt": "2026-12-19T04:09:10.737Z"
+    },
+    {
+      "id": "audio.sy.sfx.hammer_smash",
+      "path": "audio/sy-sfx-hammer_smash.m4a",
+      "sha256": "3d8c577bf881d41ea2c54b32d3aefbb7e633fb893137edf319b46de3af6dd985",
+      "copiedAt": "2026-12-19T04:09:10.869Z"
+    },
+    {
+      "id": "audio.sy.sfx.coin",
+      "path": "audio/sy-sfx-coin.m4a",
+      "sha256": "2567101b3a130bd1a664e0ed17b2125b6af0f139b43c0e22c6c204e8b859b766",
+      "copiedAt": "2026-12-19T04:09:11.057Z"
+    },
+    {
+      "id": "audio.sy.sfx.chest_open",
+      "path": "audio/sy-sfx-chest_open.m4a",
+      "sha256": "69fa50052c4004a9e50c8bbbcd78457a8e9d33e855b7dd617b7725a53e9f7b4d",
+      "copiedAt": "2026-12-19T04:09:11.194Z"
+    },
+    {
+      "id": "audio.sy.sfx.victory",
+      "path": "audio/sy-sfx-victory.m4a",
+      "sha256": "e6cbd683155db701080785271bdd61dd306b4b91dfc67c9f6ab215eb1621a1c8",
+      "copiedAt": "2026-12-19T04:09:11.292Z"
+    },
+    {
+      "id": "audio.sy.sfx.defeat",
+      "path": "audio/sy-sfx-defeat.m4a",
+      "sha256": "77463b776ac498f10667beca70e1e9d4ed8c9949172381033304cbda1f53021d",
+      "copiedAt": "2026-12-19T04:09:11.395Z"
+    },
+    {
+      "id": "audio.sy.sfx.gacha_draw",
+      "path": "audio/sy-sfx-gacha_draw.m4a",
+      "sha256": "0ba42b7c2f66ebfd0a31d589ea5882840a7242b9930c0616d361cba4bebb51c2",
+      "copiedAt": "2026-12-19T04:09:11.496Z"
+    },
+    {
+      "id": "audio.sy.sfx.start_game",
+      "path": "audio/sy-sfx-start_game.m4a",
+      "sha256": "fccd9ddf7c5cffc6c13c4306995f8b8631acd598a11a1bc25bf35b41b1a6d47b",
+      "copiedAt": "2026-12-19T04:09:11.593Z"
+    },
+    {
+      "id": "audio.sy.sfx.bell_chime",
+      "path": "audio/sy-sfx-bell_chime.m4a",
+      "sha256": "b4edf96a73029ce5c8b893c271f936bfbfe081a20fc65a3e182352c5a6d96f1b",
+      "copiedAt": "2026-12-19T04:09:11.691Z"
+    },
+    {
+      "id": "audio.sy.sfx.story.story_wind",
+      "path": "audio/sy-sfx-story-story-wind.m4a",
+      "sha256": "695193d8875287949e7a5691e9bd1d711eb8dbcd994f8b376d82562f9190e865",
+      "copiedAt": "2026-12-19T04:09:11.785Z"
+    },
+    {
+      "id": "audio.sy.sfx.story.story_impact",
+      "path": "audio/sy-sfx-story-story-impact.m4a",
+      "sha256": "ede1338a4bc23297e45f01308936349f3ed23f823238665f8ef9371c743fe70c",
+      "copiedAt": "2026-12-19T04:09:11.933Z"
+    },
+    {
+      "id": "audio.sy.sfx.shield_bash",
+      "path": "audio/sy-sfx-shield_bash.m4a",
+      "sha256": "1f8bd8e9e8fffa0bcb00b465148cf73b25396feb96f946eb99b5c82eda58ac45",
+      "copiedAt": "2026-12-19T04:09:12.042Z"
+    },
+    {
+      "id": "audio.sy.sfx.vigil_lantern",
+      "path": "audio/sy-sfx-vigil_lantern.m4a",
+      "sha256": "36d7616009ce8d6b1195d38037efd2cc60d20027336be9bb12df5cab8be54896",
+      "copiedAt": "2026-12-19T04:09:12.149Z"
+    },
+    {
+      "id": "icons.sy.equip.iron_sword",
+      "path": "icons/sy/equipment/sy-equip-iron-sword.webp",
+      "sha256": "7bfceab293fed25106e69b64210532e5853d3303b953ba0bc3c1bdd35f331612",
+      "copiedAt": "2026-12-19T15:24:41.476Z"
+    },
+    {
+      "id": "icons.sy.equip.ash_blade",
+      "path": "icons/sy/equipment/sy-equip-ash-blade.webp",
+      "sha256": "24bf3484798ddf523f23e6d18e920c73c3b80377fd283d12f14844767be6a353",
+      "copiedAt": "2026-12-19T15:24:41.567Z"
+    },
+    {
+      "id": "icons.sy.equip.whisper_blade",
+      "path": "icons/sy/equipment/sy-equip-whisper-blade.webp",
+      "sha256": "7d6f23864aac58a858a23e35623cab95baf8e33aef78be5555b325d3ccf6d295",
+      "copiedAt": "2026-12-19T15:24:41.661Z"
+    },
+    {
+      "id": "icons.sy.equip.hunter_bow",
+      "path": "icons/sy/equipment/sy-equip-hunter-bow.webp",
+      "sha256": "aa4ba8d00478939859726bdac058eef091dc7958d947fd9d0543a101e75f21d4",
+      "copiedAt": "2026-12-19T15:24:41.821Z"
+    },
+    {
+      "id": "icons.sy.equip.moon_bow",
+      "path": "icons/sy/equipment/sy-equip-moon-bow.webp",
+      "sha256": "d32ebd543f1c67099e56292de363fc13ef9a8d90eda80d333242931f5291a44b",
+      "copiedAt": "2026-12-19T15:24:41.910Z"
+    },
+    {
+      "id": "icons.sy.equip.soul_bow",
+      "path": "icons/sy/equipment/sy-equip-soul-bow.webp",
+      "sha256": "3879ab4383b4c59bace03b34733376b268dce2467960f63cb0e696d7912455e9",
+      "copiedAt": "2026-12-19T15:24:41.999Z"
+    },
+    {
+      "id": "icons.de.de-item-weapon-polearm",
+      "path": "icons/item/de-item-weapon-polearm.webp",
+      "sha256": "26f832f6d3df9d09fee454f00a471cadbc68f2420cf5e5ec345cde05f15d1269",
+      "copiedAt": "2026-12-19T15:24:42.091Z"
+    },
+    {
+      "id": "icons.sy.equip.oak_staff",
+      "path": "icons/sy/equipment/sy-equip-oak-staff.webp",
+      "sha256": "1c90283590b3ebdddefe1d6c07370f0b9e4d3eb259e4b3c86ae106ddaeab54e6",
+      "copiedAt": "2026-12-19T15:24:42.183Z"
+    },
+    {
+      "id": "icons.sy.equip.prayer_rod",
+      "path": "icons/sy/equipment/sy-equip-prayer-rod.webp",
+      "sha256": "ccfab866a1ee46a15fbf1bfa4eeaca88ef9ac8c013e01eb0b78b628034b37328",
+      "copiedAt": "2026-12-19T15:24:42.280Z"
+    },
+    {
+      "id": "icons.sy.equip.ember_staff",
+      "path": "icons/sy/equipment/sy-equip-ember-staff.webp",
+      "sha256": "65bbf817a289401c9b461e2c47a25f6b8327f407d28bbdc72b491965e2b7d089",
+      "copiedAt": "2026-12-19T15:24:42.372Z"
+    },
+    {
+      "id": "icons.sy.equip.soul_scepter",
+      "path": "icons/sy/equipment/sy-equip-soul-scepter.webp",
+      "sha256": "71aafd0c7ea94823dd8560c793144cfa36466ceedbdf63afc6aea98905975ec6",
+      "copiedAt": "2026-12-19T15:24:42.464Z"
+    },
+    {
+      "id": "icons.sy.equip.ward_staff",
+      "path": "icons/sy/equipment/sy-equip-ward-staff.webp",
+      "sha256": "1da2c557da40a1224cae78d5d1466d235278dbd7d818082c259c7f66da378e92",
+      "copiedAt": "2026-12-19T15:24:42.572Z"
+    },
+    {
+      "id": "icons.sy.equip.leather_vest",
+      "path": "icons/sy/equipment/sy-equip-leather-vest.webp",
+      "sha256": "1d62f6588f6c411b467296d59194f69fef4970511f42bde14f2ca790e8089dc5",
+      "copiedAt": "2026-12-19T15:24:42.769Z"
+    },
+    {
+      "id": "icons.sy.equip.iron_plate",
+      "path": "icons/sy/equipment/sy-equip-iron-plate.webp",
+      "sha256": "77740230fead05b126d07a05adc4d074b10b3b8ac8b5b27947b47e0262d91b4a",
+      "copiedAt": "2026-12-19T15:24:42.862Z"
+    },
+    {
+      "id": "icons.sy.equip.gilded_armor",
+      "path": "icons/sy/equipment/sy-equip-gilded-armor.webp",
+      "sha256": "9863b6bc76c6d798bf6e7fda4ee4d550c12ba7d97dbea13a0ee2522a9263e6fe",
+      "copiedAt": "2026-12-19T15:24:42.954Z"
+    },
+    {
+      "id": "icons.sy.equip.shadow_cloak",
+      "path": "icons/sy/equipment/sy-equip-shadow-cloak.webp",
+      "sha256": "eceae46113e989b4ef3bbefbb5211ee139f88559b0e3de404dfb4704120277ac",
+      "copiedAt": "2026-12-19T15:24:43.058Z"
+    },
+    {
+      "id": "icons.sy.equip.arcane_robe",
+      "path": "icons/sy/equipment/sy-equip-arcane-robe.webp",
+      "sha256": "778d6dd77738f2f8b455b9de344456af9fbc637a9d73fec371466b933c999d38",
+      "copiedAt": "2026-12-19T15:24:43.314Z"
+    },
+    {
+      "id": "icons.sy.equip.iron_helm",
+      "path": "icons/sy/equipment/sy-equip-iron-helm.webp",
+      "sha256": "345a6dc873e4143123d2aaf1c7e023d88213fc68d18aa226295d45d4c53cf44b",
+      "copiedAt": "2026-12-19T15:24:43.434Z"
+    },
+    {
+      "id": "icons.sy.equip.hunter_hood",
+      "path": "icons/sy/equipment/sy-equip-hunter-hood.webp",
+      "sha256": "cb2cd7510d2cfa54f0839802c497703fbab5f261e4c6b237dc15f1c63502a0a6",
+      "copiedAt": "2026-12-19T15:24:43.605Z"
+    },
+    {
+      "id": "icons.sy.equip.bone_helm",
+      "path": "icons/sy/equipment/sy-equip-bone-helm.webp",
+      "sha256": "877eb60252b9d2139606382827a1dfbdd2fb98119c647dec97144ea69cc3b85a",
+      "copiedAt": "2026-12-19T15:24:43.738Z"
+    },
+    {
+      "id": "icons.sy.equip.swift_ring",
+      "path": "icons/sy/equipment/sy-equip-swift-ring.webp",
+      "sha256": "c4d2a0f994ba8bbffea150d605db0eba3841316dfac80d128c28851e6ca82865",
+      "copiedAt": "2026-12-19T15:24:43.987Z"
+    },
+    {
+      "id": "icons.sy.equip.void_ring",
+      "path": "icons/sy/equipment/sy-equip-void-ring.webp",
+      "sha256": "49b16e14d4ff0057f442f08338443148f77a6a640eaa9df1835320bdc7d21b1f",
+      "copiedAt": "2026-12-19T15:24:44.242Z"
+    },
+    {
+      "id": "icons.sy.equip.blood_charm",
+      "path": "icons/sy/equipment/sy-equip-blood-charm.webp",
+      "sha256": "0ae9b2ea0ca3b6ecddcf47cf57259bc1591af82de71a92c83acffa0f01ae720d",
+      "copiedAt": "2026-12-19T15:24:44.383Z"
+    },
+    {
+      "id": "icons.sy.equip.guardian_seal",
+      "path": "icons/sy/equipment/sy-equip-guardian-seal.webp",
+      "sha256": "162a89edb318c2a2f06d50020347d2e4575be1e912841af2e73e294acd0e476d",
+      "copiedAt": "2026-12-19T15:24:44.499Z"
+    },
+    {
+      "id": "icons.sy.equip.ember_circlet",
+      "path": "icons/sy/equipment/sy-equip-ember-circlet.webp",
+      "sha256": "20fc694d64ab1c89a7c9f8b077e8f929a0d3d0427180d9462836219378c4b988",
+      "copiedAt": "2026-12-19T15:24:44.632Z"
+    },
+    {
+      "id": "icons.de.de-item-amulet",
+      "path": "icons/item/de-item-amulet.webp",
+      "sha256": "3769f205ec7473c9b6f3925de921ebc77bb069ab9c55b65d2a72bd1a444bcec4",
+      "copiedAt": "2026-12-19T15:24:44.858Z"
+    },
+    {
+      "id": "icons.de.de-item-ring",
+      "path": "icons/item/de-item-ring.webp",
+      "sha256": "4b1d702288be389bba05d47b127ae89b720f72ab87b05da9e38439ef74e79971",
+      "copiedAt": "2026-12-19T15:24:45.059Z"
+    },
+    {
+      "id": "icons.sy.skill.shield_wall",
+      "path": "icons/sy-skill-shield_wall.svg",
+      "sha256": "eeede34549c43fe8967a763e6a5908667c59bc9efaded62f6ad9e39dd721dce7",
+      "copiedAt": "2026-12-19T15:24:45.196Z"
+    },
+    {
+      "id": "icons.sy.skill.shield_bash",
+      "path": "icons/sy-skill-shield_bash.svg",
+      "sha256": "4317635dc85d99c1f4f3fae04ecde8a6fb05330fd7540cab8ee5d603580e9df4",
+      "copiedAt": "2026-12-19T15:24:45.304Z"
+    },
+    {
+      "id": "icons.sy.skill.quick_shot",
+      "path": "icons/sy-skill-quick_shot.svg",
+      "sha256": "df423ea88bc66784723716978fbba5b214c019e25304084d80acfa1a96aa56df",
+      "copiedAt": "2026-12-19T15:24:45.601Z"
+    },
+    {
+      "id": "icons.sy.skill.piercing_arrow",
+      "path": "icons/sy-skill-piercing_arrow.svg",
+      "sha256": "de305df6713a9c95fb41da759bcf3b429766480de3be21864a5ca8ae29a47e55",
+      "copiedAt": "2026-12-19T15:24:45.740Z"
+    },
+    {
+      "id": "icons.sy.skill.hammer_smash",
+      "path": "icons/sy-skill-hammer_smash.svg",
+      "sha256": "f782035788cc9a6e7015c0c61ad29cf36647b4d5aae08c60f76ca24baabdf262",
+      "copiedAt": "2026-12-19T15:24:45.866Z"
+    },
+    {
+      "id": "icons.sy.skill.frost_prison",
+      "path": "icons/sy-skill-frost_prison.svg",
+      "sha256": "2dd3629919dd8efbb24e48d53c7958e49709f0c8004f8c4f3d238293e766a51c",
+      "copiedAt": "2026-12-19T15:24:46.033Z"
+    },
+    {
+      "id": "icons.sy.skill.shadow_shot",
+      "path": "icons/sy-skill-shadow_shot.svg",
+      "sha256": "df423ea88bc66784723716978fbba5b214c019e25304084d80acfa1a96aa56df",
+      "copiedAt": "2026-12-19T15:24:46.242Z"
+    },
+    {
+      "id": "icons.sy.skill.triple_claw_shot",
+      "path": "icons/sy-skill-triple_claw_shot.svg",
+      "sha256": "d8d2a3166f901eacc8ff117139a471c774d695844777f853e968031e9ee86824",
+      "copiedAt": "2026-12-19T15:24:46.420Z"
+    },
+    {
+      "id": "icons.sy.skill.fire_bolt",
+      "path": "icons/sy-skill-fire_bolt.svg",
+      "sha256": "ccd274a5cb5a5c5ef38ac0bd9f03e49d61c10dfe32e995619d781f1972577b6d",
+      "copiedAt": "2026-12-19T15:24:46.790Z"
+    },
+    {
+      "id": "icons.sy.skill.flame_burst",
+      "path": "icons/sy-skill-flame_burst.svg",
+      "sha256": "7c06e95ae8a763fb624fef2d15a6a599704e7e6ac7df2fd0534234c9a5015c68",
+      "copiedAt": "2026-12-19T15:24:47.013Z"
+    },
+    {
+      "id": "icons.sy.skill.heal",
+      "path": "icons/sy-skill-heal.svg",
+      "sha256": "7966c8e19802b1043332fb7a941f6129d7f8f106e64209e8a0167fe619a1c656",
+      "copiedAt": "2026-12-19T15:24:47.279Z"
+    },
+    {
+      "id": "icons.sy.skill.purifying_spring",
+      "path": "icons/sy-skill-purifying_spring.svg",
+      "sha256": "5b23e334d52b736a77b5974a65ed60a6003962fdf338618ec649c238b3db9541",
+      "copiedAt": "2026-12-19T15:24:47.449Z"
+    },
+    {
+      "id": "icons.sy.skill.fireball",
+      "path": "icons/sy-skill-fireball.svg",
+      "sha256": "98eb44ca86962f804849e7a248127d43596f01f31c2980d735e1cf208da689fe",
+      "copiedAt": "2026-12-19T15:24:47.612Z"
+    },
+    {
+      "id": "icons.sy.skill.plague_field",
+      "path": "icons/sy-skill-plague_field.svg",
+      "sha256": "4b0469c47ff943e9374d13d1166dc715203492e0300e9f4e076bf885c313edc2",
+      "copiedAt": "2026-12-19T15:24:47.717Z"
+    },
+    {
+      "id": "icons.sy.skill.war_chant",
+      "path": "icons/sy-skill-war_chant.svg",
+      "sha256": "8c797c6b3e8845a8d9af4a7684a3a078f093ddff97718a30be29567d174c463e",
+      "copiedAt": "2026-12-19T15:24:47.927Z"
+    },
+    {
+      "id": "icons.sy.skill.sanctuary",
+      "path": "icons/sy-skill-sanctuary.svg",
+      "sha256": "591d9876c565e592bc488fae48f84c7bad44d086e11145f081d8dd70595f0595",
+      "copiedAt": "2026-12-19T15:24:48.044Z"
+    },
+    {
+      "id": "icons.sy.skill.earthbreaker",
+      "path": "icons/sy-skill-earthbreaker.svg",
+      "sha256": "7affed97197341df864bcb067ae8d0325dc6427be8678bfa2a9e07f4f9708e0e",
+      "copiedAt": "2026-12-19T15:26:06.785Z"
+    },
+    {
+      "id": "icons.jy.skill.melee_thrust_stab_icon_128",
+      "path": "icons/jy/skill/jy-melee-thrust-stab-icon-128.png",
+      "sha256": "1594258d650464372a84556d099c6f0fad9551bbf0efe58e7403336fee183eee",
+      "copiedAt": "2026-12-19T15:26:06.914Z"
+    },
+    {
+      "id": "icons.jy.skill.melee_horizontal_slash_icon_128",
+      "path": "icons/jy/skill/jy-melee-horizontal-slash-icon-128.png",
+      "sha256": "1594258d650464372a84556d099c6f0fad9551bbf0efe58e7403336fee183eee",
+      "copiedAt": "2026-12-19T15:26:07.026Z"
+    },
+    {
+      "id": "characters.sy.char.hero_lion_warden",
+      "path": "characters/sy/portraits/sy-char-hero-lion-warden.webp",
+      "sha256": "c7abd8e63089811f44d06a32a8001f332a01347db9710a3ac8c68bbc1ec8829c",
+      "copiedAt": "2026-12-19T16:47:35.534Z"
+    },
+    {
+      "id": "characters.sy.char.hero_bird_ranger",
+      "path": "characters/sy/portraits/sy-char-hero-bird-ranger.webp",
+      "sha256": "cf8f062e753f5cca92cfe6b043c92ef79a5eba2ff72a30d36036f0a48f1cb807",
+      "copiedAt": "2026-12-19T16:47:35.647Z"
+    },
+    {
+      "id": "characters.sy.char.hero_hound_guard",
+      "path": "characters/sy/portraits/sy-char-hero-hound-guard.webp",
+      "sha256": "0fb36a0836665e5a91dc0fd7ebff65c7840e040e886af61a80b38b23b9febcc2",
+      "copiedAt": "2026-12-19T16:47:35.744Z"
+    },
+    {
+      "id": "characters.sy.char.hero_alchemist",
+      "path": "characters/sy/portraits/sy-char-hero-alchemist.webp",
+      "sha256": "ce3cb818f6e8d35e8224b9b06f97fe9ba523bab3bcca751d0e5fb8e23fee8157",
+      "copiedAt": "2026-12-19T16:47:35.837Z"
+    },
+    {
+      "id": "monster.de.de-monster-hellhound",
+      "path": "characters/monsters/de-monster-hellhound.webp",
+      "sha256": "908de46013a3515f8630cab80e7e42dfcfb0fb5ab0bc89d8773c40dca8fac7ad",
+      "copiedAt": "2026-12-19T16:47:35.937Z"
+    },
+    {
+      "id": "monster.de.de-monster-giant-spider",
+      "path": "characters/monsters/de-monster-giant-spider.webp",
+      "sha256": "05c67dc0aad07306bcb6c97b5673b85e5cca22df6fb24c1c1b083ddadff89091",
+      "copiedAt": "2026-12-19T16:47:36.039Z"
+    },
+    {
+      "id": "monster.de.de-monster-treant-elder",
+      "path": "characters/monsters/de-monster-treant-elder.webp",
+      "sha256": "142637c066de8401470403f6a5074691106ff3b05120336994322993496c786a",
+      "copiedAt": "2026-12-19T16:47:36.137Z"
+    },
+    {
+      "id": "monster.de.de-monster-winged-imp",
+      "path": "characters/monsters/de-monster-winged-imp.webp",
+      "sha256": "3294cf7e6b52da8b8e0d0b539efb6e95f30ac318cda782a46cb7aa0fc23b0c7a",
+      "copiedAt": "2026-12-19T16:47:36.238Z"
+    },
+    {
+      "id": "characters.sy.enemy.bomb_grub",
+      "path": "characters/sy/enemy/sy-enemy-bomb-grub.webp",
+      "sha256": "57daaa38803a1c9734ddaf0fa4bb15864f041d9e19b258a8947441e0ef97b246",
+      "copiedAt": "2026-12-19T16:47:36.354Z"
+    },
+    {
+      "id": "characters.sy.enemy.split_spore",
+      "path": "characters/sy/enemy/sy-enemy-split-spore.webp",
+      "sha256": "272912f12dce0494c3f28d0121e386c107e9fd5c6906fc3fe3cf1e58cb4b0fb9",
+      "copiedAt": "2026-12-19T16:47:36.453Z"
+    },
+    {
+      "id": "characters.cbzf.unit.grunt",
+      "path": "characters/cbzf/units/unit-grunt.webp",
+      "sha256": "afacf31920af89b43e2df2a0f970580c50caceb7b9d9676068a8b8c7fd72b492",
+      "copiedAt": "2026-12-19T16:47:36.550Z"
+    },
+    {
+      "id": "characters.cbzf.unit.tauren",
+      "path": "characters/cbzf/units/unit-tauren.webp",
+      "sha256": "cbeffd4374fc23615171c1debe4d4390adbdf56cd17d71a6aeb68b8c55bf9017",
+      "copiedAt": "2026-12-19T16:47:36.652Z"
+    },
+    {
+      "id": "characters.cbzf.unit.shaman",
+      "path": "characters/cbzf/units/unit-shaman.webp",
+      "sha256": "79bb0c334c4e3b451aaca97f043854d2ec0e242f3a2e32efddc890142db55757",
+      "copiedAt": "2026-12-19T16:47:36.940Z"
+    },
+    {
+      "id": "characters.cbzf.unit.ghoul",
+      "path": "characters/cbzf/units/unit-ghoul.webp",
+      "sha256": "96e2bcf029c4fcbb45bc684445969f3658797c5b6128ebd6637a213e625abaeb",
+      "copiedAt": "2026-12-19T16:47:37.113Z"
+    },
+    {
+      "id": "characters.cbzf.unit.banshee",
+      "path": "characters/cbzf/units/unit-banshee.webp",
+      "sha256": "507863464b215a65d15d3ab8f4089c9b84b1a72a20e9de57d2fed7521e28024c",
+      "copiedAt": "2026-12-19T16:47:37.218Z"
+    },
+    {
+      "id": "characters.cbzf.unit.abomination",
+      "path": "characters/cbzf/units/unit-abomination.webp",
+      "sha256": "9754f4693beea7c8d132facbcc86ea700a4437b8941fdc1fc182da396763a6c4",
+      "copiedAt": "2026-12-19T16:47:37.450Z"
+    },
+    {
+      "id": "characters.cbzf.building.frost_tower",
+      "path": "characters/cbzf/buildings/bld-frost-tower.webp",
+      "sha256": "2dc765a09a02e8070fc434a5ae6480e567dfa7f09c247204b4391827d613ea88",
+      "copiedAt": "2026-12-19T16:47:37.625Z"
+    },
+    {
+      "id": "characters.cbzf.building.spear_tower",
+      "path": "characters/cbzf/buildings/bld-spear-tower.webp",
+      "sha256": "c3b1fa4982455e4442e706f371a27d75270a6e6b85a8cd3e2c4e46e4c0f599a3",
+      "copiedAt": "2026-12-19T16:47:37.773Z"
+    },
+    {
+      "id": "characters.cbzf.building.chapel",
+      "path": "characters/cbzf/buildings/bld-chapel.webp",
+      "sha256": "6281a0826cc9b69a7021c2b2dcd459365f684bed4920a80e73850e44a393ec1b",
+      "copiedAt": "2026-12-19T16:47:38.116Z"
+    },
+    {
+      "id": "characters.cbzf.building.war_drum",
+      "path": "characters/cbzf/buildings/bld-war-drum.webp",
+      "sha256": "cb34a7fef195e2e0fd9a5f0397eda04a0b47648cfa280c30e41f7e171e7c04d6",
+      "copiedAt": "2026-12-19T16:47:38.257Z"
+    },
+    {
+      "id": "characters.cbzf.building.farm",
+      "path": "characters/cbzf/buildings/bld-farm.webp",
+      "sha256": "dbe2e37cf88b87724b4c4855aa53d0b04f791c101b0bf44d44d60f76eaec00f9",
+      "copiedAt": "2026-12-21T11:08:32.350Z"
+    },
+    {
+      "id": "characters.cbzf.building.archer_tower",
+      "path": "characters/cbzf/buildings/bld-archer-tower.webp",
+      "sha256": "ac4831c0dea49bdf725658743e483bfd4fe3ec019a792fff43cba5cca937d813",
+      "copiedAt": "2026-12-19T16:47:38.478Z"
+    },
+    {
+      "id": "icons.cbzf.skill.paladin_heal",
+      "path": "icons/cbzf/skills/skill-paladin-heal.webp",
+      "sha256": "a623a2a2af7f62378531f12fb47a6c2d812afd5e998844259b9395b37aa6aaa8",
+      "copiedAt": "2026-12-19T16:47:38.574Z"
+    },
+    {
+      "id": "icons.cbzf.skill.paladin_rally",
+      "path": "icons/cbzf/skills/skill-paladin-rally.webp",
+      "sha256": "ffaa10a1b547dec74bbbca24773e889198ca027e0518f37cf40cef8784ee859c",
+      "copiedAt": "2026-12-19T16:47:38.707Z"
+    },
+    {
+      "id": "icons.cbzf.skill.paladin_whirl",
+      "path": "icons/cbzf/skills/skill-paladin-whirl.webp",
+      "sha256": "0c3317a5836268c1955000cee071bfe60587aa73fc9761d03347a702f3ed9500",
+      "copiedAt": "2026-12-19T16:47:38.846Z"
+    },
+    {
+      "id": "icons.cbzf.skill.ranger_focus",
+      "path": "icons/cbzf/skills/skill-ranger-focus.webp",
+      "sha256": "067ee8af5596ebdb8720af221a1f079ab559313c90331f9d489f521f3ce312b2",
+      "copiedAt": "2026-12-19T16:47:38.983Z"
+    },
+    {
+      "id": "icons.cbzf.skill.ranger_volley",
+      "path": "icons/cbzf/skills/skill-ranger-volley.webp",
+      "sha256": "3a94234cdac75a03020d1dc633c8f86773b327f423d722b2d6aacd44cd182221",
+      "copiedAt": "2026-12-19T16:47:39.078Z"
+    },
+    {
+      "id": "icons.cbzf.skill.seer_totem",
+      "path": "icons/cbzf/skills/skill-seer-totem.webp",
+      "sha256": "4b7118661b2ab70726282d5a52add89998b4725242a79d60c78e67b0fa4198d6",
+      "copiedAt": "2026-12-19T16:47:39.174Z"
+    },
+    {
+      "id": "icons.cbzf.skill.seer_chain",
+      "path": "icons/cbzf/skills/skill-seer-chain.webp",
+      "sha256": "c40c5139a8b84578db8e8527f3d1ff2e9aff456b3f3852e3408b3913d3033f98",
+      "copiedAt": "2026-12-19T16:47:39.270Z"
+    },
+    {
+      "id": "icons.cbzf.skill.chieftain_cleave",
+      "path": "icons/cbzf/skills/skill-chieftain-cleave.webp",
+      "sha256": "35867e67473b0327c98d341d9c2030f98ee0a2d8201333782f56514d7a4380e4",
+      "copiedAt": "2026-12-19T16:47:39.422Z"
+    },
+    {
+      "id": "icons.cbzf.skill.chieftain_roar",
+      "path": "icons/cbzf/skills/skill-chieftain-roar.webp",
+      "sha256": "34b6355b9619aee01142dd75b534d8d617438ff6fcbf1cae4c80dced76073362",
+      "copiedAt": "2026-12-19T16:47:39.521Z"
+    },
+    {
+      "id": "characters.sy.attack.enemy_toxic_slime",
+      "path": "characters/sy/attack/sy-attack-enemy-toxic-slime.webp",
+      "sha256": "800bfdd18c90029cbc0fd0c3bbcdc180f5379106024b9e964e9b53dbef600808",
+      "copiedAt": "2026-12-20T11:42:42.521Z"
+    },
+    {
+      "id": "characters.tgx.building.lumber_camp",
+      "path": "characters/tgx/buildings/lumber-camp.webp",
+      "sha256": "7a834a8d18a3cec1e96c6861e45c8a358382f37bf0fa421612f1dba0c05023c2",
+      "copiedAt": "2026-12-21T11:08:32.276Z"
+    }
+  ],
+  "source": ".tmp",
+  "note": "由 tools/cut-art-from-tmp.py 从拼图切出。角色/场景只留本游戏。"
+}

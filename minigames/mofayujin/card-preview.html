@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>塔种卡片布局预览</title>
+<style>
+:root{--pm-ember-ink:#fff7e8;--pm-ember-edge:#8a76a8;--pm-ember-accent:#ffd08f;--pm-ember-warm:#ffd08f}
+*{box-sizing:border-box}
+body{margin:0;background:#0f0d18;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#fff7e8}
+.stage{position:relative;width:100%;height:400px;background:radial-gradient(circle at 50% 25%,#2b2340,#12101c);overflow:hidden}
+.stage.short{height:300px;border-top:2px solid #4a3e68}
+.ember-ui{position:absolute;inset:0}
+.em-button{font-family:inherit;color:inherit;background:none;border:0;border-image:none;outline:none}
+.title{position:absolute;top:8px;left:10px;font-size:13px;color:#c9bada;z-index:9}
+.icon-box{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;border-radius:6px}
+/* ==== 以下为 game 真实样式（emberSceneStyles.js 摘要） ==== */
+.ember-ui .em-scene-controls{position:absolute;bottom:0;left:0;right:0;height:44px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none;z-index:5}
+.ember-ui .em-scene-cluster{display:flex;align-items:center;flex:0 0 auto;pointer-events:none}.ember-ui .em-scene-cluster>.em-button+.em-button{margin-left:5px}
+.ember-ui .em-scene-button{min-height:38px;height:38px;padding:3px 9px;border-width:4px 6px;font-size:11.5px;white-space:nowrap;border:1px solid rgba(152,135,180,.65);border-radius:8px;background:rgba(32,26,48,.92)}
+.ember-ui .em-dock-towers{gap:6px;pointer-events:auto;align-items:flex-end;max-width:72%;overflow-x:auto;overflow-y:hidden;padding:2px 2px 0;scrollbar-width:none}
+.ember-ui .em-dock-towers::-webkit-scrollbar{display:none}
+.ember-ui .em-dock-tower{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;flex:0 0 auto;width:96px;min-height:96px;height:96px;padding:4px 3px 3px;border:1px solid rgba(152,135,180,.7);border-image:none;border-radius:10px;background:linear-gradient(180deg,rgba(48,40,68,.96),rgba(28,23,43,.96));color:#fff7e8;cursor:grab;touch-action:none;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.ember-ui .em-dock-tower[aria-pressed="true"]{border-color:#ffd85c;background:linear-gradient(180deg,rgba(82,64,40,.97),rgba(44,34,24,.97));box-shadow:inset 0 0 0 1px #ffd85c,0 3px 12px rgba(255,200,80,.22)}
+.ember-ui .em-dock-tower.is-short{opacity:.62}
+.ember-ui .em-dock-card-art{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px}
+.ember-ui .em-dock-tower-art{width:34px;height:34px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.ember-ui .em-dock-card-name{width:100%;font-size:11.5px;font-weight:700;line-height:14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.ember-ui .em-dock-card-role{font-size:9.5px;line-height:12px;color:#c9bada;white-space:nowrap;pointer-events:none}
+.ember-ui .em-dock-card-cost{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 5px;min-height:14px;font-size:10px;font-weight:700;color:#bcf0d3;pointer-events:none}
+.ember-ui .em-dock-card-price{display:inline-flex;align-items:center;white-space:nowrap}
+.ember-ui .em-dock-card-price .em-tiny-icon{width:13px;height:13px;margin-right:1px;display:inline-flex;align-items:center;justify-content:center}
+.ember-ui .em-dock-card-price.is-short{color:#ff9d90}
+.ember-ui .em-dock-card-stats{font-size:9px;line-height:11px;color:#a99dbe;white-space:nowrap;pointer-events:none}
+.ember-ui.em-short .em-dock-tower{width:80px;min-height:80px;height:80px;padding:3px 2px 2px}
+.ember-ui.em-short .em-dock-card-art{width:30px;height:30px;flex-basis:30px}
+.ember-ui.em-short .em-dock-tower-art{width:28px;height:28px}
+.ember-ui.em-short .em-dock-card-role{display:none}
+.ember-ui.em-narrow .em-dock-towers{max-width:68%;gap:4px}
+.ember-ui.em-narrow .em-dock-tower{width:72px;min-height:74px;height:74px;padding:3px 2px 2px}
+.ember-ui.em-narrow .em-dock-card-art{width:26px;height:26px;flex-basis:26px}
+.ember-ui.em-narrow .em-dock-tower-art{width:24px;height:24px}
+.ember-ui.em-narrow .em-dock-card-name{font-size:10px}
+.ember-ui.em-narrow .em-dock-card-stats{display:none}
+</style>
+</head>
+<body>
+<div class="stage">
+  <span class="title">默认卡片（96px）· 5 种塔 · 整卡可点可拖</span>
+  <div class="ember-ui em-scene-first">
+    <footer class="em-scene-controls">
+      <div class="em-scene-cluster em-dock-towers">
+        <button class="em-button em-dock-tower" aria-pressed="true"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#c9a24a,#6f5320)">箭</span></span><span class="em-dock-card-name">箭塔</span><span class="em-dock-card-role">单体 · 对空</span><span class="em-dock-card-cost"><span class="em-dock-card-price"><span class="em-tiny-icon">⬙</span>20</span></span><span class="em-dock-card-stats">伤 18 · 射 360 · 耐 216</span></button>
+        <button class="em-button em-dock-tower"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#5fa8d3,#274b70)">霜</span></span><span class="em-dock-card-name">冰霜塔</span><span class="em-dock-card-role">魔法 · 减速</span><span class="em-dock-card-cost"><span class="em-dock-card-price"><span class="em-tiny-icon">⬙</span>15</span><span class="em-dock-card-price"><span class="em-tiny-icon">▤</span>25</span></span><span class="em-dock-card-stats">伤 6 · 射 350 · 耐 200</span></button>
+        <button class="em-button em-dock-tower is-short"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#d3794a,#6e3218)">炮</span></span><span class="em-dock-card-name">炮塔</span><span class="em-dock-card-role">地面 · 群攻</span><span class="em-dock-card-cost"><span class="em-dock-card-price is-short"><span class="em-tiny-icon">⬙</span>30</span><span class="em-dock-card-price"><span class="em-tiny-icon">◆</span>10</span></span><span class="em-dock-card-stats">伤 80 · 射 330 · 耐 240</span></button>
+        <button class="em-button em-dock-tower"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#79c49a,#2c6047)">修</span></span><span class="em-dock-card-name">修理塔</span><span class="em-dock-card-role">设施 · 修复</span><span class="em-dock-card-cost"><span class="em-dock-card-price"><span class="em-tiny-icon">▤</span>20</span><span class="em-dock-card-price"><span class="em-tiny-icon">◆</span>5</span></span><span class="em-dock-card-stats">伤 — · 射 320 · 耐 190</span></button>
+        <button class="em-button em-dock-tower"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#b98fd6,#58356f)">增</span></span><span class="em-dock-card-name">采集增幅塔</span><span class="em-dock-card-role">采集 · 增幅</span><span class="em-dock-card-cost"><span class="em-dock-card-price"><span class="em-tiny-icon">⬙</span>25</span><span class="em-dock-card-price"><span class="em-tiny-icon">◆</span>15</span></span><span class="em-dock-card-stats">伤 — · 射 320 · 耐 180</span></button>
+      </div>
+      <div class="em-scene-cluster">
+        <button class="em-button em-scene-button">机关</button><button class="em-button em-scene-button">本趟</button><button class="em-button em-scene-button">开始防守</button><button class="em-button em-scene-button">策略</button>
+      </div>
+    </footer>
+  </div>
+</div>
+<div class="stage short">
+  <span class="title">矮屏 em-short（80px）· 隐藏定位行，保留造价与数值</span>
+  <div class="ember-ui em-scene-first em-short">
+    <footer class="em-scene-controls">
+      <div class="em-scene-cluster em-dock-towers">
+        <button class="em-button em-dock-tower" aria-pressed="true"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#c9a24a,#6f5320)">箭</span></span><span class="em-dock-card-name">箭塔</span><span class="em-dock-card-role">单体 · 对空</span><span class="em-dock-card-cost"><span class="em-dock-card-price"><span class="em-tiny-icon">⬙</span>20</span></span><span class="em-dock-card-stats">伤 18 · 射 360 · 耐 216</span></button>
+        <button class="em-button em-dock-tower"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#5fa8d3,#274b70)">霜</span></span><span class="em-dock-card-name">冰霜塔</span><span class="em-dock-card-role">魔法 · 减速</span><span class="em-dock-card-cost"><span class="em-dock-card-price"><span class="em-tiny-icon">⬙</span>15</span><span class="em-dock-card-price"><span class="em-tiny-icon">▤</span>25</span></span><span class="em-dock-card-stats">伤 6 · 射 350 · 耐 200</span></button>
+        <button class="em-button em-dock-tower"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#d3794a,#6e3218)">炮</span></span><span class="em-dock-card-name">炮塔</span><span class="em-dock-card-role">地面 · 群攻</span><span class="em-dock-card-cost"><span class="em-dock-card-price"><span class="em-tiny-icon">⬙</span>30</span><span class="em-dock-card-price"><span class="em-tiny-icon">◆</span>10</span></span><span class="em-dock-card-stats">伤 80 · 射 330 · 耐 240</span></button>
+        <button class="em-button em-dock-tower"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#79c49a,#2c6047)">修</span></span><span class="em-dock-card-name">修理塔</span><span class="em-dock-card-role">设施 · 修复</span><span class="em-dock-card-cost"><span class="em-dock-card-price"><span class="em-tiny-icon">▤</span>20</span><span class="em-dock-card-price"><span class="em-tiny-icon">◆</span>5</span></span><span class="em-dock-card-stats">伤 — · 射 320 · 耐 190</span></button>
+        <button class="em-button em-dock-tower"><span class="em-dock-card-art"><span class="em-dock-tower-art icon-box" style="background:linear-gradient(135deg,#b98fd6,#58356f)">增</span></span><span class="em-dock-card-name">采集增幅塔</span><span class="em-dock-card-role">采集 · 增幅</span><span class="em-dock-card-cost"><span class="em-dock-card-price"><span class="em-tiny-icon">⬙</span>25</span><span class="em-dock-card-price"><span class="em-tiny-icon">◆</span>15</span></span><span class="em-dock-card-stats">伤 — · 射 320 · 耐 180</span></button>
+      </div>
+      <div class="em-scene-cluster">
+        <button class="em-button em-scene-button">机关</button><button class="em-button em-scene-button">本趟</button><button class="em-button em-scene-button">开始防守</button><button class="em-button em-scene-button">策略</button>
+      </div>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "agent-f5e71a50aa235df8a0ff3d3a",
+  "purpose_zh": "重甲盾兵动作",
+  "source_video_count": 1,
+  "shared_timeline": true,
+  "grid": {
+    "columns": 2,
+    "rows": 1,
+    "padding_percent": 12
+  },
+  "sequences": [
+    {
+      "content_id": "idle",
+      "label": "重甲盾兵待机",
+      "animation_id": "agent-f5e71a50aa235df8a0ff3d3a",
+      "manifest_slot_id": "agent-f5e71a50aa235df8a0ff3d3a",
+      "destination": "/data/PartyMaker/PartyMaker/server/projects/21be1ed9-6a95-49b0-8627-23d15f095779/b1d80a70-b830-4029-aa99-1425695637a5/public/sprite/agent-f5e71a50aa235df8a0ff3d3a",
+      "frame_count": 24,
+      "fps": 24.0,
+      "loop": true,
+      "frame_size": {
+        "width": 419,
+        "height": 496
+      }
+    },
+    {
+      "content_id": "swing",
+      "label": "盾兵重剑挥击",
+      "animation_id": "agent-f5e71a50aa235df8a0ff3d3a-swing",
+      "manifest_slot_id": "agent-f5e71a50aa235df8a0ff3d3a-swing",
+      "destination": "/data/PartyMaker/PartyMaker/server/projects/21be1ed9-6a95-49b0-8627-23d15f095779/b1d80a70-b830-4029-aa99-1425695637a5/public/sprite/agent-f5e71a50aa235df8a0ff3d3a-swing",
+      "frame_count": 24,
+      "fps": 24.0,
+      "loop": false,
+      "frame_size": {
+        "width": 419,
+        "height": 496
+      }
+    }
+  ]
+}

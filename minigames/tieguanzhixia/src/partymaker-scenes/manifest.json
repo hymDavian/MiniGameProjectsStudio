@@ -1,0 +1,295 @@
+{
+  "format": "partymaker-scene-manifest",
+  "version": 1,
+  "revision": 28,
+  "entrySceneId": "borderlands",
+  "startupMode": "game",
+  "editorPreferences": {
+    "previewLandscape": true,
+    "snapToObjects": true,
+    "snapToGrid": false,
+    "showSafeArea": false
+  },
+  "editorPreviewPolicy": {
+    "version": 1,
+    "requireStableNodePreview": true
+  },
+  "presets": [],
+  "resources": [
+    {
+      "path": "public/generated/6ceb771f-2864-48bf-a798-e83741c2bc04/00.webp",
+      "name": "铁卫北向母图 · 菜单独立对照（非战斗角色）",
+      "category": "ui"
+    },
+    {
+      "path": "public/characters/iron-guard/north/parts-atlas.png",
+      "name": "铁卫北向同骨试装图集 · 检视专用（非实战角色）",
+      "category": "ui"
+    },
+    {
+      "path": "public/generated/91626cac-5436-4978-bf0c-5357fa4404de/00.webp",
+      "name": "铁卫南向母图 · 菜单独立对照（非战斗角色）",
+      "category": "ui"
+    },
+    {
+      "path": "public/characters/iron-guard/south/parts-atlas.png",
+      "name": "铁卫南向分件图集 · 检视专用（非实战角色）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/icons/skill_shield-2b0de8df8c.webp",
+      "name": "技能图标 · 盾击（铁卫主技能按钮）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/icons/skill_dash-f76098f538.webp",
+      "name": "技能图标 · 突进（通用技能按钮）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/icons/skill_recall-19d9c8575b.webp",
+      "name": "技能图标 · 回城（通用技能按钮）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/icons/skill_pierce-64b35b9080.webp",
+      "name": "技能图标 · 穿透箭（游侠主技能按钮）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/icons/skill_curse-783573e0d0.webp",
+      "name": "技能图标 · 灰烬诅咒（术士主技能按钮）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/terrain/terrain_grass.webp",
+      "name": "地形平铺纹理 · 草地（程序化地形平铺块）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/terrain/terrain_water.webp",
+      "name": "地形平铺纹理 · 河水（程序化地形平铺块）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/terrain/terrain_dirt.webp",
+      "name": "地形平铺纹理 · 泥土地（程序化地形平铺块）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_keep.webp",
+      "name": "建筑美术 · 王城（我方主城）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_nest.webp",
+      "name": "建筑美术 · 敌方主寨",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_outpost.webp",
+      "name": "建筑美术 · 敌军前哨",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_mine.webp",
+      "name": "建筑美术 · 银脉矿点（已占领亮色版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_mine_locked.webp",
+      "name": "建筑美术 · 银脉矿点（中立灰暗版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_tower.webp",
+      "name": "建筑美术 · 我方箭塔",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_barracks.webp",
+      "name": "建筑美术 · 我方兵营",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_ally_shield.webp",
+      "name": "小兵美术 · 我方盾兵",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_ally_archer.webp",
+      "name": "小兵美术 · 我方弓手",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_ally_worker.webp",
+      "name": "小兵美术 · 我方工人",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_foe_grunt.webp",
+      "name": "小兵美术 · 敌方步卒",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_foe_archer.webp",
+      "name": "小兵美术 · 敌方弓手",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_foe_brute.webp",
+      "name": "小兵美术 · 敌方重卒",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_house.webp",
+      "name": "建筑美术 · 城内民居",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_dock.webp",
+      "name": "建筑美术 · 船坞",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_farm.webp",
+      "name": "建筑美术 · 麦田",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_point_tower.webp",
+      "name": "建筑美术 · 分点箭塔",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_point_barracks.webp",
+      "name": "建筑美术 · 分点兵营",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_point_barricade.webp",
+      "name": "建筑美术 · 分点拒马",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_ally_rider.webp",
+      "name": "小兵美术 · 我方游骑",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_ally_wader.webp",
+      "name": "小兵美术 · 我方涉水佣兵",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_ally_medic.webp",
+      "name": "小兵美术 · 我方医疗兵",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_ally_flyer.webp",
+      "name": "小兵美术 · 我方飞行兵",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_foe_medic.webp",
+      "name": "小兵美术 · 敌方医疗兵",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_foe_flyer.webp",
+      "name": "小兵美术 · 敌方飞行兵",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_ruins.webp",
+      "name": "建筑美术 · 商路遗迹（已探索亮色版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_ruins_locked.webp",
+      "name": "建筑美术 · 商路遗迹（未探索灰暗版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_lumber_camp.webp",
+      "name": "建筑美术 · 河湾林场（已占领亮色版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_lumber_camp_locked.webp",
+      "name": "建筑美术 · 河湾林场（中立灰暗版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_pass.webp",
+      "name": "建筑美术 · 商路关隘（已占领亮色版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/structures/building_pass_locked.webp",
+      "name": "建筑美术 · 商路关隘（中立灰暗版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/heroes/hero_guard.webp",
+      "name": "英雄美术 · 铁卫·赫兰（盾墙）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/heroes/hero_ranger.webp",
+      "name": "英雄美术 · 游侠·艾琳（穿林箭）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/heroes/hero_mage.webp",
+      "name": "英雄美术 · 术士·岚（灰烬咒）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/props/tree_fir_a.webp",
+      "name": "环境美术 · 杉树（甲版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/props/tree_fir_b.webp",
+      "name": "环境美术 · 杉树（乙版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/props/tree_stump.webp",
+      "name": "环境美术 · 砍倒后的树桩与原木",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/props/rock_stone_a.webp",
+      "name": "环境美术 · 可采岩石（甲版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/props/rock_stone_b.webp",
+      "name": "环境美术 · 可采岩石（乙版）",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/props/rock_rubble.webp",
+      "name": "环境美术 · 可砸的落石堆路障",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/props/rock_boulder.webp",
+      "name": "环境美术 · 砸不动的巨岩",
+      "category": "ui"
+    }
+  ],
+  "folders": [],
+  "scenes": [
+    {
+      "sceneId": "borderlands",
+      "name": "王城边境 · 九关战役与清野",
+      "documentPath": "src/partymaker-scenes/borderlands.scene.json",
+      "folderId": null,
+      "order": 0
+    }
+  ]
+}

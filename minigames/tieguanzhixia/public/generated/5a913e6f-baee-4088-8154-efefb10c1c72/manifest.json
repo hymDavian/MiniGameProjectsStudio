@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "后腿",
+      "description": "提取Q版兜帽法师的后腿部分，保持原有像素与画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          256,
+          844,
+          376,
+          939
+        ],
+        "normalized": [
+          250,
+          824,
+          367,
+          917
+        ]
+      },
+      "width": 273,
+      "height": 217,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 59241
+    },
+    {
+      "path": "public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "前腿",
+      "description": "提取Q版兜帽法师的前腿部分，保持原有像素与画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          442,
+          840,
+          588,
+          935
+        ],
+        "normalized": [
+          432,
+          820,
+          574,
+          913
+        ]
+      },
+      "width": 319,
+      "height": 208,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 66352
+    },
+    {
+      "path": "public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "躯干（紫色斗篷）",
+      "description": "提取Q版兜帽法师的躯干紫色斗篷部分，保持原有像素与画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          129,
+          351,
+          569,
+          867
+        ],
+        "normalized": [
+          126,
+          343,
+          556,
+          847
+        ]
+      },
+      "width": 661,
+      "height": 773,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 510953
+    },
+    {
+      "path": "public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "后侧手臂",
+      "description": "提取Q版兜帽法师的后侧带火焰装饰的手臂，保持原有像素与画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          182,
+          322,
+          440,
+          531
+        ],
+        "normalized": [
+          178,
+          314,
+          430,
+          519
+        ]
+      },
+      "width": 517,
+      "height": 418,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 216106
+    },
+    {
+      "path": "public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "顶端带橙色火球的法杖",
+      "description": "提取Q版兜帽法师手中顶端带橙色火球与周围散落火星的法杖，保持原有像素与画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          387,
+          85,
+          897,
+          873
+        ],
+        "normalized": [
+          378,
+          83,
+          876,
+          853
+        ]
+      },
+      "width": 586,
+      "height": 905,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 530330
+    },
+    {
+      "path": "public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "前侧手臂",
+      "description": "提取Q版兜帽法师的前侧握持法杖的手臂，保持原有像素与画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          357,
+          449,
+          679,
+          637
+        ],
+        "normalized": [
+          349,
+          438,
+          663,
+          622
+        ]
+      },
+      "width": 644,
+      "height": 377,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 242788
+    },
+    {
+      "path": "public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/5a913e6f-baee-4088-8154-efefb10c1c72/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "头部（含紫色兜帽与发光紫眼）",
+      "description": "提取Q版兜帽法师的头部，包含紫色兜帽与发光紫色眼睛，保持原有像素与画风，边缘完整，不改变姿态与位置，背景透明",
+      "bounding_box": {
+        "absolute": [
+          226,
+          85,
+          649,
+          483
+        ],
+        "normalized": [
+          221,
+          83,
+          634,
+          472
+        ]
+      },
+      "width": 816,
+      "height": 768,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 626688
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

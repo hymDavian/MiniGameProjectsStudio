@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.frost_nova",
+  "title": "pixelfx · Frost nova",
+  "purpose_zh": "减速 / 冰冻陷阱",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "ice/frost-nova"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 42,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

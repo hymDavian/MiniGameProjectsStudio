@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="">
+  <defs>
+    <radialGradient id="pm-bg" cx="50%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#b9c6d8" stop-opacity=".26"/>
+      <stop offset="100%" stop-color="#10131a" stop-opacity=".96"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="106" fill="url(#pm-bg)" stroke="#b9c6d8" stroke-opacity=".55" stroke-width="5"/>
+  <circle cx="128" cy="128" r="88" fill="none" stroke="#b9c6d8" stroke-opacity=".18" stroke-width="2"/>
+  <g fill="none" stroke="#b9c6d8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 78 L104 88 V124 C104 148 90 160 78 166 C66 160 52 148 52 124 V88 Z" fill="#b9c6d822" stroke="#b9c6d8" stroke-width="9"/><path d="M128 78 L154 88 V124 C154 148 140 160 128 166 C116 160 102 148 102 124 V88 Z" fill="#b9c6d822" stroke="#b9c6d8" stroke-width="9"/><path d="M178 78 L204 88 V124 C204 148 190 160 178 166 C166 160 152 148 152 124 V88 Z" fill="#b9c6d822" stroke="#b9c6d8" stroke-width="9"/>
+  </g>
+</svg>

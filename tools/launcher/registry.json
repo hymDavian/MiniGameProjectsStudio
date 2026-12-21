@@ -36,6 +36,34 @@
       "type": "maker",
       "preferredPort": 0,
       "note": "TapTap Maker · 由 Maker 预览窗口运行"
+    },
+    {
+      "id": "mofayujin",
+      "title": "末法余烬",
+      "type": "vite",
+      "preferredPort": 3003,
+      "note": "H5 · 塔防 Roguelike · 233"
+    },
+    {
+      "id": "fuwenzhan",
+      "title": "符文栈：法术编译所",
+      "type": "vite",
+      "preferredPort": 3004,
+      "note": "H5 · 233"
+    },
+    {
+      "id": "zhexianshouye",
+      "title": "城头守夜",
+      "type": "vite",
+      "preferredPort": 3010,
+      "note": "H5 · 竖屏守城 · 233 / TapTap / 虎扑"
+    },
+    {
+      "id": "tieguanzhixia",
+      "title": "铁冠之下",
+      "type": "vite",
+      "preferredPort": 3011,
+      "note": "H5 · 233"
     }
   ]
 }

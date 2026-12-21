@@ -1,0 +1,658 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T00:22:51.729Z",
+  "quickStart": {
+    "readme": "README.md",
+    "htmlEntry": "index.html",
+    "codeEntry": "src/main.js",
+    "hostSelector": "#app",
+    "interfaces": {
+      "app": "src/core/gameApp.js",
+      "system": "src/systems/systemPort.js",
+      "renderer": "src/adapters/rendererPort.js",
+      "canvas2d": "src/adapters/canvas2dRendererAdapter.js",
+      "layout": "src/runtime/gameLayout.js",
+      "ui": "src/ui/componentBase.js",
+      "selfTest": "src/self-test/projectSelfTestContract.js"
+    },
+    "localBuild": "pnpm run build"
+  },
+  "modules": [
+    {
+      "path": "src/adapters/canvas2dRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "Canvas2dRendererAdapter"
+      ],
+      "imports": [
+        "../runtime/gameLayout.js"
+      ]
+    },
+    {
+      "path": "src/adapters/domRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "DomRendererAdapter"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/rendererPort.js",
+      "purpose": "引擎无关的渲染适配器约定。实现可使用 DOM、Canvas、Phaser 或 Three.js。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/boot.js",
+      "purpose": "Load configuration before APM, SDK wrappers and game initialization.",
+      "exports": [],
+      "imports": [
+        "./runtime/gameLayout.js"
+      ]
+    },
+    {
+      "path": "src/components/layout/GameLayout.js",
+      "purpose": "",
+      "exports": [
+        "resolveGameLayout",
+        "GameLayout"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/game.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/core/eventBus.js",
+      "purpose": "",
+      "exports": [
+        "EventBus"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/gameApp.js",
+      "purpose": "GameApp:游戏统一入口与主循环(架构骨架固定件)。",
+      "exports": [
+        "GameApp"
+      ],
+      "imports": [
+        "./eventBus.js",
+        "./stateMachine.js",
+        "./store.js",
+        "../runtime/gameLayout.js"
+      ]
+    },
+    {
+      "path": "src/core/save.js",
+      "purpose": "存档封装(架构骨架固定件)。",
+      "exports": [
+        "saveJson",
+        "loadJson",
+        "removeSave"
+      ],
+      "imports": [
+        "../runtime/projectId.js"
+      ]
+    },
+    {
+      "path": "src/core/stateMachine.js",
+      "purpose": "唯一状态切换入口。",
+      "exports": [
+        "StateMachine"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/store.js",
+      "purpose": "唯一写入口(仅 systems 层调用)。",
+      "exports": [
+        "Store"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/affixes.js",
+      "purpose": "层数词缀：每 3 层挂一个，每 6 层起两个。每个都是机制改写，不是纯倍数。",
+      "exports": [
+        "AFFIXES",
+        "affixOf",
+        "affixesForFloor",
+        "affixLabel",
+        "affixDetail"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/areas.js",
+      "purpose": "区域配置。每个区域带小站、波次与材料掉落倾向；BOSS 区域通过营地章节门进入。",
+      "exports": [
+        "AREAS",
+        "getArea",
+        "bossAreaIndex",
+        "normalAreaOrder",
+        "nextNormalArea"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/arenaDraw.js",
+      "purpose": "实时战斗渲染。世界坐标 0..1，映射到竞技场矩形。",
+      "exports": [
+        "COLORS",
+        "createArenaDrawer"
+      ],
+      "imports": [
+        "./affixes.js",
+        "../ui/publicAsset.js",
+        "./artAssets.js",
+        "./world.js"
+      ]
+    },
+    {
+      "path": "src/game/artAssets.js",
+      "purpose": "美术资源加载层：特效贴图与序列帧。",
+      "exports": [
+        "preloadUnits",
+        "unitImage",
+        "preloadFx",
+        "fxImage",
+        "preloadTerrain",
+        "terrainVersion",
+        "terrainImage",
+        "loadSequence",
+        "getSequence",
+        "drawSequenceFrame",
+        "preloadArt"
+      ],
+      "imports": [
+        "../ui/publicAsset.js",
+        "../utils/spriteAnimation.js"
+      ]
+    },
+    {
+      "path": "src/game/chapters.js",
+      "purpose": "章节文案与进度。剧情只用开场卡、BOSS 宣言、结束语三段文字，不做动画配音。",
+      "exports": [
+        "CHAPTERS",
+        "chapterOf"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/elements.js",
+      "purpose": "元素定义：每个元素只携带行为标签与基础属性，不直接提供\"效果表\"。",
+      "exports": [
+        "ELEMENT_LIST",
+        "ELEMENTS",
+        "BODY_ELEMENT",
+        "TAG_NAMES",
+        "createUnit",
+        "fuseUnits",
+        "unitLabel"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/gear.js",
+      "purpose": "把一条平衡型法术写成附魔。",
+      "exports": [
+        "MATERIALS",
+        "SLOTS",
+        "materialOf",
+        "materialIndex",
+        "slotName",
+        "makeGear",
+        "deriveEnchant",
+        "enchantText",
+        "gearOverload"
+      ],
+      "imports": [
+        "./elements.js"
+      ]
+    },
+    {
+      "path": "src/game/mapData.js",
+      "purpose": "地图数据从 public/data/map-*.json 载入：改关卡只动数据，不动代码。",
+      "exports": [],
+      "imports": [
+        "../ui/publicAsset.js",
+        "./world.js"
+      ]
+    },
+    {
+      "path": "src/game/nav.js",
+      "purpose": "网格流场寻路（P2）",
+      "exports": [
+        "NAV_CELL",
+        "createNav",
+        "navBlocked",
+        "rebuildNav",
+        "cellOf",
+        "updateFlow",
+        "navDirTo",
+        "distAt",
+        "hasLine"
+      ],
+      "imports": [
+        "./world.js"
+      ]
+    },
+    {
+      "path": "src/game/rift.js",
+      "purpose": "无尽裂缝：层数驱动难度，守卫掉出通关小路。不进 AREAS 表，运行时按层生成。",
+      "exports": [
+        "RIFT_LOOT",
+        "riftUnlocked",
+        "floorHpMul",
+        "floorDmgMul",
+        "isBossFloor",
+        "riftBoss",
+        "riftLoot",
+        "riftWaveCount",
+        "makeRiftArea"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/game/tags.js",
+      "purpose": "解析一个配方（元素数量表）→ 完整的法术行为。",
+      "exports": [
+        "RULES",
+        "tierOf",
+        "resolveSpell",
+        "describeSpell"
+      ],
+      "imports": [
+        "./elements.js"
+      ]
+    },
+    {
+      "path": "src/game/world.js",
+      "purpose": "实时战斗世界。坐标一律用 0..1 的归一化单位，渲染时再乘画布尺寸。",
+      "exports": [
+        "PLAYER_MAX_HP",
+        "MANA_MAX",
+        "FOCUS_MAX",
+        "LEVEL",
+        "START_MATERIALS",
+        "PRESSURE_LIMIT",
+        "createInitialWorld",
+        "currentSlot",
+        "pressureTotal",
+        "SWAP_MAX_SECONDS",
+        "SWAP_COOLDOWN",
+        "SWAP_ENTRY_COST",
+        "UNIT",
+        "MAP_W_PX",
+        "MAP_H_PX",
+        "MAP_W",
+        "MAP_H",
+        "MOVE_SPEED",
+        "CAST_MOVE",
+        "ENEMY_SPEED_SCALE",
+        "CAM_DEAD_X",
+        "CAM_DEAD_Y",
+        "CAM_LOOK_AHEAD_PX",
+        "CAM_DAMP",
+        "setMapPool",
+        "getMap",
+        "mapForArea",
+        "buildTraps",
+        "loadMap",
+        "circleHitsRect",
+        "isBlocked",
+        "moveCircle",
+        "moveBody",
+        "pushOutOfWalls",
+        "createCamera",
+        "setCameraLimit",
+        "updateCamera",
+        "roomAt",
+        "rebuildWalls",
+        "setGateClosed",
+        "markRoomCleared",
+        "saveProgress",
+        "applyProgress",
+        "onPlat",
+        "rampAt",
+        "rampProgress",
+        "plateMove",
+        "updateBodyLevel",
+        "platRects",
+        "WATER_SCALE",
+        "waterAt",
+        "moveScale"
+      ],
+      "imports": [
+        "./areas.js",
+        "../core/save.js",
+        "./tags.js",
+        "./gear.js"
+      ]
+    },
+    {
+      "path": "src/main.js",
+      "purpose": "APM 监控必须最先导入：抢在游戏引擎与业务逻辑之前启动错误/崩溃/性能采集。",
+      "exports": [],
+      "imports": [
+        "./runtime/apm.js",
+        "./config/game.js",
+        "./utils/registerManifestAssets.js",
+        "./utils/renderAsset.js",
+        "./self-test/projectSelfTestContract.js",
+        "./self-test/stateDebugBridge.js",
+        "./core/gameApp.js",
+        "./adapters/canvas2dRendererAdapter.js",
+        "./systems/battleSystem.js",
+        "./game/arenaDraw.js",
+        "./game/world.js",
+        "./game/mapData.js",
+        "./game/affixes.js",
+        "./runtime/audio.js",
+        "./ui/game/consolePanel.js",
+        "./ui/game/gameStyles.js"
+      ]
+    },
+    {
+      "path": "src/platformHost.js",
+      "purpose": "233 工具链装进本目录、并读完 .233-agent/233-skill.md 之后，",
+      "exports": [
+        "host"
+      ],
+      "imports": [
+        "../vendor/platform/hosts.js"
+      ]
+    },
+    {
+      "path": "src/runtime/apm.js",
+      "purpose": "APM 监控接入（mta-apm-aig / @ai-game-apm/sdk ^0.1.7）。",
+      "exports": [
+        "initAPM"
+      ],
+      "imports": [
+        "../config/game.js",
+        "./projectId.js"
+      ]
+    },
+    {
+      "path": "src/runtime/audio.js",
+      "purpose": "轻量音效：WebAudio 解码缓存 + 首次手势解锁；文件缺失或旧内核不支持时静默降级，不影响玩法。",
+      "exports": [
+        "SFX_FILES",
+        "preloadSfx",
+        "unlockAudio",
+        "playSfx",
+        "setMuted",
+        "isMuted",
+        "toggleMuted",
+        "setBgmScene",
+        "startBgm"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/runtime/gameLayout.js",
+      "purpose": "",
+      "exports": [
+        "getGameLayout"
+      ],
+      "imports": [
+        "../components/layout/GameLayout.js"
+      ]
+    },
+    {
+      "path": "src/runtime/project-meta.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/runtime/projectId.js",
+      "purpose": "项目 ID 运行时注入。",
+      "exports": [
+        "getProjectId"
+      ],
+      "imports": [
+        "./project-meta.js"
+      ]
+    },
+    {
+      "path": "src/runtime/selfTestAdapter.js",
+      "purpose": "Register a closed-world Adapter only when the authenticated preview bridge",
+      "exports": [
+        "registerPreviewSelfTestAdapter",
+        "emitPreviewSelfTestEvent"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/self-test/projectSelfTestContract.js",
+      "purpose": "Project-owned preview test contract.",
+      "exports": [
+        "createProjectSelfTestContract",
+        "registerProjectSelfTestContract"
+      ],
+      "imports": [
+        "../runtime/selfTestAdapter.js"
+      ]
+    },
+    {
+      "path": "src/self-test/stateDebugBridge.js",
+      "purpose": "自测调试通道：把关键运行时数值渲染到隐藏但可查询的 DOM 元素上。",
+      "exports": [
+        "startStateDebugBridge",
+        "readStateDebugMirror"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/battleSystem.js",
+      "purpose": "实时战斗系统：移动、读条施法、造物飞行、敌人行为、凝滞置换。",
+      "exports": [
+        "BattleSystem"
+      ],
+      "imports": [
+        "../game/tags.js",
+        "../game/world.js",
+        "../game/gear.js",
+        "../game/areas.js",
+        "../game/chapters.js",
+        "../game/rift.js",
+        "../game/affixes.js",
+        "../game/nav.js"
+      ]
+    },
+    {
+      "path": "src/systems/systemPort.js",
+      "purpose": "玩法系统约定：经 store.mutate 修改世界，使用 EventBus 收发指令；不操作 DOM、画布或引擎。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/ui/componentBase.js",
+      "purpose": "UI 组件基类(架构骨架固定件,同构模式)。",
+      "exports": [
+        "UiComponent"
+      ],
+      "imports": [
+        "./uiId.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/consolePanel.js",
+      "purpose": "界面总装：营地大厅 / 配比台 / 装备台 / 传送站 / 章节门 / 手册 / 战斗 HUD。",
+      "exports": [
+        "ConsolePanel"
+      ],
+      "imports": [
+        "../componentBase.js",
+        "../../game/elements.js",
+        "../../game/tags.js",
+        "../../game/areas.js",
+        "../../game/world.js",
+        "../../game/gear.js",
+        "../../game/chapters.js",
+        "../../game/rift.js",
+        "../../game/affixes.js",
+        "../../runtime/audio.js",
+        "../publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/gameStyles.js",
+      "purpose": "游戏样式：一次注入。营地 / 配比台 / 装备台 / 传送站 / 手册 / 战斗 HUD 共用一套皮。",
+      "exports": [
+        "injectGameStyle"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/injectPublicImage.js",
+      "purpose": "统一把 manifest / public 下的图片挂到 DOM：支持 SVG（内联）与 PNG/WebP/JPEG 等（<img>）。",
+      "exports": [
+        "inferPublicImageKind",
+        "injectPublicSvg"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js",
+        "./publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/ui/publicAsset.js",
+      "purpose": "将 manifest / 磁盘上的 `public/...` 路径转为 Vite 预览与 dist 下的合法 URL。",
+      "exports": [
+        "manifestPathToUrl",
+        "publicAsset"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js"
+      ]
+    },
+    {
+      "path": "src/ui/uiId.js",
+      "purpose": "uiId:UI 元素稳定标识(架构骨架固定件,UI 精确定位机制核心)。",
+      "exports": [
+        "applyUiId",
+        "findByUiId",
+        "listLiveUiIds"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/asset.js",
+      "purpose": "与 assetRegistry 相同入口，便于按规范文档路径引用。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetCacheBust.js",
+      "purpose": "",
+      "exports": [
+        "pmBuildCacheToken",
+        "appendCacheBust"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetRegistry.js",
+      "purpose": "统一资源注册：业务按 id 取资源，首轮可用 svg，后续可换 PNG 不改键名。",
+      "exports": [
+        "registerAsset",
+        "getAsset",
+        "clearAssets",
+        "markAssetUsed",
+        "listUsedAssets",
+        "listRegisteredAssets",
+        "getAtlasFrameStyle"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/frameBudget.js",
+      "purpose": "单帧/存活名额。特效、飘字、命中音在伤害结算后按名额生成，禁止命中多少就创建多少。",
+      "exports": [
+        "FrameBudget"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/objectPool.js",
+      "purpose": "",
+      "exports": [
+        "ObjectPool"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/registerManifestAssets.js",
+      "purpose": "将 `public/data/asset_manifest.json` 中的文件类槽位注册到 assetRegistry，",
+      "exports": [],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/publicAsset.js",
+        "./renderAsset.js"
+      ]
+    },
+    {
+      "path": "src/utils/renderAsset.js",
+      "purpose": "资源 id 维度的统一加载入口：业务只引用 manifest id，扩展名变化由 injectPublicImage 处理。",
+      "exports": [
+        "assetsReady",
+        "markAssetsReady",
+        "assetUrl"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/injectPublicImage.js"
+      ]
+    },
+    {
+      "path": "src/utils/spatialHash.js",
+      "purpose": "均匀格子空间哈希。范围伤害只查邻格，禁止对全表算距离。",
+      "exports": [
+        "SpatialHash"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/spriteAnimation.js",
+      "purpose": "Published sprite-animation runtime.",
+      "exports": [
+        "parseSpriteAnimationManifest",
+        "getSpriteAnimationFrameIndex",
+        "getSpriteAnimationFrame",
+        "drawSpriteAnimationFrame",
+        "spriteAnimationFrameStyle"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "./renderAsset.js"
+      ]
+    }
+  ],
+  "uiRegistry": {
+    "game.console": {
+      "file": "src/ui/game/consolePanel.js",
+      "line": 870
+    }
+  },
+  "duplicateUiIds": [],
+  "configKeys": {
+    "src/config/game.json": [
+      "gameplay",
+      "ui"
+    ],
+    "src/config/layout.json": [
+      "profile",
+      "profiles"
+    ]
+  },
+  "assetIds": []
+}

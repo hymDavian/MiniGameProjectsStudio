@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "label": "图片生成",
+  "artifacts": [
+    {
+      "path": "public/generated/34d55ffc-e06e-4c58-b0ac-cf294c4badb0/00.webp",
+      "artifact_ref": "artifact://project/b1d80a70-b830-4029-aa99-1425695637a5/public/generated/34d55ffc-e06e-4c58-b0ac-cf294c4badb0/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "width": 800,
+      "height": 1424,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1139200
+    }
+  ],
+  "kind": "image",
+  "canvas": null
+}

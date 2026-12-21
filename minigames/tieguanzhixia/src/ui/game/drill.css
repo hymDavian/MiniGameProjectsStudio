@@ -1,0 +1,162 @@
+:root { --ic-ink:#142633; --ic-text:#f1eee0; --ic-muted:#b8c5c7; --ic-gold:#e8c87b; --ic-panel:rgba(15,30,41,.94); --ic-line:rgba(224,201,143,.42); }
+html,body { width:100%;height:100%;overflow:hidden; background:#789d8d; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+#app { position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;min-height:0;display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ic-text); -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.ic-world { position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden; }
+.ic-safe { position:absolute;top:16px;right:16px;bottom:16px;left:16px;top:var(--pm-ui-top,16px);right:var(--pm-ui-right,16px);bottom:var(--pm-ui-bottom,16px);left:var(--pm-ui-left,16px);pointer-events:none; }
+.ic-safe [hidden] { display:none !important; }
+.ic-safe button,.ic-stick { pointer-events:auto;touch-action:none; }
+.ic-safe button { color:var(--ic-text);font:inherit;font-weight:600;border:1px solid var(--ic-line);border-radius:7px;cursor:pointer;min-height:44px;padding:10px 17px;background:var(--ic-panel);-webkit-tap-highlight-color:transparent; }
+.ic-safe button:hover { border-color:var(--ic-gold); }
+.ic-safe button:focus-visible { outline:3px solid #a1dcf2;outline-offset:3px; }
+.ic-safe button:active { transform:translateY(1px); }
+.ic-panel { background:var(--ic-panel);border:1px solid var(--ic-line);border-radius:9px;box-shadow:0 8px 22px rgba(19,39,43,.15); }
+.ic-pause { position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:420px;max-width:100%;max-height:100%;padding:24px 30px;text-align:center;pointer-events:auto;overflow:auto;-webkit-overflow-scrolling:touch; }
+/* 主菜单：魔兽争霸式全屏立绘背景，标题左上、操作按钮右下。 */
+.ic-menu.ic-panel { background:#142633;border:none;border-radius:0;box-shadow:none; }
+.ic-menu { position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:auto;overflow:hidden; }
+.ic-menu-bg { position:absolute;inset:0;background-size:cover;background-position:center;z-index:0; }
+.ic-menu::after { content:"";position:absolute;inset:0;z-index:1;
+    background: linear-gradient(180deg, rgba(9,21,27,.78) 0%, rgba(9,21,27,.38) 42%, rgba(9,21,27,.66) 100%),
+        linear-gradient(105deg, rgba(9,21,27,.90) 0%, rgba(9,21,27,.28) 52%, rgba(9,21,27,.50) 100%); }
+.ic-menu-head { position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px; }
+.ic-menu-title { max-width:64%;text-align:left; }
+.ic-menu-settings { flex:0 0 auto;min-width:40px;min-height:40px;padding:0 10px;font-size:18px;line-height:1;border-radius:10px;background:rgba(15,30,41,.72);color:#e9e2cf;border:1px solid rgba(226,202,131,.35);cursor:pointer; }
+.ic-menu-actions { position:relative;z-index:2;margin-top:auto;margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:0 24px 16px; }
+.ic-menu-campaign { width:236px;min-height:50px;font-size:16px; }
+.ic-menu-subs { display:flex;gap:10px; }
+.ic-menu-subs .ic-secondary { min-height:40px; }
+.ic-device { position:relative;z-index:2;text-align:center; }
+.ic-eyebrow { color:var(--ic-gold);font-size:11px;line-height:1.5;letter-spacing:2px;font-weight:600; }
+.ic-crest { font-size:54px;line-height:1.1;color:var(--ic-gold);margin:12px 0 4px; }
+.ic-menu h1 { font-family:Georgia,"Songti SC",SimSun,serif;font-size:40px;letter-spacing:6px;font-weight:600;color:#f4e6b9;text-align:left;text-shadow:0 2px 8px rgba(6,16,20,.85),0 0 2px rgba(6,16,20,.9); }
+.ic-motto { font-size:14px;letter-spacing:3px;color:var(--ic-muted);margin-top:8px;text-align:left; }
+.ic-rule { width:54px;height:2px;background:var(--ic-gold);margin:20px auto; }
+.ic-intro { font-size:13px;line-height:1.8;color:#d0d8d4;text-align:left; }
+.ic-safe .ic-primary { display:block;width:100%;margin-top:22px;background:#d8b568;color:var(--ic-ink);border-color:#f0d798;font-size:16px;min-height:48px; }
+.ic-primary span { float:right; }
+.ic-device { margin-top:14px;font-size:11px;color:var(--ic-muted); }
+.ic-game { position:absolute;top:0;right:0;bottom:0;left:0; }
+.ic-top { display:flex;align-items:flex-start;justify-content:space-between; }
+.ic-heading { display:flex;align-items:center;gap:6px;padding:5px 8px;border-left:2px solid var(--ic-gold); }
+.ic-avatar { flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2c4753,#1a2f38);border:1px solid rgba(226,202,131,.5);color:#e2ca83; }
+.ic-avatar svg { width:19px;height:19px;display:block; }
+.ic-vitals { display:flex;flex-direction:column;gap:2px;min-width:0; }
+.ic-bar { display:block;width:104px;height:6px;border-radius:3px;background:rgba(8,20,26,.86);border:1px solid rgba(226,202,131,.3);overflow:hidden; }
+.ic-bar i { display:block;height:100%;width:100%;border-radius:2px;transition:width .12s linear; }
+.ic-bar-hp i { background:linear-gradient(90deg,#8fd9a4,#5bbf7c); }
+.ic-bar-mp i { background:linear-gradient(90deg,#8fc6f2,#5aa0d8); }
+.ic-heading #hero-health { font-size:9px;letter-spacing:0;line-height:1.2;color:#e8ddab; }
+/* 英雄名字只留语义与自测文本，不再占据画面。 */
+.ic-heading h2 { position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;font-size:1px; }
+.ic-phase { display:none;font-size:11px;color:var(--ic-muted); }
+.ic-combat-counter { display:block;margin-top:4px;color:var(--ic-muted);font-size:10px;line-height:1.5; }
+.ic-state-banner { position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);width:300px;max-width:100%;padding:12px;text-align:center;color:var(--ic-gold);font-size:14px;line-height:1.6;pointer-events:none; }
+.ic-safe .ic-skill:disabled { opacity:0.5;cursor:default; }
+#hero-health { letter-spacing:1px;color:#e8ddab; }
+.ic-objective { position:absolute;top:78px;left:0;padding:10px 16px;width:340px;max-width:calc(100% - 154px); }
+.ic-objective p:nth-child(2) { margin-top:3px;font-size:14px;white-space:normal;line-height:1.5; }
+.ic-key-hint { font-size:10px;display:block;color:var(--ic-muted);margin-top:5px; }
+.ic-feedback { position:absolute;bottom:112px;left:50%;transform:translateX(-50%);width:480px;max-width:100%;padding:6px 14px;font-size:12px;line-height:1.5;text-align:center;border-radius:4px;background:rgba(18,40,41,.82);color:#ecebdc; }
+.ic-bottom { position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end; }
+.ic-stick-group { display:flex;align-items:center;flex-direction:column; }
+.ic-stick { width:108px;height:108px;position:relative;border-radius:50%;border:2px solid rgba(228,218,177,.65);background:rgba(14,35,44,.58);box-shadow:inset 0 0 0 12px rgba(182,202,195,.07); }
+.ic-stick-cross { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:70px;font-weight:100;color:rgba(207,222,212,.12); }
+.ic-thumb { display:block;position:absolute;left:50%;top:50%;margin-left:-22px;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid #e5d6a5;background:#849995;box-shadow:0 3px 8px rgba(8,25,32,.4);pointer-events:none; }
+.ic-control-hint { margin-top:5px;font-size:10px;line-height:1.5;color:#f2f1de;text-shadow:0 1px 3px #1b3541; }
+.ic-skills { position:relative;width:250px;height:160px;margin:0 0 8px 0;padding:0; }
+.ic-safe .ic-skill { position:absolute;width:72px;height:72px;min-height:0;padding:4px 3px;margin:0;border-radius:50%;border:2px solid rgba(226,202,131,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(8,20,28,.28); }
+/* 三个技能按钮沿弧线绕在右下角交互按钮的左上。 */
+.ic-arc-1 { left:178px;top:0; }
+.ic-arc-2 { left:104px;top:22px; }
+.ic-arc-3 { left:60px;top:84px; }
+.ic-safe .ic-interact { position:absolute;right:0;bottom:0;width:84px;height:84px;min-height:0;padding:4px 2px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid rgba(226,202,131,.55);background:rgba(15,30,41,.9); }
+.ic-interact span:nth-child(2) { font-size:12px; }
+.ic-interact small { color:var(--ic-muted);font-size:9px;line-height:1.3;margin-top:2px;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.ic-safe .ic-interact.is-ready { border-color:var(--ic-gold);box-shadow:0 0 0 3px rgba(232,200,123,.28);background:rgba(44,71,58,.96); }
+.ic-safe .ic-interact:disabled { opacity:.5;cursor:default;box-shadow:none; }
+.ic-equip { position:absolute;right:0;bottom:206px;z-index:20;width:236px;padding:10px 12px;border:1px solid var(--ic-line);border-radius:9px;background:var(--ic-panel);box-shadow:0 8px 22px rgba(19,39,43,.28);pointer-events:auto;text-align:center; }
+.ic-equip-title { font-size:13px;line-height:1.4;color:#f4e6b9; }
+.ic-equip-note { margin-top:3px;font-size:10px;line-height:1.4;color:var(--ic-muted); }
+.ic-equip-bar { margin:7px 0;height:5px;border-radius:3px;background:rgba(8,20,26,.86);border:1px solid rgba(226,202,131,.32);overflow:hidden; }
+.ic-equip-bar i { display:block;height:100%;width:100%;background:linear-gradient(90deg,#e8c87b,#c8944b);transition:width .1s linear; }
+.ic-equip-actions { display:flex;gap:8px;justify-content:center; }
+.ic-safe .ic-equip-btn { flex:1;min-height:36px;padding:6px 0;font-size:13px;border-radius:7px; }
+.ic-safe .ic-equip-btn.is-sell { flex:1.7;font-size:12px;white-space:nowrap; }
+.ic-safe #interact-equip-yes { background:#496348;border-color:#b7bb89;color:#fff; }
+.ic-skill-icon { color:var(--ic-gold);font-size:22px;height:28px;line-height:1;display:flex;align-items:center;justify-content:center; }
+.ic-skill-img { width:28px;height:28px;display:block;object-fit:contain;filter:drop-shadow(0 1px 2px rgba(8,20,28,.6)); }
+.ic-skill-svg { width:24px;height:24px;display:block; }
+.is-cooling .ic-skill-img { filter:grayscale(.85) brightness(.72) opacity(.62); }
+.is-cooling .ic-skill-svg, .ic-safe .ic-interact:disabled .ic-skill-svg { color:#8ca0a3; }
+@keyframes ic-cast-ring { 0% { box-shadow:0 0 0 0 rgba(242,193,78,.7), inset 0 0 14px rgba(255,228,156,.55); } 100% { box-shadow:0 0 0 14px rgba(242,193,78,0), inset 0 0 0 rgba(255,228,156,0); } }
+@keyframes ic-cast-icon { 0% { transform:scale(1.26) rotate(-6deg); filter:brightness(1.45); } 100% { transform:scale(1) rotate(0deg); filter:brightness(1); } }
+.ic-safe .ic-skill.is-cast { border-color:var(--ic-gold); animation:ic-cast-ring .46s ease-out 1; }
+.ic-safe .ic-skill.is-cast .ic-skill-img, .ic-safe .ic-interact.is-cast .ic-skill-img { animation:ic-cast-icon .46s ease-out 1; }
+.ic-skill span:nth-child(2) { font-size:12px;line-height:1.25; }
+.ic-skill small { color:var(--ic-muted);font-size:9px;line-height:1.25;margin-top:2px; }
+.ic-safe .is-cooling { border-color:#72888e;background:rgba(22,40,52,.94); }
+.is-cooling .ic-skill-icon { color:#8ca0a3; }
+.ic-complete { position:absolute;top:78px;left:0;padding:12px 16px;text-align:center;width:340px;max-width:calc(100% - 154px); }
+.ic-complete strong { color:var(--ic-gold);font-size:15px; }
+.ic-complete p { font-size:12px;margin:7px 0 9px;line-height:1.5;color:var(--ic-muted); }
+.ic-complete button { min-height:44px; }
+.ic-pause h2 { margin:14px 0;font-size:26px; }
+.ic-pause p { font-size:13px;color:var(--ic-muted);line-height:1.5; }
+.ic-pause .ic-small { margin-top:12px; }
+.ic-portrait { display:none; }
+@media (max-width:900px) and (orientation:landscape) {
+ .ic-heading{padding:4px 7px;}.ic-phase{display:none;}.ic-objective{padding:7px 12px;}.ic-key-hint{display:none;}.ic-complete{padding:8px 12px;}.ic-complete p{margin:4px 0;}.ic-feedback{bottom:112px;font-size:11px;width:350px;}.ic-stick{width:94px;height:94px;}.ic-skills{transform:scale(.88);transform-origin:right bottom;}.ic-equip{bottom:182px;width:176px;}
+ .ic-menu h1{font-size:34px;margin:7px 0;}.ic-intro{font-size:12px;}.ic-safe .ic-primary{margin-top:14px;}.ic-device{margin-top:9px;}
+}
+@media (orientation:portrait) {
+ .ic-heading{padding:4px 7px;}.ic-phase{display:none;}.ic-objective{top:78px;}.ic-complete{top:78px;}.ic-feedback{bottom:137px;font-size:11px;}.ic-stick{width:92px;height:92px;}.ic-skills{transform:scale(.94);transform-origin:right bottom;}.ic-equip{bottom:194px;width:180px;}.ic-portrait{display:block;position:absolute;left:0;bottom:112px;font-size:10px;color:#f0eedb;text-shadow:0 1px 2px #223e47;}.ic-control-hint{font-size:9px;}.ic-menu h1{font-size:38px;}
+}
+.ic-camera-tools { position:absolute;top:0;right:100px;display:flex; }
+.ic-safe .ic-camera-tools button { padding:8px 10px;font-size:12px;min-width:78px; }
+.ic-camera-tools button + button { margin-left:6px; }
+.ic-map-box { position:absolute;top:78px;right:0;width:138px;padding:2px; }
+#map-mini { display:block;width:132px;height:82px;pointer-events:auto;touch-action:none;cursor:crosshair; }
+#map-mode { display:block;color:var(--ic-gold);font-size:10px;line-height:20px;text-align:center; }
+.ic-load-error { color:#efc294;font-size:12px;line-height:1.5;margin-top:8px; }
+.ic-load-error:empty { display:none; }
+#map-loading h2 { font-size:24px;margin:12px 0; }
+#map-load-return { margin-top:14px; }
+@media (orientation:portrait) {
+ .ic-camera-tools { top:205px;left:0;right:auto; }
+ .ic-objective p:nth-child(2) { font-size:12px; }
+ .ic-complete strong { font-size:13px; }
+ .ic-complete p { font-size:11px; }
+}
+@media (max-height:420px) and (orientation:landscape) {
+ .ic-map-box { top:68px; }
+ #map-mini { height:64px; }
+ .ic-objective,.ic-complete { top:68px; }
+ .ic-objective p:nth-child(2) { font-size:12px; }
+ .ic-complete p { display:none; }
+ .ic-complete strong { display:inline-block;font-size:12px;vertical-align:middle; }
+ .ic-complete button { display:inline-block;margin-left:8px;vertical-align:middle;padding:8px 10px;font-size:12px; }
+ .ic-feedback { display:none; }
+ .ic-key-hint { display:none; }
+}
+@media (max-height:380px) and (orientation:landscape) {
+ .ic-skills { transform:scale(.82);transform-origin:right bottom; }
+}
+@media (max-width:620px) and (orientation:landscape) {
+ .ic-heading { padding:4px 6px; }
+ .ic-heading { padding:4px 6px; }
+ .ic-heading .ic-eyebrow { font-size:9px;letter-spacing:1px; }
+ .ic-safe .ic-camera-tools button { min-width:70px;padding:8px;font-size:11px; }
+}
+
+/* 完整功能面板：收进大厅页签与战场抽屉后改为紧凑排布，不设滚动容器。 */
+.ce-battle,.ce-hall{color:#e8eee5;font-size:11px;line-height:1.45;text-align:left;word-break:break-word}
+.ce-battle h3,.ce-hall h3{margin:4px 0;color:#e9ce8b;font-size:13px}
+.ce-battle h4,.ce-hall h4{margin:4px 0 2px;font-size:11px}
+.ce-battle[hidden],.ce-hall[hidden]{display:none}
+.ce-actions{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}
+.ce-actions button,.ce-battle button,.ce-hall button{min-height:34px;padding:3px 9px;border:1px solid rgba(226,202,131,.42);border-radius:8px;background:rgba(226,202,131,.14);color:#f6ecd2;font:inherit;font-size:11px;cursor:pointer}
+.ce-battle button:disabled,.ce-hall button:disabled{opacity:.45;cursor:default}
+.ce-battle select,.ce-hall select{display:block;width:100%;min-height:32px;padding:3px 6px;background:#172b20;color:#fff;border:1px solid rgba(226,202,131,.42);border-radius:7px;font:inherit;font-size:11px}
+.ce-note{color:#eed599}
+
+.ce-confirm{position:absolute;z-index:1200;top:16px;right:16px;bottom:16px;left:16px;top:var(--pm-ui-top,16px);right:var(--pm-ui-right,16px);bottom:var(--pm-ui-bottom,16px);left:var(--pm-ui-left,16px);display:flex;align-items:center;justify-content:center;background:rgba(5,13,17,.82);pointer-events:auto;color:#eef2e8}.ce-confirm[hidden]{display:none}.ce-confirm-card{box-sizing:border-box;max-width:420px;width:100%;max-height:100%;overflow:auto;padding:20px;border:1px solid #d2bc7a;border-radius:10px;background:#142a22}.ce-confirm-card button{min-height:44px;min-width:90px;background:#496348;color:#fff;border:1px solid #b7bb89;border-radius:5px;font-size:15px;margin:6px}

@@ -1,0 +1,19 @@
+{
+  "id": "ui/level-up",
+  "key": "level_up",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    176,
+    138
+  ],
+  "columns": 6,
+  "frames": 39,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 3237,
+  "pivot": [
+    88,
+    114
+  ],
+  "loop": false
+}

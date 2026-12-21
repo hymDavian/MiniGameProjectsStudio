@@ -1,0 +1,81 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>宝箱开箱演出 · 关键帧预览</title>
+<style>
+  body{margin:0;background:#0b0916;color:#f5e9d0;font:14px/1.5 system-ui,sans-serif;padding:16px}
+  h1{font-size:16px;margin:0 0 12px;color:#ffd77c}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  figure{margin:0;width:780px}
+  figcaption{font-size:12px;color:#c9b9d8;margin:6px 0}
+  canvas{width:780px;height:439px;display:block;border:1px solid rgba(255,216,92,.5);border-radius:6px;background:#171325}
+</style>
+<h1>宝箱开箱演出 · 关键帧预览（真实贴图 + 舞台映射）</h1>
+<div class="row" id="row"></div>
+<script type="module">
+import { CHEST_FX_MS, CHEST_SHAKE_MS, CHEST_BURST_MS, CHEST_STAGE, chestPerformance, hashSeed } from './src/adapters/chestPerformance.js';
+import { ROOM_ARENA } from './src/adapters/roomArena.js';
+const W = 1920, H = 1080;
+const ids = ['node_chest','mat_metal','mat_wood','mat_herb','mat_crystal','item_blueprint','item_treasure_06'];
+const images = {};
+await Promise.all(ids.map(id => new Promise(resolve => {
+  const img = new Image();
+  img.onload = () => { images[id] = img; resolve(); };
+  img.onerror = () => resolve();
+  img.src = './public/images/' + (id === 'node_chest' ? 'explore/' : 'item/') + id + '.webp';
+})));
+const fx = elapsedMs => ({ id:'chest:preview', elapsedMs, durationMs:CHEST_FX_MS, seed:hashSeed('chest:preview'),
+  loot:[{icon:'item_treasure_06',label:'宝物'},{icon:'item_blueprint',label:'图纸'}] });
+const groundShadow = (ctx,x,y,r,a=.32) => { ctx.save(); ctx.fillStyle='rgba(7,9,17,'+a+')';
+  ctx.beginPath(); ctx.ellipse(x,y+2,r,r*.30,0,0,Math.PI*2); ctx.fill(); ctx.restore(); };
+function frame(ctx) {
+  const A = ROOM_ARENA;
+  ctx.fillStyle='#171325'; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(12,9,24,.94)';
+  ctx.fillRect(0,0,W,A.y); ctx.fillRect(0,A.y+A.h,W,H-A.y-A.h);
+  ctx.fillRect(0,A.y,A.x,A.h); ctx.fillRect(A.x+A.w,A.y,W-A.x-A.w,A.h);
+  ctx.fillStyle='rgba(19,12,34,.30)'; ctx.fillRect(A.x,A.y,A.w,A.h);
+  ctx.save(); ctx.strokeStyle='rgba(255,216,92,.5)'; ctx.lineWidth=3;
+  ctx.strokeRect(A.x+1.5,A.y+1.5,A.w-3,A.h-3);
+  ctx.strokeStyle='rgba(255,216,92,.18)'; ctx.lineWidth=1;
+  ctx.strokeRect(A.x+8,A.y+8,A.w-16,A.h-16); ctx.restore();
+}
+function chest(ctx,s) {
+  const w=CHEST_STAGE.width,k=w/256,cx=CHEST_STAGE.x+s.shakeX,hingeY=CHEST_STAGE.y-95*k,bH=95*k,lH=80*k,img=images.node_chest;
+  ctx.save(); ctx.globalAlpha*=s.fade;
+  groundShadow(ctx,cx,CHEST_STAGE.y+2,w*.42,.42);
+  const halo=ctx.createRadialGradient(cx,hingeY-10,4,cx,hingeY-10,w*(.6+s.lid*.5));
+  halo.addColorStop(0,'rgba(255,214,120,'+(.20+s.glow*.42)+')'); halo.addColorStop(1,'rgba(255,190,90,0)');
+  ctx.fillStyle=halo; ctx.beginPath(); ctx.ellipse(cx,hingeY-8,w*(.6+s.lid*.5),w*(.42+s.lid*.3),0,0,Math.PI*2); ctx.fill();
+  ctx.translate(cx,hingeY); ctx.rotate(s.shakeRot);
+  if(img){ ctx.drawImage(img,0,125,256,95,-w/2,0,w,bH);
+    ctx.save(); ctx.rotate(-s.lid*.92); ctx.drawImage(img,0,45,256,80,-w/2,-lH,w,lH); ctx.restore(); }
+  if(s.glow>.35){ ctx.fillStyle='rgba(255,225,150,'+Math.min(.9,s.glow*.8)+')';
+    ctx.beginPath(); ctx.arc(0,bH*.42,5+s.glow*4,0,Math.PI*2); ctx.fill(); }
+  ctx.restore();
+}
+function drop(ctx,d) {
+  const size=d.size; ctx.save(); ctx.globalAlpha*=d.alpha;
+  if(d.landed) groundShadow(ctx,d.x,d.y+size*.32,size*.32,.3);
+  ctx.translate(d.x,d.y); ctx.rotate(d.rot);
+  if(d.special){ ctx.save(); ctx.globalAlpha*=.55; ctx.fillStyle='#ffd77c';
+    ctx.beginPath(); ctx.arc(0,0,size*.62,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+  const img=images[d.icon];
+  if(img) ctx.drawImage(img,-size/2,-size/2,size,size);
+  else { ctx.fillStyle='#c7a06a'; ctx.beginPath(); ctx.arc(0,0,size*.35,0,Math.PI*2); ctx.fill(); }
+  ctx.restore();
+}
+const cases=[['晃动',CHEST_SHAKE_MS-60],['掀盖抛料',CHEST_BURST_MS-220],['撒落一地',2300]];
+for(const [label,ms] of cases){
+  const fig=document.createElement('figure'),cap=document.createElement('figcaption'),c=document.createElement('canvas');
+  c.width=W; c.height=H; cap.textContent=label+' · '+ms+'ms'; fig.append(c,cap); document.getElementById('row').append(fig);
+  const ctx=c.getContext('2d'),s=chestPerformance(fx(ms));
+  frame(ctx);
+  ctx.save(); ctx.beginPath(); ctx.rect(ROOM_ARENA.x,ROOM_ARENA.y,ROOM_ARENA.w,ROOM_ARENA.h); ctx.clip();
+  ctx.strokeStyle='rgba(255,216,92,.14)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(ROOM_ARENA.x+40,CHEST_STAGE.y+6); ctx.lineTo(ROOM_ARENA.x+ROOM_ARENA.w-40,CHEST_STAGE.y+6); ctx.stroke();
+  for(const d of s.drops) if(d.landed) drop(ctx,d);
+  chest(ctx,s);
+  for(const d of s.drops) if(!d.landed) drop(ctx,d);
+  ctx.restore();
+}
+</script>

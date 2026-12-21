@@ -12,7 +12,9 @@
 ├── minigames/                # 各子游戏业务代码
 │   ├── anheihuixiang/        # 暗黑回响（H5）
 │   ├── chengbaozhengfeng/    # 城堡争锋（H5）
+│   ├── fuwenzhan/            # 符文栈：法术编译所（H5）
 │   ├── huijinwangzuo/        # 灰烬王座（TapTap Maker / Lua）
+│   ├── mofayujin/            # 末法余烬（H5 · 塔防 Roguelike）
 │   ├── numera-idle/          # 万象数核（放置增量 H5）
 │   └── xinghongzhiyue/       # 猩红之约（浏览器 RTS-RPG）
 ├── shared/
@@ -42,7 +44,9 @@
 |---|---|---|---|---|
 | `anheihuixiang` | 暗黑回响 | H5 · Vite | 233 / TapTap H5 / 虎扑 | `pnpm dev` |
 | `chengbaozhengfeng` | 城堡争锋 | H5 · Vite | 233 / TapTap H5 / 虎扑 | `pnpm dev` |
+| `fuwenzhan` | 符文栈：法术编译所 | H5 · Vite | 233 | `pnpm dev` |
 | `huijinwangzuo` | 灰烬王座 | TapTap Maker · Lua | TapTap | 用 Maker 编辑器打开目录 |
+| `mofayujin` | 末法余烬 | H5 · Vite · 塔防 Roguelike | 233 | `pnpm dev` |
 | `numera-idle` | 万象数核 | H5 · 放置增量 · Vite | — | `npm run dev` |
 | `xinghongzhiyue` | 猩红之约 | 浏览器 RTS-RPG | — | `npm run editor` |
 

@@ -1,0 +1,91 @@
+/* 随机对战界面：大厅与结算沿用战役同一套 cc-* 面板；战场 HUD 也由战役界面统一渲染，
+   这里只补随机模式下的遮挡规则与大厅内部排布，不再另起一套样式。 */
+html.rb-hall-open .ic-menu { display: none !important; }
+html.rb-result-open .ic-pause { display: none !important; }
+html.rb-result-open .cc-hud { display: none !important; }
+/* 与战役同一套遮挡：目标卡、小地图与提示条让位给顶部资源条和右侧抽屉。 */
+html.rb-mode .ic-objective,
+html.rb-mode .ic-complete,
+html.rb-mode .ic-map-box,
+html.rb-mode .ic-feedback { display: none !important; }
+/* 右上竖列紧跟战役那套新排布：小地图卡片放大下移，视角按钮竖排贴卡片左侧（随机模式没有「更多」，暂停单独占最上一行最右）。 */
+html.rb-mode .ic-camera-tools { top: 38px; right: 156px; left: auto; width: 58px; display: flex; flex-direction: column; gap: 4px; }
+html.rb-mode .ic-camera-tools button {
+    flex: 1; min-width: 0; min-height: 24px; padding: 2px 4px; font-size: 10px; border-radius: 7px;
+    background: rgba(12,24,30,.62); border: 1px solid rgba(226,202,131,.22);
+}
+html.rb-mode .ic-camera-tools button + button { margin-left: 0; }
+html.rb-mode #drill-pause { position: absolute; top: 2px; right: 0; width: 34px; height: 26px; min-height: 26px; padding: 0; font-size: 11px; line-height: 1; }
+/* 与战役同一处理：装备确认弹窗居中靠下，不压右上竖列。 */
+html.rb-mode .ic-equip { left: 50%; right: auto; bottom: 200px; transform: translateX(-50%); z-index: 20; }
+html.rb-mode .ic-portrait { display: none !important; }
+@media (orientation: portrait) {
+    html.rb-mode .cc-dock { left: 0; transform: none; }
+}
+/* 随机对战里用不到的战役入口：分点/英雄/军需页、只属于战役的军令按钮，以及「更多」里除发展之外的入口。
+   采运与发展页已接入真实读数（工人、库存、三线科技），所以放开了；岩石采石上线后石料胶囊也改回显示；拆路目击与支线提示是战役专属，藏起来。 */
+html.rb-mode #campaign-guide,
+html.rb-mode #campaign-demolition-line,
+html.rb-mode #campaign-target-hint,
+html.rb-mode [data-hud-page="posts"],
+html.rb-mode [data-hud-page="hero"],
+html.rb-mode [data-hud-page="market"],
+html.rb-mode [data-hud-more="posts"],
+html.rb-mode [data-hud-more="hero"],
+html.rb-mode [data-hud-more="market"],
+html.rb-mode #campaign-surrender { display: none !important; }
+
+.rb-layer {
+    position: absolute; left: 16px; right: 16px; top: 16px; bottom: 16px;
+    left: var(--pm-ui-left, 16px); right: var(--pm-ui-right, 16px);
+    top: var(--pm-ui-top, 16px); bottom: var(--pm-ui-bottom, 16px);
+    pointer-events: none; z-index: 8;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #f1ece0; font-size: 11px; line-height: 1.45;
+}
+.rb-layer [hidden] { display: none !important; }
+.rb-layer button { font-family: inherit; pointer-events: auto; touch-action: manipulation; cursor: pointer; }
+.rb-layer button:focus-visible { outline: 2px solid #a1dcf2; outline-offset: 2px; }
+.rb-layer .cc-hall,
+.rb-layer .cc-result { pointer-events: auto; }
+.rb-hall-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding: 6px 10px; overflow: hidden; }
+.rb-hall-body .cc-mix-row { gap: 8px; }
+.rb-hall-body .cc-mix-name { flex: 0 0 72px; font-size: 11px; }
+.rb-hall-body .cc-note { font-size: 10px; line-height: 1.4; }
+
+@media (max-width: 760px) {
+    .rb-hall-body .cc-mix-name { flex: 0 0 62px; font-size: 10px; }
+}
+/* 窄屏（手机竖屏）：战役那套窄屏规则对 .cc-minimap/.cc-mission 是通用选择器，这里补视角按钮与暂停。 */
+@media (max-width: 720px) {
+    html.rb-mode .ic-camera-tools { top: 132px; right: 0; width: 106px; flex-direction: row; gap: 3px; }
+    html.rb-mode .ic-camera-tools button { font-size: 8px; min-height: 20px; padding: 1px 2px; }
+    html.rb-mode #drill-pause { top: 2px; }
+}
+@media (max-height: 430px) {
+    .rb-hall-body { gap: 4px; padding: 4px 8px; }
+    /* 与战役同样压紧右上竖列（数值和战役矮横屏一致），小地图不再压住下面的目标卡。 */
+    html.rb-mode .cc-minimap { top: 30px; width: 122px; padding: 3px; }
+    html.rb-mode .cc-minimap canvas { width: 100%; height: 70px; }
+    html.rb-mode .cc-minimap-note { height: 12px; font-size: 8px; line-height: 12px; }
+    html.rb-mode .cc-mission { top: 130px; width: 122px; }
+    html.rb-mode .ic-camera-tools { top: 34px; right: 128px; width: 52px; flex-direction: column; }
+    html.rb-mode .ic-camera-tools button { font-size: 9px; min-height: 22px; }
+    html.rb-mode #drill-pause { top: 2px; }
+}
+/* 野外点位浮动菜单：随机战场里只留驻守与派兵占领，窄屏与矮横屏各压紧一档，不与摇杆、资源胶囊抢地方。 */
+html.rb-mode .cc-point-menu { max-width: 208px; padding: 4px 5px; gap: 3px; }
+html.rb-mode .cc-point-btn { min-height: 22px; font-size: 9px; padding: 1px 5px; }
+@media (max-width: 720px) {
+    html.rb-mode .cc-point-menu { max-width: 190px; padding: 3px 4px; }
+    html.rb-mode .cc-point-step { flex: 0 0 24px; width: 24px; min-width: 24px; height: 24px; min-height: 24px; }
+    html.rb-mode .cc-point-recall { flex: 0 0 58px; width: 58px; min-width: 58px; height: 24px; min-height: 24px; }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+    html.rb-mode .cc-point-menu { max-width: 186px; gap: 2px; padding: 3px 4px; }
+    html.rb-mode .cc-point-title { font-size: 9px; }
+    html.rb-mode .cc-point-btn { min-height: 20px; font-size: 8px; padding: 1px 4px; }
+    html.rb-mode .cc-point-garrison-text { font-size: 9px; }
+    html.rb-mode .cc-point-step { flex: 0 0 22px; width: 22px; min-width: 22px; height: 22px; min-height: 22px; font-size: 12px; }
+    html.rb-mode .cc-point-recall { flex: 0 0 56px; width: 56px; min-width: 56px; height: 22px; min-height: 22px; font-size: 8px; }
+}

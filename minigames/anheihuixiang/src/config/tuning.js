@@ -82,10 +82,10 @@ function subAttrMap(defaults) {
 }
 
 const DEFAULT_RARITY = {
-    normal: { normal: 1000, superior: 120, magic: 190, rare: 44, set: 3, unique: 2 },
-    champion: { normal: 320, superior: 100, magic: 500, rare: 220, set: 14, unique: 8 },
-    elite: { normal: 80, superior: 70, magic: 520, rare: 380, set: 60, unique: 40 },
-    boss: { normal: 0, superior: 20, magic: 320, rare: 600, set: 180, unique: 160 },
+    normal: { normal: 1000, superior: 90, magic: 50, rare: 10, set: 3, unique: 2 },
+    champion: { normal: 350, superior: 90, magic: 25, rare: 4, set: 1, unique: 1 },
+    elite: { normal: 100, superior: 100, magic: 42, rare: 32, set: 11, unique: 4 },
+    boss: { normal: 0, superior: 20, magic: 112, rare: 210, set: 63, unique: 56 },
 };
 
 const DEFAULT_CATEGORY_WEIGHTS = {
@@ -101,11 +101,14 @@ export const TUNING = Object.freeze({
         boss: numberMap('rarity', 'bossRarity', DEFAULT_RARITY.boss),
     }),
     loot: Object.freeze({
-        normalDropChance: num('loot', 'normalDropChance', 0.20, 0, 1),
-        championDropChance: num('loot', 'championDropChance', 0.60, 0, 1),
-        eliteDropCount: integer('loot', 'eliteDropCount', 2, 0, 10),
-        bossDropCount: integer('loot', 'bossDropCount', 3, 0, 10),
+        normalDropChance: num('loot', 'normalDropChance', 0.05, 0, 1),
+        championDropChance: num('loot', 'championDropChance', 0.20, 0, 1),
+        eliteDropCount: integer('loot', 'eliteDropCount', 1, 0, 10),
+        bossDropCount: integer('loot', 'bossDropCount', 2, 0, 10),
         bossFirstRare: bool('loot', 'bossFirstRare', true),
+        // 精英/Boss 常规装备固定为稀有保底；首杀专属奖励不受这两个开关影响。
+        eliteRareGuarantee: bool('loot', 'eliteRareGuarantee', true),
+        bossRareGuarantee: bool('loot', 'bossRareGuarantee', true),
         goldRandomMin: num('loot', 'goldRandomMin', 0.8, 0, 10),
         goldRandomMax: num('loot', 'goldRandomMax', 1.4, 0, 10),
         goldDepthBonus: num('loot', 'goldDepthBonus', 0.28, 0, 10),
@@ -408,11 +411,12 @@ export const TUNING = Object.freeze({
     player: Object.freeze({
         moveSpeed: num('player', 'moveSpeed', 240, 40, 800),
         // 跑动模式：推到摇杆外圈触发，移速在基础移速上提高 75%；体力按最大生命值折算，每秒消耗与脱战回复比例。
-        // 体力池放宽：上限由 35% 最大生命提高到 50%，跑动消耗由每秒 8% 降到 5%，脱战回复由 5% 提到 6%，
+        // 体力池放宽：上限由 35% 最大生命提高到 50%，跑动消耗由每秒 8% 降到「1% + 每秒固定 5 点」，脱战回复由 5% 提到 6%，
         // 让「冲刺—脱战回气」的循环更宽松，减少刚起步就被锁死的挫败感。
         sprintSpeedMult: num('player', 'sprintSpeedMult', 1.75, 1, 3),
         sprintStaminaMaxLifeRatio: num('player', 'sprintStaminaMaxLifeRatio', 0.5, 0.05, 1),
-        sprintDrainLifeRatioPerSec: num('player', 'sprintDrainLifeRatioPerSec', 0.05, 0.01, 0.5),
+        sprintDrainLifeRatioPerSec: num('player', 'sprintDrainLifeRatioPerSec', 0.01, 0.01, 0.5),
+        sprintDrainFlatPerSec: num('player', 'sprintDrainFlatPerSec', 5, 0, 100),
         sprintRegenLifeRatioPerSec: num('player', 'sprintRegenLifeRatioPerSec', 0.06, 0, 0.3),
     }),
     // 回响祝福：全部有安全回退，缺失/非法值不阻止游戏启动。

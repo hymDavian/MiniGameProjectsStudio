@@ -1,0 +1,11 @@
+{
+  "name": "mta-apm-aig",
+  "version": "0.1.8",
+  "description": "Local stub when 233 private registry is unavailable; browser uses public/vendor/mta-apm-aig.esm.js via importmap.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./plugins/vite": "./plugins/vite.js"
+  }
+}

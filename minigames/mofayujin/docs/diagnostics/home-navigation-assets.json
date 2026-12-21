@@ -1,0 +1,548 @@
+[
+  {
+    "id": "home_wordmark_ember",
+    "source": "public/images/character/generated_20261217_070726_1cd137.webp",
+    "path": "public/images/home-navigation/home_wordmark_ember.webp",
+    "crop": [
+      77,
+      84,
+      1528,
+      502
+    ],
+    "width": 1451,
+    "height": 418
+  },
+  {
+    "id": "departure_world_map",
+    "source": "public/images/character/generated_20261217_070726_a0929d.webp",
+    "path": "public/images/home-navigation/departure_world_map.webp",
+    "crop": [
+      248,
+      37,
+      1675,
+      1035
+    ],
+    "width": 1427,
+    "height": 998
+  },
+  {
+    "id": "home_base_landscape",
+    "source": "public/images/home/home_base_full.webp",
+    "path": "public/images/home-navigation/home_base_landscape.webp",
+    "crop": [
+      16,
+      185,
+      1903,
+      902
+    ],
+    "width": 1887,
+    "height": 717
+  },
+  {
+    "id": "home_ui_node_battle",
+    "source": "public/images/explore/node_battle.webp",
+    "path": "public/images/home-navigation/home_ui_node_battle.webp",
+    "crop": [
+      49,
+      43,
+      207,
+      212
+    ],
+    "width": 158,
+    "height": 169
+  },
+  {
+    "id": "home_ui_node_chest",
+    "source": "public/images/explore/node_chest.webp",
+    "path": "public/images/home-navigation/home_ui_node_chest.webp",
+    "crop": [
+      45,
+      46,
+      219,
+      216
+    ],
+    "width": 174,
+    "height": 170
+  },
+  {
+    "id": "home_ui_node_event",
+    "source": "public/images/explore/node_event.webp",
+    "path": "public/images/home-navigation/home_ui_node_event.webp",
+    "crop": [
+      51,
+      63,
+      205,
+      203
+    ],
+    "width": 154,
+    "height": 140
+  },
+  {
+    "id": "home_ui_node_merchant",
+    "source": "public/images/explore/node_merchant.webp",
+    "path": "public/images/home-navigation/home_ui_node_merchant.webp",
+    "crop": [
+      40,
+      40,
+      215,
+      220
+    ],
+    "width": 175,
+    "height": 180
+  },
+  {
+    "id": "home_ui_node_shortcut",
+    "source": "public/images/explore/node_shortcut.webp",
+    "path": "public/images/home-navigation/home_ui_node_shortcut.webp",
+    "crop": [
+      35,
+      39,
+      223,
+      216
+    ],
+    "width": 188,
+    "height": 177
+  },
+  {
+    "id": "home_ui_node_trap",
+    "source": "public/images/explore/node_trap.webp",
+    "path": "public/images/home-navigation/home_ui_node_trap.webp",
+    "crop": [
+      36,
+      48,
+      221,
+      205
+    ],
+    "width": 185,
+    "height": 157
+  },
+  {
+    "id": "home_ui_hero_mage_avatar",
+    "source": "public/images/hero/hero_mage_avatar.webp",
+    "path": "public/images/home-navigation/home_ui_hero_mage_avatar.webp",
+    "crop": [
+      24,
+      10,
+      296,
+      320
+    ],
+    "width": 272,
+    "height": 310
+  },
+  {
+    "id": "home_ui_hero_second_avatar",
+    "source": "public/images/hero/hero_second_avatar.webp",
+    "path": "public/images/home-navigation/home_ui_hero_second_avatar.webp",
+    "crop": [
+      23,
+      23,
+      320,
+      320
+    ],
+    "width": 297,
+    "height": 297
+  },
+  {
+    "id": "home_ui_hero_third_avatar",
+    "source": "public/images/hero/hero_third_avatar.webp",
+    "path": "public/images/home-navigation/home_ui_hero_third_avatar.webp",
+    "crop": [
+      36,
+      12,
+      298,
+      320
+    ],
+    "width": 262,
+    "height": 308
+  },
+  {
+    "id": "home_ui_home_module_altar",
+    "source": "public/images/home/home_module_altar.webp",
+    "path": "public/images/home-navigation/home_ui_home_module_altar.webp",
+    "crop": [
+      60,
+      46,
+      195,
+      210
+    ],
+    "width": 135,
+    "height": 164
+  },
+  {
+    "id": "home_ui_home_module_greenhouse",
+    "source": "public/images/home/home_module_greenhouse.webp",
+    "path": "public/images/home-navigation/home_ui_home_module_greenhouse.webp",
+    "crop": [
+      56,
+      46,
+      200,
+      210
+    ],
+    "width": 144,
+    "height": 164
+  },
+  {
+    "id": "home_ui_home_module_library",
+    "source": "public/images/home/home_module_library.webp",
+    "path": "public/images/home-navigation/home_ui_home_module_library.webp",
+    "crop": [
+      57,
+      46,
+      199,
+      210
+    ],
+    "width": 142,
+    "height": 164
+  },
+  {
+    "id": "home_ui_home_module_ring_workshop",
+    "source": "public/images/home/home_module_ring_workshop.webp",
+    "path": "public/images/home-navigation/home_ui_home_module_ring_workshop.webp",
+    "crop": [
+      55,
+      46,
+      200,
+      210
+    ],
+    "width": 145,
+    "height": 164
+  },
+  {
+    "id": "home_ui_home_module_training_ground",
+    "source": "public/images/home/home_module_training_ground.webp",
+    "path": "public/images/home-navigation/home_ui_home_module_training_ground.webp",
+    "crop": [
+      63,
+      46,
+      192,
+      210
+    ],
+    "width": 129,
+    "height": 164
+  },
+  {
+    "id": "home_ui_home_module_warehouse",
+    "source": "public/images/home/home_module_warehouse.webp",
+    "path": "public/images/home-navigation/home_ui_home_module_warehouse.webp",
+    "crop": [
+      53,
+      46,
+      202,
+      210
+    ],
+    "width": 149,
+    "height": 164
+  },
+  {
+    "id": "home_ui_home_module_workshop",
+    "source": "public/images/home/home_module_workshop.webp",
+    "path": "public/images/home-navigation/home_ui_home_module_workshop.webp",
+    "crop": [
+      52,
+      46,
+      203,
+      210
+    ],
+    "width": 151,
+    "height": 164
+  },
+  {
+    "id": "home_ui_tech_auto_lv1",
+    "source": "public/images/home/tech_auto_lv1.webp",
+    "path": "public/images/home-navigation/home_ui_tech_auto_lv1.webp",
+    "crop": [
+      44,
+      44,
+      148,
+      146
+    ],
+    "width": 104,
+    "height": 102
+  },
+  {
+    "id": "home_ui_tech_auto_lv2",
+    "source": "public/images/home/tech_auto_lv2.webp",
+    "path": "public/images/home-navigation/home_ui_tech_auto_lv2.webp",
+    "crop": [
+      43,
+      38,
+      148,
+      153
+    ],
+    "width": 105,
+    "height": 115
+  },
+  {
+    "id": "home_ui_tech_auto_lv3",
+    "source": "public/images/home/tech_auto_lv3.webp",
+    "path": "public/images/home-navigation/home_ui_tech_auto_lv3.webp",
+    "crop": [
+      20,
+      15,
+      173,
+      177
+    ],
+    "width": 153,
+    "height": 162
+  },
+  {
+    "id": "home_ui_tech_gather_lv1",
+    "source": "public/images/home/tech_gather_lv1.webp",
+    "path": "public/images/home-navigation/home_ui_tech_gather_lv1.webp",
+    "crop": [
+      40,
+      44,
+      152,
+      151
+    ],
+    "width": 112,
+    "height": 107
+  },
+  {
+    "id": "home_ui_tech_gather_lv2",
+    "source": "public/images/home/tech_gather_lv2.webp",
+    "path": "public/images/home-navigation/home_ui_tech_gather_lv2.webp",
+    "crop": [
+      37,
+      31,
+      159,
+      160
+    ],
+    "width": 122,
+    "height": 129
+  },
+  {
+    "id": "home_ui_tech_gather_lv3",
+    "source": "public/images/home/tech_gather_lv3.webp",
+    "path": "public/images/home-navigation/home_ui_tech_gather_lv3.webp",
+    "crop": [
+      51,
+      43,
+      141,
+      147
+    ],
+    "width": 90,
+    "height": 104
+  },
+  {
+    "id": "home_ui_tech_hero_lv1",
+    "source": "public/images/home/tech_hero_lv1.webp",
+    "path": "public/images/home-navigation/home_ui_tech_hero_lv1.webp",
+    "crop": [
+      37,
+      34,
+      154,
+      155
+    ],
+    "width": 117,
+    "height": 121
+  },
+  {
+    "id": "home_ui_tech_hero_lv2",
+    "source": "public/images/home/tech_hero_lv2.webp",
+    "path": "public/images/home-navigation/home_ui_tech_hero_lv2.webp",
+    "crop": [
+      44,
+      44,
+      147,
+      148
+    ],
+    "width": 103,
+    "height": 104
+  },
+  {
+    "id": "home_ui_tech_hero_lv3",
+    "source": "public/images/home/tech_hero_lv3.webp",
+    "path": "public/images/home-navigation/home_ui_tech_hero_lv3.webp",
+    "crop": [
+      41,
+      47,
+      152,
+      145
+    ],
+    "width": 111,
+    "height": 98
+  },
+  {
+    "id": "home_ui_tech_insurance_lv1",
+    "source": "public/images/home/tech_insurance_lv1.webp",
+    "path": "public/images/home-navigation/home_ui_tech_insurance_lv1.webp",
+    "crop": [
+      37,
+      25,
+      155,
+      170
+    ],
+    "width": 118,
+    "height": 145
+  },
+  {
+    "id": "home_ui_tech_insurance_lv2",
+    "source": "public/images/home/tech_insurance_lv2.webp",
+    "path": "public/images/home-navigation/home_ui_tech_insurance_lv2.webp",
+    "crop": [
+      38,
+      26,
+      154,
+      164
+    ],
+    "width": 116,
+    "height": 138
+  },
+  {
+    "id": "home_ui_tech_insurance_lv3",
+    "source": "public/images/home/tech_insurance_lv3.webp",
+    "path": "public/images/home-navigation/home_ui_tech_insurance_lv3.webp",
+    "crop": [
+      37,
+      38,
+      155,
+      155
+    ],
+    "width": 118,
+    "height": 117
+  },
+  {
+    "id": "home_ui_tech_ring_lv1",
+    "source": "public/images/home/tech_ring_lv1.webp",
+    "path": "public/images/home-navigation/home_ui_tech_ring_lv1.webp",
+    "crop": [
+      38,
+      48,
+      156,
+      146
+    ],
+    "width": 118,
+    "height": 98
+  },
+  {
+    "id": "home_ui_tech_ring_lv2",
+    "source": "public/images/home/tech_ring_lv2.webp",
+    "path": "public/images/home-navigation/home_ui_tech_ring_lv2.webp",
+    "crop": [
+      36,
+      42,
+      161,
+      163
+    ],
+    "width": 125,
+    "height": 121
+  },
+  {
+    "id": "home_ui_tech_ring_lv3",
+    "source": "public/images/home/tech_ring_lv3.webp",
+    "path": "public/images/home-navigation/home_ui_tech_ring_lv3.webp",
+    "crop": [
+      45,
+      50,
+      149,
+      150
+    ],
+    "width": 104,
+    "height": 100
+  },
+  {
+    "id": "home_ui_tech_salvage_lv1",
+    "source": "public/images/home/tech_salvage_lv1.webp",
+    "path": "public/images/home-navigation/home_ui_tech_salvage_lv1.webp",
+    "crop": [
+      46,
+      22,
+      147,
+      166
+    ],
+    "width": 101,
+    "height": 144
+  },
+  {
+    "id": "home_ui_tech_salvage_lv2",
+    "source": "public/images/home/tech_salvage_lv2.webp",
+    "path": "public/images/home-navigation/home_ui_tech_salvage_lv2.webp",
+    "crop": [
+      47,
+      45,
+      142,
+      148
+    ],
+    "width": 95,
+    "height": 103
+  },
+  {
+    "id": "home_ui_tech_salvage_lv3",
+    "source": "public/images/home/tech_salvage_lv3.webp",
+    "path": "public/images/home-navigation/home_ui_tech_salvage_lv3.webp",
+    "crop": [
+      20,
+      20,
+      170,
+      170
+    ],
+    "width": 150,
+    "height": 150
+  },
+  {
+    "id": "home_ui_module_icon_frost_ring",
+    "source": "public/images/module/module_icon_frost_ring.webp",
+    "path": "public/images/home-navigation/home_ui_module_icon_frost_ring.webp",
+    "crop": [
+      16,
+      22,
+      178,
+      171
+    ],
+    "width": 162,
+    "height": 149
+  },
+  {
+    "id": "home_ui_module_icon_pillar",
+    "source": "public/images/module/module_icon_pillar.webp",
+    "path": "public/images/home-navigation/home_ui_module_icon_pillar.webp",
+    "crop": [
+      69,
+      59,
+      122,
+      133
+    ],
+    "width": 53,
+    "height": 74
+  },
+  {
+    "id": "home_ui_module_icon_skycannon",
+    "source": "public/images/module/module_icon_skycannon.webp",
+    "path": "public/images/home-navigation/home_ui_module_icon_skycannon.webp",
+    "crop": [
+      32,
+      36,
+      157,
+      152
+    ],
+    "width": 125,
+    "height": 116
+  },
+  {
+    "id": "home_ui_ui_icon_ring",
+    "source": "public/images/ui/ui_icon_ring.webp",
+    "path": "public/images/home-navigation/home_ui_ui_icon_ring.webp",
+    "crop": [
+      17,
+      16,
+      175,
+      176
+    ],
+    "width": 158,
+    "height": 160
+  },
+  {
+    "id": "home_ui_ui_icon_settings",
+    "source": "public/images/ui/ui_icon_settings.webp",
+    "path": "public/images/home-navigation/home_ui_ui_icon_settings.webp",
+    "crop": [
+      11,
+      11,
+      181,
+      182
+    ],
+    "width": 170,
+    "height": 171
+  }
+]

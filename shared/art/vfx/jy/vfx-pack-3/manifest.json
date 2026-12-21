@@ -1,0 +1,17 @@
+{
+  "env_isometric_grass_ripple": "env_isometric_grass_ripple_2x5_f64.png",
+  "env_isometric_dust_mote": "env_isometric_dust_mote_2x5_f64.png",
+  "env_isometric_water_ripple": "env_isometric_water_ripple_2x5_f64.png",
+  "env_isometric_steam_vents": "env_isometric_steam_vents_2x5_f64.png",
+  "env_isometric_firefly_swarm": "env_isometric_firefly_swarm_2x5_f64.png",
+  "env_isometric_leaf_pile": "env_isometric_leaf_pile_2x5_f64.png",
+  "env_isometric_mist_layer": "env_isometric_mist_layer_2x5_f64.png",
+  "env_isometric_cracked_lava": "env_isometric_cracked_lava_2x5_f64.png",
+  "env_isometric_sand_whirl": "env_isometric_sand_whirl_2x5_f64.png",
+  "env_isometric_glowing_mushroom_spores": "env_isometric_glowing_mushroom_spores_2x5_f64.png",
+  "env_isometric_rain_impact": "env_isometric_rain_impact_2x5_f64.png",
+  "env_isometric_ghost_wisp": "env_isometric_ghost_wisp_2x5_f64.png",
+  "env_isometric_falling_pollen": "env_isometric_falling_pollen_2x5_f64.png",
+  "env_isometric_campfire_glow": "env_isometric_campfire_glow_2x5_f64.png",
+  "env_isometric_treasure_sparkle": "env_isometric_treasure_sparkle_2x5_f64.png"
+}

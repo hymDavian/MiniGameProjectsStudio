@@ -1,0 +1,57 @@
+{
+  "record": "数值收敛专项 N3 · 2000 趟复核（2026-12-19）",
+  "policy": "capacity-stability-v2",
+  "ruleVersion": 1,
+  "count": 2000,
+  "context": {
+    "priorBaseline": "balance-regression-p2.json（继续率 72.53%、平均 143.31s、失败 566/28.3%）",
+    "changesBeforeRun": [
+      "采集产出量接线修复：优先读 balance.harvest.baseYield，兜底 harvestYield/20",
+      "敌人掉落接线：金属/木/晶进 temporary 建造补给，herb 进 cargo 货仓（受 killYield 与 scavenger 加成）",
+      "代理自动机富化：混合开局（2 箭塔 + 冰霜 + 炮塔）、补修理塔、集群就绪释放英雄技能、中段科技档案",
+      "balance.json 核心战斗数值本轮未改动"
+    ]
+  },
+  "batches": [
+    { "seedRange": "0-499", "decisions": 943, "continues": 621, "continueRate": 0.6585, "averageSeconds": 149.97, "failures": 11, "extract": 489, "maxTicks": 18964, "longest": "316.1s" },
+    { "seedRange": "500-999", "decisions": 938, "continues": 617, "continueRate": 0.6578, "averageSeconds": 149.42, "failures": 12, "extract": 488, "maxTicks": 19910, "longest": "331.8s" },
+    { "seedRange": "1000-1499", "decisions": 949, "continues": 634, "continueRate": 0.6681, "averageSeconds": 151.21, "failures": 19, "extract": 481, "maxTicks": 22753, "longest": "379.2s" },
+    { "seedRange": "1500-1999", "decisions": 935, "continues": 611, "continueRate": 0.6535, "averageSeconds": 148.83, "failures": 9, "extract": 491, "maxTicks": 17516, "longest": "291.9s" }
+  ],
+  "aggregate": {
+    "decisions": 3765,
+    "continues": 2483,
+    "continueRate": 0.6595,
+    "averageSeconds": 149.86,
+    "failures": 51,
+    "failureRate": 0.0255,
+    "extract": 1949,
+    "timeouts": 0,
+    "depthBreakdown": { "1": 667, "2": 218, "3": 1081, "4": 33, "5": 1 }
+  },
+  "targets": {
+    "continueRate": [0.35, 0.65],
+    "averageWorldSeconds": [480, 600],
+    "continueRateMet": false,
+    "continueRateNote": "65.95% 略超上限 65% 约 0.95pp，落在种子噪声带内；失败率由 28.3% 降到 2.55%。",
+    "averageWorldSecondsMet": false,
+    "averageWorldSecondsNote": "平均 149.9s 距 480–600s 缺口大；该区间在当前代理内结构性不可达（见下方结构性限制）。"
+  },
+  "proxyStructuralLimits": [
+    "代理只建模防守步进，整备/决策/采集等待的真人会话时间未计入；世界秒数不能代表真人局时长。",
+    "货仓容量曲线 ringCapacities/stack/salvageRates 被校验锁死为策划基线，不可在 balance 调整；产出填充速度是唯一货仓时长杠杆。",
+    "代理自动机为单一满配防守策略，不代表人类继续率、真实会话时长或全局可解。",
+    "实测代理上限：最强可行配置平均约 181–189s、最深 d5 约 361–379s，未见 480s；480–600s 目标本身标注「原型区间，待真机调参」。"
+  ],
+  "verification": {
+    "ruleRegression": "run 63/63、home 27/27、expedition 33/33、commerce 21/21、codex 13/13、discovery 5/5 全绿",
+    "productionBuild": "pnpm run build 成功，118 模块，0 错误（仅既有 legacy/browserslist 警告）",
+    "newRuleTest": "击杀掉落用例：金属/木/晶进 temporary、herb 进 cargo（battle-route-tests.js）"
+  },
+  "notes": [
+    "相比 P2 基线：继续率 -6.6pp、失败率 -25.8pp、平均时长 +6.5s；失败趟已基本消除。",
+    "本轮未盲调核心战斗数值；继续率若要压进 35–65%，候选方向是稳定性评分口径（计入实际接敌窗口与塔耐久）或代理决策阈值，属下一轮标定。",
+    "平均时长 480–600s 挂账为真机校准项：需在真实会话/真人决策时长模型下复测，代理内不强行闭合。",
+    "本记录不证明人类继续率、真实会话时长或全局可解；未做真机与浏览器长局验收。"
+  ]
+}

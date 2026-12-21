@@ -1,0 +1,19 @@
+{
+  "id": "pickups/chest-open",
+  "key": "chest_open",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    176,
+    112
+  ],
+  "columns": 6,
+  "frames": 56,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 4648,
+  "pivot": [
+    88,
+    96
+  ],
+  "loop": false
+}

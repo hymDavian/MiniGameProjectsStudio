@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "后腿",
+      "description": "提取Q版弓箭手的后侧腿部，包含棕色靴子，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          509,
+          747,
+          655,
+          919
+        ],
+        "normalized": [
+          497,
+          729,
+          640,
+          897
+        ]
+      },
+      "width": 320,
+      "height": 378,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 120960
+    },
+    {
+      "path": "public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "前腿",
+      "description": "提取Q版弓箭手的前侧腿部，包含棕色靴子，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          353,
+          738,
+          485,
+          940
+        ],
+        "normalized": [
+          345,
+          721,
+          474,
+          918
+        ]
+      },
+      "width": 294,
+      "height": 447,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 131418
+    },
+    {
+      "path": "public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "躯干（绿色披风与皮甲）",
+      "description": "提取Q版弓箭手的躯干部分，包含绿色披风与棕色皮甲，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          176,
+          379,
+          674,
+          883
+        ],
+        "normalized": [
+          172,
+          370,
+          658,
+          862
+        ]
+      },
+      "width": 813,
+      "height": 821,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 667473
+    },
+    {
+      "path": "public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "背后的箭袋",
+      "description": "提取Q版弓箭手腰间的箭袋与露出的箭矢，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          583,
+          541,
+          726,
+          722
+        ],
+        "normalized": [
+          569,
+          528,
+          709,
+          705
+        ]
+      },
+      "width": 285,
+      "height": 362,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 103170
+    },
+    {
+      "path": "public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "后侧手臂",
+      "description": "提取Q版弓箭手的后侧持箭袋手臂，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          574,
+          527,
+          690,
+          693
+        ],
+        "normalized": [
+          561,
+          515,
+          674,
+          677
+        ]
+      },
+      "width": 232,
+      "height": 333,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 77256
+    },
+    {
+      "path": "public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "手中的长弓与箭矢",
+      "description": "提取Q版弓箭手手中的长弓与搭在弓上的箭矢，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          339,
+          239,
+          845,
+          752
+        ],
+        "normalized": [
+          331,
+          233,
+          825,
+          734
+        ]
+      },
+      "width": 781,
+      "height": 792,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 618552
+    },
+    {
+      "path": "public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "前侧手臂",
+      "description": "提取Q版弓箭手的前侧持弓手臂，包含棕色护腕，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          381,
+          489,
+          537,
+          643
+        ],
+        "normalized": [
+          372,
+          478,
+          524,
+          628
+        ]
+      },
+      "width": 313,
+      "height": 308,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 96404
+    },
+    {
+      "path": "public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/08.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0/08.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 8,
+      "name": "头部（含绿色兜帽）",
+      "description": "提取Q版弓箭手的头部，包含绿色兜帽、棕色卷发与面部五官，保持原有像素画风，边缘完整，不改变姿态与位置",
+      "bounding_box": {
+        "absolute": [
+          269,
+          85,
+          675,
+          456
+        ],
+        "normalized": [
+          263,
+          83,
+          659,
+          445
+        ]
+      },
+      "width": 747,
+      "height": 684,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 510948
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

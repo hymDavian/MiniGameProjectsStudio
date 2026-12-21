@@ -1,0 +1,20 @@
+{
+  "id": "pixelfx.crit_hit",
+  "title": "pixelfx · Critical hit",
+  "purpose_zh": "暴击 / 高额伤害",
+  "source": {
+    "project": "pixelfx",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "license": "MIT",
+    "effect": "impacts/crit-hit"
+  },
+  "preview": {
+    "mode": "sprite_sheet",
+    "sheet": "sheet.webp",
+    "frames": 12,
+    "fps": 12
+  },
+  "implementation": {
+    "hint": "src/adapters/pixelFx.js"
+  }
+}

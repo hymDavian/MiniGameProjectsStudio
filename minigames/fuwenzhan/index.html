@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 模板接入：先读 README.md；入口 src/boot.js → src/main.js，挂载点 #app。按需定位模块用 docs/project-index.json。 -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>符文栈：法术编译所</title>
+    <!-- 兼容预览和发布均从本地加载 SystemJS。APM 初始化需要 globalThis。 -->
+    <script>if (typeof globalThis === 'undefined') window.globalThis = window;</script>
+    <script src="./vendor/system.min.js"></script>
+    <script src="//wstatic-01-ali.233leyuan.com/common/aigame-polyfill/1.0.2/polyfills.js"></script>
+    <script src="//wstatic-01-ali.233leyuan.com/common/svg-support/1.0.0/svg-support.min.js"></script>
+    <style data-pm-preview-placeholder-guard="true">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #000;
+            color: #f5f5f5;
+        }
+        #app {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .preview-empty {
+            text-align: center;
+            width: 100%;
+            max-width: 560px;
+            padding: 32px 24px;
+            margin: 0 auto;
+        }
+        .preview-empty__title {
+            margin-bottom: 12px;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: -0.02em;
+        }
+        .preview-empty__hint {
+            color: #a3a3a3;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        @media (max-width: 480px) {
+            .preview-empty__title {
+                font-size: 22px;
+            }
+            .preview-empty__hint {
+                font-size: 14px;
+            }
+        }
+        /* 游戏脚本接管前不画出骨架文案；空模板落地页再打开。 */
+        html:not([data-pm-preview-placeholder-visible]) #preview-empty-title,
+        html:not([data-pm-preview-placeholder-visible]) .preview-empty__title,
+        html:not([data-pm-preview-placeholder-visible]) .preview-empty__hint {
+            color: transparent !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+    </style>
+<script type="importmap">{"imports": {"mta-apm-aig": "./vendor/mta-apm-aig.esm.js"}}</script>
+</head>
+<body>
+<div id="app">
+<main
+    class="preview-empty"
+    data-pm-preview-placeholder="true"
+    aria-labelledby="preview-empty-title"
+>
+    <h1 class="preview-empty__title" id="preview-empty-title">首个预览就绪后会出现在这里</h1>
+    <p class="preview-empty__hint">可先在左侧对话面板继续沟通需求</p>
+</main>
+</div>
+<!-- 原生 ES modules；boot.js 先读取配置，再初始化游戏 -->
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>

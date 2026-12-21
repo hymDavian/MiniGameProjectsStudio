@@ -50,6 +50,61 @@
         "taptap",
         "hupu"
       ]
+    },
+    {
+      "id": "mofayujin",
+      "title": "末法余烬",
+      "path": "minigames/mofayujin",
+      "engine": "h5",
+      "platforms": [
+        "233"
+      ],
+      "platformLink": "vendor/platform",
+      "platformTarget": "shared/platform/h5"
+    },
+    {
+      "id": "fuwenzhan",
+      "title": "符文栈：法术编译所",
+      "path": "minigames/fuwenzhan",
+      "engine": "h5",
+      "platforms": [
+        "233"
+      ],
+      "platformLink": "vendor/platform",
+      "platformTarget": "shared/platform/h5"
+    },
+    {
+      "id": "zhexianshouye",
+      "title": "城头守夜",
+      "path": "minigames/zhexianshouye",
+      "engine": "h5",
+      "platforms": [
+        "233",
+        "taptap",
+        "hupu"
+      ],
+      "platformLink": "vendor/platform",
+      "platformTarget": "shared/platform/h5",
+      "distributionChannels": [
+        "233",
+        "taptap",
+        "hupu"
+      ]
+    },
+    {
+      "id": "tieguanzhixia",
+      "title": "铁冠之下",
+      "path": "minigames/tieguanzhixia",
+      "engine": "h5",
+      "platforms": [
+        "233",
+        "taptap"
+      ],
+      "platformLink": "vendor/platform",
+      "platformTarget": "shared/platform/h5",
+      "distributionChannels": [
+        "taptap"
+      ]
     }
   ]
 }

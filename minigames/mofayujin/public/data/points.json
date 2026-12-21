@@ -1,0 +1,225 @@
+[
+  {
+    "id": "ruins",
+    "name": "晶矿废墟",
+    "description": "沿开阔矿场布防，警惕贴塔自爆的孢子与自由涌来的敌群。",
+    "towerSlots": 6,
+    "collectorCount": 3,
+    "pointMul": 1,
+    "harvestMultiplier": 1,
+    "outputs": [
+      "metal",
+      "crystal",
+      "wood"
+    ],
+    "blueprintPool": [
+      "书库遗志"
+    ],
+    "roster": [
+      {
+        "kind": "bone_walker",
+        "weight": 40
+      },
+      {
+        "kind": "scrap_crawler",
+        "weight": 25
+      },
+      {
+        "kind": "moss_zombie",
+        "weight": 20
+      },
+      {
+        "kind": "bomb_spore",
+        "weight": 15
+      }
+    ],
+    "environment": {
+      "poisonDps": 0,
+      "extraAffixLayers": 0,
+      "twoSided": false
+    },
+    "unlock": {
+      "kind": "initial"
+    }
+  },
+  {
+    "id": "forest",
+    "name": "腐化森林",
+    "description": "毒雾持续侵蚀塔身，飞蛾需要可对空防线。",
+    "towerSlots": 7,
+    "collectorCount": 3,
+    "pointMul": 1,
+    "harvestMultiplier": 1,
+    "outputs": [
+      "wood",
+      "herb"
+    ],
+    "blueprintPool": [
+      "温室秘卷"
+    ],
+    "roster": [
+      {
+        "kind": "blight_moth",
+        "weight": 30
+      },
+      {
+        "kind": "crystal_bat",
+        "weight": 20
+      },
+      {
+        "kind": "miasma_shroom",
+        "weight": 30
+      },
+      {
+        "kind": "bone_walker",
+        "weight": 20
+      }
+    ],
+    "environment": {
+      "poisonDps": 1,
+      "extraAffixLayers": 0,
+      "twoSided": false
+    },
+    "unlock": {
+      "kind": "requirements",
+      "materials": {
+        "metal": 200
+      },
+      "buildings": {
+        "library": 1
+      }
+    }
+  },
+  {
+    "id": "library",
+    "name": "古代书库",
+    "description": "盾卫与幽魂守护古籍；采集基础耗时增加40%。",
+    "towerSlots": 7,
+    "collectorCount": 3,
+    "pointMul": 1,
+    "harvestMultiplier": 1.4,
+    "outputs": [
+      "blueprint",
+      "scroll"
+    ],
+    "blueprintPool": [
+      "书库遗志",
+      "温室秘卷",
+      "裂隙航图"
+    ],
+    "roster": [
+      {
+        "kind": "bone_walker",
+        "weight": 20
+      },
+      {
+        "kind": "shield_guard",
+        "weight": 45
+      },
+      {
+        "kind": "library_wraith",
+        "weight": 35
+      }
+    ],
+    "environment": {
+      "poisonDps": 0,
+      "extraAffixLayers": 0,
+      "twoSided": false
+    },
+    "unlock": {
+      "kind": "requirements",
+      "blueprints": [
+        "书库遗志"
+      ]
+    }
+  },
+  {
+    "id": "rift",
+    "name": "裂隙",
+    "description": "强度系数1.4，进场额外一层词缀；仍受三层上限约束。",
+    "towerSlots": 8,
+    "collectorCount": 3,
+    "pointMul": 1.4,
+    "harvestMultiplier": 1,
+    "outputs": [
+      "relic",
+      "hero_fragment"
+    ],
+    "blueprintPool": [
+      "裂隙航图"
+    ],
+    "roster": [
+      {
+        "kind": "rift_spawn",
+        "weight": 40
+      },
+      {
+        "kind": "shield_guard",
+        "weight": 25
+      },
+      {
+        "kind": "blight_moth",
+        "weight": 20
+      },
+      {
+        "kind": "library_wraith",
+        "weight": 15
+      }
+    ],
+    "environment": {
+      "poisonDps": 0,
+      "extraAffixLayers": 1,
+      "twoSided": true
+    },
+    "unlock": {
+      "kind": "requirements",
+      "blueprintCount": 3,
+      "buildings": {
+        "library": 2
+      }
+    }
+  },
+  {
+    "id": "crypt",
+    "name": "地下石室",
+    "description": "石砌拱廊深处，盾卫与幽魂盘踞；采集魔晶并追索散落图纸。",
+    "towerSlots": 7,
+    "collectorCount": 3,
+    "pointMul": 1,
+    "harvestMultiplier": 1,
+    "outputs": [
+      "crystal",
+      "blueprint"
+    ],
+    "blueprintPool": [
+      "书库遗志",
+      "温室秘卷",
+      "裂隙航图"
+    ],
+    "roster": [
+      {
+        "kind": "bone_walker",
+        "weight": 30
+      },
+      {
+        "kind": "shield_guard",
+        "weight": 40
+      },
+      {
+        "kind": "library_wraith",
+        "weight": 30
+      }
+    ],
+    "environment": {
+      "poisonDps": 0,
+      "extraAffixLayers": 0,
+      "twoSided": false
+    },
+    "unlock": {
+      "kind": "requirements",
+      "buildings": {
+        "library": 1
+      }
+    }
+  }
+]

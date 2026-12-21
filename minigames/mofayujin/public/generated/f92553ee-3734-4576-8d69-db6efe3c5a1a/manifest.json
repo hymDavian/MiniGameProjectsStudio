@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/f92553ee-3734-4576-8d69-db6efe3c5a1a/00.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/f92553ee-3734-4576-8d69-db6efe3c5a1a/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1536,
+      "height": 1536,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 2359296
+    },
+    {
+      "path": "public/generated/f92553ee-3734-4576-8d69-db6efe3c5a1a/01.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/f92553ee-3734-4576-8d69-db6efe3c5a1a/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "碎石爬虫身体主体",
+      "description": "提取碎石爬虫的身体主体，包含头部触角、背部青色晶刺、黄色眼睛，不包含左右两侧的肢足部件",
+      "bounding_box": {
+        "absolute": [
+          443,
+          354,
+          1059,
+          1057
+        ],
+        "normalized": [
+          288,
+          230,
+          689,
+          688
+        ]
+      },
+      "width": 1071,
+      "height": 1223,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1309833
+    },
+    {
+      "path": "public/generated/f92553ee-3734-4576-8d69-db6efe3c5a1a/02.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/f92553ee-3734-4576-8d69-db6efe3c5a1a/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "碎石爬虫左肢足",
+      "description": "提取碎石爬虫的左侧肢足，不包含身体主体和右侧肢足部件",
+      "bounding_box": {
+        "absolute": [
+          315,
+          777,
+          625,
+          1151
+        ],
+        "normalized": [
+          205,
+          506,
+          407,
+          749
+        ]
+      },
+      "width": 1022,
+      "height": 1235,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1262170
+    },
+    {
+      "path": "public/generated/f92553ee-3734-4576-8d69-db6efe3c5a1a/03.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/f92553ee-3734-4576-8d69-db6efe3c5a1a/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "碎石爬虫右肢足",
+      "description": "提取碎石爬虫的右侧肢足，不包含身体主体和左侧肢足部件",
+      "bounding_box": {
+        "absolute": [
+          1034,
+          729,
+          1304,
+          1084
+        ],
+        "normalized": [
+          673,
+          475,
+          849,
+          706
+        ]
+      },
+      "width": 953,
+      "height": 1252,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1193156
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1536,
+    "height": 1536
+  }
+}

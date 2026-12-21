@@ -1,0 +1,19 @@
+{
+  "id": "impacts/hit-spark",
+  "key": "hit_spark",
+  "sheet": "sheet.webp",
+  "frameSize": [
+    136,
+    80
+  ],
+  "columns": 3,
+  "frames": 7,
+  "fps": 12,
+  "frameDuration": 83,
+  "durationMs": 581,
+  "pivot": [
+    44,
+    64
+  ],
+  "loop": false
+}

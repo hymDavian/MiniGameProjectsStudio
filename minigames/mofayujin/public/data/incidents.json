@@ -1,0 +1,66 @@
+[
+  {
+    "id": "rift_leak", "name": "裂隙渗出", "description": "裂隙正在凝聚更强敌群，也藏着一件稀有遗物。", "weight": 1,
+    "options": [
+      { "id": "welcome", "label": "迎接", "description": "下一波强度提高40%，守过该波必得一次稀有遗物选择。", "skip": false, "effects": [{ "stat": "waveBudget", "op": "mul", "value": 1.4, "duration": "nextWave" }], "actions": [{ "type": "relicOffer", "rarity": "rare", "when": "waveEnd" }] },
+      { "id": "seal", "label": "封闭", "description": "本批采集读条速度降低15%。", "skip": true, "effects": [{ "stat": "harvestSpeed", "op": "mul", "value": 0.85, "duration": "batch" }], "actions": [] }
+    ]
+  },
+  {
+    "id": "wandering_merchant", "name": "流浪商人", "description": "商人愿用局内材料交换本趟的力量或携带空间。", "weight": 1,
+    "options": [
+      { "id": "exchange", "label": "交换遗物", "description": "支付价值60的临时材料，获得一次遗物三选一。", "skip": false, "cost": { "temporaryValue": 60 }, "effects": [], "actions": [{ "type": "relicOffer" }] },
+      { "id": "expand", "label": "交换空间", "description": "支付价值60的临时材料，本趟戒指容量增加1格。", "skip": false, "cost": { "temporaryValue": 60 }, "effects": [{ "stat": "capacity", "op": "add", "value": 1, "duration": "run" }], "actions": [] },
+      { "id": "leave", "label": "离开", "description": "不交易，保留已有材料。", "skip": true, "effects": [], "actions": [{ "type": "skip" }] }
+    ]
+  },
+  {
+    "id": "fallen_beacon", "name": "倒下的信标", "description": "断裂的信标指向一处隐蔽采集点。", "weight": 1,
+    "options": [
+      { "id": "connect", "label": "连接", "description": "解锁一个本趟隐藏采集点；该点读条耗时翻倍，收工必出稀有宝物。", "skip": false, "effects": [], "actions": [{ "type": "hiddenCollector", "durationMultiplier": 2, "guaranteedRare": true }] },
+      { "id": "abandon", "label": "放弃", "description": "放弃隐藏点，本批无事发生。", "skip": true, "effects": [], "actions": [{ "type": "skip" }] }
+    ]
+  },
+  {
+    "id": "miasma_surge", "name": "瘴气涌动", "description": "采集器供能与防守压力必须取舍。", "weight": 1,
+    "options": [
+      { "id": "endure", "label": "硬顶", "description": "下一波采集暂停，该波强度降低30%。", "skip": false, "effects": [{ "stat": "waveBudget", "op": "mul", "value": 0.7, "duration": "nextWave" }], "actions": [{ "type": "pauseHarvest", "waves": 1 }] },
+      { "id": "cut_supply", "label": "断供", "description": "本批采集产出降低25%，不额外暂停读条。", "skip": true, "effects": [{ "stat": "yield", "op": "mul", "value": 0.75, "duration": "batch" }], "actions": [] }
+    ]
+  },
+  {
+    "id": "old_echo", "name": "旧日回响", "description": "古老回响能替你承受一次致命冲击，但后续每批会更危险。", "weight": 1,
+    "options": [
+      { "id": "accept", "label": "接受", "description": "本趟获得一次免死；从后续批开始，每批难度额外乘1.3。", "skip": false, "effects": [{ "stat": "revive", "op": "add", "value": 1, "duration": "run" }], "actions": [{ "type": "echoDifficulty", "multiplier": 1.3, "starts": "nextBatch" }] },
+      { "id": "refuse", "label": "拒绝", "description": "不借用回响，也不承担后续难度增长。", "skip": true, "effects": [], "actions": [{ "type": "skip" }] }
+    ]
+  },
+  {
+    "id": "bone_picker", "name": "拾骨者", "description": "拾骨者愿用回收技艺换取你的一堆战利品。", "weight": 1,
+    "options": [
+      { "id": "hand_over", "label": "交出", "description": "交出本趟一堆战利品，立即获得本趟残骸回收比例+15个百分点。", "skip": false, "cost": { "lootStacks": 1 }, "effects": [{ "stat": "salvage", "op": "add", "value": 0.15, "duration": "run" }], "actions": [] },
+      { "id": "refuse", "label": "拒绝", "description": "保留战利品，不获得额外回收。", "skip": true, "effects": [], "actions": [{ "type": "skip" }] }
+    ]
+  },
+  {
+    "id": "ember_whisper", "name": "余烬低语", "assetId": "incident_07", "description": "余烬里传来低语，许诺一件寻常遗物，也意味着更强的来敌。", "weight": 1,
+    "options": [
+      { "id": "listen", "label": "倾听", "description": "下一波强度提高20%，守过该波必得一次普通遗物选择。", "skip": false, "effects": [{ "stat": "waveBudget", "op": "mul", "value": 1.2, "duration": "nextWave" }], "actions": [{ "type": "relicOffer", "rarity": "common", "when": "waveEnd" }] },
+      { "id": "ignore", "label": "无视", "description": "打断低语，本趟无事发生。", "skip": true, "effects": [], "actions": [{ "type": "skip" }] }
+    ]
+  },
+  {
+    "id": "rusted_cairn", "name": "锈蚀石冢", "assetId": "incident_08", "description": "石冢堆着旧民的遗物，也缠着手艺匠的修复心得。", "weight": 1,
+    "options": [
+      { "id": "hand_over", "label": "交出", "description": "交出本趟一堆战利品，立即获得本趟修复效率+25%。", "skip": false, "cost": { "lootStacks": 1 }, "effects": [{ "stat": "repair", "op": "mul", "value": 1.25, "duration": "run" }], "actions": [] },
+      { "id": "leave", "label": "离开", "description": "不翻动石冢，保留战利品。", "skip": true, "effects": [], "actions": [{ "type": "skip" }] }
+    ]
+  },
+  {
+    "id": "thorn_grove", "name": "棘丛阻路", "assetId": "incident_09", "description": "棘丛横在采集径上，清出便道能提速，绕开则损产。", "weight": 1,
+    "options": [
+      { "id": "cut", "label": "砍伐", "description": "支付价值40的临时材料，本趟采集读条速度提高15%。", "skip": false, "cost": { "temporaryValue": 40 }, "effects": [{ "stat": "harvestSpeed", "op": "mul", "value": 1.15, "duration": "run" }], "actions": [] },
+      { "id": "bypass", "label": "绕开", "description": "本批采集产出降低20%，不额外破费。", "skip": true, "effects": [{ "stat": "yield", "op": "mul", "value": 0.8, "duration": "batch" }], "actions": [{ "type": "skip" }] }
+    ]
+  }
+]

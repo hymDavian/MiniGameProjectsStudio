@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "sourceLanguage": "javascript",
+  "previewMode": "build",
+  "entry": "src/boot.js",
+  "runtimeProfile": "pm-browser-v1"
+}

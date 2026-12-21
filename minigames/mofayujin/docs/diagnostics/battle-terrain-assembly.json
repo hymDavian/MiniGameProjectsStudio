@@ -1,0 +1,242 @@
+{
+  "schema": "ember-terrain-assembly/v1",
+  "sources_retained": true,
+  "textures": [
+    {
+      "id": "battle_ground_stone_tile",
+      "source": "public/images/character/generated_20261217_055733_185148.webp",
+      "path": "public/images/battle-parts/battle_ground_stone_tile.webp",
+      "sourceCrop": [
+        166,
+        165,
+        1370,
+        1370
+      ]
+    },
+    {
+      "id": "battle_route_dust_tile",
+      "source": "public/images/character/generated_20261217_055733_7c8b84.webp",
+      "path": "public/images/battle-parts/battle_route_dust_tile.webp",
+      "sourceCrop": [
+        193,
+        194,
+        1342,
+        1342
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "sceneId": "scene-ruins",
+      "revision": 2,
+      "ground": "public/images/battle-parts/ground_board_ruins.webp",
+      "roadNodeIds": [
+        "ruins-road-main-0",
+        "ruins-road-main-1",
+        "ruins-road-main-2",
+        "ruins-road-main-3",
+        "ruins-road-main-4",
+        "ruins-road-main-5",
+        "ruins-road-reverse-0",
+        "ruins-road-reverse-1",
+        "ruins-road-reverse-2",
+        "ruins-road-reverse-3",
+        "ruins-road-reverse-4",
+        "ruins-road-reverse-5",
+        "ruins-road-reverse-6",
+        "ruins-road-reflux-0",
+        "ruins-road-reflux-1",
+        "ruins-road-reflux-2"
+      ],
+      "routePoints": [
+        [
+          70,
+          660
+        ],
+        [
+          350,
+          660
+        ],
+        [
+          570,
+          560
+        ],
+        [
+          810,
+          560
+        ],
+        [
+          1030,
+          560
+        ],
+        [
+          1220,
+          610
+        ],
+        [
+          1550,
+          560
+        ]
+      ]
+    },
+    {
+      "sceneId": "scene-forest",
+      "revision": 2,
+      "ground": "public/images/battle-parts/ground_board_forest.webp",
+      "roadNodeIds": [
+        "forest-road-main-0",
+        "forest-road-main-1",
+        "forest-road-main-2",
+        "forest-road-main-3",
+        "forest-road-main-4",
+        "forest-road-main-5",
+        "forest-road-reverse-0",
+        "forest-road-reverse-1",
+        "forest-road-reverse-2",
+        "forest-road-reverse-3",
+        "forest-road-reverse-4",
+        "forest-road-reverse-5",
+        "forest-road-reverse-6",
+        "forest-road-reflux-0",
+        "forest-road-reflux-1",
+        "forest-road-reflux-2"
+      ],
+      "routePoints": [
+        [
+          70,
+          660
+        ],
+        [
+          350,
+          660
+        ],
+        [
+          570,
+          560
+        ],
+        [
+          810,
+          572
+        ],
+        [
+          1030,
+          572
+        ],
+        [
+          1220,
+          622
+        ],
+        [
+          1550,
+          560
+        ]
+      ]
+    },
+    {
+      "sceneId": "scene-library",
+      "revision": 2,
+      "ground": "public/images/battle-parts/ground_board_library.webp",
+      "roadNodeIds": [
+        "library-road-main-0",
+        "library-road-main-1",
+        "library-road-main-2",
+        "library-road-main-3",
+        "library-road-main-4",
+        "library-road-main-5",
+        "library-road-reverse-0",
+        "library-road-reverse-1",
+        "library-road-reverse-2",
+        "library-road-reverse-3",
+        "library-road-reverse-4",
+        "library-road-reverse-5",
+        "library-road-reverse-6",
+        "library-road-reflux-0",
+        "library-road-reflux-1",
+        "library-road-reflux-2"
+      ],
+      "routePoints": [
+        [
+          70,
+          660
+        ],
+        [
+          350,
+          660
+        ],
+        [
+          570,
+          560
+        ],
+        [
+          810,
+          548
+        ],
+        [
+          1030,
+          548
+        ],
+        [
+          1220,
+          598
+        ],
+        [
+          1550,
+          560
+        ]
+      ]
+    },
+    {
+      "sceneId": "scene-rift",
+      "revision": 2,
+      "ground": "public/images/battle-parts/ground_board_rift.webp",
+      "roadNodeIds": [
+        "rift-road-main-0",
+        "rift-road-main-1",
+        "rift-road-main-2",
+        "rift-road-main-3",
+        "rift-road-main-4",
+        "rift-road-main-5",
+        "rift-road-reverse-0",
+        "rift-road-reverse-1",
+        "rift-road-reverse-2",
+        "rift-road-reverse-3",
+        "rift-road-reverse-4",
+        "rift-road-reverse-5",
+        "rift-road-reverse-6",
+        "rift-road-reflux-0",
+        "rift-road-reflux-1",
+        "rift-road-reflux-2"
+      ],
+      "routePoints": [
+        [
+          70,
+          660
+        ],
+        [
+          350,
+          660
+        ],
+        [
+          570,
+          560
+        ],
+        [
+          810,
+          580
+        ],
+        [
+          1030,
+          580
+        ],
+        [
+          1220,
+          630
+        ],
+        [
+          1550,
+          560
+        ]
+      ]
+    }
+  ]
+}

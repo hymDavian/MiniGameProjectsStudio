@@ -1,0 +1,88 @@
+{
+  "appId": "1188347",
+  "vendorId": "545276",
+  "vendorName": "浑源溟天工作室",
+  "url": "https://developer.taptap.cn/v3/545276/app/1188347/store/update",
+  "versionLabel": "V-20261221",
+  "status": "待提审（草稿）",
+  "updatedAt": "2026-12-21",
+
+  "releasePlan": {
+    "platforms": ["Android", "iOS"],
+    "pc": false,
+    "networkService": false,
+    "iap": false,
+    "ipOrProxy": false,
+    "aiRuntime": false,
+    "runForm": "TapTap 小游戏（H5 创意工坊）",
+    "publishMode": "手动发布（过审后手动确认生效）",
+    "platformState": "敬请期待"
+  },
+
+  "qualifications": {
+    "basis": "TapTap 小游戏",
+    "passed": ["开发者认证（实名主体，已过审）", "版本发布页「全部资质已通过：4 项」"],
+    "pending": []
+  },
+
+  "basicInfo": {
+    "title": "城头守夜",
+    "category": "策略 (strategy)",
+    "description": "《城头守夜》竖屏半自动守城塔防：排兵布阵，近战顶前排、远程后排输出、辅助加血，守住一波波黑夜兽群；12名英雄、元素克制、局内肉鸽强化与营地养成，H5本地存档可离线游玩",
+    "promotionText": "《城头守夜》竖屏半自动守城塔防：排兵布阵，近战顶前",
+    "developerMessage": "欢迎来到《城头守夜》。希望你能在这里自由探索，发现属于自己的游戏乐趣",
+    "vendorType": "开发商和发行商（厂商）"
+  },
+
+  "assets": {
+    "icon": {
+      "assetId": "image-1554745",
+      "size": "600x600",
+      "ratio": "1:1",
+      "source": "material/icon.png"
+    },
+    "banner": {
+      "assetId": "image-1554765",
+      "size": "1920x1080",
+      "ratio": "16:9",
+      "note": "720p 放大占位，清晰度一般，后续需重出高清横版",
+      "source": "material/banner-1920x1080.png"
+    },
+    "bannerSquare": { "assetId": "image-1555367", "size": "1440x1440", "ratio": "1:1", "source": "material/promo-1x1.png", "note": "文生图按现有夜战画风生成，无文字无设备UI；后台权威校验将 1:1 宣传图判为必填" },
+    "screenshots": { "count": 6, "assetIds": ["image-1554992","image-1554993","image-1554994","image-1554995","image-1554996","image-1554997"], "requirement": "3-10 张，比例统一（竖屏 1380×2760 ·1:2）", "status": "已绑定，后台校验无缺口" },
+    "video": { "count": 1, "assetId": "video-6299878", "size": "780×1520 · 00:26", "format": "H.264 mp4，无音轨", "requirement": "必填；mp4/mov ≥540p ≥15 秒，前 5 秒展示核心玩法，无配音字幕、不露设备 UI", "status": "已绑定（视频 Tab ×1，实机录屏封面已显示，右侧预览切到实机画面）", "source": "material/trailer.mp4" }
+  },
+
+  "package": {
+    "type": "H5 小游戏",
+    "backendPackages": [
+      { "versionCode": "909154", "packageId": "342562", "size": "3.521 MB", "orientation": "竖屏", "uploadedAt": "2026-12-21 09:15", "note": "第一轮：压图+广告桥+背景缓存+按需扫描，已上传后台" },
+      { "versionCode": "908900", "size": "6.055 MB", "orientation": "竖屏", "note": "历史：layout/placeChrome 回流缓存、夜战 UI 签名零重建" },
+      { "versionCode": "908712", "size": "6.055 MB", "note": "历史：优化前" },
+      { "versionCode": "908693", "size": "6.055 MB", "note": "历史：旧无样式包" }
+    ],
+    "pendingUpload": {
+      "file": "dist-zip/zhexianshouye-taptap-h5.zip",
+      "size": "3.32 MB",
+      "files": 234,
+      "orientation": "竖屏",
+      "builtAt": "2026-12-21 第四轮",
+      "note": "第四轮长停顿减负：glyph 字体字符串按字号缓存、persist 去冗余整对象深拷贝；叠加 DPR 1.5x、cbzf 12 图压 256；自测全绿、生产无探针残留。由用户自行上传后台覆盖 909154 后真机复测；0.15~0.58s 停顿需真机 Performance/CPU Profiler 定位，见 perf-notes 第七节"
+    }
+  },
+
+  "submissionCheck": {
+    "checkedAt": "2026-12-21",
+    "method": "后台点「提交审核」触发前端校验拦截（未真正提交）",
+    "passed": ["游戏类型与分发", "基础信息（名称/类型/简介/推荐语/图标）", "游戏截图 ×6", "游戏包体 H5 908900", "资质 4 项", "游戏实机录屏 video-6299878"],
+    "missing": []
+  },
+
+  "remaining": [
+    "宣传图为低清占位，需重出带游戏标题的高清横版 ≥1920×1080",
+    "1:1 宣传图可选 ≥1440×1440",
+    "广告桥已接真实 tap 激励视频（H5 无需位 ID，isEnded 才发奖）；后台需在「商店 → 小游戏广告」完善财务主体并开通广告能力",
+    "云存档 / 排行 / 成就当前走内存兜底，待真实宿主绑定",
+    "第四轮优化包（3.32MB）待用户上传后台后真机复测夜战帧率；录屏定性为满帧+0.15~0.58s 偶发长停顿交替（主线程阻塞），桌面复现不出，需真机 Performance/CPU Profiler 定位 GC 尖峰/长任务/解码，见 perf-notes 第七节"
+  ]
+}

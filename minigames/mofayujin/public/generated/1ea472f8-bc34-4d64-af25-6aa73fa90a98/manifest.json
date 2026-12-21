@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "label": "图片精修",
+  "artifacts": [
+    {
+      "path": "public/generated/1ea472f8-bc34-4d64-af25-6aa73fa90a98/00.webp",
+      "artifact_ref": "artifact://project/89b32766-a5ed-460d-8f37-d86dba16f039/public/generated/1ea472f8-bc34-4d64-af25-6aa73fa90a98/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "width": 1536,
+      "height": 1536,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 2359296
+    }
+  ],
+  "kind": "image",
+  "canvas": null
+}

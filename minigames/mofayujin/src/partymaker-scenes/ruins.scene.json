@@ -1,0 +1,500 @@
+{
+  "format": "partymaker-scene-2d",
+  "version": 1,
+  "revision": 4,
+  "sceneId": "scene-ruins",
+  "name": "晶矿废墟",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "backgroundColor": "#172128",
+    "gridSize": 32,
+    "gridVisible": false
+  },
+  "camera": {
+    "mode": "fit-scene",
+    "zoom": 1,
+    "followSmoothing": 0.18,
+    "deadZoneWidth": 0,
+    "deadZoneHeight": 0
+  },
+  "perspective": {
+    "enabled": false,
+    "farY": 0,
+    "nearY": 1080,
+    "farScale": 1,
+    "nearScale": 1,
+    "scaleMovementSpeed": false
+  },
+  "layers": [
+    {
+      "id": "background",
+      "name": "满幅世界背景",
+      "order": 0,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "objects",
+      "name": "中央稳定世界物件",
+      "order": 100,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "entry",
+      "name": "入口传送门",
+      "order": 200,
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "terrain",
+      "name": "独立地面与真实道路",
+      "order": 40,
+      "visible": true,
+      "locked": false
+    }
+  ],
+  "sortGroups": [
+    {
+      "id": "fixed",
+      "name": "固定顺序",
+      "mode": "fixed"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ruins-background",
+      "type": "sprite",
+      "name": "低对比氛围远景（非战斗地形）",
+      "layerId": "background",
+      "parentId": null,
+      "order": 0,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 960,
+        "y": 540,
+        "width": 1920,
+        "height": 1080,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/atmosphere_ruins.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "world.background",
+        "tags": [
+          "world-background",
+          "full-bleed",
+          "point:ruins"
+        ]
+      },
+      "editorPreview": {
+        "mode": "asset",
+        "presetId": "battle.layout.ruins",
+        "label": "晶矿废墟布局规则",
+        "params": {
+          "pointId": "ruins",
+          "slotCount": 6,
+          "coverageRadius": 380,
+          "maxAttempts": 20,
+          "randomCloseMax": 2
+        }
+      }
+    },
+    {
+      "id": "ruins-core",
+      "type": "sprite",
+      "name": "法核",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 40,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1660,
+        "y": 560,
+        "width": 158.53,
+        "height": 250,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.9
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/world_core_crystal_ok.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "world.core",
+        "tags": [
+          "world-core"
+        ]
+      }
+    },
+    {
+      "id": "ruins-obstacle-01",
+      "type": "sprite",
+      "name": "静态岩体01",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 20,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 500,
+        "y": 560,
+        "width": 144,
+        "height": 144,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 0.9,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/obstacle_blood_stone.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "obstacle.static.01",
+        "tags": [
+          "obstacle-static",
+          "obstacle-radius:72"
+        ]
+      }
+    },
+    {
+      "id": "ruins-obstacle-02",
+      "type": "sprite",
+      "name": "静态岩体02",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 21,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 720,
+        "y": 360,
+        "width": 120,
+        "height": 120,
+        "rotation": 18,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 0.9,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/obstacle_moss_rock.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "obstacle.static.02",
+        "tags": [
+          "obstacle-static",
+          "obstacle-radius:60"
+        ]
+      }
+    },
+    {
+      "id": "ruins-obstacle-03",
+      "type": "sprite",
+      "name": "静态岩体03",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 22,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 700,
+        "y": 800,
+        "width": 112,
+        "height": 112,
+        "rotation": -12,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 0.9,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/obstacle_boulder.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "obstacle.static.03",
+        "tags": [
+          "obstacle-static",
+          "obstacle-radius:56"
+        ]
+      }
+    },
+    {
+      "id": "ruins-obstacle-04",
+      "type": "sprite",
+      "name": "静态岩体04",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 23,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1020,
+        "y": 500,
+        "width": 144,
+        "height": 144,
+        "rotation": 8,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 0.9,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/obstacle_blood_stone.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "obstacle.static.04",
+        "tags": [
+          "obstacle-static",
+          "obstacle-radius:72"
+        ]
+      }
+    },
+    {
+      "id": "ruins-obstacle-05",
+      "type": "sprite",
+      "name": "静态岩体05",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 24,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1040,
+        "y": 720,
+        "width": 108,
+        "height": 108,
+        "rotation": -20,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 0.9,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/obstacle_slab.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "obstacle.static.05",
+        "tags": [
+          "obstacle-static",
+          "obstacle-radius:54"
+        ]
+      }
+    },
+    {
+      "id": "ruins-collector-metal",
+      "type": "sprite",
+      "name": "金属采集器",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 30,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1330,
+        "y": 400,
+        "width": 126.07,
+        "height": 152,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.9
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/world_device_collector_metal.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "collector.metal",
+        "tags": [
+          "collector",
+          "collector-slot",
+          "collector-kind:metal"
+        ]
+      }
+    },
+    {
+      "id": "ruins-collector-crystal",
+      "type": "sprite",
+      "name": "晶矿采集器",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 31,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1330,
+        "y": 560,
+        "width": 129.38,
+        "height": 152,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.9
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/world_device_collector_crystal.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "collector.crystal",
+        "tags": [
+          "collector",
+          "collector-slot",
+          "collector-kind:crystal"
+        ]
+      }
+    },
+    {
+      "id": "ruins-collector-wood",
+      "type": "sprite",
+      "name": "木料采集器",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 32,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1330,
+        "y": 720,
+        "width": 122.97,
+        "height": 152,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.9
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/world_device_collector_wood.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "collector.wood",
+        "tags": [
+          "collector",
+          "collector-slot",
+          "collector-kind:wood"
+        ]
+      }
+    },
+    {
+      "id": "ruins-terrain-ground",
+      "type": "sprite",
+      "name": "独立拼接地面",
+      "layerId": "terrain",
+      "parentId": null,
+      "order": 0,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 960,
+        "y": 540,
+        "width": 1920,
+        "height": 1080,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": "public/images/battle-parts/ground_board_ruins.webp"
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "ruins.terrain.ground",
+        "tags": [
+          "battle-ground"
+        ]
+      }
+    }
+  ]
+}

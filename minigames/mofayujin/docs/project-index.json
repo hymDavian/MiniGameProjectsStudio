@@ -1,0 +1,1734 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-20T04:44:34.018Z",
+  "quickStart": {
+    "readme": "README.md",
+    "htmlEntry": "index.html",
+    "codeEntry": "src/main.js",
+    "hostSelector": "#app",
+    "interfaces": {
+      "app": "src/core/gameApp.js",
+      "system": "src/systems/systemPort.js",
+      "renderer": "src/adapters/rendererPort.js",
+      "canvas2d": "src/adapters/canvas2dRendererAdapter.js",
+      "layout": "src/runtime/gameLayout.js",
+      "ui": "src/ui/componentBase.js",
+      "selfTest": "src/self-test/projectSelfTestContract.js"
+    },
+    "localBuild": "pnpm run build"
+  },
+  "modules": [
+    {
+      "path": "src/adapters/battleSizes.js",
+      "purpose": "R5-B 战场实体呈现尺寸集中常量。",
+      "exports": [
+        "S"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/canvas2dRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "Canvas2dRendererAdapter"
+      ],
+      "imports": [
+        "../runtime/gameLayout.js"
+      ]
+    },
+    {
+      "path": "src/adapters/chestPerformance.js",
+      "purpose": "宝箱开启演出的纯函数状态机（不改规则、不碰存档、不依赖 DOM / 随机数全局状态）。",
+      "exports": [
+        "CHEST_FX_MS",
+        "CHEST_SHAKE_MS",
+        "CHEST_BURST_MS",
+        "CHEST_ASSET_IDS",
+        "CHEST_STAGE",
+        "hashSeed",
+        "chestDropPlan",
+        "chestPerformance",
+        "chestLoot",
+        "chestCaption"
+      ],
+      "imports": [
+        "./roomArena.js"
+      ]
+    },
+    {
+      "path": "src/adapters/domRendererAdapter.js",
+      "purpose": "",
+      "exports": [
+        "DomRendererAdapter"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/emberRenderer.js",
+      "purpose": "",
+      "exports": [
+        "EmberRenderer"
+      ],
+      "imports": [
+        "../utils/frameBudget.js",
+        "./enemyAssembly.js",
+        "./emberTerrain.js",
+        "./battleSizes.js",
+        "./roomArena.js",
+        "./chestPerformance.js",
+        "./pixelFx.js"
+      ]
+    },
+    {
+      "path": "src/adapters/emberTerrain.js",
+      "purpose": "",
+      "exports": [
+        "drawBattleTerrain",
+        "groundShadow",
+        "worldSpriteId",
+        "drawGroundedSprite"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/enemyAssembly.js",
+      "purpose": "Manifest rectangles share one 288px space; animation never changes simulation state.",
+      "exports": [
+        "EnemyAssembly"
+      ],
+      "imports": [
+        "./battleSizes.js"
+      ]
+    },
+    {
+      "path": "src/adapters/pixelFx.js",
+      "purpose": "pixelfx 序列帧的播放层：全部是纯函数 + 一层图片缓存，不引入 pixelfx 运行时代码。",
+      "exports": [
+        "pixelFxKey",
+        "pixelFxSheet",
+        "pixelFxFrame",
+        "pixelFxScale",
+        "pixelFxRect",
+        "PixelFxImages",
+        "makeBurst",
+        "stepBursts",
+        "burstLife",
+        "burstDraw"
+      ],
+      "imports": [
+        "./pixelFxCatalog.js",
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/adapters/pixelFxCatalog.js",
+      "purpose": "由 tools/import-pixelfx.mjs 生成，请勿手改。",
+      "exports": [
+        "PIXEL_FX_FPS",
+        "PIXEL_FX_SHEETS",
+        "PIXEL_FX_KINDS"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/profileRepository.js",
+      "purpose": "Business-key suffixes; every access below adds the authoritative project UUID.",
+      "exports": [
+        "PROFILE_STORAGE_KEYS",
+        "PROFILE_ERROR_MESSAGES",
+        "normalizeProfile",
+        "ProfileRepository"
+      ],
+      "imports": [
+        "../runtime/projectId.js",
+        "../systems/home/index.js"
+      ]
+    },
+    {
+      "path": "src/adapters/rendererPort.js",
+      "purpose": "引擎无关的渲染适配器约定。实现可使用 DOM、Canvas、Phaser 或 Three.js。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/roomArena.js",
+      "purpose": "探险房间战斗的「中央舞台」。",
+      "exports": [
+        "ROOM_ARENA",
+        "ROOM_SIZE",
+        "roomArenaPoint"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/sceneBattleRoutes.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "readBattleRoutes"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/adapters/worldAssets.js",
+      "purpose": "",
+      "exports": [
+        "getBattleLayout"
+      ],
+      "imports": [
+        "../ui/publicAsset.js",
+        "../utils/assetRegistry.js",
+        "./sceneBattleRoutes.js"
+      ]
+    },
+    {
+      "path": "src/app/codexDiscovery.js",
+      "purpose": "",
+      "exports": [
+        "observeRunDiscoveries",
+        "observeRoomDiscovery",
+        "observeHomeDiscovery",
+        "observeSettlementDiscoveries"
+      ],
+      "imports": [
+        "../systems/codex/index.js"
+      ]
+    },
+    {
+      "path": "src/app/commerce.js",
+      "purpose": "Business adapter only. Managed pm-iap entries and server assets remain authoritative.",
+      "exports": [
+        "SHOP_CODES",
+        "INSURANCE_RECIPE",
+        "PAYMENT_SETUP",
+        "projectPaidAssets",
+        "publicOrder",
+        "orderLabel",
+        "purchaseOutcome",
+        "Commerce"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/app/emberController.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "EmberController"
+      ],
+      "imports": [
+        "../core/gameApp.js",
+        "../adapters/emberRenderer.js",
+        "../ui/emberUI.js",
+        "../adapters/profileRepository.js",
+        "../systems/home/index.js",
+        "../systems/run/index.js",
+        "../systems/wave/index.js",
+        "../systems/defense/state.js",
+        "../systems/fortify/index.js",
+        "./speed.js",
+        "../adapters/chestPerformance.js",
+        "../systems/cargo/index.js",
+        "../systems/expedition/index.js",
+        "./platformServices.js",
+        "./rewardCoordinator.js",
+        "./sanctuaryMarket.js",
+        "./profileTransactions.js",
+        "../systems/codex/index.js",
+        "./codexDiscovery.js",
+        "../runtime/apm.js",
+        "../utils/soundFx.js",
+        "../utils/bgmPlayer.js"
+      ]
+    },
+    {
+      "path": "src/app/emberState.js",
+      "purpose": "Shared read-only observation handle. Business writes remain in launch/controller.",
+      "exports": [
+        "launchState",
+        "getEmberState"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/app/launchEmber.js",
+      "purpose": "@ts-check",
+      "exports": [],
+      "imports": [
+        "../adapters/worldAssets.js",
+        "../config/emberCatalog.js",
+        "./emberController.js",
+        "./sceneObservation.js",
+        "../self-test/projectSelfTestContract.js",
+        "./emberState.js"
+      ]
+    },
+    {
+      "path": "src/app/platformServices.js",
+      "purpose": "Platform boundary only; no game/UI/profile ownership and no local paid-asset persistence.",
+      "exports": [
+        "PlatformServices"
+      ],
+      "imports": [
+        "./commerce.js",
+        "./trustedClock.js"
+      ]
+    },
+    {
+      "path": "src/app/profileTransactions.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "departureProfile",
+        "settlementProfile",
+        "resolveOverflow"
+      ],
+      "imports": [
+        "../systems/home/index.js"
+      ]
+    },
+    {
+      "path": "src/app/rewardCoordinator.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "RewardCoordinator"
+      ],
+      "imports": [
+        "../systems/run/index.js"
+      ]
+    },
+    {
+      "path": "src/app/sanctuaryMarket.js",
+      "purpose": "Sanctuary exchanges grant discovery credentials only, never permanent relic stats.",
+      "exports": [
+        "MARKET_COST",
+        "marketOffers",
+        "exchangeCredential"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/app/sceneObservation.js",
+      "purpose": "This selector was observed in the actual platform DOM (browser task",
+      "exports": [
+        "visibleScenePortals",
+        "observeScene"
+      ],
+      "imports": [
+        "./emberState.js"
+      ]
+    },
+    {
+      "path": "src/app/speed.js",
+      "purpose": "把一帧的真实间隔换算成模拟时间。",
+      "exports": [
+        "SPEED_STEPS",
+        "normalizeSpeed",
+        "nextSpeed",
+        "scaledFrameMs",
+        "maxStepsForSpeed"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/app/trustedClock.js",
+      "purpose": "Foreground-session clock, not an authoritative economic/anti-cheat clock.",
+      "exports": [
+        "DAILY_SEED_NAMESPACE",
+        "dailySeed",
+        "dayUTC",
+        "TrustedClock"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/boot.js",
+      "purpose": "Load configuration before APM, SDK wrappers and game initialization.",
+      "exports": [],
+      "imports": [
+        "./runtime/gameLayout.js"
+      ]
+    },
+    {
+      "path": "src/components/layout/GameLayout.js",
+      "purpose": "",
+      "exports": [
+        "resolveGameLayout",
+        "GameLayout"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/emberCatalog.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "CATALOG_KEYS",
+        "DONATION_RELIC_IDS",
+        "EFFECT_STATS",
+        "validateCatalog",
+        "CatalogValidationError",
+        "createCatalog"
+      ],
+      "imports": [
+        "../ui/publicAsset.js",
+        "../systems/codex/index.js"
+      ]
+    },
+    {
+      "path": "src/config/game.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/core/eventBus.js",
+      "purpose": "",
+      "exports": [
+        "EventBus"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/gameApp.js",
+      "purpose": "GameApp:游戏统一入口与主循环(架构骨架固定件)。",
+      "exports": [
+        "GameApp"
+      ],
+      "imports": [
+        "./eventBus.js",
+        "./stateMachine.js",
+        "./store.js",
+        "../runtime/gameLayout.js"
+      ]
+    },
+    {
+      "path": "src/core/save.js",
+      "purpose": "存档封装(架构骨架固定件)。",
+      "exports": [
+        "saveJson",
+        "loadJson",
+        "removeSave"
+      ],
+      "imports": [
+        "../runtime/projectId.js"
+      ]
+    },
+    {
+      "path": "src/core/stateMachine.js",
+      "purpose": "唯一状态切换入口。",
+      "exports": [
+        "StateMachine"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/core/store.js",
+      "purpose": "唯一写入口(仅 systems 层调用)。",
+      "exports": [
+        "Store"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/local/partySceneRuntime.js",
+      "purpose": "本地测试台场景运行时（仅在没有平台注入 PartyMakerSceneRuntime 时启用）。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/main.js",
+      "purpose": "APM 监控必须最先导入：抢在游戏引擎与业务逻辑之前启动错误/崩溃/性能采集。",
+      "exports": [],
+      "imports": [
+        "./runtime/apm.js",
+        "./config/game.js",
+        "./utils/registerManifestAssets.js",
+        "./utils/renderAsset.js",
+        "./self-test/projectSelfTestContract.js",
+        "./app/launchEmber.js"
+      ]
+    },
+    {
+      "path": "src/platformHost.js",
+      "purpose": "末法余烬 · H5 平台宿主。",
+      "exports": [
+        "host",
+        "platform"
+      ],
+      "imports": [
+        "../vendor/platform/index.js",
+        "../vendor/platform/hosts.js"
+      ]
+    },
+    {
+      "path": "src/runtime/apm.js",
+      "purpose": "APM 监控接入（mta-apm-aig / @ai-game-apm/sdk ^0.1.7）。",
+      "exports": [
+        "initAPM",
+        "trackStage",
+        "markContentReady"
+      ],
+      "imports": [
+        "../config/game.js",
+        "./projectId.js"
+      ]
+    },
+    {
+      "path": "src/runtime/gameLayout.js",
+      "purpose": "",
+      "exports": [
+        "getGameLayout"
+      ],
+      "imports": [
+        "../components/layout/GameLayout.js"
+      ]
+    },
+    {
+      "path": "src/runtime/project-meta.js",
+      "purpose": "Loaded before the game module graph by boot.js.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/runtime/projectId.js",
+      "purpose": "项目 ID 运行时注入。",
+      "exports": [
+        "getProjectId"
+      ],
+      "imports": [
+        "./project-meta.js"
+      ]
+    },
+    {
+      "path": "src/runtime/selfTestAdapter.js",
+      "purpose": "Register a closed-world Adapter only when the authenticated preview bridge",
+      "exports": [
+        "registerPreviewSelfTestAdapter",
+        "emitPreviewSelfTestEvent"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/self-test/projectSelfTestContract.js",
+      "purpose": "",
+      "exports": [
+        "createProjectSelfTestContract",
+        "registerProjectSelfTestContract"
+      ],
+      "imports": [
+        "../runtime/selfTestAdapter.js",
+        "../app/emberState.js",
+        "../app/sceneObservation.js"
+      ]
+    },
+    {
+      "path": "src/self-test/ruleTestPage.js",
+      "purpose": "UI-only fixture: lazy import from the existing test-page button, never game boot.",
+      "exports": [],
+      "imports": [
+        "../config/emberCatalog.js",
+        "../../tests/run-tests.js",
+        "../../tests/home-tests.js",
+        "../../tests/expedition-tests.js",
+        "../../tests/commerce-tests.js",
+        "../../tests/codex-tests.js",
+        "../../tests/discovery-integration-tests.js"
+      ]
+    },
+    {
+      "path": "src/self-test/uiLayoutFixture.js",
+      "purpose": "Loaded ONLY by the existing tests/index.html button. No query/debug game entry.",
+      "exports": [],
+      "imports": [
+        "../ui/emberUI.js",
+        "../ui/publicAsset.js",
+        "../utils/assetRegistry.js",
+        "../config/emberCatalog.js",
+        "../runtime/gameLayout.js",
+        "./uiLayoutFixtures.js"
+      ]
+    },
+    {
+      "path": "src/self-test/uiLayoutFixtures.js",
+      "purpose": "Test-page-only presentation snapshots. Not a playthrough or a rule assertion.",
+      "exports": [
+        "UI_LAYOUT_CASES",
+        "createUiLayoutFixtures"
+      ],
+      "imports": [
+        "../systems/home/index.js",
+        "../systems/codex/index.js",
+        "../systems/run/index.js",
+        "../systems/cargo/index.js",
+        "../systems/expedition/index.js",
+        "../app/sanctuaryMarket.js"
+      ]
+    },
+    {
+      "path": "src/services/iaaDebugPanel.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "bootstrapIaaDebug",
+        "mountIaaDebugPanel"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/iapDebugPanel.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "bootstrapIapDebug",
+        "mountIapDebugPanel"
+      ],
+      "imports": [
+        "../config/game.js"
+      ]
+    },
+    {
+      "path": "src/services/IapDelivery.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "IapDeliveryError",
+        "createIapDeliveryService"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/IapDeliveryService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "IapDeliveryError",
+        "IapDeliveryService",
+        "createIapDeliveryService",
+        "getIapDeliveryService"
+      ],
+      "imports": [
+        "../config/game.js"
+      ]
+    },
+    {
+      "path": "src/services/IapPendingPurchase.mjs",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "showPendingPurchase"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/services/IapService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "PAY_RESULT",
+        "getBuildProfile",
+        "iap",
+        "iapHasServer",
+        "isLikelyLeyuanApp",
+        "isPreviewBuild",
+        "isPreviewOrDebugMode",
+        "shouldAutoMockOnFailure",
+        "shouldShowIapDebugPanel"
+      ],
+      "imports": [
+        "../config/game.js"
+      ]
+    },
+    {
+      "path": "src/services/RewardAdService.js",
+      "purpose": "SDK core is loaded by the pinned script in index.html.",
+      "exports": [
+        "AD_STATUS",
+        "AD_TYPE",
+        "getBuildProfile",
+        "isLikelyLeyuanApp",
+        "isPreviewBuild",
+        "rewardAd",
+        "shouldAutoMockOnFailure",
+        "shouldShowIaaDebugPanel"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/cargo/index.js",
+      "purpose": "Cargo domain public boundary. No persistence, clock, randomness or cross-system imports.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/systems/cargo/packing.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "packCargo"
+      ],
+      "imports": [
+        "./values.js"
+      ]
+    },
+    {
+      "path": "src/systems/cargo/recovery.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "protectionFor",
+        "salvageFor"
+      ],
+      "imports": [
+        "./values.js"
+      ]
+    },
+    {
+      "path": "src/systems/cargo/settlement.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "quoteSettlement"
+      ],
+      "imports": [
+        "./packing.js",
+        "./recovery.js",
+        "./values.js"
+      ]
+    },
+    {
+      "path": "src/systems/cargo/values.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "MATERIAL_KEYS",
+        "quantity",
+        "finite",
+        "rate",
+        "materials",
+        "floorRate",
+        "compareId",
+        "copy",
+        "freeze",
+        "definition",
+        "itemId",
+        "cargoSettings",
+        "moduleSlots",
+        "treasureInfo",
+        "materialValues"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/codex/compatibility.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "LEGACY_ASSETS",
+        "legacyCodexKey"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/codex/index.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "CODEX_THRESHOLDS",
+        "CODEX_CATEGORIES",
+        "codexCatalogForEntry",
+        "buildCodexCatalog",
+        "codexCount",
+        "discover",
+        "discoverProfile",
+        "deriveCodexView"
+      ],
+      "imports": [
+        "../home/definitions.js",
+        "./compatibility.js"
+      ]
+    },
+    {
+      "path": "src/systems/combat/enemies.js",
+      "purpose": "开放战场出生带：普通波从左缘竖向区间进场；逆潮（tide）从右缘包抄；",
+      "exports": [
+        "queueExtra",
+        "spawnDue",
+        "moveEnemies",
+        "resolveDeaths",
+        "stepEnvironment"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "../wave/index.js",
+        "./entities.js",
+        "../fortify/index.js"
+      ]
+    },
+    {
+      "path": "src/systems/combat/entities.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "contextFor",
+        "visual",
+        "projectile",
+        "advanceVisuals",
+        "damageEnemy",
+        "nearestWithin",
+        "disposeCombat"
+      ],
+      "imports": [
+        "../../utils/objectPool.js",
+        "../../utils/spatialHash.js",
+        "../../utils/frameBudget.js",
+        "../shared/index.js"
+      ]
+    },
+    {
+      "path": "src/systems/combat/index.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "useHeroSkill",
+        "manualRepair",
+        "livingEnemyCount",
+        "waveIsClear",
+        "stepCombat"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "../wave/index.js",
+        "./entities.js",
+        "./enemies.js",
+        "./towers.js",
+        "../fortify/index.js"
+      ]
+    },
+    {
+      "path": "src/systems/combat/towers.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "applyRepair",
+        "stepTowers",
+        "stepHeroStation",
+        "castSkill"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "./entities.js"
+      ]
+    },
+    {
+      "path": "src/systems/defense/auto.js",
+      "purpose": "Called by the run driver during autoWave/auto with hero absent. First call is",
+      "exports": [
+        "planAuto"
+      ],
+      "imports": [
+        "./state.js",
+        "./tower.js",
+        "./commands.js"
+      ]
+    },
+    {
+      "path": "src/systems/defense/commands.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "buildTower",
+        "buildForAuto",
+        "upgradeTower",
+        "upgradeForAuto",
+        "sellTower",
+        "deployModule"
+      ],
+      "imports": [
+        "./state.js",
+        "./tower.js"
+      ]
+    },
+    {
+      "path": "src/systems/defense/defense.spec.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "runDefenseChecks"
+      ],
+      "imports": [
+        "./index.js"
+      ]
+    },
+    {
+      "path": "src/systems/defense/edges.spec.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "runDefenseEdgeChecks"
+      ],
+      "imports": [
+        "./index.js"
+      ]
+    },
+    {
+      "path": "src/systems/defense/index.js",
+      "purpose": "Defense public API — pure, synchronous, deterministic JavaScript ESM.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/systems/defense/state.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "TEMP_RESOURCES",
+        "TOWER_KINDS",
+        "reject",
+        "isRecord",
+        "validId",
+        "towers",
+        "slots",
+        "modules",
+        "ledger",
+        "wallet",
+        "heroAbsent",
+        "autoPhase",
+        "commandPermission",
+        "autoAllowed",
+        "temporaryCost",
+        "positiveCost",
+        "paymentCheck",
+        "pay",
+        "validateBuildPoint",
+        "emptySlot",
+        "nextTowerId",
+        "recordTemporaryCost",
+        "recordCheck"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/defense/tower.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "towerLevel",
+        "validLevel",
+        "moduleKindId",
+        "moduleDefinition",
+        "validModule",
+        "TOWER_SPECIALIZATIONS",
+        "towerSpecializations",
+        "towerSpecialization",
+        "towerStats",
+        "validStats",
+        "newTower"
+      ],
+      "imports": [
+        "./state.js"
+      ]
+    },
+    {
+      "path": "src/systems/expedition/index.js",
+      "purpose": "Pure, mutable expedition slice; no I/O, rendering, defense or permanent inventory.",
+      "exports": [
+        "ROOM_CATALOG",
+        "ROOM_EVENTS",
+        "MERCHANTS",
+        "TRAPS",
+        "CHESTS",
+        "TICK_RATE",
+        "emptyReward",
+        "hash32",
+        "seededRandom",
+        "makeGraph",
+        "createExpedition",
+        "getNodeChoices",
+        "chooseNode",
+        "stepRoom",
+        "roomCommand",
+        "beginReturn",
+        "completeWave"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/fortify/flow.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "fortifyConfig",
+        "flowFor",
+        "disposeFlow",
+        "flowDirection",
+        "pathCostAt"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "./grid.js"
+      ]
+    },
+    {
+      "path": "src/systems/fortify/grid.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "GRID",
+        "N8",
+        "worldToCell",
+        "cellToWorld",
+        "inBounds",
+        "cellKey",
+        "obstacleCells",
+        "blockedCells",
+        "bumpFortify",
+        "placementCheck",
+        "enemiesOnCell",
+        "nudgePlan",
+        "nudgeEnemiesFromCell"
+      ],
+      "imports": [
+        "../shared/index.js"
+      ]
+    },
+    {
+      "path": "src/systems/fortify/index.js",
+      "purpose": "@ts-check",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/systems/fortify/traps.js",
+      "purpose": "每个 tick 在敌人移动前结算陷阱触发。",
+      "exports": [
+        "TRAP_KINDS",
+        "buildTrap",
+        "removeTrap",
+        "stepTraps"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "../combat/entities.js",
+        "../defense/state.js",
+        "./grid.js",
+        "./flow.js"
+      ]
+    },
+    {
+      "path": "src/systems/fortify/walls.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "buildWall",
+        "removeWall",
+        "onWallDestroyed"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "../defense/state.js",
+        "./grid.js",
+        "./flow.js"
+      ]
+    },
+    {
+      "path": "src/systems/harvest/index.js",
+      "purpose": "Advance exactly one 60 Hz simulation tick. The run driver owns phase/failure",
+      "exports": [
+        "stepHarvest",
+        "closeCollector",
+        "attachCollector",
+        "resetHarvest"
+      ],
+      "imports": [
+        "../shared/index.js"
+      ]
+    },
+    {
+      "path": "src/systems/harvest/index.test.js",
+      "purpose": "Browser-safe, synchronous domain suite. Importing this module runs nothing.",
+      "exports": [
+        "runHarvestTests"
+      ],
+      "imports": [
+        "./index.js"
+      ]
+    },
+    {
+      "path": "src/systems/home/definitions.js",
+      "purpose": "每日目标：按可信日历日重置，进度在结算时回写，达标后手动领取碎片（不占材料仓库）。",
+      "exports": [
+        "BUILDINGS",
+        "HEROES",
+        "MODULES",
+        "MILESTONE_REWARD_KEYS",
+        "MILESTONE_SHARD_REWARDS",
+        "DAILY_GOALS",
+        "DAILY_GOAL_IDS",
+        "dailyGoalById"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/home/index.js",
+      "purpose": "结算首次达到的图鉴里程碑碎片；纯函数，不改动入参。",
+      "exports": [
+        "MATERIALS",
+        "TECHNOLOGIES",
+        "HOME_BALANCE",
+        "createProfile",
+        "claimMilestoneShards",
+        "emptyDailyGoals",
+        "normalizeDailyGoals",
+        "migrateLegacyProfile",
+        "rollDailyGoals",
+        "dailyGoalView",
+        "claimDailyGoal",
+        "validateProfile",
+        "deriveHome",
+        "deriveCodex",
+        "deriveHero",
+        "getHomeQuote",
+        "homeCommand"
+      ],
+      "imports": [
+        "../codex/index.js",
+        "./definitions.js"
+      ]
+    },
+    {
+      "path": "src/systems/rogue/affixes.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "drawAffix"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "./support.js",
+        "./modifiers.js"
+      ]
+    },
+    {
+      "path": "src/systems/rogue/incidents.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "maybeIncident",
+        "resolveIncident"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "./support.js",
+        "./relic-pool.js",
+        "./relics.js",
+        "./modifiers.js"
+      ]
+    },
+    {
+      "path": "src/systems/rogue/index.js",
+      "purpose": "Rogue public boundary. Commands mutate only this run and never change phase.",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/systems/rogue/modifiers.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "MODIFIER_DEFAULTS",
+        "deriveModifiers"
+      ],
+      "imports": [
+        "../shared/index.js"
+      ]
+    },
+    {
+      "path": "src/systems/rogue/relic-pool.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "applicableRelic",
+        "draftRelics"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "./support.js"
+      ]
+    },
+    {
+      "path": "src/systems/rogue/relics.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "publishRelicOffer",
+        "offerRelics",
+        "rerollRelics",
+        "acceptRelic"
+      ],
+      "imports": [
+        "./support.js",
+        "./relic-pool.js",
+        "./modifiers.js"
+      ]
+    },
+    {
+      "path": "src/systems/rogue/support.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "tutorial",
+        "sorted",
+        "counter",
+        "advanceCounter",
+        "encounter",
+        "events",
+        "unlocked",
+        "liveCollectors",
+        "temporaryValue",
+        "spendTemporary",
+        "collectorDraft",
+        "grantCollector",
+        "addEventEffects",
+        "tradableLoot",
+        "spendLoot"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "../codex/index.js"
+      ]
+    },
+    {
+      "path": "src/systems/run/commands.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "commandRun"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "../defense/index.js",
+        "../defense/state.js",
+        "../harvest/index.js",
+        "../fortify/index.js",
+        "../rogue/index.js",
+        "../wave/index.js",
+        "../combat/index.js",
+        "./lifecycle.js",
+        "./state.js"
+      ]
+    },
+    {
+      "path": "src/systems/run/index.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "stepRun"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "../combat/index.js",
+        "../harvest/index.js",
+        "../defense/index.js",
+        "../rogue/index.js",
+        "../wave/index.js",
+        "../cargo/index.js",
+        "./state.js",
+        "./lifecycle.js"
+      ]
+    },
+    {
+      "path": "src/systems/run/lifecycle.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "enterDefense",
+        "enterChoice",
+        "continueBatch",
+        "afterRelic",
+        "beginAutoWave",
+        "beginExtractionDefense",
+        "restoreDefense"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "../harvest/index.js",
+        "../rogue/index.js",
+        "../wave/index.js",
+        "./state.js"
+      ]
+    },
+    {
+      "path": "src/systems/run/state.js",
+      "purpose": "首局（runs=0）预置两座推荐箭塔，免去新手\"先建哪种塔、放哪\"的决策。",
+      "exports": [
+        "syncZoneStates",
+        "createRun",
+        "refreshRunStats"
+      ],
+      "imports": [
+        "../shared/index.js",
+        "../rogue/index.js",
+        "../defense/tower.js",
+        "../defense/state.js"
+      ]
+    },
+    {
+      "path": "src/systems/run/tutorial.js",
+      "purpose": "首局三步引导（只读派生，不发奖、不解锁、不改状态）。",
+      "exports": [
+        "STARTER_TOWER_SPOTS",
+        "tutorialStep"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/shared/index.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "RULE_VERSION",
+        "clamp",
+        "clone",
+        "byId",
+        "distance2",
+        "ok",
+        "reject",
+        "changePhase",
+        "hash32",
+        "createRng",
+        "keyedRng",
+        "weighted",
+        "canPay",
+        "pay",
+        "addMaterials",
+        "emit"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/systemPort.js",
+      "purpose": "玩法系统约定：经 store.mutate 修改世界，使用 EventBus 收发指令；不操作 DOM、画布或引擎。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/systems/wave/index.js",
+      "purpose": "@ts-check",
+      "exports": [
+        "hasAffix",
+        "enemyDefinitions",
+        "planWave",
+        "startPlannedWave",
+        "waveCount",
+        "estimateStability"
+      ],
+      "imports": [
+        "../shared/index.js"
+      ]
+    },
+    {
+      "path": "src/ui/componentBase.js",
+      "purpose": "UI 组件基类(架构骨架固定件,同构模式)。",
+      "exports": [
+        "UiComponent"
+      ],
+      "imports": [
+        "./uiId.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberBattle.js",
+      "purpose": "首局教学只展开主力箭塔；其余塔种第二趟起再开放，避免一上来五种概念压给新手。",
+      "exports": [
+        "towerDefinition",
+        "hud",
+        "battle"
+      ],
+      "imports": [
+        "./emberParts.js",
+        "../systems/defense/tower.js",
+        "../systems/run/index.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberCollections.js",
+      "purpose": "Presentation state only. All spending, discovery, order recovery and rights",
+      "exports": [
+        "heroesView",
+        "codexView",
+        "shopView"
+      ],
+      "imports": [
+        "./emberParts.js",
+        "./emberHomeData.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberCollectionStyles.js",
+      "purpose": "",
+      "exports": [
+        "collectionStyles"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/emberDeparture.js",
+      "purpose": "Coordinates belong to the tightly cropped 1427 × 998 image plane, never the viewport.",
+      "exports": [
+        "departureView"
+      ],
+      "imports": [
+        "./emberParts.js",
+        "./emberHomeData.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberDepartureStyles.js",
+      "purpose": "",
+      "exports": [
+        "departureStyles"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/emberExplore.js",
+      "purpose": "",
+      "exports": [
+        "exploration"
+      ],
+      "imports": [
+        "./emberParts.js",
+        "./emberRun.js",
+        "../adapters/chestPerformance.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberExploreStyles.js",
+      "purpose": "",
+      "exports": [
+        "emberExploreStyles"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/emberFacilities.js",
+      "purpose": "These are presentation pages, not a second economic model. Every purchase",
+      "exports": [
+        "facilitiesView",
+        "researchView"
+      ],
+      "imports": [
+        "./emberParts.js",
+        "./emberHomeData.js",
+        "../systems/home/definitions.js",
+        "../systems/home/index.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberFacilityStyles.js",
+      "purpose": "",
+      "exports": [
+        "facilityStyles"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/emberFrameMetrics.js",
+      "purpose": "Deterministic crops of existing art. Source images remain unchanged.",
+      "exports": [
+        "EMBER_FRAME_SPECS"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/emberHome.js",
+      "purpose": "",
+      "exports": [
+        "menu"
+      ],
+      "imports": [
+        "./emberParts.js",
+        "./emberHomeData.js",
+        "./emberDeparture.js",
+        "./emberFacilities.js",
+        "./emberCollections.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberHomeData.js",
+      "purpose": "",
+      "exports": [
+        "POINTS",
+        "BUILDINGS",
+        "TECH_GROUPS",
+        "TECH_NAMES",
+        "heroes",
+        "heroArt",
+        "heroState",
+        "ownedHero",
+        "inventory",
+        "moduleDefinitions",
+        "modules",
+        "moduleKind",
+        "pointState",
+        "homeState",
+        "homeButton",
+        "homePager",
+        "homeRead",
+        "requirementText"
+      ],
+      "imports": [
+        "./emberParts.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberHomeStyles.js",
+      "purpose": "",
+      "exports": [
+        "homeStyles"
+      ],
+      "imports": [
+        "./emberDepartureStyles.js",
+        "./emberFacilityStyles.js",
+        "./emberCollectionStyles.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberMotionStyles.js",
+      "purpose": "反馈动效层：点击涟漪、面板入场、数值弹跳、状态脉冲、受击抖动。",
+      "exports": [
+        "emberMotionStyles"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/emberParts.js",
+      "purpose": "",
+      "exports": [
+        "h",
+        "text",
+        "number",
+        "list",
+        "find",
+        "level",
+        "MATERIAL_NAMES",
+        "materialIcon",
+        "image",
+        "p",
+        "title",
+        "panel",
+        "button",
+        "costText",
+        "costs",
+        "quote",
+        "homeAction",
+        "materials",
+        "meter",
+        "ring",
+        "stability",
+        "catalog",
+        "definitionImage",
+        "describe",
+        "cargo",
+        "reconcile"
+      ],
+      "imports": [
+        "./emberFrameMetrics.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberResponsiveStyles.js",
+      "purpose": "",
+      "exports": [
+        "emberResponsiveStyles"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/emberRun.js",
+      "purpose": "",
+      "exports": [
+        "defense",
+        "result"
+      ],
+      "imports": [
+        "./emberParts.js",
+        "./emberBattle.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberSceneStyles.js",
+      "purpose": "",
+      "exports": [
+        "emberSceneStyles"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/emberStyles.js",
+      "purpose": "",
+      "exports": [
+        "emberStyles",
+        "applyEmberTextures"
+      ],
+      "imports": [
+        "./emberFrameMetrics.js",
+        "./emberResponsiveStyles.js",
+        "./emberSceneStyles.js",
+        "./emberHomeStyles.js",
+        "./emberExploreStyles.js",
+        "./emberMotionStyles.js"
+      ]
+    },
+    {
+      "path": "src/ui/emberUI.js",
+      "purpose": "DOM presentation only. The host must be an unpadded, full-bleed, positioned overlay.",
+      "exports": [
+        "EmberUI"
+      ],
+      "imports": [
+        "./emberStyles.js",
+        "./emberParts.js",
+        "./emberHome.js",
+        "./emberRun.js",
+        "./emberExplore.js",
+        "../runtime/gameLayout.js",
+        "./emberHomeData.js"
+      ]
+    },
+    {
+      "path": "src/ui/injectPublicImage.js",
+      "purpose": "统一把 manifest / public 下的图片挂到 DOM：支持 SVG（内联）与 PNG/WebP/JPEG 等（<img>）。",
+      "exports": [
+        "inferPublicImageKind",
+        "injectPublicSvg"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js",
+        "./publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/ui/publicAsset.js",
+      "purpose": "将 manifest / 磁盘上的 `public/...` 路径转为 Vite 预览与 dist 下的合法 URL。",
+      "exports": [
+        "manifestPathToUrl",
+        "publicAsset"
+      ],
+      "imports": [
+        "../utils/assetCacheBust.js"
+      ]
+    },
+    {
+      "path": "src/ui/uiId.js",
+      "purpose": "uiId:UI 元素稳定标识(架构骨架固定件,UI 精确定位机制核心)。",
+      "exports": [
+        "applyUiId",
+        "findByUiId",
+        "listLiveUiIds"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/asset.js",
+      "purpose": "与 assetRegistry 相同入口，便于按规范文档路径引用。",
+      "exports": [],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetCacheBust.js",
+      "purpose": "",
+      "exports": [
+        "pmBuildCacheToken",
+        "appendCacheBust"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/assetRegistry.js",
+      "purpose": "统一资源注册：业务按 id 取资源，首轮可用 svg，后续可换 PNG 不改键名。",
+      "exports": [
+        "registerAsset",
+        "getAsset",
+        "clearAssets",
+        "markAssetUsed",
+        "listUsedAssets",
+        "listRegisteredAssets",
+        "getAtlasFrameStyle"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/bgmPlayer.js",
+      "purpose": "背景循环音乐通道。",
+      "exports": [
+        "BGM_TRACKS",
+        "BgmPlayer"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/utils/frameBudget.js",
+      "purpose": "单帧/存活名额。特效、飘字、命中音在伤害结算后按名额生成，禁止命中多少就创建多少。",
+      "exports": [
+        "FrameBudget"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/objectPool.js",
+      "purpose": "",
+      "exports": [
+        "ObjectPool"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/registerManifestAssets.js",
+      "purpose": "将 `public/data/asset_manifest.json` 中的文件类槽位注册到 assetRegistry，",
+      "exports": [],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/publicAsset.js",
+        "./renderAsset.js"
+      ]
+    },
+    {
+      "path": "src/utils/renderAsset.js",
+      "purpose": "资源 id 维度的统一加载入口：业务只引用 manifest id，扩展名变化由 injectPublicImage 处理。",
+      "exports": [
+        "assetsReady",
+        "markAssetsReady",
+        "assetUrl"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "../ui/injectPublicImage.js"
+      ]
+    },
+    {
+      "path": "src/utils/soundBank.js",
+      "purpose": "由 tools/sync-shared-audio.mjs 生成，请勿手改。",
+      "exports": [
+        "SOUND_BANK"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/soundFx.js",
+      "purpose": "音效闭环：优先播放公共美术库的采样短音，加载失败/未解锁时回退到 WebAudio 合成音。",
+      "exports": [
+        "normalizeSound",
+        "soundGap",
+        "canPlaySound",
+        "SoundFx"
+      ],
+      "imports": [
+        "./soundBank.js"
+      ]
+    },
+    {
+      "path": "src/utils/spatialHash.js",
+      "purpose": "均匀格子空间哈希。范围伤害只查邻格，禁止对全表算距离。",
+      "exports": [
+        "SpatialHash"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/utils/spriteAnimation.js",
+      "purpose": "Published sprite-animation runtime.",
+      "exports": [
+        "parseSpriteAnimationManifest",
+        "getSpriteAnimationFrameIndex",
+        "getSpriteAnimationFrame",
+        "drawSpriteAnimationFrame",
+        "spriteAnimationFrameStyle"
+      ],
+      "imports": [
+        "./assetRegistry.js",
+        "./renderAsset.js"
+      ]
+    }
+  ],
+  "uiRegistry": {},
+  "duplicateUiIds": [],
+  "configKeys": {
+    "src/config/game.json": [
+      "gameplay",
+      "ui",
+      "iap"
+    ],
+    "src/config/layout.json": [
+      "profile",
+      "profiles"
+    ]
+  },
+  "assetIds": []
+}

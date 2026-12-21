@@ -1,0 +1,68 @@
+[
+  {
+    "id": "arrow",
+    "name": "箭塔",
+    "description": "低造价单体输出，可攻击飞行敌人。",
+    "role": "damage",
+    "levels": [
+      { "level": 1, "cost": { "metal": 20 }, "damage": 18, "cooldown": 60, "range": 360, "hp": 216, "damageType": "physical", "flying": true },
+      { "level": 2, "cost": { "metal": 25, "wood": 10 }, "damage": 27, "cooldown": 54, "range": 380, "hp": 288, "damageType": "physical", "flying": true },
+      { "level": 3, "cost": { "metal": 40, "wood": 15, "crystal": 5 }, "damage": 42, "cooldown": 48, "range": 400, "hp": 384, "damageType": "physical", "flying": true }
+    ]
+  },
+  {
+    "id": "frost",
+    "name": "冰霜塔",
+    "description": "魔法伤害附带减速，创造清场和采集时间。",
+    "role": "control",
+    "levels": [
+      { "level": 1, "cost": { "metal": 15, "wood": 25 }, "damage": 6, "cooldown": 60, "range": 350, "hp": 200, "damageType": "magic", "flying": true, "slow": 0.35, "slowDuration": 120 },
+      { "level": 2, "cost": { "metal": 20, "wood": 30, "crystal": 5 }, "damage": 10, "cooldown": 60, "range": 370, "hp": 270, "damageType": "magic", "flying": true, "slow": 0.4, "slowDuration": 135 },
+      { "level": 3, "cost": { "metal": 30, "wood": 40, "crystal": 10 }, "damage": 16, "cooldown": 54, "range": 390, "hp": 350, "damageType": "magic", "flying": true, "slow": 0.45, "slowDuration": 150 }
+    ]
+  },
+  {
+    "id": "cannon",
+    "name": "炮塔",
+    "description": "慢速范围轰击；仅攻击地面目标。",
+    "role": "area",
+    "levels": [
+      { "level": 1, "cost": { "metal": 30, "crystal": 10 }, "damage": 80, "cooldown": 120, "range": 330, "hp": 240, "damageType": "physical", "flying": false, "aoeRadius": 90 },
+      { "level": 2, "cost": { "metal": 40, "wood": 10, "crystal": 15 }, "damage": 120, "cooldown": 120, "range": 350, "hp": 320, "damageType": "physical", "flying": false, "aoeRadius": 100 },
+      { "level": 3, "cost": { "metal": 55, "wood": 20, "crystal": 25 }, "damage": 180, "cooldown": 108, "range": 370, "hp": 420, "damageType": "physical", "flying": false, "aoeRadius": 115 }
+    ]
+  },
+  {
+    "id": "repair",
+    "name": "修理塔",
+    "description": "按修复优先级恢复范围内设施耐久；不直接攻击。",
+    "role": "repair",
+    "levels": [
+      { "level": 1, "cost": { "wood": 20, "crystal": 5 }, "damage": 0, "cooldown": 60, "range": 320, "hp": 190, "damageType": "none", "flying": false, "repair": 5 },
+      { "level": 2, "cost": { "metal": 10, "wood": 25, "crystal": 8 }, "damage": 0, "cooldown": 60, "range": 340, "hp": 260, "damageType": "none", "flying": false, "repair": 8 },
+      { "level": 3, "cost": { "metal": 20, "wood": 35, "crystal": 12 }, "damage": 0, "cooldown": 60, "range": 360, "hp": 340, "damageType": "none", "flying": false, "repair": 12 }
+    ]
+  },
+  {
+    "id": "amp",
+    "name": "采集增幅塔",
+    "description": "提高范围内采集器读条速度；不直接攻击。",
+    "role": "harvest",
+    "levels": [
+      { "level": 1, "cost": { "metal": 25, "crystal": 15 }, "damage": 0, "cooldown": 60, "range": 320, "hp": 180, "damageType": "none", "flying": false, "harvestAmp": 0.25 },
+      { "level": 2, "cost": { "metal": 30, "wood": 15, "crystal": 20 }, "damage": 0, "cooldown": 60, "range": 340, "hp": 250, "damageType": "none", "flying": false, "harvestAmp": 0.35 },
+      { "level": 3, "cost": { "metal": 45, "wood": 20, "crystal": 30 }, "damage": 0, "cooldown": 60, "range": 360, "hp": 330, "damageType": "none", "flying": false, "harvestAmp": 0.5 }
+    ]
+  },
+  {
+    "id": "sorcery",
+    "name": "法术塔",
+    "description": "咒珠汇聚魔法弹幕，单体对空输出；受古籍共鸣增幅。",
+    "role": "damage",
+    "levels": [
+      { "level": 1, "cost": { "metal": 18, "wood": 18 }, "damage": 14, "cooldown": 60, "range": 360, "hp": 210, "damageType": "magic", "flying": true },
+      { "level": 2, "cost": { "metal": 22, "wood": 22, "crystal": 6 }, "damage": 22, "cooldown": 56, "range": 380, "hp": 280, "damageType": "magic", "flying": true },
+      { "level": 3, "cost": { "metal": 32, "wood": 30, "crystal": 12 }, "damage": 34, "cooldown": 50, "range": 400, "hp": 370, "damageType": "magic", "flying": true }
+    ]
+  }
+]

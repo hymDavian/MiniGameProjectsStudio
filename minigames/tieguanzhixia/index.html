@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 模板接入：先读 README.md；入口 src/boot.js → src/main.js，挂载点 #app。按需定位模块用 docs/project-index.json。 -->
+<head>
+<!-- platform-sdk:pm-iap -->
+<script data-pm-sdk="pm-iap" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/c83895ace6280434ceb0f160bbcd56ea96affbe130c112151ef11a45e64f83a3/pm-iap/3.0.2/runtime/sdk.js" integrity="sha256-6hUmgGk1QVN7/2ygAZOcY+jao/g4hyOlbL0b27cMA68=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-iap -->
+<!-- platform-sdk:pm-iaa -->
+<script data-pm-sdk="pm-iaa" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/2eff06b158dded6a712119878974e797d606193c280b32ad209a1feebb88e077/pm-iaa/2.1.1/runtime/sdk.js" integrity="sha256-evwP93UqQdfnSYdpndl5y88S25i9h9oa0SUgwUtOlh8=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-iaa -->
+<!-- platform-sdk:pm-functions -->
+<script data-pm-sdk="pm-functions" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/8b140fb8588ecf552eb597338ac17ea62b7ebf588b88549627045709a99b1387/pm-functions/1.0.5/runtime/sdk.js" integrity="sha256-Nu7ebgZ1ziQe46cckMwwcOKjVDnXeiOvDsKA1Ev6jdI=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-functions -->
+<!-- platform-sdk:pm-assets -->
+<script data-pm-sdk="pm-assets" src="https://sdk-maker.ark.online/sdk-pkg/_revisions/23a82017616a6d0fdcb342e6dafb7cfc550bad0cc8ac57f5aadc2be3f09c5f0a/pm-assets/2.1.1/runtime/sdk.js" integrity="sha256-+dEcTqL2yvzl3mX3GxZ0rGrK6LoDD4niCRBGOI307C4=" crossorigin="anonymous"></script>
+<!-- /platform-sdk:pm-assets -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>233工坊</title>
+    <!-- 兼容预览和发布均从本地加载 SystemJS。APM 初始化需要 globalThis。 -->
+    <script>if (typeof globalThis === 'undefined') window.globalThis = window;</script>
+    <script src="./vendor/system.min.js"></script>
+    <script src="//wstatic-01-ali.233leyuan.com/common/aigame-polyfill/1.0.2/polyfills.js"></script>
+    <script src="//wstatic-01-ali.233leyuan.com/common/svg-support/1.0.0/svg-support.min.js"></script>
+    <style data-pm-preview-placeholder-guard="true">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #000;
+            color: #f5f5f5;
+        }
+        #app {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .preview-empty {
+            text-align: center;
+            width: 100%;
+            max-width: 560px;
+            padding: 32px 24px;
+            margin: 0 auto;
+        }
+        .preview-empty__title {
+            margin-bottom: 12px;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: -0.02em;
+        }
+        .preview-empty__hint {
+            color: #a3a3a3;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        @media (max-width: 480px) {
+            .preview-empty__title {
+                font-size: 22px;
+            }
+            .preview-empty__hint {
+                font-size: 14px;
+            }
+        }
+        /* 游戏脚本接管前不画出骨架文案；空模板落地页再打开。 */
+        html:not([data-pm-preview-placeholder-visible]) #preview-empty-title,
+        html:not([data-pm-preview-placeholder-visible]) .preview-empty__title,
+        html:not([data-pm-preview-placeholder-visible]) .preview-empty__hint {
+            color: transparent !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+    </style>
+<script type="importmap">{"imports": {"mta-apm-aig": "./vendor/mta-apm-aig.esm.js"}}</script>
+<link rel="stylesheet" href="./src/ui/game/drill.css">
+<link rel="stylesheet" href="./src/ui/game/characterSample.css">
+<link rel="stylesheet" href="./src/ui/game/campaign.css">
+<link rel="stylesheet" href="./src/ui/game/randomBattle.css">
+</head>
+<body>
+<div id="app">
+<main
+    class="preview-empty"
+    data-pm-preview-placeholder="true"
+    aria-labelledby="preview-empty-title"
+>
+    <h1 class="preview-empty__title" id="preview-empty-title">首个预览就绪后会出现在这里</h1>
+    <p class="preview-empty__hint">可先在左侧对话面板继续沟通需求</p>
+</main>
+</div>
+<!-- 原生 ES modules；boot.js 先读取配置，再初始化游戏 -->
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>
