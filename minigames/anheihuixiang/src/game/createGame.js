@@ -132,16 +132,30 @@ export async function createGame({ host }) {
     const syncAudio = () => {
         const current = app.store.get();
         const muted = current.profile?.settings ? current.profile.settings.sound === false : sfx.snapshot?.().muted === true;
-        // 营地是和平区域，使用菜单层音乐；只有真实地牢才切战斗音乐。
-        const music = app.state.is('menu') || current.area === 'camp' ? 'menu' : 'dungeon';
+        const run = current.run;
+        const inMenu = app.state.is('menu');
+        const inDungeon = current.area === 'dungeon' && !!run;
+        const bossAlive = inDungeon && Array.isArray(run.monsters) && run.monsters.some(m => m.isBoss && !m.dead);
+        // 菜单 / 营地 / 地牢 / Boss 战各用一条切换轨；地牢按主题叠一条低音量氛围轨。
+        let music;
+        if (inMenu) music = 'menu';
+        else if (current.area === 'camp') music = 'camp';
+        else if (bossAlive) music = 'boss_epic';
+        else music = 'dungeon';
+        let ambient = '';
+        if (inDungeon) {
+            const themeKey = run.map?.theme?.key || '';
+            ambient = themeKey === 'ember' ? 'amb_autumn_swamp'
+                : themeKey === 'abyss' ? 'amb_night_marsh' : 'amb_forest_lake';
+        }
         const classId = current.profile?.classId || '';
         const paused = !app.state.is('playing') && !app.state.is('menu');
         const blocked = isLoadingBlocking();
-        const sig = `${music}|${classId}|${paused ? 1 : 0}|${blocked ? 1 : 0}|${muted ? 1 : 0}`;
+        const sig = `${music}|${ambient}|${classId}|${paused ? 1 : 0}|${blocked ? 1 : 0}|${muted ? 1 : 0}`;
         if (sig === audioSig) return;
         audioSig = sig;
         if (current.profile?.settings) sfx.setMuted(muted);
-        sfx.sync({ music, classId, paused, blocked });
+        sfx.sync({ music, ambient, classId, paused, blocked });
     };
     const stopAudioStore = app.store.subscribe(syncAudio);
     const stopAudioState = app.state.subscribe(syncAudio);

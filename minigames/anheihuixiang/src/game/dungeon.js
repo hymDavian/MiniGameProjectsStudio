@@ -93,6 +93,74 @@ export function hasLineOfSight(map, x1, y1, x2, y2) {
     return true;
 }
 
+/**
+ *  carving 一间可选密室：贴在普通房间外侧的 5×5 小隔间 + 1 格连廊。
+ * 密室不进 spawnRooms（不刷怪、不铺普通机关），仅作为探索奖励点；
+ * 连通性在 tiles 层完成，可见性沿用既有迷雾，走近/LOS 后自然显露。
+ */
+function carveSecretRoom(rng, rooms, tiles, startRoom, bossRoom, secretRooms, depth) {
+    // 低层数少给密室；高层更常见。
+    const chance = depth <= 2 ? 0.3 : depth <= 4 ? 0.55 : 0.7;
+    if (!rng.chance(chance)) return null;
+
+    const hosts = rooms.filter((r) => r !== startRoom && r !== bossRoom);
+    if (!hosts.length) return null;
+    const secretW = 5, secretH = 5;
+    const sides = ['left', 'right', 'up', 'down'];
+
+    for (let attempt = 0; attempt < 6; attempt++) {
+        const host = hosts[rng.int(0, hosts.length - 1)];
+        const side = sides[rng.int(0, sides.length - 1)];
+        let sx, sy, connector;
+        if (side === 'left') {
+            sx = host.x - secretW - 1;
+            sy = Math.max(2, host.cy - Math.floor(secretH / 2));
+            connector = { x: host.x - 1, y: host.cy };
+        } else if (side === 'right') {
+            sx = host.x + host.w + 1;
+            sy = Math.max(2, host.cy - Math.floor(secretH / 2));
+            connector = { x: host.x + host.w, y: host.cy };
+        } else if (side === 'up') {
+            sx = Math.max(2, host.cx - Math.floor(secretW / 2));
+            sy = host.y - secretH - 1;
+            connector = { x: host.cx, y: host.y - 1 };
+        } else {
+            sx = Math.max(2, host.cx - Math.floor(secretW / 2));
+            sy = host.y + host.h + 1;
+            connector = { x: host.cx, y: host.y + host.h };
+        }
+
+        // 边界校验。
+        if (sx < 2 || sy < 2 || sx + secretW >= MAP_W - 2 || sy + secretH >= MAP_H - 2) continue;
+        // 先校验密室与连廊当前必须是墙（未被其他房间/走廊占用），再统一开凿。
+        const roomTiles = [];
+        for (let y = sy; y < sy + secretH; y++) {
+            for (let x = sx; x < sx + secretW; x++) roomTiles.push([x, y]);
+        }
+        let free = roomTiles.every(([x, y]) => (
+            x >= 1 && y >= 1 && x < MAP_W - 1 && y < MAP_H - 1 && tiles[idx(x, y)] === 0
+        ));
+        if (!free) continue;
+        if (connector.x < 1 || connector.y < 1 || connector.x >= MAP_W - 1 || connector.y >= MAP_H - 1) continue;
+        if (tiles[idx(connector.x, connector.y)] !== 0) continue;
+
+        for (const [x, y] of roomTiles) tiles[idx(x, y)] = 1;
+        tiles[idx(connector.x, connector.y)] = 1;
+
+        const room = {
+            x: sx, y: sy, w: secretW, h: secretH,
+            cx: sx + Math.floor(secretW / 2),
+            cy: sy + Math.floor(secretH / 2),
+            secret: true,
+            host: { x: host.x, y: host.y },
+        };
+        rooms.push(room);
+        secretRooms.push(room);
+        return room;
+    }
+    return null;
+}
+
 export function generateDungeon(rng, depth) {
     const tiles = new Uint8Array(MAP_W * MAP_H);
     const rooms = [];
@@ -183,6 +251,11 @@ export function generateDungeon(rng, depth) {
         }
     }
 
+    // 可选密室：贴在某个普通房间外侧的小隔间，靠探索走近显露，无钥匙/符文。
+    // 与主房间之间留 1 格宽连廊；tiles 保持可行走，可见性沿用既有迷雾。
+    const secretRooms = [];
+    carveSecretRoom(rng, rooms, tiles, startRoom, bossRoom, secretRooms, depth);
+
     const start = tileCenter(startRoom.cx, startRoom.cy);
     const boss = tileCenter(bossRoom.cx, bossRoom.cy);
     let exitTile = { x: bossRoom.cx, y: bossRoom.cy + Math.min(3, Math.floor(bossRoom.h / 2) - 1) };
@@ -224,7 +297,7 @@ export function generateDungeon(rng, depth) {
     }
 
     const spawnRooms = rooms
-        .filter((r) => r !== startRoom && r !== bossRoom)
+        .filter((r) => r !== startRoom && r !== bossRoom && !r.secret)
         .map((r) => ({ room: r, x: tileCenter(r.cx, r.cy).x, y: tileCenter(r.cx, r.cy).y }));
 
     const theme = themeForDepth(depth);
@@ -238,6 +311,7 @@ export function generateDungeon(rng, depth) {
         boss,
         exit: tileCenter(exitTile.x, exitTile.y),
         spawnRooms,
+        secretRooms,
         torches,
         decor,
         theme,

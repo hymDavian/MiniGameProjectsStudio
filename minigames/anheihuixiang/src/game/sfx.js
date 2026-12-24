@@ -11,9 +11,10 @@ export class Sfx extends AudioMixer {
     playSkill(classId, skillId) {
         const entry = SKILL_AUDIO[skillId];
         if (!entry || entry.classId !== classId || !this.canPlayEffects()) return false;
+        if (this.effectSuppressed(`skill:${skillId}`)) return false;
         if (super.playSkill(classId, skillId)) return true;
         // 采样尚未就绪时只即时使用原提示音，不在下载后补放过期技能。
-        this.play(entry.fallback);
+        this._synth(entry.fallback);
         return false;
     }
 
@@ -21,8 +22,9 @@ export class Sfx extends AudioMixer {
     playFx(fxId) {
         const entry = FX_AUDIO[fxId];
         if (!entry || !this.canPlayEffects()) return false;
+        if (this.effectSuppressed(`fx:${fxId}`)) return false;
         if (super.playFx(fxId)) return true;
-        this.play(entry.fallback);
+        this._synth(entry.fallback);
         return false;
     }
 
@@ -73,6 +75,19 @@ export class Sfx extends AudioMixer {
     }
 
     play(name) {
+        if (!this.canPlayEffects()) return;
+        const entry = FX_AUDIO[name];
+        if (entry) {
+            if (this.effectSuppressed(`fx:${name}`)) return;
+            if (super.playFx(name)) return;
+            this._synth(entry.fallback);
+            return;
+        }
+        if (this.effectSuppressed(`fx:${name}`)) return;
+        this._synth(name);
+    }
+
+    _synth(name) {
         if (!this.canPlayEffects()) return;
         switch (name) {
             case 'swing':

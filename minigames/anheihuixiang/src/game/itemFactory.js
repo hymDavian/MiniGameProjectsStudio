@@ -599,17 +599,23 @@ export function findItemById(list, id) {
     return (list || []).find((it) => it.id === id) || null;
 }
 
+/** 仅判断职业是否无法使用（不含等级限制）；供一键出售的「职业不可用」筛选复用。 */
+export function isClassIncompatible(item, classId) {
+    if (!item || !classId) return false;
+    if (item.kind === 'rune' || item.kind === 'gem') return false;
+    if (item.kind === 'weapon') {
+        const base = BASE_BY_KEY[item.baseKey];
+        if (base?.classes && base.classes.indexOf(classId) < 0) return true;
+    }
+    if (item.kind === 'shield' && classId !== 'paladin') return true;
+    return false;
+}
+
 export function canEquip(item, classId, level) {
     if (!item || !item.slot) return { ok: false, reason: '不是可装备物品' };
     if (item.kind === 'rune' || item.kind === 'gem') return { ok: false, reason: '不能装备' };
-    if (item.kind === 'weapon') {
-        const base = BASE_BY_KEY[item.baseKey];
-        if (base?.classes && base.classes.indexOf(classId) < 0) {
-            return { ok: false, reason: '该职业无法使用这种武器' };
-        }
-    }
-    if (item.kind === 'shield' && classId !== 'paladin') {
-        return { ok: false, reason: '只有圣骑士可以装备盾牌' };
+    if (isClassIncompatible(item, classId)) {
+        return { ok: false, reason: item.kind === 'shield' ? '只有圣骑士可以装备盾牌' : '该职业无法使用这种武器' };
     }
     if (level < (item.req || 1)) {
         return { ok: false, reason: `需要等级 ${item.req}` };

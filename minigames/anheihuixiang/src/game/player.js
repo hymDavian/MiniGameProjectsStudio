@@ -21,6 +21,7 @@ import { addEmberXp, createEmberTrail, emberMods, legacyEmberXp, sanitizeEmberTr
 import { createWeeklyState, sanitizeWeeklyState, weeklyThemeMods } from './weeklyRift.js';
 import { sanitizeSkillBranches } from './skillBranches.js';
 import { defaultFloatingSettings, sanitizeFloatingSettings } from './floatingCategories.js';
+import { defaultSellSettings, sanitizeSellSettings } from './sellFilter.js';
 import { sanitizeSubAttributes, subAttrMods, subAttrStartLevel } from './subAttributes.js';
 import { emptyWorldstone, resolveWorldstoneProgress, worldstoneSkillBonus } from './worldstone.js';
 
@@ -306,6 +307,7 @@ export function createProfile(classId) {
         // 技能分支装配：skillId -> branchId；缺省 original，旧档读取时兜底。
         skillBranches: {},
         gold: TUNING.progression.startingGold,
+        remains: 0,
         potions: {
             hp: TUNING.progression.startingHpPotions,
             mp: TUNING.progression.startingMpPotions,
@@ -324,7 +326,7 @@ export function createProfile(classId) {
         itemsFound: 0,
         bestItem: null,
         benefits: { emberBlessingUntil: 0, stashExpanded: false },
-        settings: { sound: true, floating: defaultFloatingSettings(), autoCloudUpload: true },
+        settings: { sound: true, floating: defaultFloatingSettings(), sell: defaultSellSettings(), autoCloudUpload: true },
         tutorial: newTutorial(),
         quest: createQuestProfile(),
         blessingCodex: createBlessingCodex(),
@@ -377,6 +379,7 @@ export function sanitizeProfile(raw) {
         skills: {},
         skillBranches: sanitizeSkillBranches(raw.skillBranches, classId),
         gold: Math.max(0, Math.round(Number(raw.gold) || 0)),
+        remains: Math.max(0, Math.round(Number(raw.remains) || 0)),
         potions: {
             hp: clamp(Math.round(Number(raw.potions?.hp) || 0), 0, 99),
             mp: clamp(Math.round(Number(raw.potions?.mp) || 0), 0, 99),
@@ -401,6 +404,7 @@ export function sanitizeProfile(raw) {
         settings: {
             sound: raw.settings?.sound !== false,
             floating: sanitizeFloatingSettings(raw.settings?.floating),
+            sell: sanitizeSellSettings(raw.settings?.sell),
             // 自动上传默认开启（老存档无字段时保持原有保护力度）；关闭后仍可手动上传。
             autoCloudUpload: raw.settings?.autoCloudUpload !== false,
         },

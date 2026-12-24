@@ -7,8 +7,8 @@ export function createAudioTestContract(getGame) {
     const audio = () => getGame().sfx || getGame().world.sfx;
     const state = () => audio().snapshot();
     const yes = value => value ? 'yes' : 'no';
-    const assetsValid = () => assetReport?.expected === 19 && assetReport.decoded === 19
-        && assetReport.nonSilent === 19 && assetReport.skillDecoded === 16
+    const assetsValid = () => assetReport?.expected === 25 && assetReport.decoded === 25
+        && assetReport.nonSilent === 25 && assetReport.skillDecoded === 16
         && assetReport.failed === 0 && !assetReport.failedKeys;
     return {
         observations: {
@@ -28,7 +28,7 @@ export function createAudioTestContract(getGame) {
             'audio.skill.requests': () => String(state().skillRequests),
             'audio.skill.last': () => state().lastSkill,
             'audio.skill.class': () => state().lastSkillClass,
-            'audio.assets': () => assetReport || { expected: 19, decoded: 0, nonSilent: 0, skillDecoded: 0, failed: 0, failedKeys: 'not_run' },
+            'audio.assets': () => assetReport || { expected: 25, decoded: 0, nonSilent: 0, skillDecoded: 0, failed: 0, failedKeys: 'not_run' },
             'audio.assets.valid': () => yes(assetsValid()),
             'audio.catalog.complete': () => {
                 const keys = Object.keys(SKILL_AUDIO);

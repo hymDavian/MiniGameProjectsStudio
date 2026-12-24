@@ -1,11 +1,21 @@
 import { publicAsset } from '../ui/publicAsset.js';
 import { MUSIC, SKILL_AUDIO, SHOP_VOICE, FX_AUDIO } from './audioCatalog.js';
 
-const MUSIC_KEYS = ['menu', 'dungeon'];
+const MUSIC_KEYS = Object.freeze(Object.keys(MUSIC));
 const FADE_SECONDS = 0.4;
 const MAX_EFFECTS = 24;
 const FETCH_TIMEOUT = 12000;
 const DECODE_TIMEOUT = 10000;
+// 一次性音效节流：同一 key 的最短间隔，以及滚动窗口内的起播上限。
+const DEFAULT_COOLDOWN_MS = 70;
+const IMPACT_COOLDOWN_MS = 50;
+const UI_COOLDOWN_MS = 90;
+const EFFECT_RATE_WINDOW_MS = 120;
+const EFFECT_RATE_MAX = 8;
+// 高频打击/受伤类音名前缀，命中即走更短冷却。
+const IMPACT_KEY_RE = /^(hit|crit|heavy|slam|swingHit|fire|cold|lightning|poison|hurt|hurt_heavy|block|dodge|kill|enemyCast|charge|whirl|shout|nature|heal|grayblood)/;
+// 拾取/金币/装备/UI 类反馈音，冷却稍长避免连点堆叠。
+const UI_KEY_RE = /^(pickup|rare|legend|coin|equip|potion|craft|door_chest|ui_click|ui_tab|rune|error)/;
 
 // Chrome 60 没有 AbortController：只在可用时把原生 signal 交给 fetch。
 // 旧内核仍由同一个有界 deadline 取消消费，不影响游戏启动。
@@ -138,6 +148,7 @@ export class AudioMixer {
         this._unlocked = false;
         this._hidden = typeof document !== 'undefined' && !!document.hidden;
         this._requestedMusic = '';
+        this._requestedAmbient = '';
         this._classId = '';
         this._preloadClassId = '';
         this._paused = false;
@@ -157,6 +168,8 @@ export class AudioMixer {
         this._ensurePromise = null;
         this._fadeTimer = null;
         this._listeners = [];
+        this._lastPlayAt = new Map();
+        this._recentPlayAt = [];
 
         this._gesture = event => {
             if (!event.isTrusted || this.muted || this._disposed) return;
@@ -363,15 +376,19 @@ export class AudioMixer {
     }
 
     /** Idempotent render-state synchronization; it never calls playSkill/setShop. */
-    sync({ music, classId, paused = false, blocked = false } = {}) {
+    sync({ music, ambient = '', classId, paused = false, blocked = false } = {}) {
         if (this._disposed) return;
-        const nextMusic = MUSIC_KEYS.includes(music) && MUSIC[music]?.enabled !== false ? music : '';
+        const isValidMusic = key => MUSIC_KEYS.includes(key) && MUSIC[key]?.enabled !== false;
+        const nextMusic = isValidMusic(music) && !MUSIC[music]?.ambient ? music : '';
+        const nextAmbient = isValidMusic(ambient) && MUSIC[ambient]?.ambient ? ambient : '';
         const nextClass = typeof classId === 'string' ? classId : '';
-        const changed = nextMusic !== this._requestedMusic || !!paused !== this._paused || !!blocked !== this._blocked;
+        const changed = nextMusic !== this._requestedMusic || nextAmbient !== this._requestedAmbient
+            || !!paused !== this._paused || !!blocked !== this._blocked;
         const classChanged = nextClass !== this._classId;
         const enteringBlocked = !!blocked && !this._blocked;
         const enteringPaused = !!paused && !this._paused;
         this._requestedMusic = nextMusic;
+        this._requestedAmbient = nextAmbient;
         this._classId = nextClass;
         this._paused = !!paused;
         this._blocked = !!blocked;
@@ -398,6 +415,29 @@ export class AudioMixer {
     /** Shared gate for the subclass's legacy tone/noise/play methods. */
     canPlayEffects() {
         return this._canPlay();
+    }
+
+    _cooldownFor(key) {
+        if (IMPACT_KEY_RE.test(key)) return IMPACT_COOLDOWN_MS;
+        if (UI_KEY_RE.test(key)) return UI_COOLDOWN_MS;
+        return DEFAULT_COOLDOWN_MS;
+    }
+
+    /**
+     * 一次性音效节流：同 key 冷却 + 滚动窗口起播上限。
+     * 返回 true 表示本次应被抑制，调用方直接跳过（不要再补合成 fallback）。
+     */
+    effectSuppressed(key) {
+        if (this._disposed) return true;
+        const now = Date.now();
+        const last = this._lastPlayAt.get(key) ?? -Infinity;
+        if (now - last < this._cooldownFor(key)) return true;
+        const recent = this._recentPlayAt;
+        while (recent.length && now - recent[0] > EFFECT_RATE_WINDOW_MS) recent.shift();
+        if (recent.length >= EFFECT_RATE_MAX) return true;
+        this._lastPlayAt.set(key, now);
+        recent.push(now);
+        return false;
     }
 
     /** Cut combat tails without interrupting a shop voice or its pending load. */
@@ -481,14 +521,14 @@ export class AudioMixer {
     }
 
     _reconcileMusic(activation = false) {
-        if (!this._musicAllowed(activation) || !this._requestedMusic) {
+        if (!this._musicAllowed(activation) || (!this._requestedMusic && !this._requestedAmbient)) {
             this._pauseMusic();
             return;
         }
         this._clearFade();
         let outgoing = false;
         for (const track of this._tracks.values()) {
-            const wanted = track.key === this._requestedMusic;
+            const wanted = track.key === this._requestedMusic || track.key === this._requestedAmbient;
             track.wanted = wanted;
             if (wanted) this._startMusic(track);
             else if (!track.audio.paused || track.pending) outgoing = true;
@@ -719,7 +759,8 @@ export class AudioMixer {
 
     snapshot() {
         const live = [...this._tracks.values()].filter(track => track.started && !track.audio.paused);
-        const current = live.find(track => track.key === this._requestedMusic) || live[0];
+        const current = live.find(track => track.key === this._requestedMusic)
+            || live.find(track => track.key === this._requestedAmbient) || live[0];
         const musicRunning = this._musicAllowed() && !!current;
         const time = key => {
             const value = this._tracks.get(key)?.audio.currentTime;
@@ -766,13 +807,13 @@ export class AudioMixer {
      * Music is decoded only in these short-lived worker scopes, never cached.
      */
     async preflightAssets() {
-        const result = { expected: 19, decoded: 0, nonSilent: 0, failed: 0,
-            menuDuration: 0, dungeonDuration: 0, voiceDuration: 0, skillDecoded: 0, failedKeys: '' };
         const assets = [
             ...MUSIC_KEYS.map(key => ({ key, entry: MUSIC[key], kind: 'music' })),
             ...Object.entries(SKILL_AUDIO).map(([key, entry]) => ({ key, entry, kind: 'skill' })),
             { key: 'shop_voice', entry: SHOP_VOICE, kind: 'voice' },
         ];
+        const result = { expected: assets.length, decoded: 0, nonSilent: 0, failed: 0,
+            menuDuration: 0, dungeonDuration: 0, voiceDuration: 0, skillDecoded: 0, failedKeys: '' };
         const failedKeys = [];
         let context;
         try {
@@ -811,9 +852,8 @@ export class AudioMixer {
                 }
             };
             await Promise.all([worker(), worker()]);
-            if (assets.length !== 19) failedKeys.push(`catalog_count:${assets.length}`);
         } catch (error) {
-            result.failed = 19;
+            result.failed = assets.length;
             failedKeys.push(`preflight:${reason(error)}`);
         } finally {
             if (typeof context?.close === 'function') {

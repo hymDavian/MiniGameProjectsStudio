@@ -78,6 +78,10 @@ export function occlusionTargetOpacity(occluding) {
  * 程序参数：不透明程序会带 `#define OPAQUE`，片元里强制 `diffuseColor.a = 1.0`。
  * 所以运行时切换 transparent 必须同时置 needsUpdate，否则仍是旧的不透明程序，
  * 即使 opacity 设成 0.28、混合也打开了，画面上树冠依旧全实心。
+ *
+ * 贴图 billboard 精灵（Sprite）例外：它必须始终保持透明混合。若淡出结束后把
+ * transparent 关掉，精灵会切回不透明程序，贴图 alpha 被强制为 1，透明区黑底就会
+ * 显成黑块。因此 Sprite 材质恒 transparent=true、depthWrite=false，只随淡出调 opacity。
  */
 export function applyCrownOpacity(crownMeshes, opacity) {
     const blended = opacity < 0.999;
@@ -85,9 +89,11 @@ export function applyCrownOpacity(crownMeshes, opacity) {
         const mat = mesh.material;
         if (!mat) continue;
         mat.opacity = opacity;
-        if (mat.transparent !== blended) {
-            mat.transparent = blended;
-            mat.depthWrite = !blended;
+        const keepTransparent = !!mesh.isSprite;
+        const wantTransparent = keepTransparent ? true : blended;
+        if (mat.transparent !== wantTransparent) {
+            mat.transparent = wantTransparent;
+            mat.depthWrite = keepTransparent ? false : !blended;
             mat.needsUpdate = true;
         }
     }

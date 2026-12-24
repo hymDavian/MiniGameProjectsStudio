@@ -15,6 +15,13 @@ import { clamp } from './data/core.js';
 let renderTime = 0;
 let lastWorldTime = 0;
 const spriteCache = new Map();
+// 灰白底 fx 贴图按元素色预染的离屏 canvas 缓存（key: fxKey:frame:color）
+const fxTintCache = new Map();
+// 需按特效色乘色的贴图类型（与 3D renderer3d.js 的 tintTypes 对齐）
+const TINT_FX_TYPES = new Set([
+    'holy_fire', 'blizzard_ground', 'aura_cold', 'aura', 'inferno_cone',
+    'aura_light', 'bloodlust', 'blink', 'levelup', 'pillar', 'blade_strike', 'thorns',
+]);
 
 function spriteAnimation(classId) {
     if (spriteCache.has(classId)) return spriteCache.get(classId);
@@ -47,6 +54,26 @@ function rgba(hex, alpha) {
     const h = hex.replace('#', '');
     const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
     return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
+}
+
+/** 取按元素色预染的 fx 贴图离屏 canvas；原图未就绪返回 null。multiply 相乘保留 alpha。 */
+function getTintedFxCanvas(fxKey, frameIdx, color) {
+    const img = fxImage(fxKey, frameIdx);
+    if (!img) return null;
+    const ck = `${fxKey}:${frameIdx}:${color || '#ffffff'}`;
+    const hit = fxTintCache.get(ck);
+    if (hit) return hit;
+    const cv = document.createElement('canvas');
+    cv.width = img.naturalWidth;
+    cv.height = img.naturalHeight;
+    const c2 = cv.getContext('2d');
+    c2.drawImage(img, 0, 0);
+    c2.globalCompositeOperation = 'multiply';
+    c2.fillStyle = color || '#ffffff';
+    c2.fillRect(0, 0, cv.width, cv.height);
+    c2.globalCompositeOperation = 'source-over';
+    fxTintCache.set(ck, cv);
+    return cv;
 }
 
 function lerp(a, b, t) {
@@ -1084,9 +1111,10 @@ function drawMonsters(ctx, run, player) {
         ctx.beginPath();
         ctx.ellipse(0, 7, m.radius * 0.95, m.radius * 0.38, 0, 0, Math.PI * 2);
         ctx.fill();
-        if (m.isElite || m.isBoss) {
+        if (m.isElite || m.isChampion || m.isBoss) {
             ctx.globalCompositeOperation = 'lighter';
-            ctx.strokeStyle = rgba(m.isBoss ? '#f2d45c' : (m.eliteAura || '#e0a83f'), 0.4);
+            const strokeColor = m.isBoss ? '#f2d45c' : m.isChampion ? '#6f8cff' : (m.eliteAura || '#e0a83f');
+            ctx.strokeStyle = rgba(strokeColor, 0.4);
             ctx.lineWidth = m.isBoss ? 3 : 2;
             ctx.beginPath();
             ctx.ellipse(0, 7, m.radius + 8, (m.radius + 8) * 0.38, 0, 0, Math.PI * 2);
@@ -1537,6 +1565,11 @@ function fxKeyForEffect(e) {
     switch (e.type) {
         case 'slash': return 'slash';
         case 'claw': return 'claw';
+        case 'crit': return 'crit_burst';
+        case 'slam': return 'slam_shock';
+        case 'death': case 'bossDeath': return 'kill_dissolve';
+        case 'hurt_flash': return 'hurt_flash';
+        case 'hit_shadow': return 'hit_shadow';
         case 'hit':
             if (c.includes('ff7a') || c.includes('ffb0') || c.includes('ff6b') || c.includes('ff4b')) return 'hit_fire';
             if (c.includes('7cc8') || c.includes('bfe') || c.includes('5b9b')) return 'hit_cold';
@@ -1561,6 +1594,20 @@ function fxKeyForEffect(e) {
         case 'lightning': return 'lightning_beam';
         case 'portal': return 'portal_beam';
         case 'grayblood': return 'grayblood';
+        /* E 类 · particle 素材空白位叠加（未就绪回退程序绘制） */
+        case 'holy_fire': return 'fx_floor_disc';
+        case 'blizzard_ground': return 'fx_smoke_puff';
+        case 'aura_cold': return 'fx_floor_disc';
+        case 'aura': return 'fx_magic_circle';
+        case 'inferno_cone': return 'fx_fire_burst';
+        case 'aura_light': return 'fx_arc_burst';
+        case 'bloodlust': return 'fx_smoke_puff';
+        case 'blink': return 'fx_floor_ring';
+        case 'levelup': return 'fx_trail_streak';
+        case 'pillar': return 'fx_trail_streak';
+        case 'blade_strike': return 'fx_slash_wide';
+        case 'ice_shard': return 'fx_star_spark';
+        case 'thorns': return 'fx_ring_thin';
         default: return '';
     }
 }
@@ -1569,18 +1616,36 @@ function drawFxTexture(ctx, e, t, fxKey) {
     const frames = fxFrames(fxKey);
     if (!frames.length) return false;
     const frameIdx = Math.floor((1 - t) * frames.length) % frames.length;
-    const img = fxImage(fxKey, frameIdx);
-    if (!img) return false;
+    const tinted = TINT_FX_TYPES.has(e.type);
+    const source = tinted ? getTintedFxCanvas(fxKey, frameIdx, e.color) : fxImage(fxKey, frameIdx);
+    if (!source) return false;
     const size = (e.radius || 20) * 2;
     ctx.save();
     ctx.translate(e.x, e.y);
     if (e.angle) ctx.rotate(e.angle);
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha = clamp(t, 0, 1);
-    ctx.drawImage(img, -size / 2, -size / 2, size, size);
+    ctx.drawImage(source, -size / 2, -size / 2, size, size);
     ctx.restore();
     ctx.globalCompositeOperation = 'source-over';
     return true;
+}
+
+/** pillar / levelup 起手阶段叠加 fx_muzzle_jet 喷发柱；非目标类型或未就绪直接返回。 */
+function drawMuzzleJet(ctx, e, t) {
+    if (e.type !== 'pillar' && e.type !== 'levelup') return;
+    const p = 1 - t;
+    if (p >= 0.45) return;
+    const img = fxImage('fx_muzzle_jet', 0);
+    if (!img) return;
+    const k = p / 0.45;
+    const size = (e.radius || 20) * (0.8 + k * 0.5) * 2;
+    ctx.save();
+    ctx.translate(e.x, e.y);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = clamp(t * (1 - k), 0, 1);
+    ctx.drawImage(img, -size / 2, -size * 0.67, size, size * 1.35);
+    ctx.restore();
 }
 
 function drawEffects(ctx, run) {
@@ -1589,6 +1654,7 @@ function drawEffects(ctx, run) {
         ctx.save();
         const fxKey = fxKeyForEffect(e);
         if (fxKey && drawFxTexture(ctx, e, t, fxKey)) {
+            drawMuzzleJet(ctx, e, t);
             ctx.restore();
             continue;
         }
@@ -2044,6 +2110,7 @@ function drawEffects(ctx, run) {
                 ctx.ellipse(e.x, e.y, r, r * 0.35, 0, 0, Math.PI * 2);
                 ctx.stroke();
             }
+            drawMuzzleJet(ctx, e, t);
         } else if (e.type === 'aura') {
             ctx.globalCompositeOperation = 'lighter';
             const r = e.radius * (1.4 - t * 0.4);
@@ -2103,6 +2170,7 @@ function drawEffects(ctx, run) {
             g.addColorStop(1, rgba(e.color, 0));
             ctx.fillStyle = g;
             ctx.fillRect(e.x - e.radius, e.y - 200, e.radius * 2, 200);
+            drawMuzzleJet(ctx, e, t);
         } else if (e.type === 'blood') {
             ctx.fillStyle = rgba('#8a1a1a', t * 0.45);
             for (let i = 0; i < 5; i++) {

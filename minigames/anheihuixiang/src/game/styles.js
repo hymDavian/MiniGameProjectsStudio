@@ -11,6 +11,8 @@ export const GAME_CSS = `
   font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
   pointer-events: none;
   --gold: #c9a227;
   --gold-bright: #f2d45c;
@@ -22,7 +24,22 @@ export const GAME_CSS = `
   --life: #c73a3a;
   --mana: #3f6fd6;
 }
-#de-root * { box-sizing: border-box; }
+#de-root * {
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#de-root input,
+#de-root textarea,
+#de-root [contenteditable]:not([contenteditable="false"]) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+#de-root img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
 #de-root button {
   font-family: inherit;
   color: inherit;
@@ -2938,8 +2955,47 @@ const SUBATTR_CSS = `
 .de-attr-summary { margin: 0 0 8px; color: #c9b98c; }
 .de-inv-cell.is-restricted .de-item-art { filter: grayscale(0.55) brightness(0.78); }
 .de-inv-cell.is-restricted { border-color: rgba(224, 168, 92, 0.35); }
+
+/* 出售设定悬浮窗 */
+.de-sell-pop {
+  position: absolute; inset: 0; z-index: 45;
+  display: flex; align-items: center; justify-content: center;
+  padding: 14px;
+  pointer-events: auto;
+}
+.de-sell-pop__scrim {
+  position: absolute; inset: 0;
+  background: rgba(3, 4, 7, 0.72);
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+}
+.de-sell-pop__card {
+  position: relative; z-index: 1;
+  width: min(360px, 100%);
+  max-height: min(84vh, 640px); overflow: auto;
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  background:
+    linear-gradient(180deg, rgba(24, 22, 29, 0.99), rgba(9, 10, 14, 0.99)),
+    radial-gradient(circle at 50% 0%, rgba(201, 162, 39, 0.1), transparent 50%);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+  padding: 16px 18px 16px;
+  animation: de-skill-pop-in 0.14s ease-out;
+}
+.de-sell-pop__close {
+  position: absolute; top: 8px; right: 10px; z-index: 2;
+  width: 28px; height: 28px; line-height: 1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.3); color: #b9b2a2;
+  font-size: 18px; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.de-sell-pop__close:hover { color: #f4ead1; border-color: rgba(201, 162, 39, 0.5); }
+.de-sell-pop__head { border-bottom: 1px solid rgba(201, 162, 39, 0.22); padding: 0 30px 9px 0; margin-bottom: 12px; }
+.de-sell-pop__title { font-family: "Noto Serif SC", Georgia, serif; font-size: 17px; color: #f4ead1; letter-spacing: 0.05em; }
+.de-sell-pop__sub { font-size: 9px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
 @media (max-width: 720px) {
   .de-attr-pop__card { padding: 13px 13px 14px; }
+  .de-sell-pop__card { padding: 13px 13px 14px; }
   .de-attr-respec { flex-direction: column; align-items: stretch; }
   .de-attr-respec__btn { width: 100%; }
 }

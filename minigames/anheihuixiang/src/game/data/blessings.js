@@ -74,6 +74,7 @@ export const BLESSING_ATOMS = Object.freeze({
     'summon.bearDamage': { key: 'summon.bearDamage', name: '熊爪', unit: '%', mode: 'add', cap: 200, text: '巨熊伤害' },
     'summon.bearRecall': { key: 'summon.bearRecall', name: '召回', unit: '%', mode: 'add', cap: 100, text: '巨熊召回治疗' },
     'defense.finalDamageReduction': { key: 'defense.finalDamageReduction', name: '终减', unit: '%', mode: 'add', cap: 60, stat: 'reduceDamage', text: '最终减伤追加' },
+    'defense.trapDamage': { key: 'defense.trapDamage', name: '机关防护', unit: '%', mode: 'add', cap: 40, text: '受到的机关伤害降低' },
     'offense.maxLifePhysical': { key: 'offense.maxLifePhysical', name: '血刃', unit: '%', mode: 'add', cap: 150, text: '按最大生命附加物理伤害' },
     'vital.percentLifeRemoval': { key: 'vital.percentLifeRemoval', name: '裁决', unit: '%', mode: 'add', cap: 5, text: '生命移除增益（仅祝福之剑）' },
     'mobility.summonMoveSpeed': { key: 'mobility.summonMoveSpeed', name: '奔袭', unit: '%', mode: 'add', cap: 80, text: '召唤物移速' },
@@ -219,6 +220,7 @@ export const BLESSINGS = Object.freeze([
     { id: 'greedy_fire', name: '贪火', rarity: 'rare', tags: ['greed'], flavor: '火光照见更多值钱的东西。', atoms: [atom('loot.gold', 25, 10), atom('loot.magicFind', 8, 5)] },
     { id: 'hunt', name: '猎杀', rarity: 'rare', tags: ['sharp'], flavor: '瞄准的不是身体，是破绽。', atoms: [atom('offense.critDamage', 25, 15)] },
     { id: 'bulwark', name: '坚壁', rarity: 'rare', tags: ['guard'], flavor: '守住一次，就能多走一层。', atoms: [atom('defense.blockChance', 6, 3), atom('defense.damageTaken', 3, 2)] },
+    { id: 'trapward', name: '机关护符', rarity: 'rare', tags: ['guard'], flavor: '石板记得每一次踩下的声音。', atoms: [atom('defense.trapDamage', 12, 5)] },
     { id: 'wind_trace', name: '风痕', rarity: 'rare', tags: ['swift'], flavor: '刀比风更早抵达。', atoms: [atom('offense.attackSpeed', 8, 5)] },
     { id: 'relic', name: '拾遗', rarity: 'rare', tags: ['greed'], flavor: '废墟记得每一个主人。', atoms: [atom('loot.quantity', 8, 5)] },
     { id: 'breaker', name: '破军', rarity: 'rare', tags: ['sharp'], flavor: '巨物也有缝隙。', atoms: [atom('offense.bossDamage', 15, 8)] },
@@ -377,6 +379,7 @@ export function atomText(atomDef, rank) {
         case 'summon.bearDamage': return `巨熊伤害 +${fmt(v)}%`;
         case 'summon.bearRecall': return `巨熊召回治疗 +${fmt(v)}%`;
         case 'defense.finalDamageReduction': return `最终减伤追加 +${fmt(v)}%`;
+        case 'defense.trapDamage': return `机关伤害 -${fmt(v)}%`;
         case 'offense.maxLifePhysical': return `按最大生命附加物理伤害 +${fmt(v)}%`;
         case 'vital.percentLifeRemoval': return `生命移除比例 +${fmt(v)}%`;
         case 'mobility.summonMoveSpeed': return `召唤物移速 +${fmt(v)}%`;

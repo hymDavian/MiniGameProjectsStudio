@@ -92,7 +92,7 @@ export function spawnFloorEvent(world, run) {
     const map = run.map;
     const player = run.player;
     const rooms = reachableRooms(map, player.x, player.y)
-        .filter((room) => room !== map.startRoom && room !== map.bossRoom);
+        .filter((room) => room !== map.startRoom && room !== map.bossRoom && !room.secret);
     const pool = rooms.length ? rooms : reachableRooms(map, player.x, player.y);
     const room = pool.length ? pool[rng.int(0, pool.length - 1)] : map.startRoom;
     const base = openPointInRoom(map, room, 22) || { x: player.x, y: player.y };

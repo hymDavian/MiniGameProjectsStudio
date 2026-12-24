@@ -382,6 +382,14 @@ export const TUNING = Object.freeze({
         shopIlvlOffset: integer('economy', 'shopIlvlOffset', 2, 0, 50),
         shopIlvlStep: integer('economy', 'shopIlvlStep', 1, 0, 20),
         shopIlvlMax: integer('economy', 'shopIlvlMax', 90, 1, 200),
+        // 一键熔炼：按装备品级产出「塑造残骸」（普通白板含优良 / 魔法 / 稀有 / 套装 / 暗金）。
+        smeltRemainsNormal: integer('economy', 'smeltRemainsNormal', 1, 0, 100000),
+        smeltRemainsMagic: integer('economy', 'smeltRemainsMagic', 3, 0, 100000),
+        smeltRemainsRare: integer('economy', 'smeltRemainsRare', 10, 0, 100000),
+        smeltRemainsSet: integer('economy', 'smeltRemainsSet', 25, 0, 100000),
+        smeltRemainsUnique: integer('economy', 'smeltRemainsUnique', 25, 0, 100000),
+        // 残骸兑换世界之石碎片的比例：多少残骸换 1 枚碎片。
+        remainsPerShard: integer('economy', 'remainsPerShard', 500, 1, 1000000),
         gambleBaseCost: num('economy', 'gambleBaseCost', 260, 0, 100000),
         gambleLevelCost: num('economy', 'gambleLevelCost', 90, 0, 100000),
         gambleUniqueChance: num('economy', 'gambleUniqueChance', 0.02, 0, 1),

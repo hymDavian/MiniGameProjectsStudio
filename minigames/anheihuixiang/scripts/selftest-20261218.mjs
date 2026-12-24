@@ -12,7 +12,9 @@ const { sanitizeSharedStash, sharedStashCapacity, moveToSharedStash, takeFromSha
 const { LANDSCAPE_PACKS, landscapePackForDepth, decorKindForTile } = await import('../src/game/dungeonLandscape.js');
 const { themeForDepth, createDungeonMap } = await import('../src/game/dungeon.js');
 const { sanitizeItem } = await import('../src/game/itemFactory.js');
+const { SELL_RARITY_GROUPS, sanitizeSellSettings, matchesSellFilter, rarityToGroup } = await import('../src/game/sellFilter.js');
 const { resolveBranch, skillAimable } = await import('../src/game/skillBranches.js');
+const { ELITE_MODS } = await import('../src/game/data/monsters.js');
 const {
     OCCLUSION_FADE_OPACITY, applyCrownOpacity, crownsOccludePlayer, hasTallDecorNear, isTallDecorKind,
     occlusionTargetOpacity, stepOcclusionOpacity,
@@ -415,6 +417,70 @@ check('lightning disarm has 1.5s reapply lock', () => {
     }
 });
 
+check('hitStop tiers and knockback: normal/crit/heavy/quiet', () => {
+    const makeWorld = () => ({
+        time: 1000,
+        hitStopUntil: 0,
+        world: { profile: { skills: {} }, view: { shake: 0 } },
+        tutorial: { active: false },
+        sfx: null,
+        addFloating() {},
+        effect() {},
+        activeBranchForSkill: () => ({ id: 'original' }),
+        vulnResist: () => 0,
+        berserkerLowHp: WorldSystem.prototype.berserkerLowHp,
+        controlFactor: WorldSystem.prototype.controlFactor,
+    });
+    const makeRun = (critChance) => ({
+        depth: 0,
+        player: { hp: 100, buffs: [], x: 0, y: 0 },
+        stats: { maxLife: 100, maxMana: 30, critChance, critDamage: 0, bossDamage: 0, elemPen: 0, lifesteal: 0 },
+        blessings: null,
+        damageDealt: 0,
+        effects: [],
+    });
+    const makeMonster = () => ({
+        id: 'm1', x: 10, y: 0, radius: 10, level: 1, hp: 1000, maxHp: 1000,
+        defense: 0, resist: { light: 0 }, tags: [], damage: 1, dead: false,
+        disableUntil: 0, disableLockUntil: 0, kbX: 0, kbY: 0, kbUntil: 0,
+    });
+    const origLog = console.log;
+    console.log = () => {};
+    try {
+        // 普通命中：停顿 30ms，击退沿 +x 方向施加。
+        let w = makeWorld(); let r = makeRun(0); let m = makeMonster();
+        WorldSystem.prototype.damageMonster.call(w, r, m, [{ amount: 10, element: 'light' }], { source: 'basic' });
+        assert.equal(w.hitStopUntil, 1030);
+        assert.ok(m.kbX > 2, 'normal knockback applied');
+        // 暴击：停顿 70ms。
+        w = makeWorld(); r = makeRun(100); m = makeMonster();
+        WorldSystem.prototype.damageMonster.call(w, r, m, [{ amount: 10, element: 'light' }], { source: 'basic' });
+        assert.equal(w.hitStopUntil, 1070);
+        // 重击 source：停顿 100ms。
+        w = makeWorld(); r = makeRun(0); m = makeMonster();
+        WorldSystem.prototype.damageMonster.call(w, r, m, [{ amount: 10, element: 'light' }], { source: 'slam' });
+        assert.equal(w.hitStopUntil, 1100);
+        // DoT(quiet)：不停顿、不击退。
+        w = makeWorld(); r = makeRun(0); m = makeMonster();
+        WorldSystem.prototype.damageMonster.call(w, r, m, [{ amount: 10, element: 'light' }], { quiet: true, source: 'dot' });
+        assert.equal(w.hitStopUntil, 0);
+        assert.equal(m.kbX, 0);
+    } finally {
+        console.log = origLog;
+    }
+});
+
+check('elite affix palette: eight mods each with name and hex color', () => {
+    const expected = ['berserk', 'sturdy', 'cold_enchanted', 'fire_enchanted', 'light_enchanted', 'vampiric', 'spectral', 'summoner'];
+    const keys = ELITE_MODS.map((m) => m.key);
+    assert.deepEqual(keys, expected);
+    for (const mod of ELITE_MODS) {
+        assert.ok(typeof mod.name === 'string' && mod.name.length > 0, `${mod.key} has name`);
+        assert.match(mod.color, /^#[0-9a-fA-F]{6}$/, `${mod.key} color is hex`);
+        assert.ok(mod.mods && typeof mod.mods === 'object', `${mod.key} has mods`);
+    }
+});
+
 check('tree occlusion fade: corridor, 28% and tall spacing', () => {
     // 固定相机：玩家胸口 (0, 1, 0)，相机 (0, 15.2, 10.8)。
     const player = { x: 0, y: 1.0, z: 0 };
@@ -714,6 +780,472 @@ check('blizzard single tap locks nearest enemy within range', () => {
         assert.deepEqual(TUNING.rarity.champion, { normal: 350, superior: 90, magic: 25, rare: 4, set: 1, unique: 1 });
         assert.deepEqual(TUNING.rarity.elite, { normal: 100, superior: 100, magic: 42, rare: 32, set: 11, unique: 4 });
         assert.deepEqual(TUNING.rarity.boss, { normal: 0, superior: 20, magic: 112, rare: 210, set: 63, unique: 56 });
+    });
+}
+
+// --- 一键出售筛选：品级多选 + 职业不可用 ---
+check('sell filter: rarity groups and class-only', () => {
+    assert.deepEqual(SELL_RARITY_GROUPS.map((g) => g.id), ['normal', 'magic', 'rare', 'set', 'unique']);
+    const def = sanitizeSellSettings(null);
+    assert.equal(def.rarities.normal, true);
+    assert.equal(def.rarities.magic, true);
+    assert.equal(def.rarities.rare, false);
+    assert.equal(def.rarities.set, false);
+    assert.equal(def.rarities.unique, false);
+    assert.equal(def.classOnly, false);
+    assert.equal(rarityToGroup('superior'), 'normal');
+    assert.equal(rarityToGroup('rune'), null);
+    assert.equal(rarityToGroup('gem'), null);
+
+    const mk = (rarity, baseKey, kind) => sanitizeItem({
+        id: `t_${rarity}_${baseKey}`, kind: kind || 'weapon', baseKey, rarity, ilvl: 10, req: 1,
+        name: 't', affixes: [], mods: [], sockets: [], durability: 40,
+    });
+    const axe = mk('normal', 'axe0');            // 限 berserker
+    const staff = mk('normal', 'staff0');       // 限 sorceress/druid
+    const shield = mk('normal', 'shield0', 'shield'); // 限 paladin
+    // 默认配置（不看职业）：三件普通都命中。
+    assert.equal(matchesSellFilter(axe, def, 'berserker'), true);
+    assert.equal(matchesSellFilter(staff, def, 'berserker'), true);
+    assert.equal(matchesSellFilter(shield, def, 'berserker'), true);
+    // 开启职业限制：berserker 留可用战斧，卖法杖与盾牌。
+    const co = { ...def, classOnly: true };
+    assert.equal(matchesSellFilter(axe, co, 'berserker'), false);
+    assert.equal(matchesSellFilter(staff, co, 'berserker'), true);
+    assert.equal(matchesSellFilter(shield, co, 'berserker'), true);
+    // 未勾选品级不卖；材料永不批量出售。
+    assert.equal(matchesSellFilter(mk('rare', 'axe0'), def, 'berserker'), false);
+    assert.equal(matchesSellFilter({ id: 'r', kind: 'rune', rarity: 'normal' }, def, 'berserker'), false);
+    // 清洗：未知品级剔除，非布尔 classOnly 归 false。
+    const dirty = sanitizeSellSettings({ rarities: { normal: false, hack: true, unique: true }, classOnly: 'yes' });
+    assert.equal(dirty.rarities.normal, false);
+    assert.equal(dirty.rarities.unique, true);
+    assert.equal(dirty.classOnly, false);
+});
+
+// --- 地牢机关系统（2026-12-23） ---
+{
+    const traps = await import('../src/game/traps.js');
+    const { generateDungeon, TILE, reachableRooms, isWalkable } = await import('../src/game/dungeon.js');
+    const { createRng } = await import('../src/game/rng.js');
+    const { BLESSING_ATOMS, BLESSING_BY_ID, BLESSINGS, atomText } = await import('../src/game/data/blessings.js');
+    const { TRAP_TEMPLATES } = await import('../src/game/traps.js');
+
+    check('trap blessing atom exists and text renders', () => {
+        const atom = BLESSING_ATOMS['defense.trapDamage'];
+        assert.ok(atom, 'defense.trapDamage atom registered');
+        assert.equal(atom.unit, '%');
+        assert.equal(atom.mode, 'add');
+        assert.ok(atom.cap <= 40);
+        const recipe = BLESSING_BY_ID['trapward'];
+        assert.ok(recipe, 'trapward blessing recipe registered');
+        assert.equal(recipe.rarity, 'rare');
+        assert.ok(recipe.tags.includes('guard'));
+        const text = atomText(recipe.atoms[0], 1);
+        assert.match(text, /机关伤害 -\d+%/);
+        // 新配方进入全量祝福池，抽取链路不遗漏。
+        assert.ok(BLESSINGS.includes(recipe));
+    });
+
+    check('traps: tutorial floor spawns none, normal floor places walkable non-blocking traps', () => {
+        const rng = createRng(12345);
+        const map = generateDungeon(rng, 3);
+        const player = { x: map.start.x, y: map.start.y, radius: 13 };
+        const run = { depth: 3, map, player, rng: createRng(999), monsters: [] };
+        // 教学期不投放主动机关。
+        const tutorialTraps = traps.spawnTraps(run, { tutorialActive: true, interactables: [] });
+        assert.deepEqual(tutorialTraps, []);
+
+        const placed = traps.spawnTraps(run, { tutorialActive: false, interactables: [] });
+        assert.ok(Array.isArray(placed));
+        // 至少应出现一个威胁机关（地面/定向/灾害）；奖励机关单独校验。
+        const threats = placed.filter((t) => !t.reward);
+        assert.ok(threats.length >= 1, 'at least one threatening trap placed');
+        // 机关不得压出生 / Boss / 出口贴身格。
+        for (const t of placed) {
+            assert.ok(Math.hypot(t.x - map.start.x, t.y - map.start.y) >= 110);
+            assert.ok(Math.hypot(t.x - map.boss.x, t.y - map.boss.y) >= 110);
+            if (map.exit) assert.ok(Math.hypot(t.x - map.exit.x, t.y - map.exit.y) >= 90);
+            assert.ok(t.radius > 0);
+            if (t.reward) {
+                assert.equal(t.playerDamage, 0);
+                assert.equal(t.monsterDamage, 0);
+            } else {
+                assert.ok(t.playerDamage >= 1 && t.monsterDamage >= 1);
+            }
+            assert.ok(['idle', 'telegraph', 'active', 'cooldown'].includes(t.state));
+        }
+        // 机关之间保持间距。
+        for (let i = 0; i < placed.length; i++) {
+            for (let j = i + 1; j < placed.length; j++) {
+                assert.ok(Math.hypot(placed[i].x - placed[j].x, placed[i].y - placed[j].y) > 64 * 0.8);
+            }
+        }
+    });
+
+    check('traps: state machine telegraph→active→cooldown→idle and hit dedupe', () => {
+        const rng = createRng(777);
+        const map = generateDungeon(rng, 3);
+        const player = { x: map.start.x, y: map.start.y, radius: 13, dead: false };
+        const run = { depth: 3, map, player, rng: createRng(1), monsters: [] };
+        const placed = traps.spawnTraps(run, { tutorialActive: false, interactables: [] });
+        // 兜底：手动造一个周期火区验证状态机（放在玩家附近，保证可见判定通过）。
+        const fire = {
+            id: 't-fire', kind: 'fire_patch', label: '余烬火区', element: 'fire',
+            x: player.x + 60, y: player.y + 60, tx: 0, ty: 0, radius: 34,
+            state: 'idle', telegraphMs: 300, activeMs: 400, cooldownMs: 1000,
+            cooldownUntil: 0, stateUntil: 0, playerDamage: 10, monsterDamage: 7,
+            dot: true, repeat: true, stunMs: 0, hitSet: new Set(), dotTickUntil: 0,
+            visible: true, lowPower: false, alive: true,
+        };
+        const ctx = { player, monsters: [], map, forceArm: true, forceVisible: true };
+        let now = 0;
+        assert.equal(fire.state, 'idle');
+        // 周期机关：由 idle 自动进入 telegraph。
+        let evs = traps.updateTrap(fire, now, 16, ctx);
+        assert.ok(evs.some((e) => e.event === 'telegraph'), 'repeat trap arms from idle');
+        assert.equal(fire.state, 'telegraph');
+        now = 301;
+        evs = traps.updateTrap(fire, now, 16, ctx);
+        assert.ok(evs.some((e) => e.event === 'enterActive'));
+        assert.equal(fire.state, 'active');
+        now = 701;
+        evs = traps.updateTrap(fire, now, 16, ctx);
+        assert.ok(evs.some((e) => e.event === 'exitActive'));
+        assert.equal(fire.state, 'cooldown');
+        now = 1701;
+        evs = traps.updateTrap(fire, now, 16, ctx);
+        assert.ok(evs.some((e) => e.event === 'rearm'));
+        assert.equal(fire.state, 'idle');
+        void placed;
+    });
+
+    check('traps: monster trap reduction and elite/boss control immunity', () => {
+        assert.equal(traps.monsterTrapMult({ isBoss: true }), 0.45);
+        assert.equal(traps.monsterTrapMult({ isChampion: true }), 0.6);
+        assert.equal(traps.monsterTrapMult({ isElite: true }), 0.7);
+        assert.equal(traps.monsterTrapMult({}), 1);
+        assert.equal(traps.monsterImmuneToTrapControl({ isBoss: true }), true);
+        assert.equal(traps.monsterImmuneToTrapControl({ isElite: true }), true);
+        assert.equal(traps.monsterImmuneToTrapControl({}), false);
+    });
+
+    check('traps: P1 directed cone and arrow/rock templates', () => {
+        const rng = createRng(20261224);
+        const map = generateDungeon(rng, 4);
+        const player = { x: map.start.x, y: map.start.y, radius: 13, dead: false };
+        const run = { depth: 4, map, player, rng: createRng(42), monsters: [] };
+        const placed = traps.spawnTraps(run, { tutorialActive: false, interactables: [] });
+        const kinds = new Set(placed.map((t) => t.kind));
+        // 模板表齐全：壁弩/火舌/落石/泉眼都已注册。
+        for (const k of ['arrow_trap', 'flame_jet', 'falling_rock', 'healing_spring']) {
+            assert.ok(TRAP_TEMPLATES[k], `${k} template registered`);
+        }
+        void kinds;
+
+        // 扇形判定：朝 +x 方向，正前方命中，侧后方不命中。
+        const jet = {
+            kind: 'flame_jet', x: 0, y: 0, dirX: 1, dirY: 0,
+            cone: { angle: Math.PI / 3, range: 130 }, radius: 44,
+        };
+        assert.equal(traps.inCone(jet, { x: 90, y: 0, radius: 12, dead: false }), true);
+        assert.equal(traps.inCone(jet, { x: 0, y: 90, radius: 12, dead: false }), false);
+        assert.equal(traps.inCone(jet, { x: -60, y: 0, radius: 12, dead: false }), false);
+
+        // 落石落点在半径内。
+        const rock = { kind: 'falling_rock', x: 0, y: 0, radius: 34 };
+        const land = traps.rockLanding(rock, rng);
+        assert.ok(Math.hypot(land.x, land.y) <= 34);
+
+        // 奖励机关不产生伤害、常驻 active。
+        const spring = placed.find((t) => t.kind === 'healing_spring');
+        if (spring) {
+            assert.equal(spring.reward, true);
+            assert.equal(spring.playerDamage, 0);
+            assert.equal(spring.monsterDamage, 0);
+            assert.equal(spring.state, 'active');
+            assert.ok(spring.healRatioPerSec > 0);
+        }
+    });
+
+    check('traps: P2 new category templates, noDamage ice and DoT throttling', () => {
+        // 四个新类别模板已注册，元素口径正确。
+        for (const k of ['poison_pool', 'ice_slick', 'spore_puff', 'shock_ward']) {
+            assert.ok(TRAP_TEMPLATES[k], `${k} template registered`);
+        }
+        assert.equal(TRAP_TEMPLATES.poison_pool.element, 'poison');
+        assert.equal(TRAP_TEMPLATES.ice_slick.element, 'cold');
+        assert.equal(TRAP_TEMPLATES.spore_puff.element, 'poison');
+        assert.equal(TRAP_TEMPLATES.shock_ward.element, 'light');
+
+        const rng = createRng(555);
+        const map = generateDungeon(rng, 4);
+        const player = { x: 0, y: 0, radius: 13, dead: false };
+        const run = { depth: 4, map, player, rng: createRng(9), monsters: [] };
+        const placed = traps.spawnTraps(run, { tutorialActive: false, interactables: [] });
+        void placed;
+
+        const mk = (kind, patch) => {
+            const t = {
+                id: `t-${kind}`, kind, x: 0, y: 0, radius: 34, state: 'active',
+                hitSet: new Set(), dotTickUntil: 0, alive: true, ...patch,
+            };
+            return t;
+        };
+
+        // 冰面：纯减速，玩家/怪物都进目标列表但不产生伤害字段。
+        const ice = mk('ice_slick', { noDamage: true, playerDamage: 0, monsterDamage: 0, slow: 0.35 });
+        const iceTarget = { x: 10, y: 0, radius: 12, dead: false };
+        const iceOut = traps.activeTargets(ice, { player: iceTarget, monsters: [] }, 1000);
+        assert.equal(iceOut.players.length, 1, 'ice slick pushes player for slow branch');
+        assert.equal(ice.playerDamage, 0, 'ice slick deals zero damage');
+        assert.equal(ice.monsterDamage, 0, 'ice slick deals zero damage to monsters');
+
+        // 毒沼：DoT 节流，500ms 内只跳一次。
+        const pool = mk('poison_pool', { dot: true });
+        const poolTarget = { x: 10, y: 0, radius: 12, dead: false };
+        const ctx = { player: poolTarget, monsters: [] };
+        let first = traps.activeTargets(pool, ctx, 1000);
+        assert.equal(first.players.length, 1, 'poison pool first tick hits');
+        let second = traps.activeTargets(pool, ctx, 1001);
+        assert.equal(second.players.length, 0, 'poison pool throttled within 500ms');
+        let third = traps.activeTargets(pool, ctx, 1501);
+        assert.equal(third.players.length, 1, 'poison pool next tick after 500ms');
+
+        // 惊魂法阵：短控，单次命中去重（非 DoT）。
+        const ward = mk('shock_ward', { stunMs: 450 });
+        const wardTarget = { x: 10, y: 0, radius: 12, dead: false };
+        const wardOut1 = traps.activeTargets(ward, { player: wardTarget, monsters: [] }, 1000);
+        const wardOut2 = traps.activeTargets(ward, { player: wardTarget, monsters: [] }, 1001);
+        assert.equal(wardOut1.players.length, 1, 'ward first hit stuns');
+        assert.equal(wardOut2.players.length, 0, 'ward does not re-stun same window');
+        assert.ok(ward.stunMs > 0, 'ward carries short control duration');
+    });
+
+    check('traps: off-room traps stay idle and do not hit monsters until player arrives', () => {
+        const rng = createRng(424242);
+        const map = generateDungeon(rng, 4);
+        const other = map.rooms.find((r) => r !== map.startRoom) || map.rooms[1];
+        const px = (other.cx + 0.5) * TILE;
+        const py = (other.cy + 0.5) * TILE;
+        const trap = {
+            id: 't-room', kind: 'spike_trap', x: px, y: py, room: other, radius: 34,
+            state: 'idle', repeat: true, dot: false, telegraphMs: 300, activeMs: 400,
+            cooldownMs: 1000, cooldownUntil: 0, stateUntil: 0, playerDamage: 10, monsterDamage: 7,
+            hitSet: new Set(), dotTickUntil: 0, alive: true, visible: true,
+        };
+        const player = { x: map.start.x, y: map.start.y, radius: 13, dead: false };
+        const monster = { id: 'm1', x: px, y: py, radius: 12, dead: false, hp: 100 };
+        const ctx = { player, monsters: [monster], map };
+
+        // 玩家留在出生房：跨房间机关冻结，不预警、不推进状态机。
+        let evs = traps.updateTrap(trap, 0, 16, ctx);
+        assert.equal(trap.state, 'idle', 'off-room trap stays idle');
+        assert.ok(!evs.some((e) => e.event === 'telegraph'), 'off-room trap does not telegraph');
+
+        // 强制 active 后，跨房间机关仍不对怪物结算。
+        trap.state = 'active';
+        const offTargets = traps.activeTargets(trap, ctx, 1000);
+        assert.equal(offTargets.monsters.length, 0, 'off-room trap does not hit monsters');
+
+        // 玩家进入机关所在房间后，状态机正常触发、怪物才进入目标列表。
+        player.x = px;
+        player.y = py;
+        trap.state = 'idle';
+        evs = traps.updateTrap(trap, 0, 16, ctx);
+        assert.ok(evs.some((e) => e.event === 'telegraph'), 'same-room trap arms');
+        trap.state = 'active';
+        const onTargets = traps.activeTargets(trap, ctx, 1000);
+        assert.equal(onTargets.monsters.length, 1, 'same-room trap includes monsters');
+    });
+
+    check('traps: guardian traps guard chest and disarm on open/approach', () => {
+        const rng = createRng(808);
+        const map = generateDungeon(rng, 5);
+        const player = { x: map.start.x, y: map.start.y, radius: 13, dead: false };
+        const run = { depth: 5, map, player, rng: createRng(11), monsters: [] };
+
+        // 在某个可行走房间中心放一只诅咒宝箱作为环护目标。
+        const room = map.rooms.find((r) => r !== map.startRoom && r !== map.bossRoom) || map.rooms[0];
+        const chestPoint = { x: (room.cx + 0.5) * TILE, y: (room.cy + 0.5) * TILE };
+        const chest = {
+            uid: 'chest-test-1', kind: 'cursed_chest', x: chestPoint.x, y: chestPoint.y,
+            radius: 20, state: 'idle', available: true, committed: false,
+        };
+        const placed = traps.spawnTraps(run, { tutorialActive: false, interactables: [chest] });
+        const guardians = placed.filter((t) => t.guardian === true);
+        assert.ok(guardians.length >= 1, 'at least one guardian trap rings the chest');
+        assert.ok(guardians.every((t) => t.guardOf === chest.uid), 'guardian linked to chest uid');
+
+        // 宝箱已开启：守卫永久解除，状态机不再预警。
+        const doneChest = [{ ...chest, state: 'done', committed: true, available: false }];
+        const g = guardians[0];
+        const ctxDone = { player, monsters: [], map, interactables: doneChest, forceArm: true, forceVisible: true };
+        traps.updateTrap(g, 0, 16, ctxDone);
+        assert.equal(g.disarmed, true, 'guardian disarmed after chest opened');
+        assert.equal(g.state, 'idle', 'disarmed guardian holds idle');
+
+        // 走近宝箱：本帧待命，不进入 telegraph。
+        const fresh = traps.spawnTraps(run, { tutorialActive: false, interactables: [chest] })
+            .find((t) => t.guardian === true);
+        assert.ok(fresh, 'fresh guardian available for approach check');
+        const near = { x: chestPoint.x + 10, y: chestPoint.y, radius: 13, dead: false };
+        const ctxNear = { player: near, monsters: [], map, interactables: [chest], forceArm: true, forceVisible: true };
+        traps.updateTrap(fresh, 0, 16, ctxNear);
+        assert.equal(fresh.state, 'idle', 'guardian holds off while player near chest');
+    });
+
+    check('dungeon: secret rooms are connected, flagged, and excluded from spawn/respawn', () => {
+        let anySecret = false;
+        let bad = 0;
+        for (let seed = 1; seed <= 30; seed++) {
+            const rng = createRng(seed * 1013);
+            const map = generateDungeon(rng, 5);
+            const reach = reachableRooms(map, map.start.x, map.start.y);
+            const spawnRoomSet = new Set(map.spawnRooms.map((s) => s.room));
+            for (const room of map.secretRooms || []) {
+                anySecret = true;
+                if (!room.secret) bad++;
+                if (!reach.includes(room)) bad++;
+                if (spawnRoomSet.has(room)) bad++;
+                const c = { x: (room.cx + 0.5) * TILE, y: (room.cy + 0.5) * TILE };
+                if (!isWalkable(map, c.x, c.y, 8)) bad++;
+                if (room.x < 1 || room.y < 1 || room.x + room.w >= 65 || room.y + room.h >= 65) bad++;
+            }
+        }
+        assert.ok(anySecret, 'at least one secret room carved across seeds');
+        assert.equal(bad, 0, 'secret rooms reachable, flagged, walkable, in bounds, off spawn list');
+    });
+
+    check('traps: trap-only blessing reduction does not affect monster damage path', () => {
+        const world = {
+            time: 1000,
+            hitStopUntil: 0,
+            world: { profile: { level: 1, skills: {} }, view: { shake: 0 } },
+            tutorial: { active: false },
+            sfx: null,
+            addFloating() {},
+            effect() {},
+            activeBranchForSkill: () => ({ id: 'original' }),
+            vulnResist: () => 0,
+            absorbShield() {},
+            addShield() { return 0; },
+            wearEquippedArmor() {},
+            tryAutoHpPotion() {},
+            quests: { cancelChannels() {} },
+        };
+        const makeRun = (blessings) => ({
+            depth: 1,
+            player: { hp: 1000, buffs: [], x: 0, y: 0, blessingShield: 0, deathSave: { active: false } },
+            stats: { maxLife: 1000, maxMana: 30, defense: 0, allRes: 0, reduceDamage: 0, blockChance: 0 },
+            blessings,
+            damageDealt: 0, damageTaken: 0, lastDamageSource: '',
+        });
+        // 无祝福：机关与怪物伤害同口径。
+        const noBless = traps.testBlessingRuntime();
+        const r1 = makeRun(noBless);
+        WorldSystem.prototype.damagePlayer.call(world, r1, 100, 'physical', '机关 · 尖刺板', { isTrap: true });
+        const trapTaken = r1.damageTaken;
+        const r2 = makeRun(noBless);
+        WorldSystem.prototype.damagePlayer.call(world, r2, 100, 'physical', '堕落者');
+        assert.ok(Math.abs(trapTaken - r2.damageTaken) < 2);
+        // 带机关防护祝福：仅机关伤害下降；模拟运行时 queries 直接挂到 blessings。
+        const blessed = traps.testBlessingRuntime({ 'defense.trapDamage': 30 });
+        const r3 = makeRun(blessed);
+        WorldSystem.prototype.damagePlayer.call(world, r3, 100, 'physical', '机关 · 尖刺板', { isTrap: true });
+        assert.ok(r3.damageTaken < trapTaken, 'trap damage reduced by trap blessing');
+        const r4 = makeRun(blessed);
+        WorldSystem.prototype.damagePlayer.call(world, r4, 100, 'physical', '堕落者');
+        assert.equal(r4.damageTaken, r2.damageTaken, 'monster damage untouched by trap blessing');
+        assert.match(r3.lastDamageSource, /机关/);
+    });
+}
+
+// --- 塑造残骸：一键熔炼 + 残骸兑换世界之石碎片（2026-12-24） ---
+{
+    const { WORLDSTONE_KEY } = await import('../src/game/worldstone.js');
+    const econ = TUNING.economy;
+    const mkItem = (id, rarity, extra = {}) => ({ id, kind: 'weapon', weaponType: 'sword', rarity, ...extra });
+
+    const makeWorld = (profile) => {
+        const world = {
+            world: { profile, ui: { cube: [] } },
+            tutorial: { protect: () => false },
+            toasts: [],
+            toast(text, tone) { this.toasts.push({ text, tone }); },
+            updateCubeRecipe() {}, queueSave() {}, refreshUI() {},
+            sfx: null,
+        };
+        world.smeltJunk = WorldSystem.prototype.smeltJunk;
+        world.exchangeRemainsForShard = WorldSystem.prototype.exchangeRemainsForShard;
+        world.remainsPerRarity = WorldSystem.prototype.remainsPerRarity;
+        return world;
+    };
+
+    check('remains: profile sanitize persists and clamps', () => {
+        const p = sanitizeProfile({ classId: 'sorceress', remains: 42 });
+        assert.equal(p.remains, 42);
+        const bad = sanitizeProfile({ classId: 'sorceress', remains: -9 });
+        assert.equal(bad.remains, 0);
+        const fresh = createProfile('berserker');
+        assert.equal(fresh.remains, 0);
+    });
+
+    check('smelt: splits remains by rarity, respects shared sell filter and protection', () => {
+        const profile = createProfile('sorceress');
+        profile.settings.sell = sanitizeSellSettings({ rarities: { normal: true, magic: true, rare: true, set: true, unique: true }, classOnly: false });
+        profile.inventory = [
+            mkItem('n1', 'normal'),
+            mkItem('n2', 'superior'),
+            mkItem('m1', 'magic'),
+            mkItem('r1', 'rare'),
+            mkItem('s1', 'set'),
+            mkItem('u1', 'unique'),
+            mkItem('pw', 'magic', { runeword: true }),
+            mkItem('pt', 'rare'),
+        ];
+        const world = makeWorld(profile);
+        world.tutorial.protect = (id) => id === 'pt';
+        world.smeltJunk();
+        // 普通1 + 优良1 + 魔法3 + 稀有10 + 套装25 + 暗金25 = 65；符文之语与教学保护件保留。
+        assert.equal(profile.remains, econ.smeltRemainsNormal + econ.smeltRemainsNormal + econ.smeltRemainsMagic
+            + econ.smeltRemainsRare + econ.smeltRemainsSet + econ.smeltRemainsUnique);
+        assert.equal(profile.inventory.length, 2);
+        assert.ok(profile.inventory.some((it) => it.id === 'pw'));
+        assert.ok(profile.inventory.some((it) => it.id === 'pt'));
+    });
+
+    check('smelt: default filter only melts normal/magic; nothing eligible gives info toast', () => {
+        const profile = createProfile('sorceress');
+        profile.inventory = [mkItem('r1', 'rare'), mkItem('u1', 'unique'), mkItem('m1', 'magic')];
+        const world = makeWorld(profile);
+        world.smeltJunk();
+        assert.equal(profile.remains, econ.smeltRemainsMagic);
+        assert.equal(profile.inventory.length, 2);
+        const profile2 = createProfile('sorceress');
+        profile2.inventory = [mkItem('r1', 'rare')];
+        const w2 = makeWorld(profile2);
+        w2.smeltJunk();
+        assert.equal(profile2.remains, 0);
+        assert.ok(w2.toasts.some((t) => t.tone === 'info'));
+    });
+
+    check('exchange: remains convert to worldstone shard; insufficient blocked', () => {
+        const profile = createProfile('sorceress');
+        profile.remains = econ.remainsPerShard;
+        const before = profile.stackInventory[WORLDSTONE_KEY] || 0;
+        const world = makeWorld(profile);
+        world.exchangeRemainsForShard();
+        assert.equal(profile.remains, 0);
+        assert.equal(profile.stackInventory[WORLDSTONE_KEY], before + 1);
+        const profile2 = createProfile('sorceress');
+        profile2.remains = econ.remainsPerShard - 1;
+        const before2 = profile2.stackInventory[WORLDSTONE_KEY] || 0;
+        const w2 = makeWorld(profile2);
+        w2.exchangeRemainsForShard();
+        assert.equal(profile2.remains, econ.remainsPerShard - 1);
+        assert.equal(profile2.stackInventory[WORLDSTONE_KEY], before2);
+        assert.ok(w2.toasts.some((t) => t.tone === 'warn'));
     });
 }
 

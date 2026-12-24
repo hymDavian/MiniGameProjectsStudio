@@ -39,6 +39,7 @@ import {
 } from './subAttributes.js';
 import { sharedStashCapacity } from './sharedStash.js';
 import { FLOATING_CATEGORIES } from './floatingCategories.js';
+import { SELL_RARITY_GROUPS, sanitizeSellSettings } from './sellFilter.js';
 import { installStyles } from './styles.js';
 import { TILE } from './dungeon.js';
 import { floorQuestSnapshot, findMainTarget } from './quests.js';
@@ -281,6 +282,7 @@ export class GameUI {
             campTab: 'expedition',
             stashTab: 'general',
             attrPopOpen: false,
+            sellPopOpen: false,
             selectedItemId: null,
             selectedSlot: null,
             socketTargetId: null,
@@ -363,6 +365,8 @@ export class GameUI {
         this.refs.skillPopCard = el.querySelector('#de-skill-pop-card');
         this.refs.attrPop = el.querySelector('#de-attr-pop');
         this.refs.attrPopCard = el.querySelector('#de-attr-pop-card');
+        this.refs.sellPop = el.querySelector('#de-sell-pop');
+        this.refs.sellPopCard = el.querySelector('#de-sell-pop-card');
         this.refs.death = el.querySelector('#de-death');
         this.refs.blessing = el.querySelector('#de-blessing');
         this.refs.blessingCard = el.querySelector('#de-blessing-card');
@@ -419,8 +423,22 @@ export class GameUI {
             if (e.target === this.refs.attrPopCard) this.hideAttrPop();
         });
         this.unsubs.push(this.events.on('ui:attrPopClose', () => this.hideAttrPop()));
+        // 出售设定悬浮窗：点遮罩/关闭按钮/卡片空白处关闭；点开关透传全局动作。
+        this.refs.sellPop.addEventListener('click', (e) => {
+            if (this.isGhostClick()) return;
+            if (e.target.closest('[data-sell-pop-close]')) {
+                this.hideSellPop();
+                return;
+            }
+            if (e.target === this.refs.sellPopCard) this.hideSellPop();
+        });
+        this.unsubs.push(this.events.on('ui:sellPopClose', () => this.hideSellPop()));
         this.skillPopKeyHandler = (e) => {
             if (e.key !== 'Escape') return;
+            if (this.refs.sellPop?.style.display !== 'none' && this.local.sellPopOpen) {
+                this.hideSellPop();
+                return;
+            }
             if (this.refs.attrPop?.style.display !== 'none' && this.local.attrPopOpen) {
                 this.hideAttrPop();
                 return;
@@ -687,6 +705,11 @@ export class GameUI {
 <div class="de-attr-pop" id="de-attr-pop" data-ui-id="subattr.pop" style="display:none">
   <div class="de-attr-pop__scrim" data-attr-pop-close></div>
   <div class="de-attr-pop__card" id="de-attr-pop-card" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="de-sell-pop" id="de-sell-pop" data-ui-id="sell.pop" style="display:none">
+  <div class="de-sell-pop__scrim" data-sell-pop-close></div>
+  <div class="de-sell-pop__card" id="de-sell-pop-card" role="dialog" aria-modal="true"></div>
 </div>
 
 <div class="de-blessing" id="de-blessing" data-ui-id="blessing.overlay">
@@ -1018,6 +1041,20 @@ export class GameUI {
         if (this.refs.compactToast) this.refs.compactToast.innerHTML = '';
     }
 
+    /**
+     * 只读 HUD 节点懒缓存：同一选择器只在首次出现时 querySelector 一次。
+     * HUD 每 90ms 刷新，避免重复扫描 DOM；骨架在 mount 时一次性建好，节点不会中途替换。
+     */
+    hudRef(selector) {
+        const key = `el:${selector}`;
+        let node = this.refs[key];
+        if (node === undefined) {
+            node = this.el ? this.el.querySelector(selector) : null;
+            this.refs[key] = node;
+        }
+        return node;
+    }
+
     renderHud() {
         const w = this.store.get();
         const run = w.run;
@@ -1043,13 +1080,13 @@ export class GameUI {
         }
         const stats = run.stats;
         const p = run.player;
-        const campBanner = this.el.querySelector('#de-camp-banner');
+        const campBanner = this.hudRef('#de-camp-banner');
         if (campBanner) campBanner.classList.remove('is-visible');
-        const campNext = this.el.querySelector('#de-camp-next');
+        const campNext = this.hudRef('#de-camp-next');
         if (campNext) campNext.classList.remove('is-visible');
         if (this.refs.interactBtn) this.refs.interactBtn.textContent = '拾取';
-        this.el.querySelector('#de-depth').textContent = `第 ${run.depth} 层`;
-        const challengeBadge = this.el.querySelector('#de-challenge-badge');
+        this.hudRef('#de-depth').textContent = `第 ${run.depth} 层`;
+        const challengeBadge = this.hudRef('#de-challenge-badge');
         if (challengeBadge) {
             if (run.challenge) {
                 challengeBadge.textContent = run.challenge.name;
@@ -1061,50 +1098,50 @@ export class GameUI {
                 challengeBadge.classList.remove('is-visible');
             }
         }
-        this.el.querySelector('#de-theme').textContent = run.map.theme.name;
-        this.el.querySelector('#de-kills').textContent = `击杀 ${run.kills}`;
-        const titleBadge = this.el.querySelector('#de-title-badge');
+        this.hudRef('#de-theme').textContent = run.map.theme.name;
+        this.hudRef('#de-kills').textContent = `击杀 ${run.kills}`;
+        const titleBadge = this.hudRef('#de-title-badge');
         if (titleBadge) {
             const echoName = echoTitle(profile);
             titleBadge.textContent = echoName ? `「${echoName}」` : '';
             titleBadge.classList.toggle('is-visible', !!echoName);
         }
-        this.el.querySelector('#de-gold').textContent = profile.gold;
-        const mobileGold = this.el.querySelector('#de-mobile-gold');
+        this.hudRef('#de-gold').textContent = profile.gold;
+        const mobileGold = this.hudRef('#de-mobile-gold');
         if (mobileGold) mobileGold.textContent = `${profile.gold} 金币`;
-        this.el.querySelector('#de-mf').textContent = `${Math.round(stats.magicFind || 0)}%`;
-        this.el.querySelector('#de-seed').textContent = `种子 ${run.seed.toString(16).slice(-6)}`;
+        this.hudRef('#de-mf').textContent = `${Math.round(stats.magicFind || 0)}%`;
+        this.hudRef('#de-seed').textContent = `种子 ${run.seed.toString(16).slice(-6)}`;
         const hpRatio = clamp(p.hp / Math.max(1, stats.maxLife), 0, 1);
         const mpRatio = clamp(p.mana / Math.max(1, stats.maxMana), 0, 1);
         const grayblood = p.deathSave?.active === true;
         const grayBg = '#7e2620';
-        const lifeFill = this.el.querySelector('#de-life-fill');
-        const lifeFillM = this.el.querySelector('#de-mobile-life-fill');
+        const lifeFill = this.hudRef('#de-life-fill');
+        const lifeFillM = this.hudRef('#de-mobile-life-fill');
         if (lifeFill) lifeFill.style.background = grayblood ? grayBg : '';
         if (lifeFillM) lifeFillM.style.background = grayblood ? grayBg : '';
-        this.el.querySelector('#de-life-fill').style.height = `${hpRatio * 100}%`;
-        this.el.querySelector('#de-mana-fill').style.height = `${mpRatio * 100}%`;
-        this.el.querySelector('#de-life-text').textContent = grayblood ? `濒死 ${Math.ceil(p.hp)} / ${stats.maxLife}` : `${Math.ceil(p.hp)} / ${stats.maxLife}`;
-        this.el.querySelector('#de-mana-text').textContent = `${Math.ceil(p.mana)} / ${stats.maxMana}`;
-        this.el.querySelector('#de-mobile-life-fill').style.width = `${hpRatio * 100}%`;
-        this.el.querySelector('#de-mobile-mana-fill').style.width = `${mpRatio * 100}%`;
+        lifeFill.style.height = `${hpRatio * 100}%`;
+        this.hudRef('#de-mana-fill').style.height = `${mpRatio * 100}%`;
+        this.hudRef('#de-life-text').textContent = grayblood ? `濒死 ${Math.ceil(p.hp)} / ${stats.maxLife}` : `${Math.ceil(p.hp)} / ${stats.maxLife}`;
+        this.hudRef('#de-mana-text').textContent = `${Math.ceil(p.mana)} / ${stats.maxMana}`;
+        lifeFillM.style.width = `${hpRatio * 100}%`;
+        this.hudRef('#de-mobile-mana-fill').style.width = `${mpRatio * 100}%`;
         const staminaMax = Math.max(1, stats.maxLife * TUNING.player.sprintStaminaMaxLifeRatio);
         const staminaRatio = clamp((p.stamina || 0) / staminaMax, 0, 1);
-        const staminaFill = this.el.querySelector('#de-mobile-stamina-fill');
+        const staminaFill = this.hudRef('#de-mobile-stamina-fill');
         if (staminaFill) staminaFill.style.width = `${staminaRatio * 100}%`;
-        const staminaText = this.el.querySelector('#de-mobile-stamina-text');
+        const staminaText = this.hudRef('#de-mobile-stamina-text');
         if (staminaText) staminaText.textContent = p.sprinting ? '跑动中' : '体力';
-        const staminaOrbFill = this.el.querySelector('#de-life-stamina-fill');
+        const staminaOrbFill = this.hudRef('#de-life-stamina-fill');
         if (staminaOrbFill) staminaOrbFill.style.height = `${staminaRatio * 100}%`;
-        const staminaOrbText = this.el.querySelector('#de-life-stamina-text');
+        const staminaOrbText = this.hudRef('#de-life-stamina-text');
         if (staminaOrbText) staminaOrbText.textContent = `${Math.ceil(p.stamina || 0)} / ${Math.ceil(staminaMax)}`;
-        this.el.querySelector('#de-mobile-life-text').textContent = grayblood ? `濒死 ${Math.ceil(p.hp)} / ${stats.maxLife}` : `${Math.ceil(p.hp)} / ${stats.maxLife}`;
-        this.el.querySelector('#de-mobile-mana-text').textContent = `${Math.ceil(p.mana)} / ${stats.maxMana}`;
+        this.hudRef('#de-mobile-life-text').textContent = grayblood ? `濒死 ${Math.ceil(p.hp)} / ${stats.maxLife}` : `${Math.ceil(p.hp)} / ${stats.maxLife}`;
+        this.hudRef('#de-mobile-mana-text').textContent = `${Math.ceil(p.mana)} / ${stats.maxMana}`;
         const need = expToNext(profile.level);
         const xpRatio = clamp(profile.xp / Math.max(1, need), 0, 1);
-        this.el.querySelector('#de-xp-fill').style.width = `${xpRatio * 100}%`;
-        this.el.querySelector('#de-xp-text').textContent = `Lv ${profile.level} · ${profile.xp}/${need} · 技能点 ${profile.skillPoints}`;
-        const auraEl = this.el.querySelector('#de-aura-badge');
+        this.hudRef('#de-xp-fill').style.width = `${xpRatio * 100}%`;
+        this.hudRef('#de-xp-text').textContent = `Lv ${profile.level} · ${profile.xp}/${need} · 技能点 ${profile.skillPoints}`;
+        const auraEl = this.hudRef('#de-aura-badge');
         // 元素光环（圣火/圣冰/圣电）使用独立名称与主题色，不再回退到旧的威能/坚壁/净界描述。
         const elementalMap = {
             fire: { name: '圣火光环', color: '#ffaf50' },
@@ -1129,7 +1166,7 @@ export class GameUI {
             }
         }
         const buffs = run.player.buffs;
-        const buffEl = this.el.querySelector('#de-buffs');
+        const buffEl = this.hudRef('#de-buffs');
         const buffChips = buffs.map((b) => {
             const infinite = !isFinite(b.until) || b.duration === Number.POSITIVE_INFINITY;
             if (infinite) {
@@ -1152,9 +1189,9 @@ export class GameUI {
         if (this.refs.interactBtn) {
             this.refs.interactBtn.classList.toggle('is-visible', !!w.view.canPickup);
         }
-        this.el.querySelector('#de-mobile-hp-count').textContent = profile.potions.hp || 0;
-        this.el.querySelector('#de-mobile-mp-count').textContent = profile.potions.mp || 0;
-        const townCount = this.el.querySelector('#de-mobile-town-count');
+        this.hudRef('#de-mobile-hp-count').textContent = profile.potions.hp || 0;
+        this.hudRef('#de-mobile-mp-count').textContent = profile.potions.mp || 0;
+        const townCount = this.hudRef('#de-mobile-town-count');
         if (townCount) townCount.textContent = profile.townScrolls || 0;
         this.renderQuestHud(run, profile);
         const nowMs = typeof performance !== 'undefined' && performance.now
@@ -1210,33 +1247,33 @@ export class GameUI {
 
     /** 营地 HUD：只显示区域、金币、MF、快捷入口与站点交互提示。 */
     renderCampHud(w, profile) {
-        const banner = this.el.querySelector('#de-camp-banner');
+        const banner = this.hudRef('#de-camp-banner');
         if (banner) banner.classList.add('is-visible');
         this.renderCampNext(w, profile);
         const camp = w.camp;
         const stats = deriveStats(profile, { buffs: [] });
-        this.el.querySelector('#de-depth').textContent = '营地';
-        this.el.querySelector('#de-theme').textContent = '灰烬营地 · 安全区';
-        const kills = this.el.querySelector('#de-kills');
+        this.hudRef('#de-depth').textContent = '营地';
+        this.hudRef('#de-theme').textContent = '灰烬营地 · 安全区';
+        const kills = this.hudRef('#de-kills');
         if (kills) kills.textContent = camp?.nearStation ? '站点交互' : '和平区域';
-        const titleBadge = this.el.querySelector('#de-title-badge');
+        const titleBadge = this.hudRef('#de-title-badge');
         if (titleBadge) {
             const echoName = echoTitle(profile);
             titleBadge.textContent = echoName ? `「${echoName}」` : '';
             titleBadge.classList.toggle('is-visible', !!echoName);
         }
-        const campChallengeBadge = this.el.querySelector('#de-challenge-badge');
+        const campChallengeBadge = this.hudRef('#de-challenge-badge');
         if (campChallengeBadge) {
             campChallengeBadge.textContent = '';
             campChallengeBadge.title = '';
             campChallengeBadge.classList.remove('is-visible');
         }
-        this.el.querySelector('#de-gold').textContent = profile.gold;
-        const mobileGold = this.el.querySelector('#de-mobile-gold');
+        this.hudRef('#de-gold').textContent = profile.gold;
+        const mobileGold = this.hudRef('#de-mobile-gold');
         if (mobileGold) mobileGold.textContent = `${profile.gold} 金币`;
-        this.el.querySelector('#de-mf').textContent = `${Math.round(stats.magicFind || 0)}%`;
-        this.el.querySelector('#de-seed').textContent = w.run ? '远征已挂起' : '篝火旁';
-        const questCard = this.el.querySelector('#de-quest-card');
+        this.hudRef('#de-mf').textContent = `${Math.round(stats.magicFind || 0)}%`;
+        this.hudRef('#de-seed').textContent = w.run ? '远征已挂起' : '篝火旁';
+        const questCard = this.hudRef('#de-quest-card');
         if (questCard) questCard.classList.remove('is-visible');
         if (this.refs.interactBtn) {
             this.refs.interactBtn.textContent = '交互';
@@ -2128,6 +2165,54 @@ ${upgradeButton(s, i, 'hud')}
         if (this.refs.attrPopCard) this.refs.attrPopCard.innerHTML = '';
     }
 
+    showSellPop() {
+        if (!this.refs.sellPop) return;
+        this.local.sellPopOpen = true;
+        this.renderSellPop();
+    }
+
+    /** 原地重建出售设定浮窗内容（保持打开），用于开关切换后的刷新。 */
+    renderSellPop() {
+        const pop = this.refs.sellPop;
+        const card = this.refs.sellPopCard;
+        if (!pop || !card) return;
+        const w = this.store.get();
+        if (!this.local.sellPopOpen || !w.profile) {
+            this.hideSellPop();
+            return;
+        }
+        card.innerHTML = `<button class="de-sell-pop__close" data-sell-pop-close aria-label="关闭出售设定">×</button>${this.sellPopHTML(w)}`;
+        pop.style.display = 'flex';
+    }
+
+    hideSellPop() {
+        this.local.sellPopOpen = false;
+        if (this.refs.sellPop) this.refs.sellPop.style.display = 'none';
+        if (this.refs.sellPopCard) this.refs.sellPopCard.innerHTML = '';
+    }
+
+    sellPopHTML(w) {
+        const sell = sanitizeSellSettings(w.profile?.settings?.sell);
+        const rows = SELL_RARITY_GROUPS.map((g) => {
+            const on = !!sell.rarities[g.id];
+            return `<div class="de-setting-row" data-ui-id="settings.sell.${g.id}">
+  <div class="de-setting-row__text"><b style="color:${g.color}">${esc(g.name)}</b><span>${esc(g.desc)}</span></div>
+  <button class="de-setting-toggle ${on ? 'is-on' : ''}" data-action="toggleSellRarity" data-group-id="${g.id}" aria-pressed="${on}" title="${on ? '点击改为保留' : '点击改为出售'}">${on ? '卖' : '留'}</button>
+</div>`;
+        }).join('');
+        const classOn = sell.classOnly;
+        return `<div class="de-sell-pop__head">
+  <div class="de-sell-pop__title">出售设定</div>
+  <div class="de-sell-pop__sub">一键出售按下面的筛选条件批量处理</div>
+</div>
+<div class="de-setting-rows">${rows}</div>
+<div class="de-setting-row" data-ui-id="settings.sell.classOnly">
+  <div class="de-setting-row__text"><b>仅出售职业不可用</b><span>开启后，只卖当前职业无法装备的武器 / 盾牌；职业可用的一律保留</span></div>
+  <button class="de-setting-toggle ${classOn ? 'is-on' : ''}" data-action="toggleSellClassOnly" aria-pressed="${classOn}" title="${classOn ? '点击关闭' : '点击开启'}">${classOn ? '开' : '关'}</button>
+</div>
+<div class="de-panel__hint" style="margin-top:8px">符文、宝石、符文之语、世界之石强化与教学材料永不批量出售。</div>`;
+    }
+
     attrPopHTML(w) {
         const p = w.profile;
         const start = subAttrStartLevel();
@@ -2187,6 +2272,8 @@ ${respecNote ? `<div class="de-attr-respec__note">${esc(respecNote)}</div>` : ''
         if (this.local.openSkillId) this.hideSkillPop();
         // 副属性浮窗：角色面板内操作（加点/洗点）时保持打开并原地刷新；换面板或面板关闭时收起。
         if (this.local.attrPopOpen && !(panelVisible && panel === 'character')) this.hideAttrPop();
+        // 出售设定浮窗：背包/营地面板内操作时保持打开；换面板或面板关闭时收起。
+        if (this.local.sellPopOpen && !(panelVisible && (panel === 'inventory' || panel === 'camp'))) this.hideSellPop();
         const layer = this.refs.panelLayer;
         const shopVisible = panel === 'camp' && w.profile && !this.state.is('menu') && !this.state.is('gameOver');
         const shop = shopVisible && ['merchant', 'ember'].indexOf(this.local.campTab) >= 0 ? this.local.campTab : '';
@@ -2229,6 +2316,7 @@ ${respecNote ? `<div class="de-attr-respec__note">${esc(respecNote)}</div>` : ''
             this.restorePanelScrollState(nextPanel, prevScroll);
         }
         if (this.local.attrPopOpen) this.renderAttrPop();
+        if (this.local.sellPopOpen) this.renderSellPop();
     }
 
     capturePanelScrollState(layer) {
@@ -2357,9 +2445,11 @@ ${respecNote ? `<div class="de-attr-respec__note">${esc(respecNote)}</div>` : ''
 </button>`);
         }
 
-        return `${this.panelHead('背包与装备', `单格背包 ${p.inventory.length}/50 · 金币 ${p.gold}`, `
+        return `${this.panelHead('背包与装备', `单格背包 ${p.inventory.length}/50 · 金币 ${p.gold} · 塑造残骸 ${p.remains || 0}`, `
   <button class="de-btn de-btn--small" data-action="sortInventory" data-ui-id="inventory.sortBtn">整理</button>
-  <button class="de-btn de-btn--small" data-action="sellJunk" data-ui-id="inventory.sellJunkBtn">一键出售白/蓝</button>`)}
+  <button class="de-btn de-btn--small" data-action="sellJunk" data-ui-id="inventory.sellJunkBtn">一键出售</button>
+  <button class="de-btn de-btn--small" data-action="smeltJunk" data-ui-id="inventory.smeltJunkBtn" title="按当前出售筛选把装备熔成塑造残骸">一键熔炼</button>
+  <button class="de-btn de-btn--small" data-action="openSellPop" data-ui-id="inventory.sellFilterBtn" title="出售/熔炼筛选条件" aria-label="出售/熔炼筛选条件">筛选</button>`)}
 <div class="de-panel__grid">
   <div>
     <div class="de-panel__section">
@@ -2946,6 +3036,22 @@ ${boardCards}
         }).join('') || '<div class="de-panel__hint">货物已售罄。</div>';
         const econ = TUNING.economy;
         const gambleCost = econ.gambleBaseCost + p.level * econ.gambleLevelCost;
+        const remains = Math.max(0, Math.round(p.remains || 0));
+        const exchangeCost = econ.remainsPerShard;
+        const shardCount = Math.max(0, Number(p.stackInventory?.[WORLDSTONE_KEY]) || 0);
+        const remainsUrl = artUrl('mat_remains');
+        const remainsArt = remainsUrl
+            ? `<span class="de-item-art de-item-art--row"><img class="de-item-art__img" src="${remainsUrl}" alt="" draggable="false"></span>`
+            : '<span class="de-item-art de-item-art--row"><span class="de-item-art__glyph" style="color:#b9a78a">骸</span></span>';
+        const exchangeRow = `<div class="de-shop-row" data-ui-id="camp.shop.exchangeRemains">
+  ${remainsArt}
+  <div class="de-shop-row__main">
+    <div class="de-shop-row__name" style="color:#b9a78a">塑造残骸 · 兑换世界之石碎片</div>
+    <div class="de-shop-row__meta">持有残骸 ${remains} · 现有碎片 ${shardCount}</div>
+  </div>
+  <span class="de-price">${exchangeCost} 残骸 → 1 碎片</span>
+  <button class="de-btn de-btn--small" data-action="exchangeRemains" ${remains < exchangeCost ? 'disabled' : ''}>兑换</button>
+</div>`;
         const potionCap = econ.maxPotions;
         const equipped = Object.keys(p.equipment || {})
             .map((slot) => p.equipment[slot])
@@ -2983,7 +3089,9 @@ ${boardCards}
       <div class="de-panel__hint">花费 ${gambleCost} 金币，获得一件魔法/稀有装备，极低概率出暗金或套装。变量与词缀完全随机。</div>
       <div class="de-panel__row" style="margin-top:8px">
         <button class="de-btn de-btn--primary" data-action="gamble" ${p.gold < gambleCost ? 'disabled' : ''}>购买一次</button>
-        <button class="de-btn de-btn--small" data-action="sellJunk">一键出售白/蓝</button>
+        <button class="de-btn de-btn--small" data-action="sellJunk">一键出售</button>
+        <button class="de-btn de-btn--small" data-action="smeltJunk">一键熔炼</button>
+        <button class="de-btn de-btn--small" data-action="openSellPop" data-ui-id="camp.sellFilterBtn" title="出售/熔炼筛选条件" aria-label="出售/熔炼筛选条件">筛选</button>
       </div>
     </div>
     ${repairSection}
@@ -2992,6 +3100,7 @@ ${boardCards}
     <div class="de-panel__section">
       <div class="de-panel__section-title">商人货物</div>
       ${stock}
+      ${exchangeRow}
       <div class="de-panel__row" style="margin-top:8px">
         <button class="de-btn de-btn--small" data-action="refreshShop">刷新货物 · ${econ.shopRefreshCost} 金币</button>
       </div>
@@ -4458,6 +4567,10 @@ ${boardCards}
         if (action === 'dropItem') { this.events.emit('game:dropItem', { itemId: ds.itemId }); this.local.selectedItemId = null; return; }
         if (action === 'sortInventory') { this.events.emit('game:sortInventory'); return; }
         if (action === 'sellJunk') { this.events.emit('game:sellJunk'); return; }
+        if (action === 'smeltJunk') { this.events.emit('game:smeltJunk'); return; }
+        if (action === 'exchangeRemains') { this.events.emit('game:exchangeRemains'); return; }
+        if (action === 'toggleSellRarity') { this.events.emit('game:toggleSellRarity', { groupId: ds.groupId }); return; }
+        if (action === 'toggleSellClassOnly') { this.events.emit('game:toggleSellClassOnly'); return; }
         if (action === 'refreshShop') { this.events.emit('game:refreshShop'); return; }
         if (action === 'buyPotion') { this.events.emit('game:buyPotion', { kind: ds.kind }); return; }
         if (action === 'buyTownScroll') { this.events.emit('game:buyTownScroll'); return; }
@@ -4468,6 +4581,7 @@ ${boardCards}
         if (action === 'setSkillBranch') { this.events.emit('game:setSkillBranch', { skillId: ds.skillId, branchId: ds.branchId }); return; }
         if (action === 'skillDetail') { this.showSkillPop(ds.skillId); return; }
         if (action === 'openSubAttr') { this.showAttrPop(); return; }
+        if (action === 'openSellPop') { this.showSellPop(); return; }
         if (action === 'spendSubAttr') { this.events.emit('game:allocateSubAttr', { key: ds.attrKey }); return; }
         if (action === 'respecSubAttr') {
             if (!p) return;

@@ -13,6 +13,14 @@ const THREE = window.THREE;
 if (!THREE) throw new Error('THREE_NOT_LOADED: 本地 Three.js 脚本未先于游戏模块执行');
 const { GLTFLoader } = THREE;
 
+/** 武器骨骼挂载调试日志：仅自测夹具或预览调试（?gm=1）下开启。 */
+const DEBUG_WEAPON_LOG = (typeof window !== 'undefined')
+    && (window.__PM_SELF_TEST_ENABLED__ === true
+        || (() => {
+            try { return new URLSearchParams(window.location.search).get('gm') === '1'; }
+            catch { return false; }
+        })());
+
 const loader = new GLTFLoader();
 const loadCache = new Map();
 
@@ -172,7 +180,7 @@ export function attachWeaponToInstance(instance, weaponKey) {
             const bp = new THREE.Vector3();
             weapon.getWorldPosition(wp);
             bone?.getWorldPosition(bp);
-            console.log('[weapon] 挂载完成', weaponKey, 'bone=', bone?.name,
+            if (DEBUG_WEAPON_LOG) console.log('[weapon] 挂载完成', weaponKey, 'bone=', bone?.name,
                 'weaponWorld=', wp.toArray().map((v) => +v.toFixed(2)).join(','),
                 'boneWorld=', bp.toArray().map((v) => +v.toFixed(2)).join(','));
         }

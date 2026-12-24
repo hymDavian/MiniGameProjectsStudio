@@ -37,6 +37,25 @@ const TEXTURE_PATHS = Object.freeze({
     lake_deep: 'public/images/character/generated_20261116_012022_9d7806.webp',
     forest_bark: 'public/images/character/generated_20261116_012109_761f7e.webp',
     forest_leaf_litter: 'public/images/character/generated_20261116_012122_2d925e.webp',
+    bark_crypt: 'public/terrain/prop/bark-crypt.webp',
+    bark_ember: 'public/terrain/prop/bark-ember.webp',
+    bark_abyss: 'public/terrain/prop/bark-abyss.webp',
+});
+
+/** 树冠轮廓图集（透明底 billboard 变体），供后续树/灌木精灵冠层取用。 */
+const CANOPY_PROP = Object.freeze([
+    { key: 'canopy_1', path: 'public/terrain/prop/canopy-1.webp', role: '树冠轮廓变体 1' },
+    { key: 'canopy_2', path: 'public/terrain/prop/canopy-2.webp', role: '树冠轮廓变体 2' },
+    { key: 'canopy_3', path: 'public/terrain/prop/canopy-3.webp', role: '树冠轮廓变体 3' },
+    { key: 'canopy_4', path: 'public/terrain/prop/canopy-4.webp', role: '树冠轮廓变体 4' },
+    { key: 'canopy_5', path: 'public/terrain/prop/canopy-5.webp', role: '树冠轮廓变体 5' },
+    { key: 'canopy_6', path: 'public/terrain/prop/canopy-6.webp', role: '树冠轮廓变体 6' },
+]);
+
+const BARK_BY_THEME = Object.freeze({
+    crypt: 'bark_crypt',
+    ember: 'bark_ember',
+    abyss: 'bark_abyss',
 });
 
 function texture(key) { return TEXTURE_PATHS[key] || ''; }
@@ -75,10 +94,13 @@ const WATER_TEXTURES = Object.freeze([
 
 const EDGE_TEXTURES = Object.freeze([{ key: 'shore_edge', path: texture('forest_dirt_edge'), role: '岸线过渡' }]);
 
-const PROP_TEXTURES = Object.freeze([
-    { key: 'prop_bark', path: texture('forest_bark'), role: '树皮' },
-    { key: 'prop_leaf', path: texture('forest_leaf_litter'), role: '叶冠/落叶' },
-]);
+function propTexturesFor(themeKey) {
+    const barkKey = BARK_BY_THEME[themeKey] || 'forest_bark';
+    return Object.freeze([
+        Object.freeze({ key: 'prop_bark', path: texture(barkKey), role: '树皮' }),
+        Object.freeze({ key: 'prop_leaf', path: texture('forest_leaf_litter'), role: '叶冠/落叶' }),
+    ]);
+}
 
 /** 装饰权重表：model 名对应 renderer3d 的装饰工厂；同主题内按权重分摊出现概率。 */
 const DEFAULT_DECOR = Object.freeze([
@@ -113,7 +135,7 @@ function makeLandscapePack(def) {
         }),
         waterTextures: def.waterTextures || WATER_TEXTURES,
         edgeTextures: EDGE_TEXTURES,
-        propTextures: PROP_TEXTURES,
+        propTextures: def.propTextures || propTexturesFor(def.key),
         blockedRenderer: Object.freeze({
             kind: def.water?.kind || 'lake',
             baseColor: def.water?.deep || p.waterDeep,
@@ -142,6 +164,8 @@ function makeLandscapePack(def) {
         palette: Object.freeze({ ...p }),
     });
 }
+
+export { CANOPY_PROP };
 
 export const LANDSCAPE_PACKS = Object.freeze({
     // 暮林湖岸：柔绿草地 + 青绿湖岸，保留现状基准并统一调色。

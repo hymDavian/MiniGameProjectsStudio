@@ -135,6 +135,9 @@ photorec.*
 **/material/**/*.mp3
 **/material/taptap/
 **/升级材料/**/*.mp4
+# 宣传 / 剪辑草稿：成片视频与剪辑工程文件不入库（公告文案/封面/截图/攻略仍可入库）
+**/更新材料/宣传视频/**
+*.miora
 DO_NOT_READ.txt
 **/DO_NOT_READ.txt
 **/.playwright-cli/

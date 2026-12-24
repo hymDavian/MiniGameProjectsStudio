@@ -14,6 +14,21 @@ import { preloadStartupArt } from './game/artAssets.js';
 if (window.__PM_SELF_TEST_ENABLED__) {
     try { registerProjectSelfTestContract(); } catch (error) { console.warn('[PM-SelfTest] early registration skipped', error); }
 }
+// 移动端长按技能/摇杆时，阻止浏览器默认的文字选择、图片放大预览与系统菜单。
+function installTouchGuards(doc = document) {
+    const editableTarget = (target) => target instanceof Element
+        && Boolean(target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'));
+    const block = (event) => {
+        if (editableTarget(event.target)) return;
+        event.preventDefault();
+    };
+    for (const type of ['contextmenu', 'selectstart', 'dragstart']) {
+        doc.addEventListener(type, block, { capture: true, passive: false });
+    }
+    doc.addEventListener('gesturestart', (event) => event.preventDefault(), { passive: false });
+}
+installTouchGuards();
+
 const rawGameName = gameConfig.gameplay?.gameName;
 const gameName = typeof rawGameName === 'string' ? rawGameName : rawGameName?.value || '暗黑回响';
 document.title = gameName;

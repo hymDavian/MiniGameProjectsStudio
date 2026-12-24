@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T21:11:26.662Z",
+  "generatedAt": "2026-12-24T01:57:05.284Z",
   "quickStart": {
     "readme": "README.md",
     "htmlEntry": "index.html",
@@ -754,6 +754,7 @@
         "addItemToList",
         "removeItemById",
         "findItemById",
+        "isClassIncompatible",
         "canEquip",
         "socketItem",
         "itemStats",
@@ -1017,6 +1018,7 @@
         "./weeklyRift.js",
         "./skillBranches.js",
         "./floatingCategories.js",
+        "./sellFilter.js",
         "./subAttributes.js",
         "./worldstone.js"
       ]
@@ -1150,6 +1152,20 @@
       ]
     },
     {
+      "path": "src/game/sellFilter.js",
+      "purpose": "暗黑回响 · 一键出售条件筛选",
+      "exports": [
+        "SELL_RARITY_GROUPS",
+        "rarityToGroup",
+        "defaultSellSettings",
+        "sanitizeSellSettings",
+        "matchesSellFilter"
+      ],
+      "imports": [
+        "./itemFactory.js"
+      ]
+    },
+    {
       "path": "src/game/sfx.js",
       "purpose": "",
       "exports": [
@@ -1260,6 +1276,26 @@
       ]
     },
     {
+      "path": "src/game/traps.js",
+      "purpose": "暗黑回响 · 地牢机关系统（P0 地面陷阱 + P1 定向/灾害/奖励机关）",
+      "exports": [
+        "spawnTraps",
+        "updateTrap",
+        "unitInRadius",
+        "setTrapVisible",
+        "testBlessingRuntime",
+        "armTrap",
+        "activeTargets",
+        "inCone",
+        "rockLanding",
+        "monsterTrapMult",
+        "monsterImmuneToTrapControl"
+      ],
+      "imports": [
+        "./dungeon.js"
+      ]
+    },
+    {
       "path": "src/game/tutorial.js",
       "purpose": "营地相关教学不在地牢里用营地面板硬切区域。",
       "exports": [
@@ -1324,6 +1360,7 @@
         "./subAttributes.js",
         "./sharedStash.js",
         "./floatingCategories.js",
+        "./sellFilter.js",
         "./styles.js",
         "./dungeon.js",
         "./quests.js",
@@ -1437,7 +1474,9 @@
         "./data/items.js",
         "../config/tuning.js",
         "./floatingCategories.js",
+        "./sellFilter.js",
         "./subAttributes.js",
+        "./traps.js",
         "./sharedStash.js"
       ]
     },

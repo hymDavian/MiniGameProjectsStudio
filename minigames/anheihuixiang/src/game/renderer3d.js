@@ -13,7 +13,7 @@ import { TILE, MAP_W, MAP_H } from './dungeon.js';
 import { CAMP_TILE, CAMP_W, CAMP_H, CAMP_THEME, createCampMap } from './camp.js';
 import {
     floorTextureIndex, mergeWallRuns, groundBlendForTile, landscapePackForTheme, shoreBandForTile,
-    decorKindForTile,
+    decorKindForTile, CANOPY_PROP,
 } from './dungeonLandscape.js';
 import {
     OCCLUSION_PLAYER_HEIGHT, applyCrownOpacity, crownsOccludePlayer, hasTallDecorNear, isTallDecorKind,
@@ -535,6 +535,8 @@ export class ThreeWorldRenderer {
         this.itemTextures = new Map();
         this.fxTexCache = new Map();
         this.artTexCache = new Map();
+        this.canopyTexCache = new Map();
+        this.canopyImgCache = new Map();
         this.glowTexture = makeGlowTexture();
         this.glowTexture.userData.shared = true;
         this.flameTexture = makeFlameTexture();
@@ -553,6 +555,7 @@ export class ThreeWorldRenderer {
         this.shrines = new Map();
         this.eventObjects = new Map();
         this.questObjects = new Map();
+        this.traps = new Map();
         this.flames = [];
         this.torchList = [];
         this.hero = null;
@@ -569,6 +572,9 @@ export class ThreeWorldRenderer {
         this.blockedMaterial = null;
         this.naturalLandscape = null;
         this.naturalDecor = [];
+        this.envMotes = [];
+        this.swayNodes = [];
+        this.groundFog = [];
         this.occluderDecor = [];
         this.decorBatches = [];
         this.naturalLandTiles = [];
@@ -1393,6 +1399,9 @@ export class ThreeWorldRenderer {
         (this.wallDetails || []).forEach((detail) => { detail.visible = false; });
         (this.flames || []).forEach((flame) => { flame.visible = false; });
         this.naturalDecor = [];
+        this.envMotes = [];
+        this.swayNodes = [];
+        this.groundFog = [];
         this.occluderDecor = [];
         this.decorBatches = [];
         const leafColor = cssColor(palette.leaf, '#477247');
@@ -1422,6 +1431,54 @@ export class ThreeWorldRenderer {
             }));
             glow.scale.setScalar(scale);
             return glow;
+        };
+
+        // 树冠 billboard 变体分组与画幅。素材已裁到 alpha bbox（主体贴画布边），
+        // ratio=宽/高；type: tree=整树含干；crown=冠团叠在几何干上；fern=贴地丛。
+        const CANOPY_LAYOUT = {
+            canopy_1: { ratio: 0.719, type: 'tree' },
+            canopy_2: { ratio: 1.101, type: 'crown' },
+            canopy_3: { ratio: 0.922, type: 'tree' },
+            canopy_4: { ratio: 0.842, type: 'tree' },
+            canopy_5: { ratio: 0.845, type: 'crown' },
+            canopy_6: { ratio: 1.086, type: 'fern' },
+        };
+        const TREE_CANOPY = ['canopy_1', 'canopy_3'];
+        const CROWN_CANOPY = ['canopy_2', 'canopy_5'];
+        const FERN_CANOPY = ['canopy_6'];
+        // 树型 billboard 素材是写实插画风（带中心发光与洋红杂边），与低多边形几何场景违和，
+        // 暂回退几何树；蕨丛风格融入场景予以保留。待补块面俯视风树素材后再开启。
+        const TREE_BILLBOARD_ENABLED = false;
+        const pickCanopyKey = (keys, tx, ty, salt) => {
+            const n = hash2(tx * 13 + salt, ty * 17 + salt * 31);
+            return keys[Math.floor(n * keys.length) % keys.length];
+        };
+        const makeCanopySprite = (key, height, tintColor) => {
+            const ratio = CANOPY_LAYOUT[key]?.ratio || 1;
+            const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: null, color: tintColor, transparent: true, depthWrite: false,
+            }));
+            sprite.scale.set(ratio * height, height, 1);
+            sprite.userData.canopyKey = key;
+            return sprite;
+        };
+        // 环境光点登记：记录基础位置/透明度/相位，供 updateEnvMotes 做漂浮 + 呼吸明暗。
+        const registerMote = (sprite, tx, ty, salt, ampY, drift) => {
+            sprite.userData.basePos = sprite.position.clone();
+            sprite.userData.baseOpacity = sprite.material.opacity;
+            sprite.userData.phase = hash2(tx * 7 + salt, ty * 13 + salt) * Math.PI * 2;
+            sprite.userData.freq = 0.0011 + hash2(tx * 17 + salt, ty * 5 + salt) * 0.0011;
+            sprite.userData.ampY = ampY;
+            sprite.userData.drift = drift;
+            this.envMotes.push(sprite);
+        };
+        // 植被风摆登记：记录基准旋转与相位，供 updateSway 做小幅冠层/蕨丛摆动（树干不摆）。
+        const registerSway = (node, tx, ty, salt, amp) => {
+            node.userData.baseRot = node.rotation.clone();
+            node.userData.phase = hash2(tx * 11 + salt, ty * 19 + salt) * Math.PI * 2;
+            node.userData.freq = 0.0008 + hash2(tx * 23 + salt, ty * 7 + salt) * 0.0008;
+            node.userData.amp = amp;
+            this.swayNodes.push(node);
         };
         // 月影林泽的水岸月莲：窄裂缝圆叶（24 段）+ 浅色叶心 + 微光花苞，每片叶随机朝向。
         // 旧版是 12 边形大缺口单色圆片且全图同向，成排出现时像重复的“人头侧影/张开的嘴”。
@@ -1475,81 +1532,177 @@ export class ThreeWorldRenderer {
                 const item = new THREE.Group();
                 item.position.set(tx + 0.5, 0, ty + 0.5);
                 item.userData.tile = tile.idx;
-                const trunk = makeTrunk(1.7, 0.13, 0.21);
-                trunk.position.y = 0.85;
-                const crown = makeCrown(0.58, leafMaterial);
-                crown.position.set(0, 2.0, 0);
-                const crown2 = makeCrown(0.58, leafMaterial);
-                crown2.position.set(0.31, 1.7, 0.09);
-                crown2.scale.setScalar(0.74);
-                crownMeshes = [crown, crown2];
-                item.add(trunk, crown, crown2);
-                item.scale.setScalar(s);
-                group.add(item);
-                this.naturalDecor.push(item);
-                const crowns = crownMeshes.map((crown) => {
-                    const radius = Number(crown.geometry?.parameters?.radius) || 0.5;
-                    const cs = crown.scale;
-                    return {
-                        x: tx + 0.5 + crown.position.x * s,
-                        y: crown.position.y * s,
-                        z: ty + 0.5 + crown.position.z * s,
-                        r: radius * Math.max(cs.x, cs.y, cs.z) * s,
-                    };
-                });
-                item.userData.occluder = { crowns, crownMeshes, opacity: 1, hidden: false };
-                this.occluderDecor.push(item);
+                const useBillboard = !this.lowPower && TREE_BILLBOARD_ENABLED && hash2(tx + 5, ty + 9) < 0.55;
+                if (useBillboard) {
+                    // 整树 billboard：图已含树干；几何树作为贴图未就绪时的兜底。
+                    const key = pickCanopyKey(TREE_CANOPY, tx, ty, 1);
+                    const H = 2.3 * s;
+                    const sprite = makeCanopySprite(key, H, leafTint);
+                    sprite.position.y = H / 2;
+                    registerSway(sprite, tx, ty, 1, 0.02);
+                    const fallback = new THREE.Group();
+                    const fTrunk = makeTrunk(1.7, 0.13, 0.21);
+                    fTrunk.position.y = 0.85;
+                    const fCrown = makeCrown(0.58, leafMaterial);
+                    fCrown.position.set(0, 2.0, 0);
+                    const fCrown2 = makeCrown(0.58, leafMaterial);
+                    fCrown2.position.set(0.31, 1.7, 0.09);
+                    fCrown2.scale.setScalar(0.74);
+                    fallback.add(fTrunk, fCrown, fCrown2);
+                    sprite.userData.fallback = fallback;
+                    item.add(fallback, sprite);
+                    item.scale.setScalar(s);
+                    group.add(item);
+                    this.naturalDecor.push(item);
+                    const crowns = [{ x: tx + 0.5, y: 1.6 * s, z: ty + 0.5, r: 0.62 * s }];
+                    item.userData.occluder = { crowns, crownMeshes: [sprite], opacity: 1, hidden: false };
+                    item.userData.canopySprites = [sprite];
+                    this.occluderDecor.push(item);
+                } else {
+                    const trunk = makeTrunk(1.7, 0.13, 0.21);
+                    trunk.position.y = 0.85;
+                    const crown = makeCrown(0.58, leafMaterial);
+                    crown.position.set(0, 2.0, 0);
+                    const crown2 = makeCrown(0.58, leafMaterial);
+                    crown2.position.set(0.31, 1.7, 0.09);
+                    crown2.scale.setScalar(0.74);
+                    crownMeshes = [crown, crown2];
+                    registerSway(crown, tx, ty, 1, 0.035);
+                    registerSway(crown2, tx, ty, 2, 0.045);
+                    item.add(trunk, crown, crown2);
+                    item.scale.setScalar(s);
+                    group.add(item);
+                    this.naturalDecor.push(item);
+                    const crowns = crownMeshes.map((crown) => {
+                        const radius = Number(crown.geometry?.parameters?.radius) || 0.5;
+                        const cs = crown.scale;
+                        return {
+                            x: tx + 0.5 + crown.position.x * s,
+                            y: crown.position.y * s,
+                            z: ty + 0.5 + crown.position.z * s,
+                            r: radius * Math.max(cs.x, cs.y, cs.z) * s,
+                        };
+                    });
+                    item.userData.occluder = { crowns, crownMeshes, opacity: 1, hidden: false };
+                    this.occluderDecor.push(item);
+                }
             } else if (kind === 'maple') {
                 // 枫树冠抬高到 2.08 并整体收窄约 12%，避免大树冠压到主角头顶形成遮挡墙。
                 const item = new THREE.Group();
                 item.position.set(tx + 0.5, 0, ty + 0.5);
                 item.userData.tile = tile.idx;
-                const trunk = makeTrunk(1.72, 0.11, 0.2);
-                trunk.position.y = 0.86;
-                const crown = makeCrown(0.72, leafAltMaterial);
-                crown.position.set(0, 2.08, 0);
-                crown.scale.set(1.02, 0.74, 0.94);
-                const crown2 = makeCrown(0.44, leafMaterial);
-                crown2.position.set(-0.32, 1.76, 0.1);
-                const crown3 = makeCrown(0.37, leafAltMaterial);
-                crown3.position.set(0.3, 1.9, -0.16);
-                crownMeshes = [crown, crown2, crown3];
-                item.add(trunk, crown, crown2, crown3);
-                item.scale.setScalar(s);
-                group.add(item);
-                this.naturalDecor.push(item);
-                const crowns = crownMeshes.map((crown) => {
-                    const radius = Number(crown.geometry?.parameters?.radius) || 0.5;
-                    const cs = crown.scale;
-                    return {
-                        x: tx + 0.5 + crown.position.x * s,
-                        y: crown.position.y * s,
-                        z: ty + 0.5 + crown.position.z * s,
-                        r: radius * Math.max(cs.x, cs.y, cs.z) * s,
-                    };
-                });
-                item.userData.occluder = { crowns, crownMeshes, opacity: 1, hidden: false };
-                this.occluderDecor.push(item);
+                const useBillboard = !this.lowPower && TREE_BILLBOARD_ENABLED && hash2(tx + 11, ty + 3) < 0.5;
+                if (useBillboard) {
+                    // 冠团 billboard：保留几何树干，冠球替换为贴图 Sprite。
+                    const key = pickCanopyKey(CROWN_CANOPY, tx, ty, 2);
+                    const trunk = makeTrunk(1.72, 0.11, 0.2);
+                    trunk.position.y = 0.86;
+                    const H = 1.35 * s;
+                    const sprite = makeCanopySprite(key, H, leafTint);
+                    sprite.position.set(0, 1.95 * s, 0);
+                    registerSway(sprite, tx, ty, 3, 0.02);
+                    const fallback = new THREE.Group();
+                    const fCrown = makeCrown(0.72, leafAltMaterial);
+                    fCrown.position.set(0, 2.08, 0);
+                    fCrown.scale.set(1.02, 0.74, 0.94);
+                    fallback.add(fCrown);
+                    sprite.userData.fallback = fallback;
+                    item.add(trunk, fallback, sprite);
+                    item.scale.setScalar(s);
+                    group.add(item);
+                    this.naturalDecor.push(item);
+                    const crowns = [{ x: tx + 0.5, y: 1.95 * s, z: ty + 0.5, r: 0.7 * s }];
+                    item.userData.occluder = { crowns, crownMeshes: [sprite], opacity: 1, hidden: false };
+                    item.userData.canopySprites = [sprite];
+                    this.occluderDecor.push(item);
+                } else {
+                    const trunk = makeTrunk(1.72, 0.11, 0.2);
+                    trunk.position.y = 0.86;
+                    const crown = makeCrown(0.72, leafAltMaterial);
+                    crown.position.set(0, 2.08, 0);
+                    crown.scale.set(1.02, 0.74, 0.94);
+                    const crown2 = makeCrown(0.44, leafMaterial);
+                    crown2.position.set(-0.32, 1.76, 0.1);
+                    const crown3 = makeCrown(0.37, leafAltMaterial);
+                    crown3.position.set(0.3, 1.9, -0.16);
+                    crownMeshes = [crown, crown2, crown3];
+                    registerSway(crown, tx, ty, 3, 0.03);
+                    registerSway(crown2, tx, ty, 4, 0.04);
+                    registerSway(crown3, tx, ty, 5, 0.04);
+                    item.add(trunk, crown, crown2, crown3);
+                    item.scale.setScalar(s);
+                    group.add(item);
+                    this.naturalDecor.push(item);
+                    const crowns = crownMeshes.map((crown) => {
+                        const radius = Number(crown.geometry?.parameters?.radius) || 0.5;
+                        const cs = crown.scale;
+                        return {
+                            x: tx + 0.5 + crown.position.x * s,
+                            y: crown.position.y * s,
+                            z: ty + 0.5 + crown.position.z * s,
+                            r: radius * Math.max(cs.x, cs.y, cs.z) * s,
+                        };
+                    });
+                    item.userData.occluder = { crowns, crownMeshes, opacity: 1, hidden: false };
+                    this.occluderDecor.push(item);
+                }
             } else if (kind === 'dead_tree') {
                 const item = new THREE.Group();
                 item.position.set(tx + 0.5, 0, ty + 0.5);
                 item.userData.tile = tile.idx;
-                const trunk = makeTrunk(1.9, 0.08, 0.2);
-                trunk.position.y = 0.95;
-                const branch = makeTrunk(0.95, 0.05, 0.11);
-                branch.position.set(0.28, 1.55, 0);
-                branch.rotation.z = -0.85;
-                const branch2 = makeTrunk(0.8, 0.04, 0.09);
-                branch2.position.set(-0.24, 1.4, 0.06);
-                branch2.rotation.z = 0.78;
-                branch2.rotation.x = 0.3;
-                item.add(trunk, branch, branch2);
+                const useBillboard = !this.lowPower && TREE_BILLBOARD_ENABLED && hash2(tx + 17, ty + 23) < 0.5;
+                if (useBillboard) {
+                    const H = 2.1 * s;
+                    const sprite = makeCanopySprite('canopy_4', H, leafTint);
+                    sprite.position.y = H / 2;
+                    const fallback = new THREE.Group();
+                    const fTrunk = makeTrunk(1.9, 0.08, 0.2);
+                    fTrunk.position.y = 0.95;
+                    const fBranch = makeTrunk(0.95, 0.05, 0.11);
+                    fBranch.position.set(0.28, 1.55, 0);
+                    fBranch.rotation.z = -0.85;
+                    const fBranch2 = makeTrunk(0.8, 0.04, 0.09);
+                    fBranch2.position.set(-0.24, 1.4, 0.06);
+                    fBranch2.rotation.z = 0.78;
+                    fBranch2.rotation.x = 0.3;
+                    fallback.add(fTrunk, fBranch, fBranch2);
+                    sprite.userData.fallback = fallback;
+                    item.add(fallback, sprite);
+                    item.userData.canopySprites = [sprite];
+                } else {
+                    const trunk = makeTrunk(1.9, 0.08, 0.2);
+                    trunk.position.y = 0.95;
+                    const branch = makeTrunk(0.95, 0.05, 0.11);
+                    branch.position.set(0.28, 1.55, 0);
+                    branch.rotation.z = -0.85;
+                    const branch2 = makeTrunk(0.8, 0.04, 0.09);
+                    branch2.position.set(-0.24, 1.4, 0.06);
+                    branch2.rotation.z = 0.78;
+                    branch2.rotation.x = 0.3;
+                    item.add(trunk, branch, branch2);
+                }
                 item.scale.setScalar(s);
                 group.add(item);
                 this.naturalDecor.push(item);
             } else if (kind === 'bush') {
-                pushBatch('bushA', this.shared.ico, leafMaterial, tile.idx, tx, ty, [0, 0.32, 0], [0, 0, 0], [0.35 * s, 0.35 * s, 0.35 * s]);
-                pushBatch('bushB', this.shared.ico, leafAltMaterial, tile.idx, tx, ty, [0.25, 0.24, 0.06], [0, 0, 0], [0.35 * 0.72 * s, 0.35 * 0.72 * s, 0.35 * 0.72 * s]);
+                const useFern = !this.lowPower && hash2(tx + 29, ty + 31) < 0.35;
+                if (useFern) {
+                    const item = new THREE.Group();
+                    item.position.set(tx + 0.5, 0, ty + 0.5);
+                    item.userData.tile = tile.idx;
+                    const H = 0.7 * s;
+                    const sprite = makeCanopySprite('canopy_6', H, leafTint);
+                    sprite.position.y = H / 2;
+                    registerSway(sprite, tx, ty, 6, 0.05);
+                    item.add(sprite);
+                    item.userData.canopySprites = [sprite];
+                    item.scale.setScalar(s);
+                    group.add(item);
+                    this.naturalDecor.push(item);
+                } else {
+                    pushBatch('bushA', this.shared.ico, leafMaterial, tile.idx, tx, ty, [0, 0.32, 0], [0, 0, 0], [0.35 * s, 0.35 * s, 0.35 * s]);
+                    pushBatch('bushB', this.shared.ico, leafAltMaterial, tile.idx, tx, ty, [0.25, 0.24, 0.06], [0, 0, 0], [0.35 * 0.72 * s, 0.35 * 0.72 * s, 0.35 * 0.72 * s]);
+                }
             } else if (kind === 'rock') {
                 pushBatch('rock', this.shared.dodeca, rockMaterial, tile.idx, tx, ty, [0, 0.22, 0], [0, 0, 0],
                     [0.27 * 1.25 * s, 0.27 * 0.72 * s, 0.27 * 0.9 * s]);
@@ -1608,6 +1761,8 @@ export class ThreeWorldRenderer {
                 mote.position.set(0.16, 0.45, 0.1);
                 const mote2 = makeGlowSprite(mote2Color, 0.1, 0.42);
                 mote2.position.set(-0.2, 0.62, -0.12);
+                registerMote(mote, tx, ty, 1, 0.06, 0.04);
+                registerMote(mote2, tx, ty, 2, 0.08, 0.05);
                 item.add(mote, mote2);
                 item.scale.setScalar(s);
                 group.add(item);
@@ -1620,6 +1775,8 @@ export class ThreeWorldRenderer {
                 wisp.position.set(0.1, 0.75, 0);
                 const core = makeGlowSprite(cssColor('#ffffff'), 0.11, 0.85);
                 core.position.set(0.1, 0.75, 0);
+                registerMote(wisp, tx, ty, 3, 0.12, 0.06);
+                registerMote(core, tx, ty, 3, 0.12, 0.06);
                 item.add(wisp, core);
                 item.scale.setScalar(s);
                 group.add(item);
@@ -1630,6 +1787,7 @@ export class ThreeWorldRenderer {
                 item.userData.tile = tile.idx;
                 const glow = makeGlowSprite(particleColor, 0.18, 0.65);
                 glow.position.set(0.16, 0.45, 0.1);
+                registerMote(glow, tx, ty, 5, 0.08, 0.05);
                 item.add(glow);
                 item.scale.setScalar(s);
                 group.add(item);
@@ -1670,6 +1828,36 @@ export class ThreeWorldRenderer {
             mesh.userData.batch = { tiles, bases };
             group.add(mesh);
             this.decorBatches.push(mesh);
+        }
+        // E4 地面雾团：贴地压扁柔盘分远近两层，NormalBlending 低透明度弥漫，缓慢水平漂移 + 呼吸明暗。
+        if (!this.lowPower) {
+            const fogBase = cssColor(map.theme?.fog, '#05060a');
+            const fogCount = Math.max(4, Math.floor(MAP_W * MAP_H / 44));
+            for (let layer = 0; layer < 2; layer++) {
+                const near = layer === 0;
+                const fogColor = near
+                    ? fogBase.clone().lerp(cssColor('#ffffff'), 0.10)
+                    : fogBase.clone().multiplyScalar(0.85);
+                for (let i = 0; i < fogCount; i++) {
+                    const rx = hash2(i * 13 + layer, 7);
+                    const rz = hash2(i * 17, layer * 11 + 3);
+                    const baseOp = near ? 0.05 + hash2(i, layer) * 0.03 : 0.07 + hash2(i + 5, layer) * 0.04;
+                    const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+                        map: this.glowTexture, color: fogColor.clone(), transparent: true,
+                        opacity: baseOp, blending: THREE.NormalBlending, depthWrite: false, fog: true,
+                    }));
+                    const sc = near ? 2.4 + hash2(i * 3, layer) * 1.2 : 1.4 + hash2(i, layer * 7) * 0.8;
+                    sp.scale.set(sc, sc * 0.62, 1);
+                    sp.position.set(0.5 + rx * (MAP_W - 1), near ? 0.16 : 0.22, 0.5 + rz * (MAP_H - 1));
+                    sp.userData.basePos = sp.position.clone();
+                    sp.userData.baseOpacity = baseOp;
+                    sp.userData.phase = hash2(i * 7 + layer, i * 13) * Math.PI * 2;
+                    sp.userData.freq = 0.0006 + hash2(i * 11, layer * 5) * 0.0006;
+                    sp.userData.drift = near ? 0.35 : 0.22;
+                    this.groundFog.push(sp);
+                    group.add(sp);
+                }
+            }
         }
         this.mapGroup.add(group);
         this.updateNaturalLandscape(run);
@@ -1731,6 +1919,16 @@ export class ThreeWorldRenderer {
         for (const item of this.naturalDecor) {
             const idx = item.userData.tile;
             item.visible = !!(map.visible[idx] === 1 || (map.lit && map.lit[idx] === 1) || map.explored[idx] === 1);
+            const sprites = item.userData.canopySprites;
+            if (sprites) {
+                for (const sprite of sprites) {
+                    this.applyCanopyMap(sprite);
+                    // 贴图就绪后隐藏几何兜底；未就绪/失败则保留兜底树。
+                    if (sprite.material.map && sprite.userData.fallback) {
+                        sprite.userData.fallback.visible = false;
+                    }
+                }
+            }
         }
         // 合批装饰：按地块迷雾恢复/隐藏实例（隐藏实例沉到地表下，避免参与视锥与绘制）。
         const batchDummy = this.batchDummy || (this.batchDummy = new THREE.Object3D());
@@ -2384,21 +2582,24 @@ export class ThreeWorldRenderer {
         const torchTint = this.colorFor(torchColor, '#ffab5a');
         this.torchLights.forEach((light) => light.color.copy(torchTint));
 
-        // 最近两处已探索火把提供局部暖光
-        const nearest = [];
+        // 最近三处已探索火把提供局部暖光：线性维护 Top-3 最小距离，免每帧排序与临时数组。
+        const nearest = [null, null, null];
+        const nearestD = [Infinity, Infinity, Infinity];
         for (const t of this.torchList) {
             const tx = Math.floor(t.x / TILE);
             const ty = Math.floor(t.y / TILE);
             const explored = run.map.explored[ty * MAP_W + tx] === 1;
             if (!explored) continue;
             const d = (t.x - p.x) * (t.x - p.x) + (t.y - p.y) * (t.y - p.y);
-            if (nearest.length < 3) {
-                nearest.push({ t, d });
-                nearest.sort((a, b) => a.d - b.d);
-            } else if (d < nearest[2].d) {
-                nearest[2] = { t, d };
-                nearest.sort((a, b) => a.d - b.d);
+            if (d >= nearestD[2]) continue;
+            let k = 2;
+            while (k > 0 && d < nearestD[k - 1]) {
+                nearest[k] = nearest[k - 1];
+                nearestD[k] = nearestD[k - 1];
+                k--;
             }
+            nearest[k] = t;
+            nearestD[k] = d;
         }
         const flicker = 1 + Math.sin(this.time * 0.012) * 0.12;
         const intensities = [1.85, 1.4, 1.0];
@@ -2406,7 +2607,7 @@ export class ThreeWorldRenderer {
             const pick = nearest[i];
             const light = this.torchLights[i];
             if (pick) {
-                light.position.set(pick.t.x * U, 1.0, pick.t.y * U);
+                light.position.set(pick.x * U, 1.0, pick.y * U);
                 light.intensity = this.naturalLandscape ? 0 : intensities[i] * flicker;
             } else {
                 light.intensity = 0;
@@ -2431,10 +2632,14 @@ export class ThreeWorldRenderer {
         this.syncProjectiles(run);
         this.syncGroundItems(run);
         this.syncBlessingShrines(run);
+        this.syncTrapProps(run);
         this.syncEventObjects(run);
         this.syncQuestInteractables(run);
         this.syncEffects(run);
         this.syncTelegraphs(run);
+        this.updateEnvMotes();
+        this.updateSway();
+        this.updateGroundFog();
         this.updateWhirlFx(world);
         this.updateOrbFlashFx(world);
 
@@ -2491,6 +2696,9 @@ export class ThreeWorldRenderer {
         this.exitPortal = null;
         this.naturalLandscape = null;
         this.naturalDecor = [];
+        this.envMotes = [];
+        this.swayNodes = [];
+        this.groundFog = [];
         this.occluderDecor = [];
         this.decorBatches = [];
     }
@@ -2613,6 +2821,267 @@ export class ThreeWorldRenderer {
         entry.group.add(group);
         entry.bodyFx = { group, flames, chills, sparks, scale };
         return entry.bodyFx;
+    }
+
+    /**
+     * 档位标识特效（阶段 2）：精英 / 冠军 / Boss 挂地面旋转光纹 + 周身 mote；Boss 额外绕身火焰环；
+     * 背面放大壳 + 加法描边色做低成本轮廓光（免后处理）。lowPower 档关闭壳 / mote / 火焰环 / 残像 / 词缀形态 / 雾气，退回单环。
+     * 壳与光纹挂在顶层 group，不进 body 子组，避免生产 GLB 隐藏身体时被一并移除。
+     */
+    ensureRankFx(entry, m) {
+        if (entry.rankFx) return entry.rankFx;
+        const scale = Math.max(0.72, Math.min(2.3, (m.radius || 14) / 14));
+        const group = new THREE.Group();
+        // 背面壳：BackSide 只渲染放大壳内表面，加法混合透出边缘轮廓光。
+        const shell = new THREE.Mesh(this.shared.sphere, new THREE.MeshBasicMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.26,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            side: THREE.BackSide,
+        }));
+        shell.scale.set(0.95 * scale, 1.2 * scale, 0.95 * scale);
+        shell.position.y = 0.85 * scale;
+        // 地面旋转光纹底盘。
+        const disc = new THREE.Mesh(this.shared.disc, this.makeFxMaterial('#ffffff', 0.18));
+        disc.rotation.x = -Math.PI / 2;
+        disc.position.y = 0.04;
+        disc.scale.setScalar(0.85 * scale);
+        // 周身环绕 mote（低模机不生成）。
+        const motes = [];
+        const moteCount = this.lowPower ? 0 : 5;
+        for (let i = 0; i < moteCount; i++) {
+            const mote = this.makeFxSprite(this.glowTexture, '#ffffff', 0.7);
+            const angle = (i / moteCount) * Math.PI * 2;
+            mote.userData.angle = angle;
+            mote.userData.phase = i * 1.31;
+            mote.userData.radius = 0.62 * scale;
+            mote.position.set(Math.cos(angle) * 0.62 * scale, 0.9 * scale, Math.sin(angle) * 0.62 * scale);
+            mote.scale.set(0.1, 0.16, 1);
+            group.add(mote);
+            motes.push(mote);
+        }
+        // Boss 绕身火焰环（低模机不生成）。
+        const flames = this.lowPower
+            ? []
+            : this.spawnFlameRing(group, '#ffffff', 10, 0.7 * scale, 0.3 * scale, 0.12 * scale);
+
+        // 冠军虚影残像：身后延迟偏移的半透 glow 团（低模机不生成）。
+        const afterimages = [];
+        if (m.isChampion && !this.lowPower) {
+            for (let i = 0; i < 2; i++) {
+                const ghost = this.makeFxSprite(this.glowTexture, '#6f8cff', 0.22);
+                ghost.userData.phase = i * 1.9;
+                ghost.userData.depth = (i + 1) * 0.22 * scale;
+                ghost.scale.set(0.7 * scale, 0.9 * scale, 1);
+                group.add(ghost);
+                afterimages.push(ghost);
+            }
+        }
+
+        // 精英词缀差异化周身形态：按主词缀 key 选几何 / 纹理与行为（低模机不生成）。
+        const affixBits = [];
+        if (m.isElite && !this.lowPower) {
+            const affix = (m.eliteMods && m.eliteMods[0]) || null;
+            const kind = this.affixRankKind(affix?.key);
+            const n = kind === 'shard' ? 4 : kind === 'ghost' ? 2 : 3;
+            for (let i = 0; i < n; i++) {
+                const angle = (i / n) * Math.PI * 2;
+                const phase = i * 1.31;
+                let bit;
+                if (kind === 'shard') {
+                    bit = new THREE.Mesh(this.shared.shard, this.makeFxMaterial(affix?.color || '#c9c4b4', 0.55));
+                    bit.scale.set(0.12 * scale, 0.55 * scale, 0.12 * scale);
+                    bit.position.set(Math.cos(angle) * 0.66 * scale, 0.3 * scale, Math.sin(angle) * 0.66 * scale);
+                    bit.rotation.z = Math.sin(angle) * 0.3;
+                } else if (kind === 'flame') {
+                    bit = this.makeFlameSprite(affix?.color || '#ff7a3c', 0.7, phase);
+                    bit.scale.set(0.2 * scale, 0.4 * scale, 1);
+                } else {
+                    bit = this.makeFxSprite(this.glowTexture, affix?.color || '#ffffff', 0.6);
+                    const s = kind === 'ghost' ? 0.5 * scale : 0.13 * scale;
+                    bit.scale.set(s, kind === 'ghost' ? s * 1.2 : s * 1.4, 1);
+                }
+                bit.userData.kind = kind;
+                bit.userData.angle = angle;
+                bit.userData.phase = phase;
+                bit.userData.radius = (kind === 'ghost' ? 0.3 : 0.6) * scale;
+                bit.userData.baseScale = bit.scale.x;
+                group.add(bit);
+                affixBits.push(bit);
+            }
+        }
+
+        // Boss 雾气：身侧低透明雾团 + 地面雾盘（低模机不生成）。
+        const mists = [];
+        let mistDisc = null;
+        if (m.isBoss && !this.lowPower) {
+            mistDisc = new THREE.Mesh(this.shared.disc, this.makeFxMaterial('#ffffff', 0.1));
+            mistDisc.rotation.x = -Math.PI / 2;
+            mistDisc.position.y = 0.03;
+            mistDisc.scale.setScalar(1.25 * scale);
+            group.add(mistDisc);
+            for (let i = 0; i < 3; i++) {
+                const mist = this.makeFxSprite(this.glowTexture, '#ffffff', 0.12);
+                const angle = (i / 3) * Math.PI * 2;
+                mist.userData.angle = angle;
+                mist.userData.phase = i * 2.1;
+                mist.userData.radius = 0.85 * scale;
+                mist.scale.set(0.8 * scale, 0.5 * scale, 1);
+                group.add(mist);
+                mists.push(mist);
+            }
+        }
+
+        group.add(shell, disc);
+        group.visible = false;
+        entry.group.add(group);
+        entry.rankFx = { group, shell, disc, motes, flames, afterimages, affixBits, mists, mistDisc, scale };
+        return entry.rankFx;
+    }
+
+    /** 精英词缀主词缀 → 周身形态类别；未知词缀回退普通 glow mote。 */
+    affixRankKind(key) {
+        switch (key) {
+            case 'berserk': return 'flame';
+            case 'sturdy': return 'shard';
+            case 'cold_enchanted': return 'ice';
+            case 'fire_enchanted': return 'flame';
+            case 'light_enchanted': return 'spark';
+            case 'vampiric': return 'blood';
+            case 'spectral': return 'ghost';
+            case 'summoner': return 'spore';
+            default: return 'mote';
+        }
+    }
+
+    /** 逐帧更新档位标识：按 Boss / 精英 / 冠军取色，做呼吸脉冲、光纹旋转与 mote / 火焰环绕。 */
+    updateRankFx(entry, m, now) {
+        const isBoss = !!m.isBoss;
+        const elite = !!m.isElite;
+        const champ = !!m.isChampion;
+        const show = isBoss || elite || champ;
+        if (!show) return;
+        const fx = this.ensureRankFx(entry, m);
+        fx.group.visible = true;
+        const t = this.time;
+        const baseColor = isBoss
+            ? '#f2d45c'
+            : champ
+                ? '#6f8cff'
+                : (m.eliteAura || m.accent || '#e0a83f');
+        const color = this.colorFor(baseColor);
+        // 描边壳（低端机关闭）。
+        fx.shell.visible = !this.lowPower;
+        if (fx.shell.visible) {
+            fx.shell.material.color.copy(color);
+            fx.shell.material.opacity = 0.24 + 0.06 * Math.sin(t * 0.006);
+            const s = 1 + 0.03 * Math.sin(t * 0.006);
+            fx.shell.scale.set(0.95 * fx.scale * s, 1.2 * fx.scale * s, 0.95 * fx.scale * s);
+        }
+        // 地面光纹旋转。
+        fx.disc.material.color.copy(color);
+        fx.disc.rotation.z = t * 0.0015;
+        fx.disc.material.opacity = isBoss ? 0.22 : 0.16;
+        // 周身 mote 环绕漂浮。
+        for (const mote of fx.motes) {
+            mote.material.color.copy(color);
+            const ph = mote.userData.phase;
+            const a = mote.userData.angle + t * 0.0012;
+            mote.position.set(
+                Math.cos(a) * mote.userData.radius,
+                0.85 * fx.scale + Math.sin(t * 0.004 + ph) * 0.12 * fx.scale,
+                Math.sin(a) * mote.userData.radius,
+            );
+            const b = 0.8 + 0.25 * Math.sin(t * 0.008 + ph);
+            mote.scale.set(0.1 * b, 0.16 * b, 1);
+            mote.material.opacity = 0.55 + 0.2 * Math.sin(t * 0.009 + ph);
+        }
+        // Boss 火焰环呼吸。
+        for (const f of fx.flames) {
+            f.material.color.copy(color);
+            const ph = f.userData.phase;
+            const b = 0.85 + 0.2 * Math.sin(t * 0.008 + ph);
+            f.scale.set(f.userData.baseScale * 0.6 * b, f.userData.baseScale * 1.18 * b, 1);
+            f.material.opacity = 0.6 + 0.15 * Math.sin(t * 0.011 + ph);
+        }
+        // 冠军虚影残像：沿朝向身后延迟偏移，相位闪烁淡出。
+        const dir = m.facingDir || { x: 1, y: 0 };
+        for (const ghost of fx.afterimages) {
+            const ph = ghost.userData.phase;
+            const fade = 0.14 + 0.1 * Math.abs(Math.sin(t * 0.005 + ph));
+            ghost.material.opacity = fade;
+            ghost.position.set(
+                -dir.x * ghost.userData.depth + Math.sin(t * 0.003 + ph) * 0.05,
+                0.7 * fx.scale + Math.sin(t * 0.004 + ph) * 0.08 * fx.scale,
+                -dir.y * ghost.userData.depth,
+            );
+            const b = 0.9 + 0.12 * Math.sin(t * 0.006 + ph);
+            ghost.scale.set(ghost.userData.baseScale * b, ghost.userData.baseScale * 1.2 * b, 1);
+        }
+        // 精英词缀周身形态：按类别更新环绕 / 漂浮 / 明暗。
+        for (const bit of fx.affixBits) {
+            const kind = bit.userData.kind;
+            this.applyFlamePuffMap(bit);
+            const ph = bit.userData.phase;
+            const a = bit.userData.angle + t * (kind === 'spark' ? 0.002 : 0.001);
+            const r = bit.userData.radius;
+            if (kind === 'shard') {
+                bit.position.set(Math.cos(a) * r, 0.3 * fx.scale, Math.sin(a) * r);
+                bit.rotation.y = a;
+                continue;
+            }
+            let y = 0.85 * fx.scale;
+            let sx = bit.userData.baseScale;
+            let sy = bit.userData.baseScale * 1.4;
+            let opacity = 0.55;
+            if (kind === 'flame') {
+                y = 0.75 * fx.scale + Math.sin(t * 0.004 + ph) * 0.1 * fx.scale;
+                const b = 0.85 + 0.2 * Math.sin(t * 0.008 + ph);
+                sx = bit.userData.baseScale * b; sy = bit.userData.baseScale * 1.18 * b;
+                opacity = 0.6 + 0.15 * Math.sin(t * 0.011 + ph);
+            } else if (kind === 'ice') {
+                y = 0.95 * fx.scale + Math.sin(t * 0.003 + ph) * 0.06 * fx.scale;
+                opacity = 0.4 + 0.1 * Math.sin(t * 0.005 + ph);
+            } else if (kind === 'spark') {
+                opacity = 0.35 + 0.55 * Math.abs(Math.sin(t * 0.016 + ph));
+                sx = sy = bit.userData.baseScale * (0.8 + 0.4 * Math.abs(Math.sin(t * 0.016 + ph)));
+            } else if (kind === 'blood') {
+                y = 0.7 * fx.scale + Math.sin(t * 0.003 + ph) * 0.08 * fx.scale;
+                opacity = 0.45 + 0.15 * Math.sin(t * 0.007 + ph);
+            } else if (kind === 'ghost') {
+                y = 0.8 * fx.scale + Math.sin(t * 0.0035 + ph) * 0.12 * fx.scale;
+                const b = 0.9 + 0.15 * Math.sin(t * 0.006 + ph);
+                sx = bit.userData.baseScale * b; sy = bit.userData.baseScale * 1.2 * b;
+                opacity = 0.2 + 0.08 * Math.sin(t * 0.005 + ph);
+            } else if (kind === 'spore') {
+                const rise = ((t * 0.0004 + ph * 0.3) % 1);
+                y = 0.3 + rise * 1.1 * fx.scale;
+                opacity = Math.sin(rise * Math.PI) * 0.6;
+            }
+            bit.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+            bit.scale.set(sx, sy, 1);
+            bit.material.opacity = opacity;
+        }
+        // Boss 雾气：雾盘呼吸 + 雾团慢速绕身漂浮。
+        if (fx.mistDisc) {
+            fx.mistDisc.material.color.copy(color);
+            fx.mistDisc.material.opacity = 0.08 + 0.03 * Math.sin(t * 0.002);
+        }
+        for (const mist of fx.mists) {
+            mist.material.color.copy(color);
+            const ph = mist.userData.phase;
+            const a = mist.userData.angle + t * 0.0006;
+            mist.position.set(
+                Math.cos(a) * mist.userData.radius,
+                0.35 * fx.scale + Math.sin(t * 0.0025 + ph) * 0.15 * fx.scale,
+                Math.sin(a) * mist.userData.radius,
+            );
+            const b = 1 + 0.12 * Math.sin(t * 0.003 + ph);
+            mist.scale.set(0.8 * fx.scale * b, 0.5 * fx.scale * b, 1);
+            mist.material.opacity = 0.1 + 0.04 * Math.sin(t * 0.003 + ph);
+        }
     }
 
     /** 逐帧更新身上附着 fx：按燃烧/冰缓/禁滞切换可见性，并做呼吸漂浮。 */
@@ -2765,6 +3234,7 @@ export class ThreeWorldRenderer {
             if (rooted && !rootFx) rootFx = this.ensureRootFx(entry, m);
             if (rootFx) rootFx.group.visible = rooted;
             this.updateBodyFx(entry, m, now);
+            this.updateRankFx(entry, m, now);
             this.updateBadges(entry, m, now);
             if (rooted && rootFx) {
                 const pulse = 0.5 + 0.5 * Math.sin(this.time * 0.012);
@@ -3402,10 +3872,10 @@ export class ThreeWorldRenderer {
                 let flame = null;
                 const trail = [];
                 if (p.sourceSkill === 'fireball') {
-                    flame = this.makeFxSprite(this.flameTexture, p.color || '#ff8a3c', 0.9);
+                    flame = this.makeFlameSprite(p.color || '#ff8a3c', 0.9, 0);
                     group.add(flame);
                     for (let i = 0; i < 5; i++) {
-                        const wisp = this.makeFxSprite(this.flameTexture, p.color || '#ff8a3c', 0.5);
+                        const wisp = this.makeFlameSprite(p.color || '#ff8a3c', 0.5, i);
                         group.add(wisp);
                         trail.push(wisp);
                     }
@@ -3423,6 +3893,7 @@ export class ThreeWorldRenderer {
             const life = p.maxTtl ? Math.max(0, Math.min(1, p.ttl / p.maxTtl)) : 1;
             entry.material.opacity = 0.55 + life * 0.45;
             if (entry.flame) {
+                this.applyFlamePuffMap(entry.flame);
                 const flick = 0.86 + 0.14 * Math.sin(this.time * 0.02 + p.x * 0.05);
                 entry.flame.scale.set(radius * 3.4 * flick, radius * 5.6 * flick, 1);
                 entry.flame.material.opacity = (0.55 + life * 0.35) * flick;
@@ -3435,6 +3906,7 @@ export class ThreeWorldRenderer {
                 const ny = p.vy / speed;
                 for (let i = 0; i < entry.trail.length; i++) {
                     const wisp = entry.trail[i];
+                    this.applyFlamePuffMap(wisp);
                     const d = 0.16 + i * 0.19 + Math.sin(this.time * 0.02 + i) * 0.03;
                     wisp.position.set(-nx * d, -0.08 - i * 0.035, -ny * d);
                     const shrink = 1 - i * 0.14;
@@ -3652,6 +4124,137 @@ export class ThreeWorldRenderer {
             if (!seen.has(uid)) {
                 disposeGroup(entry.group);
                 this.shrines.delete(uid);
+            }
+        }
+    }
+
+    /**
+     * 地牢机关静态外观：地面圆盘 + 低伏尖刺/暗火纹路，不新增贴图。
+     * 预警/激活闪烁由 fx 层（syncEffects）叠加；这里只负责常驻几何与状态明暗。
+     */
+    syncTrapProps(run) {
+        const seen = this.scratchSeen();
+        let count = 0;
+        for (const trap of run.traps || []) {
+            if (!trap.alive) continue;
+            if (count >= 16) break;
+            count++;
+            seen.add(trap.id);
+            let entry = this.traps.get(trap.id);
+            if (!entry) {
+                const group = new THREE.Group();
+                const color = cssColor(trap.color || '#c8b89a', '#c8b89a');
+                const discMat = new THREE.MeshBasicMaterial({
+                    color, transparent: true, opacity: 0.22,
+                    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+                });
+                const disc = new THREE.Mesh(this.shared.ring, discMat);
+                disc.rotation.x = -Math.PI / 2;
+                disc.scale.setScalar(trap.radius / TILE);
+                disc.position.y = 0.03;
+                group.add(disc);
+                const spikes = [];
+                const bubbles = [];
+                let inner = null;
+                let barrel = null;
+                if (trap.kind === 'spike_trap') {
+                    const spikeMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.5, depthWrite: false });
+                    for (let i = 0; i < 5; i++) {
+                        const angle = (i / 5) * Math.PI * 2;
+                        const spike = new THREE.Mesh(this.shared.shard, spikeMat);
+                        spike.position.set(Math.cos(angle) * 0.22, 0.08, Math.sin(angle) * 0.22);
+                        spike.scale.set(0.06, 0.16, 0.06);
+                        spikes.push(spike);
+                        group.add(spike);
+                    }
+                } else if (trap.kind === 'arrow_trap' || trap.kind === 'flame_jet') {
+                    // 定向机关：贴墙小筒口，朝向随 dirX/dirY 旋转。
+                    const barrelMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.6, depthWrite: false });
+                    barrel = new THREE.Mesh(this.shared.shard, barrelMat);
+                    barrel.scale.set(0.12, 0.22, 0.12);
+                    barrel.position.y = 0.16;
+                    group.add(barrel);
+                    inner = new THREE.Mesh(this.shared.torus, new THREE.MeshBasicMaterial({
+                        color, transparent: true, opacity: 0.3,
+                        blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+                    }));
+                    inner.rotation.x = -Math.PI / 2;
+                    inner.scale.setScalar(0.28);
+                    inner.position.y = 0.05;
+                    group.add(inner);
+                } else if (trap.kind === 'poison_pool' || trap.kind === 'ice_slick' || trap.kind === 'spore_puff') {
+                    // 地面持续区：低贴地圆环 + 内部浮泡（球体），颜色随元素区分。
+                    const floorMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide });
+                    inner = new THREE.Mesh(this.shared.ring, floorMat);
+                    inner.rotation.x = -Math.PI / 2;
+                    inner.scale.setScalar(0.3);
+                    inner.position.y = 0.04;
+                    group.add(inner);
+                    const bubbleMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.45, depthWrite: false });
+                    for (let i = 0; i < 4; i++) {
+                        const angle = (i / 4) * Math.PI * 2 + 0.4;
+                        const bubble = new THREE.Mesh(this.shared.sphere, bubbleMat);
+                        bubble.position.set(Math.cos(angle) * 0.16, 0.1, Math.sin(angle) * 0.16);
+                        bubble.scale.setScalar(0.06);
+                        bubbles.push(bubble);
+                        group.add(bubble);
+                    }
+                } else if (trap.kind === 'shock_ward') {
+                    // 法阵：双层环 + 中央符石（shard），短控提示。
+                    const wardMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35,
+                        blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+                    inner = new THREE.Mesh(this.shared.torus, wardMat);
+                    inner.rotation.x = -Math.PI / 2;
+                    inner.scale.setScalar(0.3);
+                    inner.position.y = 0.05;
+                    group.add(inner);
+                    const coreMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.7, depthWrite: false });
+                    barrel = new THREE.Mesh(this.shared.shard, coreMat);
+                    barrel.scale.set(0.08, 0.18, 0.08);
+                    barrel.position.y = 0.14;
+                    group.add(barrel);
+                } else {
+                    const innerMat = new THREE.MeshBasicMaterial({
+                        color, transparent: true, opacity: 0.3,
+                        blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+                    });
+                    inner = new THREE.Mesh(this.shared.torus, innerMat);
+                    inner.rotation.x = -Math.PI / 2;
+                    inner.scale.setScalar(0.3);
+                    inner.position.y = 0.05;
+                    group.add(inner);
+                }
+                entry = { group, disc, inner, spikes, bubbles, barrel };
+                this.traps.set(trap.id, entry);
+                this.entityGroup.add(group);
+            }
+            const tx = Math.floor(trap.x / TILE);
+            const ty = Math.floor(trap.y / TILE);
+            const explored = run.map.explored[ty * MAP_W + tx] === 1
+                || run.map.visible[ty * MAP_W + tx] === 1;
+            entry.group.visible = explored;
+            entry.group.position.set(trap.x * U, 0, trap.y * U);
+            const pulse = trap.reward
+                ? 0.4 + Math.sin(this.time * 0.004 + trap.x * 0.01) * 0.18
+                : trap.state === 'active'
+                    ? 0.75 + Math.sin(this.time * 0.03) * 0.2
+                    : trap.state === 'telegraph'
+                        ? 0.4 + Math.sin(this.time * 0.02) * 0.18
+                        : 0.18;
+            entry.disc.material.opacity = pulse;
+            if (entry.inner) entry.inner.material.opacity = pulse * 0.8;
+            for (const spike of entry.spikes) spike.material.opacity = pulse * 1.1;
+            for (const bubble of entry.bubbles) bubble.material.opacity = pulse * 0.6;
+            if (entry.barrel) {
+                entry.barrel.material.opacity = 0.35 + pulse * 0.6;
+                const facing = Math.atan2(trap.dirY || 0, trap.dirX || 1);
+                entry.barrel.rotation.y = -facing;
+            }
+        }
+        for (const [id, entry] of this.traps) {
+            if (!seen.has(id)) {
+                disposeGroup(entry.group);
+                this.traps.delete(id);
             }
         }
     }
@@ -3923,6 +4526,12 @@ export class ThreeWorldRenderer {
         switch (type) {
             case 'slash': return 'slash';
             case 'claw': return 'claw';
+            case 'crit': return 'crit_burst';
+            case 'slam': return 'slam_shock';
+            case 'death':
+            case 'bossDeath': return 'kill_dissolve';
+            case 'hurt_flash': return 'hurt_flash';
+            case 'hit_shadow': return 'hit_shadow';
             case 'hit':
             case 'spark':
                 if (c.includes('ff7a') || c.includes('ffb0') || c.includes('ff6b') || c.includes('ff4b')) return 'hit_fire';
@@ -3949,6 +4558,20 @@ export class ThreeWorldRenderer {
             case 'whirl': return 'whirlwind_blade';
             case 'portal': return 'portal_beam';
             case 'grayblood': return 'grayblood';
+            /* E 类 · particle 素材空白位叠加（程序几何保留回退） */
+            case 'holy_fire': return 'fx_floor_disc';
+            case 'blizzard_ground': return 'fx_smoke_puff';
+            case 'aura_cold': return 'fx_floor_disc';
+            case 'aura': return 'fx_magic_circle';
+            case 'inferno_cone': return 'fx_fire_burst';
+            case 'aura_light': return 'fx_arc_burst';
+            case 'bloodlust': return 'fx_smoke_puff';
+            case 'blink': return 'fx_floor_ring';
+            case 'levelup': return 'fx_trail_streak';
+            case 'pillar': return 'fx_trail_streak';
+            case 'blade_strike': return 'fx_slash_wide';
+            case 'ice_shard': return 'fx_star_spark';
+            case 'thorns': return 'fx_ring_thin';
             default: return '';
         }
     }
@@ -3974,6 +4597,13 @@ export class ThreeWorldRenderer {
             case 'spark':
             case 'claw':
                 return { size: r * 1.7, y: 0.7 };
+            case 'crit':
+                return { size: r * 2.0, y: 0.7 };
+            case 'slam':
+                return { size: r * 2.1, y: 0.5 };
+            case 'death':
+            case 'bossDeath':
+                return { size: r * 1.9, y: 0.7 };
             case 'slash':
                 return { size: r * 2.4, y: 0.72 };
             case 'blood':
@@ -3990,6 +4620,11 @@ export class ThreeWorldRenderer {
                 return { size: r * 1.8, y: 0.6 };
             case 'grayblood':
                 return { size: r * 1.9, y: 0.8 };
+            case 'pillar':
+            case 'levelup':
+                return { size: r * 2.2, y: 1.2 };
+            case 'blink':
+                return { size: r * 2.0, y: 0.5 };
             default:
                 return { size: r * 2.0, y: 0.7 };
         }
@@ -4025,6 +4660,102 @@ export class ThreeWorldRenderer {
         tex.needsUpdate = true;
         this.artTexCache.set(key, tex);
         return tex;
+    }
+
+    /**
+     * 树冠 billboard 图集懒加载。未就绪返回 null，调用方保留几何回退，下一帧再补贴。
+     * 图登记在 dungeonLandscape.js CANOPY_PROP（key → public/terrain/prop/canopy-*.webp）。
+     */
+    ensureCanopyTexture(key) {
+        const cached = this.canopyTexCache.get(key);
+        if (cached) return cached;
+        const entry = CANOPY_PROP.find((c) => c.key === key);
+        if (!entry) return null;
+        let img = this.canopyImgCache.get(key);
+        if (!img) {
+            img = new Image();
+            img.src = publicAsset(entry.path);
+            this.canopyImgCache.set(key, img);
+            return null;
+        }
+        if (!img.complete || img.naturalWidth <= 0) return null;
+        // 经 2D Canvas 中转再建 CanvasTexture：与已验证的程序纹理（glowTexture）同链路，
+        // 避免 HTMLImageElement 直传 WebGL 时 alpha 通道被当作不透明、透明区黑底显成黑块。
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.needsUpdate = true;
+        this.canopyTexCache.set(key, tex);
+        return tex;
+    }
+
+    /** 补贴树冠 billboard 贴图；已就绪则跳过。 */
+    applyCanopyMap(sprite) {
+        if (!sprite || !sprite.userData.canopyKey || sprite.material.map) return;
+        const tex = this.ensureCanopyTexture(sprite.userData.canopyKey);
+        if (tex) {
+            sprite.material.map = tex;
+            sprite.material.needsUpdate = true;
+        }
+    }
+
+    /**
+     * 环境光点动态化：萤火虫 / 余烬 / 魂火做小幅上下漂浮、水平漂移与呼吸明暗。
+     * 纯程序变换，不新增节点；lowPower 档关闭，保持静态。
+     */
+    updateEnvMotes() {
+        if (this.lowPower || !this.envMotes || !this.envMotes.length) return;
+        const t = this.time;
+        for (const m of this.envMotes) {
+            const u = m.userData;
+            if (!u.basePos) continue;
+            const ph = u.phase;
+            m.position.y = u.basePos.y + Math.sin(t * u.freq + ph) * u.ampY;
+            m.position.x = u.basePos.x + Math.cos(t * u.freq * 0.7 + ph) * u.drift;
+            m.position.z = u.basePos.z + Math.sin(t * u.freq * 0.6 + ph) * u.drift;
+            const breath = 0.72 + 0.28 * Math.sin(t * u.freq * 1.7 + ph);
+            m.material.opacity = u.baseOpacity * breath;
+        }
+    }
+
+    /**
+     * 植被微风摇摆：独立树的冠团与蕨丛 Sprite 做小幅绕轴摆动，树干保持不动。
+     * 仅摆冠层不挪根部，幅度极小，不改变遮挡判定；lowPower 档关闭，保持静态。
+     */
+    updateSway() {
+        if (this.lowPower || !this.swayNodes || !this.swayNodes.length) return;
+        const t = this.time;
+        for (const n of this.swayNodes) {
+            const u = n.userData;
+            if (!u.baseRot) continue;
+            const ph = u.phase;
+            n.rotation.z = u.baseRot.z + Math.sin(t * u.freq + ph) * u.amp;
+            n.rotation.x = u.baseRot.x + Math.cos(t * u.freq * 0.8 + ph) * u.amp * 0.7;
+        }
+    }
+
+    /**
+     * 地面雾团：贴地柔盘缓慢水平漂移 + 呼吸明暗。NormalBlending 弥合地面，不发光；
+     * lowPower 档关闭，保持静态。远景剪影层待 C5 素材就绪后替换。
+     */
+    updateGroundFog() {
+        if (this.lowPower || !this.groundFog || !this.groundFog.length) return;
+        const t = this.time;
+        for (const f of this.groundFog) {
+            const u = f.userData;
+            if (!u.basePos) continue;
+            const ph = u.phase;
+            f.position.x = u.basePos.x + Math.cos(t * u.freq + ph) * u.drift;
+            f.position.z = u.basePos.z + Math.sin(t * u.freq * 0.8 + ph) * u.drift;
+            f.material.opacity = u.baseOpacity * (0.7 + 0.3 * Math.sin(t * u.freq * 1.6 + ph));
+        }
     }
 
     /** 怪物头顶状态角标：火 / 闪电 / 冰缓三枚，按当前状态水平排列。 */
@@ -4091,11 +4822,50 @@ export class ThreeWorldRenderer {
     }
 
     /** 生成一圈独立火焰 Sprite，调用方负责逐帧更新缩放与透明度。 */
+    /** 火焰精灵：先绑程序 flameTexture 回退，标记待换 fx_flame_puff 帧；贴图就绪后由 applyFlamePuffMap 覆盖。 */
+    makeFlameSprite(color, opacity, phase = 0) {
+        const sprite = this.makeFxSprite(this.flameTexture, color, opacity);
+        sprite.userData.flamePuff = true;
+        sprite.userData.puffFrame = (((phase % 3) + 3) % 3) | 0;
+        return sprite;
+    }
+
+    /** 火焰精灵补贴 fx_flame_puff 帧；未就绪保留程序火焰纹理。 */
+    applyFlamePuffMap(sprite) {
+        if (!sprite || !sprite.userData.flamePuff) return;
+        const tex = this.ensureFxFrameTexture('fx_flame_puff', sprite.userData.puffFrame || 0);
+        if (tex && sprite.material.map !== tex) {
+            sprite.material.map = tex;
+            sprite.material.needsUpdate = true;
+        }
+    }
+
+    /** 电弧星芒精灵补贴 fx_star_spark 帧；未就绪保留 glow 柔光点回退。 */
+    applySparkStarMap(sprite) {
+        if (!sprite || !sprite.userData.sparkStar) return;
+        const frame = Math.floor(sprite.userData.phase || 0) % 2;
+        const tex = this.ensureFxFrameTexture('fx_star_spark', frame);
+        if (tex && sprite.material.map !== tex) {
+            sprite.material.map = tex;
+            sprite.material.needsUpdate = true;
+        }
+    }
+
+    /** 起手喷发柱精灵补贴 fx_muzzle_jet；未就绪保留 glow 柔光点回退。 */
+    applyMuzzleJetMap(sprite) {
+        if (!sprite || !sprite.userData.muzzleJet) return;
+        const tex = this.ensureFxFrameTexture('fx_muzzle_jet', 0);
+        if (tex && sprite.material.map !== tex) {
+            sprite.material.map = tex;
+            sprite.material.needsUpdate = true;
+        }
+    }
+
     spawnFlameRing(parent, color, count, radius, size, y = 0.12) {
         const flames = [];
         for (let i = 0; i < count; i++) {
             const angle = (i / count) * Math.PI * 2;
-            const flame = this.makeFxSprite(this.flameTexture, color, 0.72);
+            const flame = this.makeFlameSprite(color, 0.72, i * 1.73);
             flame.userData.angle = angle;
             flame.userData.phase = i * 1.73;
             flame.userData.baseScale = size * (0.72 + (i % 4) * 0.1);
@@ -4157,10 +4927,9 @@ export class ThreeWorldRenderer {
         let kind = 'ring';
         let mesh = null;
         let parts = null;
-        // 纯屏幕层特效：不创建 3D 粒子，仅由 overlay 绘制。
+        // 纯屏幕层特效：不创建 3D 几何粒子，表层贴图精灵由末尾通用叠加层挂载，overlay 回退路径保留。
         if (type === 'blade_strike') {
             kind = 'none';
-            return { group, mat, mesh, kind, type, radius, born: this.time, color, parts, mats: null, impact: null, fxSprite: null, fxKey: '', coneHalf: 0 };
         }
 
         if (type === 'lightning') {
@@ -4371,7 +5140,7 @@ export class ThreeWorldRenderer {
             const flames = this.spawnFlameRing(group, color, 20, Math.max(0.3, radius * 0.48), Math.max(0.3, radius * 1.05), 0.12);
             const column = [];
             for (let i = 0; i < 8; i++) {
-                const flame = this.makeFxSprite(this.flameTexture, i % 2 ? '#ffb050' : color, 0.8);
+                const flame = this.makeFlameSprite(i % 2 ? '#ffb050' : color, 0.8, i * 1.73);
                 flame.userData.angle = Math.random() * Math.PI * 2;
                 flame.userData.offset = Math.random();
                 flame.userData.phase = Math.random() * 6.28;
@@ -4467,12 +5236,13 @@ export class ThreeWorldRenderer {
                 seg.userData.phase = i;
                 arcs.push(seg);
             }
-            // 电火花：绕圈分布的小白点，sync 里按相位随机明灭。
+            // 电火花：绕圈分布的星芒精灵，sync 里按相位随机明灭并补贴 fx_star_spark 贴图。
             const sparks = [];
             for (let i = 0; i < 6; i++) {
-                const s = new THREE.Mesh(this.shared.sphere, this.makeFxMaterial('#ffffff', 0.9));
+                const s = this.makeFxSprite(this.glowTexture, '#ffffff', 0.9);
                 s.userData.angle = (i / 6) * Math.PI * 2;
                 s.userData.phase = i * 2.1;
+                s.userData.sparkStar = true;
                 s.scale.setScalar(0.1);
                 group.add(s);
                 sparks.push(s);
@@ -4588,7 +5358,7 @@ export class ThreeWorldRenderer {
                 const a = -half + (2 * half) * (rays === 1 ? 0.5 : ri / (rays - 1));
                 const phase = (((i / count) + pi * 0.31) % 1 + 1) % 1;
                 const flameColor = i % 3 === 0 ? '#fff0c0' : (i % 3 === 1 ? '#ffb050' : color);
-                const f = this.makeFxSprite(this.flameTexture, flameColor, 0.8);
+                const f = this.makeFlameSprite(flameColor, 0.8, i * 1.73);
                 f.userData.angle = a;
                 f.userData.phase = phase;
                 f.userData.baseScale = Math.max(0.18, radius * 0.12 * (0.8 + 0.3 * (ri % 2)));
@@ -4618,8 +5388,9 @@ export class ThreeWorldRenderer {
         const fxKey = this.fxKeyForEffect(type, color);
         if (fxKey) {
             const layout = this.fxLayoutForEffect(type, radius);
-            // 刀光贴图按特效色染色（红白月牙 → 对应色系刀光）；其余贴图保留原色。
-            const spriteColor = type === 'slash' ? color : '#ffffff';
+            // 刀光 / 元素贴图按特效色染色（灰白底贴图乘色贴合元素配色）；其余贴图保留原色。
+            const tintTypes = ['slash', 'holy_fire', 'blizzard_ground', 'aura_cold', 'aura', 'inferno_cone', 'aura_light', 'bloodlust', 'blink', 'levelup', 'pillar', 'blade_strike', 'thorns'];
+            const spriteColor = tintTypes.includes(type) ? color : '#ffffff';
             fxSprite = this.makeFxSprite(null, spriteColor, 0.9);
             fxSprite.material.depthTest = false;   // 不被地面 / 模型遮挡，完整显示在镜头前
             fxSprite.renderOrder = 10;
@@ -4631,10 +5402,24 @@ export class ThreeWorldRenderer {
             fxSprite.visible = false;
             group.add(fxSprite);
         }
+        // 起手喷发柱：pillar / levelup 起手阶段叠加 fx_muzzle_jet 精灵，未就绪保留 glow 回退。
+        let muzzle = null;
+        if (type === 'pillar' || type === 'levelup') {
+            muzzle = this.makeFxSprite(this.glowTexture, color, 0.9);
+            muzzle.userData.muzzleJet = true;
+            muzzle.material.depthTest = false;
+            muzzle.renderOrder = 11;
+            muzzle.position.y = 0.7;
+            muzzle.scale.set(radius * 1.1, radius * 1.5, 1);
+            muzzle.visible = false;
+            group.add(muzzle);
+            parts = parts || {};
+            parts.muzzle = muzzle;
+        }
         this.fxGroup.add(group);
         const mainMat = parts?.ring?.material || parts?.ringA?.material || parts?.ring1?.material || mat;
         if (mainMat !== mat) mat.dispose();
-        return { group, mat: mainMat, mesh, kind, type, radius, born: this.time, color, parts, mats: null, impact: null, fxSprite, fxKey, coneHalf: e.coneHalf || 0, ttlMs: e.maxTtl || 600 };
+        return { group, mat: mainMat, mesh, kind, type, radius, born: this.time, color, parts, mats: null, impact: null, fxSprite, fxKey, muzzle, coneHalf: e.coneHalf || 0, ttlMs: e.maxTtl || 600 };
     }
 
     syncEffects(run) {
@@ -4887,6 +5672,7 @@ export class ThreeWorldRenderer {
                     const flash = Math.max(0, Math.sin(this.time * 0.01 + s.userData.phase));
                     s.material.opacity = t * flash;
                     s.scale.setScalar(0.08 + flash * 0.07);
+                    this.applySparkStarMap(s);
                 }
             } else if (entry.kind === 'barrier') {
                 const p = 1 - t;
@@ -4954,6 +5740,26 @@ export class ThreeWorldRenderer {
                     // Sprite 只绕屏幕法线旋转；固定俯视镜头下，世界 x 轴对应屏幕右方，
                     // 世界 y（three.z）向下对应屏幕上方，因此屏幕角 = 世界角 - 90°。
                     sp.material.rotation = -(sp.userData.angle || 0) - Math.PI / 2;
+                }
+            }
+            // 火焰精灵补贴 fx_flame_puff 帧（未就绪保留程序火焰纹理回退）
+            if (entry.parts) {
+                for (const key of ['flames', 'column']) {
+                    const list = entry.parts[key];
+                    if (Array.isArray(list)) for (const f of list) this.applyFlamePuffMap(f);
+                }
+                // 起手喷发柱：pillar / levelup 起手阶段显现，随时间衰减淡出。
+                if (entry.parts.muzzle) {
+                    const mz = entry.parts.muzzle;
+                    this.applyMuzzleJetMap(mz);
+                    const p = 1 - t;
+                    mz.visible = p < 0.45;
+                    if (mz.visible) {
+                        const k = p / 0.45;
+                        mz.material.opacity = t * (1 - k) * 0.9;
+                        const s = entry.radius * (0.8 + k * 0.5);
+                        mz.scale.set(s, s * 1.35, 1);
+                    }
                 }
             }
         }

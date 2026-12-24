@@ -180,6 +180,7 @@ export const ART = {
     shard_worldstone: 'public/images/icon/shard_worldstone.webp',
     mat_set_seal: 'public/images/icon/mat_set_seal.webp',
     mat_crafter_hammer: 'public/images/icon/mat_crafter_hammer.webp',
+    mat_remains: 'public/images/icon/mat_remains.png',
 
     /* UI 元素 */
     ui_panel_bg: 'public/images/character/generated_20261114_023128_bc007e.webp',
@@ -247,6 +248,27 @@ export const FX_TEXTURES = {
     charge_trail: 'public/images/fx/charge-trail.webp',
     shout_wave: 'public/images/fx/shout-wave.webp',
     whirlwind_blade: 'public/images/fx/whirlwind-blade.webp',
+
+    /* D 类 · 本批打击反馈升级（暴击爆裂 / 震地冲击波 / 死亡溃散 / 受击暗痕 / 受伤闪白） */
+    crit_burst: ['public/images/fx/crit-burst-1.webp', 'public/images/fx/crit-burst-2.webp', 'public/images/fx/crit-burst-3.webp', 'public/images/fx/crit-burst-4.webp'],
+    slam_shock: ['public/images/fx/slam-shock-1.webp', 'public/images/fx/slam-shock-2.webp', 'public/images/fx/slam-shock-3.webp', 'public/images/fx/slam-shock-4.webp'],
+    kill_dissolve: ['public/images/fx/kill-dissolve-1.webp', 'public/images/fx/kill-dissolve-2.webp', 'public/images/fx/kill-dissolve-3.webp'],
+    hit_shadow: 'public/images/fx/hit-shadow.webp',
+    hurt_flash: 'public/images/fx/hurt-flash.webp',
+
+    /* E 类 · particle 素材升级（程序化空白位叠加贴图；程序几何保留回退，未就绪自动回退程序绘制） */
+    fx_floor_disc: 'public/images/fx/fx-floor-disc.webp',
+    fx_floor_ring: 'public/images/fx/fx-floor-ring.webp',
+    fx_ring_thin: 'public/images/fx/fx-ring-thin.webp',
+    fx_flame_puff: ['public/images/fx/fx-flame-puff-1.webp', 'public/images/fx/fx-flame-puff-2.webp', 'public/images/fx/fx-flame-puff-3.webp'],
+    fx_fire_burst: 'public/images/fx/fx-fire-burst.webp',
+    fx_muzzle_jet: 'public/images/fx/fx-muzzle-jet.webp',
+    fx_arc_burst: 'public/images/fx/fx-arc-burst.webp',
+    fx_star_spark: ['public/images/fx/fx-star-spark-1.webp', 'public/images/fx/fx-star-spark-2.webp'],
+    fx_slash_wide: 'public/images/fx/fx-slash-wide.webp',
+    fx_trail_streak: 'public/images/fx/fx-trail-streak.webp',
+    fx_magic_circle: 'public/images/fx/fx-magic-circle.webp',
+    fx_smoke_puff: ['public/images/fx/fx-smoke-puff-1.webp', 'public/images/fx/fx-smoke-puff-2.webp', 'public/images/fx/fx-smoke-puff-3.webp'],
 };
 
 /** 取特效帧路径列表；单帧包装为单元素数组。无登记 key 返回空数组。 */
