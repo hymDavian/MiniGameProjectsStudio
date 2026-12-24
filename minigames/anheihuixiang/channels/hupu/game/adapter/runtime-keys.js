@@ -8,9 +8,9 @@
 export const RUNTIME_KEYS = {
   /** 激励视频（src/services/RewardAdService.js） */
   iaa: '421fa181e444d815bcd137e1a2b0e00c18c43ce2bae8c84507ec380eb90b0d3d',
-  /** 内购（src/services/IapService.js） */
+  /** 内购（SDK 哈希键；本地门面未接线已移除，键保留给渠道桥降级路由） */
   iap: 'd1c0da591e8de9f0bd38223497c417219df47763d46246533c389a52ac1f3b17',
-  /** 乐园桥（src/services/LeyuanBridge.js） */
+  /** 乐园桥（SDK 哈希键；本地门面未接线已移除，键保留给渠道桥降级路由） */
   bridge: '9910a8567d2b4310d1b0572903d316271f2ab21bfd6292f244f53b5dd3940c0d',
   /** 受保护资产（src/services/AssetService.js、AssetClient.mjs） */
   asset: [
@@ -30,9 +30,9 @@ export const RUNTIME_KEYS = {
     '0e5ac580923c32ccb80d28a2716cc503d546ffb92bf17509107e1e4d55699404',
     '249a2192ff5998a127c8f29ba333a2e325d2a09dc3dd99516b0329208a2e07b6',
   ],
-  /** 用户信息（src/services/UserInfoService.js） */
+  /** 用户信息（SDK 哈希键；本地门面未接线已移除，键保留给渠道桥降级路由） */
   userInfo: 'b435a09af2c890174fef5844be0a8948c60d2e87929106da33b283712abd1733',
-  /** 233 后台调试面板（iaaDebugPanel.js、iapDebugPanel.js） */
+  /** 233 后台调试面板（SDK 哈希键；本地门面未接线已移除，键保留给渠道桥降级路由） */
   debugPanels: [
     '5522067cf4c8dea35caa1864e39917e2bbff184a6a24308dc0f999847d56aca8',
     '067300422c94e6e067b1869cc29f4349876fb32abc99c367f52ae2138daaf5dc',

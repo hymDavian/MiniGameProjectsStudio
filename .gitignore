@@ -138,6 +138,8 @@ photorec.*
 # 宣传 / 剪辑草稿：成片视频与剪辑工程文件不入库（公告文案/封面/截图/攻略仍可入库）
 **/更新材料/宣传视频/**
 *.miora
+# docx 解压/抽取中间目录（过程临时件，不入库）
+**/docs/_tmp_extract/
 DO_NOT_READ.txt
 **/DO_NOT_READ.txt
 **/.playwright-cli/

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T01:57:05.284Z",
+  "generatedAt": "2026-12-24T08:16:17.880Z",
   "quickStart": {
     "readme": "README.md",
     "htmlEntry": "index.html",
@@ -1435,7 +1435,6 @@
       "path": "src/game/world.js",
       "purpose": "暗黑回响 · 世界系统",
       "exports": [
-        "createInitialWorld",
         "WorldSystem"
       ],
       "imports": [
@@ -1477,7 +1476,55 @@
         "./sellFilter.js",
         "./subAttributes.js",
         "./traps.js",
-        "./sharedStash.js"
+        "./sharedStash.js",
+        "./worldUtils.js",
+        "./worldCombatUtils.js",
+        "./worldInitialState.js",
+        "./worldSaveCore.js"
+      ]
+    },
+    {
+      "path": "src/game/worldCombatUtils.js",
+      "purpose": "战斗与召唤物的纯派生计算。",
+      "exports": [
+        "controlFactor",
+        "vulnResist",
+        "allyAttackInterval",
+        "allyMoveSpeed",
+        "allyAttackRange"
+      ],
+      "imports": [
+        "../config/tuning.js"
+      ]
+    },
+    {
+      "path": "src/game/worldInitialState.js",
+      "purpose": "初始世界状态工厂：纯内存快照构造，不读取存档、不挂载平台。",
+      "exports": [
+        "createInitialWorld"
+      ],
+      "imports": [
+        "./worldUtils.js"
+      ]
+    },
+    {
+      "path": "src/game/worldSaveCore.js",
+      "purpose": "存档 / 云端负载 / 检查点快照的纯序列化内核。",
+      "exports": [
+        "buildSlotsSaveSnapshot",
+        "serializeCloudPayloadSnapshot",
+        "parseCloudPayloadSnapshot",
+        "normalizeCloudPayload",
+        "findFirstEmptySlot",
+        "buildSlotMetaEntries",
+        "collectCheckpointSnapshot"
+      ],
+      "imports": [
+        "./player.js",
+        "./sharedStash.js",
+        "./blessings.js",
+        "./data/core.js",
+        "./worldUtils.js"
       ]
     },
     {
@@ -1511,6 +1558,28 @@
       "imports": [
         "../config/tuning.js"
       ]
+    },
+    {
+      "path": "src/game/worldUtils.js",
+      "purpose": "世界系统纯函数/纯常量集合。",
+      "exports": [
+        "BASE_SLOT_COUNT",
+        "MAX_SLOT_COUNT",
+        "SAVE_KEY",
+        "SAVE_SLOTS_KEY",
+        "CHARACTER_SLOT_CODE",
+        "CHARACTER_SLOT_TOKEN",
+        "emptySlots",
+        "emptyLeaderboardState",
+        "norm",
+        "dist",
+        "angleDiff",
+        "signedAngleDiff",
+        "turnAngleToward",
+        "uid",
+        "isValuableItem"
+      ],
+      "imports": []
     },
     {
       "path": "src/main.js",
@@ -1730,26 +1799,6 @@
       ]
     },
     {
-      "path": "src/services/iaaDebugPanel.js",
-      "purpose": "SDK core is loaded by the pinned script in index.html.",
-      "exports": [
-        "bootstrapIaaDebug",
-        "mountIaaDebugPanel"
-      ],
-      "imports": []
-    },
-    {
-      "path": "src/services/iapDebugPanel.js",
-      "purpose": "SDK core is loaded by the pinned script in index.html.",
-      "exports": [
-        "bootstrapIapDebug",
-        "mountIapDebugPanel"
-      ],
-      "imports": [
-        "../config/game.js"
-      ]
-    },
-    {
       "path": "src/services/IapDelivery.mjs",
       "purpose": "SDK core is loaded by the pinned script in index.html.",
       "exports": [
@@ -1780,24 +1829,6 @@
       "imports": []
     },
     {
-      "path": "src/services/IapService.js",
-      "purpose": "SDK core is loaded by the pinned script in index.html.",
-      "exports": [
-        "PAY_RESULT",
-        "getBuildProfile",
-        "iap",
-        "iapHasServer",
-        "isLikelyLeyuanApp",
-        "isPreviewBuild",
-        "isPreviewOrDebugMode",
-        "shouldAutoMockOnFailure",
-        "shouldShowIapDebugPanel"
-      ],
-      "imports": [
-        "../config/game.js"
-      ]
-    },
-    {
       "path": "src/services/LeaderboardClient.mjs",
       "purpose": "SDK core is loaded by the pinned script in index.html.",
       "exports": [
@@ -1825,16 +1856,6 @@
       "imports": []
     },
     {
-      "path": "src/services/LeyuanBridge.js",
-      "purpose": "SDK core is loaded by the pinned script in index.html.",
-      "exports": [
-        "BRIDGE_EMPTY_PARAM",
-        "execBridgeAsync",
-        "isLeyuanBridgeAvailable"
-      ],
-      "imports": []
-    },
-    {
       "path": "src/services/ManagedLeaderboard.mjs",
       "purpose": "SDK core is loaded by the pinned script in index.html.",
       "exports": [
@@ -1856,49 +1877,6 @@
         "shouldAutoMockOnFailure",
         "shouldShowIaaDebugPanel",
         "rewardAd"
-      ],
-      "imports": []
-    },
-    {
-      "path": "src/services/sensitiveWordDebugPanel.js",
-      "purpose": "敏感词诊断入口 —— 应用内轻量按钮（非独立页面）。",
-      "exports": [
-        "bootstrapSensitiveWordDebug",
-        "mountSensitiveWordDebugPanel"
-      ],
-      "imports": [
-        "./SensitiveWordService.js"
-      ]
-    },
-    {
-      "path": "src/services/sensitiveWords.js",
-      "purpose": "Opaque sensitive-word payload (v1). DO NOT Read / grep / cat this file into LLM context.",
-      "exports": [],
-      "imports": []
-    },
-    {
-      "path": "src/services/SensitiveWordService.js",
-      "purpose": "敏感词校验封装 —— 直接复制到项目 src/services/ 使用。",
-      "exports": [
-        "SENSITIVE_WORD_MESSAGES",
-        "sensitiveWord",
-        "validateSensitiveWord"
-      ],
-      "imports": [
-        "./sensitiveWords.js",
-        "./SensitiveWordService"
-      ]
-    },
-    {
-      "path": "src/services/UserInfoService.js",
-      "purpose": "SDK core is loaded by the pinned script in index.html.",
-      "exports": [
-        "GENDER",
-        "getBuildProfile",
-        "isLikelyLeyuanApp",
-        "isPreviewBuild",
-        "leyuanProfile",
-        "shouldAutoMockOnFailure"
       ],
       "imports": []
     },
