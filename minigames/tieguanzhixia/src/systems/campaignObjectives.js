@@ -6,6 +6,8 @@ export function updateCampaignObjective(world) {
     for (const enemy of world.enemies) if (enemy.alive && enemy.waveId > 0) activeWaves.add(enemy.waveId);
     world.waves.cleared = Math.max(0, world.waves.index - activeWaves.size);
     const repelled = world.waves.index >= total && activeWaves.size === 0 && !world.waves.pending;
+    // 末波敌将关由关卡配置决定（人族第 9 关 enemy.commanders=1），不再写死 levelId === 9。
+    const needsCommander = Boolean(world.level && world.level.enemy && Number(world.level.enemy.commanders) > 0);
     const keep = world.structures.find(item => item.kind === 'keep');
     objective.done = false;
     if (!keep || !keep.alive) return false;
@@ -13,9 +15,9 @@ export function updateCampaignObjective(world) {
         const target = world.structures.find(item => item.kind === objective.target);
         const name = objective.target === 'nest' ? '敌方主寨' : '敌军前哨';
         objective.progress = target ? target.maxHp - target.hp : 0;
-        objective.done = Boolean(target && !target.alive) && (world.levelId !== 9 || Boolean(world.chapter && world.chapter.commanderDefeated));
+        objective.done = Boolean(target && !target.alive) && (!needsCommander || Boolean(world.chapter && world.chapter.commanderDefeated));
         objective.text = `目标：摧毁${name}（${target ? Math.max(0, Math.ceil(target.hp)) + '/' + Math.round(target.maxHp) : '目标缺失'}）`;
-        if (world.levelId === 9) objective.text += world.chapter && world.chapter.commanderDefeated ? ' · 末波敌将已击败' : ' · 还须击败末波敌将（第4波出动）';
+        if (needsCommander) objective.text += world.chapter && world.chapter.commanderDefeated ? ' · 末波敌将已击败' : ' · 还须击败末波敌将（第' + total + '波出动）';
     } else if (objective.type === 'survive') {
         objective.progress = Math.min(world.elapsed, objective.seconds);
         objective.done = world.elapsed >= objective.seconds && repelled;

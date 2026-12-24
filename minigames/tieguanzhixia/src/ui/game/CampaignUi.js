@@ -1,37 +1,79 @@
 // 战役界面：大厅（选关/英雄/天赋/圣物）、战场指标面板与结算报告。
 import { UiComponent } from '../componentBase.js';
-import { LEVELS, HERO_ARCHETYPES, MIX_KINDS, MIX_LEVELS, TALENT_TREE, RELICS, DEVELOP_PLANS, DEVELOP_RULES, POINT_GUARD_RULES, UNIT_TYPES, UNIT_UPGRADE_RULES, KEEP_TOWER_RULES, ENEMY_SIGHT_RULES, pointBuildChoice } from '../../config/campaign.js';
+import { DEVELOP_RULES, POINT_GUARD_RULES, POINT_BUILD_RULES, UNIT_UPGRADE_RULES, KEEP_TOWER_RULES, ENEMY_SIGHT_RULES, pointBuildChoice, MARKET_RULES, MERCENARY_RULES, SPRING_RULES, marketItem, mercenaryType } from '../../config/campaign.js';
+import { resolveHero, heroIdsOf, unitsOf, randomBattleUnitsOf } from '../../config/factions/registry.js';
+import { activeFactionId, factionContent, syncProgressInPlace } from './factionData.js';
 import { RANDOM_BATTLE } from '../../config/randomBattle.js';
+import { stratagemList } from '../../config/shared/stratagems.js';
+import { ROLE_NAMES, FORMATION_NAMES, BEHAVIOR_NAMES, formationOf, behaviorOf } from '../../config/shared/combat.js';
+import { BATTLE_TREASURES, battleTreasureById } from '../../config/battleTreasures.js';
+import { ownedTreasures } from '../../systems/battleTreasureCore.js';
+import { buildTargetInfo, resolveTargetById } from '../../systems/targetInfo.js';
 import { campaignEnemyVisible } from '../../systems/campaignOrders.js';
 import { getSharedProgress, levelUnlocked, heroUnlocked, unlockedRelics, talentState, buyTalent, equipRelic, selectHero, resetProgress } from '../../systems/progress.js';
 import { metaAction } from '../../systems/campaignRoster.js';
 import { getCampaignTargets, canCampaignCommand, defaultCampaignCommandTarget, getFollowAttackTarget, chooseTrainKind, pointGuardLimit, localRecruitSeconds, TUTORIAL_STEPS } from '../../systems/campaign.js';
+import { isSquadCombatant } from '../../systems/officerUnit.js';
 import { campaignMarkup } from './campaignLayout.js';
 import { publicAsset } from '../publicAsset.js';
 import { createPager } from './panelPager.js';
 import { drawLevelThumb } from './campaignMapThumb.js';
-import { gearDefinition, gearSellPrice, rankName } from '../../config/campaignExpansion.js';
+import { gearDefinition, gearSellPrice, rankName, SLOT_NAMES } from '../../config/campaignExpansion.js';
+import { gearIconUrl } from './gearIcons.js';
+import { rosterLevelInfo, skillPointsLeft } from './rosterXp.js';
+import { uiArtUrl } from './uiArt.js';
+import { setVaultRatio, playerGoldAvailable, playerAffordable, playerShortageText } from '../../systems/vaultCore.js';
+import { RESERVE_KINDS, reserveOf, setReserve, setReservePaused, citySpendPaused, aiAffordable, reserveBlocks } from '../../systems/reserveCore.js';
+import { pickContextTip, markContextTipSeen, contextTipStillValid } from '../../systems/contextTips.js';
 
-// 强引导：每一步指向新版界面上真实存在的控件；drawer/chip 由引导先替玩家打开对应面板。
+// 强引导：只教六个真实动作；目标都是当前可见的具体控件。采运/台账/建造等改为情境提示，不再占强制主线。
 const GUIDE_VIEW = {
-    move: { target: '#drill-stick', title: '移动英雄', tip: '拖住摇杆，或按 WASD／方向键' },
-    quota: { target: '#cc-vitals', title: '调整守备', tip: '拖左上角兵力条改守备与出战人数' },
-    order: { target: '[data-hud-page="order"]', title: '下达军令', drawer: 'order', tip: '先选目标，再点进攻' },
-    follow: { target: '#cc-follow-btn', title: '跟随英雄', tip: '点左上角「跟随英雄」' },
-    more: { target: '#campaign-more', title: '更多功能', tip: '点右侧「更多」' },
-    dev: { target: '[data-hud-page="more"]', title: '发展', drawer: 'more', tip: '在更多里点「发展」' },
-    ledger: { target: '[data-hud-page="dev"]', title: '查看台账', tip: '点「台账」小页签' },
-    fight: { target: '.ic-skills', title: '清兵开路', tip: '靠近野怪自动普攻，按「盾击」清兵' },
+    move: { target: '#drill-stick', title: '移动英雄', tip: '拖住左下触区，或按 WASD／方向键' },
+    camera: { target: '#campaign-camera-follow', title: '镜头回英雄', tip: '拖画面/点小地图看远处后，点这里回到英雄（不是部队跟随）' },
+    quota: { target: '#cc-force-slider', title: '调整守备', tip: '拖左上角兵力条改守备与出战人数' },
+    order: { target: '[data-hud-page="order"]', title: '下达军令', drawer: 'order', tip: '先把目标选成「敌军前哨」，再点进攻' },
+    follow: { target: '#cc-follow-btn', title: '部队跟随', tip: '点左上「部队跟随」；它不会自己推图' },
+    fight: { target: '#drill-shield', title: '施放主技能', tip: '靠近野怪，按住主技能预览、松开释放，或按 J' },
+};
+// 抽屉标题与归属：军务/情报是两个图标棋盘；旧页面保留为子页，返回键回到所属棋盘。
+const DRAWER_TITLES = {
+    order: '指挥', military: '军务', intel: '情报', army: '部队', dev: '发展', posts: '分点',
+    facilities: '设施', hero: '英雄', market: '补给站', more: '补给站', work: '采运', field: '战况', stratagem: '计策',
+};
+const DRAWER_GROUPS = {
+    order: 'order', military: 'military', intel: 'intel', army: 'military', dev: 'military', posts: 'military',
+    facilities: 'military', hero: 'military', market: 'more', more: 'more', work: 'intel', field: 'intel', stratagem: 'more',
+};
+const POINT_ART = {
+    mine: 'characters/tgx/buildings/mine.webp',
+    lumberCamp: 'characters/tgx/buildings/lumber-camp.webp',
+    pass: 'characters/tgx/buildings/pass.webp',
+    market: 'icons/sy-ui-bag.svg',
+    mercenaryCamp: 'characters/tgx/buildings/barracks.webp',
+};
+// 兵种面板左侧图标：优先用项目内完整兵种立绘（public/images/units），新阵营没有对应图时退回通用队伍图标。
+const UNIT_ART_IDS = ['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow'];
+// 分点工事三选一：右侧图像按钮。箭塔/兵营/拒马都用项目已复制的 tgx 建筑图。
+const POINT_BUILD_ART = {
+    tower: 'characters/tgx/buildings/point-tower.webp',
+    barracks: 'characters/tgx/buildings/point-barracks.webp',
+    barricade: 'characters/tgx/buildings/point-barricade.webp',
 };
 const putText = (el, value) => { if (el && el.textContent !== value) el.textContent = value; };
-// 英雄立绘：三张已有透明底 Q 版；缺图的原型用盾徽占位。
+// 英雄立绘按「阵营 + 英雄 id」登记，避免新族复用同名 id（如 guard）时静默显示铁冠立绘；
+// 缺图的新族英雄走共享盾徽占位，而不是人族贴图。
 const HERO_PORTRAIT = {
-    guard: 'images/heroes/hero_guard.webp',
-    ranger: 'images/heroes/hero_ranger.webp',
-    mage: 'images/heroes/hero_mage.webp',
+    'iron-crown': {
+        guard: 'images/heroes/hero_guard.webp',
+        ranger: 'images/heroes/hero_ranger.webp',
+        mage: 'images/heroes/hero_mage.webp',
+    },
 };
 const HERO_FALLBACK_ICON = 'images/icon/generated_20261215_171841_ab0253.webp';
-const heroPortrait = id => publicAsset(HERO_PORTRAIT[id] || HERO_FALLBACK_ICON);
+const heroPortrait = (factionId, id) => {
+    const pool = HERO_PORTRAIT[activeFactionId(factionId)] || {};
+    return publicAsset(pool[id] || HERO_FALLBACK_ICON);
+};
 
 export class CampaignUi extends UiComponent {
     constructor(app, camera) {
@@ -40,16 +82,31 @@ export class CampaignUi extends UiComponent {
         this.camera = camera || null;
         this.progress = app.progress || getSharedProgress();
         this.selectedLevel = Math.min(this.progress.unlocked, this.progress.lastLevel || 1);
+        // 当前阵营的内容表（关卡/天赋/圣物/科技/建筑/兵种棋盘/纲领）；切族后由 syncFaction() 重建。
+        this.contentFactionId = activeFactionId(this.progress);
+        this.content = factionContent(this.contentFactionId);
+        this.contentDisposers = [];
         this.hallOpen = false;
         this.resetArmed = false;
         this.lastLevelId = null;
         this.commandObjective = null;
         this.selectedCommandTarget = '';
         this.commandTargetManual = false;
+        this.selectedUnit = 'shield';
+        this.selectedTech = '';
         this.observedWorkerTrees = new WeakMap();
         // 已占领点位的操作面板默认不自动弹出：靠近后由右下角「交互」按钮开合。
         this.pointMenuOpen = false;
         this.pointInteractable = null;
+        // 金库弹窗当前页签（英雄金库 / 城主储备）；情境提示只存在本局 UI 状态。
+        this.vaultOpen = false;
+        this.vaultTab = 'gold';
+        this.contextTip = null;
+        this.contextTipWorld = null;
+        this.contextTipAt = 0;
+        this.contextTipKey = '';
+        // 本局宝物抽屉开合状态（默认折叠）。
+        this.treasureDrawerOpen = false;
     }
     createElement() {
         const element = document.createElement('div');
@@ -72,6 +129,28 @@ export class CampaignUi extends UiComponent {
             hallNote: q('campaign-hall-note'), hallClose: q('campaign-hall-close'),
             hud: q('campaign-hud'), gold: q('campaign-gold'), wood: q('campaign-wood'),
             stone: q('campaign-stone'), food: q('campaign-food'),
+            vaultChip: q('campaign-vault'), vaultGold: q('campaign-vault-gold'), vaultRatio: q('campaign-vault-ratio'),
+            vaultPop: q('campaign-vault-pop'), vaultBackdrop: q('campaign-vault-backdrop'), vaultClose: q('campaign-vault-close'),
+            vaultPublic: q('campaign-vault-public'), vaultGoldBig: q('campaign-vault-gold-big'), vaultRatioLabel: q('campaign-vault-ratio-label'),
+            vaultSlider: q('campaign-vault-slider'), vaultFoot: q('campaign-vault-foot'),
+            vaultTabs: Array.prototype.slice.call(this.el.querySelectorAll('[data-vault-tab]')),
+            vaultPanes: Array.prototype.slice.call(this.el.querySelectorAll('[data-vault-pane]')),
+            reservePause: q('campaign-reserve-pause'), reserveFoot: q('campaign-reserve-foot'),
+            reserveRows: RESERVE_KINDS.reduce((rows, kind) => {
+                rows[kind] = { value: q('campaign-reserve-value-' + kind), stock: q('campaign-reserve-stock-' + kind) };
+                return rows;
+            }, {}),
+            contextTip: q('campaign-context-tip'), contextArt: q('campaign-context-art'),
+            contextTitle: q('campaign-context-title'), contextText: q('campaign-context-text'),
+            contextClose: q('campaign-context-close'),
+            hubBuild: q('campaign-hub-build'), hubBuildNote: q('campaign-hub-build-note'), facilities: q('campaign-facilities'),
+            stratagem: this.el.querySelector('[data-hud-slot="stratagem"]'),
+            targetCard: q('campaign-target-card'), targetName: q('cc-target-name'),
+            targetHpBar: q('cc-target-hp-bar'), targetHpText: q('cc-target-hp-text'),
+            targetTypes: q('cc-target-types'), targetRole: q('cc-target-role'), targetUltimate: q('cc-target-ultimate'), targetCounter: q('cc-target-counter'),
+            targetDrops: q('cc-target-drops'), targetFriendly: q('cc-target-friendly'),
+            targetActions: q('cc-target-actions'), targetClose: q('cc-target-close'),
+            drawerBack: q('campaign-drawer-back'),
             cargoGold: q('campaign-cargo-gold'), cargoWood: q('campaign-cargo-wood'),
             cargoStone: q('campaign-cargo-stone'), cargoFood: q('campaign-cargo-food'),
             dispatchWood: q('campaign-dispatch-wood'), dispatchHome: q('campaign-dispatch-home'),
@@ -82,7 +161,7 @@ export class CampaignUi extends UiComponent {
             deliveredStone: q('campaign-economy-stone-delivered'), deliveredFood: q('campaign-economy-food-delivered'),
             economyLoss: q('campaign-economy-loss'), lostGold: q('campaign-economy-gold-lost'), lostWood: q('campaign-economy-wood-lost'),
             pop: q('campaign-pop'), worker: q('campaign-worker'), keep: q('campaign-keep'),
-            objective: q('campaign-objective'), wave: q('campaign-wave-status'), contact: q('campaign-contact'), levelName: q('campaign-level-name'), terrain: q('campaign-terrain'),
+            objective: q('campaign-objective'), wave: q('campaign-wave-status'), contact: q('campaign-contact'), levelName: q('campaign-level-name'), levelXp: q('campaign-level-xp'), heroStatus: q('campaign-hero-status'), terrain: q('campaign-terrain'),
             mineState: q('campaign-mine-state'),
             ruins: q('campaign-ruins'),
             lumber: q('campaign-lumber'),
@@ -97,7 +176,9 @@ export class CampaignUi extends UiComponent {
             plans: q('campaign-plans'), develop: q('campaign-develop'), subbase: q('campaign-subbase'), lanes: q('campaign-lanes'),
             quota: q('campaign-quota'), quotaSlider: q('campaign-quota-slider'),
             roles: q('campaign-roles'), conversion: q('campaign-conversion'),
-            priority: q('campaign-priority'), order: q('campaign-order'), build: q('campaign-build'), rush: q('campaign-rush'),
+            priority: q('campaign-priority'), mixDetails: q('campaign-mix-details'), order: q('campaign-order'), build: q('campaign-build'), rush: q('campaign-rush'),
+            techTree: q('campaign-tech-tree'), techDetail: q('campaign-tech-detail'), aiQueue: q('campaign-ai-queue'),
+            recallBtn: q('cc-recall-btn'),
             buildKeep: q('campaign-build-keep'), buildKeepRow: q('campaign-build-keep-row'), towerNote: q('campaign-tower-note'),
             cancel: q('campaign-cancel'), cancelTrain: q('campaign-cancel-train'),
             training: q('campaign-training'),
@@ -106,9 +187,8 @@ export class CampaignUi extends UiComponent {
             guide: q('campaign-guide'), guideRing: q('campaign-guide-ring'), guideArrow: q('campaign-guide-arrow'),
             guideMasks: Array.prototype.slice.call(this.el.querySelectorAll('[data-guide-mask]')),
             surrender: q('campaign-surrender'),
-            recruitShield: q('campaign-recruit-shield'), recruitArcher: q('campaign-recruit-archer'),
-            recruitRider: q('campaign-recruit-rider'), recruitWader: q('campaign-recruit-wader'),
-            recruitMedic: q('campaign-recruit-medic'), recruitFlyer: q('campaign-recruit-flyer'),
+            // 随机对战招兵按钮容器：按钮按当前阵营 randomBattle.units 动态生成，不再写死六个铁冠兵种。
+            recruitButtons: q('campaign-recruit-buttons'),
             recruitNote: q('campaign-recruit-note'),
             commandTarget: q('campaign-command-target'), commandState: q('campaign-command-state'),
             commandHint: q('campaign-command-hint'),
@@ -129,10 +209,31 @@ export class CampaignUi extends UiComponent {
             followBtn: q('cc-follow-btn'), regroupBtn: q('cc-regroup-btn'),
             gear: q('cc-gear'),
             gearNames: { weapon: q('cc-gear-weapon'), armor: q('cc-gear-armor'), trinket: q('cc-gear-trinket') },
+            gearIcons: { weapon: q('cc-gear-icon-weapon'), armor: q('cc-gear-icon-armor'), trinket: q('cc-gear-icon-trinket') },
             gearDrops: Array.prototype.slice.call(this.el.querySelectorAll('[data-gear-drop]')),
-            pointMenu: q('cc-point-menu'), pointTitle: q('cc-point-title'), pointActions: q('cc-point-actions'),
+            consumablesBar: q('cc-consumables'),
+            consumables: Array.prototype.slice.call(this.el.querySelectorAll('[data-consumable]')).map(button => ({
+                id: button.dataset.consumable,
+                button,
+                item: marketItem(button.dataset.consumable),
+                count: button.querySelector('[data-consumable-count]'),
+            })),
+            treasureToggle: q('cc-treasure-toggle'),
+            treasureCount: this.el.querySelector('[data-treasure-count]'),
+            treasurePanel: q('cc-treasure-panel'),
+            treasureRow: q('cc-treasure-row'),
+            pointMenu: q('cc-point-menu'), pointTitle: q('cc-point-title'), pointSub: q('cc-point-sub'), pointArt: q('cc-point-art'), pointActions: q('cc-point-actions'), pointBuilds: q('cc-point-builds'),
             accelerate: q('campaign-accelerate'), accelerateNote: q('campaign-accelerate-note'),
         };
+        // 左上等级/经验徽章子元素（静默更新，避免每帧重建）。
+        const levelXpEl = this.els.levelXp;
+        this.els.levelPill = levelXpEl && levelXpEl.querySelector('[data-level-pill]');
+        this.els.levelText = levelXpEl && levelXpEl.querySelector('[data-level-text]');
+        this.els.levelBar = levelXpEl && levelXpEl.querySelector('[data-level-bar]');
+        // 等级/经验并入左上英雄状态卡：只挪动节点，保留 #campaign-level-xp 及其引用/更新逻辑。
+        const heroLevelSlot = (this.el.parentElement && this.el.parentElement.querySelector('#hero-level-slot'))
+            || (this.el.ownerDocument && this.el.ownerDocument.getElementById('hero-level-slot'));
+        if (levelXpEl && heroLevelSlot && levelXpEl.parentElement !== heroLevelSlot) heroLevelSlot.appendChild(levelXpEl);
         // R5-3 分点守备：每个分点一行额度滑块＋两个手段按钮，元素按分点种类命名。
         this.pointRefs = POINT_GUARD_RULES.posts.map(post => ({
             post,
@@ -159,7 +260,9 @@ export class CampaignUi extends UiComponent {
         this.buildRelics();
         this.buildPriority();
         this.buildMix();
+        this.buildTechTree();
         this.buildPlans();
+        this.buildRecruitButtons();
         const relicPager = createPager(this.els.relics, { size: 12, label: '圣物' });
         if (this.els.relicPager && relicPager.nav) this.els.relicPager.appendChild(relicPager.nav);
         this.pagers = {
@@ -177,6 +280,13 @@ export class CampaignUi extends UiComponent {
         this.disposers.push(this.app.events.on('campaign:settled', report => this.showResult(report)));
         this.disposers.push(this.app.events.on('campaign:open-hall', payload => this.openHall(payload && payload.tab)));
         this.disposers.push(this.app.events.on('campaign:point-toggle', () => this.togglePointMenu()));
+        // 切族/云存档恢复/备份导入后：重取当前进度视图并按新阵营重建关卡、名册、天赋、圣物、科技与兵种棋盘。
+        this.disposers.push(this.app.events.on('faction:changed', () => {
+            this.progress = this.app.progress || this.progress;
+            this.syncFaction();
+            if (this.hallOpen) this.renderHall();
+            this.render();
+        }));
         this.render();
         return this;
     }
@@ -190,21 +300,48 @@ export class CampaignUi extends UiComponent {
             const tab = event.target.closest('[data-hall-tab]');
             if (tab) this.showHallTab(tab.dataset.hallTab);
         });
+        // 非 playing（暂停/结算/菜单）时 HUD 只作展示：不响应点击与键盘激活，避免在暂停面板下误开抽屉/金库。
         this.on(this.els.dock, 'click', event => {
+            if (this.app.state.state !== 'playing') return;
             const tab = event.target.closest('[data-hud-tab]');
             if (tab) this.openDrawer(tab.dataset.hudTab);
         });
-        if (this.els.more) this.on(this.els.more, 'click', () => {
-            this.openDrawer('more');
-            this.app.events.emit('campaign:guide-action', { step: 'more' });
+        if (this.els.more) this.on(this.els.more, 'click', () => { if (this.app.state.state === 'playing') this.openDrawer('more'); });
+        if (this.els.drawerBack) this.on(this.els.drawerBack, 'click', () => {
+            if (this.drawerParent) this.openDrawer(this.drawerParent);
+            else this.closeDrawer();
         });
         this.on(this.els.drawer, 'click', event => {
+            if (this.app.state.state !== 'playing') return;
             const chip = event.target.closest('[data-chip]');
             if (chip) { this.selectChip(chip); return; }
+            const action = event.target.closest('[data-hub-action]');
+            if (action) {
+                if (action.disabled) return;
+                if (action.dataset.hubAction === 'build-tower') {
+                    const mode = this.app.store.get().mode;
+                    this.app.events.emit(mode === 'random' ? 'random:build' : 'campaign:build');
+                }
+                return;
+            }
+            const facility = event.target.closest('[data-facility-action]');
+            if (facility) {
+                if (facility.disabled) return;
+                const mode = this.app.store.get().mode;
+                const kind = facility.dataset.facilityAction;
+                if (kind === 'market-buy') this.app.events.emit(mode === 'random' ? 'random:market-buy' : 'campaign:market-buy', { item: facility.dataset.facilityItem });
+                else if (kind === 'merc-hire') this.app.events.emit(mode === 'random' ? 'random:merc-hire' : 'campaign:merc-hire', { merc: facility.dataset.facilityMerc });
+                return;
+            }
             const jump = event.target.closest('[data-hud-more]');
             if (jump) {
-                this.openDrawer(jump.dataset.hudMore);
-                if (jump.dataset.hudMore === 'dev') this.app.events.emit('campaign:guide-action', { step: 'dev' });
+                this.openDrawer(jump.dataset.hudMore, jump.dataset.hudParent || undefined);
+                if (jump.dataset.chipJump) this.forceChip(jump.dataset.hudMore, jump.dataset.chipJump);
+                return;
+            }
+            const stratagem = event.target.closest('[data-stratagem]');
+            if (stratagem && !stratagem.disabled) {
+                this.app.events.emit('campaign:stratagem', { id: stratagem.dataset.stratagem });
             }
         });
         // 强引导遮罩：点到被挡住的区域时轻推提示卡，提醒先完成当前这一步。
@@ -218,8 +355,92 @@ export class CampaignUi extends UiComponent {
                 y: (event.clientY - rect.top) / rect.height
             });
         });
+        if (this.els.targetClose) this.on(this.els.targetClose, 'click', () => this.app.events.emit('target:mark', { action: 'clear' }));
+        if (this.els.targetCard) this.on(this.els.targetCard, 'click', event => {
+            const button = event.target.closest('[data-target-action]');
+            if (button && !button.disabled) this.app.events.emit('target:mark', { action: button.dataset.targetAction });
+        });
         const close = this.el.querySelector('[data-hud-close]');
         if (close) this.on(close, 'click', () => this.closeDrawer());
+        if (this.els.vaultChip) this.on(this.els.vaultChip, 'click', () => { if (this.app.state.state === 'playing') this.toggleVault(); });
+        if (this.els.vaultClose) this.on(this.els.vaultClose, 'click', () => this.closeVault());
+        if (this.els.vaultBackdrop) this.on(this.els.vaultBackdrop, 'click', () => this.closeVault());
+        if (this.els.vaultSlider) this.on(this.els.vaultSlider, 'input', event => this.applyVaultRatio(Number(event.target.value)));
+        if (this.els.vaultPop) this.on(this.els.vaultPop, 'click', event => {
+            // 只认弹窗内的按钮：.cc-layer 自身也带 data-vault-ratio 调试读数，不能用裸 [data-vault-ratio] 匹配祖先。
+            const tab = event.target.closest('button[data-vault-tab]');
+            if (tab) { this.showVaultTab(tab.dataset.vaultTab); return; }
+            const preset = event.target.closest('button[data-vault-ratio]');
+            if (preset) { this.applyVaultRatio(Number(preset.dataset.vaultRatio)); return; }
+            const step = event.target.closest('button[data-reserve-step]');
+            if (step) this.applyReserveStep(step.dataset.reserveKind, Number(step.dataset.reserveStep));
+        });
+        if (this.els.reservePause) this.on(this.els.reservePause, 'change', () => this.applyReservePause(this.els.reservePause.checked));
+        if (this.els.contextClose) this.on(this.els.contextClose, 'click', () => this.hideContextTip());
+    }
+    toggleVault() {
+        if (!this.els.vaultPop) return;
+        this.vaultOpen = !this.els.vaultPop.hidden;
+        if (this.vaultOpen) this.closeVault();
+        else {
+            // 打开金库弹窗时收起抽屉，避免两层弹层互相遮挡。
+            if (this.hudTab) this.closeDrawer();
+            this.hideContextTip();
+            this.els.vaultPop.hidden = false;
+            this.vaultOpen = true;
+            this.showVaultTab(this.vaultTab || 'gold');
+            this.renderVault(this.app.store.get());
+        }
+    }
+    closeVault() {
+        if (this.els.vaultPop) this.els.vaultPop.hidden = true;
+        this.vaultOpen = false;
+    }
+    // 金库弹窗两页签：英雄金库（只读比例/工人金）与城主储备（四项储备线 + 暂停花费）。
+    showVaultTab(name) {
+        const tab = name === 'reserve' ? 'reserve' : 'gold';
+        this.vaultTab = tab;
+        (this.els.vaultTabs || []).forEach(button => {
+            const active = button.dataset.vaultTab === tab;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-selected', String(active));
+        });
+        (this.els.vaultPanes || []).forEach(pane => { pane.hidden = pane.dataset.vaultPane !== tab; });
+        if (this.els.vaultPop && !this.els.vaultPop.hidden) this.renderVault(this.app.store.get());
+    }
+    applyReserveStep(kind, delta) {
+        if (RESERVE_KINDS.indexOf(kind) === -1 || !Number.isFinite(delta)) return;
+        this.app.store.mutate(world => {
+            if (!world || (world.mode !== 'campaign' && world.mode !== 'random')) return;
+            const current = reserveOf(world)[kind] || 0;
+            setReserve(world, kind, current + delta);
+            world.feedback = this.reserveFeedback(world);
+        });
+        this.renderVault(this.app.store.get());
+    }
+    applyReservePause(paused) {
+        this.app.store.mutate(world => {
+            if (!world || (world.mode !== 'campaign' && world.mode !== 'random')) return;
+            setReservePaused(world, Boolean(paused));
+            world.feedback = Boolean(paused)
+                ? '城主暂停自动花费：新的训练/招工/发展先停下；在建工程与你的命令照常。'
+                : '城主恢复自动花费：按纲领取下一位工程/补兵。';
+        });
+        this.renderVault(this.app.store.get());
+    }
+    reserveFeedback(world) {
+        const r = reserveOf(world);
+        const pct = RESERVE_KINDS.map(kind => ({ gold: '金', wood: '木', stone: '石', food: '粮' }[kind] + ' ' + r[kind])).join(' · ');
+        return '城主储备线：' + pct + '。0 = 不设；城主只花线以上的公共库存。';
+    }
+    applyVaultRatio(percent) {
+        if (!Number.isFinite(percent)) return;
+        const ratio = Math.max(0, Math.min(1, Math.round(percent) / 100));
+        this.app.store.mutate(world => {
+            if (!world || (world.mode !== 'campaign' && world.mode !== 'random')) return;
+            setVaultRatio(world, ratio);
+        });
+        this.renderVault(this.app.store.get());
     }
     selectChip(button) {
         const group = button.closest('[data-chip-group]');
@@ -231,9 +452,6 @@ export class CampaignUi extends UiComponent {
         Array.prototype.forEach.call(scope.querySelectorAll('[data-chip-body]'), body => {
             body.classList.toggle('is-open', body.dataset.chipBody === key);
         });
-        if (key === 'ledger' && button.closest('[data-hud-page="dev"]')) {
-            this.app.events.emit('campaign:guide-action', { step: 'ledger' });
-        }
     }
     showHallTab(name) {
         this.hallTab = name || 'levels';
@@ -257,23 +475,27 @@ export class CampaignUi extends UiComponent {
         const parent = group.querySelector('[data-nav-parent]');
         if (parent) parent.setAttribute('aria-expanded', String(open));
     }
-    openDrawer(name) {
+    openDrawer(name, parent) {
         if (!this.els.drawer) return;
-        if (this.hudTab === name) { this.closeDrawer(); return; }
+        if (this.hudTab === name && !parent) { this.closeDrawer(); return; }
+        this.hideContextTip();
         this.hudTab = name;
+        // 子页归属：军务/情报棋盘、补给站菜单；返回键回所属棋盘。
+        const group = parent || DRAWER_GROUPS[name] || name;
+        this.drawerParent = group && group !== name ? group : '';
         this.els.drawer.hidden = false;
         this.el.classList.add('cc-drawer-open');
-        this.els.dock.querySelectorAll('[data-hud-tab]').forEach(tab => tab.classList.toggle('is-active', tab.dataset.hudTab === name));
-        const dockTab = this.els.dock.querySelector('[data-hud-tab="' + name + '"]');
-        if (this.els.more) this.els.more.classList.toggle('is-active', !dockTab);
         this.els.drawer.querySelectorAll('[data-hud-page]').forEach(page => page.classList.toggle('is-open', page.dataset.hudPage === name));
-        const moreTab = this.els.drawer.querySelector('[data-hud-more="' + name + '"]');
-        const label = dockTab ? dockTab.querySelector('span') : moreTab ? moreTab.querySelector('span') : null;
+        this.els.dock.querySelectorAll('[data-hud-tab]').forEach(tab => tab.classList.toggle('is-active', tab.dataset.hudTab === group));
+        if (this.els.more) this.els.more.classList.toggle('is-active', group === 'more');
         const heading = this.el.querySelector('#campaign-drawer-title');
-        if (heading) heading.textContent = label ? label.textContent : (name === 'more' ? '更多' : '');
+        if (heading) heading.textContent = DRAWER_TITLES[name] || name;
+        if (this.els.drawerBack) this.els.drawerBack.hidden = !this.drawerParent;
+        if (name === 'facilities') this.renderFacilities(this.app.store.get());
     }
     closeDrawer() {
         this.hudTab = '';
+        this.drawerParent = '';
         if (this.els.drawer) this.els.drawer.hidden = true;
         this.el.classList.remove('cc-drawer-open');
         if (this.els.dock) this.els.dock.querySelectorAll('[data-hud-tab]').forEach(tab => tab.classList.remove('is-active'));
@@ -421,7 +643,10 @@ export class CampaignUi extends UiComponent {
                 this.els.hallNote.textContent = '再点一次「重置进度」确认清空战勋与通关。';
                 return;
             }
-            this.progress = resetProgress();
+            const fresh = resetProgress();
+            // 重置后系统持有的还是旧 progress 对象：原地同步，避免后续开局读到旧档。
+            syncProgressInPlace(this.app.progress, fresh);
+            this.progress = this.app.progress || fresh;
             this.resetArmed = false;
             this.els.hallNote.textContent = '进度已重置。';
             this.selectedLevel = 1;
@@ -451,8 +676,33 @@ export class CampaignUi extends UiComponent {
         if (this.els.forceSlider) this.on(this.els.forceSlider, 'input', event => route('campaign:quota', 'random:quota', { value: Number(event.target.value) }));
         if (this.els.mixOpen) this.on(this.els.mixOpen, 'click', () => this.toggleMixModal());
         if (this.els.mixClose) this.on(this.els.mixClose, 'click', () => this.toggleMixModal(false));
+        if (this.els.consumablesBar) this.on(this.els.consumablesBar, 'click', event => {
+            // 宝物抽屉内的只读宝物格：点击读说明，不与消耗品使用串线。
+            const treasureItem = event.target.closest('[data-treasure-id]');
+            if (treasureItem) {
+                if (!treasureItem.disabled) route('campaign:treasure-info', 'random:treasure-info', { id: treasureItem.dataset.treasureId });
+                return;
+            }
+            const button = event.target.closest('[data-consumable]');
+            if (!button || button.disabled) return;
+            route('campaign:use-item', 'random:use-item', { item: button.dataset.consumable });
+        });
+        // 宝物抽屉开合：展开后在按钮右侧并排展示本局已有宝物。
+        if (this.els.treasureToggle) this.on(this.els.treasureToggle, 'click', () => {
+            this.treasureDrawerOpen = !this.treasureDrawerOpen;
+            this.applyTreasureDrawer();
+        });
         if (this.els.followBtn) this.on(this.els.followBtn, 'click', () => route('campaign:command', 'random:command', { type: 'follow', targetId: this.selectedCommandTarget }));
         if (this.els.regroupBtn) this.on(this.els.regroupBtn, 'click', () => route('campaign:command', 'random:command', { type: 'regroup', targetId: this.selectedCommandTarget }));
+        // 回城补给军令按钮：与技能栏分离，冷却挂在按钮上。
+        if (this.els.recallBtn) this.on(this.els.recallBtn, 'click', () => emit('hero:recall'));
+        // 科技树详情里的「优先」与「重修」按钮（内容动态生成，用容器托管）。
+        if (this.els.techDetail) this.on(this.els.techDetail, 'click', event => {
+            const button = event.target && event.target.closest ? event.target.closest('[data-tech-action]') : null;
+            if (!button) return;
+            if (button.dataset.techAction === 'priority') emit('campaign:tech-priority', { id: button.dataset.techId });
+            else if (button.dataset.techAction === 'rebuild') emit('campaign:rebuild', { id: button.dataset.structId });
+        });
         if (this.els.gear) this.on(this.els.gear, 'click', event => {
             const button = event.target.closest('[data-gear-drop]');
             if (!button || button.disabled) return;
@@ -476,6 +726,8 @@ export class CampaignUi extends UiComponent {
                 route('campaign:post-quota', 'random:post-quota', { kind, value: now + Number(button.dataset.pointStep || 0) });
             }
             else if (action === 'garrison-recall') route('campaign:post-recall', 'random:post-recall', { kind });
+            else if (action === 'market-buy') route('campaign:market-buy', 'random:market-buy', { item: button.dataset.pointItem });
+            else if (action === 'merc-hire') route('campaign:merc-hire', 'random:merc-hire', { merc: button.dataset.pointMerc });
         });
         this.on(this.els.quotaSlider, 'input', event => route('campaign:quota', 'random:quota', { value: Number(event.target.value) }));
         // R5-3 分点守备：每个分点的守备额度与死守 / 就近支援两种手段。
@@ -499,13 +751,12 @@ export class CampaignUi extends UiComponent {
         if (this.els.accelerate) this.on(this.els.accelerate, 'click', () => emit('random:accelerate'));
         this.on(this.els.cancelTrain, 'click', () => route('campaign:cancel-training', 'random:cancel-train'));
         this.on(this.els.surrender, 'click', () => emit('campaign:surrender'));
-        // 招募按钮只在随机对战出现；战役里由城主自己排产。
-        if (this.els.recruitShield) this.on(this.els.recruitShield, 'click', () => emit('random:recruit', { kind: 'shield' }));
-        if (this.els.recruitArcher) this.on(this.els.recruitArcher, 'click', () => emit('random:recruit', { kind: 'archer' }));
-        if (this.els.recruitRider) this.on(this.els.recruitRider, 'click', () => emit('random:recruit', { kind: 'rider' }));
-        if (this.els.recruitWader) this.on(this.els.recruitWader, 'click', () => emit('random:recruit', { kind: 'wader' }));
-        if (this.els.recruitMedic) this.on(this.els.recruitMedic, 'click', () => emit('random:recruit', { kind: 'medic' }));
-        if (this.els.recruitFlyer) this.on(this.els.recruitFlyer, 'click', () => emit('random:recruit', { kind: 'flyer' }));
+        // 招募按钮只在随机对战出现；按钮按当前阵营动态生成，这里用容器委托，切族重建后无需重绑。
+        if (this.els.recruitButtons) this.on(this.els.recruitButtons, 'click', event => {
+            const button = event.target.closest('[data-recruit-kind]');
+            if (!button || button.disabled) return;
+            emit('random:recruit', { kind: button.dataset.recruitKind });
+        });
         // 英雄队伍与装备：带队官换岗，以及装备的装卸与丢弃（按钮是动态生成的，用容器托管）。
         if (this.els.officerFollow) this.on(this.els.officerFollow, 'click', () => emit('random:officer-mode', { mode: 'follow' }));
         if (this.els.officerHold) this.on(this.els.officerHold, 'click', () => emit('random:officer-mode', { mode: 'hold' }));
@@ -525,7 +776,7 @@ export class CampaignUi extends UiComponent {
                 this.progress = this.app.progress || getSharedProgress();
                 const clearedTop = this.progress.cleared.length ? Math.max.apply(null, this.progress.cleared) : 0;
                 const base = Math.max(Number(world.levelId) || 0, clearedTop, Number(this.selectedLevel) || 1);
-                const next = Math.min(LEVELS.length, base + 1);
+                const next = Math.min(this.content.levels.length, base + 1);
                 if (!levelUnlocked(this.progress, next)) {
                     this.els.hallNote.textContent = '下一关还没解锁。';
                     return;
@@ -551,15 +802,56 @@ export class CampaignUi extends UiComponent {
         element.addEventListener(type, handler);
         this.disposers.push(() => element.removeEventListener(type, handler));
     }
+    // 内容区动态控件的事件：切族重建时单独回收，不动 bind() 里持久控件的监听。
+    onContent(element, type, handler) {
+        if (!element) return;
+        element.addEventListener(type, handler);
+        this.contentDisposers.push(() => element.removeEventListener(type, handler));
+    }
+    /**
+     * 对齐当前阵营：progress.factionId 变了就重建所有按族渲染的内容表。
+     * 同一阵营内只刷新进度引用，不重建 DOM（避免列表页签/分页被重置）。
+     */
+    syncFaction() {
+        if (!this.els || !this.el) return false;
+        const source = this.app.progress || this.progress;
+        if (source) this.progress = source;
+        const id = activeFactionId(this.progress);
+        if (id === this.contentFactionId && this.content) return false;
+        this.contentFactionId = id;
+        this.content = factionContent(id);
+        this.rebuildFactionContent();
+        return true;
+    }
+    rebuildFactionContent() {
+        this.contentDisposers.splice(0).forEach(fn => { try { fn(); } catch (_) { /* 旧控件已移除 */ } });
+        this.selectedTech = '';
+        this.techDetailKey = '';
+        this.mixCache = {};
+        this.planButtons = [];
+        // 新族关卡数/解锁进度不同：按本族进度重新落位选关，避免停在越界关卡。
+        const levels = this.content.levels;
+        this.selectedLevel = Math.max(1, Math.min(levels.length || 1, Number(this.progress.lastLevel) || 1));
+        this.buildLevels();
+        this.buildHeroes();
+        this.buildTalents();
+        this.buildRelics();
+        this.buildPriority();
+        this.buildMix();
+        this.buildTechTree();
+        this.buildPlans();
+        this.buildRecruitButtons();
+        if (this.pagers && this.pagers.relics && this.pagers.relics.first) this.pagers.relics.first();
+    }
     buildLevels() {
-        this.els.levels.innerHTML = LEVELS.map(level => `
+        this.els.levels.innerHTML = this.content.levels.map(level => `
             <button class="cc-level" data-level="${level.id}" id="campaign-level-${level.id}">
                 <span class="cc-level-no">${level.id}</span>
                 <span class="cc-level-name">${level.name}</span>
                 <span class="cc-level-tag">${level.variant}</span>
             </button>`).join('');
         this.els.levels.querySelectorAll('[data-level]').forEach(button => {
-            this.on(button, 'click', () => {
+            this.onContent(button, 'click', () => {
                 const id = Number(button.dataset.level);
                 if (!levelUnlocked(this.progress, id)) {
                     this.els.hallNote.textContent = '这一关还没解锁，先打完前面一关。';
@@ -571,11 +863,13 @@ export class CampaignUi extends UiComponent {
         });
     }
     buildHeroes() {
-        this.els.heroes.innerHTML = Object.keys(HERO_ARCHETYPES).map(id => {
-            const hero = HERO_ARCHETYPES[id];
+        const factionId = activeFactionId(this.progress);
+        this.els.heroes.innerHTML = heroIdsOf(factionId).map(id => {
+            const hero = resolveHero(factionId, id) || {};
+            const heroName = hero.name || id;
             return `<div class="cc-hero-card" data-hero="${id}" id="campaign-hero-${id}">
-                <div class="cc-hero-portrait-sm"><img src="${heroPortrait(id)}" alt="${hero.name}" draggable="false"></div>
-                <div class="cc-hero-card-info"><b>${hero.name}</b><span>${hero.title}</span><small>${hero.brief}</small></div>
+                <div class="cc-hero-portrait-sm"><img src="${heroPortrait(factionId, id)}" alt="${heroName}" draggable="false"></div>
+                <div class="cc-hero-card-info"><b>${heroName}</b><span>${hero.title || ''}</span><small>${hero.brief || ''}</small></div>
                 <div class="cc-hero-card-actions">
                     <button type="button" data-hero-role="active">出战</button>
                     <button type="button" data-hero-role="standby">副官</button>
@@ -584,31 +878,31 @@ export class CampaignUi extends UiComponent {
         }).join('');
         this.els.heroes.querySelectorAll('[data-hero]').forEach(card => {
             const id = card.dataset.hero;
-            this.on(card.querySelector('[data-hero-role="active"]'), 'click', () => {
+            this.onContent(card.querySelector('[data-hero-role="active"]'), 'click', () => {
                 const result = selectHero(this.progress, id);
                 this.els.hallNote.textContent = result.ok ? '出战英雄已更换。' : result.reason;
                 this.renderHall();
             });
-            this.on(card.querySelector('[data-hero-role="standby"]'), 'click', () => {
+            this.onContent(card.querySelector('[data-hero-role="standby"]'), 'click', () => {
                 this.els.hallNote.textContent = metaAction(this.progress, 'standby', { hero: id });
                 this.renderHall();
             });
         });
         this.els.roleActions.innerHTML = '<button type="button" data-hero-role="guard">守备副官</button><button type="button" data-hero-role="mobile">机动副官</button>';
         this.els.roleActions.querySelectorAll('button').forEach(btn => {
-            this.on(btn, 'click', () => {
+            this.onContent(btn, 'click', () => {
                 this.els.hallNote.textContent = metaAction(this.progress, 'default-role', { role: btn.dataset.heroRole });
                 this.renderHall();
             });
         });
     }
     buildTalents() {
-        this.els.talents.innerHTML = TALENT_TREE.map(line => line.nodes.map(node => `
+        this.els.talents.innerHTML = this.content.talents.map(line => line.nodes.map(node => `
             <button class="cc-node" data-node="${node.id}" data-line="${line.name}" id="campaign-node-${node.id}">
                 <em class="cc-node-line">${line.name}</em><b>${node.name}</b><small>${node.brief}</small><i>${node.cost} 战勋</i>
             </button>`).join('')).join('');
         this.els.talents.querySelectorAll('[data-node]').forEach(button => {
-            this.on(button, 'click', () => {
+            this.onContent(button, 'click', () => {
                 const result = buyTalent(this.progress, button.dataset.node);
                 this.els.hallNote.textContent = result.ok ? `已点出「${result.node.name}」。` : result.reason;
                 this.renderHall();
@@ -616,13 +910,13 @@ export class CampaignUi extends UiComponent {
         });
     }
     buildRelics() {
-        this.els.relics.innerHTML = RELICS.map(relic => `
+        this.els.relics.innerHTML = this.content.relics.map(relic => `
             <button class="cc-relic" data-relic="${relic.id}" id="campaign-relic-${relic.id}">
                 <span class="cc-relic-icon" aria-hidden="true"></span>
                 <b>${relic.name}</b><small>${relic.brief}</small>
             </button>`).join('');
         this.els.relics.querySelectorAll('[data-relic]').forEach(button => {
-            this.on(button, 'click', () => {
+            this.onContent(button, 'click', () => {
                 const result = equipRelic(this.progress, button.dataset.relic);
                 this.els.hallNote.textContent = result.ok ? '圣物佩戴已更新。' : result.reason;
                 this.renderHall();
@@ -631,35 +925,250 @@ export class CampaignUi extends UiComponent {
     }
     buildPlans() {
         // 玩家只选发展纲领，具体点哪条科技、升主城还是建建筑由城主自己排。
-        this.els.plans.innerHTML = DEVELOP_PLANS.map(plan => `
+        this.els.plans.innerHTML = this.content.plans.map(plan => `
             <button class="cc-plan" type="button" data-plan="${plan.id}" id="campaign-plan-${plan.id}" title="${plan.brief}">${plan.name}</button>`).join('');
         this.els.plans.querySelectorAll('[data-plan]').forEach(button => {
             // 随机战场只改纲领、不动战役那套城主排程，所以两种模式各走自己的事件。
-            this.on(button, 'click', () => {
+            this.onContent(button, 'click', () => {
                 const mode = this.app.store.get().mode;
                 this.app.events.emit(mode === 'random' ? 'random:plan' : 'campaign:plan', { planId: button.dataset.plan });
             });
         });
         this.planButtons = Array.prototype.slice.call(this.els.plans.querySelectorAll('[data-plan]'));
     }
+    // 随机对战招兵按钮：兵种清单来自阵营配置 randomBattle.units（缺省为除工人外全部兵种），
+    // 按钮 id 保留 campaign-recruit-<kind> 约定；点击由 bind() 里容器委托统一发 random:recruit。
+    buildRecruitButtons() {
+        const box = this.els.recruitButtons;
+        if (!box) return;
+        const factionId = activeFactionId(this.progress);
+        const kinds = randomBattleUnitsOf(factionId);
+        const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        box.innerHTML = kinds.map(kind => `<button class="cc-order" id="campaign-recruit-${esc(kind)}" data-recruit-kind="${esc(kind)}" type="button" hidden></button>`).join('');
+        this.recruitRefs = kinds.map(kind => ({ kind, button: box.querySelector('[data-recruit-kind="' + esc(kind) + '"]') }));
+    }
     buildMix() {
-        // 每兵种独立四档：点哪个档位就只改这个兵种的目标占比。
-        this.els.priority.innerHTML = MIX_KINDS.map(kind => `
-            <div class="cc-mix-row" data-kind="${kind.id}">
-                <span class="cc-mix-name">${kind.name}</span>
-                <span class="cc-mix-levels">${MIX_LEVELS.map(level => `
-                    <button class="cc-mix-btn" type="button" data-kind="${kind.id}" data-level="${level.level}" id="campaign-mix-${kind.id}-${level.level}">${level.label}</button>`).join('')}</span>
-            </div>`).join('');
-        this.els.priority.querySelectorAll('[data-level]').forEach(button => {
-            this.on(button, 'click', () => this.app.events.emit(this.app.store.get().mode === 'random' ? 'random:mix' : 'campaign:mix', { kind: button.dataset.kind, level: Number(button.dataset.level) }));
+        const ROLE = {
+            shield: '前排承伤 · 守备倾向盾弓', archer: '远程输出 · 守备倾向远程',
+            rider: '高速机动 · 追击/清野/护送', wader: '两栖突击 · 可泅渡深水',
+            medic: '战地治疗 · 守备倾向盾弓', flyer: '空中远程 · 只被远程与工事命中',
+            crossbow: '破甲输出 · 对建筑/重甲加成，不能对空',
+            worker: '采运生产 · 不参战，不进战斗编制',
+        };
+        // 新族兵种 id 与人族不同时，按配置里的通用 role 标签给定位说明，不留空。
+        const ROLE_BY_TAG = {
+            frontline: '前排承伤', ranged: '远程输出', mobile: '高速机动', amphibious: '两栖突击',
+            support: '战地治疗', air: '空中远程', siege: '攻城器械', worker: '采运生产 · 不参战，不进战斗编制',
+        };
+        const costText = cost => ['gold', 'wood', 'stone', 'food'].filter(key => cost && cost[key])
+            .map(key => ({ gold: '金', wood: '木', stone: '石', food: '粮' }[key]) + cost[key]).join(' ') || '免费';
+        const pool = unitsOf(activeFactionId(this.progress));
+        const kindsAll = this.content.mixKinds.map(kind => Object.assign({}, kind, { type: pool[kind.id] || {} }));
+        const worker = { id: 'worker', name: '工人', type: pool.worker || {}, workerOnly: true };
+        const unitArt = id => (activeFactionId(this.progress) === 'iron-crown' && UNIT_ART_IDS.indexOf(id) !== -1)
+            ? publicAsset('images/units/unit_ally_' + id + '.webp')
+            : uiArtUrl('icons/sy-ui-party.svg');
+        const card = (kind, locked) => `<button class="cc-unit-card${kind.workerOnly ? ' is-worker' : ''}" type="button" data-unit-card="${kind.id}" id="cc-unit-card-${kind.id}"${locked ? ' disabled' : ''} title="${kind.name}">`
+            + `<img class="cc-unit-art" src="${unitArt(kind.id)}" alt="" loading="lazy" draggable="false">`
+            + `<b>${kind.name}</b><small class="cc-unit-level" id="cc-unit-level-${kind.id}">${kind.workerOnly ? '工' : '停'}</small>`
+            + `<i class="cc-unit-lock" id="cc-unit-lock-${kind.id}">${locked ? '需' + (kind.unlockLabel || '前置科技') : ''}</i></button>`;
+        this.els.priority.innerHTML = '<div class="cc-unit-grid">' + kindsAll.map(kind => card(kind, Boolean(kind.unlock))).join('') + '</div>'
+            + '<div class="cc-unit-worker"><span class="cc-unit-group-label">生产</span>' + card(worker, false) + '</div>';
+        const detail = kind => {
+            const t = kind.type;
+            const fmt = FORMATION_NAMES[formationOf({ role: t.role, formation: t.formation })] || '';
+            const beh = BEHAVIOR_NAMES[behaviorOf({ role: t.role, behavior: t.behavior })] || '';
+            const tagParts = kind.workerOnly ? [] : [fmt, beh].filter(Boolean);
+            const mix = kind.workerOnly ? '' : `<span class="cc-mix-levels">${this.content.mixLevels.map(level =>
+                `<button class="cc-mix-btn" type="button" data-kind="${kind.id}" data-level="${level.level}" id="campaign-mix-${kind.id}-${level.level}">${level.label}</button>`).join('')}</span>`;
+            return `<div class="cc-unit-detail" data-unit-detail="${kind.id}" hidden>`
+                + `<b class="cc-unit-detail-name">${kind.name}</b><span class="cc-unit-detail-role">${ROLE[kind.id] || ROLE_BY_TAG[t.role] || ROLE_NAMES[t.role] || ''}</span>`
+                + (tagParts.length ? `<p class="cc-unit-tags">${tagParts.join(' · ')}</p>` : '')
+                + `<p class="cc-unit-stats">生命 ${t.hp || 0} · 攻击 ${t.attack || 0} · 速度 ${t.speed || 0} · 射程 ${t.range || 0} · 间隔 ${t.interval || 0} 秒</p>`
+                + `<p class="cc-unit-unlock">${kind.workerOnly ? '常驻' : kind.unlock ? '解锁条件：' + kind.unlockLabel + '建成' : '基础兵种：随时可训练'}</p>`
+                + `<p class="cc-unit-cost">招募：${costText(t.cost)} · 训练 ${t.train || 0} 秒</p>`
+                + (kind.workerOnly ? '<p class="cc-unit-tendency">工人由城主按采运需要安排，不占战斗编制。</p>' : `<div class="cc-unit-mix"><span>配比档位</span>${mix}</div><p class="cc-unit-tendency">守备/机动倾向：守备兵留守王城；机动兵随军令跟随英雄或出击。</p>`)
+                + `<p class="cc-unit-live" id="cc-unit-live-${kind.id}">守备 0 · 机动 0</p>`
+                + '</div>';
+        };
+        this.els.mixDetails.innerHTML = kindsAll.concat([worker]).map(detail).join('');
+        this.els.mixDetails.querySelectorAll('[data-level]').forEach(button => {
+            this.onContent(button, 'click', () => this.app.events.emit(this.app.store.get().mode === 'random' ? 'random:mix' : 'campaign:mix', { kind: button.dataset.kind, level: Number(button.dataset.level) }));
+        });
+        this.els.priority.querySelectorAll('[data-unit-card]').forEach(button => {
+            this.onContent(button, 'click', () => { if (!button.disabled) this.selectUnit(button.dataset.unitCard); });
         });
         this.mixCache = {};
-        MIX_KINDS.forEach(kind => {
+        this.content.mixKinds.forEach(kind => {
             this.mixCache[kind.id] = {
-                buttons: Array.prototype.slice.call(this.els.priority.querySelectorAll('[data-kind="' + kind.id + '"][data-level]')),
-                label: this.els.priority.querySelector('[data-kind="' + kind.id + '"] .cc-mix-name'),
+                buttons: Array.prototype.slice.call(this.els.mixDetails.querySelectorAll('[data-kind="' + kind.id + '"][data-level]')),
+                card: this.el.querySelector('#cc-unit-card-' + kind.id),
+                level: this.el.querySelector('#cc-unit-level-' + kind.id),
+                lock: this.el.querySelector('#cc-unit-lock-' + kind.id),
+                live: this.el.querySelector('#cc-unit-live-' + kind.id),
+                detail: this.el.querySelector('[data-unit-detail="' + kind.id + '"]'),
             };
         });
+        this.mixCache.worker = {
+            card: this.el.querySelector('#cc-unit-card-worker'),
+            live: this.el.querySelector('#cc-unit-live-worker'),
+            detail: this.el.querySelector('[data-unit-detail="worker"]'),
+        };
+        this.selectUnit(this.selectedUnit);
+    }
+    selectUnit(id) {
+        if (!this.mixCache) return;
+        if (!this.mixCache[id]) {
+            // 新族未必有 shield：回退到本族第一张兵牌，而不是停在不存在的人族兵种上。
+            id = Object.keys(this.mixCache).find(key => key !== 'worker') || 'worker';
+        }
+        this.selectedUnit = id;
+        Object.keys(this.mixCache).forEach(key => {
+            const item = this.mixCache[key];
+            if (item.card) item.card.classList.toggle('is-selected', key === id);
+            if (item.detail) item.detail.hidden = key !== id;
+        });
+    }
+    // 科技树三视图：三线科技 + 主城升级，节点四态（已完成/在建/可建/未解锁）与落成建筑信息。
+    buildTechTree() {
+        if (!this.els.techTree) return;
+        const lineHtml = line => `<div class="cc-tech-line" data-tech-line="${line.id}"><b class="cc-tech-line-name">${line.name}</b><div class="cc-tech-nodes">`
+            + line.nodes.map((node, index) => `${index ? '<i class="cc-tech-link" aria-hidden="true">—</i>' : ''}`
+                + `<button class="cc-tech-node" type="button" data-tech-node="${node.id}" id="cc-tech-node-${node.id}">`
+                + `<b>${node.name}</b><small class="cc-tech-state">未解锁</small><small class="cc-tech-cost">${this.techCostText(node.cost)}</small></button>`).join('')
+            + '</div></div>';
+        const keepHtml = `<div class="cc-tech-line cc-tech-keep" data-tech-line="keep"><b class="cc-tech-line-name">主城升级</b><div class="cc-tech-nodes">`
+            + this.content.keepUpgrades.map((upgrade, index) => `${index ? '<i class="cc-tech-link" aria-hidden="true">—</i>' : ''}`
+                + `<button class="cc-tech-node" type="button" data-tech-node="keep-${upgrade.level}" id="cc-tech-node-keep-${upgrade.level}">`
+                + `<b>Lv${upgrade.level}（编制${upgrade.cap}）</b><small class="cc-tech-state">未解锁</small><small class="cc-tech-cost">${this.techCostText(upgrade.cost)}</small></button>`).join('')
+            + '</div></div>';
+        this.els.techTree.innerHTML = this.content.techLines.map(lineHtml).join('') + (this.content.keepUpgrades.length ? keepHtml : '');
+        this.els.techTree.querySelectorAll('[data-tech-node]').forEach(button => {
+            this.onContent(button, 'click', () => {
+                this.selectedTech = button.dataset.techNode;
+                this.techDetailKey = '';
+                this.renderTechTree(this.app.store.get());
+            });
+        });
+    }
+    techCostText(cost) {
+        if (!cost) return '';
+        return ['gold', 'wood', 'stone', 'food'].filter(key => cost[key])
+            .map(key => ({ gold: '金', wood: '木', stone: '石', food: '粮' }[key]) + cost[key]).join(' ');
+    }
+    // 科技树渲染：四态卡片 + 选中详情（落成建筑/效果/优先/被毁重修）+ 城主排程可见性。
+    renderTechTree(world) {
+        if (!this.els.techTree) return;
+        const dev = world.develop;
+        if (!dev) return;
+        const done = dev.done || [];
+        const projects = dev.projects || [];
+        const paused = citySpendPaused(world);
+        const afford = cost => aiAffordable(world, cost);
+        const blockedReason = cost => paused ? '城主暂停花费' : reserveBlocks(world, cost) ? '储备线锁定' : '未解锁 · 缺资源';
+        const ruinedOf = kind => (world.structures || []).filter(item => item.kind === kind && !item.alive && item.rubble);
+        const setState = (node, state, cls) => {
+            const el = this.el.querySelector('#cc-tech-node-' + node);
+            if (!el) return;
+            el.classList.toggle('is-done', cls === 'is-done');
+            el.classList.toggle('is-building', cls === 'is-building');
+            el.classList.toggle('is-ready', cls === 'is-ready');
+            el.classList.toggle('is-locked', cls === 'is-locked');
+            el.classList.toggle('is-ruined', cls === 'is-ruined');
+            el.classList.toggle('is-selected', this.selectedTech === node);
+            const label = el.querySelector('.cc-tech-state');
+            if (label && label.textContent !== state) label.textContent = state;
+        };
+        this.content.techLines.forEach(line => {
+            let prereqOk = true;
+            const gateLocked = line.gateKeep && (Number(dev.keepLevel) || 1) < line.gateKeep;
+            line.nodes.forEach(node => {
+                const project = projects.find(item => item.id === node.id);
+                const isDone = done.indexOf(node.id) !== -1;
+                const spec = this.content.settlement[node.id];
+                const ruined = isDone && spec && ruinedOf(spec.kind).length > 0;
+                let state, cls;
+                if (isDone) { state = ruined ? '已毁' : '已完成'; cls = ruined ? 'is-ruined' : 'is-done'; }
+                else if (project) { state = '在建 ' + Math.max(1, Math.ceil(project.remaining)) + ' 秒'; cls = 'is-building'; }
+                else if (gateLocked) { state = '需主城 ' + line.gateKeep + ' 级'; cls = 'is-locked'; }
+                else if (!prereqOk) { state = '未解锁'; cls = 'is-locked'; }
+                else if (paused) { state = '城主暂停花费'; cls = 'is-locked'; }
+                else if (afford(node.cost)) { state = '可建'; cls = 'is-ready'; }
+                else { state = blockedReason(node.cost); cls = 'is-locked'; }
+                setState(node.id, (dev.preferredTech === node.id ? '优先 · ' : '') + state, cls);
+                prereqOk = prereqOk && isDone;
+            });
+        });
+        this.content.keepUpgrades.forEach(upgrade => {
+            const id = 'keep-' + upgrade.level;
+            const project = projects.find(item => item.id === id);
+            const isDone = (Number(dev.keepLevel) || 1) >= upgrade.level;
+            let state, cls;
+            if (isDone) { state = '已完成'; cls = 'is-done'; }
+            else if (project) { state = '在建 ' + Math.max(1, Math.ceil(project.remaining)) + ' 秒'; cls = 'is-building'; }
+            else if ((Number(dev.keepLevel) || 1) < upgrade.level - 1) { state = '未解锁'; cls = 'is-locked'; }
+            else if (paused) { state = '城主暂停花费'; cls = 'is-locked'; }
+            else if (afford(upgrade.cost)) { state = '可建'; cls = 'is-ready'; }
+            else { state = blockedReason(upgrade.cost); cls = 'is-locked'; }
+            setState(id, state, cls);
+        });
+        // 排程可见性：谁在建、排在哪一位、下一轮轮到谁。
+        if (this.els.aiQueue) {
+            const building = projects.length
+                ? projects.map(item => item.name + '（' + (item.laneName || '主城营建') + '，还 ' + Math.max(1, Math.ceil(item.remaining)) + ' 秒）').join('、')
+                : '空闲';
+            const pending = dev.pending
+                ? '下一轮 ' + dev.pending.name + (dev.pending.text ? '（' + dev.pending.text + '）' : '')
+                : (world.ai && world.ai.next ? '下一轮 ' + world.ai.next : '下一轮 —');
+            let preferredName = dev.preferredTech || '';
+            this.content.techLines.forEach(line => line.nodes.forEach(item => { if (item.id === dev.preferredTech) preferredName = item.name; }));
+            const queue = '在建：' + building + ' · ' + pending + (dev.tier ? ' · 排位 ' + dev.tier : '')
+                + (dev.preferredTech ? ' · 优先 ' + preferredName : '');
+            putText(this.els.aiQueue, queue);
+        }
+        if (!this.els.techDetail) return;
+        // 详情区：选中科技格才显示；结构变化才重建（避免每帧重写 DOM）。
+        let node = null, lineName = '';
+        if (this.selectedTech.indexOf('keep-') === 0) {
+            const level = Number(this.selectedTech.slice(5));
+            const upgrade = this.content.keepUpgrades.find(item => item.level === level);
+            if (upgrade) node = { id: this.selectedTech, name: '主城 ' + level + ' 级', brief: upgrade.brief, cost: upgrade.cost, seconds: upgrade.seconds, keep: true };
+            lineName = '主城升级';
+        } else if (this.selectedTech) {
+            for (const line of this.content.techLines) {
+                const found = line.nodes.find(item => item.id === this.selectedTech);
+                if (found) { node = found; lineName = line.name; break; }
+            }
+        }
+        if (!node) {
+            const ruinedAll = (world.structures || []).filter(item => !item.alive && item.rubble);
+            const emptyKey = 'empty:' + ruinedAll.map(item => item.id).join(',');
+            if (this.techDetailKey !== emptyKey) {
+                this.techDetailKey = emptyKey;
+                this.els.techDetail.innerHTML = '<p class="cc-hint">点选科技格查看落成建筑与数值；点「优先」用国王令插一票。</p>'
+                    + ruinedAll.map(item => '<button class="cc-order" type="button" data-tech-action="rebuild" data-struct-id="' + item.id + '">重修' + (item.name || '聚落建筑') + '（原价一半）</button>').join('');
+            }
+            return;
+        }
+        const spec = this.content.settlement[node.id];
+        const project = projects.find(item => item.id === node.id);
+        const isDone = node.keep ? (Number(dev.keepLevel) || 1) >= Number(node.id.slice(5)) : done.indexOf(node.id) !== -1;
+        const ruined = spec ? ruinedOf(spec.kind) : [];
+        const canPriority = world.mode === 'campaign' && !node.keep && !isDone && !project && (world.kingOrders || 0) > 0 && !world.outcome;
+        const key = [node.id, isDone, project ? Math.ceil(project.remaining) : 0, ruined.map(s => s.id).join(','), canPriority, world.kingOrders, !world.outcome].join('|');
+        if (this.techDetailKey === key) return;
+        this.techDetailKey = key;
+        const parts = ['<b class="cc-tech-detail-name">' + node.name + '</b><span class="cc-tech-detail-line">' + lineName + '</span>']
+        parts.push('<p class="cc-tech-detail-brief">' + (node.brief || '') + '</p>');
+        parts.push('<p class="cc-tech-detail-cost">成本：' + this.techCostText(node.cost) + ' · 工期 ' + node.seconds + ' 秒</p>');
+        if (spec) parts.push('<p class="cc-tech-detail-building">落成建筑：' + spec.name + '（' + spec.brief + '）· 耐久 ' + spec.hp + '</p>');
+        if (isDone && !ruined.length) parts.push('<p class="cc-hint">状态：已完成</p>');
+        if (project) parts.push('<p class="cc-hint">状态：在建，还剩 ' + Math.max(1, Math.ceil(project.remaining)) + ' 秒</p>');
+        if (ruined.length) {
+            ruined.forEach(item => parts.push('<button class="cc-order" type="button" data-tech-action="rebuild" data-struct-id="' + item.id + '">重修' + (item.name || (spec && spec.name) || '建筑') + '（原价一半）</button>'));
+        }
+        if (canPriority) parts.push('<button class="cc-order" type="button" data-tech-action="priority" data-tech-id="' + node.id + '">用国王令优先（剩 ' + world.kingOrders + '）</button>');
+        this.els.techDetail.innerHTML = parts.join('');
     }
     buildPriority() {
         // 旧的四个预设按钮已由每兵种四档取代，保留空实现避免旧调用报错。
@@ -667,7 +1176,12 @@ export class CampaignUi extends UiComponent {
     openHall(tab) {
         this.hallOpen = true;
         this.progress = this.app.progress || getSharedProgress();
-        this.selectedLevel = Math.max(1, Math.min(LEVELS.length, Number(this.selectedLevel) || 1));
+        // 切阵营后首次打开大厅：按当前 progress.factionId 重建本族关卡/名册/天赋/圣物/科技/兵种棋盘。
+        this.syncFaction();
+        // 从主大厅进入战役大厅前，清掉上一局残留的结算/抽屉状态。
+        this.hideResult();
+        this.closeDrawer();
+        this.selectedLevel = Math.max(1, Math.min(this.content.levels.length || 1, Number(this.selectedLevel) || 1));
         document.documentElement.classList.add('ic-hall-open');
         this.els.hall.hidden = false;
         if (tab) this.showHallTab(tab);
@@ -694,36 +1208,52 @@ export class CampaignUi extends UiComponent {
         this.els.summary.textContent = `战勋 ${progress.medals} · 军功 ${rank} 阶（${rankName(rank)}）· 已通关 ${progress.cleared.length} 关 · 已解锁 ${progress.unlocked} 关 · 威胁等级 ${progress.threat}`;
         // 天赋页也点明战勋的去向：点满 21 项后仍能在成长 → 军功继续升阶，不是白板货币。
         if (this.els.talentNote) {
-            const total = TALENT_TREE.reduce((n, line) => n + line.nodes.length, 0);
+            const total = this.content.talents.reduce((n, line) => n + line.nodes.length, 0);
             this.els.talentNote.textContent = '天赋共 ' + total + ' 项，已点 ' + progress.talents.length + ' 项；'
                 + (progress.talents.length >= total ? '已全部点满，剩余战勋还能在「成长 → 军功」无限升阶。' : '点满后剩余战勋可在「成长 → 军功」继续升阶。')
                 + '每阶全体部队与英雄攻击、生命 +0.5%，消耗逐阶递增、不封顶。';
         }
+        const levels = this.content.levels;
+        if (levels.length && !levels.some(item => item.id === this.selectedLevel)) this.selectedLevel = levels[0].id;
         this.els.levels.querySelectorAll('[data-level]').forEach(button => {
             const id = Number(button.dataset.level);
+            const info = levels.find(item => item.id === id);
             const cleared = progress.cleared.indexOf(id) !== -1;
             const open = levelUnlocked(progress, id);
             button.classList.toggle('is-selected', id === this.selectedLevel);
             button.classList.toggle('is-locked', !open);
             button.classList.toggle('is-cleared', cleared);
-            button.querySelector('.cc-level-tag').textContent = cleared ? '已通关 · ' + LEVELS[id - 1].variant : open ? LEVELS[id - 1].variant : '未解锁';
+            button.querySelector('.cc-level-tag').textContent = !info ? '未配置' : cleared ? '已通关 · ' + info.variant : open ? info.variant : '未解锁';
         });
-        const level = LEVELS[this.selectedLevel - 1];
-        const objLabel = { destroy: level.objective.target === 'nest' ? '摧毁敌主寨' : '摧毁敌军前哨', capture: '占领矿点并坚守', survive: '坚守王城' }[level.objective.type] || '取胜';
-        const waveLabel = level.waves ? level.waves.sizes.length + ' 波来袭' : '常规遭遇';
-        this.els.levelDetailName.textContent = level.name;
-        this.els.levelMapNo.textContent = String(level.id).padStart(2, '0');
-        if (this.els.levelMapCanvas) drawLevelThumb(this.els.levelMapCanvas, level.id);
-        this.els.levelParams.textContent = `目标：${objLabel} · ${waveLabel}${level.start ? ' · 开局金币 ' + level.start.gold : ''}`;
-        this.els.levelTip.textContent = `${level.brief} ${level.tip || ''}`;
+        const level = levels.find(item => item.id === this.selectedLevel) || levels[0] || null;
+        if (level) {
+            const objLabel = { destroy: level.objective.target === 'nest' ? '摧毁敌主寨' : '摧毁敌军前哨', capture: '占领矿点并坚守', survive: '坚守王城' }[level.objective.type] || '取胜';
+            const waveLabel = level.waves ? level.waves.sizes.length + ' 波来袭' : '常规遭遇';
+            this.els.levelDetailName.textContent = level.name;
+            this.els.levelMapNo.textContent = String(level.id).padStart(2, '0');
+            if (this.els.levelMapCanvas) drawLevelThumb(this.els.levelMapCanvas, level.id);
+            this.els.levelParams.textContent = `目标：${objLabel} · ${waveLabel}${level.start ? ' · 开局金币 ' + level.start.gold : ''}`;
+            this.els.levelTip.textContent = `${level.brief} ${level.tip || ''}`;
+            this.els.begin.textContent = '开始第 ' + level.id + ' 关 · ' + level.name;
+            this.els.begin.disabled = !levelUnlocked(progress, level.id);
+        } else {
+            // 新族尚未登记战役章节时给空态，不静默拿铁冠关卡充数。
+            this.els.levelDetailName.textContent = '本阵营暂无战役关卡';
+            this.els.levelMapNo.textContent = '--';
+            this.els.levelParams.textContent = '阵营配置尚未登记战役章节。';
+            this.els.levelTip.textContent = '仍可进入随机对战或演练；补齐 campaign.chapters 后这里会自动出现关卡。';
+            this.els.begin.textContent = '暂无可用关卡';
+            this.els.begin.disabled = true;
+        }
+        const factionId = activeFactionId(progress);
         this.els.heroes.querySelectorAll('[data-hero]').forEach(card => {
             const id = card.dataset.hero;
-            const arc = HERO_ARCHETYPES[id];
+            const arc = resolveHero(factionId, id) || {};
             const open = heroUnlocked(progress, id);
             card.classList.toggle('is-locked', !open);
             card.classList.toggle('is-active', progress.hero === id);
             card.classList.toggle('is-standby', progress.standby === id);
-            card.querySelector('span').textContent = open ? arc.title : (arc.gacha ? '卡池招募获得' : '第 ' + arc.unlockLevel + ' 关解锁');
+            card.querySelector('span').textContent = open ? (arc.title || '') : (arc.gacha ? '卡池招募获得' : '第 ' + (arc.unlockLevel || 1) + ' 关解锁');
             const activeBtn = card.querySelector('[data-hero-role="active"]');
             const standbyBtn = card.querySelector('[data-hero-role="standby"]');
             activeBtn.classList.toggle('is-on', progress.hero === id);
@@ -732,14 +1262,14 @@ export class CampaignUi extends UiComponent {
             standbyBtn.disabled = !open || progress.hero === id;
         });
         const activeId = progress.hero;
-        this.els.heroActiveImg.innerHTML = `<img src="${heroPortrait(activeId)}" alt="">`;
-        this.els.heroActiveName.textContent = HERO_ARCHETYPES[activeId].name;
+        this.els.heroActiveImg.innerHTML = `<img src="${heroPortrait(factionId, activeId)}" alt="">`;
+        this.els.heroActiveName.textContent = (resolveHero(factionId, activeId) || {}).name || '';
         this.els.heroActiveRole.textContent = '当前出战英雄';
         const standbyId = progress.standby;
         const standbyOpen = Boolean(standbyId) && heroUnlocked(progress, standbyId);
         if (standbyOpen) {
-            this.els.heroStandbyImg.innerHTML = `<img src="${heroPortrait(standbyId)}" alt="">`;
-            this.els.heroStandbyName.textContent = HERO_ARCHETYPES[standbyId].name;
+            this.els.heroStandbyImg.innerHTML = `<img src="${heroPortrait(factionId, standbyId)}" alt="">`;
+            this.els.heroStandbyName.textContent = (resolveHero(factionId, standbyId) || {}).name || '';
             this.els.heroStandbyRole.textContent = progress.officerRole === 'mobile' ? '机动副官' : '守备副官';
             this.els.heroStandbyImg.parentElement.classList.remove('is-empty');
         } else {
@@ -759,11 +1289,9 @@ export class CampaignUi extends UiComponent {
             const unlocked = unlockedRelics(progress).some(relic => relic.id === button.dataset.relic);
             button.classList.toggle('is-locked', !unlocked);
             button.classList.toggle('is-equipped', progress.relics.indexOf(button.dataset.relic) !== -1);
-            const relic = RELICS.find(item => item.id === button.dataset.relic);
-            button.querySelector('small').textContent = unlocked ? relic.brief : '第 ' + relic.unlockLevel + ' 关后解锁';
+            const relic = this.content.relics.find(item => item.id === button.dataset.relic);
+            if (relic) button.querySelector('small').textContent = unlocked ? (relic.brief || '') : '第 ' + (relic.unlockLevel || 1) + ' 关后解锁';
         });
-        this.els.begin.textContent = '开始第 ' + this.selectedLevel + ' 关 · ' + level.name;
-        this.els.begin.disabled = !levelUnlocked(progress, this.selectedLevel);
     }
     // R5-6 小地图：底色直接来自真实迷雾三态（未探索/已探索/当前可见），
     // 己方与已探明的点位保留标识，敌军只在当前视野内才画点，视野外不凭空出现。
@@ -841,6 +1369,8 @@ export class CampaignUi extends UiComponent {
     }
     render() {
         if (!this.el || !this.els) return;
+        // 任何渲染前先对齐当前阵营（切族、云存档恢复、备份导入后内容缓存不残留旧族表）。
+        this.syncFaction();
         const state = this.app.state.state;
         const world = this.app.store.get();
         document.documentElement.classList.toggle('ic-campaign-mode', world.mode === 'campaign');
@@ -850,6 +1380,9 @@ export class CampaignUi extends UiComponent {
         const inBattle = state === 'playing' || state === 'paused';
         this.els.hall.hidden = !(this.hallOpen && !inBattle);
         this.els.hud.hidden = state !== 'playing' && state !== 'paused';
+        // 暂停时 HUD 仍在画面上（设计：暂停菜单盖住 HUD），但必须不可点：金库/抽屉的 z-index 都低于暂停面板。
+        this.el.classList.toggle('cc-paused', state !== 'playing');
+        if (!inBattle) this.closeVault();
         if ((world.mode !== 'campaign' && world.mode !== 'random') || this.els.hud.hidden) this.closeDrawer();
         if (inBattle && this.hallOpen) {
             this.hallOpen = false;
@@ -858,9 +1391,269 @@ export class CampaignUi extends UiComponent {
         }
         this.renderHud();
     }
+    // 英雄当前减益说明：只在有中毒/减速时显示，带来来源名（如“沼泽喷吐者”），避免只看到掉血数字却不知道发生了什么。
+    renderHeroDebuff(world) {
+        const el = this.els.heroStatus;
+        if (!el) return;
+        const hero = world && world.hero;
+        const parts = [];
+        if (hero && !hero.down) {
+            const dot = Number(hero.dotTimer) || 0;
+            if (dot > 0) parts.push('中毒 ' + dot.toFixed(1) + '秒' + (hero.dotSource ? ' · ' + hero.dotSource : ''));
+            const slow = Number(hero.slowTimer) || 0;
+            if (slow > 0) parts.push('减速 ' + slow.toFixed(1) + '秒' + (hero.slowSource ? ' · ' + hero.slowSource : ''));
+        }
+        if (!parts.length) {
+            el.hidden = true;
+            if (el.textContent) el.textContent = '';
+            // 隐藏后不留旧 title，避免再显示/悬停时闪回过期减益说明。
+            if (el.title) el.title = '';
+            return;
+        }
+        el.hidden = false;
+        const text = parts.join('；');
+        if (el.textContent !== text) el.textContent = text;
+        const title = '当前减益：' + text + '。英雄被击倒或效果结束时自动消失。';
+        if (el.title !== title) el.title = title;
+    }
+    // 金库读数：顶部资源条 + 弹窗。只读 world.vault；比例滑杆通过 setVaultRatio 直接改 run-local 设置。
+    renderVault(world) {
+        const vault = world && world.vault ? world.vault : null;
+        if (!this.els.vaultChip) return;
+        const gold = Math.max(0, Math.floor(Number(vault && vault.gold) || 0));
+        const ratio = Math.max(0, Math.min(1, Number(vault && vault.ratio) || 0));
+        const pct = Math.round(ratio * 100);
+        if (this.els.vaultGold && this.els.vaultGold.textContent !== String(gold)) this.els.vaultGold.textContent = String(gold);
+        if (this.els.vaultRatio && this.els.vaultRatio.textContent !== pct + '%') this.els.vaultRatio.textContent = pct + '%';
+        const reserve = reserveOf(world);
+        const reserveText = RESERVE_KINDS.map(kind => ({ gold: '金', wood: '木', stone: '石', food: '粮' }[kind] + ' ' + Math.floor(Number(reserve[kind]) || 0))).join(' · ');
+        const paused = citySpendPaused(world);
+        const label = '英雄金库与城主储备：金库 ' + gold + ' 金，工人金按 ' + pct + '% 存入；城主储备线 ' + reserveText + (paused ? '，城主暂停花费中' : '') + '。';
+        if (this.els.vaultChip.title !== label) this.els.vaultChip.title = label;
+        if (this.els.vaultChip.getAttribute('aria-label') !== label) this.els.vaultChip.setAttribute('aria-label', label);
+        if (this.els.vaultPop && !this.els.vaultPop.hidden) {
+            const publicGold = Math.max(0, Math.floor(Number(world && world.resources && world.resources.gold) || 0));
+            if (this.els.vaultPublic) this.els.vaultPublic.textContent = String(publicGold);
+            if (this.els.vaultGoldBig) this.els.vaultGoldBig.textContent = String(gold);
+            if (this.els.vaultRatioLabel) this.els.vaultRatioLabel.textContent = pct + '%';
+            if (this.els.vaultSlider && document.activeElement !== this.els.vaultSlider) this.els.vaultSlider.value = String(pct);
+            if (this.els.vaultFoot) this.els.vaultFoot.textContent = ratio <= 0 ? '当前不存入金库：工人金全部进公共金，城主可花。' : ratio >= 1 ? '当前 100% 入金库：公共金只剩非工人收入，城主的花费会明显收紧。' : '当前每笔工人金约 ' + pct + '% 入金库，其余进入公共金。';
+            if (this.els.vaultPop.querySelectorAll) this.els.vaultPop.querySelectorAll('[data-vault-ratio]').forEach(button => {
+                button.classList.toggle('is-active', Number(button.dataset.vaultRatio) === pct);
+            });
+            RESERVE_KINDS.forEach(kind => {
+                const row = this.els.reserveRows && this.els.reserveRows[kind];
+                if (!row) return;
+                if (row.value) putText(row.value, String(Math.floor(Number(reserve[kind]) || 0)));
+                if (row.stock) putText(row.stock, String(Math.max(0, Math.floor(Number(world && world.resources && world.resources[kind]) || 0))));
+            });
+            if (this.els.reservePause && document.activeElement !== this.els.reservePause) this.els.reservePause.checked = paused;
+            if (this.els.reserveFoot) putText(this.els.reserveFoot, (paused ? '城主：暂停花费中（仅在「恢复」后继续新训练/招工/发展）' : '城主：正常花费（只花储备线以上的公共库存）') + ' · 0 = 不设');
+        }
+    }
+    // 情境提示（Phase 9）：首局非阻断小卡；不遮罩、不占位、不拦截操作。教程/抽屉/弹窗/结算/点位条打开时收起。
+    hideContextTip() {
+        this.contextTip = null;
+        this.contextTipWorld = null;
+        this.contextTipKey = '';
+        if (this.els && this.els.contextTip) this.els.contextTip.hidden = true;
+    }
+    showContextTip(tip) {
+        const el = this.els && this.els.contextTip;
+        if (!el) return;
+        putText(this.els.contextTitle, tip.title || '提示');
+        putText(this.els.contextText, tip.text || '');
+        const images = (tip.images || []).map(uiArtUrl).filter(Boolean);
+        const key = (tip.id || '') + ':' + images.join('|');
+        if (this.contextTipKey !== key) {
+            this.contextTipKey = key;
+            if (this.els.contextArt) this.els.contextArt.innerHTML = images.map(src => '<img class="cc-context-img" src="' + src + '" alt="">').join('');
+        }
+        el.dataset.tip = tip.id || '';
+        el.hidden = false;
+    }
+    renderContextTip(world, state) {
+        const el = this.els && this.els.contextTip;
+        if (!el) return;
+        const resultOpen = Boolean(this.els.result && !this.els.result.hidden);
+        const menuOpen = Boolean(this.pointMenuOpen && this.els.pointMenu && !this.els.pointMenu.hidden);
+        const blocked = !world || world.mode !== 'campaign' || state !== 'playing' || this.hallOpen || Boolean(this.hudTab)
+            || this.vaultOpen || resultOpen || menuOpen;
+        if (blocked) { this.hideContextTip(); return; }
+        if (this.contextTip && (this.contextTipWorld !== world || !contextTipStillValid(world, this.contextTip, { menuOpen }))) {
+            this.hideContextTip();
+        }
+        if (!this.contextTip) {
+            const tip = pickContextTip(world, { menuOpen });
+            if (!tip) { el.hidden = true; return; }
+            this.contextTip = tip;
+            this.contextTipWorld = world;
+            this.contextTipAt = Number(world.elapsed) || 0;
+            markContextTipSeen(world, tip.id);
+            this.showContextTip(tip);
+        } else if ((Number(world.elapsed) || 0) - this.contextTipAt > 12) {
+            // 单条最多停留 12 秒；玩家看到就会记入本局已读，不反复出现。
+            this.hideContextTip();
+            return;
+        }
+        if (el.hidden) el.hidden = false;
+    }
+    // 军务棋盘：只更新「修箭塔」行动卡；其余卡片是固定入口。随机隐藏战役专属的分点/英雄卡。
+    renderMilitaryHub(world) {
+        if (!this.el || !this.els.hubBuild) return;
+        const random = world.mode === 'random';
+        this.el.querySelectorAll('[data-hub-card="posts"], [data-hub-card="hero"]').forEach(card => { card.hidden = random; });
+        const outcome = Boolean(world.outcome);
+        const cost = random ? RANDOM_BATTLE.tower.cost : KEEP_TOWER_RULES.cost;
+        let disabled = outcome, label = '建造', note = '金 ' + (cost.gold || 0) + ' · 木 ' + (cost.wood || 0) + (cost.stone ? ' · 石 ' + cost.stone : '');
+        if (random) {
+            const towers = (world.structures || []).filter(item => item.alive && item.built && item.kind === 'tower').length;
+            const building = (world.builds || []).some(job => job.kind === 'tower');
+            if (building) { disabled = true; label = '施工中'; }
+            else if (towers >= RANDOM_BATTLE.tower.limit) { disabled = true; label = '已建满'; }
+            else if (!playerAffordable(world, cost)) { disabled = true; label = '资源不足'; note = playerShortageText(world, cost) || note; }
+        } else {
+            const tower = (world.structures || []).some(item => item.alive && item.kind === 'tower');
+            if (tower) { disabled = true; label = '已建成'; note = '箭塔已建成'; }
+            else if (!playerAffordable(world, cost)) { disabled = true; label = '资源不足'; note = playerShortageText(world, cost) || note; }
+            if (outcome) { disabled = true; }
+        }
+        if (this.els.hubBuild.textContent !== label) this.els.hubBuild.textContent = label;
+        if (this.els.hubBuildNote && this.els.hubBuildNote.textContent !== note) this.els.hubBuildNote.textContent = note;
+        if (this.els.hubBuild.disabled !== disabled) this.els.hubBuild.disabled = disabled;
+        const title = label === '资源不足' ? '还' + note + '；金库可点顶部「金库」查看' : '修箭塔（' + note + '）';
+        if (this.els.hubBuild.title !== title) this.els.hubBuild.title = title;
+    }
+    // 设施页：市场/雇佣兵营地。只有已占领且英雄靠近 220 时可买；按钮 DOM 只在归属/靠近/名额变化时重建，金币变化只同步禁用态。
+    renderFacilities(world) {
+        if (!this.els.facilities || this.hudTab !== 'facilities') return;
+        const state = this.app.state.state;
+        const market = (world.structures || []).find(item => item.kind === 'market');
+        const camp = (world.structures || []).find(item => item.kind === 'mercenaryCamp');
+        const marketOwned = Boolean(market && market.alive && market.team === 'player');
+        const campOwned = Boolean(camp && camp.alive && camp.team === 'player');
+        const hero = world.hero || {};
+        const nearMarket = marketOwned && Math.hypot((hero.x || 0) - (market.x || 0), (hero.y || 0) - (market.y || 0)) <= 220;
+        const nearCamp = campOwned && Math.hypot((hero.x || 0) - (camp.x || 0), (hero.y || 0) - (camp.y || 0)) <= 220;
+        const mercSlots = (world.allies || []).filter(unit => unit.alive && unit.merc).reduce((sum, unit) => sum + (Number(unit.mercSlots) || 1), 0);
+        const key = [world.mode, marketOwned, nearMarket, campOwned, nearCamp, mercSlots, state, Boolean(world.outcome)].join('|');
+        if (this.facilityKey !== key) {
+            this.facilityKey = key;
+            const marketButtons = marketOwned ? MARKET_RULES.items.map(item =>
+                '<button class="cc-shop-cell" type="button" data-facility-action="market-buy" data-facility-item="' + item.id + '" data-cost-gold="' + ((item.cost && item.cost.gold) || 0) + '" title="' + item.brief + '">'
+                + '<img class="cc-shop-cell-ico" src="' + publicAsset(item.icon) + '" alt="" loading="lazy" draggable="false">'
+                + '<span class="cc-shop-cell-name">' + (item.short || item.name) + '</span><b class="cc-shop-cell-price">金 ' + ((item.cost && item.cost.gold) || 0) + '</b></button>').join('')
+                : '<p class="cc-facility-lock">尚未占领市场</p>';
+            const mercButtons = campOwned ? MERCENARY_RULES.types.map(type =>
+                '<button class="cc-facility-buy" type="button" data-facility-action="merc-hire" data-facility-merc="' + type.id + '" data-cost-gold="' + ((type.cost && type.cost.gold) || 0) + '" data-cost-slots="' + (Number(type.slots) || 1) + '" title="' + type.brief + '">'
+                + '<span>' + type.name + '</span><b>金 ' + ((type.cost && type.cost.gold) || 0) + '</b></button>').join('')
+                : '<p class="cc-facility-lock">尚未占领雇佣兵营地</p>';
+            this.els.facilities.innerHTML =
+                '<div class="cc-facility-card" data-facility-card="market"><div class="cc-facility-head"><img class="cc-art" src="' + uiArtUrl('icons/sy-ui-bag.svg') + '" alt=""><div><b>中立市场</b><small>' + (marketOwned ? (nearMarket ? '已占领 · 可以购买' : '已占领 · 靠近市场后购买') : '占领市场后可用') + '</small></div></div><div class="cc-facility-actions">' + marketButtons + '</div></div>'
+                + '<div class="cc-facility-card" data-facility-card="mercenaryCamp"><div class="cc-facility-head"><img class="cc-art" src="' + uiArtUrl('characters/tgx/buildings/barracks.webp') + '" alt=""><div><b>雇佣兵营地</b><small>' + (campOwned ? (nearCamp ? '已占领 · 名额 ' + mercSlots + '/' + MERCENARY_RULES.maxSlots : '已占领 · 靠近营地后雇佣') : '占领营地后可用') + '</small></div></div><div class="cc-facility-actions">' + mercButtons + '</div></div>';
+        }
+        this.syncFacilityButtons(world, { marketOwned, nearMarket, campOwned, nearCamp, mercSlots, state });
+    }
+    syncFacilityButtons(world, flags) {
+        if (!this.els.facilities) return;
+        const gold = playerGoldAvailable(world);
+        const outcome = Boolean(world.outcome);
+        const playing = flags.state === 'playing';
+        this.els.facilities.querySelectorAll('[data-facility-action]').forEach(button => {
+            const cost = Number(button.dataset.costGold) || 0;
+            let disabled = outcome || !playing || gold < cost;
+            let reason = '';
+            if (button.dataset.facilityAction === 'market-buy') {
+                if (!flags.marketOwned) reason = '尚未占领市场';
+                else if (!flags.nearMarket) reason = '靠近市场后才能购买';
+                else if (gold < cost) reason = '金库 + 公共金不足，缺金 ' + Math.ceil(cost - gold);
+                disabled = disabled || !flags.marketOwned || !flags.nearMarket;
+            } else {
+                const slots = Number(button.dataset.costSlots) || 1;
+                const full = flags.mercSlots + slots > MERCENARY_RULES.maxSlots;
+                if (!flags.campOwned) reason = '尚未占领雇佣兵营地';
+                else if (!flags.nearCamp) reason = '靠近雇佣兵营地后才能雇佣';
+                else if (full) reason = '营地名额已满';
+                else if (gold < cost) reason = '金库 + 公共金不足，缺金 ' + Math.ceil(cost - gold);
+                disabled = disabled || !flags.campOwned || !flags.nearCamp || full;
+            }
+            if (button.disabled !== disabled) button.disabled = disabled;
+            button.title = reason || '金库可用 ' + Math.floor(gold) + ' 金';
+        });
+    }
+    /** 计策栏：按当前阵营换皮，五项共用国王令次数；只在打开时重绘。 */
+    renderStratagem(world) {
+        const slot = this.els && this.els.stratagem;
+        if (!slot || !world || world.mode !== 'campaign') return;
+        const list = stratagemList(world.faction && world.faction.id);
+        const orders = Number(world.kingOrders) || 0;
+        const cooldowns = (world.stratagem && world.stratagem.cooldowns) || {};
+        const key = [orders, list[0].title].concat(list.map(item => Math.ceil(Number(cooldowns[item.id]) || 0))).join('|');
+        if (this.stratagemKey === key) return;
+        this.stratagemKey = key;
+        slot.innerHTML = '<p class="cc-hint">' + list[0].title + '：剩余 ' + orders + ' 次，五项计策共用同一池，不额外消耗资源。</p>'
+            + '<div class="cc-stratagem-grid">' + list.map(item => {
+                const cd = Math.ceil(Number(cooldowns[item.id]) || 0);
+                const disabled = orders <= 0 || cd > 0;
+                return '<button class="cc-stratagem" type="button" data-stratagem="' + item.id + '"'
+                    + (disabled ? ' disabled' : '') + ' title="' + item.brief + '"><b>' + item.name + '</b>'
+                    + '<small>' + (cd > 0 ? '冷却 ' + cd + 's' : item.brief) + '</small></button>';
+            }).join('') + '</div>';
+    }
+    /** 目标信息卡：活读目标血量，展示攻防类型、克制提示与掉落，并高亮当前战术标记。 */
+    renderTargetCard(world) {
+        const card = this.els && this.els.targetCard;
+        if (!card) return;
+        const info = world && world.targetInfo;
+        if (!info || world.mode !== 'campaign' || world.outcome) {
+            if (!card.hidden) card.hidden = true;
+            return;
+        }
+        const live = resolveTargetById(world, info.id);
+        const view = live && live.alive !== false ? buildTargetInfo(world, live) : info;
+        view.mark = info.mark || '';
+        card.hidden = false;
+        if (this.els.targetName) this.els.targetName.textContent = view.name + (view.side === 'player' ? '（己方）' : view.side === 'neutral' ? '（野怪）' : '');
+        if (this.els.targetHpBar) this.els.targetHpBar.style.width = Math.max(0, Math.min(100, Math.round(view.hp / view.maxHp * 100))) + '%';
+        if (this.els.targetHpText) this.els.targetHpText.textContent = view.hp + '/' + view.maxHp;
+        if (this.els.targetTypes) this.els.targetTypes.textContent = '攻击 ' + view.attackTypeName + ' · 护甲 ' + view.armorTypeName;
+        const roleParts = [view.roleLabel, view.upgradeTierLabel, view.behaviorLabel].filter(Boolean);
+        if (this.els.targetRole) {
+            this.els.targetRole.hidden = roleParts.length === 0;
+            if (roleParts.length) this.els.targetRole.textContent = roleParts.join(' · ');
+        }
+        // 大招行：仅出战英雄带 skill3 时展示；未解锁/充能中分别显示门槛与充能读数，其余目标隐藏。
+        if (this.els.targetUltimate) {
+            let ultimateText = '';
+            if (view.skill3Name) {
+                const tierTag = view.skill3TierLabel ? '（' + view.skill3TierLabel + '）' : '';
+                if (view.skill3Locked) ultimateText = `大招 · 未解锁（队伍 Lv.${view.skill3UnlockLevel}）`;
+                else if (!view.ultimateCharged) ultimateText = `大招 · 充能中（${view.ultimateCharge}/${view.ultimateChargeMax}）`;
+                else ultimateText = (view.ultimateLabel ? view.ultimateLabel + ' · ' : '') + view.skill3Name + tierTag;
+            }
+            this.els.targetUltimate.hidden = !ultimateText;
+            if (ultimateText) this.els.targetUltimate.textContent = ultimateText;
+        }
+        if (this.els.targetCounter) this.els.targetCounter.textContent = '对当前英雄：' + view.counter;
+        if (this.els.targetDrops) this.els.targetDrops.textContent = view.brief + ' · ' + view.drops;
+        const friendly = view.side === 'player';
+        if (this.els.targetFriendly) this.els.targetFriendly.hidden = !friendly;
+        if (this.els.targetActions) this.els.targetActions.hidden = friendly;
+        card.querySelectorAll('[data-target-action]').forEach(button => {
+            button.classList.toggle('is-active', button.dataset.targetAction === view.mark);
+        });
+    }
     renderHud() {
         if (!this.el || !this.els) return;
         const world = this.app.store.get();
+        if (world.mode === 'campaign' || world.mode === 'random') {
+            this.renderVault(world);
+            this.renderMilitaryHub(world);
+            if (this.hudTab === 'facilities') this.renderFacilities(world);
+            if (this.hudTab === 'stratagem') this.renderStratagem(world);
+            this.renderTargetCard(world);
+        }
+        if (world.mode !== 'campaign') this.hideContextTip();
         // 告警只在战役模式出现：随机对战 / 非战场状态先收起，避免残留上一局提示。
         if (world.mode !== 'campaign') {
             if (this.els.alarmEdge) this.els.alarmEdge.hidden = true;
@@ -877,26 +1670,27 @@ export class CampaignUi extends UiComponent {
         const state = this.app.state.state;
         this.els.hud.hidden = state !== 'playing' && state !== 'paused';
         // 招募按钮与说明只在随机对战出现；回到战役时收起，避免残留随机入口。
-        if (this.els.recruitShield) this.els.recruitShield.hidden = true;
-        if (this.els.recruitArcher) this.els.recruitArcher.hidden = true;
-        if (this.els.recruitRider) this.els.recruitRider.hidden = true;
-        if (this.els.recruitWader) this.els.recruitWader.hidden = true;
-        if (this.els.recruitMedic) this.els.recruitMedic.hidden = true;
-        if (this.els.recruitFlyer) this.els.recruitFlyer.hidden = true;
+        (this.recruitRefs || []).forEach(item => { if (item.button) item.button.hidden = true; });
         if (this.els.recruitNote) this.els.recruitNote.hidden = true;
         const allies = (world.allies || []).filter(unit => unit.alive);
         // 一次遍历算好兵种与岗位计数，后面各读数直接引用，不再重复过滤整支队伍。
-        let soldiers = 0, workers = 0, guardCount = 0, mobileCount = 0, waderCount = 0, riderCount = 0;
+        let soldiers = 0, workers = 0, guardCount = 0, mobileCount = 0, waderCount = 0, riderCount = 0, mercenaryCount = 0;
         const roleCounts = {};
+        const kindCounts = {};
         for (let i = 0; i < allies.length; i++) {
             const unit = allies[i];
             if (unit.kind === 'worker') { workers++; continue; }
+            if (unit.merc) { mercenaryCount++; continue; }
             soldiers++;
             if (unit.role) roleCounts[unit.role] = (roleCounts[unit.role] || 0) + 1;
             if (unit.role === 'guard') guardCount++;
             if (unit.role === 'mobile') mobileCount++;
             if (unit.kind === 'wader') waderCount++;
             if (unit.kind === 'rider') riderCount++;
+            const bucket = kindCounts[unit.kind] || (kindCounts[unit.kind] = { guard: 0, mobile: 0, total: 0 });
+            bucket.total++;
+            if (unit.role === 'guard') bucket.guard++;
+            else if (unit.role === 'mobile') bucket.mobile++;
         }
         const keep = (world.structures || []).find(item => item.kind === 'keep');
         const set = (el, value) => { if (el.textContent !== value) el.textContent = value; };
@@ -909,6 +1703,32 @@ export class CampaignUi extends UiComponent {
         set(this.els.keep, keep ? Math.round(keep.hp / keep.maxHp * 100) + '%' : '—');
         set(this.els.levelName, '第 ' + world.levelId + ' 关 · ' + (world.level ? world.level.name : ''));
         set(this.els.objective, world.objective.text || '目标：—');
+        // 局内等级/经验：高亮徽章 + 进度条，常驻左上英雄血条下方；全队共享、每局重置。
+        // HUD 只显示短文本：等级徽章 + 经验 A/B；距下一级与技能点留在队伍/技能页，避免窄屏被截断。
+        // 技能点仍供 aria-label/无障碍使用；随机战不显示战役队伍等级。
+        if (this.els.levelXp) {
+            this.els.levelXp.hidden = !world.roster;
+            if (world.roster) {
+                const info = rosterLevelInfo(world.roster);
+                const points = skillPointsLeft(world.roster, world.roster.active);
+                const mainText = info.maxLevel
+                    ? ' · 已满级'
+                    : ' · 经验 ' + info.xp + '/' + info.threshold;
+                set(this.els.levelPill, 'Lv.' + info.level);
+                set(this.els.levelText, mainText);
+                if (this.els.levelBar) {
+                    const pct = info.maxLevel ? 100 : info.threshold > 0 ? Math.max(0, Math.min(100, Math.round(info.xp / info.threshold * 100))) : 0;
+                    this.els.levelBar.style.width = pct + '%';
+                }
+                // 可见文本保持简短；无障碍标签带完整信息（距下一级/技能点）。
+                const fullInfo = info.maxLevel
+                    ? '已满级 · 经验 ' + info.xp
+                    : '经验 ' + info.xp + '/' + info.threshold + ' · 距下一级 ' + info.toNext;
+                const label = 'Lv.' + info.level + ' · ' + fullInfo + ' · 技能点 ' + points;
+                if (this.els.levelXp.getAttribute('aria-label') !== label) this.els.levelXp.setAttribute('aria-label', label);
+            }
+        }
+        this.renderHeroDebuff(world);
         // R3-2：占矿关多一行矿点状态，说清有几个人守、为何计时停。
         const mineInfo = world.mineInfo || null;
         if (this.els.mineState) {
@@ -1010,7 +1830,8 @@ export class CampaignUi extends UiComponent {
             if (ref.note) set(ref.note, ref.post.name + '：' + modeRule.name + ' — ' + modeRule.brief);
             // R5-3 当地招募：占下的分点用自己的本地队列招兵，不占主城兵营队列。
             const recruiting = (world.localRecruit || []).find(item => item.post === ref.post.kind) || null;
-            const troop = UNIT_TYPES[ref.post.localTroop] || {};
+            const troopPool = unitsOf(activeFactionId(this.progress));
+            const troop = troopPool[ref.post.localTroop] || {};
             const costNames = { gold: '金', wood: '木', food: '粮' };
             const troopCost = ['gold', 'wood', 'food'].filter(key => troop.cost && troop.cost[key]).map(key => troop.cost[key] + costNames[key]).join('/');
             const troopSeconds = Math.ceil(localRecruitSeconds(world, ref.post.localTroop, ref.post.kind));
@@ -1020,7 +1841,7 @@ export class CampaignUi extends UiComponent {
             }
             if (ref.recruitNote) {
                 set(ref.recruitNote, recruiting
-                    ? '本地招兵：正在招' + ((UNIT_TYPES[recruiting.kind] || {}).name || recruiting.kind) + '，还剩 ' + Math.max(0, Math.ceil(recruiting.remaining)) + ' 秒到岗'
+                    ? '本地招兵：正在招' + ((troopPool[recruiting.kind] || {}).name || recruiting.kind) + '，还剩 ' + Math.max(0, Math.ceil(recruiting.remaining)) + ' 秒到岗'
                     : '本地招兵：' + (troop.name || '兵') + ' ' + troopCost + '，约 ' + troopSeconds + ' 秒到岗（不占主城队列，占编制 1 名）');
             }
             // R5-3 分点工事：选中高亮；在建或已建成时锁住三种按钮，一处只建一座。
@@ -1041,7 +1862,11 @@ export class CampaignUi extends UiComponent {
         const postRoleText = postStates.filter(item => item.owned).map(item => ' · ' + item.post.name + ' ' + item.count).join('');
         // R5-5 两栖：涉水佣兵单独报一名，真的泅渡过深水后把次数写出来。
         const waderSwims = (world.stats && world.stats.waderSwims) || 0;
-        set(this.els.roles, '实编：守备 ' + guardCount + postRoleText + ' · 机动 ' + mobileCount + (world.develop && world.develop.stable ? ' · 游骑 ' + riderCount : '') + (waderCount ? ' · 涉水佣兵 ' + waderCount + (waderSwims ? '（泅渡 ' + waderSwims + ' 次）' : '') : ''));
+        // 岗位名从当前阵营兵种表取，新族同名岗位不会显示成铁冠叫法。
+        const roleUnits = unitsOf(activeFactionId(this.progress));
+        const riderLabel = (roleUnits.rider && roleUnits.rider.name) || '游骑';
+        const waderLabel = (roleUnits.wader && roleUnits.wader.name) || '涉水佣兵';
+        set(this.els.roles, '实编：守备 ' + guardCount + postRoleText + ' · 机动 ' + mobileCount + (world.develop && world.develop.stable ? ' · ' + riderLabel + ' ' + riderCount : '') + (waderCount ? ' · ' + waderLabel + ' ' + waderCount + (waderSwims ? '（泅渡 ' + waderSwims + ' 次）' : '') : '') + (mercenaryCount ? ' · 雇佣兵 ' + mercenaryCount : ''));
         const conversion = world.conversion;
         const conversionText = conversion && conversion.blocked
             ? '待转编 ' + (conversion.toGuard > 0 ? conversion.toGuard + ' 名→守备' : conversion.toMobile + ' 名→机动') + '（' + conversion.reason + '）'
@@ -1050,15 +1875,16 @@ export class CampaignUi extends UiComponent {
         this.els.conversion.hidden = !conversionText;
         this.renderVitals(world, guardCount, mobileCount);
         this.renderGear(world);
+        this.renderConsumables(world);
         this.renderPointMenu(world, state);
-        MIX_KINDS.forEach(kind => {
+        const capFull = soldiers + (world.training || []).filter(item => item.kind !== 'worker').length >= (world.cap || 12);
+        this.content.mixKinds.forEach(kind => {
             const fallback = kind.id === 'shield' || kind.id === 'archer' ? 2 : 0;
             const raw = world.mix ? world.mix[kind.id] : undefined;
             const value = raw === undefined || raw === null ? fallback : Number(raw);
-            // 游骑要马廐、涉水佣兵要船坞，没解锁时按钮置灰并写明缺什么。
+            // 游骑要马廐、涉水佣兵要船坞，没解锁时整张兵牌置灰并写明缺什么。
             const doneTech = (world.develop && world.develop.done) || [];
             const locked = Boolean(kind.unlock) && doneTech.indexOf(kind.unlock) === -1;
-            // 按钮与标签在构建时缓存，不再每帧重新查选择器。
             const mix = this.mixCache && this.mixCache[kind.id];
             if (mix) {
                 for (let i = 0; i < mix.buttons.length; i++) {
@@ -1066,16 +1892,33 @@ export class CampaignUi extends UiComponent {
                     button.classList.toggle('is-active', Number(button.dataset.level) === value);
                     button.disabled = locked;
                 }
-                if (mix.label && kind.unlock) set(mix.label, locked ? kind.name + '（需' + (kind.unlockLabel || '前置科技') + '）' : kind.name);
+                const levelInfo = this.content.mixLevels.find(level => level.level === value) || this.content.mixLevels[0];
+                if (mix.level) set(mix.level, locked ? '锁' : levelInfo.label);
+                if (mix.lock) set(mix.lock, locked ? '需' + (kind.unlockLabel || '前置科技') : '');
+                if (mix.card) {
+                    mix.card.classList.toggle('is-locked', locked);
+                    mix.card.disabled = locked;
+                    mix.card.classList.toggle('is-blocked', !locked && capFull);
+                    mix.card.classList.toggle('is-active-level', !locked && value > 0);
+                }
+                if (mix.live) {
+                    const counts = kindCounts[kind.id] || { guard: 0, mobile: 0, total: 0 };
+                    set(mix.live, '实编：守备 ' + counts.guard + ' · 机动 ' + counts.mobile + ' · 合计 ' + counts.total);
+                }
             }
         });
+        if (this.mixCache && this.mixCache.worker) {
+            const workerMix = this.mixCache.worker;
+            if (workerMix.live) set(workerMix.live, '实编：' + workers + '/' + world.workerCap + ' 名工人');
+            if (workerMix.card) workerMix.card.classList.toggle('is-selected', this.selectedUnit === 'worker');
+        }
         // 训练预告：下一批是什么、占多少编制、还要几秒；队列空时也说明下一批。
         const queue = world.training || [];
         const head = queue[0] || null;
         const queued = queue.filter(item => item.kind !== 'worker').length;
         const usedCap = soldiers + queued;
         const nextKind = chooseTrainKind(world);
-        const kindName = id => id === 'worker' ? '工人' : ((MIX_KINDS.find(kind => kind.id === id) || {}).name || '—');
+        const kindName = id => id === 'worker' ? '工人' : ((this.content.mixKinds.find(kind => kind.id === id) || {}).name || '—');
         const headName = head ? kindName(head.kind) : (nextKind ? kindName(nextKind) : '暂停训练');
         const seconds = head ? '，还剩 ' + Math.max(0, Math.ceil(head.remaining)) + ' 秒' : '';
         set(this.els.training, '下一批：' + headName + '（占编制 ' + usedCap + '/' + world.cap + seconds + '）' + ((world.stats || {}).cancelTraining ? ' · 已退单 ' + world.stats.cancelTraining + ' 次' : ''));
@@ -1085,6 +1928,7 @@ export class CampaignUi extends UiComponent {
         const tutorial = world.tutorial;
         const tutorialStep = tutorial && !tutorial.done ? TUTORIAL_STEPS[tutorial.step] : null;
         this.updateGuide(tutorialStep, tutorial ? tutorial.step : -1, state);
+        this.renderContextTip(world, state);
         this.els.order.disabled = world.kingOrders <= 0 || Boolean(world.outcome);
         const rushable = Boolean(world.kingOrders > 0 && world.develop && (world.develop.projects || []).length) && !world.outcome;
         this.els.rush.disabled = !rushable;
@@ -1410,15 +2254,19 @@ export class CampaignUi extends UiComponent {
         if (this.els.gear) this.els.gear.hidden = true;
         // 随机对战靠军令页的「修箭塔」，发展页那块是战役专用的，不在这里露出。
         if (this.els.buildKeepRow) this.els.buildKeepRow.hidden = true;
+        // 局内等级/经验与随机对战无关：随机战不显示战役队伍等级。
+        if (this.els.levelXp) this.els.levelXp.hidden = true;
         this.hideGuide();
         if (hidden) { this.closeDrawer(); return; }
+        this.renderHeroDebuff(world);
         // 暂停时收起抽屉，暂停菜单的按钮才不会被抽屉压住。
         if (state !== 'playing' && this.hudTab) this.closeDrawer();
         const info = world.randomInfo || {};
         const set = (el, value) => { if (el && el.textContent !== value) el.textContent = value; };
         const supply = info.supply || { gold: 0, wood: 0, stone: 0, food: 0 };
-        // 工人不进编制：编制只算战斗单位。
-        const squad = (world.allies || []).filter(unit => unit.alive && unit.kind !== 'worker' && unit.kind !== 'officer' && unit.team === 'player');
+        // 工人/佣兵/带队官不进编制：用共享 officerUnit.isSquadCombatant 与 runtime 对齐。
+        const squad = (world.allies || []).filter(unit => isSquadCombatant(unit) && unit.team === 'player');
+        const mercCount = (world.allies || []).filter(unit => unit.alive && unit.merc).length;
         const keep = (world.structures || []).find(item => item.team === 'player' && item.kind === 'keep');
         const guard = squad.filter(unit => unit.role === 'guard').length;
         const cap = world.cap || 0;
@@ -1456,9 +2304,10 @@ export class CampaignUi extends UiComponent {
         const enemyMix = Object.keys(RANDOM_BATTLE.enemyKinds || {})
             .map(kind => ((RANDOM_BATTLE.enemyKinds[kind] || {}).name || kind) + ' ' + (enemyKinds[kind] || 0)).join(' · ');
         const playerKinds = info.playerKinds || {};
-        const playerMix = ['shield', 'archer', 'rider', 'wader', 'medic', 'flyer']
+        const playerPool = unitsOf(activeFactionId(this.progress));
+        const playerMix = Object.keys(playerPool).filter(id => id !== 'worker')
             .filter(kind => (playerKinds[kind] || 0) > 0)
-            .map(kind => ((UNIT_TYPES[kind] || {}).name || kind) + ' ' + playerKinds[kind]).join(' · ') || '无';
+            .map(kind => ((playerPool[kind] || {}).name || kind) + ' ' + playerKinds[kind]).join(' · ') || '无';
         set(this.els.wave, '敌军：' + (info.enemyUnits || 0) + ' 名（' + enemyMix + '）· 守备 ' + (info.enemyGuards || 0)
             + ' / 进攻 ' + (info.enemyAssault || 0) + ' · 我方 ' + (info.playerUnits || 0) + ' 名（' + playerMix + '）· 盟友 ' + (info.allyUnits || 0) + ' 名 · 箭塔 ' + (info.towers || 0) + ' 座'
             + (info.waveNextIn === null || info.waveNextIn === undefined ? '' : ' · 第 ' + ((info.waveIndex || 0) + 1) + ' 波反扑还有 ' + info.waveNextIn + ' 秒'
@@ -1481,10 +2330,11 @@ export class CampaignUi extends UiComponent {
         set(this.els.quota, String(quota));
         const postGuards = info.postGuards || 0;
         const mobileNow = Math.max(0, squad.length - guard - postGuards);
-        set(this.els.roles, '实编：守备 ' + guard + (postGuards ? ' · 分点驻守 ' + postGuards : '') + ' · 机动 ' + mobileNow);
+        set(this.els.roles, '实编：守备 ' + guard + (postGuards ? ' · 分点驻守 ' + postGuards : '') + ' · 机动 ' + mobileNow + (mercCount ? ' · 雇佣兵 ' + mercCount : ''));
         this.renderVitals(world, guard, mobileNow);
+        this.renderConsumables(world);
         if (this.els.conversion) this.els.conversion.hidden = true;
-        MIX_KINDS.forEach(kind => {
+        this.content.mixKinds.forEach(kind => {
             const mix = this.mixCache && this.mixCache[kind.id];
             if (!mix) return;
             const raw = world.mix ? world.mix[kind.id] : undefined;
@@ -1496,9 +2346,24 @@ export class CampaignUi extends UiComponent {
                 button.classList.toggle('is-active', Number(button.dataset.level) === value);
                 button.disabled = false;
             }
-            if (mix.label) set(mix.label, kind.name);
+            const levelInfo = this.content.mixLevels.find(level => level.level === value) || this.content.mixLevels[0];
+            if (mix.level) set(mix.level, levelInfo.label);
+            if (mix.lock) set(mix.lock, '');
+            if (mix.card) {
+                mix.card.disabled = false;
+                mix.card.classList.remove('is-locked');
+                mix.card.classList.toggle('is-active-level', value > 0);
+            }
+            if (mix.live) {
+                const units = squad.filter(unit => unit.kind === kind.id);
+                set(mix.live, '实编：守备 ' + units.filter(unit => unit.role === 'guard').length + ' · 机动 ' + units.filter(unit => unit.role === 'mobile').length + ' · 合计 ' + units.length);
+            }
         });
-        const jobs = (info.training || []).map(job => '训练' + ((UNIT_TYPES[job.kind] || {}).name || job.kind) + ' ' + job.remaining + ' 秒')
+        if (this.mixCache && this.mixCache.worker && this.mixCache.worker.live) {
+            set(this.mixCache.worker.live, '实编：' + (info.workers || 0) + '/' + (info.workerCap || 0) + ' 名工人');
+        }
+        const trainPool = unitsOf(activeFactionId(this.progress));
+        const jobs = (info.training || []).map(job => '训练' + ((trainPool[job.kind] || {}).name || job.kind) + ' ' + job.remaining + ' 秒')
             .concat((info.builds || []).map(job => (job.kind === 'pointTower' ? '分点箭塔施工 ' : '箭塔施工 ') + job.remaining + ' 秒'));
         set(this.els.training, jobs.length ? jobs.join(' · ') : '训练队列：空');
         const kingText = '国王令 <b>' + (world.kingOrders || 0) + '</b>';
@@ -1510,19 +2375,24 @@ export class CampaignUi extends UiComponent {
         set(this.els.build, building ? '箭塔施工中' : towers >= towerLimit ? '箭塔已建满' : '修箭塔');
         this.els.build.disabled = building || towers >= towerLimit || Boolean(world.outcome);
         this.els.cancelTrain.disabled = !(info.training || []).length || Boolean(world.outcome);
-        // 招募按钮只在随机对战出现，花费与编制占用直接写在按钮上。
-        [['shield', this.els.recruitShield], ['archer', this.els.recruitArcher], ['rider', this.els.recruitRider], ['wader', this.els.recruitWader],
-            ['medic', this.els.recruitMedic], ['flyer', this.els.recruitFlyer]].forEach(pair => {
-            const button = pair[1];
+        // 招募按钮只在随机对战出现，花费直接写在按钮上；按钮按当前阵营 randomBattle.units 动态生成。
+        (this.recruitRefs || []).forEach(item => {
+            const button = item.button;
             if (!button) return;
-            const type = UNIT_TYPES[pair[0]] || {};
-            button.hidden = false;
+            const type = trainPool[item.kind];
+            // 当前阵营没有这个兵种时不显示招兵按钮，避免出现“招兵 0 金”的空按钮。
+            button.hidden = !type;
+            if (!type) return;
             button.disabled = Boolean(world.outcome);
             set(button, '招' + (type.name || '兵') + ' ' + ((type.cost && type.cost.gold) || 0) + '金');
         });
         if (this.els.recruitNote) {
             this.els.recruitNote.hidden = false;
-            set(this.els.recruitNote, '编制 ' + squad.length + '/' + cap + '：招兵与营寨补兵共用同一份编制。飞行兵只有远程兵、箭塔与英雄打得到，医疗兵给身边受伤的同伴与英雄回血。');
+            const flyer = trainPool.flyer && trainPool.flyer.name;
+            const medic = trainPool.medic && trainPool.medic.name;
+            set(this.els.recruitNote, '编制 ' + squad.length + '/' + cap + '：招兵与营寨补兵共用同一份编制。'
+                + (flyer ? flyer + '只有远程兵、箭塔与英雄打得到。' : '')
+                + (medic ? medic + '给身边受伤的同伴与英雄回血。' : ''));
         }
         set(this.els.feedback, world.feedback || '');
         // 王城遇袭告警：仅边缘暗红闪烁 + 顶部红色提示，机动部队不回防。
@@ -1554,42 +2424,90 @@ export class CampaignUi extends UiComponent {
         if (!hero) return;
         const set = (el, value) => { if (el && el.textContent !== value) el.textContent = value; };
         const officer = hero.officer;
-        if (this.els.officerRow) this.els.officerRow.hidden = !officer;
-        if (officer && this.els.officer) {
-            set(this.els.officer, '带队官：' + (officer.down
-                ? '倒下 · ' + officer.retreat + ' 秒后回城归队'
-                : '生命 ' + officer.hp + '/' + officer.maxHp + ' · 攻击 ' + officer.attack + ' · 岗位 ' + officer.modeName)
-                + '（不占编制）');
+        const officerName = officer ? (officer.name || officer.heroId || '带队官') : '';
+        // 无带队官也保留这一行作为可发现的空态（不再只隐藏）；岗位按钮置灰，装备区不再出现“带队官 未装备/装给带队官”。
+        if (this.els.officerRow) this.els.officerRow.hidden = false;
+        if (this.els.officer) {
+            set(this.els.officer, officer
+                ? '带队官：' + officerName + ' · ' + (officer.down
+                    ? '倒下 · ' + officer.retreat + ' 秒后回城归队'
+                    : '生命 ' + officer.hp + '/' + officer.maxHp + ' · 攻击 ' + officer.attack + ' · 岗位 ' + (officer.modeName || (officer.mode === 'hold' ? '守城' : '跟随英雄')))
+                    + '（不占编制）'
+                : '带队官：无 · 没有可用的待命英雄（需在战役中解锁第二名英雄并设为待命）');
         }
-        if (this.els.officerFollow) this.els.officerFollow.classList.toggle('is-active', Boolean(officer) && officer.mode === 'follow');
-        if (this.els.officerHold) this.els.officerHold.classList.toggle('is-active', Boolean(officer) && officer.mode === 'hold');
-        if (officer && this.els.officerFollow) this.els.officerFollow.disabled = Boolean(world.outcome);
-        if (officer && this.els.officerHold) this.els.officerHold.disabled = Boolean(world.outcome);
+        if (this.els.officerFollow) {
+            this.els.officerFollow.classList.toggle('is-active', Boolean(officer) && officer.mode === 'follow');
+            this.els.officerFollow.disabled = !officer || Boolean(world.outcome);
+        }
+        if (this.els.officerHold) {
+            this.els.officerHold.classList.toggle('is-active', Boolean(officer) && officer.mode === 'hold');
+            this.els.officerHold.disabled = !officer || Boolean(world.outcome);
+        }
+        // 2B：随机英雄/带队官各 3 槽（武器/护甲/饰品）。heroSummary.gear.hero/officer 是槽位名对象；
+        // 保留旧字符串形态的回退只为过渡期不崩，运行时以新对象为准。
+        const gear = hero.gear || { items: [], count: 0, max: 0 };
+        const slotOrder = ['weapon', 'armor', 'trinket'];
+        const slotObject = value => value && typeof value === 'object' ? value : null;
+        const slotName = (slots, slot) => {
+            const v = slots && slots[slot];
+            return v && v !== '未装备' ? String(v) : '未装备';
+        };
+        const slotSummary = slots => slotOrder.map(slot => (SLOT_NAMES[slot] || slot) + ' ' + slotName(slots, slot)).join('/');
+        const countSlots = (slots, reported) => {
+            const n = Number(reported);
+            if (Number.isFinite(n)) return Math.max(0, n);
+            return slotOrder.filter(slot => slots && slots[slot] && slots[slot] !== '未装备').length;
+        };
+        const heroSlots = slotObject(gear.hero);
+        const officerSlots = slotObject(gear.officer);
+        const heroCount = countSlots(heroSlots, gear.heroCount);
+        const officerCount = countSlots(officerSlots, gear.officerCount);
+        const gearItems = Array.isArray(gear.items) ? gear.items : [];
+        const gearTotal = Number.isFinite(Number(gear.count)) ? Number(gear.count) : gearItems.length;
+        const gearMax = Number.isFinite(Number(gear.max)) ? Number(gear.max) : 12;
+        const heroGearText = heroSlots
+            ? '英雄 ' + heroCount + '/3（' + slotSummary(heroSlots) + '）'
+            : '英雄 ' + (typeof gear.hero === 'string' && gear.hero ? gear.hero : '未装备');
+        const officerGearText = officer
+            ? (officerSlots
+                ? '带队官 ' + officerName + ' ' + officerCount + '/3（' + slotSummary(officerSlots) + '）'
+                : '带队官 ' + officerName + '：' + (typeof gear.officer === 'string' && gear.officer ? gear.officer : '未装备'))
+            : '本局无带队官';
         if (this.els.gearLine) {
             this.els.gearLine.hidden = false;
-            set(this.els.gearLine, '装备：' + hero.gear.count + '/' + hero.gear.max + ' 件 · 英雄 ' + hero.gear.hero
-                + ' · 带队官 ' + hero.gear.officer + ' · 击杀 ' + hero.kills + '（每 ' + hero.dropEvery + ' 个掉一件，地上还有 ' + hero.loot + ' 件）');
+            this.els.gearLine.setAttribute('title', '武器/护甲/饰品各 1 件；装到对应槽位，同槽自动替换，点击已装备可卸下');
+            set(this.els.gearLine, '装备：' + gearTotal + '/' + gearMax + ' 件 · ' + heroGearText + ' · ' + officerGearText
+                + ' · 击杀 ' + hero.kills + '（每 ' + hero.dropEvery + ' 个掉一件，地上还有 ' + hero.loot + ' 件）');
         }
         const actions = this.els.gearActions;
         if (!actions) return;
-        // 只在装备清单真的变了时重建按钮，避免每帧重写 DOM。
-        const key = hero.gear.items.map(item => item.id + ':' + item.equippedBy).join('|') + '|' + (world.outcome || '');
+        // 只在装备清单真的变了时重建按钮；key 含全部 items/equippedBy/槽位 + officer 存在/名字+装备摘要，适配 3 槽与跨局。
+        const officerKey = officer ? 'off:' + (officer.heroId || officer.id || '') + ':' + officerName + ':' + officerCount : 'no-officer';
+        const key = gearItems.map(item => item.id + ':' + item.name + ':' + (item.slot || '') + ':' + item.equippedBy).join('|')
+            + '|' + (world.outcome || '') + '|' + officerKey + '|' + heroCount + ':' + gearTotal;
         if (this.gearKey === key) return;
         this.gearKey = key;
         const dead = Boolean(world.outcome);
-        if (!hero.gear.items.length) {
-            actions.innerHTML = '<p class="cc-hint">还没捡到装备：击杀敌兵会掉落，带英雄或带队官走过去自动拾取。</p>';
+        if (!gearItems.length) {
+            actions.innerHTML = '<p class="cc-hint">还没捡到装备：击杀敌兵会掉落；武器/护甲/饰品各 1 件，带英雄' + (officer ? '或带队官' : '') + '走过去自动拾取。</p>';
             return;
         }
-        actions.innerHTML = hero.gear.items.map(item => {
+        actions.innerHTML = gearItems.map(item => {
             const buttons = [];
             const attr = ' data-gear-id="' + item.id + '"' + (dead ? ' disabled' : '');
-            buttons.push('<button class="cc-order' + (item.equippedBy === 'hero' ? ' is-active' : '') + '" type="button" data-gear="hero"' + attr + '>'
-                + (item.equippedBy === 'hero' ? '英雄已装备' : '装给英雄') + '</button>');
-            buttons.push('<button class="cc-order' + (item.equippedBy === 'officer' ? ' is-active' : '') + '" type="button" data-gear="officer"' + attr + '>'
-                + (item.equippedBy === 'officer' ? '带队官已装备' : '装给带队官') + '</button>');
-            buttons.push('<button class="cc-order cc-danger" type="button" data-gear="scrap"' + attr + '>丢掉</button>');
-            return '<p class="cc-line"><b>' + item.name + '</b>'
+            const heroEquipped = item.equippedBy === 'hero';
+            const officerEquipped = item.equippedBy === 'officer';
+            const slotLabel = item.slot && SLOT_NAMES[item.slot] ? '（' + SLOT_NAMES[item.slot] + '）' : '';
+            buttons.push('<button class="cc-order' + (heroEquipped ? ' is-active' : '') + '" type="button" data-gear="hero"' + attr
+                + ' title="' + (heroEquipped ? '点击卸下该装备' : '放入英雄对应装备槽（同槽会替换）') + '">'
+                + (heroEquipped ? '英雄已装备' : '装给英雄') + '</button>');
+            if (officer) {
+                buttons.push('<button class="cc-order' + (officerEquipped ? ' is-active' : '') + '" type="button" data-gear="officer"' + attr
+                    + ' title="' + (officerEquipped ? '点击卸下该装备' : '放入带队官对应装备槽（同槽会替换）') + '">'
+                    + (officerEquipped ? '带队官已装备' : '装给带队官') + '</button>');
+            }
+            buttons.push('<button class="cc-order cc-danger" type="button" data-gear="scrap"' + attr + ' title="丢掉该装备">丢掉</button>');
+            return '<p class="cc-line"><b>' + item.name + '</b>' + slotLabel
                 + (item.attack ? ' 攻 +' + item.attack + '%' : '')
                 + (item.health ? ' 命 ' + (item.health > 0 ? '+' : '') + item.health + '%' : '')
                 + '</p><div class="cc-actions">' + buttons.join('') + '</div>';
@@ -1602,7 +2520,11 @@ export class CampaignUi extends UiComponent {
         const playing = state === 'playing' && !world.outcome;
         // 目标列表随建筑增减变化：只在真的变化时重建下拉项，避免每帧重写选项。
         const key = targets.map(item => item.id + ':' + item.team).join('|');
-        if (this.randomTargetKey !== key) {
+        // 缓存之外再核对真实 DOM：战役路径会用同一只 select 重写成四个战役目标（renderCommands），
+        // 只比 randomTargetKey 会留下“战役选项 + 随机目标”的错配；DOM 选项与目标不一致时立即重建。
+        const optionIds = targets.map(item => item.id).join('|');
+        const domIds = Array.prototype.map.call(select.options, option => option.value).join('|');
+        if (this.randomTargetKey !== key || domIds !== optionIds) {
             this.randomTargetKey = key;
             select.innerHTML = targets.length
                 ? targets.map(item => '<option value="' + item.id + '">' + item.name
@@ -1613,8 +2535,9 @@ export class CampaignUi extends UiComponent {
                                 : item.kind === 'ruins' ? '（商路遗迹：派兵去探）' : '（可驻守）') + '</option>').join('')
                 : '<option value="">暂无目标</option>';
             if (!targets.some(item => item.id === this.selectedCommandTarget)) {
-                const firstEnemy = targets.find(item => item.team === 'enemy');
-                this.selectedCommandTarget = firstEnemy ? firstEnemy.id : (targets[0] ? targets[0].id : '');
+                // 默认先选可驻守的己方/盟友/点位，避免一打开指挥页「驻守」就是灰的；要进攻再选敌方建筑。
+                const firstFriendly = targets.find(item => item.team !== 'enemy');
+                this.selectedCommandTarget = firstFriendly ? firstFriendly.id : (targets[0] ? targets[0].id : '');
                 this.commandTargetManual = false;
             }
         }
@@ -1633,6 +2556,10 @@ export class CampaignUi extends UiComponent {
             if (!button) return;
             const ok = type === 'attack' ? attackOk : type === 'defend' ? defendOk : playing;
             button.disabled = !ok;
+            // 禁用原因直接挂在按钮上，移动端也能从 title/aria 读到；不再只有一句泛泛的底部说明。
+            button.title = !playing ? '现在不能发令' : type === 'attack' && !attackOk ? '先在「指挥目标」选择敌方建筑' : type === 'defend' && !defendOk ? '先选择己方/盟友/野外点位再驻守' : '';
+            if (!playing) button.setAttribute('aria-disabled', 'true');
+            else button.removeAttribute('aria-disabled');
             const active = command.type === type;
             button.classList.toggle('is-active', active);
             button.setAttribute('aria-pressed', String(active));
@@ -1640,7 +2567,8 @@ export class CampaignUi extends UiComponent {
         set(this.els.commandAttack, selected && selected.team === 'enemy' ? '进攻' + selected.name : '进攻目标');
         set(this.els.commandDefend, selected && selected.team !== 'enemy' ? '驻守' + selected.name : '驻守目标');
         set(this.els.commandState, '当前命令：' + (command.label || '—'));
-        set(this.els.commandHint, '进攻只打所选敌方建筑，驻守只守所选己方、盟友或野外点位；选中野外点位再点驻守，机动部队会开进去占领。守备额度内的兵始终留守王城。');
+        set(this.els.commandHint, (selected ? '当前目标：' + selected.name + (selected.team === 'enemy' ? '（敌方，只能进攻）' : '（可驻守）') + '。' : '')
+            + '进攻只打所选敌方建筑，驻守只守所选己方、盟友或野外点位；选中野外点位再点驻守，机动部队会开进去占领。守备额度内的兵始终留守王城。');
     }
     paintRandomMinimap(world) {
         const canvas = this.els.minimap;
@@ -1704,6 +2632,9 @@ export class CampaignUi extends UiComponent {
         });
         (world.enemies || []).forEach(enemy => { if (enemy.alive && fogAt(enemy.x, enemy.y) === 2) dot(enemy.x, enemy.y, '#f08a7a', 0); });
         (world.allies || []).forEach(unit => { if (unit.alive && unit.team === 'player') dot(unit.x, unit.y, '#cfe8f4', 0); });
+        // 3A：officer 不再混在 allies 里；小地图显式画带队官方块（两模式都画，随机保持原有圆点）。
+        const officer = world.roster && world.roster.officer;
+        if (officer && officer.alive) dot(officer.x, officer.y, '#cfe8f4', 0);
         if (world.hero) dot(world.hero.x, world.hero.y, '#f6f2e4', 1);
     }
     renderEconomy(world) {
@@ -1790,7 +2721,9 @@ export class CampaignUi extends UiComponent {
         d.workerLosses = String(economy ? number(economy.workerLosses) : 0);
         d.blockedTrips = String(economy ? number(economy.blockedTrips) : 0);
         d.blockedSourceCount = String(dispatch && dispatch.blockedSources ? Object.keys(dispatch.blockedSources).filter(id => dispatch.blockedSources[id] > (world.elapsed || 0)).length : 0);
-        d.goldBalanceError = economy ? String(number(world.resources && world.resources.gold) - number(economy.initialGold) - deliveredGold - number(economy.bonusGold) - number(economy.treasureGold) + number(economy.spentGold) - number(world.stats && world.stats.refunded && world.stats.refunded.gold)) : '';
+        d.vaultGold = String(number(world.vault && world.vault.gold));
+        d.vaultRatio = String(number(world.vault && world.vault.ratio));
+        d.goldBalanceError = economy ? String(number(world.resources && world.resources.gold) + number(world.vault && world.vault.gold) - number(economy.initialGold) - deliveredGold - number(economy.bonusGold) - number(economy.treasureGold) + number(economy.spentGold) - number(world.stats && world.stats.refunded && world.stats.refunded.gold)) : '';
         d.woodBalanceError = economy ? String(number(world.resources && world.resources.wood) - number(economy.initialWood) - deliveredWood - number(economy.bonusWood) + number(economy.spentWood) - number(world.stats && world.stats.refunded && world.stats.refunded.wood)) : '';
         const goldWorker = workers.find(unit => unit.workKind === 'gold');
         const woodWorker = workers.find(unit => unit.workKind === 'wood');
@@ -1822,9 +2755,10 @@ export class CampaignUi extends UiComponent {
     renderDevelop(world) {
         const dev = world.develop;
         if (!dev) return;
+        this.renderTechTree(world);
         const set = (el, value) => { if (el && el.textContent !== value) el.textContent = value; };
         const random = world.mode === 'random';
-        const plan = DEVELOP_PLANS.find(item => item.id === dev.plan);
+        const plan = this.content.plans.find(item => item.id === dev.plan);
         const projects = dev.projects || [];
         const doing = projects.length
             ? '正在做 ' + projects.map(item => item.name + '（还 ' + Math.max(1, Math.ceil(item.remaining)) + ' 秒）').join('、') + (projects.length > 1 ? '（' + projects.length + ' 件并行）' : '')
@@ -1835,14 +2769,16 @@ export class CampaignUi extends UiComponent {
                 set(this.els.develop, '发展：纲领 ' + (plan ? plan.name : dev.plan) + ' · 已完成 ' + ((dev.done || []).length) + ' 项 · ' + doing
                     + (dev.nextName ? ' · 下一个 ' + dev.nextName : ''));
             } else {
-                // R4 余项：兵种升级Ⅰ 的状态直接写进「发展」行：没升时写主城几级开启，升完写真实加成。
-                const upgDone = Number(dev.unitUpgrade || 0) > 0;
+                // 二阶进阶（老兵 → 精锐）：状态写进「发展」行，显示当前阶位与累计加成。
+                const upgDone = Math.max(0, Math.floor(Number(dev.unitUpgrade || 0)));
+                const upgStep = UNIT_UPGRADE_RULES.steps[upgDone] || null;
                 const upgHealthPct = Math.round(((world.bonus && world.bonus.unitHealthMul) || 0) * 100);
-                const upgText = upgDone
-                    ? UNIT_UPGRADE_RULES.name + ' 已完成（部队生命 +' + upgHealthPct + '%）'
-                    : (Number(dev.keepLevel || 1) < UNIT_UPGRADE_RULES.minKeepLevel
-                        ? UNIT_UPGRADE_RULES.name + ' 主城 ' + UNIT_UPGRADE_RULES.minKeepLevel + ' 级后开启'
-                        : UNIT_UPGRADE_RULES.name + ' 等精修位');
+                const upgText = upgDone > 0
+                    ? (UNIT_UPGRADE_RULES.steps[upgDone - 1] ? UNIT_UPGRADE_RULES.steps[upgDone - 1].tier + '进阶' : UNIT_UPGRADE_RULES.name)
+                        + ' 已完成（部队生命 +' + upgHealthPct + '%）'
+                    : (upgStep && Number(dev.keepLevel || 1) < upgStep.minKeepLevel
+                        ? upgStep.name + ' 主城 ' + upgStep.minKeepLevel + ' 级后开启'
+                        : (upgStep ? upgStep.name : UNIT_UPGRADE_RULES.name) + ' 等精修位');
                 set(this.els.develop, '发展：主城 ' + dev.keepLevel + ' 级 · 编制 ' + world.cap + ' 名 · 纲领 ' + (plan ? plan.name : dev.plan) + ' · 已完成 ' + ((dev.done || []).length) + ' 项 · ' + doing + ' · ' + upgText);
             }
         }
@@ -1911,6 +2847,8 @@ export class CampaignUi extends UiComponent {
         // 随机对战用同一只下拉装随机战场的建筑；回到战役时先把四个固定点位恢复回来。
         if (Array.prototype.map.call(select.options, option => option.value).join(',') !== 'keep,mine,outpost,nest') {
             select.innerHTML = '<option value="keep">王城</option><option value="mine">银脉矿点</option><option value="outpost">敌军前哨</option><option value="nest">敌方主寨</option>';
+            // 下拉已被战役目标接管：随机目标的缓存必须失效，否则再开随机对战时可能沿用旧 key 不重建。
+            this.randomTargetKey = '';
         }
         Array.from(select.options).forEach(option => {
             const target = targets.find(item => item.id === option.value);
@@ -1986,6 +2924,19 @@ export class CampaignUi extends UiComponent {
             button.setAttribute('aria-pressed', String(active));
             button.disabled = Boolean(world.outcome);
         });
+        // 回城补给军令按钮：显示引导/冷却/脱战读数。
+        const recallBtn = this.els.recallBtn;
+        if (recallBtn) {
+            const hero = world.hero || {};
+            const cooling = Math.ceil(Number(world.recallCooldown) || 0);
+            let label = '回城';
+            if (hero.recallRemaining > 0) label = '引导 ' + hero.recallRemaining.toFixed(1) + 's';
+            else if (cooling > 0) label = '回城 ' + cooling + 's';
+            else if (hero.disengageRemaining > 0) label = '脱战 ' + Math.ceil(hero.disengageRemaining) + 's';
+            putText(recallBtn, label);
+            recallBtn.classList.toggle('is-cooling', cooling > 0 || hero.recallRemaining > 0);
+            recallBtn.disabled = Boolean(world.outcome) || Boolean(hero.down);
+        }
     }
     // 底部装备栏：三个栏位直接显示当前英雄身上的装备，空栏位禁用丢弃。
     renderGear(world) {
@@ -2000,6 +2951,21 @@ export class CampaignUi extends UiComponent {
             const definition = item ? gearDefinition(item.definition) : null;
             const label = this.els.gearNames && this.els.gearNames[slot];
             if (label) putText(label, definition ? definition.name : '空');
+            const icon = this.els.gearIcons && this.els.gearIcons[slot];
+            if (icon) {
+                const iconUrl = definition ? gearIconUrl(definition.icon) : '';
+                if (iconUrl) {
+                    if (icon.getAttribute('src') !== iconUrl) icon.src = iconUrl;
+                    icon.alt = definition.name;
+                    icon.hidden = false;
+                } else {
+                    icon.removeAttribute('src');
+                    icon.alt = '';
+                    icon.hidden = true;
+                }
+                const slotBox = icon.closest('.cc-gear-slot');
+                if (slotBox) slotBox.classList.toggle('is-empty', !definition);
+            }
             const button = (this.els.gearDrops || []).find(btn => btn.dataset.gearDrop === slot);
             if (!button) return;
             const price = item ? gearSellPrice(item, world.bonus || {}) : 0;
@@ -2008,6 +2974,86 @@ export class CampaignUi extends UiComponent {
             const tip = item ? '丢掉这件装备，换回 ' + price + ' 金币' : '这个栏位空着';
             if (button.title !== tip) button.title = tip;
         });
+    }
+    renderConsumables(world) {
+        const entries = this.els.consumables || [];
+        if (!entries.length) return;
+        const bag = world.consumables || {};
+        const hero = world.hero || null;
+        const playable = !world.outcome && Boolean(hero);
+        entries.forEach(entry => {
+            const item = entry.item;
+            if (!item) return;
+            const count = Math.max(0, Math.floor(Number(bag[entry.id]) || 0));
+            if (entry.count) {
+                entry.count.hidden = count <= 0;
+                putText(entry.count, count > 99 ? '99+' : String(count));
+            }
+            const remain = entry.id === 'haste-scroll' ? Math.ceil(Number(hero && hero.hasteRemaining) || 0)
+                : entry.id === 'scout-eye' ? Math.ceil(Number(world.scoutEye && world.scoutEye.remaining) || 0) : 0;
+            const active = remain > 0;
+            entry.button.disabled = !playable || count <= 0;
+            entry.button.classList.toggle('is-active', active);
+            let blocked = '';
+            if (count > 0 && hero) {
+                if (entry.id === 'heal-potion') {
+                    if (hero.down) blocked = '英雄倒地中，暂时不能使用';
+                    else if (hero.health >= hero.maxHealth) blocked = '生命已满，不需要使用';
+                } else if (entry.id === 'haste-scroll' && hero.down) blocked = '英雄倒地中，暂时不能使用';
+            }
+            const activeNote = active ? '（生效中，剩 ' + remain + ' 秒）' : '';
+            const tip = count > 0
+                ? item.name + ' ×' + count + '：' + item.brief + activeNote + (blocked ? '；' + blocked : '；点击立即使用')
+                : item.name + (active ? activeNote : '：尚未持有，占领中立商店后可购买，购买后在此使用');
+            if (entry.button.title !== tip) entry.button.title = tip;
+            if (entry.button.getAttribute('aria-label') !== tip) entry.button.setAttribute('aria-label', tip);
+        });
+        this.renderTreasureDrawer(world);
+    }
+    /** 本局宝物抽屉：折叠按钮计数 + 展开后排布所有已有宝物（只读，点击读说明）。 */
+    renderTreasureDrawer(world) {
+        const row = this.els && this.els.treasureRow;
+        if (!row) return;
+        const owned = ownedTreasures(world);
+        const count = owned.length;
+        // 抽屉按钮计数角标。
+        if (this.els.treasureCount) {
+            this.els.treasureCount.hidden = count <= 0;
+            putText(this.els.treasureCount, count > 99 ? '99+' : String(count));
+        }
+        if (this.els.treasureToggle) this.els.treasureToggle.disabled = count <= 0;
+        // 重建抽屉内宝物格（数量随本局宝物变化，量小直接重排）。
+        row.innerHTML = owned.map(def => {
+            const shortName = def.name.length > 4 ? def.name.slice(0, 4) : def.name;
+            const tip = '本局宝物「' + def.name + '」：' + def.brief + ' · 只在本局生效，点击可读说明';
+            return '<button class="cc-consumable cc-treasure-item is-filled" type="button" data-treasure-id="' + def.id + '" disabled title="' + tip + '" aria-label="' + tip + '">'
+                + '<img class="cc-consumable-ico" src="' + this.treasureIcon(def) + '" alt="">'
+                + '<span class="cc-consumable-name">' + shortName + '</span></button>';
+        }).join('');
+        this.applyTreasureDrawer();
+    }
+    /** 按开合状态显示/收起宝物抽屉面板。 */
+    applyTreasureDrawer() {
+        const panel = this.els && this.els.treasurePanel;
+        const toggle = this.els && this.els.treasureToggle;
+        if (!panel) return;
+        const open = Boolean(this.treasureDrawerOpen);
+        panel.hidden = !open;
+        if (toggle) {
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? '收起本局宝物列表' : '展开本局宝物列表');
+        }
+    }
+    /** 宝物图标：按类型取通用装备图标回退；无专用宝物立绘时不强行贴图。 */
+    treasureIcon(def) {
+        if (!def) return '';
+        const kindIcon = {
+            attack: 'icons/sy/equipment/sy-equip-ash-blade.webp',
+            defense: 'icons/sy/equipment/sy-equip-gilded-armor.webp',
+            aura: 'icons/sy/equipment/sy-equip-guardian-seal.webp',
+            active: 'icons/sy/equipment/sy-equip-arcane-robe.webp',
+        };
+        return uiArtUrl(kindIcon[def.kind] || 'icons/sy/equipment/sy-equip-guardian-seal.webp');
     }
     // 点位浮动菜单：英雄靠近矿点／林场／关隘时才出现，按钮只做这一个点位能做的事。
     togglePointMenu() {
@@ -2027,7 +3073,7 @@ export class CampaignUi extends UiComponent {
             if (!box.hidden) box.hidden = true;
         };
         if (!hero || !playing) { reset(); return; }
-        const points = (world.structures || []).filter(item => item && item.alive && ['mine', 'lumberCamp', 'pass'].indexOf(item.kind) !== -1);
+        const points = (world.structures || []).filter(item => item && item.alive && ['mine', 'lumberCamp', 'pass', 'market', 'mercenaryCamp'].indexOf(item.kind) !== -1);
         let nearest = null, gap = Infinity;
         points.forEach(item => {
             const d = Math.hypot(item.x - hero.x, item.y - hero.y);
@@ -2039,26 +3085,84 @@ export class CampaignUi extends UiComponent {
         if (!owned) { reset(); return; }
         const random = world.mode === 'random';
         const post = POINT_GUARD_RULES.posts.find(item => item.kind === nearest.kind) || null;
-        const name = post ? (post.short || post.name) : nearest.kind === 'mine' ? '矿点' : '点位';
+        const facility = nearest.kind === 'market' ? MARKET_RULES : nearest.kind === 'mercenaryCamp' ? MERCENARY_RULES : null;
+        const name = post ? (post.short || post.name) : facility ? facility.name.replace('中立', '') : nearest.kind === 'mine' ? '矿点' : '点位';
         this.pointInteractable = nearest;
         // 切到另一个已占领点位时，先收起面板，等交互按钮再开。
         if (this.pointTarget && this.pointTarget.id !== nearest.id) this.pointMenuOpen = false;
         // 随机战场的分点箭塔：未修 / 施工中 / 已建三种状态直接决定按钮文案，所以进缓存键。
         let pointTower = '';
         let pointTowerLeft = 0;
+        let pointTowerTotal = 0;
         if (random && owned) {
             if ((world.structures || []).some(item => item.alive && item.kind === 'pointTower' && item.postId === nearest.id)) pointTower = 'built';
             else {
                 const job = (world.builds || []).find(item => item.kind === 'pointTower' && item.pointId === nearest.id);
-                if (job) { pointTower = 'building'; pointTowerLeft = Math.max(0, Math.ceil(job.remaining)); }
+                if (job) { pointTower = 'building'; pointTowerLeft = Math.max(0, Math.ceil(job.remaining)); pointTowerTotal = Number(job.total) || 0; }
             }
         }
-        const key = world.mode + ':' + nearest.kind + ':' + (owned ? 'own' : 'neutral')
-            + (pointTower ? ':' + pointTower + (pointTower === 'building' ? pointTowerLeft : '') : '');
+        const gold = Math.floor(playerGoldAvailable(world));
+        const mercSlotsUsed = (world.allies || []).filter(unit => unit.alive && unit.merc)
+            .reduce((sum, unit) => sum + (Number(unit.mercSlots) || 1), 0);
+        // 分点工事：用 pointBuildInfo / develop.pointBuilds 的当前选择画“选中框”，并给施工中/已建成态。
+        const buildInfo = post ? ((world.pointBuildInfo && world.pointBuildInfo.parts && world.pointBuildInfo.parts[nearest.kind]) || null) : null;
+        const buildState = (post && world.develop && world.develop.pointBuilds && world.develop.pointBuilds[nearest.kind]) || null;
+        const buildChoice = buildInfo ? buildInfo.choice : (buildState ? buildState.choice : '');
+        const buildDone = Boolean((buildInfo && buildInfo.done) || (buildState && buildState.done));
+        let buildBuilding = Boolean(buildInfo && buildInfo.building);
+        if (!buildInfo && post && world.develop && Array.isArray(world.develop.projects)) {
+            buildBuilding = world.develop.projects.some(item => item.kind === 'pointbuild' && item.postKind === nearest.kind);
+        }
+        // 随机战场的分点箭塔施工在 world.builds 里（不写 develop.projects），只有 pointTower==='building' 时才算在建。
+        if (random && pointTower === 'building') buildBuilding = true;
+        // 施工进度：剩余秒/总工期都取真实项目；不把每秒变化塞进 pointKey，避免整块重建。
+        let buildLeft = 0, buildTotal = 0;
+        if (buildBuilding) {
+            if (random) {
+                buildLeft = pointTowerLeft;
+                buildTotal = pointTowerTotal;
+            } else if (buildInfo && buildInfo.building) {
+                buildLeft = Number(buildInfo.remaining) || 0;
+                buildTotal = Number(buildInfo.total) || 0;
+            }
+            if (!(buildTotal > 0) && world.develop && Array.isArray(world.develop.projects)) {
+                const project = world.develop.projects.find(item => item.kind === 'pointbuild' && item.postKind === nearest.kind);
+                if (project) { buildLeft = Number(project.remaining) || 0; buildTotal = Number(project.total) || 0; }
+            }
+        }
+        const buildPercent = buildTotal > 0 ? Math.max(0, Math.min(100, Math.round((1 - buildLeft / buildTotal) * 100))) : 0;
+        const hasBuilds = Boolean(post && owned);
+        const costText = cost => ['gold', 'wood', 'stone', 'food'].filter(key => cost && cost[key])
+            .map(key => ({ gold: '金', wood: '木', stone: '石', food: '粮' }[key]) + cost[key]).join(' ');
+        // 金币变化只同步禁用态（不同重建 DOM），避免工人送货时把正按住的购买/雇佣按钮换掉。
+        // 剩余秒数/进度不进入 key：施工中只在“未修/施工中/已建成”状态变化时重建，秒数交给下方 pointLive 局部更新。
+        const key = world.mode + ':' + nearest.kind + ':' + nearest.id + ':' + (owned ? 'own' : 'neutral')
+            + (pointTower ? ':' + pointTower : '')
+            + (facility ? ':' + mercSlotsUsed : '')
+            + (hasBuilds && !random ? ':' + buildChoice + ':' + (buildDone ? 'd' : '') + ':' + (buildBuilding ? 'b' : '') : '');
         if (this.pointKey !== key) {
             this.pointKey = key;
-            const troop = post ? (UNIT_TYPES[post.localTroop] || {}) : {};
+            const troop = post ? (unitsOf(activeFactionId(this.progress))[post.localTroop] || {}) : {};
             const actions = [];
+            let buildsHtml = '';
+            if (facility && owned) {
+                if (nearest.kind === 'market') {
+                    MARKET_RULES.items.forEach(item => {
+                        const cost = item.cost || {};
+                        actions.push('<button class="cc-shop-cell cc-point-shop-cell" type="button" data-point-action="market-buy" data-point-item="' + item.id + '"'
+                            + (gold < (cost.gold || 0) ? ' disabled' : '') + ' title="' + item.brief + '；购买后进入消耗品栏">'
+                            + '<img class="cc-shop-cell-ico" src="' + publicAsset(item.icon) + '" alt="" loading="lazy" draggable="false">'
+                            + '<span class="cc-shop-cell-name">' + (item.short || item.name) + '</span><b class="cc-shop-cell-price">金' + (cost.gold || 0) + '</b></button>');
+                    });
+                } else if (nearest.kind === 'mercenaryCamp') {
+                    MERCENARY_RULES.types.forEach(type => {
+                        const cost = type.cost || {};
+                        const full = mercSlotsUsed + (Number(type.slots) || 1) > MERCENARY_RULES.maxSlots;
+                        actions.push('<button class="cc-point-btn" type="button" data-point-action="merc-hire" data-point-merc="' + type.id + '"'
+                            + (full || gold < (cost.gold || 0) ? ' disabled' : '') + ' title="' + type.brief + '">' + type.name + ' · 金' + (cost.gold || 0) + '（' + type.slots + '名额）</button>');
+                    });
+                }
+            }
             if (post && owned) {
                 // 驻守兵力分配：这个点最多驻 5 名，按 ＋/− 逐名分配；有驻军时才多出「回归机动部队」。
                 actions.push('<span class="cc-point-garrison">'
@@ -2067,22 +3171,42 @@ export class CampaignUi extends UiComponent {
                     + '<button class="cc-point-step" type="button" data-point-action="garrison-step" data-point-step="1" data-point-kind="' + nearest.kind + '" aria-label="增加驻守">＋</button>'
                     + '<button class="cc-point-btn cc-point-recall" type="button" data-point-action="garrison-recall" data-point-kind="' + nearest.kind + '" data-point-recall disabled>回归机动部队</button>'
                     + '</span>');
-                // 本地招兵由战役城主排程，随机战场不做；分点工事随机战场只搬箭塔这一种。
+                // 本地招兵由战役城主排程，随机战场不做。
                 if (!random) {
                     actions.push('<button class="cc-point-btn" type="button" data-point-action="recruit" data-point-kind="' + nearest.kind + '">本地招兵（' + (troop.name || '兵') + '）</button>');
-                    actions.push('<button class="cc-point-btn" type="button" data-point-action="build" data-point-kind="' + nearest.kind + '" data-point-choice="tower">箭塔</button>');
-                    actions.push('<button class="cc-point-btn" type="button" data-point-action="build" data-point-kind="' + nearest.kind + '" data-point-choice="barracks">兵营</button>');
-                    actions.push('<button class="cc-point-btn" type="button" data-point-action="build" data-point-kind="' + nearest.kind + '" data-point-choice="barricade">拒马</button>');
                 }
-                // 随机战场的分点箭塔：未修就能开工，施工中报剩余秒数，建好了置灰；成本沿用战役那份箭塔工事。
-                if (random) {
-                    const choice = pointBuildChoice('tower');
-                    const cost = choice ? choice.cost : { gold: 25, wood: 60, stone: 25 };
-                    const label = pointTower === 'built' ? '箭塔已建'
-                        : pointTower === 'building' ? '箭塔施工中 ' + pointTowerLeft + ' 秒'
-                        : '修箭塔（金 ' + (cost.gold || 0) + ' 木 ' + (cost.wood || 0) + (cost.stone ? ' 石 ' + cost.stone : '') + '）';
-                    actions.push('<button class="cc-point-btn" type="button" data-point-action="point-tower" data-point-id="' + nearest.id + '"'
-                        + (pointTower ? ' disabled' : '') + '>' + label + '</button>');
+                // 右侧三张图像卡：当前指定/施工中/已建成的那张带选中框；施工/建成时锁住其余选项（与旧分点页一致）。
+                if (hasBuilds) {
+                    if (random) {
+                        const choice = pointBuildChoice('tower');
+                        const cost = choice ? choice.cost : { gold: 25, wood: 60, stone: 25 };
+                        const selected = pointTower !== '';
+                        const state = pointTower === 'built' ? '已建成' : pointTower === 'building' ? '施工中 ' + Math.max(0, Math.ceil(buildLeft)) + '秒' : '修箭塔';
+                        buildsHtml = '<div class="cc-point-builds-head"><b>分点工事</b><span>' + (pointTower === 'built' ? '已建成' : pointTower === 'building' ? '施工中' : '未修') + '</span></div>'
+                            + '<div class="cc-point-build-grid is-single"><button class="cc-point-build-card' + (selected ? ' is-selected' : '') + '" type="button" data-point-action="point-tower" data-point-id="' + nearest.id + '" aria-pressed="' + selected + '"'
+                            + (pointTower ? ' disabled' : '') + ' title="' + (choice ? choice.brief + '（' + costText(cost) + '）' : '') + '">'
+                            + '<span class="cc-point-build-check" aria-hidden="true">✓</span>'
+                            + '<img class="cc-point-build-art" src="' + uiArtUrl(POINT_BUILD_ART.tower) + '" alt="">'
+                            + '<b>箭塔</b><small>' + state + '</small>'
+                            + (pointTower === 'building' ? '<span class="cc-point-build-bar" data-point-build-bar><i style="width:' + buildPercent + '%"></i></span>' : '')
+                            + '</button></div>';
+                    } else {
+                        const locked = buildDone || buildBuilding;
+                        const status = buildChoice ? (buildDone ? '已建成' : buildBuilding ? '施工中' : '已指定') : '未指定';
+                        buildsHtml = '<div class="cc-point-builds-head"><b>分点工事</b><span>' + status + '</span></div>'
+                            + '<div class="cc-point-build-grid">' + POINT_BUILD_RULES.choices.map(choice => {
+                                const selected = buildChoice === choice.id;
+                                const state = selected ? (buildDone ? '已建成' : buildBuilding ? '施工中' : '已指定') : (locked ? '已锁定' : '点击指定');
+                                const art = POINT_BUILD_ART[choice.id] ? uiArtUrl(POINT_BUILD_ART[choice.id]) : '';
+                                return '<button class="cc-point-build-card' + (selected ? ' is-selected' : '') + (buildDone ? ' is-done' : '') + (buildBuilding ? ' is-building' : '') + '" type="button" data-point-action="build" data-point-kind="' + nearest.kind + '" data-point-choice="' + choice.id + '" aria-pressed="' + selected + '"'
+                                    + (locked ? ' disabled' : '') + ' title="' + choice.name + '：' + choice.brief + '（' + costText(choice.cost) + '，' + choice.seconds + ' 秒）">'
+                                    + '<span class="cc-point-build-check" aria-hidden="true">✓</span>'
+                                    + (art ? '<img class="cc-point-build-art" src="' + art + '" alt="">' : '')
+                                    + '<b>' + choice.name + '</b><small>' + state + '</small>'
+                                    + (selected && buildBuilding ? '<span class="cc-point-build-bar" data-point-build-bar><i style="width:' + buildPercent + '%"></i></span>' : '')
+                                    + '</button>';
+                            }).join('') + '</div>';
+                    }
                 }
             }
             // 只有已占领矿点可增援；中立点位不显示占领按钮，靠近即自动占领。
@@ -2090,14 +3214,49 @@ export class CampaignUi extends UiComponent {
                 actions.push('<button class="cc-point-btn" type="button" data-point-action="attack" data-point-kind="' + nearest.kind + '">增援' + name + '</button>');
             }
             if (this.els.pointActions) this.els.pointActions.innerHTML = actions.join('');
+            if (this.els.pointBuilds) this.els.pointBuilds.innerHTML = buildsHtml;
             this.pointLive = null;
         }
+        if (this.els.pointBuilds) this.els.pointBuilds.hidden = !hasBuilds;
+        if (this.els.pointMenu) this.els.pointMenu.classList.toggle('is-plain', !hasBuilds);
         const capturePercent = Math.round(Math.max(0, Math.min(1, Number(nearest.capture) || 0)) * 100);
-        if (this.els.pointTitle) putText(this.els.pointTitle, name + ' · 已占领' + (random && capturePercent > 0 ? ' · 占领 ' + capturePercent + '%' : ''));
+        if (this.els.pointTitle) {
+            let title = name + (owned ? ' · 已占领' : ' · 中立争夺中');
+            if (random && capturePercent > 0) title += ' · 占领 ' + capturePercent + '%';
+            if (facility && owned) title += nearest.kind === 'mercenaryCamp'
+                ? ' · 名额 ' + mercSlotsUsed + '/' + MERCENARY_RULES.maxSlots
+                : ' · 可用金 ' + gold;
+            putText(this.els.pointTitle, title);
+        }
+        if (this.els.pointSub) putText(this.els.pointSub, nearest.kind === 'mine' ? '银脉矿点' : nearest.kind === 'lumberCamp' ? '河湾林场' : nearest.kind === 'pass' ? '商路关隘' : nearest.kind === 'market' ? '中立市场' : nearest.kind === 'mercenaryCamp' ? '雇佣兵营地' : '');
+        if (this.els.pointArt) {
+            const src = uiArtUrl(POINT_ART[nearest.kind] || '');
+            if (this.els.pointArt.getAttribute('src') !== src) this.els.pointArt.src = src;
+            this.els.pointArt.hidden = !src;
+        }
+        // 市场/雇佣兵按钮的禁用态跟随“公共金 + 金库”实时更新；按钮重建只发生在归属/名额/工事状态变化时。
+        box.querySelectorAll('[data-point-action="market-buy"], [data-point-action="merc-hire"]').forEach(button => {
+            if (button.dataset.pointAction === 'market-buy') {
+                const item = MARKET_RULES.items.find(entry => entry.id === button.dataset.pointItem);
+                const cost = item && item.cost ? Number(item.cost.gold) || 0 : 0;
+                const disabled = gold < cost;
+                if (button.disabled !== disabled) button.disabled = disabled;
+                button.title = disabled ? '金库 + 公共金不足，缺金 ' + Math.ceil(cost - gold) : (item ? item.brief : '');
+            } else {
+                const type = MERCENARY_RULES.types.find(entry => entry.id === button.dataset.pointMerc);
+                const cost = type && type.cost ? Number(type.cost.gold) || 0 : 0;
+                const full = mercSlotsUsed + (Number(type && type.slots) || 1) > MERCENARY_RULES.maxSlots;
+                const disabled = full || gold < cost;
+                if (button.disabled !== disabled) button.disabled = disabled;
+                button.title = full ? '营地名额已满' : disabled ? '金库 + 公共金不足，缺金 ' + Math.ceil(cost - gold) : (type ? type.brief : '');
+            }
+        });
         if (post && owned) {
             const live = this.pointLive || (this.pointLive = {
                 text: box.querySelector('[data-point-garrison-text]'),
                 recall: box.querySelector('[data-point-recall]'),
+                buildState: box.querySelector('.cc-point-build-card.is-selected small'),
+                buildBar: box.querySelector('[data-point-build-bar] > i'),
             });
             const quota = Math.max(0, Math.round(Number(world.quotas && world.quotas[post.kind]) || 0));
             const limit = pointGuardLimit(world, post.kind);
@@ -2110,29 +3269,27 @@ export class CampaignUi extends UiComponent {
                 const tip = none ? '这个点位没有驻守兵' : '把这 ' + Math.max(actual, 0) + ' 名驻守放回机动部队';
                 if (live.recall.title !== tip) live.recall.title = tip;
             }
+            // 施工中：剩余秒与进度条逐帧局部更新；不重建卡、不把秒数塞进 pointKey。
+            if (buildBuilding) {
+                if (live.buildState) putText(live.buildState, '施工中 ' + Math.max(0, Math.ceil(buildLeft)) + '秒');
+                if (live.buildBar) live.buildBar.style.width = buildPercent + '%';
+            }
         }
         box.hidden = !this.pointMenuOpen;
         this.pointTarget = nearest;
         this.positionPointMenu();
     }
-    // 浮动菜单跟着镜头：世界坐标按当前镜头换算成屏幕坐标，贴在点位上方。
+    // 点位操作固定在屏幕底部的动作条，不再跟随镜头；移动中点按不会因菜单漂移而丢 click。
     positionPointMenu() {
-        const box = this.els.pointMenu, target = this.pointTarget;
-        if (!box || box.hidden || !target || !this.camera) return;
-        const canvas = this.canvasEl || (this.canvasEl = document.querySelector('#iron-crown-world canvas'));
-        const rect = canvas && canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
-        const c = this.camera.snapshot();
-        const w = rect ? rect.width : window.innerWidth;
-        const h = rect ? rect.height : window.innerHeight;
-        const left = (rect ? rect.left : 0) + w / 2 + (target.x - c.x) * c.scale;
-        const top = (rect ? rect.top : 0) + h / 2 + (target.y - c.y) * c.scale;
-        box.style.left = Math.round(left) + 'px';
-        box.style.top = Math.round(top - 24) + 'px';
+        const box = this.els.pointMenu;
+        if (box && (box.style.left || box.style.top)) { box.style.left = ''; box.style.top = ''; }
     }
     showResult(report) {
         if (!this.el || !this.els) return;
+        this.hideContextTip();
         this.progress = this.app.progress || getSharedProgress();
-        this.selectedLevel = Math.max(1, Math.min(LEVELS.length, Number(this.selectedLevel) || 1));
+        this.syncFaction();
+        this.selectedLevel = Math.max(1, Math.min(this.content.levels.length || 1, Number(this.selectedLevel) || 1));
         this.renderHall();
         this.els.result.hidden = false;
         document.documentElement.classList.add('ic-result-open');
@@ -2140,28 +3297,31 @@ export class CampaignUi extends UiComponent {
         this.els.resultCause.textContent = report.cause;
         const world = this.app.store.get();
         const currentLevel = Number(world.levelId || this.selectedLevel || 1);
-        const nextOpen = currentLevel < LEVELS.length && levelUnlocked(this.progress, currentLevel + 1);
+        const nextOpen = currentLevel < this.content.levels.length && levelUnlocked(this.progress, currentLevel + 1);
         const rows = [
             `用时 ${report.seconds} 秒 · 击杀 ${report.kills} · 训练 ${report.trained} 名`,
             `王城剩余 ${report.keepRate}% · 阵亡 ${report.lost} 名 · 改指标 ${report.quotaChanges} 次`,
             `国王令 ${report.orders} 次 · 指挥 ${world.stats.commandChanges || 0} 次 · 卡点 ${report.blocked} 次 · 获得战勋 ${report.medals}`,
             `进度：已解锁 ${this.progress.unlocked} 关 · 已通关 ${this.progress.cleared.length} 关`,
-        ].map(text => `<li>${text}</li>`);
+            // 结算报告里摊开本局成长去向；report.growth / report.mastery 由 settleRoster 生成，不能只存在存档里。
+            report.growth || '',
+            report.mastery || '',
+        ].filter(Boolean).map(text => `<li>${text}</li>`);
         this.els.resultList.innerHTML = rows.join('');
         // 日报不猜因果：本局真实事件进战报分页，一屏三条翻页看全，不再滚动。
         this.els.resultLedger.innerHTML = (report.ledger || []).map(item => `<p class="cc-ledger-row"><b>${item.t} 秒</b><span>${item.text}</span></p>`).join('') || '<p class="cc-hint">本局没有额外记录。</p>';
         if (this.pagers && this.pagers.result) this.pagers.result.refresh();
         const nextButton = this.el.querySelector('#campaign-result-next');
         nextButton.disabled = !nextOpen;
-        nextButton.textContent = nextOpen ? '回大厅选下一关' : currentLevel >= LEVELS.length ? '已是最后一关' : '先完成本关';
+        nextButton.textContent = nextOpen ? '回大厅选下一关' : currentLevel >= this.content.levels.length ? '已是最后一关' : '先完成本关';
     }
     hideResult() {
         if (this.els && this.els.result) this.els.result.hidden = true;
         document.documentElement.classList.remove('ic-result-open');
     }
     updateFrame() {
-        this.renderHud();
-        // 浮动点位菜单跟着镜头走，每帧按当前镜头重算位置。
+        // HUD 由 store 订阅统一刷新（每帧一次）；这里不再重复 renderHud，避免重绘两份 DOM。
+        // 点位操作已固定在屏幕底部动作条，不需要按镜头每帧重算位置。
         this.positionPointMenu();
     }
 }

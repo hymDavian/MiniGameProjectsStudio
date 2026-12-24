@@ -20,8 +20,9 @@ function onHighGround(world, x, y) {
     }
     return false;
 }
-function sourceSees(world, fog, sx, sy, tx, ty, radius, bonus) {
-    const reach = (radius + (onHighGround(world, sx, sy) ? bonus : 0)) * fog.cell;
+function sourceSees(world, fog, sx, sy, tx, ty, baseRadiusCells, bonus) {
+    // 半径沿用旧 48px 口径；高地加成也按同一口径叠加，再乘边长得到像素可达距离。
+    const reach = (baseRadiusCells + (onHighGround(world, sx, sy) ? bonus : 0)) * (fog.baseCell || fog.cell);
     if (Math.hypot(sx - tx, sy - ty) > reach) return false;
     return campaignLineOfSight(world, sx, sy, tx, ty);
 }
@@ -32,6 +33,12 @@ export function campaignEnemyVisible(world, target) {
     if (!(x >= 0 && y >= 0 && x < fog.cols && y < fog.rows && fog.state[y * fog.cols + x] === 2)) return false;
     const tx = target.x, ty = target.y;
     if (!world.hero.down && sourceSees(world, fog, world.hero.x, world.hero.y, tx, ty, fog.heroRadius, FOG_RULES.highHeroBonus)) return true;
+    // 侦察眼在此前只把迷雾格点亮成可见，但可见性判定仍只认英雄/友军/建筑的常规视野半径；
+    // 这里把侦察眼也算作英雄周围的临时视野源，否则远处敌人依然不会被判为可见。
+    if (world.scoutEye && world.scoutEye.remaining > 0 && world.hero) {
+        const eyeRadius = Math.ceil((world.scoutEye.radius || 900) / (fog.baseCell || fog.cell));
+        if (sourceSees(world, fog, world.hero.x, world.hero.y, tx, ty, eyeRadius, 0)) return true;
+    }
     const allies = world.allies || [];
     for (let i = 0; i < allies.length; i++) {
         const a = allies[i];

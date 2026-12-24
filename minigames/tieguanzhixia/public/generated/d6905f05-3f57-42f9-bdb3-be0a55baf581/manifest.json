@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "后腿",
+      "description": "提取Q版泥沼毒囊喷吐者的后侧腿部，保持原图造型配色，边缘干净，无多余内容",
+      "bounding_box": {
+        "absolute": [
+          182,
+          727,
+          381,
+          937
+        ],
+        "normalized": [
+          178,
+          710,
+          372,
+          915
+        ]
+      },
+      "width": 436,
+      "height": 461,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 200996
+    },
+    {
+      "path": "public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "前腿",
+      "description": "提取Q版泥沼毒囊喷吐者的前侧腿部，保持原图造型配色，边缘干净，无多余内容",
+      "bounding_box": {
+        "absolute": [
+          465,
+          727,
+          657,
+          918
+        ],
+        "normalized": [
+          454,
+          710,
+          642,
+          896
+        ]
+      },
+      "width": 426,
+      "height": 424,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 180624
+    },
+    {
+      "path": "public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "躯干（含毒囊鼓包）",
+      "description": "提取Q版泥沼毒囊喷吐者的躯干部分，包含背部的大型毒囊鼓包，保持原图造型配色，边缘干净，无多余内容",
+      "bounding_box": {
+        "absolute": [
+          87,
+          130,
+          651,
+          855
+        ],
+        "normalized": [
+          85,
+          127,
+          636,
+          835
+        ]
+      },
+      "width": 693,
+      "height": 890,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 616770
+    },
+    {
+      "path": "public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "后臂",
+      "description": "提取Q版泥沼毒囊喷吐者的后侧手臂，包含滴落的粘液，保持原图造型配色，边缘干净，无多余内容",
+      "bounding_box": {
+        "absolute": [
+          661,
+          505,
+          869,
+          681
+        ],
+        "normalized": [
+          646,
+          493,
+          849,
+          665
+        ]
+      },
+      "width": 417,
+      "height": 353,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 147201
+    },
+    {
+      "path": "public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "前臂",
+      "description": "提取Q版泥沼毒囊喷吐者的前侧手臂，包含滴落的粘液，保持原图造型配色，边缘干净，无多余内容",
+      "bounding_box": {
+        "absolute": [
+          326,
+          399,
+          771,
+          680
+        ],
+        "normalized": [
+          318,
+          390,
+          753,
+          664
+        ]
+      },
+      "width": 834,
+      "height": 527,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 439518
+    },
+    {
+      "path": "public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "头（含大嘴与喷口）",
+      "description": "提取Q版泥沼毒囊喷吐者的头部，包含顶部蘑菇状凸起、双眼、长管状喷口，保持原图造型配色，边缘干净，无多余内容",
+      "bounding_box": {
+        "absolute": [
+          444,
+          78,
+          935,
+          583
+        ],
+        "normalized": [
+          434,
+          76,
+          913,
+          569
+        ]
+      },
+      "width": 767,
+      "height": 786,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 602862
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

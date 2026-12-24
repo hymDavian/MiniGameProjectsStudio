@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "爪下雷羽",
+      "description": "提取鹫爪下携着的全部雷羽，保持原图造型、配色、位置与比例，边缘干净，不做任何改动",
+      "bounding_box": {
+        "absolute": [
+          508,
+          742,
+          825,
+          937
+        ],
+        "normalized": [
+          496,
+          725,
+          806,
+          915
+        ]
+      },
+      "width": 665,
+      "height": 409,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 271985
+    },
+    {
+      "path": "public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "后爪",
+      "description": "提取鹫的右侧后爪，保持原图造型、配色、位置与比例，边缘干净，不做任何改动",
+      "bounding_box": {
+        "absolute": [
+          620,
+          756,
+          784,
+          867
+        ],
+        "normalized": [
+          605,
+          738,
+          766,
+          847
+        ]
+      },
+      "width": 358,
+      "height": 243,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 86994
+    },
+    {
+      "path": "public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "前爪",
+      "description": "提取鹫的左侧前爪，保持原图造型、配色、位置与比例，边缘干净，不做任何改动",
+      "bounding_box": {
+        "absolute": [
+          471,
+          784,
+          605,
+          889
+        ],
+        "normalized": [
+          460,
+          766,
+          591,
+          868
+        ]
+      },
+      "width": 294,
+      "height": 230,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 67620
+    },
+    {
+      "path": "public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "躯干（含尾羽）",
+      "description": "提取鹫的躯干部分，包含胸腹部白毛与尾部尾羽，保持原图造型、配色、位置与比例，边缘干净，不做任何改动",
+      "bounding_box": {
+        "absolute": [
+          256,
+          488,
+          693,
+          823
+        ],
+        "normalized": [
+          250,
+          477,
+          677,
+          804
+        ]
+      },
+      "width": 848,
+      "height": 649,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 550352
+    },
+    {
+      "path": "public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "后侧翼",
+      "description": "提取鹫的右侧展开后侧翼，保持原图造型、配色、位置与比例，边缘干净，不做任何改动",
+      "bounding_box": {
+        "absolute": [
+          676,
+          176,
+          948,
+          662
+        ],
+        "normalized": [
+          660,
+          172,
+          926,
+          646
+        ]
+      },
+      "width": 508,
+      "height": 910,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 462280
+    },
+    {
+      "path": "public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "前侧翼",
+      "description": "提取鹫的左侧展开前侧翼，保持原图造型、配色、位置与比例，边缘干净，不做任何改动",
+      "bounding_box": {
+        "absolute": [
+          74,
+          78,
+          536,
+          657
+        ],
+        "normalized": [
+          72,
+          76,
+          523,
+          642
+        ]
+      },
+      "width": 668,
+      "height": 838,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 559784
+    },
+    {
+      "path": "public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/851374ea-0397-4cbf-ab30-711c7fd90659/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "鹫头部（含勾喙与翎冠）",
+      "description": "提取Q版风羽迅翼鹫的头部，包含黑色勾喙与头顶翎冠，保持原图造型、配色、位置与比例，边缘干净，不做任何改动",
+      "bounding_box": {
+        "absolute": [
+          512,
+          242,
+          773,
+          591
+        ],
+        "normalized": [
+          500,
+          236,
+          755,
+          577
+        ]
+      },
+      "width": 522,
+      "height": 699,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 364878
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

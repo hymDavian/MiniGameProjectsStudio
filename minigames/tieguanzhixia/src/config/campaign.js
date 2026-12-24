@@ -1,53 +1,14 @@
-// 战役数据：英雄原型、兵种、关卡变数、天赋与圣物。数值仅从配置读取，不写进系统。
+// 战役数据：天赋与圣物、关卡、发展规则、中立建筑等。数值仅从配置读取，不写进系统。
+// 多族框架（F1）：英雄/兵种表已迁移到 factions/ironCrown/，本文件保留兼容再导出，供过渡阶段旧引用使用。
 import { EXTRA_RELICS } from './campaignExpansion.js';
+import { IRON_CROWN_HEROES } from './factions/ironCrown/heroes.js';
+import { IRON_CROWN_UNITS, IRON_CROWN_MIX_LEVELS, IRON_CROWN_MIX_KINDS, ironCrownMixFromPreset } from './factions/ironCrown/units.js';
 export const CAMPAIGN_VERSION = 2;
 
-export const HERO_ARCHETYPES = {
-    guard: {
-        id: 'guard', name: '铁卫·赫兰', title: '盾墙',
-        brief: '生命厚、抗打，近身扇形盾击眩晕、击退。',
-        hpMul: 1, speedMul: 1, attackMul: 1, rangeMul: 1,
-        skillName: '盾击', skillMul: 1, unlockLevel: 1,
-        skill: { kind: 'shield', rangeMul: 1 },
-    },
-    ranger: {
-        id: 'ranger', name: '游侠·艾琳', title: '穿林箭',
-        brief: '身法快，穿林箭沿朝向远距穿透一线敌人。',
-        hpMul: 0.78, speedMul: 1.18, attackMul: 0.9, rangeMul: 1.7,
-        skillName: '穿林箭', skillMul: 1.15, unlockLevel: 4,
-        skill: { kind: 'piercing-arrow', rangeMul: 2.8, halfWidthMul: 0.16 },
-    },
-    mage: {
-        id: 'mage', name: '术士·岚', title: '灰烬咒',
-        brief: '身板脆，灰烬咒锁定近敌并爆发圆形范围伤害。',
-        hpMul: 0.7, speedMul: 0.96, attackMul: 1.4, rangeMul: 1.3,
-        skillName: '灰烬咒', skillMul: 1.5, unlockLevel: 7,
-        skill: { kind: 'ash-curse', rangeMul: 2.1, radiusMul: 0.68 },
-    },
-    // 卡池英雄（样例）：只能从「王城征募」获得，不按关卡解锁；数值与三名免费英雄持平，卖的是新打法。
-    lancer: {
-        id: 'lancer', name: '枪骑·赛琳', title: '破阵枪', gacha: true,
-        brief: '轻骑突阵：破阵枪沿朝向贯穿一线敌人，军旗光环同时提升行军速度与抗打能力。',
-        hpMul: 0.92, speedMul: 1.12, attackMul: 1.05, rangeMul: 1.1,
-        skillName: '破阵枪', skillMul: 1.2, unlockLevel: 99,
-        skill: { kind: 'piercing-arrow', rangeMul: 2.2, halfWidthMul: 0.2 },
-    },
-};
+export const HERO_ARCHETYPES = IRON_CROWN_HEROES;
 
 // 口粮（food）：每名士兵入列时要吃掉一份粮，由工人从王城旁的麦田收割运回；工人不耗粮。
-export const UNIT_TYPES = {
-    worker: { id: 'worker', name: '工人', hp: 60, attack: 0, speed: 104, range: 0, interval: 1, radius: 9, cost: { gold: 30, wood: 0 }, train: 4 },
-    shield: { id: 'shield', name: '盾兵', hp: 170, attack: 16, speed: 92, range: 36, interval: 1.1, radius: 11, cost: { gold: 40, wood: 10, food: 8 }, train: 6 },
-    archer: { id: 'archer', name: '弓手', hp: 92, attack: 20, speed: 104, range: 150, interval: 1.4, radius: 10, cost: { gold: 55, wood: 15, food: 9 }, train: 7 },
-    // 游骑（R4-3）：靠「马廐」科技解锁；跑得快、能打能跑，用于追击、清野和护送英雄。吃口粮比弓手多一口。
-    rider: { id: 'rider', name: '游骑', hp: 125, attack: 20, speed: 132, range: 44, interval: 1.15, radius: 12, cost: { gold: 55, wood: 35, food: 10 }, train: 14 },
-    // R5-5 两栖：涉水佣兵靠泳技直接泅渡深水（水里 45%），其余人与英雄仍只能走浅滩或木桥。
-    wader: { id: 'wader', name: '涉水佣兵', hp: 140, attack: 18, speed: 100, range: 42, interval: 1.2, radius: 11, cost: { gold: 60, wood: 25, food: 10 }, train: 12, swim: true },
-    // 医疗兵：几乎不打人，站在队伍里给附近受伤的己方单位持续回血。
-    medic: { id: 'medic', name: '医疗兵', hp: 118, attack: 8, speed: 98, range: 56, interval: 1.5, radius: 11, cost: { gold: 50, wood: 15, food: 8 }, train: 9, heal: { radius: 170, amount: 12, interval: 1.5 } },
-    // 飞行兵：飘在空中打远程，只有远程兵、英雄与工事守备火力（箭塔、营寨）能打到它，近战兵打不着。
-    flyer: { id: 'flyer', name: '飞行兵', hp: 104, attack: 16, speed: 126, range: 112, interval: 1.25, radius: 12, cost: { gold: 60, wood: 30, food: 10 }, train: 11, flying: true },
-};
+export const UNIT_TYPES = IRON_CROWN_UNITS;
 
 // 射程达到这个值才算远程兵；只有远程兵、英雄与工事守备火力能打飞行兵。
 export const RANGED_RANGE = 100;
@@ -56,11 +17,13 @@ export function isDefenseFire(attacker) {
     const kind = attacker && attacker.kind;
     return kind === 'tower' || kind === 'pointTower' || kind === 'keep';
 }
-/** 能不能打飞行兵：英雄、远程兵与箭塔等工事火力可以，近战兵打不着。 */
+/** 能不能打飞行兵：英雄、远程兵与箭塔等工事火力可以，近战兵打不着；弩手虽是远程但不能对空。 */
 export function canStrikeFlying(attacker, hero) {
     if (!attacker) return false;
     if (hero && attacker === hero) return true;
     if (isDefenseFire(attacker)) return true;
+    // 弩手按设计是唯一的远程例外： antiAir 显式关闭，射程再远也不打飞行兵。
+    if (attacker.antiAir === false) return false;
     return (Number(attacker.range) || 0) >= RANGED_RANGE;
 }
 
@@ -71,34 +34,13 @@ export const PRIORITY_OPTIONS = [
     { id: 'archer-lean', label: '偏向弓手', shield: 1, archer: 2 },
 ];
 
-// 每兵种独立四档（停/低/中/高），取代只看盾弓比值的旧预设。
-export const MIX_LEVELS = [
-    { level: 0, label: '停', weight: 0 },
-    { level: 1, label: '低', weight: 1 },
-    { level: 2, label: '中', weight: 2 },
-    { level: 3, label: '高', weight: 3 },
-];
-export const MIX_KINDS = [
-    { id: 'shield', name: '盾兵' },
-    { id: 'archer', name: '弓手' },
-    // 游骑默认停档，马廐建成后才能调；未解锁时面板按钮置灰。
-    { id: 'rider', name: '游骑', unlock: 'arms-stable', unlockLabel: '马廐' },
-    // 涉水佣兵（两栖）：R5-4 起要先建船坞才解锁，未解锁时面板按钮置灰并写明缺什么。
-    { id: 'wader', name: '涉水佣兵', unlock: 'arms-wader', unlockLabel: '船坞' },
-    // 医疗兵与飞行兵是基础兵种：不用先建科技，随时可调档。
-    { id: 'medic', name: '医疗兵' },
-    { id: 'flyer', name: '飞行兵' },
-];
+// 每兵种独立四档（停/低/中/高），阵营表迁移后兼容再导出。
+export const MIX_LEVELS = IRON_CROWN_MIX_LEVELS;
+export const MIX_KINDS = IRON_CROWN_MIX_KINDS;
 // 旧预设只描述盾/弓相对比例，这里换算成每兵种四档，保证老取值仍然可用。
 export function mixFromPreset(index) {
     const option = PRIORITY_OPTIONS[index] || PRIORITY_OPTIONS[2];
-    const table = {
-        'shield': { shield: 3, archer: 0 },
-        'shield-lean': { shield: 3, archer: 1 },
-        'balanced': { shield: 2, archer: 2 },
-        'archer-lean': { shield: 1, archer: 3 },
-    };
-    return Object.assign({ shield: 2, archer: 2, rider: 0, wader: 0, medic: 0, flyer: 0 }, table[option.id] || {});
+    return ironCrownMixFromPreset(option.id);
 }
 
 // 三个方向各 6 个节点，合计 18 个；每个节点消耗战勋，需前置节点。
@@ -109,7 +51,7 @@ export const TALENT_TREE = [
             { id: 'might-1', name: '磨刃', cost: 1, effect: { key: 'heroAttackMul', value: 0.08 }, brief: '英雄攻击 +8%' },
             { id: 'might-2', name: '破甲', cost: 1, effect: { key: 'unitAttackMul', value: 0.08 }, brief: '部队攻击 +8%', needs: 'might-1' },
             { id: 'might-3', name: '重盾', cost: 1, effect: { key: 'shieldStunMul', value: 0.25 }, brief: '盾击眩晕 +25%', needs: 'might-2' },
-            { id: 'might-4', name: '疾行', cost: 1, effect: { key: 'dashMul', value: 0.2 }, brief: '突进距离 +20%', needs: 'might-3' },
+            { id: 'might-4', name: '精研', cost: 1, effect: { key: 'skill2Mul', value: 0.2 }, brief: '英雄副技能与专属技能效果 +20%', needs: 'might-3' },
             { id: 'might-5', name: '连击', cost: 1, effect: { key: 'heroAttackSpeed', value: 0.1 }, brief: '普攻间隔 -10%', needs: 'might-4' },
             { id: 'might-6', name: '铁冠', cost: 2, effect: { key: 'heroAttackMul', value: 0.15 }, brief: '英雄攻击再 +15%', needs: 'might-5' },
         ],
@@ -192,10 +134,10 @@ export const LEVELS = [
     }),
     Object.assign({}, base, {
         id: 2, name: '矿点争夺', variant: '占矿养兵',
-        brief: '用部队占矿，驻军守住90秒并击退两波反扑；英雄不能独占矿点。',
+        brief: '英雄靠近或派兵占矿，驻军守住90秒并击退两波反扑。',
         objective: { type: 'capture', target: 'mine', seconds: 90 },
         waves: { at: [25, 50], sizes: [3, 4], raidKeep: 1, stage: 'outpost' },
-        tip: '用部队占矿点，才有后续反扑与守矿计时。矿点在王城东南，中间隔着一条小河的浅滩，上游是急流，绕不过去；河东那块崖台只能从南面斜坡上去。沿路有泥沼与散树，岩石是石料来源；英雄清兵、部队占矿，守备要留人在家。',
+        tip: '英雄靠近或派兵占矿点，才有后续反扑与守矿计时。矿点在王城东南，中间隔着一条小河的浅滩，上游是急流，绕不过去；河东那块崖台只能从南面斜坡上去。沿路有泥沼与散树，岩石是石料来源；英雄清兵并可参与占矿，守备要留人在家。',
         enemy: { hpMul: 1.05, attackMul: 1.02, outpostHp: 1200, nestHp: 2300, outpostGuard: 2, nestGuard: 0 },
         start: { gold: 200, wood: 90, workers: 2 },
     }),
@@ -269,7 +211,22 @@ export const LEVELS = [
         enemy: { hpMul: 1.75, attackMul: 1.45, outpostHp: 1950, nestHp: 4200, outpostGuard: 4, nestGuard: 4, commanders: 1 },
         start: { gold: 320, wood: 180, workers: 4 },
         reward: { medals: 2 },
+        heroUnlock: 'cleric',
     }),
+];
+
+// 九关附带的支线（章节）目标：与 LEVELS 同序，只属于铁冠默认战役的配置；
+// 新阵营在各自 faction.config.campaign.sideMissions 里提供，不再从系统代码里按 levelId 写死。
+export const CHAPTER_SIDE_MISSIONS = [
+    ['商路清野', '带至少一名士兵护送至商路补给点。', 'visit', { food: 24 }],
+    ['矿点争夺', '占领矿点并让运输哨有士兵驻留20秒。', 'mine-hold', { stone: 30 }],
+    ['浓雾夜袭', '英雄侦察到夜袭碑，并由士兵护送会合。', 'scout', { gold: 40 }],
+    ['坚守三刻', '保住王城，并将机动部队留在救援点20秒。', 'rescue', { food: 36 }],
+    ['断桥', '由浅滩绕到东岸，英雄与士兵共同抵达。', 'ford', { wood: 40 }],
+    ['双线', '夺取外矿与林场，建立双线补给。', 'two-posts', { stone: 36 }],
+    ['高地', '英雄与士兵共同到达崖顶侦察台。', 'high', { gold: 55 }],
+    ['铁壁', '占领外矿，并让补给点持续有兵20秒。', 'mine-hold', { food: 40 }],
+    ['王庭决战', '击败末波敌将；前哨与主寨分别指挥进攻。', 'commander', { gold: 60 }],
 ];
 
 export function levelById(id) {
@@ -361,7 +318,7 @@ export function subBaseWork(id) {
 }
 
 // R5-1 点位种类：商路遗迹是一次性探索点。位置来自同一 Scene 文档的 ruins 节点，
-// 探明要有真实部队（至少 1 名士兵）陪着英雄走到旁边；英雄独自占不下，也不进攻城/被拆判定。
+// 英雄本人靠近（或派非工人士兵在场）即计入探明人数；英雄独自搜也算，不进攻城/被拆判定。
 export const RUINS_RULES = {
     id: 'ruins',
     name: '商路遗迹',
@@ -369,7 +326,7 @@ export const RUINS_RULES = {
     reward: { gold: 60, stone: 30 },
 };
 
-// R5-1 第二个点位：河湾林场。要真部队在场才能占下来（英雄独自不算）；
+// R5-1 第二个点位：河湾林场。英雄靠近或非工人部队在场就能推占领进度（英雄可独自占下）；
 // 占下来后每趟木材 +25%，仍要工人真砍真背，不恢复被动收入。
 export const LUMBER_RULES = {
     id: 'lumber-camp',
@@ -382,7 +339,7 @@ export const LUMBER_RULES = {
 };
 
 // R5-1 第三个点位：商路关隘。占下来后，之后出动的敌军行军速度 -20%（防守价值）。
-// 同样要真部队在场才能占，英雄独自不算。
+// 同样英雄靠近或非工人部队在场就能推占领进度，英雄可独自占下。
 export const PASS_RULES = {
     id: 'pass',
     name: '商路关隘',
@@ -404,8 +361,8 @@ export const POINT_GUARD_RULES = {
     ],
     // R5-3 当地招募：占下的分点各有一个本地招兵队列（一次只招 1 名，不占主城兵营队列），
     // 出兵时间按该兵种主城训练的 1.25 倍算，但出生就在分点旁，省掉从王城走过去的路。
-    // 每个分点最多驻守 5 名：兵营加成只在这个硬上限之内生效，不会顶破 5 名。
-    maxPerPost: 5,
+    // 每个分点基础最多驻守 5 名；建成兵营后 +2，硬上限同步放到 7，不顶破兵营的上限。
+    maxPerPost: 7,
     localSecondsMul: 1.25,
     holdLeash: 190,
     supportLeash: 420,
@@ -473,6 +430,11 @@ export const UNIT_UPGRADE_RULES = {
     attackMul: 0.1,
     healthMul: 0.2,
     brief: '全部兵种生命 +20%、攻击 +10%（已在场的兵立刻生效，之后新练的也按新档）',
+    // 15 号规划 §5.1：二阶进阶（老兵 → 精锐）。顶层字段保留为第一段兼容别名。
+    steps: [
+        { id: 'unit-upgrade-1', name: '兵种升级Ⅰ · 老兵', tier: '老兵', minKeepLevel: 3, cost: { gold: 60, wood: 160, stone: 40 }, seconds: 35, attackMul: 0.1, healthMul: 0.2, brief: '全部兵种晋升老兵：生命 +20%、攻击 +10%（已在场立刻生效，之后新练同档）' },
+        { id: 'unit-upgrade-2', name: '兵种升级Ⅱ · 精锐', tier: '精锐', minKeepLevel: 5, cost: { gold: 110, wood: 260, stone: 90 }, seconds: 50, attackMul: 0.15, healthMul: 0.25, brief: '全部兵种晋升精锐：生命再 +25%、攻击再 +15%（已在场立刻生效，之后新练同档）' },
+    ],
 };
 
 // R5-6 可破坏环境第一切片：挡路的岩石。商路落石堆挡在路上，英雄普攻 4 下（30×4=120）能砸开；
@@ -504,6 +466,13 @@ export const ENEMY_SIGHT_RULES = {
     high: 240,
     denseFogMul: 0.7,
 };
+
+// 野怪（中立怪）警戒/脱战口径（魔兽式）：在巢边警戒半径内可追击；一旦被带出巢穴半径，
+// 立即脱战并走回原地，回巢途中即使目标又进入范围也不再折返追击，到达巢穴后才重新警戒。
+export const NEUTRAL_RAID_RULES = { guardRadius: 150, leashRadius: 260, arriveRadius: 24 };
+// 意图锁：已锁目标后，短时间内即使暂时丢视线/略微出界也继续追，避免在警戒边界反复拉扯。
+// 脱离倒计时（秒）；锁定期内目标仍在视野则刷新。超出 home 游离半径时再按比例放宽。
+export const ENEMY_CHASE_LOCK = { holdSeconds: 1.2, leashMul: 1.35 };
 
 // R5-5 第二切片：悬崖与斜坡。悬崖是绝对阻挡——寻路、部队、工人、敌军和英雄都过不去；
 // 崖台只有留出的斜坡口能上下，上坡慢两成。数值只放这里，系统、面板和寻路读同一份。
@@ -563,6 +532,15 @@ export const TECH_LINES = [
             { id: 'economy-3', name: '粮仓', cost: { gold: 35, wood: 130 }, seconds: 30, brief: '每趟运回的口粮 +25%' },
         ],
     },
+    // V1.1 军备精研：主城 3 级后开放，解锁长枪兵 / 教士 / 投石车；不参与 V0.5 基线科技排序。
+    {
+        id: 'arms-advanced', name: '军备精研', gateKeep: 3,
+        nodes: [
+            { id: 'arms-spear', name: '长枪架', cost: { gold: 55, wood: 130, stone: 30 }, seconds: 30, brief: '解锁长枪兵：反骑列阵，命中骑兵减速' },
+            { id: 'arms-abbey', name: '修道院', cost: { gold: 70, wood: 140, stone: 35 }, seconds: 35, brief: '解锁教士：驱散减益并祝福身边友军加攻' },
+            { id: 'arms-siege', name: '攻城坊', cost: { gold: 90, wood: 170, stone: 60 }, seconds: 45, brief: '解锁投石车：范围溅射拆建筑，不能对空' },
+        ],
+    },
 ];
 
 // 主城升级：编制上限与 battle.formationLimits 的 12/20/28 对齐。
@@ -571,6 +549,137 @@ export const KEEP_UPGRADES = [
     { level: 2, cost: { gold: 40, wood: 120, stone: 20 }, seconds: 75, cap: 20, brief: '编制上限 20 名，王城更结实' },
     { level: 3, cost: { gold: 80, wood: 240, stone: 50 }, seconds: 120, cap: 28, brief: '编制上限 28 名，王城更结实' },
 ];
+
+// 王城聚落：每个科技节点落成后都在王城旁长出实体建筑，带血量、血条，可被敌方拆毁。
+// ring 决定落在王城几层环上；size 是建筑体型档位（主城 > 兵营/马廐 > 民居/作坊）。
+export const SETTLEMENT_RING_RADII = { inner: 215, mid: 325, outer: 430 };
+
+export const SETTLEMENT_BUILDINGS = {
+    'arms-1': {
+        kind: 'barracks', name: '兵营', ring: 'mid', angle: 38, w: 140, h: 136, radius: 62, hp: 420,
+        brief: '兵营：训练队列 +1，成队训练两队',
+    },
+    'arms-wader': {
+        kind: 'dock', name: '船坞', ring: 'mid', angle: 142, w: 140, h: 122, radius: 58, hp: 380,
+        brief: '船坞：解锁涉水佣兵（可泅渡深水）',
+    },
+    'arms-stable': {
+        kind: 'stable', name: '马廐', ring: 'mid', angle: -36, w: 132, h: 124, radius: 56, hp: 380,
+        brief: '马廐：解锁游骑',
+    },
+    'arms-2': {
+        kind: 'forge', name: '锻造铺', ring: 'mid', angle: 76, w: 110, h: 110, radius: 48, hp: 300,
+        brief: '锻造铺：部队攻击 +15%',
+    },
+    'arms-3': {
+        kind: 'banner', name: '军旗台', ring: 'inner', angle: 90, w: 78, h: 128, radius: 42, hp: 260,
+        brief: '军旗台：英雄攻击 +12%',
+    },
+    'defense-1': {
+        kind: 'tower', name: '箭塔', ring: 'inner', angle: 0, w: 90, h: 140, radius: 60, hp: 500,
+        brief: '箭塔：自动射击靠近的敌兵',
+    },
+    'defense-2': {
+        kind: 'wall', name: '寨墙', ring: 'inner', angle: 45, count: 4, w: 96, h: 64, radius: 44, hp: 260,
+        brief: '寨墙：王城生命 +25%，四段围墙落地可被拆',
+    },
+    'defense-3': {
+        kind: 'repairShop', name: '维修棚', ring: 'mid', angle: -82, w: 104, h: 100, radius: 48, hp: 300,
+        brief: '维修棚：王城附近没敌人时缓慢自修',
+    },
+    'economy-1': {
+        kind: 'house', name: '民居', ring: 'outer', angle: 126, w: 104, h: 108, radius: 50, hp: 300,
+        brief: '民居：工人上限 +2',
+    },
+    'economy-2': {
+        kind: 'taxOffice', name: '税所', ring: 'outer', angle: 164, w: 100, h: 104, radius: 48, hp: 300,
+        brief: '税所：每趟采金 +15%',
+    },
+    'economy-3': {
+        kind: 'granary', name: '粮仓', ring: 'outer', angle: -122, w: 112, h: 106, radius: 52, hp: 360,
+        brief: '粮仓：每趟运回的口粮 +25%',
+    },
+    // V1.1 军备精研聚落建筑：落成后在王城 Rings 上长出实体，可被拆毁并按半价重修。
+    'arms-spear': {
+        kind: 'spearRack', name: '长枪架', ring: 'inner', angle: -42, w: 96, h: 104, radius: 44, hp: 320,
+        brief: '长枪架：解锁长枪兵（反骑列阵）',
+    },
+    'arms-abbey': {
+        kind: 'abbey', name: '修道院', ring: 'outer', angle: -60, w: 116, h: 124, radius: 54, hp: 360,
+        brief: '修道院：解锁教士（驱散减益与祝福）',
+    },
+    'arms-siege': {
+        kind: 'siegeWorkshop', name: '攻城坊', ring: 'outer', angle: -160, w: 132, h: 118, radius: 58, hp: 420,
+        brief: '攻城坊：解锁投石车（范围攻城）',
+    },
+};
+
+export const SETTLEMENT_KINDS = Object.keys(SETTLEMENT_BUILDINGS).map(id => SETTLEMENT_BUILDINGS[id].kind)
+    .filter((kind, index, list) => list.indexOf(kind) === index);
+
+export const REBUILD_RULES = {
+    // 被拆毁的聚落建筑留废墟标记，玩家按原科技成本的这一比例重修（立即落成）。
+    costRatio: 0.5,
+};
+
+// 中立功能建筑：商店、雇佣兵营地可争夺（沿用矿点占领节奏），恢复泉水对双方开放且不设占领。
+export const MARKET_RULES = {
+    id: 'market', kind: 'market', name: '中立商店',
+    captureRadius: 180, captureRate: 0.08, w: 116, h: 112, radius: 58, hp: 900,
+    brief: '占下后用金币购买局内消耗品',
+    items: [
+        { id: 'heal-potion', name: '回血药剂', short: '回血', icon: 'images/items/item_potion.webp', cost: { gold: 35 }, amount: 0.45, brief: '英雄立刻回复 45% 生命' },
+        { id: 'haste-scroll', name: '攻速卷轴', short: '攻速', icon: 'images/items/item_haste_scroll.webp', cost: { gold: 40 }, seconds: 20, attackSpeedAdd: 0.25, brief: '20 秒内英雄普攻间隔 -20%' },
+        { id: 'recall-scroll', name: '回城卷轴', short: '回城', icon: 'images/items/item_recall_scroll.webp', cost: { gold: 30 }, brief: '立刻回城并回满生命' },
+        { id: 'scout-eye', name: '侦察眼', short: '侦察', icon: 'images/items/item_scout_eye.webp', cost: { gold: 25 }, seconds: 30, radius: 900, brief: '30 秒内照亮英雄周围大范围战场' },
+    ],
+};
+
+export const MERCENARY_RULES = {
+    id: 'mercenaryCamp', kind: 'mercenaryCamp', name: '雇佣兵营地',
+    captureRadius: 180, captureRate: 0.08, w: 124, h: 116, radius: 60, hp: 900,
+    brief: '占下后花金币雇佣野外兵种，不占主城编制',
+    maxSlots: 4,
+    types: [
+        {
+            id: 'bandit', kind: 'bandit', name: '强盗步兵', art: 'shield', slots: 1,
+            cost: { gold: 45 }, hp: 150, attack: 18, speed: 96, range: 38, interval: 1.15, radius: 12,
+            brief: '近战前排，血厚于主城盾兵',
+        },
+        {
+            id: 'crossbow', kind: 'crossbow', name: '弩手', art: 'crossbow', slots: 1,
+            cost: { gold: 55 }, hp: 96, attack: 22, speed: 98, range: 142, interval: 1.5, radius: 10,
+            // 表现/地形口径与原按 kind 写死的分支一致（高地射程 +15%、命中 arrow-hit、弩矢投射物）。
+            highGroundRangeMul: 0.15, hitFx: 'arrow-hit', projectile: 'bolt',
+            brief: '远程破甲火力，弩矢粗短',
+        },
+        {
+            id: 'boar', kind: 'boar', name: '野猪骑', art: 'rider', slots: 2,
+            cost: { gold: 75 }, hp: 170, attack: 24, speed: 128, range: 46, interval: 1.3, radius: 13,
+            brief: '高速冲阵，占 2 个营地名额',
+        },
+    ],
+};
+
+export const SPRING_RULES = {
+    id: 'spring', kind: 'spring', name: '恢复泉水',
+    w: 108, h: 96, radius: 54, hp: 9999,
+    auraRadius: 170,
+    healPerSecond: 0.05,
+    brief: '泉水范围内双方单位持续回复生命',
+};
+
+export function marketItem(id) {
+    return MARKET_RULES.items.find(item => item.id === id) || null;
+}
+
+export function mercenaryType(id) {
+    return MERCENARY_RULES.types.find(item => item.id === id) || null;
+}
+
+export function settlementBuildingForTech(id) {
+    return SETTLEMENT_BUILDINGS[id] || null;
+}
 
 export function techNodeById(id) {
     for (const line of TECH_LINES) {

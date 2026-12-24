@@ -23,10 +23,27 @@ export function ensureHeroArt() {
     });
 }
 
+// 现有静态图与分件骨骼只属于铁冠人类；英雄 id 跨阵营可重名，所以外观按 factionId 判定归属：
+// 新族英雄即使 id 与铁冠相同，也不静默套用铁冠贴图/骨骼，而是走程序化造型。
+// 未带 factionId 的旧调用（如演练入口）保持原行为，兼容单族版本。
+const HERO_ART_OWNER = 'iron-crown';
+export function heroUsesIronCrownArt(hero) {
+    const factionId = hero && hero.factionId ? String(hero.factionId) : '';
+    return !factionId || factionId === HERO_ART_OWNER;
+}
+
 // 英雄与带队官共用一张：带队官的 id 就是待命英雄的原型 id。
 export function heroArtKey(hero) {
-    const id = hero && hero.id ? String(hero.id) : 'guard';
+    if (!heroUsesIronCrownArt(hero)) return '';
+    const id = hero && hero.id ? String(hero.id) : '';
     return images[id] ? id : '';
+}
+
+// 分件骨骼键（hero_<id>）；新族没有骨骼资源时返回空串，绘制端回退程序化造型。
+export function heroRigKey(hero) {
+    if (!heroUsesIronCrownArt(hero)) return '';
+    const id = hero && hero.id ? String(hero.id) : '';
+    return id ? 'hero_' + id : '';
 }
 
 export function heroSprite(key) {

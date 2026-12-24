@@ -18,6 +18,31 @@ function multiply(a, b) {
 function smooth(t) { const x = Math.max(0, Math.min(1, t)); return x * x * (3 - 2 * x); }
 function easeOut(t) { const x = Math.max(0, Math.min(1, t)); return 1 - (1 - x) * (1 - x); }
 
+// 采集动作循环：抬手蓄力 → 快速落下 → 回收。负数朝后抬臂，正数朝前劈下；
+// 只在动作相位内取值，不修改工人状态，方便骨骼与单张静态图共用同一节拍。
+export function workerGatherPose(t, period = 0.56, strength = 1) {
+    const time = Number.isFinite(t) ? t : 0;
+    const span = period > 0 ? period : 0.56;
+    const ph = ((time / span) % 1 + 1) % 1;
+    let swing;
+    let lean;
+    if (ph < 0.45) {
+        const windup = smooth(ph / 0.45);
+        swing = -0.95 * windup;
+        lean = -0.06 * windup;
+    } else if (ph < 0.64) {
+        const strike = easeOut((ph - 0.45) / 0.19);
+        swing = -0.95 + strike * 2.0;
+        lean = -0.06 + 0.26 * strike;
+    } else {
+        const recover = smooth((ph - 0.64) / 0.36);
+        swing = 1.05 * (1 - recover);
+        lean = 0.20 * (1 - recover);
+    }
+    const hit = ph >= 0.45 && ph < 0.64 ? Math.sin(((ph - 0.45) / 0.19) * Math.PI) : 0;
+    return { phase: ph, swing: swing * strength, lean: lean * strength, hit };
+}
+
 function indexBones(bones) {
     const map = {};
     for (let i = 0; i < bones.length; i++) {
@@ -97,6 +122,16 @@ function poseFor(def, state) {
             armBack = -swing * 0.22;
         }
         hipY = -H * 0.006 * (p < 0.55 ? smooth(p / 0.28) : 1 - smooth((p - 0.55) / 0.45));
+    } else if (action === 'gather') {
+        const g = workerGatherPose(t + (state.phase || 0), state.period || 0.56, state.strength || 1);
+        armFront = g.swing;
+        armBack = -g.swing * 0.35;
+        torso = g.lean;
+        head = -g.lean * 0.55;
+        hipY = -H * 0.012 * g.hit;
+        lunge = H * 0.018 * g.lean;
+        legFront = -0.08 * (state.strength || 1);
+        legBack = 0.08 * (state.strength || 1);
     } else if (action === 'walk') {
         const period = state.walkPeriod || 0.52;
         const ph = (t / period) * Math.PI * 2;

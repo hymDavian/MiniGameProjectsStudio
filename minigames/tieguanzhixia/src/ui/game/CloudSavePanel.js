@@ -34,7 +34,7 @@ export class CloudSavePanel {
         this.el.hidden = true;
         this.el.innerHTML = `<h3>TapTap 云存档</h3>
             <p class="cc-hint" data-cloud-status role="status"></p>
-            <p class="cc-hint">登录 TapTap 后，战役进度、广告领取记录与音画设置会在存档后自动同步到云端；换设备登录可恢复。军需余额由平台账户保管，不走本地存档。</p>
+            <p class="cc-hint">登录 TapTap 后，战役进度、广告领取记录、音画设置与 TapTap 本机军需（宝石/券/称号/广告分段）会随存档自动同步到云端；换设备登录可恢复。云端按整份存档的时间取较新一份，不做逐笔合并；它也不是服务端钱包。</p>
             <div class="cc-actions">
                 <button type="button" data-cloud="login">TapTap 登录同步</button>
                 <button type="button" data-cloud="upload">立即同步云端</button>

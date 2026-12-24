@@ -1,74 +1,145 @@
-# 游戏模板：开始编码所需的信息
+# 铁冠之下
 
-新游戏先读本文件。需求和风格已明确时，下面的入口与接口已足够接通首版；工程索引 `docs/project-index.json` 仅在需要定位其它模块时查询。遇到缺失接口、现有业务代码或编译错误，再针对性读对应源码，不把通读模板当作编码前置。本文不替代用户明确要求或平台规范。
+手机横屏的「指标式经营 RTS」：你只操控一名英雄走位、放技能、回城、插旗开路；主城的采集、建造、科技、训练与守备调度由 AI 城主负责，你通过守备配额、兵种配比、发展纲领、进攻/跟随/驻守/回城等指令改变战局。
 
-## 入口与首批修改
+- 子游戏 id：`tieguanzhixia`
+- 引擎/形态：H5（JavaScript 直接模式）
+- 版本：V0.5.0（内部可玩）
+- 平台：`pipeline.json` 登记 233、TapTap；当前完整 H5 渠道工作区与发布包为 TapTap，233 发布链待补。
 
-- `index.html` 提供 `#app`，通过 `src/boot.js` 预加载配置后导入 `src/main.js`。当前只是占位页，不是可玩游戏。
-- `src/main.js` 保留现有 APM 最先导入、游戏标题、素材注册和预览自测注册。移除 `#app` 内占位内容，为游戏区域和 UI 创建挂载点；游戏区域必须有实际宽高。
-- 入口只组装 `GameApp`、玩法系统、渲染与 UI。先接主要操作、玩法反馈和最小 UI，保存后查看首次自动预览；结束/阶段目标、重玩与其它明确需求随后在可运行版本上补齐。
-- 业务文件按职责放入 `src/systems/`、`src/adapters/`、`src/ui/game/`；可调玩法数值放 `src/config/*.json`。无需先建通用框架或完整数值体系。
+## 玩法与内容
 
-## 已有接口，可直接使用
+- 战役：9 关，关卡目标各不相同（清野、占矿、夜袭侦察、坚守、断桥、双线、高地、铁壁、王庭决战）；占矿需要在场占领与驻军守备。
+- 随机遭遇战：随机地形、营寨、矿点/林场/关隘、商店/佣兵营/泉水、遗迹、落石路障、敌方波次与 AI 分工；我方王城 + AI 盟友 + 敌方。
+- 演练：单独的英雄清野场，用于试操作与英雄/技能。
+- 成长：4 名英雄（盾卫/游侠/术士/枪骑）与战斗兵种、工人；科技、装备、圣物、天赋、军需、招募与多阵营基础框架。
+- 操作：左下移动区、技能按住拖动瞄准、交互按钮、镜头拖动/跟随、小地图；桌面可用 WASD/方向键、J/K/U/L、Esc。
 
-| 文件 / 导出 | 必要用法 |
+## 当前状态
+
+已接入：
+
+- 九关战役、随机遭遇战、演练、英雄战斗、AI 城主、经济/工兵、装备与局外成长等主循环。
+- 233 平台抽象接入：广告、军需/内购业务走 `shared/platform` 的 `platform.ads` / `platform.commerce`；`src/platformHost.js` 负责把项目已安装的宿主能力交给公共层。
+- TapTap H5 渠道适配：激励视频、本机军需、云存档、运行时键映射、打包脚本；本机军需 `tapCommerce` 随云存档与进度备份同步。
+- 战斗 HUD 移动端收口：顶部资源 2×2、≤900px 左列 166px、英雄状态卡与等级/经验合并；消耗品为无底板 44px 单竖列（36×36 按钮、26px 图标）；大厅/战斗持久背包改为左图标棋盘 + 右详情。版式细节见 [docs/design/28-battle-hud.md](docs/design/28-battle-hud.md)。
+
+发布前仍需确认：
+
+- **233**：没有 `.233-agent` / `publish.json` / `pack:233`，后台商品与正式支付未在仓库内闭环；`pipeline.json` 声明 233+TapTap，`minigame.json` 只写 233，最终渠道口径需先收敛。
+- **平台迁移剩余项**：本地存档、云存档尚未迁入 `shared/platform`（`core/save.js` 与 `services/cloudSave.js` 仍是原实现）；233 云存档、排行/成就/分析能力未接入，调用返回 `capability_unavailable` 时业务隐藏对应入口。
+- **TapTap 真机**：激励视频、登录、云存档、本机军需仍需真机验收；当前只有 Node mock 与本地降级验证。
+- **性能与包体**：HUD 每帧仍有较多 DOM 查询与序列化，未做真机 profiling；`public` 中仍有仅被 manifest 引用或未引用的素材，包体有继续压缩空间。
+- **测试边界**：Node 自测不覆盖真机宿主、真实广告/支付、真机 FPS/内存/温升与完整九关数值平衡。
+
+## 快速开始
+
+```powershell
+cd minigames/tieguanzhixia
+pnpm install          # 或 npm install
+npm run dev           # http://localhost:3000
+```
+
+常用命令：
+
+```powershell
+npm run build         # 本地/233 入口构建，输出 dist/（含 partymaker 场景 JSON 与工程索引）
+npm run build:release # 对外 release 构建（legacy 兼容）
+npm run preview       # 预览 dist
+npm test              # 全部 Node 自测 + smoke-import（串行子进程）
+npm run test:cloud    # 仅云存档自测
+```
+
+构建细节：
+
+- root `vite.config.js` / `vite.config.release.js` 与 TapTap 渠道共用 `build/scene-documents.mjs`，把 `src/partymaker-scenes/*.json` 原样 emit 到 `dist/src/partymaker-scenes/`。
+- root 构建在无 233 宿主时用 `src/local/partySceneRuntime.js` 读取场景文件；233 宿主注入场景运行时后本地运行时退场。
+- root/233 入口依赖 `index.html` 中的 233 SDK 与 `public/vendor`；TapTap 渠道使用自己的入口与适配层。
+
+## 代码与目录
+
+| 路径 | 作用 |
 |---|---|
-| `src/core/gameApp.js` / `GameApp` | `new GameApp({ host, initialWorld, renderer })`；`addSystem(system)` 在 `start()` 前调用；`await start()`；退出时 `destroy()`。它持有 `store`、`events`、`state`，并管理唯一主循环、尺寸变化和预览暂停。 |
-| `src/systems/systemPort.js` / `SystemPort` 对象约定 | 实现 `id`、`init(ctx)`、`update(deltaMs)`、`teardown()`。`ctx` 为 `{ store, events, state }`；`deltaMs` 单位毫秒。系统处理输入指令和玩法，不能操作 DOM/canvas。 |
-| `src/core/store.js` / `Store` | `get()` 读取状态；仅玩法系统通过 `mutate(draft => ...)` 写入；`subscribe(listener)` 返回取消订阅函数。 |
-| `src/core/eventBus.js` / `EventBus` | 输入/UI 用 `emit('域:动作', payload)` 发指令，系统用 `on(event, handler)` 接收；`on` 返回取消函数。监听与订阅在退出时清理。 |
-| `src/core/stateMachine.js` / `StateMachine` | 状态为 `loading/menu/playing/paused/gameOver/result`；用 `setState(next)` 切换、`is(state)` 判断。只有 `playing` 更新玩法。启动初态为 `loading`，启动后显式进入 `playing` 或菜单。结束可进入 `gameOver/result`，重玩重置业务状态后进入 `playing`。 |
-| `src/adapters/canvas2dRendererAdapter.js` / `Canvas2dRendererAdapter` | `new Canvas2dRendererAdapter((ctx, world, view) => ...)`，只读状态作画；`view` 含完整 `width/height`、四边 `insets`、`safeRect` 和 `deltaMs`。背景/世界铺满；HUD、按钮的绘制与点击命中共用 `safeRect`（CSS 像素，不乘 DPR）。`topInsetPx` 仅为顶部兼容别名，不再固定 100px。 |
-| `src/runtime/gameLayout.js` / `getGameLayout` | 已在 boot 首屏初始化，GameApp 自动同步 renderer；DOM、WebGL 或输入层调用 `getGameLayout()` 复用。`getSnapshot()` 为游戏根布局；`forElement(child)` 将同一个安全矩形换算至子容器；`subscribe(fn)` 返回取消函数。禁止再建一套安全区来源。 |
-| `src/adapters/rendererPort.js` / `RendererPort` 对象约定 | 自定义渲染实现 `init(host)`、`render(world, deltaMs)`、`resize(width, height)`、`dispose()`。DOM 默认实现见 `src/adapters/domRendererAdapter.js`；特殊引擎需要时才查专项说明。 |
-| `src/ui/componentBase.js` / `UiComponent` | 子类实现 `createElement()` 与 `render()`；构造 `super('game.hud', initialState)`；`mount(parent)`、`setState(patch)`、`destroy()`。UI 只读业务状态，通过事件发指令；清理函数放 `disposers`。样式用 CSS 类与主题变量。 |
+| `src/boot.js` / `src/main.js` | 启动装配：配置加载（支持 TapTap 内联回退）、APM、资源登记、预览自测注册 |
+| `src/ironCrown.js` | 游戏装配入口：GameApp、渲染器、系统、UI 层、输入、云存档、阵营切换与销毁 |
+| `src/systems/` | 玩法：战役、随机战、英雄战斗、经济/工兵、存档/成长、订单、占点、工事、战斗主循环等 |
+| `src/config/` | 数值、关卡、兵种/英雄（`factions/`）、随机战、发展规则、布局与战斗配置 |
+| `src/adapters/` | Canvas/DOM 渲染适配、英雄/战斗绘制与视图层 |
+| `src/ui/game/` | 大厅、战场 HUD、点位操作条、军需、招募、装备/背包、云存档等 DOM 界面与 CSS |
+| `src/services/` | 233 SDK 封装（资产/内购/激励广告）、云存档服务与平台服务 |
+| `src/world/` | 场景图派生、碰撞/寻路、迷雾视线、地形/建筑/单位绘制 |
+| `src/partymaker-scenes/` | 场景文档与清单（运行时 fetch；构建时由 `build/scene-documents.mjs` emit） |
+| `src/characters/` | 铁冠南北向角色分件/图集骨架与渲染 |
+| `public/` | 运行时静态资源（图片、音频、场景数据、233 后台素材等） |
+| `art/` | Vite 构建期通过 `import.meta.glob` 打包的 UI/兵种图像素材；`public/` 与 `art/` 不能按“普通附件”删除 |
+| `build/` | 构建辅助：`vite-channel.mjs`、`scene-documents.mjs`、裁剪清单 |
+| `channels/taptap/` | TapTap H5 渠道工作区（适配层、构建配置、最终 zip）；`dist/`、`dist-zip/staging/` 属可重建中间物 |
+| `material/taptap/` | TapTap 正式提审素材（demo 视频、图标、横幅、5 张截图，共 8 个文件） |
+| `material/promo/` | 可选宣传成片；不是 TapTap 提审必需，正式提审素材以 `material/taptap/` 为准；配套文案在 `docs/release/` |
+| `tests/` | Node 自动化测试：`self-test-*.mjs`、`smoke-import.mjs`、faction 注入 loader 与测试 runner |
+| `scripts/` | 构建/索引与素材管线：工程索引、内容 bundle、章节地图、角色图集、结构阴影、中立素材登记等 |
+| `docs/` | 具体设计文档（`design/`）、发布文档（`release/`）与构建生成的 `project-index.json` |
+| `packages/` | 本地 APM stub 依赖 |
+| `.pipeline/` | 工作区流水线链接元数据 |
 
-入口接线顺序（`host/initialWorld/renderer/playSystem` 是本游戏创建的对象）：
+说明：
 
-```js
-const app = new GameApp({ host, initialWorld, renderer })
-app.addSystem(playSystem)
-await app.start()
-app.state.setState('playing')
+- `src/`、`public/`、`art/`、`build/`、`channels/taptap/` 源码与根配置文件属于业务/发布必需文件，清理或迁移时不要误删。
+- 构建产物、测试证据、过程审核/验证记录不进入源码目录；需要复核时重跑 `npm test` / 构建命令即可。
+- 自动化测试统一放在 `tests/`，不要在新脚本里直接写 `docs/` 或 `logs/` 下的过程文件。
+
+## 平台与渠道
+
+### 233
+
+- 根入口 `index.html` 按 `platform-sdk.lock.json` 加载 4 个带 SRI 的 233 SDK（pm-iap / pm-iaa / pm-functions / pm-assets）；业务通过 `src/platformHost.js` 与 `shared/platform` 调用广告、军需/内购。
+- 当前没有 `.233-agent`、`publish.json` 或 `pack:233`；233 上传、后台商品/活动、服务端发货未在仓库内闭环。若 233 要上线，先安装项目级 233 工具链并补发布配置，再收敛平台声明。
+
+### TapTap H5
+
+```powershell
+cd channels/taptap
+npm run build
+npm run pack
+# 产物：dist-zip/tieguanzhixia-taptap-h5.zip（根目录单层 game/）
 ```
 
-触摸/键盘监听位于输入、UI 或渲染接入层，向系统发事件；配置字段可能是原始值或 `{ value: ... }`，按实际配置取值。素材使用现有注册与清单接口，资源就绪后再使用。大量实体查询、池化、音频、云存档、联机等只有接入时才读对应文件，位置见工程索引。
+- 适配层：`adapter/tap-ad.js`（激励视频，仅完整观看成功）、`tap-commerce.js`（本机军需）、`cloud-save.js`（TapTap 云存储桥）、`runtime-keys.js`（运行时键映射）。
+- 云存档：整份存档按 `savedAt` 取较新一份（last-write-wins），不逐笔合并；`tapCommerce` 是客户端本地广告钱包，不是服务端钱包。
+- 进度备份：`{format:'tieguanzhixia.progress-backup', version:1, exportedAt, progress, tapCommerce?}`；旧裸 `progress` 备份兼容。
+- 正式提审素材、包体校验与后台步骤见 [docs/release/taptap-submission-checklist.md](docs/release/taptap-submission-checklist.md)；更新说明见 [docs/release/update-notes-2026-12-23.md](docs/release/update-notes-2026-12-23.md)。
 
-玩家可见的自定义文本走平台 SDK `pm-sensitive-filter`，不要在项目里放词表，也不要从旧模板或 Skill 复制 `sensitiveWords.js`。安装该 SDK 后，从 `src/` 下的代码调用它写入的 `src/services/SensitiveWordService.js`：
+### 公共平台
 
-```js
-import { sensitiveWord } from './services/SensitiveWordService.js'
-const result = sensitiveWord.validate(text, { scene: 'nickname', required: true })
-```
+- `vendor/platform` 指向 `shared/platform/h5`；业务通过 `src/platformHost.js` 导出的 `platform` 使用 `platform.ads` / `platform.commerce`。
+- 233 宿主下由 `createLeyuanHost` 绑定 233 广告/军需；TapTap 构建复用同一个 host，底层由 `channels/taptap/adapter` 提供，`window.__PM_PLATFORM__ === 'taptap'` 时不提供顶层 `iap`。
+- 业务 UI（`CampaignCommerce` / `CampaignShop` / `CampaignGacha`）不直接 import 233 SDK；`RewardAdService` / `IapDeliveryService` / `IapService` / `AssetService` 只由 `platformHost.js` 动态绑定。
+- 未迁入公共层：本地存档、云存档、233 云存档、排行榜/成就/分析。这些能力缺失时业务应隐藏入口或降级，不要另写一套 SDK 封装。
 
-未通过时只用 `result.message` 提示玩家，不要展示命中词。
+## 测试与验证
 
-## 首屏即有安全布局
+- `npm test` 由 `tests/run-self-tests.mjs` 串行运行 `tests/self-test-*.mjs` 与 `tests/smoke-import.mjs`（当前 23 个脚本）；每个脚本在独立子进程中执行。
+- 覆盖：真实模块/内存 localStorage/整局模拟、云存档 mock 桥、部分真实 update 循环、UI/CSS 静态断言、平台抽象、装备/招募/阵营/战斗内核等。
+- 不覆盖：真机/浏览器宿主、广告与支付真实链路、真机 FPS/内存/温升、完整九关通关与数值平衡。
+- 发布前建议顺序：`npm test` → `node --check` 关键入口 → root build + preview 冒烟 → TapTap build + pack + zip 结构校验 → TapTap 真机自测。
+- 测试证据只在运行测试时生成；仓库内不保留 `logs/`、阶段截图与验证报告。
 
-制作任何游戏时，背景/世界覆盖完整区域；关键文字、菜单、暂停/重玩按钮、摇杆与其真实触摸区域放在安全交互层。DOM 可直接这样接线（容器由现有游戏提供）：
+## 已知未完成 / 后续
 
-```css
-.game-hud-safe {
-  position: absolute;
-  top: 16px; top: var(--pm-ui-top, 16px);
-  right: 16px; right: var(--pm-ui-right, 16px);
-  bottom: 16px; bottom: var(--pm-ui-bottom, 16px);
-  left: 16px; left: var(--pm-ui-left, 16px);
-  pointer-events: none;
-}
-.game-hud-safe button, .game-hud-safe .touch-control { pointer-events: auto; }
-```
+1. 233 渠道发布链：`.233-agent`、`publish.json`、`pack:233`、后台商品与支付；平台声明（`minigame.json` 仅 233 / `pipeline.json` 233+TapTap）待收敛。
+2. 平台层剩余迁移：本地存档、云存档、233 云/排行/成就/分析。
+3. TapTap 真机：激励视频、登录、云存档、本机军需与备份导入。
+4. 性能：HUD 每帧 DOM 查询/序列化、迷雾与大规模单位渲染的 profiling 与优化。
+5. 包体与资源：未引用素材、仅 manifest 引用素材与无入口演示代码的清理；音频/图片压缩。
+6. 少量 UI/无障碍细节：触控热区、弹窗焦点管理、`uiId` 契约与工程索引中的 `assetIds` 生成。
 
-控件在该层内用普通局部坐标排布；子控件不要再次加相同安全区。背景不放进这个层，也不给根节点/Canvas 整体 padding。菜单内容较多或横屏高度很小时重排、折叠次要内容或让菜单内容滚动，保留主要操作尺寸。
+## 文档
 
-`src/config/layout.json` 可按玩法调整设计间距。默认按实际容器选择手机竖屏（上56/右16/下28/左16）、手机横屏（16/56/28/56）、平板四边24、电脑四边16，单位 CSS px。这是可调的设计保护策略，不代表测得了摄像头尺寸。浏览器标准安全区和可选明确注入的四边值只作增强，逐边取最大值、不重复相加；无乐园环境、无 env 能力也能工作。不要再读取旧 `--pm-header-top` 或写死“55+45”。
+- [文档索引](docs/README.md)：设计文档分组与编号说明。
+- [设计文档](docs/design/)：早期整体设计（01–07、09、10、12）、多阵营与阶段设计（14–27）、当前战斗 HUD（28）。
+- [TapTap 提审清单](docs/release/taptap-submission-checklist.md)：包体、素材、后台步骤与待办。
+- [更新说明（2026-12-23）](docs/release/update-notes-2026-12-23.md)：V0.5 TapTap 渠道包更新公告。
+- [商店 / 社媒更新文案](docs/release/store-update-copy.md)：短标题、完整公告与精简版要点。
+- `docs/project-index.json`：由 `npm run build` 生成的模块/UI 索引，不要手改。
 
-新增 HUD/菜单或修复遮挡时按 `mobile-web-compat` 检查手机横竖屏、平板、电脑的布局与实际点击。已有本模块时直接复用；存量项目缺少统一布局时可用 `resource.feedback.search/prepare` 检索“跨设备游戏安全布局”，不要另装 SDK 或重写游戏。
-
-## 检查、试玩与完成
-
-新项目为 JavaScript 直接模式，保存后自动预览，无需编译。`project.check` 执行真实语法、模块引用和配置检查，不能代替试玩。需要 npm/旧设备转换的项目可保留构建模式。
-
-预览自测扩展点是 `src/self-test/projectSelfTestContract.js`：已有 `app.ready` 和 `app.root` 只表示页面就绪，不能证明玩法成功。随着核心玩法接入，补真实状态观察、输入动作和稳定 UI 目标；保留 `src/runtime/selfTestAdapter.js` 平台桥接。验证进入、核心动作、结束或阶段反馈、重玩，再交付可打开的预览；编译通过不等于试玩通过。
-
-`RendererPort` / `SystemPort` 是 JSDoc 约定，不是运行时构造器；实现具有对应方法的对象即可。SDK 可附带 `.d.ts` / `.d.mts` 保持旧 TS 消费者的接口信息，类型声明不会触发游戏构建。
+设计文档只描述玩法与系统设计；过程审核、验收记录、测试日志与旧版本快照不再保留在仓库中。设计与当前实现冲突时，以 `src/config/`、运行时代码与 `tests/` 为准。

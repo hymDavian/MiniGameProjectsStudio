@@ -9,7 +9,7 @@ from PIL import Image
 SOURCE = Path('public/generated/6db40ec7-5c3d-4797-9341-a07050253633/manifest.json')
 RIG = Path('src/characters/ironGuardSouthRig.js')
 OUT = Path('public/characters/iron-guard/south')
-REPORT = Path('docs/diagnostics/iron-guard-south-atlas.json')
+REPORT = Path('logs/art/iron-guard-south-atlas.json')
 PAD = 8
 EXPECTED_SOURCE = '29db2e9a5e1570984bf09a141d9336b82a4e0fc59d705a6cc8dd7b03cb1c2434'
 

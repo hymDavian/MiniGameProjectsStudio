@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SPACE = 256          # 单位坐标系（与单图 256×256 同尺度）
 OUT_DIR = ROOT / 'public/characters/units/rigs'
 MANIFEST = ROOT / 'public/characters/units/unit-rigs.json'
-REPORT = ROOT / 'docs/unit-rigs-build.json'
+REPORT = ROOT / 'logs/art/unit-rigs-build.json'
 
 # key: (拆层目录, 攻击动作类型, 显示高度[沿用 unitArt.js])
 UNITS = {
@@ -29,19 +29,50 @@ UNITS = {
     'foe_brute':   ('public/generated/26947b16-6da1-4742-9aed-2b9c1fdb9bb6', 'swing', 46),
     'foe_medic':   ('public/generated/0812a16f-715e-43c4-b609-28263fef34f9', 'cast', 40),
     'foe_flyer':   ('public/generated/78aeaff7-a251-4b8f-bc2d-2afe438b4709', 'bow', 44),
+    # 新兵种·弩手（2026-12-21 追加）：只在设定文档与美术素材中登记，尚未接入运行逻辑。
+    'ally_crossbow': ('public/generated/11ca1d9b-8437-4670-b5a6-4106201691f0', 'bow', 36),
+    # 中立怪物族群首领（2026-12-21 追加）：只在设定文档与美术素材中登记，尚未接入运行逻辑。
+    'neutral_fang_king':  ('public/generated/c83e6e8e-e4b5-4143-ae58-57efbd6321ee', 'melee', 68),
+    'neutral_bog_mother': ('public/generated/2397f930-2e6f-4109-af56-7ba5607ca6a9', 'cast', 66),
+    'neutral_rock_king':  ('public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4', 'swing', 72),
+    'neutral_bone_knight': ('public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8', 'melee', 70),
+    'neutral_wind_roc':   ('public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17', 'bow', 72),
+    # 中立怪物族群其余 20 个单位（2026-12-21 补拆件）：同样只在设定文档与美术素材中登记，尚未接入运行逻辑。
+    'neutral_fang_scout':   ('public/generated/0bf3460f-d09d-4f04-89d0-13f249d63938', 'melee', 36),
+    'neutral_fang_slinger': ('public/generated/340878df-62ee-43da-9c1b-ff3ca93cb0f9', 'bow', 36),
+    'neutral_fang_shaman':  ('public/generated/e96f7e24-0eda-4936-b856-49d858b0aef3', 'cast', 40),
+    'neutral_fang_alpha':   ('public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944', 'melee', 50),
+    'neutral_bog_thrall':   ('public/generated/9d07a278-59f5-4fb3-9537-6f3b927292d8', 'swing', 34),
+    'neutral_bog_spitter':  ('public/generated/d6905f05-3f57-42f9-bdb3-be0a55baf581', 'bow', 34),
+    'neutral_bog_seer':     ('public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d', 'cast', 38),
+    'neutral_bog_toad':     ('public/generated/7e52f338-3914-4554-b0e4-2343d642364d', 'bow', 48),
+    'neutral_rock_lizard':  ('public/generated/82959138-6e33-422a-8d4e-09f0e10907c8', 'melee', 36),
+    'neutral_rock_caster':  ('public/generated/ce5f4987-304f-4fbf-af1a-faa1ab0d78e6', 'bow', 36),
+    'neutral_rock_priest':  ('public/generated/249195a3-5271-4de5-aceb-c0415ea7ef80', 'cast', 40),
+    'neutral_rock_behemoth': ('public/generated/618ae3ce-caa8-47ac-889d-5c6bf7056676', 'swing', 52),
+    'neutral_bone_grunt':   ('public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05', 'swing', 36),
+    'neutral_bone_bowman':  ('public/generated/ac99fce9-2f5b-4b5b-b747-a404b4fe10fd', 'bow', 36),
+    'neutral_bone_priest':  ('public/generated/69ef8b83-3bbc-4cc7-9c67-14592dc1b6d7', 'cast', 40),
+    'neutral_bone_guard':   ('public/generated/be633356-a391-4bf7-ade2-ed5dbf9128d9', 'bow', 50),
+    'neutral_wind_dart':    ('public/generated/4c2b7a90-c64c-48a4-994e-cf2e0b2ad629', 'melee', 34),
+    'neutral_wind_thrower': ('public/generated/35b418fc-bbdb-4250-ba4a-923bee1a1965', 'bow', 34),
+    'neutral_wind_priest':  ('public/generated/c896a311-d6ca-4213-af50-593590d6eb01', 'cast', 38),
+    'neutral_wind_hawk':    ('public/generated/851374ea-0397-4cbf-ab30-711c7fd90659', 'bow', 48),
     # 英雄：单图 208—243×268，内容高 256，故显示高度按 HERO_ART 高度×256/268 换算，观感与单图一致。
     'hero_guard':  ('public/generated/c5ea14b1-9ee0-4c4e-9421-9aa331861f3a', 'swing', 65),
     'hero_ranger': ('public/generated/e1e32339-a05f-4499-ad2c-2ee1fd5ee7f0', 'bow', 63),
     'hero_mage':   ('public/generated/5a913e6f-baee-4088-8154-efefb10c1c72', 'cast', 63),
 }
 
-CLOTH = ('箭袋', '披风', '斗篷', '围巾', '披肩', '翅膀', '腰带', '裙', '衣摆', '尾巴', '鬃毛')
-ACCESSORY = ('武器', '剑', '弓', '矛', '弩', '镐', '棒', '盾', '箱', '杖', '箭', '枪', '锤', '斧', '刀')
+CLOTH = ('箭袋', '披风', '斗篷', '围巾', '披肩', '翅膀', '腰带', '裙', '衣摆', '尾巴', '尾羽', '鬃毛')
+ACCESSORY = ('武器', '剑', '弓', '矛', '弩', '镐', '棒', '盾', '箱', '杖', '箭', '枪', '锤', '斧', '刀', '旗杖', '巨石', '酸液囊', '雷珠', '匕首', '石块', '舌', '雷羽')
 
 
 def classify(name):
     """按图层名字判定部件归属；返回 (part_kind, bone_id)。"""
-    n = name or ''
+    n = (name or '').replace('头狼', '狼')  # 「巨齿头狼」里的「头」不是头部
+    if '舌' in n:
+        return 'accessory', None
     if any(k in n for k in ('前侧手臂', '前臂', '前手', '前侧臂', '前手臂')):
         return 'armFront', 'armFront'
     if any(k in n for k in ('后侧手臂', '后臂', '后手', '后侧臂', '后手臂')):
@@ -50,12 +81,15 @@ def classify(name):
         return 'legFront', 'legFront'
     if any(k in n for k in ('后腿', '后脚', '后侧腿', '后蹄')):
         return 'legBack', 'legBack'
+    if ('大翼' in n) or ('翼' in n and ('前' in n or '后' in n)):
+        # 巨鸟的两片大翼当手臂使：前侧大翼挂前臂、后侧大翼挂后臂
+        return ('armBack', 'armBack') if '后' in n else ('armFront', 'armFront')
     if '手臂' in n or '臂' in n:
         if '后' in n:
             return 'armBack', 'armBack'
         if '前' in n:
             return 'armFront', 'armFront'
-    if '腿' in n or '脚' in n or '蹄' in n:
+    if any(k in n for k in ('腿', '脚', '蹄', '足', '爪', '肢')):
         if '后' in n:
             return 'legBack', 'legBack'
         if '前' in n:
@@ -291,6 +325,8 @@ def build_unit(key):
             comp_pts = set((rx + t[1], ry + t[0]) for t in pts)
             px, py = rx + (x0 + x1) / 2, ry + (y0 + y1) / 2
             hinted = (desc_hint(p['name']) or style_hint(p['name'])) if len(comps) == 1 else None
+            if '盾' in p['name']:
+                hinted = 'armBack'
             if hinted:
                 bid = hinted
                 best = (None, bid, hands[bid])

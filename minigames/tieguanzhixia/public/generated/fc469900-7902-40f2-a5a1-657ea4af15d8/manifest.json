@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "后马腿（含马蹄）",
+      "description": "提取骨架战马的后侧两条马腿及对应马蹄的完整部件，保持原画风位置比例，边缘完整无裁切，背景透明，不与马躯干合并",
+      "bounding_box": {
+        "absolute": [
+          111,
+          554,
+          460,
+          937
+        ],
+        "normalized": [
+          108,
+          541,
+          449,
+          915
+        ]
+      },
+      "width": 720,
+      "height": 793,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 570960
+    },
+    {
+      "path": "public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "前马腿（含马蹄）",
+      "description": "提取骨架战马的前侧两条马腿及对应马蹄的完整部件，保持原画风位置比例，边缘完整无裁切，背景透明，不与马躯干合并",
+      "bounding_box": {
+        "absolute": [
+          551,
+          673,
+          769,
+          883
+        ],
+        "normalized": [
+          538,
+          657,
+          751,
+          862
+        ]
+      },
+      "width": 436,
+      "height": 421,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 183556
+    },
+    {
+      "path": "public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "躯干（骑士身躯、鞍与骨马躯干）",
+      "description": "提取骑士骨架身躯、马鞍与骨架战马躯干的完整部件，保持原画风位置比例，边缘完整无裁切，背景透明，不与马腿合并",
+      "bounding_box": {
+        "absolute": [
+          367,
+          333,
+          721,
+          737
+        ],
+        "normalized": [
+          358,
+          325,
+          704,
+          720
+        ]
+      },
+      "width": 664,
+      "height": 753,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 499992
+    },
+    {
+      "path": "public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "后侧持缰手臂",
+      "description": "提取后侧握持缰绳的骷髅手臂完整部件，保持原画风位置比例，边缘完整无裁切，背景透明",
+      "bounding_box": {
+        "absolute": [
+          500,
+          325,
+          624,
+          505
+        ],
+        "normalized": [
+          488,
+          317,
+          609,
+          493
+        ]
+      },
+      "width": 248,
+      "height": 360,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 89280
+    },
+    {
+      "path": "public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "前侧持长柄残旗枪的手臂",
+      "description": "提取前侧握持长柄残旗枪的骷髅手臂完整部件，保持原画风位置比例，边缘完整无裁切，背景透明，不包含长柄枪本体",
+      "bounding_box": {
+        "absolute": [
+          383,
+          326,
+          615,
+          399
+        ],
+        "normalized": [
+          374,
+          318,
+          601,
+          390
+        ]
+      },
+      "width": 464,
+      "height": 147,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 68208
+    },
+    {
+      "path": "public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "头（带角铁盔、骑士头部与披风领）",
+      "description": "提取带角铁盔、骷髅骑士头部与破损披风领的完整部件，保持原画风位置比例，边缘完整无裁切，背景透明",
+      "bounding_box": {
+        "absolute": [
+          113,
+          164,
+          548,
+          537
+        ],
+        "normalized": [
+          110,
+          160,
+          535,
+          524
+        ]
+      },
+      "width": 774,
+      "height": 664,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 513936
+    },
+    {
+      "path": "public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/fc469900-7902-40f2-a5a1-657ea4af15d8/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "长柄残旗枪",
+      "description": "提取完整的长柄残旗枪部件，整体为一整块，保持原画风位置比例，边缘完整无裁切，背景透明，不包含握持枪的手部",
+      "bounding_box": {
+        "absolute": [
+          341,
+          78,
+          913,
+          537
+        ],
+        "normalized": [
+          333,
+          76,
+          892,
+          524
+        ]
+      },
+      "width": 864,
+      "height": 692,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 597888
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

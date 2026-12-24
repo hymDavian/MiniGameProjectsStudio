@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "尾巴（碎石尾）",
+      "description": "提取Q版岩王的碎石尾巴，保持原图画风、位置与比例，边缘完整无裁切，背景透明",
+      "bounding_box": {
+        "absolute": [
+          0,
+          637,
+          310,
+          848
+        ],
+        "normalized": [
+          0,
+          622,
+          303,
+          828
+        ]
+      },
+      "width": 697,
+      "height": 474,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 330378
+    },
+    {
+      "path": "public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "后腿（含岩足）",
+      "description": "提取Q版岩王的后腿，包含岩足，保持原图画风、位置与比例，边缘完整无裁切，背景透明，不与躯干合并",
+      "bounding_box": {
+        "absolute": [
+          555,
+          656,
+          758,
+          908
+        ],
+        "normalized": [
+          542,
+          641,
+          740,
+          887
+        ]
+      },
+      "width": 430,
+      "height": 531,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 228330
+    },
+    {
+      "path": "public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "前腿（含岩足）",
+      "description": "提取Q版岩王的前腿，包含岩足，保持原图画风、位置与比例，边缘完整无裁切，背景透明，不与躯干合并",
+      "bounding_box": {
+        "absolute": [
+          252,
+          657,
+          460,
+          937
+        ],
+        "normalized": [
+          246,
+          642,
+          449,
+          915
+        ]
+      },
+      "width": 448,
+      "height": 602,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 269696
+    },
+    {
+      "path": "public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "后侧手臂",
+      "description": "提取Q版岩王的后侧手臂，保持原图画风、位置与比例，边缘完整无裁切，背景透明",
+      "bounding_box": {
+        "absolute": [
+          687,
+          485,
+          935,
+          633
+        ],
+        "normalized": [
+          671,
+          474,
+          913,
+          618
+        ]
+      },
+      "width": 519,
+      "height": 310,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 160890
+    },
+    {
+      "path": "public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "躯干（胸臆、苔石披风与肩部）",
+      "description": "提取Q版岩王的躯干部分，包含胸臆、苔石披风与肩部，保持原图画风、位置与比例，边缘完整无裁切，背景透明",
+      "bounding_box": {
+        "absolute": [
+          152,
+          225,
+          823,
+          829
+        ],
+        "normalized": [
+          148,
+          220,
+          804,
+          810
+        ]
+      },
+      "width": 810,
+      "height": 729,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 590490
+    },
+    {
+      "path": "public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "巨石（被手扶的方形石块）",
+      "description": "提取Q版岩王手扶的整块方形巨石，保持原图画风、位置与比例，边缘完整无裁切，背景透明，不包含手部内容",
+      "bounding_box": {
+        "absolute": [
+          688,
+          588,
+          1024,
+          910
+        ],
+        "normalized": [
+          672,
+          574,
+          1000,
+          889
+        ]
+      },
+      "width": 735,
+      "height": 704,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 517440
+    },
+    {
+      "path": "public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "前侧手臂",
+      "description": "提取Q版岩王的前侧手臂，保持原图画风、位置与比例，边缘完整无裁切，背景透明，不包含巨石部分",
+      "bounding_box": {
+        "absolute": [
+          198,
+          398,
+          436,
+          729
+        ],
+        "normalized": [
+          193,
+          389,
+          426,
+          712
+        ]
+      },
+      "width": 476,
+      "height": 663,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 315588
+    },
+    {
+      "path": "public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/08.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/da9ac408-9da3-470d-ba1c-ac996928d7a4/08.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 8,
+      "name": "头（头顶岩冠与岩石头部）",
+      "description": "提取Q版岩王的头部，包含头顶岩冠与岩石头部，保持原图画风、位置与比例，边缘完整无裁切，背景透明",
+      "bounding_box": {
+        "absolute": [
+          379,
+          79,
+          785,
+          355
+        ],
+        "normalized": [
+          370,
+          77,
+          767,
+          347
+        ]
+      },
+      "width": 829,
+      "height": 565,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 468385
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

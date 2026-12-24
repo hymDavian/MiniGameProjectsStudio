@@ -1,100 +1,139 @@
-// 局外进度：战勋、通关、天赋、圣物、英雄与威胁等级。存储沿用项目隔离的存档封装。
-import { loadJson, saveJson, registerSaveLabels } from '../core/save.js';
-import { TALENT_TREE, RELICS, HERO_ARCHETYPES, LEVELS, talentEffectList, relicEffectList } from '../config/campaign.js';
+// 局外进度兼容层（多族框架 F2）。
+// 存档已拆到 progressService（全局层 + 阵营层）。本文件保留现有系统/界面的导入签名，
+// 内部按当前选用阵营读写阵营层；新代码请直接用 progressService。
+import { RANK_RULES, SMELT_RULES, rankCost } from '../config/campaignExpansion.js';
+import { DEFAULT_FACTION_ID, resolveHero, heroIdsOf, getFaction, factionExists } from '../config/factions/registry.js';
+import {
+    getFactionProgress, saveFactionProgress, loadGlobalMeta, saveGlobalMeta,
+    resetFaction, reloadProgress, selectedFactionId, switchFaction,
+} from './progressService.js';
 
-import { normalizeMeta, freshMeta, RANK_RULES, SMELT_RULES, rankCost } from '../config/campaignExpansion.js';
-const SAVE_KEY = 'campaignSave';
+// 全局层字段：挂在 meta 上供现有系统读取，但只写 metaGlobal，不写进阵营层。
+const GLOBAL_META_KEYS = ['materials', 'rank', 'slotUpgrades', 'gacha', 'collection'];
 
-function createDefault() {
-    return {
-        version: 2,
-        standby: '', officerRole: 'guard', meta: freshMeta(),
-        medals: 0,
-        cleared: [],
-        unlocked: 1,
-        talents: [],
-        relics: [],
-        hero: 'guard',
-        threat: 0,
-        runs: 0,
-        bestTime: 0,
-        lastLevel: 1,
-        tutorialDone: false,
-    };
+function factionIdOf(context) {
+    if (typeof context === 'string' && context) return context;
+    return (context && context.factionId) || selectedFactionId() || DEFAULT_FACTION_ID;
 }
 
-function sanitize(raw) {
-    const save = createDefault();
-    if (!raw || typeof raw !== 'object') return save;
-    if (Array.isArray(raw.cleared)) save.cleared = raw.cleared.filter(id => Number.isFinite(id) && id >= 1 && id <= LEVELS.length);
-    if (Number.isFinite(raw.medals) && raw.medals >= 0) save.medals = Math.floor(raw.medals);
-    if (Number.isFinite(raw.unlocked)) save.unlocked = Math.max(1, Math.min(LEVELS.length, Math.floor(raw.unlocked)));
-    if (Array.isArray(raw.talents)) save.talents = raw.talents.filter(id => typeof id === 'string');
-    if (Array.isArray(raw.relics)) save.relics = raw.relics.filter(id => typeof id === 'string').slice(0, 2);
-    if (typeof raw.hero === 'string' && HERO_ARCHETYPES[raw.hero]) save.hero = raw.hero;
-    if (Number.isFinite(raw.threat) && raw.threat >= 0) save.threat = Math.floor(raw.threat);
-    if (Number.isFinite(raw.runs) && raw.runs >= 0) save.runs = Math.floor(raw.runs);
-    if (Number.isFinite(raw.bestTime) && raw.bestTime >= 0) save.bestTime = raw.bestTime;
-    if (Number.isFinite(raw.lastLevel)) save.lastLevel = Math.max(1, Math.min(LEVELS.length, Math.floor(raw.lastLevel)));
-    save.meta = normalizeMeta(raw.meta);
-    if (typeof raw.standby === 'string' && HERO_ARCHETYPES[raw.standby]) save.standby = raw.standby;
-    save.officerRole = raw.officerRole === 'mobile' ? 'mobile' : 'guard';
-    save.tutorialDone = raw.tutorialDone === true;
-    // 旧字段缺失时取默认值，不因版本差异清档。
-    return save;
+/** 当前阵营的进度上下文配置；新阵营只要按 registry 注册即可自动生效。 */
+function configOf(context) {
+    const faction = getFaction(factionIdOf(context));
+    return faction ? faction.config : null;
 }
 
-let shared = null;
+function levelsOf(context) {
+    const config = configOf(context);
+    const chapters = config && config.campaign && config.campaign.chapters;
+    return Array.isArray(chapters) ? chapters : [];
+}
 
-/** 全工程共用一份进度对象，避免界面对副本做判断。 */
+function talentsOf(context) {
+    const config = configOf(context);
+    return Array.isArray(config && config.talents) ? config.talents : [];
+}
+
+function relicsOf(context) {
+    const config = configOf(context);
+    return Array.isArray(config && config.relics) ? config.relics : [];
+}
+
+function collectEffects(target, effects) {
+    (effects || []).forEach(effect => {
+        if (!effect || typeof effect.key !== 'string') return;
+        target[effect.key] = (target[effect.key] || 0) + effect.value;
+    });
+}
+
+/** 当前进度视图（全局层 + 当前阵营层合并）。过渡阶段供现有系统按 progress.xxx 读取。 */
 export function getSharedProgress() {
-    if (!shared) { shared = sanitize(loadJson(SAVE_KEY, null)); registerSaveLabels({'campaignSave.medals':'战勋','campaignSave.cleared':'已通关关卡','campaignSave.hero':'出战英雄','campaignSave.standby':'待命英雄','campaignSave.meta.heroMastery':'英雄熟练','campaignSave.meta.unitMastery':'兵种熟练','campaignSave.meta.blueprints':'永久图纸','campaignSave.meta.studies':'进修','campaignSave.meta.highestThreat':'最高开放威胁','campaignSave.meta.rank':'军功阶','campaignSave.meta.materials':'锻造材料','campaignSave.meta.collection.title':'展示称号','campaignSave.meta.collection.totals':'累计免费战绩','campaignSave.meta.collection.levels':'逐关战绩','campaignSave.meta.collection.history':'近20场战史'}); }
-    return shared;
+    return getFactionProgress(selectedFactionId());
 }
 
 export function loadProgress() {
-    return sanitize(loadJson(SAVE_KEY, null));
-}
-/** 云端恢复回写本地后，重置共享进度缓存并重新读取，供云存档链路调用。 */
-export function reloadSharedProgress() {
-    shared = sanitize(loadJson(SAVE_KEY, null));
-    return shared;
+    return getFactionProgress(selectedFactionId());
 }
 
+/** 保存：阵营层字段写回阵营档，全局字段（材料/军功阶/槽位/卡池/战史）写回全局档。 */
 export function saveProgress(progress) {
-    saveJson(SAVE_KEY, progress);
+    const source = progress && typeof progress === 'object' ? progress : {};
+    const factionId = source.factionId || selectedFactionId();
+    const meta = source.meta && typeof source.meta === 'object' ? source.meta : {};
+    // 合并视图把全局字段挂在 meta 上（materials/rank/slotUpgrades/gacha/collection）。
+    // 这里按 meta 读取并写回 metaGlobal，避免此前只读顶层字段导致材料/军阶修改丢失。
+    const { global: _g, ...factionData } = source;
+    const factionMeta = {};
+    Object.keys(meta).forEach(key => { if (GLOBAL_META_KEYS.indexOf(key) === -1) factionMeta[key] = meta[key]; });
+    const factionPayload = Object.assign({}, factionData, { meta: factionMeta });
+    saveFactionProgress(factionId, factionPayload);
+
+    let globalChanged = false;
+    const g = loadGlobalMeta();
+    const pick = key => (meta[key] !== undefined ? meta[key] : source[key]);
+    GLOBAL_META_KEYS.forEach(key => {
+        const value = pick(key);
+        if (value === undefined) return;
+        if (key === 'materials') g.materials = Math.max(0, Math.floor(Number(value) || 0));
+        else if (key === 'rank') g.rank = Math.max(0, Math.min(100000, Math.floor(Number(value) || 0)));
+        else if (value && typeof value === 'object') g[key] = value;
+        else return;
+        globalChanged = true;
+    });
+    if (source.tutorialDone !== undefined) {
+        g.tutorialDone = source.tutorialDone === true;
+        globalChanged = true;
+    }
+    if (globalChanged) saveGlobalMeta(g);
     return progress;
 }
 
-export function levelUnlocked(progress, id) {
-    return id <= progress.unlocked || progress.cleared.indexOf(id) !== -1;
+/** 云端恢复回写后重置缓存并重新读取。 */
+export function reloadSharedProgress() {
+    reloadProgress();
+    return getSharedProgress();
 }
 
 export function heroUnlocked(progress, heroId) {
-    const hero = HERO_ARCHETYPES[heroId];
+    const factionId = (progress && progress.factionId) || DEFAULT_FACTION_ID;
+    const hero = resolveHero(factionId, heroId);
     if (!hero) return false;
     if (progress.meta && Array.isArray(progress.meta.recruited) && progress.meta.recruited.indexOf(heroId) !== -1) return true;
     return progress.cleared.length >= hero.unlockLevel - 1 || progress.cleared.indexOf(hero.unlockLevel) !== -1;
 }
 
 export function unlockedHeroes(progress) {
-    return Object.keys(HERO_ARCHETYPES).filter(id => heroUnlocked(progress, id));
+    const factionId = (progress && progress.factionId) || DEFAULT_FACTION_ID;
+    return heroIdsOf(factionId).filter(id => heroUnlocked(progress, id));
 }
 
 export function unlockedRelics(progress) {
-    return RELICS.filter(relic => progress.cleared.length >= relic.unlockLevel - 1);
+    return relicsOf(progress).filter(relic => {
+        const need = Number(relic.unlockLevel) || 1;
+        return progress.cleared.length >= Math.max(0, need - 1);
+    });
 }
 
-export function talentNode(nodeId) {
-    for (const line of TALENT_TREE) {
-        const node = line.nodes.find(item => item.id === nodeId);
+/** 关卡解锁：按当前阵营关卡序列的序位要求已通关数；旧签名兼容保留。 */
+export function levelUnlocked(progress, levelId) {
+    const levels = levelsOf(progress);
+    const level = levels.find(item => item.id === levelId);
+    if (!level) return false;
+    const index = levels.indexOf(level);
+    return progress.cleared.length >= index;
+}
+
+export { selectedFactionId };
+
+export function talentNode(nodeId, context) {
+    for (const line of talentsOf(context)) {
+        const node = (line.nodes || []).find(item => item.id === nodeId);
         if (node) return { line, node };
     }
     return null;
 }
 
 export function talentState(progress, nodeId) {
-    const found = talentNode(nodeId);
+    const found = talentNode(nodeId, progress);
     if (!found) return 'missing';
     if (progress.talents.indexOf(nodeId) !== -1) return 'owned';
     if (found.node.needs && progress.talents.indexOf(found.node.needs) === -1) return 'locked';
@@ -102,7 +141,7 @@ export function talentState(progress, nodeId) {
 }
 
 export function buyTalent(progress, nodeId) {
-    const found = talentNode(nodeId);
+    const found = talentNode(nodeId, progress);
     if (!found) return { ok: false, reason: '没有这个节点' };
     if (progress.talents.indexOf(nodeId) !== -1) return { ok: false, reason: '已经点过' };
     if (found.node.needs && progress.talents.indexOf(found.node.needs) === -1) return { ok: false, reason: '需要先点前置节点' };
@@ -113,20 +152,19 @@ export function buyTalent(progress, nodeId) {
     return { ok: true, node: found.node };
 }
 
-/** 天赋与圣物合并成一份可读取的加成，供对局初始化使用。 */
+/** 天赋与圣物合并成一份可读取的加成，供对局初始化使用；均按当前阵营配置取。 */
 export function progressBonus(progress, threat) {
     const bonus = {};
-    const add = list => list.forEach(effect => {
-        if (!effect || typeof effect.key !== 'string') return;
-        bonus[effect.key] = (bonus[effect.key] || 0) + effect.value;
+    const ownedTalents = Array.isArray(progress.talents) ? progress.talents : [];
+    talentsOf(progress).forEach(line => {
+        (line.nodes || []).forEach(node => { if (ownedTalents.indexOf(node.id) !== -1) collectEffects(bonus, [node.effect]); });
     });
-    add(talentEffectList(progress.talents));
-    add(relicEffectList(progress.relics));
-    // 军功阶：每阶全体部队与英雄的攻击、生命各 +0.5%，与天赋、圣物同一份加成结算。
+    const equippedRelics = Array.isArray(progress.relics) ? progress.relics : [];
+    relicsOf(progress).forEach(relic => { if (equippedRelics.indexOf(relic.id) !== -1) collectEffects(bonus, [relic.effect]); });
     const rank = Math.max(0, Math.floor(Number(progress.meta && progress.meta.rank) || 0));
     if (rank > 0) {
         const gain = rank * RANK_RULES.perRank;
-        add([{ key: 'heroAttackMul', value: gain }, { key: 'heroHealthMul', value: gain }, { key: 'unitAttackMul', value: gain }, { key: 'unitHealthMul', value: gain }]);
+        collectEffects(bonus, [{ key: 'heroAttackMul', value: gain }, { key: 'heroHealthMul', value: gain }, { key: 'unitAttackMul', value: gain }, { key: 'unitHealthMul', value: gain }]);
     }
     bonus.threat = threat || 0;
     return bonus;
@@ -134,7 +172,7 @@ export function progressBonus(progress, threat) {
 
 /** 军功阶现状：界面对外读取的唯一来源。 */
 export function rankState(progress) {
-    const rank = normalizeMeta(progress.meta).rank || 0;
+    const rank = Math.max(0, Math.floor(Number(progress.meta && progress.meta.rank) || 0));
     const cost = rankCost(rank);
     return { rank, cost, medals: progress.medals || 0, ready: (progress.medals || 0) >= cost, perRank: RANK_RULES.perRank };
 }
@@ -143,25 +181,24 @@ export function rankState(progress) {
 export function buyRank(progress) {
     const state = rankState(progress);
     if (state.medals < state.cost) return { ok: false, reason: '还差 ' + (state.cost - state.medals) + ' 战勋才能升到第 ' + (state.rank + 1) + ' 阶。' };
-    const meta = progress.meta = normalizeMeta(progress.meta);
     progress.medals -= state.cost;
-    meta.rank = state.rank + 1;
+    progress.meta.rank = state.rank + 1;
     saveProgress(progress);
     return { ok: true, rank: state.rank + 1, cost: state.cost };
 }
 
-/** 锻造材料熔炼成战勋：mode 为 'all' 时全部熔掉，否则按给的批数（每批 10 份换 2 战勋）。 */
+/** 强化材料熔炼成战勋：mode 为 'all' 时全部熔掉，否则按给的批数（每批 10 份换 2 战勋）。 */
 export function smeltMaterials(progress, mode) {
-    const meta = progress.meta = normalizeMeta(progress.meta);
     const per = SMELT_RULES.materialPer, out = SMELT_RULES.medals;
-    const batches = Math.floor(meta.materials / per);
-    if (batches < 1) return { ok: false, reason: '熔炼每次要 ' + per + ' 份锻造材料，当前只有 ' + meta.materials + ' 份。' };
+    const materials = Math.max(0, Math.floor(Number(progress.meta.materials) || 0));
+    const batches = Math.floor(materials / per);
+    if (batches < 1) return { ok: false, reason: '熔炼每次要 ' + per + ' 份强化材料，当前只有 ' + materials + ' 份。' };
     const used = mode === 'all' ? batches : Math.min(batches, Math.max(1, Math.floor(Number(mode) || 1)));
-    meta.materials -= used * per;
+    progress.meta.materials -= used * per;
     const gained = used * out;
     progress.medals = (progress.medals || 0) + gained;
     saveProgress(progress);
-    return { ok: true, used: used * per, batches: used, gained };
+    return { ok: true, used: used * per, batches, gained };
 }
 
 export function equipRelic(progress, relicId) {
@@ -193,28 +230,37 @@ export function recordClear(progress, levelId, medals, seconds) {
         progress.cleared.push(id);
         progress.medals += medals;
     }
-    if (id < LEVELS.length) progress.unlocked = Math.max(progress.unlocked, id + 1);
+    const levels = levelsOf(progress);
+    const levelCount = levels.length;
+    if (id < levelCount) progress.unlocked = Math.max(progress.unlocked, id + 1);
     progress.runs += 1;
-    progress.lastLevel = Math.min(LEVELS.length, id + 1);
+    progress.lastLevel = Math.max(1, Math.min(levelCount || 1, id + 1));
     progress.bestTime = progress.bestTime > 0 ? Math.min(progress.bestTime, seconds) : seconds;
-    const allCleared = LEVELS.every(level => progress.cleared.indexOf(level.id) !== -1);
-    if (allCleared) { progress.meta = normalizeMeta(progress.meta); progress.meta.highestThreat = Math.max(progress.meta.highestThreat, 1); }
+    const allCleared = levelCount > 0 && levels.every(level => progress.cleared.indexOf(level.id) !== -1);
+    if (allCleared) progress.meta.highestThreat = Math.max(progress.meta.highestThreat || 0, 1);
     saveProgress(progress);
     return { first, allCleared, medalsAwarded: first ? medals : 0 };
 }
 
 export function resetProgress() {
-    // 保留大厅、GameApp 与战役系统共同持有的同一对象，避免重置后仍用旧档开局。
-    const progress = getSharedProgress();
-    Object.keys(progress).forEach(key => { delete progress[key]; });
-    Object.assign(progress, createDefault());
-    saveProgress(progress);
-    return progress;
+    const factionId = selectedFactionId();
+    const fresh = resetFaction(factionId);
+    return getFactionProgress(factionId);
 }
 
+/** 导入备份：按备份所属阵营（旧备份落到当前阵营）清洗后写回，并恢复备份里的全局成长字段。 */
 export function importProgressBackup(raw) {
-    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.cleared) || !Number.isFinite(raw.unlocked) || !Number.isFinite(raw.medals) || (raw.version !== 1 && raw.version !== 2)) return {ok:false,reason:'备份格式不正确，原进度未改动。'};
-    const next=sanitize(raw),current=getSharedProgress();
-    if (!saveJson(SAVE_KEY,next)) return {ok:false,reason:'备份已读取，但写入失败，原进度保留。'};
-    Object.keys(current).forEach(key=>delete current[key]);Object.assign(current,next);return {ok:true};
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.cleared) || !Number.isFinite(raw.unlocked) || !Number.isFinite(raw.medals) || (raw.version !== 1 && raw.version !== 2 && raw.version !== 3)) {
+        return { ok: false, reason: '备份格式不正确，原进度未改动。' };
+    }
+    const targetFaction = raw.factionId === undefined ? selectedFactionId() : raw.factionId;
+    if (!factionExists(targetFaction)) {
+        return { ok: false, reason: '备份所属阵营不存在，原进度未改动。' };
+    }
+    const previousFaction = selectedFactionId();
+    // 走 saveProgress 统一路由：阵营层落 faction:<id>，材料/军功/卡池/战史落 metaGlobal。
+    saveProgress(Object.assign({}, raw, { factionId: targetFaction }));
+    if (targetFaction !== previousFaction) switchFaction(targetFaction);
+    reloadProgress();
+    return { ok: true, factionId: targetFaction, factionChanged: targetFaction !== previousFaction };
 }

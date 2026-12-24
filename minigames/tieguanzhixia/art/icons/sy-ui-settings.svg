@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="">
+  <defs>
+    <radialGradient id="pm-bg" cx="50%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#b9c6d8" stop-opacity=".26"/>
+      <stop offset="100%" stop-color="#10131a" stop-opacity=".96"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="106" fill="url(#pm-bg)" stroke="#b9c6d8" stroke-opacity=".55" stroke-width="5"/>
+  <circle cx="128" cy="128" r="88" fill="none" stroke="#b9c6d8" stroke-opacity=".18" stroke-width="2"/>
+  <g fill="none" stroke="#b9c6d8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="128" cy="128" r="34" fill="#b9c6d81f" stroke="#b9c6d8" stroke-width="9"/><circle cx="128" cy="128" r="13" fill="#b9c6d833" stroke="#b9c6d8" stroke-width="7"/><rect x="166" y="120" width="16" height="16" rx="4" fill="#b9c6d833" stroke="#b9c6d8" stroke-width="6" transform="rotate(0 174 128)"/><rect x="152.5269119345812" y="152.5269119345812" width="16" height="16" rx="4" fill="#b9c6d833" stroke="#b9c6d8" stroke-width="6" transform="rotate(45 160.5269119345812 160.5269119345812)"/><rect x="120" y="166" width="16" height="16" rx="4" fill="#b9c6d833" stroke="#b9c6d8" stroke-width="6" transform="rotate(90 128 174)"/><rect x="87.4730880654188" y="152.5269119345812" width="16" height="16" rx="4" fill="#b9c6d833" stroke="#b9c6d8" stroke-width="6" transform="rotate(135 95.4730880654188 160.5269119345812)"/><rect x="74" y="120" width="16" height="16" rx="4" fill="#b9c6d833" stroke="#b9c6d8" stroke-width="6" transform="rotate(180 82 128)"/><rect x="87.4730880654188" y="87.4730880654188" width="16" height="16" rx="4" fill="#b9c6d833" stroke="#b9c6d8" stroke-width="6" transform="rotate(225 95.4730880654188 95.4730880654188)"/><rect x="119.99999999999999" y="74" width="16" height="16" rx="4" fill="#b9c6d833" stroke="#b9c6d8" stroke-width="6" transform="rotate(270 127.99999999999999 82)"/><rect x="152.52691193458116" y="87.4730880654188" width="16" height="16" rx="4" fill="#b9c6d833" stroke="#b9c6d8" stroke-width="6" transform="rotate(315 160.52691193458116 95.4730880654188)"/>
+  </g>
+</svg>

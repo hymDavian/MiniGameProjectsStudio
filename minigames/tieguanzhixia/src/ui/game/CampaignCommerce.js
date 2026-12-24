@@ -1,17 +1,29 @@
 // 军需与广告：进大厅军需页签与战场军需抽屉，分「资产 / 商品 / 订单」小页签，长订单翻页，不滚动。
-import { loadJson, saveJson } from '../../core/save.js';
+import { loadJson, readSaveText, saveJson } from '../../core/save.js';
+import { platform } from '../../platformHost.js';
 import { CampaignShop } from './CampaignShop.js';
 import { saveProgress, talentNode } from '../../systems/progress.js';
 import { AD_DAILY_LIMIT, AD_PLACEMENTS, adBlockReason, commitAdReward, loadQuota, placementLeft, refreshQuota } from '../../systems/adRewards.js';
 import { SHOP_TITLES } from '../../systems/campaignCollection.js';
 import { CampaignGacha } from './CampaignGacha.js';
 const isTaptap = () => typeof window !== 'undefined' && window.__PM_PLATFORM__ === 'taptap';
+// shared/platform commerce 成功时是 {ok:true,...原结果}；未绑定/能力缺失是 {ok:false,reason}。
+// 后者按“明确失败”处理（outcomeUnknown:false），避免待确认请求被锁住或把不可用当成功。
+function requireOk(result, fallback = 'commerce_unavailable') {
+    if (!result || result.ok === false) {
+        const error = new Error((result && result.reason) || fallback);
+        error.code = (result && result.reason) || fallback;
+        error.outcomeUnknown = false;
+        throw error;
+    }
+    return result;
+}
 const requestId = () => 'crown_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2) + '_op';
-// 广告宝石：服务器按每日周期各限领 1 次的 3 个活动位，客户端只提交活动编号与稳定请求号。
+// 广告宝石：233 服务器 / TapTap 本地军需按每日周期各限领 1 次的 3 个活动位，客户端只提交活动编号与稳定请求号。
 const AD_GEM_CODES = ['crown_ad_gem_1', 'crown_ad_gem_2', 'crown_ad_gem_3'];
 const AD_GEM_FALLBACK = 10;
 const gemRequestId = () => 'crown_adgem_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2) + '_op';
-// 与服务器活动规则的每日周期对齐：按东八区（UTC+8）日期判定今天，不用设备本地时区。
+// 与活动规则的每日周期对齐（233 服务器 / TapTap 本地军需）：按东八区（UTC+8）日期判定今天，不用设备本地时区。
 const gemDay = now => { const d = new Date((now || Date.now()) + 8 * 3600000); const pad = n => (n < 10 ? '0' : '') + n; return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); };
 // 宝石补国王令：消耗规则只扣固定宝石，效果（本局国王令 +1）由游戏按回执一次性发放。
 const ORDER_RULE = 'crown_buy_order';
@@ -21,6 +33,75 @@ const orderRequestId = () => 'crown_order_' + Date.now().toString(36) + '_' + Ma
 const chips = list => '<div class="cc-chips" data-chip-group>' + list.map((item, i) => `<button type="button" class="cc-chip${i === 0 ? ' is-active' : ''}" data-chip="${item[0]}">${item[1]}</button>`).join('') + '</div>';
 const chipBody = (key, html, open) => `<div class="cc-chip-body${open ? ' is-open' : ''}" data-chip-body="${key}">${html}</div>`;
 
+// ── 进度备份格式（导出/导入）──
+// 新格式把“进度”和“TapTap 本机军需”放进同一个可识别 wrapper；旧备份仍是裸 progress 对象。
+// 本机军需由渠道 adapter 的 tapCommerce 状态承担，不是服务端钱包；导入时整份替换本机军需，
+// 不做逐笔合并。云存档同样按整份存档 savedAt last-write-wins（见 services/cloudSave.js）。
+export const PROGRESS_BACKUP_FORMAT = 'tieguanzhixia.progress-backup';
+export const PROGRESS_BACKUP_VERSION = 1;
+
+/** tapCommerce 备份的最小结构校验；字段细节由 channels/taptap/adapter/tap-commerce.js 读档时再归一。 */
+export function isValidTapCommerceBackup(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+    if (value.version !== 1) return false;
+    if (typeof value.uid !== 'string' || !value.uid) return false;
+    if (!Array.isArray(value.items) || !Array.isArray(value.orders)) return false;
+    for (const item of value.items) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+        if (typeof item.kind !== 'string' || typeof item.key !== 'string') return false;
+        if (typeof item.amount !== 'number' || !Number.isFinite(item.amount) || item.amount < 0) return false;
+    }
+    for (const order of value.orders) {
+        if (!order || typeof order !== 'object' || Array.isArray(order)) return false;
+    }
+    if (!value.operations || typeof value.operations !== 'object' || Array.isArray(value.operations)) return false;
+    if (!Array.isArray(value.operationOrder)) return false;
+    if (!value.exchangeResults || typeof value.exchangeResults !== 'object' || Array.isArray(value.exchangeResults)) return false;
+    if (!value.activity || typeof value.activity !== 'object' || !Array.isArray(value.activity.codes)) return false;
+    if (!value.adProgress || typeof value.adProgress !== 'object' || !value.adProgress.items || typeof value.adProgress.items !== 'object') return false;
+    return true;
+}
+
+/** 生成带格式标记的进度备份；TapTap 有本机军需时一并导出。 */
+export function createProgressBackup(progress, tapCommerce) {
+    const backup = {
+        format: PROGRESS_BACKUP_FORMAT,
+        version: PROGRESS_BACKUP_VERSION,
+        exportedAt: new Date().toISOString(),
+        progress,
+    };
+    if (tapCommerce && isValidTapCommerceBackup(tapCommerce)) backup.tapCommerce = tapCommerce;
+    return backup;
+}
+
+/** 解析备份：新 wrapper 或旧裸 progress 都接受；格式错误时明确拒绝，不触碰现有进度。 */
+export function parseProgressBackup(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+        return { ok: false, reason: '备份格式不正确，原进度未改动。' };
+    }
+    // 旧备份：直接就是 progress 对象（没有 format 字段），保持兼容。
+    if (raw.format === undefined) {
+        return { ok: true, legacy: true, progress: raw, tapCommerce: null };
+    }
+    if (raw.format !== PROGRESS_BACKUP_FORMAT) {
+        return { ok: false, reason: '不是可识别的进度备份，原进度未改动。' };
+    }
+    if (raw.version !== PROGRESS_BACKUP_VERSION) {
+        return { ok: false, reason: '备份版本不受支持，原进度未改动。' };
+    }
+    if (!raw.progress || typeof raw.progress !== 'object' || Array.isArray(raw.progress)) {
+        return { ok: false, reason: '备份缺少进度数据，原进度未改动。' };
+    }
+    let tapCommerce = null;
+    if (raw.tapCommerce !== undefined && raw.tapCommerce !== null) {
+        if (!isValidTapCommerceBackup(raw.tapCommerce)) {
+            return { ok: false, reason: '备份中的本机军需格式不正确，原进度未改动。' };
+        }
+        tapCommerce = raw.tapCommerce;
+    }
+    return { ok: true, legacy: false, progress: raw.progress, tapCommerce };
+}
+
 export class CampaignCommerce {
     constructor(app) {
         this.app = app;
@@ -29,22 +110,28 @@ export class CampaignCommerce {
         this.catalog = null;
         this.busy = false;
         this.note = '正在连接军需服务；连接失败不影响单机战役。';
-        this.pending = loadJson('pendingCommerce', null);
-        if (this.pending && (!/^[A-Za-z0-9_-]{16,80}$/.test(this.pending.requestId) || this.pending.code !== 'respec_talents')) this.pending = null;
         this.timer = 0;
+        this.tap = isTaptap();
         this.shop = new CampaignShop(this);
         this.gacha = new CampaignGacha(this);
         this.assetSession = null;
         this.assetAccountMatches = true;
-        this.adQuota = loadQuota();
-        this.tap = isTaptap();
         this.adTick = 0;
+        this.refreshTimer = 0;
+        this.reloadLocalState();
+    }
+    /** 重新从本地存储读取会随云存档/备份恢复改变的军需与广告状态（不触碰平台服务端钱包）。 */
+    reloadLocalState() {
+        this.pending = loadJson('pendingCommerce', null);
+        if (this.pending && (!/^[A-Za-z0-9_-]{16,80}$/.test(this.pending.requestId) || this.pending.code !== 'respec_talents')) this.pending = null;
+        this.adQuota = loadQuota();
         this.gemClaims = loadJson('adGemClaims', null);
         if (!this.gemClaims || typeof this.gemClaims !== 'object' || !Array.isArray(this.gemClaims.codes)) this.gemClaims = { day: '', codes: [] };
         this.gemPending = loadJson('pendingAdGem', null);
         if (this.gemPending && (!/^[A-Za-z0-9_-]{16,80}$/.test(this.gemPending.requestId) || AD_GEM_CODES.indexOf(this.gemPending.code) === -1)) this.gemPending = null;
         this.orderPending = loadJson('pendingOrderBuy', null);
         if (this.orderPending && (!/^[A-Za-z0-9_-]{16,80}$/.test(this.orderPending.requestId) || this.orderPending.code !== ORDER_RULE)) this.orderPending = null;
+        if (this.gacha && typeof this.gacha.reloadPending === 'function') this.gacha.reloadPending();
     }
     mount(root) {
         this.root = root;
@@ -66,10 +153,10 @@ export class CampaignCommerce {
             + chipBody('orders', '<div data-shop-orders></div>')
             + chipBody('ad', `<p class="cc-line" data-ad-quota-hall></p>
                 <div class="cc-actions"><button type="button" data-commerce="ad-gem">观看广告 · 宝石+10（每日3次）</button>
-                <button type="button" data-commerce="ad-hall-supply">观看广告 · 锻造材料+3</button></div>
+                <button type="button" data-commerce="ad-hall-supply">观看广告 · 强化材料+3</button></div>
                 <div class="cc-actions"><button type="button" data-commerce="ad-gem-recover">查询上次宝石领取</button></div>
                 <p class="cc-hint" data-ad-hall-note role="status"></p>
-                <p class="cc-hint">${this.tap ? '广告宝石每日 3 次，每次 +10，用来补足买券或洗点的缺口；宝石包可看广告领取；材料每日 3 次用于大厅装备槽位强化。不看广告也能正常通关。' : '广告宝石由服务器按每日次数发放，用来补足买券或洗点的缺口；材料每日 3 次用于大厅装备槽位强化。不看广告也能正常通关。'}</p>`);
+                <p class="cc-hint">${this.tap ? '广告宝石每日 3 次，每次 +10，用来补足买券或洗点的缺口；宝石包可看广告领取；材料每日 3 次用于大厅「槽位强化」。不看广告也能正常通关。' : '广告宝石由服务器按每日次数发放，用来补足买券或洗点的缺口；材料每日 3 次用于大厅「槽位强化」。不看广告也能正常通关。'}</p>`);
         this.battle.innerHTML = `<div class="cc-actions">
                 <button type="button" data-commerce="ad-supply">观看广告 · 战场补给（+80金 +40木 +20石 +15粮）</button>
                 <button type="button" data-commerce="ad-revive">观看广告 · 王城满血复活</button>
@@ -181,12 +268,14 @@ export class CampaignCommerce {
         if (this.busy) return;
         this.busy = true; this.render();
         try {
-            const mod = await import('../../services/AssetService.js');
-            this.assets = mod.AssetService.Instance;
-            this.assetSession = await this.assets.StartAsync();
+            this.assets = platform.commerce && platform.commerce.assets;
+            if (!this.assets) throw new Error('commerce_assets_unavailable');
+            this.assetSession = requireOk(await this.assets.start());
             this.shop.syncAccount();
-            if (this.destroyed) { this.assets.Disconnect(); return; }
-            const [wallet, catalog] = await Promise.all([this.assets.GetAssetsAsync(), this.assets.GetCatalogAsync()]);
+            if (this.destroyed) { void this.assets.disconnect().catch(() => {}); return; }
+            const [wallet, catalog] = await Promise.all([this.assets.wallet(), this.assets.catalog()]);
+            requireOk(wallet, 'assets_wallet_unavailable');
+            requireOk(catalog, 'assets_catalog_unavailable');
             this.catalog = catalog;
             if (!this.shop.ready || this.assetAccountMatches) this.wallet = wallet;
             this.note = this.pending ? '军需已连接，请先查询上次待确认操作。' : (this.tap ? '军需已连接，宝石、券和权益保存在本机并随云存档同步。' : '军需已连接，宝石、券和权益均由服务器保管。');
@@ -200,13 +289,16 @@ export class CampaignCommerce {
         if (!receipt || !receipt.operationId) throw new Error('receipt');
         if (!ids.includes(receipt.operationId)) {
             let refund = 0;
-            Array.from(new Set(p.talents)).forEach(id => { const found = talentNode(id); if (found) refund += found.node.cost; });
+            // 按本进度所属阵营的天赋表核算退款（跨族切换后也不会用错族表）。
+            Array.from(new Set(p.talents)).forEach(id => { const found = talentNode(id, p); if (found) refund += found.node.cost; });
             p.talents = []; p.medals += refund; ids.push(receipt.operationId);
             if (ids.length > 100) ids.shift();
         }
-        if (!saveJson('campaignSave', p)) throw new Error('save');
+        // 洗点结果必须走统一进度路由：阵营层（天赋/战勋/回执去重）写 faction:<id>，全局字段写 metaGlobal。
+        // 旧写法直接写单键旧档已不在读取链上，会导致宝石已扣但刷新后天赋仍在/战勋未退。
+        saveProgress(p);
         this.pending = null; saveJson('pendingCommerce', null);
-        this.wallet = await this.assets.GetAssetsAsync();
+        try { this.wallet = requireOk(await this.assets.wallet()); } catch (_) { /* 余额刷新失败不改已完成的洗点 */ }
         this.note = this.tap ? '洗点完成：宝石已扣除，天赋战勋已退回；相同回执不会重复退款。' : '洗点完成：宝石由服务器扣除，天赋战勋已退回；相同回执不会重复退款。';
     }
     async respec() {
@@ -218,7 +310,7 @@ export class CampaignCommerce {
         if (!saveJson('pendingCommerce', this.pending)) { this.pending = null; this.note = '无法保存待确认操作，已停止洗点，没有扣款。'; this.render(); return; }
         this.busy = true; this.render();
         try {
-            const receipt = await this.assets.ConsumeAsync(this.pending.code, this.pending.requestId, rule.version);
+            const receipt = requireOk(await this.assets.consume(this.pending.code, this.pending.requestId, rule.version));
             await this.applyRespec(receipt);
         } catch (error) {
             if (error && error.outcomeUnknown === false) { this.pending = null; saveJson('pendingCommerce', null); this.note = this.tap ? '洗点未完成，请检查宝石余额后重试。' : '洗点未完成，请检查服务器宝石余额后重试。'; }
@@ -229,13 +321,13 @@ export class CampaignCommerce {
         if (!this.assets || !this.pending) return;
         this.busy = true; this.render();
         try {
-            const result = await this.assets.GetOperationAsync(this.pending.requestId);
+            const result = requireOk(await this.assets.operation(this.pending.requestId));
             if (result.completed && result.result) await this.applyRespec(result.result);
             else this.note = '原操作暂未确认，保留同一请求，不重复扣款。';
         } catch (_) { this.note = '查询暂未成功，原待确认操作已保留。'; } finally { this.busy = false; this.render(); }
     }
-    // ── 宝石消费：称号拥有资格只读服务器钱包；宝石补国王令按回执一次性发放 ──
-    // 钱包里出现兑换到的称号道具，就在本地记下拥有资格（只作展示缓存，丢失可从服务器重新同步）。
+    // ── 宝石消费：TapTap 读本机军需，233 读服务器钱包；宝石补国王令按回执一次性发放 ──
+    // 钱包里出现兑换到的称号道具，就在本地记下拥有资格（TapTap 从本机军需、233 可从服务器重新同步，仅作展示缓存）。
     syncTitles() {
         const p = this.app.progress;
         if (!p || !this.wallet || !Array.isArray(this.wallet.items)) return;
@@ -293,9 +385,9 @@ export class CampaignCommerce {
         this.note = this.tap ? '宝石补国王令：已发 1 次，正在扣除宝石…' : '宝石补国王令：已发 1 次，正在向服务器确认扣款…';
         this.render();
         try {
-            const receipt = await this.assets.ConsumeAsync(ORDER_RULE, pending.requestId, this.orderRuleVersion());
+            const receipt = requireOk(await this.assets.consume(ORDER_RULE, pending.requestId, this.orderRuleVersion()));
             this.orderPending = null; saveJson('pendingOrderBuy', null);
-            try { this.wallet = await this.assets.GetAssetsAsync(); } catch (_) { /* 余额刷新失败不改扣款结论 */ }
+            try { this.wallet = requireOk(await this.assets.wallet()); } catch (_) { /* 余额刷新失败不改扣款结论 */ }
             this.note = (this.tap ? '已扣 ' : '服务器已扣 ') + this.orderPrice() + ' 宝石，国王令 +1（回执 ' + String((receipt && receipt.operationId) || '').slice(-6) + '）。';
         } catch (error) {
             if (error && error.outcomeUnknown === false) {
@@ -313,15 +405,15 @@ export class CampaignCommerce {
         if (!this.assets || !this.orderPending || this.busy) return;
         this.busy = true; this.render();
         try {
-            const result = await this.assets.GetOperationAsync(this.orderPending.requestId);
+            const result = requireOk(await this.assets.operation(this.orderPending.requestId));
             if (result && result.completed && result.result) {
                 this.orderPending = null; saveJson('pendingOrderBuy', null);
-                try { this.wallet = await this.assets.GetAssetsAsync(); } catch (_) { /* 原回执已确认 */ }
+                try { this.wallet = requireOk(await this.assets.wallet()); } catch (_) { /* 原回执已确认 */ }
                 this.note = '上次扣款已确认完成：国王令此前已发放，不会重复扣，也不会重复发。';
             } else this.note = '原扣款请求暂未确认，保留同一请求号，不会重复扣。';
         } catch (_) { this.note = '查询暂未成功，原扣款请求已保留。'; } finally { this.busy = false; this.render(); }
     }
-    // ── 广告宝石：服务器按每日周期限额发放，客户端只提交活动编号与稳定请求号 ──
+    // ── 广告宝石：233 服务器 / TapTap 本地军需按每日周期限额发放，客户端只提交活动编号与稳定请求号 ──
     refreshGemClaims(now) {
         const today = gemDay(now || Date.now());
         if (!this.gemClaims || typeof this.gemClaims !== 'object' || this.gemClaims.day !== today || !Array.isArray(this.gemClaims.codes)) {
@@ -336,7 +428,7 @@ export class CampaignCommerce {
         const item = rule && Array.isArray(rule.rewards) ? rule.rewards.find(x => x.key === 'gem') : null;
         return item ? Math.max(1, Math.floor(Number(item.amount) || AD_GEM_FALLBACK)) : AD_GEM_FALLBACK;
     }
-    // 洗点价格只读服务器规则；未连接军需时用与当前规则一致的数字占位。
+    // 洗点价格只读当前渠道规则（233 服务器 / TapTap 本地军需）；未连接时用与当前规则一致的数字占位。
     respecCost() {
         const rule = this.catalog && Array.isArray(this.catalog.rules) ? this.catalog.rules.find(x => x.code === 'respec_talents' && x.kind === 'consume') : null;
         const item = rule && Array.isArray(rule.costs) ? rule.costs.find(x => x.key === 'gem') : null;
@@ -347,22 +439,28 @@ export class CampaignCommerce {
         if (claims.codes.indexOf(code) === -1) claims.codes.push(code);
         saveJson('adGemClaims', claims);
     }
-    // 先看广告，完整观看（status=4）后才向服务器提交领取；取消、关闭、跳过、失败、超时都不提交。
+    // 先看广告，完整观看（status=4）后才向当前渠道军需提交领取；取消、关闭、跳过、失败、超时都不提交。
     async adGem() {
         if (this.busy || this.gemPending || !this.assets) return;
         if (this.gemLeft() <= 0) { this.note = '今天的广告宝石已领完（每日 ' + AD_GEM_CODES.length + ' 次），明天再来。'; this.render(); return; }
         this.busy = true; this.render();
         let watched = false;
+        let mocked = false;
         try {
-            const mod = await import('../../services/RewardAdService.js');
-            const result = await mod.rewardAd.showRewardVideoAd({ timeoutMs: 120000 });
-            watched = Boolean(result.success && result.status === 4);
-            if (!watched) this.note = '广告未完整观看或暂不可用，没有发放宝石。';
+            const result = await platform.ads.showRewarded({ placement: 'adGem' });
+            watched = Boolean(result && result.ok);
+            mocked = Boolean(result && result.mocked);
+            if (!watched) {
+                const why = result && result.reason === 'cooldown'
+                    ? '广告冷却中，请稍后再试'
+                    : ((result && result.msg) || '广告未完整观看或暂不可用');
+                this.note = why + '，没有发放宝石。';
+            }
         } catch (_) { this.note = '广告调用暂未成功，没有发放宝石。'; } finally { this.busy = false; }
-        if (watched) await this.claimGem();
+        if (watched) await this.claimGem(mocked);
         else this.render();
     }
-    async claimGem() {
+    async claimGem(mocked = false) {
         if (!this.assets) { this.note = '军需尚未连接，广告已完成但没有领取宝石；连接军需后可再试。'; this.render(); return; }
         this.busy = true; this.render();
         let lastError = null;
@@ -375,17 +473,18 @@ export class CampaignCommerce {
                 if (!saveJson('pendingAdGem', pending)) { this.note = '无法保存领取请求，未提交领取，也没有发放宝石。'; return; }
                 this.gemPending = pending;
                 try {
-                    await this.assets.ClaimActivityAsync(code, pending.requestId);
+                    await requireOk(await this.assets.claimActivity(code, pending.requestId));
                     this.gemPending = null; saveJson('pendingAdGem', null);
                     this.markGemClaimed(code);
-                    this.wallet = await this.assets.GetAssetsAsync();
-                    this.note = this.tap ? '广告完成，已发放 ' + this.gemReward() + ' 宝石并保存到本机军需；今日还可领 ' + this.gemLeft() + ' 次。' : '广告完成，服务器已发放 ' + this.gemReward() + ' 宝石；今日还可领 ' + this.gemLeft() + ' 次。';
+                    try { this.wallet = requireOk(await this.assets.wallet()); } catch (_) { /* 余额刷新失败不改领取结论 */ }
+                    this.note = (mocked ? '预览模拟（不代表真实广告）：' : '')
+                        + (this.tap ? '广告完成，已发放 ' + this.gemReward() + ' 宝石并保存到本机军需；今日还可领 ' + this.gemLeft() + ' 次。' : '广告完成，服务器已发放 ' + this.gemReward() + ' 宝石；今日还可领 ' + this.gemLeft() + ' 次。');
                     return;
                 } catch (error) {
                     if (error && error.outcomeUnknown === false) {
                         this.gemPending = null; saveJson('pendingAdGem', null);
                         lastError = error;
-                        // 这个位置在服务器侧今天已用过（例如换设备领过）：换下一个位置，不再多看一次广告。
+                        // 这个位置在当前渠道今天已用过（例如换设备领过）：换下一个位置，不再多看一次广告。
                         if (/ALREADY|CLAIM|USED|LIMIT|CYCLE|EXHAUST|EXPIRED/i.test(String((error && (error.code || error.message)) || ''))) { this.markGemClaimed(code); continue; }
                         break;
                     }
@@ -401,12 +500,12 @@ export class CampaignCommerce {
         if (!this.assets || !this.gemPending || this.busy) return;
         this.busy = true; this.render();
         try {
-            const result = await this.assets.GetOperationAsync(this.gemPending.requestId);
+            const result = requireOk(await this.assets.operation(this.gemPending.requestId));
             if (result && result.completed && result.result) {
                 const code = this.gemPending.code;
                 this.gemPending = null; saveJson('pendingAdGem', null);
                 this.markGemClaimed(code);
-                this.wallet = await this.assets.GetAssetsAsync();
+                try { this.wallet = requireOk(await this.assets.wallet()); } catch (_) { /* 原回执已确认 */ }
                 this.note = this.tap ? '上次广告的宝石已确认发放，余额已刷新。' : '上次广告的宝石已确认发放，余额已按服务器刷新。';
             } else this.note = '原领取请求暂未确认，保留同一请求号，不会重复领取。';
         } catch (_) { this.note = '查询暂未成功，原领取请求已保留。'; } finally { this.busy = false; this.render(); }
@@ -418,10 +517,16 @@ export class CampaignCommerce {
         if (placement !== 'material' && (!before.roster || before.roster.runId !== run)) return;
         this.busy = true; this.render();
         try {
-            const mod = await import('../../services/RewardAdService.js');
-            const result = await mod.rewardAd.showRewardVideoAd({ timeoutMs: 120000 });
+            // shared/platform 已统一做 3 秒冷却/并发拒绝，且只有完整观看才返回 ok:true。
+            const result = await platform.ads.showRewarded({ placement });
             const current = this.app.store.get();
-            if (!result.success || result.status !== 4) { this.note = '广告未完整观看或暂不可用，没有发放奖励，也没有扣除资源。'; return; }
+            if (!result || !result.ok) {
+                const why = result && result.reason === 'cooldown'
+                    ? '广告冷却中，请稍后再试'
+                    : ((result && result.msg) || '广告未完整观看或暂不可用');
+                this.note = why + '，没有发放奖励，也没有扣除资源。';
+                return;
+            }
             if (placement !== 'material' && (!current.roster || current.roster.runId !== run || current.outcome)) { this.note = '本局已改变，没有将奖励错误发到另一局。'; return; }
             const applied = commitAdReward(placement, { world: current, progress: this.app.progress, quota: this.adQuota, projectId: target && target.projectId, now: Date.now() });
             this.note = (result.mocked ? '预览模拟（不代表真实广告）：' : '') + applied.message;
@@ -465,7 +570,7 @@ export class CampaignCommerce {
         const world = w || this.app.store.get();
         const quota = refreshQuota(this.adQuota, Date.now());
         if (this.adQuotaHall) {
-            this.adQuotaHall.textContent = '今日广告奖励 ' + (quota.total || 0) + '/' + AD_DAILY_LIMIT + ' 次 · 锻造材料补给今日剩余 ' + placementLeft('material', null, quota) + ' 次 · 广告宝石今日剩余 ' + this.gemLeft() + ' 次';
+            this.adQuotaHall.textContent = '今日广告奖励 ' + (quota.total || 0) + '/' + AD_DAILY_LIMIT + ' 次 · 强化材料补给今日剩余 ' + placementLeft('material', null, quota) + ' 次 · 广告宝石今日剩余 ' + this.gemLeft() + ' 次';
         }
         if (this.adQuotaBattle) {
             this.adQuotaBattle.textContent = world.mode === 'campaign'
@@ -497,17 +602,57 @@ export class CampaignCommerce {
         const orderRecover = this.battle.querySelector('[data-commerce="gem-order-recover"]');
         if (orderRecover) orderRecover.disabled = this.busy || !this.assets || !this.orderPending;
     }
-    // 手动/延迟云存档恢复后，重新读取本机军需钱包与商品目录，避免界面继续显示旧余额。
+    /** 导出当前 TapTap 本机军需状态；233 没有本机钱包，返回 null。 */
+    exportLocalBackup() {
+        if (!this.tap) return null;
+        try {
+            const text = readSaveText('tapCommerce');
+            if (typeof text !== 'string' || !text) return null;
+            const state = JSON.parse(text);
+            return isValidTapCommerceBackup(state) ? state : null;
+        } catch (_) {
+            return null;
+        }
+    }
+    /** 导入整份 TapTap 本机军需；233 忽略（其钱包在服务端）。成功保存会触发云同步。 */
+    restoreLocalBackup(state) {
+        if (!this.tap) return { ok: true, ignored: true };
+        if (!isValidTapCommerceBackup(state)) return { ok: false, reason: '本机军需格式不正确，原数据未改动。' };
+        if (!saveJson('tapCommerce', state)) return { ok: false, reason: '本机军需保存失败，请释放存储空间后重试。' };
+        return { ok: true };
+    }
+    // 手动/延迟云存档恢复、或备份导入后：重读本地军需/广告额度/pending 与钱包目录，避免继续显示旧余额。
+    // 云档是整份 last-write-wins；这里只负责刷新当前会话的缓存，不参与服务端钱包对账。
     refreshAfterCloudRestore() {
         if (this.destroyed) return;
+        // 正在播放广告/请求中时不抢跑；等当前操作收尾后重试一次。
+        if (this.busy || (this.shop && this.shop.busy)) {
+            if (!this.refreshTimer) {
+                this.refreshTimer = setTimeout(() => { this.refreshTimer = 0; this.refreshAfterCloudRestore(); }, 500);
+            }
+            return;
+        }
+        this.reloadLocalState();
+        // 先清空本会话快照，防止用户看到/操作恢复前的旧钱包与旧目录；随后重新连接。
+        this.assets = null;
+        this.wallet = null;
+        this.catalog = null;
+        this.assetSession = null;
+        this.assetAccountMatches = true;
+        if (this.shop) this.shop.ready = false;
+        this.note = '云存档或备份已恢复，正在重新读取军需…';
         void this.start();
         void this.shop.start();
+        if (this.hall) this.render();
     }
     destroy() {
         this.destroyed = true;
+        if (this.refreshTimer) { clearTimeout(this.refreshTimer); this.refreshTimer = 0; }
         this.shop.destroy();
         [this.hall, this.battle].forEach(el => { if (el) { el.removeEventListener('click', this.click); el.remove(); } });
         if (this.dialog) this.dialog.remove();
-        if (this.assets) this.assets.Disconnect();
+        if (this.assets && typeof this.assets.disconnect === 'function') {
+            try { void this.assets.disconnect().catch(() => {}); } catch (_) { /* 渠道断开失败不影响销毁 */ }
+        }
     }
 }

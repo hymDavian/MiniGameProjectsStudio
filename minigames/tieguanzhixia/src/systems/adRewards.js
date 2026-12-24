@@ -3,6 +3,7 @@
 import { loadJson, saveJson, getSaveStatus } from '../core/save.js';
 import { recordSupplementIncome } from './workerEconomy.js';
 import { saveProgress } from './progress.js';
+import { resetHeroAtSpawn } from './heroCombat.js';
 
 const QUOTA_KEY = 'campaignAdQuota';
 /** 每日所有广告位合计最多发放的次数，防止靠反复重开一局刷广告奖励。 */
@@ -13,7 +14,7 @@ export const AD_PLACEMENTS = {
     supply: { id: 'supply', label: '战场补给', reward: '金币+80、木材+40、石料+20、口粮+15', runLimit: 3, cooldownSeconds: 60, daily: 0 },
     revive: { id: 'revive', label: '王城满血复活', reward: '英雄在王城满血复活', runLimit: 2, cooldownSeconds: 0, daily: 0 },
     research: { id: 'research', label: '工程加速', reward: '当前在建工程减少30秒', runLimit: 3, cooldownSeconds: 30, daily: 0 },
-    material: { id: 'material', label: '锻造材料补给', reward: '锻造材料+3', runLimit: 0, cooldownSeconds: 0, daily: 3 },
+    material: { id: 'material', label: '强化材料补给', reward: '强化材料+3', runLimit: 0, cooldownSeconds: 0, daily: 3 },
 };
 
 export const SUPPLY_REWARD = { gold: 80, wood: 40, stone: 20, food: 15 };
@@ -133,8 +134,13 @@ export function commitAdReward(placementId, options) {
         message = '广告完成，战场补给已入库：金币+80、木材+40、石料+20、口粮+15。';
     } else if (placementId === 'revive') {
         const hero = world.hero;
-        hero.x = hero.spawnX; hero.y = hero.spawnY;
-        hero.health = hero.maxHealth; hero.down = false; hero.respawnRemaining = 0; hero.attack = null;
+        // 广告复活与自然复活共用 heroCombat.resetHeroAtSpawn 的唯一重置口径：
+        // 清 DoT/减速/治疗减免/姿态/连射/攻击/地面区并回满气血，而不是只改位置与 down。
+        // 旧夹具可能没有 combatConfig.heroHealth；退回当前 maxHealth，保证不把英雄血量写成 0/NaN。
+        const config = world.combatConfig && Number.isFinite(Number(world.combatConfig.heroHealth))
+            ? world.combatConfig
+            : { heroHealth: Math.max(1, Number(hero.maxHealth) || 0) };
+        resetHeroAtSpawn(world, config);
         if (world.combat) world.combat.revives = (world.combat.revives || 0) + 1;
         pushLog(world, '广告复活：英雄在王城满血复活。');
         world.feedback = '广告复活：英雄已在王城满血复活。';
@@ -152,7 +158,7 @@ export function commitAdReward(placementId, options) {
         progress.meta.materials = Math.max(0, Math.floor(Number(progress.meta.materials) || 0)) + MATERIAL_REWARD;
         saveProgress(progress);
         if (world && world.metaSnapshot) world.metaSnapshot.materials = progress.meta.materials;
-        message = '广告完成，锻造材料+3，已写入永久成长。';
+        message = '广告完成，强化材料+3，已写入永久成长。';
     }
     quota.total = (quota.total || 0) + 1;
     quota.byPlacement[placementId] = (quota.byPlacement[placementId] || 0) + 1;

@@ -127,6 +127,9 @@ async function showRewardVideoAd(options = {}) {
     }
 
     pending = defer();
+    // 某些宿主可能在 show() 内同步触发 onClose，settle() 会先把 pending 清空；
+    // 这里先保住本次请求的 Promise，避免随后读取已被清空的 pending.promise。
+    const current = pending;
     const timer = setTimeout(() => {
       settle({ ok: false, success: false, status: null, reason: 'timeout', mocked: false });
     }, timeoutMs);
@@ -150,7 +153,7 @@ async function showRewardVideoAd(options = {}) {
         }
       });
 
-      return await pending.promise;
+      return await current.promise;
     } finally {
       // 异常与提前 settle 都要清掉超时定时器，否则会残留最长 120 秒的空转定时器。
       clearTimeout(timer);

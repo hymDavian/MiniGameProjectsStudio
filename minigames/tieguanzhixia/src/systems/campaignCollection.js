@@ -1,6 +1,6 @@
 // 免费收藏只记录真实本地战役事实；不签发宝石、券、月卡或付费资格。
-import { HERO_ARCHETYPES, RELICS, LEVELS } from '../config/campaign.js';
-import { normalizeMeta } from '../config/campaignExpansion.js';
+import { normalizeMeta, countOwnedEquipment } from '../config/campaignExpansion.js';
+import { DEFAULT_FACTION_ID, resolveHero, heroIdsOf, chaptersOf, relicsOf, metaWhitelistOf } from '../config/factions/registry.js';
 import { heroUnlocked, unlockedRelics } from './progress.js';
 const count=v=>{const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(1000000000,Math.floor(n))):0;};
 export const CAMPAIGN_TITLES=[
@@ -11,12 +11,12 @@ export const CAMPAIGN_TITLES=[
  {id:'ford-pathfinder',name:'浅滩开拓者',brief:'完成断桥关支线并胜利',test:(p,m)=>Boolean(m.collection.levels[5]&&m.collection.levels[5].sideDone)},
  {id:'highland-vanguard',name:'高地先锋',brief:'通关高地',test:(p,m)=>p.cleared.includes(7)},
  {id:'ironbreaker',name:'破壁者',brief:'通关铁壁',test:(p,m)=>p.cleared.includes(8)},
- {id:'crown-conqueror',name:'铁冠归来',brief:'通关全部九关',test:(p,m)=>LEVELS.every(l=>p.cleared.includes(l.id))},
+ {id:'crown-conqueror',name:'铁冠归来',brief:'通关本族全部关卡',test:(p,m)=>chaptersOf(p.factionId||DEFAULT_FACTION_ID).every(l=>p.cleared.includes(l.id))},
  {id:'commander-slayer',name:'斩将者',brief:'胜利结算中击败王庭末波敌将',test:(p,m)=>m.collection.totals.commanders>=1},
  {id:'veteran-banner',name:'百战军旗',brief:'累计击败100名敌人',test:(p,m)=>m.collection.totals.kills>=100},
- {id:'master-smith',name:'王城铸造师',brief:'收藏10张永久图纸',test:(p,m)=>m.blueprints.length>=10},
- {id:'relic-curator',name:'圣物藏家',brief:'解锁全部20件圣物',test:(p,m)=>unlockedRelics(p).length===RELICS.length},
- {id:'three-heroes',name:'三军统领',brief:'三名免费英雄熟练全部达到10',test:(p,m)=>['guard','ranger','mage'].every(id=>(m.heroMastery[id]||0)>=10)},
+ {id:'master-smith',name:'军械收藏家',brief:'拥有10件装备（背包+已穿戴）',test:(p,m)=>countOwnedEquipment(m)>=10},
+ {id:'relic-curator',name:'圣物藏家',brief:'解锁本族全部圣物',test:(p,m)=>unlockedRelics(p).length===relicsOf(p.factionId||DEFAULT_FACTION_ID).length},
+ {id:'three-heroes',name:'三军统领',brief:'本族免费英雄熟练全部达到10',test:(p,m)=>heroIdsOf(p.factionId||DEFAULT_FACTION_ID).filter(id=>!resolveHero(p.factionId||DEFAULT_FACTION_ID,id).gacha).every(id=>(m.heroMastery[id]||0)>=10)},
  {id:'seasoned-regent',name:'经略有方',brief:'累计真实下达50次指标/指挥变更',test:(p,m)=>m.collection.totals.commands>=50},
  // 军需兑换称号：只供展示，不加战力；拥有资格来自服务器资产，本地只缓存已购记录。
  {id:'gilded-crown',name:'金冠领主',brief:'军需兑换称号 · 纯展示',price:329,asset:'title_gilded',test:(p,m)=>Array.isArray(m.collection.owned)&&m.collection.owned.indexOf('gilded-crown')!==-1},
@@ -41,10 +41,14 @@ export function recordCampaignCollection(world,progress,report){
  report.collection='战绩已记录：'+(victory?'胜利':'撤军/战败')+' · 本关 '+old.wins+' 胜 · 免费收藏与称号可在大厅查看。';
 }
 export function collectionSummary(progress){
- const m=normalizeMeta(progress.meta),titles=CAMPAIGN_TITLES.map(t=>({id:t.id,name:t.name,brief:t.brief,price:t.price||0,unlocked:Boolean(t.test(progress,m))}));
+ const factionId=progress.factionId||DEFAULT_FACTION_ID;
+ const m=normalizeMeta(progress.meta,metaWhitelistOf(factionId)),titles=CAMPAIGN_TITLES.map(t=>({id:t.id,name:t.name,brief:t.brief,price:t.price||0,unlocked:Boolean(t.test(progress,m))}));
  const selected=titles.find(t=>t.id===m.collection.title&&t.unlocked);
- const next=LEVELS.find(l=>!progress.cleared.includes(l.id));
+ // 下一关/通关统计按本族章节走（人族九关；新阵营章节数与 id 由配置决定）。
+ const chapters=chaptersOf(factionId);
+ const next=chapters.find(l=>!progress.cleared.includes(l.id));
  const preview=next?Object.assign({},progress,{cleared:progress.cleared.concat(next.id)}):null;
- const unlocks=preview?Object.keys(HERO_ARCHETYPES).filter(id=>!heroUnlocked(progress,id)&&heroUnlocked(preview,id)).map(id=>HERO_ARCHETYPES[id].name).concat(unlockedRelics(preview).filter(r=>!unlockedRelics(progress).some(old=>old.id===r.id)).map(r=>r.name)):[];
- return{meta:m,titles,selected:selected?selected.name:'暂无称号',heroes:Object.keys(HERO_ARCHETYPES).filter(id=>heroUnlocked(progress,id)).length,heroTotal:Object.keys(HERO_ARCHETYPES).length,relics:unlockedRelics(progress).length,next:next?'下一目标：第'+next.id+'关 '+next.name+(unlocks.length?'；通关后新增：'+unlocks.join('、'):'；完成后继续推进战役。'):'九关已通关：可继续周目、熟练、图纸与圣物搭配。'};
+ const pool=heroIdsOf(factionId);
+ const unlocks=preview?pool.filter(id=>!heroUnlocked(progress,id)&&heroUnlocked(preview,id)).map(id=>resolveHero(factionId,id).name).concat(unlockedRelics(preview).filter(r=>!unlockedRelics(progress).some(old=>old.id===r.id)).map(r=>r.name)):[];
+ return{meta:m,titles,selected:selected?selected.name:'暂无称号',heroes:pool.filter(id=>heroUnlocked(progress,id)).length,heroTotal:pool.length,relics:unlockedRelics(progress).length,next:next?'下一目标：第'+next.id+'关 '+next.name+(unlocks.length?'；通关后新增：'+unlocks.join('、'):'；完成后继续推进战役。'):(chapters.length?'本族战役已通关：可继续周目、熟练、装备与圣物搭配。':'本族尚未配置战役关卡。')};
 }

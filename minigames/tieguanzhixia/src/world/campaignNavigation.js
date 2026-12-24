@@ -418,7 +418,10 @@ function sidestepFromCrowd(world, unit, budget) {
 /** 该走却一步没挪时累计卡住时间，供绕行兜底和面板读数用；挪动过就清零。 */
 export function moveCampaignUnit(world, unit, tx, ty, speed, dt, range = 32) {
     const before = Math.hypot(tx - unit.x, ty - unit.y);
-    const travelled = advanceCampaignUnit(world, unit, tx, ty, speed, dt, range);
+    // 敌方技能减速统一在移动入口生效：英雄走 heroMove，友军/带队官/雇佣兵/敌军都走这里；
+    // 工人不会被打上 slowMul（未定义按 1），不受影响。
+    const slowMul = Number(unit.slowMul) > 0 ? Number(unit.slowMul) : 1;
+    const travelled = advanceCampaignUnit(world, unit, tx, ty, speed * slowMul, dt, range);
     if (travelled > 0.01 || before <= range) unit.stallTime = 0;
     else unit.stallTime = (unit.stallTime || 0) + dt;
     return travelled;

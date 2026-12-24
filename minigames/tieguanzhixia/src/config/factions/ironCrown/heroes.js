@@ -1,0 +1,105 @@
+// 铁冠人类 · 英雄定义（原 config/campaign.js 的 HERO_ARCHETYPES 迁移，补 factionId）。
+// 框架层通过 registry / resolveHero 读取，系统不再直接 import 本文件。
+
+export const IRON_CROWN_FACTION = 'iron-crown';
+
+export const IRON_CROWN_HEROES = {
+    guard: {
+        id: 'guard', factionId: IRON_CROWN_FACTION, name: '铁卫·赫兰', title: '盾墙',
+        brief: '生命厚、抗打，近身扇形盾击眩晕、击退；坚壁阵短时减伤并庇护身边近战兵，铁冠震地范围震击并回复生命。',
+        hpMul: 1, speedMul: 1, attackMul: 1, rangeMul: 1,
+        attackType: 'normal', armorType: 'heavy',
+        // 军旗光环（原 campaignRoster 写死 hero id 的数值搬进配置）：身边友军减伤 12%，盾兵再 +8%。
+        aura: { taken: 0.12, takenByKind: { shield: 0.08 } },
+        skillName: '盾击', skillMul: 1, unlockLevel: 1,
+        skill: { kind: 'shield', rangeMul: 1 },
+        skill2Name: '坚壁阵', skill2Mul: 1,
+        skill2: { kind: 'guarding-stance', name: '坚壁阵', cooldown: 16, seconds: 3.5, reduce: 0.45, allyReduce: 0.2, radius: 190, brief: '短时格挡：自身减伤 45%，身边近战友军减伤 20%，再按一次提前解除。' },
+        skill3Name: '铁冠震地', skill3Mul: 1,
+        skill3: { kind: 'iron-quake', name: '铁冠震地', cooldown: 24, radius: 200, damageMul: 1.35, stun: 1.6, knockback: 48, healPerHit: 0.04, brief: '震击周围圆形范围的敌人，造成 135% 攻击伤害、眩晕 1.6 秒并击退；每命中一名敌人回复 4% 最大生命。' },
+    },
+    ranger: {
+        id: 'ranger', factionId: IRON_CROWN_FACTION, name: '游侠·艾琳', title: '穿林箭',
+        brief: '身法快，穿林箭沿朝向远距穿透一线敌人；疾风连射对单目标爆发，荆棘缚阵持续定身并伤害范围内敌人。',
+        hpMul: 0.78, speedMul: 1.18, attackMul: 0.9, rangeMul: 1.7,
+        attackType: 'pierce', armorType: 'light',
+        aura: { move: 0.15, critByKind: { rider: 0.1 } },
+        // 站高地普攻射程 +15%（原 campaign.js 写死 source.id === 'ranger' 的加成，搬进英雄配置）。
+        highGroundRangeMul: 0.15,
+        skillName: '穿林箭', skillMul: 1.15, unlockLevel: 4,
+        skill: { kind: 'piercing-arrow', rangeMul: 2.8, halfWidthMul: 0.16 },
+        skill2Name: '疾风连射', skill2Mul: 1,
+        skill2: { kind: 'rapid-volley', name: '疾风连射', cooldown: 14, shots: 5, interval: 0.14, damageMul: 0.75, range: 260, brief: '锁定射程内最近敌人连射 5 箭，每箭 75% 攻击；连射期间可小范围走位。' },
+        skill3Name: '荆棘缚阵', skill3Mul: 1,
+        skill3: { kind: 'thorn-trap', name: '荆棘缚阵', cooldown: 22, range: 340, radius: 130, seconds: 4.5, interval: 0.75, damageMul: 0.55, rootSeconds: 1.1, brief: '在射程内最近敌人脚下布下持续 4.5 秒的荆棘区，每 0.75 秒造成 55% 攻击伤害并定身 1.1 秒。' },
+    },
+    mage: {
+        id: 'mage', factionId: IRON_CROWN_FACTION, name: '术士·岚', title: '灰烬咒',
+        brief: '身板脆，灰烬咒锁定近敌并爆发圆形范围伤害；回春术瞬间群奶并驱散减益，烈焰风暴持续灼烧区域内敌人。',
+        hpMul: 0.7, speedMul: 0.96, attackMul: 1.4, rangeMul: 1.3,
+        attackType: 'magic', armorType: 'light',
+        aura: { interval: 0.12, regen: 0.015 },
+        skillName: '灰烬咒', skillMul: 1.5, unlockLevel: 7,
+        skill: { kind: 'ash-curse', rangeMul: 2.1, radiusMul: 0.68 },
+        skill2Name: '回春术', skill2Mul: 1,
+        skill2: { kind: 'rejuvenation', name: '回春术', cooldown: 18, amount: 0.35, radius: 210, brief: '立刻治疗身边受伤友军（各 35% 最大生命）并驱散一个减益。' },
+        skill3Name: '烈焰风暴', skill3Mul: 1,
+        skill3: { kind: 'flame-storm', name: '烈焰风暴', cooldown: 26, range: 330, radius: 140, seconds: 4, interval: 0.5, damageMul: 0.6, brief: '在射程内最近敌人脚下召来持续 4 秒的烈焰风暴，每 0.5 秒灼烧范围内敌人 60% 攻击伤害。' },
+    },
+    // 关卡解锁的第四名免费英雄：治疗/驱散定位，与医疗兵的纯回血、教士兵种的祝福形成上层配合。
+    cleric: {
+        id: 'cleric', factionId: IRON_CROWN_FACTION, name: '教士·薇拉', title: '圣祷',
+        brief: '圣印远距爆发，祷言瞬间群疗，圣光震击身边敌人并回复生命；军旗光环持续回血并减伤。',
+        hpMul: 0.85, speedMul: 1, attackMul: 1.15, rangeMul: 1.4,
+        attackType: 'magic', armorType: 'light',
+        aura: { regen: 0.02, taken: 0.06 },
+        skillName: '圣印', skillMul: 1.35, unlockLevel: 9,
+        skill: { kind: 'ash-curse', rangeMul: 2.2, radiusMul: 0.7 },
+        skill2Name: '祷言', skill2Mul: 1,
+        skill2: { kind: 'rejuvenation', name: '祷言', cooldown: 16, amount: 0.4, radius: 230, brief: '立刻治疗身边受伤友军（各 40% 最大生命）。' },
+        skill3Name: '圣光震击', skill3Mul: 1,
+        skill3: { kind: 'iron-quake', name: '圣光震击', cooldown: 24, radius: 200, damageMul: 1.2, stun: 1.3, knockback: 42, healPerHit: 0.05, brief: '震击周围一圈敌人，造成 120% 攻击伤害并眩晕 1.3 秒；每命中一名敌人回复 5% 最大生命。' },
+    },
+    // 卡池英雄：只能从「王城征募」获得，不按关卡解锁；数值与免费英雄持平。
+    lancer: {
+        id: 'lancer', factionId: IRON_CROWN_FACTION, name: '枪骑·赛琳', title: '破阵枪', gacha: true,
+        brief: '轻骑突阵：破阵枪沿朝向贯穿一线敌人；铁骑破阵冲锋撞开沿途敌人，铁骑回旋扫击并短暂加速，军旗光环提升行军速度与抗打能力。',
+        hpMul: 0.92, speedMul: 1.12, attackMul: 1.05, rangeMul: 1.1,
+        attackType: 'antiArmor', armorType: 'heavy',
+        aura: { move: 0.08, taken: 0.07 },
+        skillName: '破阵枪', skillMul: 1.2, unlockLevel: 99,
+        skill: { kind: 'piercing-arrow', rangeMul: 2.2, halfWidthMul: 0.2 },
+        skill2Name: '铁骑破阵', skill2Mul: 1,
+        skill2: { kind: 'lancer-charge', name: '铁骑破阵', cooldown: 22, distance: 190, width: 64, damageMul: 1.4, stun: 0.8, knockback: 40, brief: '沿朝向短距冲锋，撞开路径上的敌人造成 140% 攻击伤害、眩晕 0.8 秒并击退。' },
+        skill3Name: '铁骑回旋', skill3Mul: 1,
+        skill3: { kind: 'lancer-sweep', name: '铁骑回旋', cooldown: 20, radius: 175, damageMul: 1.15, stun: 0.55, hasteSeconds: 2.5, hasteAdd: 0.25, brief: '回旋长枪扫击身边一圈敌人，造成 115% 攻击伤害并眩晕 0.55 秒，随后 2.5 秒攻击速度提升 25%。' },
+    },
+    // V1.1 卡池英雄：火炮手长（攻城远程），攻城攻击类型对建筑 ×1.5、对空为 0，需护卫。
+    gunner: {
+        id: 'gunner', factionId: IRON_CROWN_FACTION, name: '火炮手长·布兰', title: '轰城炮', gacha: true,
+        brief: '远距炮击拆建筑：霰弹炮击圆形爆发，速射校准连点单目标，燃烧弹幕铺持续火区；军旗光环提升攻速。',
+        hpMul: 0.82, speedMul: 0.9, attackMul: 1.3, rangeMul: 1.9,
+        attackType: 'siege', armorType: 'light',
+        aura: { interval: 0.1 },
+        skillName: '霰弹炮击', skillMul: 1.25, unlockLevel: 99,
+        skill: { kind: 'ash-curse', rangeMul: 2.6, radiusMul: 0.85 },
+        skill2Name: '速射校准', skill2Mul: 1,
+        skill2: { kind: 'rapid-volley', name: '速射校准', cooldown: 14, shots: 4, interval: 0.16, damageMul: 0.9, range: 300, brief: '锁定射程内最近敌人连射 4 发，每发 90% 攻击。' },
+        skill3Name: '燃烧弹幕', skill3Mul: 1,
+        skill3: { kind: 'flame-storm', name: '燃烧弹幕', cooldown: 26, range: 360, radius: 150, seconds: 3.5, interval: 0.5, damageMul: 0.65, brief: '在射程内最近敌人脚下铺开 3.5 秒燃烧弹幕，每 0.5 秒灼烧范围内敌人 65% 攻击伤害。' },
+    },
+    // V1.1 卡池英雄：骑士统领（冲锋前排），厚甲高血，靠冲锋与震击开团。
+    commander: {
+        id: 'commander', factionId: IRON_CROWN_FACTION, name: '骑士统领·罗兰', title: '破军旗', gacha: true,
+        brief: '重装冲锋前排：盾墙横扫贴身敌人，破军冲锋撞开一线，裂地震击控场并回血；军旗光环减伤并加速行军。',
+        hpMul: 1.15, speedMul: 1.05, attackMul: 1.05, rangeMul: 0.95,
+        attackType: 'normal', armorType: 'heavy',
+        aura: { taken: 0.1, move: 0.12 },
+        skillName: '盾墙横扫', skillMul: 1.05, unlockLevel: 99,
+        skill: { kind: 'shield', rangeMul: 1.1 },
+        skill2Name: '破军冲锋', skill2Mul: 1,
+        skill2: { kind: 'lancer-charge', name: '破军冲锋', cooldown: 20, distance: 230, width: 70, damageMul: 1.5, stun: 1, knockback: 50, brief: '沿朝向长距冲锋，撞开路径上的敌人造成 150% 攻击伤害、眩晕 1 秒并击退。' },
+        skill3Name: '裂地震击', skill3Mul: 1,
+        skill3: { kind: 'iron-quake', name: '裂地震击', cooldown: 24, radius: 210, damageMul: 1.4, stun: 1.4, knockback: 50, healPerHit: 0.03, brief: '震击周围圆形范围的敌人，造成 140% 攻击伤害、眩晕 1.4 秒并击退；每命中一名敌人回复 3% 最大生命。' },
+    },
+};

@@ -1,7 +1,7 @@
 {
-  "name": "ai",
-  "version": "1.2.2",
-  "description": "233工坊 game template",
+  "name": "tieguanzhixia",
+  "version": "0.5.0",
+  "description": "铁冠之下 · 指标式经营 RTS（H5）",
   "packageManager": "pnpm@9.15.4",
   "type": "module",
   "scripts": {
@@ -9,7 +9,8 @@
     "build": "vite build && node -e \"import('./scripts/gen-project-index.mjs').catch(function(){})\"",
     "build:release": "vite build --config vite.config.release.js",
     "preview": "vite preview",
-    "test:cloud": "node scripts/self-test-cloud-save.mjs"
+    "test": "node tests/run-self-tests.mjs",
+    "test:cloud": "node tests/self-test-cloud-save.mjs"
   },
   "browserslist": [
     "ie >= 11",

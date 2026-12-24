@@ -2,41 +2,19 @@
 // 玩家只能改纲领、用国王令插一票或用资源加速。节点名称、成本与工期直接读战役 TECH_LINES 的同一份配置，
 // world.develop 的字段名与战役保持一致，界面那套发展读数与台账不用改就能用。
 import { RANDOM_BATTLE } from '../config/randomBattle.js';
-import { TECH_LINES, DEVELOP_PLANS } from '../config/campaign.js';
+import { DEFAULT_FACTION_ID, developPlansOf } from '../config/factions/registry.js';
 import { pushLog, costText } from './randomBattleOrders.js';
-import { recordBattleSpending } from './randomBattleEconomy.js';
+import { refundResources } from './economyCore.js';
+import { aiAffordable, aiShortageText, reserveBlocks, aiPayResources, citySpendPaused } from './reserveCore.js';
+import { playerAffordable, payPlayerResources } from './vaultCore.js';
+import { orderTechLines, advanceDevelopProjects } from './developCore.js';
+import { friendlyUnits } from './battleRules.js';
 
-// 三条线的优先序：均衡按已完成数量轮转，其余按纲领固定。
-const PLAN_LINES = {
-    balanced: ['arms', 'defense', 'economy'],
-    military: ['arms', 'defense', 'economy'],
-    defense: ['defense', 'arms', 'economy'],
-    economy: ['economy', 'arms', 'defense'],
-};
-const RESOURCE_KINDS = ['gold', 'wood', 'stone', 'food'];
-
-const stockOf = world => world.resources || world.supply || {};
-function affordable(world, cost) {
-    const stock = stockOf(world);
-    return (stock.gold || 0) >= (cost.gold || 0) && (stock.wood || 0) >= (cost.wood || 0)
-        && (stock.stone || 0) >= (cost.stone || 0) && (stock.food || 0) >= (cost.food || 0);
-}
-function pay(world, cost) {
-    const stock = stockOf(world);
-    RESOURCE_KINDS.forEach(kind => {
-        if (cost[kind]) stock[kind] = Math.max(0, (Number(stock[kind]) || 0) - cost[kind]);
-    });
-    recordBattleSpending(world, cost);
-}
-function refund(world, cost) {
-    const stock = stockOf(world);
-    RESOURCE_KINDS.forEach(kind => {
-        if (cost[kind]) stock[kind] = (Number(stock[kind]) || 0) + cost[kind];
-    });
-    if (world.stats) {
-        const refunded = world.stats.refunded || (world.stats.refunded = { gold: 0, wood: 0, stone: 0, food: 0 });
-        RESOURCE_KINDS.forEach(kind => { if (cost[kind]) refunded[kind] = (refunded[kind] || 0) + cost[kind]; });
-    }
+// 科技线排序/在建工程推进统一走 developCore；资源扣退与缺口判定统一走 economyCore。
+// 随机均衡策略显式传 balance:'done'（已完成最少的线先排），与战役的 'remaining' 区分。
+// 三条线的优先序（非均衡）由本族 tech.planLines 覆盖，缺省用 developCore 的纲领兜底顺序并按本族科技线补齐。
+function factionIdOf(world) {
+    return world && world.faction ? world.faction.id : DEFAULT_FACTION_ID;
 }
 
 // 每个科技建成后真正生效的增益（全部落在随机战场已有的数值上，看得见也量得到）。
@@ -53,14 +31,15 @@ const EFFECTS = {
         text: '部队行军速度 ×1.15',
         apply: world => {
             world.develop.unitSpeedMul = (world.develop.unitSpeedMul || 1) * 1.15;
-            world.allies.forEach(unit => { if (unit.alive && unit.kind !== 'worker') unit.speed *= 1.15; });
+            // Phase 3A（方案 A）：带队官不在 allies，用共享 friendlyUnits 显式纳入（含 AI 盟友/雇佣兵，不含英雄/工人）。
+            for (const unit of friendlyUnits(world, { hero: false, workers: false })) unit.speed *= 1.15;
         },
     },
     'arms-2': {
         text: '部队攻击 +15%',
         apply: world => {
             world.develop.unitAttackMul = (world.develop.unitAttackMul || 1) * 1.15;
-            world.allies.forEach(unit => { if (unit.alive && unit.kind !== 'worker') unit.attack *= 1.15; });
+            for (const unit of friendlyUnits(world, { hero: false, workers: false })) unit.attack *= 1.15;
         },
     },
     'arms-3': {
@@ -113,7 +92,8 @@ export function createBattleDevelop(world) {
     const rule = RANDOM_BATTLE.develop;
     const names = rule.lanes || ['主城营建', '工匠区'];
     world.develop = {
-        plan: 'balanced', preferredTech: '', done: [], projects: [], note: '',
+        // 默认纲领取本族 developPlans 第一项（人族=均衡推进），不写死 balanced。
+        plan: ((developPlansOf(factionIdOf(world))[0] || {}).id) || 'balanced', preferredTech: '', done: [], projects: [], note: '',
         keepLevel: 1, unitUpgrade: 0, pointBuilds: {},
         lanes: names.map((name, index) => ({ key: (index === 0 ? 'keep-' : 'workshop-') + index, id: index === 0 ? 'keep' : 'workshop', name })),
         lanesLocked: [], paused: false, lastPause: null,
@@ -123,11 +103,6 @@ export function createBattleDevelop(world) {
     return world.develop;
 }
 
-function lineDone(dev, lineId) {
-    const line = TECH_LINES.find(item => item.id === lineId);
-    if (!line) return 0;
-    return line.nodes.filter(node => dev.done.indexOf(node.id) !== -1).length;
-}
 // 同一条线按顺序点：前一格没完成就不跳着点；这一线正在做的格不再重复排。
 function nextNodeOf(world, line) {
     const dev = world.develop;
@@ -141,12 +116,13 @@ function nextNodeOf(world, line) {
 }
 function nextCandidate(world) {
     const dev = world.develop;
-    const plan = PLAN_LINES[dev.plan] ? dev.plan : 'balanced';
-    const lines = PLAN_LINES[plan].slice();
-    // 均衡推进：已完成最少的线先排，同数按军备→城防→民生。
-    if (plan === 'balanced') lines.sort((a, b) => lineDone(dev, a) - lineDone(dev, b));
+    const plans = developPlansOf(factionIdOf(world));
+    const plan = plans.some(item => item.id === dev.plan) || !plans.length ? dev.plan : (plans[0] && plans[0].id) || 'balanced';
+    // 科技线按纲领排序：均衡用随机口径 balance:'done'（已完成最少的线先排，平手按本族科技线顺序）；
+    // 非均衡按本族 tech.planLines 覆盖/共享兜底顺序。planned 只算已完成节点（与旧的已完成计数口径一致）。
+    const lines = orderTechLines(world, plan, { planned: id => dev.done.indexOf(id) !== -1, balance: 'done' });
     for (let i = 0; i < lines.length; i++) {
-        const line = TECH_LINES.find(item => item.id === lines[i]);
+        const line = lines[i];
         if (!line) continue;
         const node = nextNodeOf(world, line);
         if (node) return node;
@@ -157,9 +133,11 @@ function nextCandidate(world) {
 function completeProject(world, project) {
     const dev = world.develop;
     if (dev.done.indexOf(project.id) === -1) dev.done.push(project.id);
+    // 随机对战数值效果目前按铁冠科技节点 id 映射（EFFECTS）；本族科技节点没登记时明确说明没有数值效果，
+    // 不假装生效。下一轮可把 EFFECTS 搬到阵营 tech 节点的声明式 effect 上（见遗留项）。
     const effect = EFFECTS[project.id];
     if (effect) effect.apply(world);
-    const text = effect ? effect.text : '已完成';
+    const text = effect ? effect.text : '已完成（本族未给该节点配置随机对战数值效果）';
     world.feedback = '发展完成：' + project.name + '——' + text + '。';
     pushLog(world, 'develop', project.name + ' 完成：' + text);
 }
@@ -167,7 +145,6 @@ function completeProject(world, project) {
 // 把空闲的建造位补上工程：资源不够就写清缺多少，绝不借钱动工。
 function fillProjects(world) {
     const dev = world.develop;
-    const stock = stockOf(world);
     let waiting = '';
     for (let i = 0; i < (dev.lanes || []).length; i++) {
         const lane = dev.lanes[i];
@@ -175,15 +152,12 @@ function fillProjects(world) {
         const node = nextCandidate(world);
         if (!node) { waiting = '三线科技都已完成'; break; }
         const cost = node.cost || {};
-        if (!affordable(world, cost)) {
-            const short = [];
-            if ((cost.gold || 0) > (stock.gold || 0)) short.push('金 ' + Math.ceil(cost.gold - (stock.gold || 0)));
-            if ((cost.wood || 0) > (stock.wood || 0)) short.push('木 ' + Math.ceil(cost.wood - (stock.wood || 0)));
-            if ((cost.stone || 0) > (stock.stone || 0)) short.push('石 ' + Math.ceil(cost.stone - (stock.stone || 0)));
-            waiting = '等资源做' + node.name + '：还缺 ' + (short.length ? short.join(' / ') : '资源');
+        if (!aiAffordable(world, cost)) {
+            const short = aiShortageText(world, cost) || '资源';
+            waiting = (reserveBlocks(world, cost) ? '储备线锁住，做不了' : '等资源做') + node.name + '：' + short;
             break;
         }
-        pay(world, cost);
+        aiPayResources(world, cost);
         dev.projects.push({
             id: node.id, name: node.name, line: node.lineId || '', lane: lane.key,
             cost: Object.assign({}, cost), remaining: node.seconds, total: node.seconds,
@@ -205,12 +179,14 @@ export function updateBattleDevelop(world, dt) {
         return;
     }
     if (!Array.isArray(dev.projects)) dev.projects = [];
-    for (let i = dev.projects.length - 1; i >= 0; i--) {
-        const project = dev.projects[i];
-        project.remaining -= dt;
-        if (project.remaining > 0) continue;
-        dev.projects.splice(i, 1);
-        completeProject(world, project);
+    // 在建工程推进/出队统一走共享 developCore：随机按旧口径 order:'reverse'（自尾向头出队并依次结算）。
+    const finished = advanceDevelopProjects(dev.projects, dt, { order: 'reverse' });
+    for (const project of finished) completeProject(world, project);
+    // 城主暂停花费：已付款/在建工程继续推进，但不再新开工。
+    if (citySpendPaused(world)) {
+        dev.nextName = '';
+        dev.note = dev.projects.length ? '城主暂停花费：在建工程继续，暂停新开工' : '城主暂停花费：暂停自动发展';
+        return;
     }
     fillProjects(world);
 }
@@ -218,7 +194,7 @@ export function updateBattleDevelop(world, dt) {
 /** 玩家只改方向：在建的工程不中断，后续排队按新纲领重排。 */
 export function setBattlePlan(world, planId) {
     if (!world || world.mode !== 'random' || !world.develop) return '随机对战不在进行中。';
-    const plan = DEVELOP_PLANS.find(item => item.id === planId);
+    const plan = developPlansOf(factionIdOf(world)).find(item => item.id === planId);
     if (!plan) return '没有这个纲领。';
     if (world.develop.plan === plan.id) return '';
     world.develop.plan = plan.id;
@@ -252,12 +228,13 @@ export function accelerateBattleDevelop(world) {
     if (!projects.length) return '现在没有在建工程，花资源加速用不上。';
     const rule = RANDOM_BATTLE.develop.accelerate;
     const cost = { gold: rule.gold };
-    if (!affordable(world, cost)) return '军需不够：加速一次要 金 ' + rule.gold + '。';
+    // 玩家加速：金币金库优先→公共库存；城主自动发展（fillProjects）仍只看公共库存。
+    if (!playerAffordable(world, cost)) return '军需不够：加速一次要 金 ' + rule.gold + '。';
     let pick = 0;
     projects.forEach((item, index) => { if (item.remaining > projects[pick].remaining) pick = index; });
     const project = projects[pick];
     const before = Math.max(1, Math.ceil(project.remaining));
-    pay(world, cost);
+    payPlayerResources(world, cost);
     project.remaining = Math.max(rule.minSeconds, project.remaining * (1 - rule.cut));
     const after = Math.max(1, Math.ceil(project.remaining));
     world.feedback = '花 ' + rule.gold + ' 金加速「' + project.name + '」：工期从 ' + before + ' 秒压到 ' + after + ' 秒。';
@@ -273,7 +250,8 @@ export function cancelBattleDevelop(world) {
     const project = projects.pop();
     const cost = project.cost || {};
     const back = costText(cost);
-    refund(world, cost);
+    // 随机退单沿用旧口径：退回库存并同步累计 stats.refunded（recordRefund:true）。
+    refundResources(world, cost, { recordRefund: true });
     world.stats.cancelled = (world.stats.cancelled || 0) + 1;
     world.develop.note = '已退单' + project.name + (back !== '免费' ? '，退回 ' + back : '');
     world.feedback = '手动退单：取消' + project.name + '（进度作废）' + (back !== '免费' ? '，退回 ' + back : '') + '，城主会按优先序重新排。';

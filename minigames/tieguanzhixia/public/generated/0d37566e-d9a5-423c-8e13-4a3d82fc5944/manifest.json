@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "Q版巨齿头狼尾巴",
+      "description": "提取Q版巨齿头狼的尾巴，保持原图位置比例、造型配色不变，边缘干净无多余内容",
+      "bounding_box": {
+        "absolute": [
+          53,
+          510,
+          316,
+          768
+        ],
+        "normalized": [
+          52,
+          498,
+          309,
+          750
+        ]
+      },
+      "width": 584,
+      "height": 573,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 334632
+    },
+    {
+      "path": "public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "Q版巨齿头狼后腿",
+      "description": "提取Q版巨齿头狼的右侧后腿，保持原图位置比例、造型配色不变，边缘干净无多余内容",
+      "bounding_box": {
+        "absolute": [
+          552,
+          632,
+          771,
+          923
+        ],
+        "normalized": [
+          539,
+          617,
+          753,
+          901
+        ]
+      },
+      "width": 426,
+      "height": 565,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 240690
+    },
+    {
+      "path": "public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "Q版巨齿头狼前腿",
+      "description": "提取Q版巨齿头狼的左侧前腿，保持原图位置比例、造型配色不变，边缘干净无多余内容",
+      "bounding_box": {
+        "absolute": [
+          190,
+          641,
+          460,
+          937
+        ],
+        "normalized": [
+          186,
+          626,
+          449,
+          915
+        ]
+      },
+      "width": 539,
+      "height": 592,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 319088
+    },
+    {
+      "path": "public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "Q版巨齿头狼躯干",
+      "description": "提取Q版巨齿头狼的躯干部分，包含腰间的棕色兽皮腰布，保持原图位置比例、造型配色不变，边缘干净无多余内容",
+      "bounding_box": {
+        "absolute": [
+          283,
+          79,
+          752,
+          795
+        ],
+        "normalized": [
+          276,
+          77,
+          734,
+          776
+        ]
+      },
+      "width": 613,
+      "height": 936,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 573768
+    },
+    {
+      "path": "public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "Q版巨齿头狼后臂",
+      "description": "提取Q版巨齿头狼的右侧后臂，包含手臂上的骨饰，保持原图位置比例、造型配色不变，边缘干净无多余内容",
+      "bounding_box": {
+        "absolute": [
+          643,
+          451,
+          869,
+          740
+        ],
+        "normalized": [
+          628,
+          440,
+          849,
+          723
+        ]
+      },
+      "width": 453,
+      "height": 579,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 262287
+    },
+    {
+      "path": "public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "Q版巨齿头狼前臂",
+      "description": "提取Q版巨齿头狼的左侧前臂，包含手臂上的骨饰，保持原图位置比例、造型配色不变，边缘干净无多余内容",
+      "bounding_box": {
+        "absolute": [
+          225,
+          304,
+          463,
+          699
+        ],
+        "normalized": [
+          220,
+          297,
+          452,
+          683
+        ]
+      },
+      "width": 447,
+      "height": 737,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 329439
+    },
+    {
+      "path": "public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/0d37566e-d9a5-423c-8e13-4a3d82fc5944/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "Q版巨齿头狼头部",
+      "description": "提取Q版巨齿头狼的头部，包含耳朵、獠牙与头顶鬃毛，保持原图位置比例、造型配色不变，边缘干净无多余内容",
+      "bounding_box": {
+        "absolute": [
+          632,
+          83,
+          971,
+          512
+        ],
+        "normalized": [
+          617,
+          81,
+          948,
+          500
+        ]
+      },
+      "width": 610,
+      "height": 771,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 470310
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

@@ -14,8 +14,11 @@ const LIFT = { arrow: 18, bolt: 36, dart: 22, mote: 20 };
 /** 这个出手方该发哪种投射物；近战返回空串，不产生投射物。 */
 export function shotStyle(source) {
     if (!source) return '';
+    // 兵种配置的 projectile 优先（新阵营远程兵也能有正确表现）；以下 kind 兜底保留给敌方模板/工事。
+    if (source.projectile && SPEED[source.projectile]) return source.projectile;
     const kind = source.kind || '';
     if (kind === 'archer') return 'arrow';
+    if (kind === 'crossbow') return 'bolt';
     if (kind === 'flyer') return 'dart';
     if (kind === 'tower' || kind === 'pointTower' || kind === 'keep') return 'bolt';
     if (Number(source.range) >= SHOT_RANGE) return 'arrow';

@@ -1,6 +1,13 @@
-// 商店只调用锁版托管内购；TapTap 渠道把宝石包转为看广告领取（内购服务由渠道 adapter 替换）。
+// 商店只调用 shared/platform commerce.iap；TapTap 渠道把宝石包转为看广告领取（由渠道 adapter 提供同一接口）。
 import { loadJson, saveJson } from '../../core/save.js';
+import { platform } from '../../platformHost.js';
 const isTaptap=()=>typeof window!=='undefined'&&window.__PM_PLATFORM__==='taptap';
+// commerce 成功返回 {ok:true,...原结果}；未绑定/能力缺失返回 {ok:false,reason}，按明确失败抛出。
+function requireOk(result, fallback='commerce_unavailable'){
+ const errorFrom=(reason)=>{const error=new Error(reason||fallback);error.code=reason||fallback;error.outcomeUnknown=false;return error;};
+ if(!result||result.ok===false)throw errorFrom(result&&result.reason);
+ return result;
+}
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const codes=['crown_gems_60','crown_gems_300','crown_gems_748','crown_gems_1472','crown_gems_3936','crown_ticket_1','crown_ticket_10','crown_title_1','crown_title_2','crown_title_3'];
 const exchangeCodes=['crown_ticket_1','crown_ticket_10','crown_title_1','crown_title_2','crown_title_3'];
@@ -23,7 +30,7 @@ function detailText(code){
  return isTaptap()?'宝石与奖励保存在本机军需，随 TapTap 云存档同步；结果可在「订单」页签查询。':'扣除与到账都由服务器处理，结果可在「订单」页签查询。';
 }
 const costGems=item=>Math.max(0,(item.costs||[]).reduce((sum,x)=>sum+(x.kind==='currency'&&x.key==='gem'?(Number(x.amount)||0):0),0));
-// 超时/网络类结果未知，保留原请求号；服务器明确拒绝才清掉待确认。
+// 超时/网络类结果未知，保留原请求号；本机军需/服务器明确拒绝才清掉待确认。
 const UNKNOWN_FAIL={TIMEOUT:1,NETWORK_ERROR:1,REQUEST_FAILED:1,RESPONSE_INVALID:1};
 function exchangeFailText(code){
  const c=String(code||'').toUpperCase();
@@ -31,7 +38,7 @@ function exchangeFailText(code){
  if(/NOT_OWNED|UNAVAILABLE|DISABLED|NOT_FOUND/.test(c))return '这个兑换当前不可用，本次没有扣款。';
  if(/LIMIT|MAX|EXCEED|OWNED/.test(c))return '已达到持有上限，本次没有扣款。';
  if(/IDENTITY|AUTH|SESSION|TOKEN/.test(c))return '账户身份校验失败，请刷新军需后再试，本次没有扣款。';
- return '服务器未接受这次兑换，本次没有扣款。';
+ return (isTaptap()?'本机军需未接受这次兑换':'服务器未接受这次兑换')+'，本次没有扣款。';
 }
 export class CampaignShop {
  constructor(owner){this.owner=owner;this.service=null;this.catalog=[];this.orders=[];this.busy=false;this.ready=false;this.note='商店正在准备；连接失败不影响免费战役。';this.account='';this.pending=null;this.pendingKey='';this.nativeUserId='';this.orderPage=0;this.orderSize=3;this.selected='';this.detailEl=null;this.sig={};this.tap=isTaptap();this.segment={};}
@@ -59,11 +66,17 @@ export class CampaignShop {
  async start(){
   if(this.busy||this.owner.destroyed)return;this.busy=true;this.note=this.tap?'正在读取本机军需与记录。':'正在读取服务器商品、余额与原订单。';this.owner.render();
   try{
-   const mod=await import('../../services/IapDeliveryService.js');this.service=mod.IapDeliveryService.Instance;await this.service.StartAsync();
-   if(this.owner.destroyed){this.service.Disconnect();return;}
-   const native=await import('../../services/IapService.js'),user=native.iap.getUser();
+   this.service=platform.commerce&&platform.commerce.iap;
+   if(!this.service)throw new Error('commerce_iap_unavailable');
+   await requireOk(await this.service.start());
+   if(this.owner.destroyed){void this.service.disconnect().catch(()=>{});return;}
+   // shared/platform 的 user() 是异步；233 未登录/用户信息不可用时可能没有 uid（或 user() 失败），
+   // 不阻断军需读取，交给 syncAccount 回落到 assetSession.uid。
+   let user=null;
+   try{user=requireOk(await this.service.user());}catch(_){user=null;}
    this.nativeUserId=user&&user.uid||'';this.syncAccount();
-   const [catalog,wallet]=await Promise.all([this.service.GetCatalogAsync(),this.service.GetAssetsAsync()]);
+   const [catalog,wallet]=await Promise.all([this.service.catalog(),this.service.wallet()]);
+   requireOk(catalog,'iap_catalog_unavailable');requireOk(wallet,'iap_wallet_unavailable');
    this.catalog=(catalog.items||[]).filter(x=>codes.includes(x.code));this.owner.wallet=wallet;this.ready=true;this.segment={};
    await this.readOrders();
    this.note=this.pending?'已连接；请恢复上次兑换，原请求不会重复扣款。':(this.tap?'军需已连接：宝石包可看广告领取，奖励随云存档同步。':'商店已连接：购买到账与兑换均由服务器处理。');
@@ -80,15 +93,15 @@ export class CampaignShop {
   this.pending=pending&&exchangeCodes.includes(pending.code)&&/^[A-Za-z0-9_-]{16,80}$/.test(pending.requestId)?{code:pending.code,requestId:pending.requestId}:null;
  }
  async readOrders(){
-  if(!this.service)return;try{const result=await this.service.GetOrdersAsync();if(this.owner.destroyed)return;this.orders=(result.items||[]).slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));this.orderError=false;}
+  if(!this.service)return;try{const result=requireOk(await this.service.orders());if(this.owner.destroyed)return;this.orders=(result.items||[]).slice().sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));this.orderError=false;}
   catch(_){this.orderError=true;}
  }
- async refreshWallet(){const wallet=await this.service.GetAssetsAsync();if(!this.owner.destroyed)this.owner.wallet=wallet;}
+ async refreshWallet(){const wallet=requireOk(await this.service.wallet());if(!this.owner.destroyed)this.owner.wallet=wallet;}
  async purchase(code){
   if(!this.service||!this.ready||this.busy)return;const item=this.catalog.find(x=>x.code===code);
   this.busy=true;this.note=this.tap?'正在打开激励视频，请完整观看后领取。':'正在处理本次购买，请勿重复点击。';this.owner.render();
   try{
-   const result=await this.service.PurchaseAsync(code);
+   const result=requireOk(await this.service.purchase(code));
    if(this.owner.destroyed)return;
    if(result.segment)this.segment[code]={done:result.segment.done,total:result.segment.total};
    if(result.delivered){delete this.segment[code];this.note=this.tap?'广告已看完，奖励已到账。':(result.mocked?'测试购买已到账，仅为测试资产，不代表真实支付。':'购买已由服务器确认到账。');try{await this.refreshWallet();}catch(_){this.note=this.tap?'奖励已到账，余额刷新暂未成功；请刷新军需，不要重复领取。':'服务器已确认到账，余额刷新暂未成功；请刷新军需，不要重复购买。';}}
@@ -100,13 +113,13 @@ export class CampaignShop {
    await this.readOrders();
   }catch(error){
    this.note=this.tap?(error&&error.orderId?'本次领取结果待确认，请查询原记录；不会重复发放奖励。':'领取暂未完成，请刷新军需后重试；不会重复发放奖励。'):(error&&error.orderId?'本次购买结果待确认，请查询原订单；不会自动再次支付。':'购买暂未完成，请刷新商店或查询原订单；不会自动再次支付。');
-   if(error&&error.orderId){try{this.rememberOrder(await this.service.GetOrderAsync(error.orderId));}catch(_){/* 原订单仍由托管SDK保留；刷新时重新读取服务器列表。 */}}
+   if(error&&error.orderId){try{this.rememberOrder(requireOk(await this.service.order(error.orderId)));}catch(_){/* 原记录仍由本机军需/托管SDK保留；刷新时重新读取列表。 */}}
   }finally{this.busy=false;this.owner.render();}
  }
  rememberOrder(order){if(!order||!order.cpOrderId)return;const at=this.orders.findIndex(x=>x.cpOrderId===order.cpOrderId);if(at>=0)this.orders[at]=order;else this.orders.unshift(order);}
  async recoverOrder(id){
   if(!this.service||!id||this.busy)return;this.busy=true;this.note=this.tap?'正在核验原领取记录，不会重复发放奖励。':'正在核验原订单，不会新建订单或发起支付。';this.owner.render();
-  try{const result=await this.service.RecoverPurchaseAsync(id);if(this.owner.destroyed)return;if(result.order)this.rememberOrder(result.order);this.note=result.delivered?(this.tap?'原记录已确认到账。':'原订单已由服务器确认到账。'):result.order?orderText(result.order):'原记录暂未确认，稍后可再次查询。';if(result.delivered){try{await this.refreshWallet();}catch(_){this.note=this.tap?'原记录已到账，余额刷新暂未成功；不要重复领取。':'原订单已到账，余额刷新暂未成功；不要重复支付。';}}await this.readOrders();}
+  try{const result=requireOk(await this.service.recover(id));if(this.owner.destroyed)return;if(result.order)this.rememberOrder(result.order);this.note=result.delivered?(this.tap?'原记录已确认到账。':'原订单已由服务器确认到账。'):result.order?orderText(result.order):'原记录暂未确认，稍后可再次查询。';if(result.delivered){try{await this.refreshWallet();}catch(_){this.note=this.tap?'原记录已到账，余额刷新暂未成功；不要重复领取。':'原订单已到账，余额刷新暂未成功；不要重复支付。';}}await this.readOrders();}
   catch(_){this.note=this.tap?'原记录查询暂未完成，请稍后再次查询；不会重复发放奖励。':'原订单查询暂未完成，原订单保留；请稍后再次查询，不要重复支付。';}
   finally{this.busy=false;this.owner.render();}
  }
@@ -121,14 +134,14 @@ export class CampaignShop {
   if(!this.pending)return;const original={...this.pending};this.busy=true;this.note='正在核验同一次兑换，请勿重复提交。';this.owner.render();
   try{
    // 断线恢复仍使用同一配方和请求号；服务端原子扣宝石并发券，不自行加减余额。
-   const snapshot=await this.service.ExchangeAsync(original.code,original.requestId);
+   const snapshot=requireOk(await this.service.exchange(original.code,original.requestId));
    this.pending=null;saveJson(this.pendingKey,null);
    if(snapshot&&Array.isArray(snapshot.items))this.owner.wallet={revision:Number(snapshot.revision)||0,items:snapshot.items};
    this.note=this.tap?'兑换已完成，奖励已到账。':'兑换已由服务器确认到账。';
    try{await this.refreshWallet();}catch(_){if(!(snapshot&&Array.isArray(snapshot.items)))this.note=this.tap?'兑换已完成，余额刷新暂未成功；请刷新军需，不要重复兑换。':'兑换已确认，余额刷新暂未成功；请刷新军需，不要重复兑换。';}
   }catch(error){
    const code=String(error&&error.code||'');
-   // 结果未知才保留原请求；服务器明确拒绝时清掉待确认，玩家可以继续兑换，不会被锁住。
+   // 结果未知才保留原请求；本机军需/服务器明确拒绝时清掉待确认，玩家可以继续兑换，不会被锁住。
    if(!code||UNKNOWN_FAIL[code])this.note='兑换结果待确认：连接中断时原请求可能仍在处理，可点「恢复上次兑换」查询同一次请求，不要另外兑换。';
    else{this.pending=null;saveJson(this.pendingKey,null);this.note=exchangeFailText(code)+'（如已扣宝石，请刷新军需查看余额。）';}
    if(typeof console!=='undefined'&&console.warn)console.warn('[shop] exchange failed:',code||'NO_CODE');
@@ -187,5 +200,5 @@ export class CampaignShop {
  // TapTap 宝石包分段广告：返回当前已看段数与总段数；本地缓存优先，回落到目录下发的进度。
  adSegments(item){const total=Math.max(1,Number(item.adWatches)||1);const cached=this.segment[item.code];const done=Math.max(0,Math.min(total,cached?Number(cached.done)||0:Number(item.adDone)||0));return{done,total};}
  adLabel(item){if(!this.tap||item.kind!=='sku')return '';const{done,total}=this.adSegments(item);return total>1?`看广告 ${done}/${total} 次`:'观看广告领取';}
- destroy(){if(this.service)this.service.Disconnect();}
+ destroy(){if(this.service&&typeof this.service.disconnect==='function'){try{void this.service.disconnect().catch(()=>{});}catch(_){/* 渠道断开失败不影响销毁 */}}}
 }

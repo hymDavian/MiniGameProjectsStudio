@@ -1,12 +1,13 @@
 // 随机对战系统：把随机战场接进唯一主循环，处理开局、暂停与结算。
-import { updateHeroCombat } from './heroCombat.js';
+import { updateHeroCombat, startHeroRecall, attackHeroObstacle, heroInteract } from './heroCombat.js';
 import { createRandomBattleWorld, updateRandomBattle, spawnBattleUnit } from './randomBattle.js';
 import { generateRandomBattleMap } from '../world/randomBattleMap.js';
 import { RANDOM_BATTLE, clampBattleOption } from '../config/randomBattle.js';
 import { setRandomCommand, setRandomQuota, setRandomMix, recruitRandom, cancelRandomTraining, buildRandomTower, buildPointTower, useRandomKingOrder, syncPointGuards } from './randomBattleOrders.js';
-import { setPointQuota, recallPointQuota, setPointGuardMode } from './campaign.js';
+import { setPointQuota, recallPointQuota, setPointGuardMode, marketBuy, useConsumable, hireMercenary } from './campaign.js';
 import { setBattlePlan, rushBattleDevelop, cancelBattleDevelop, accelerateBattleDevelop } from './randomBattleDevelop.js';
 import { setOfficerMode, equipGear, scrapGear } from './randomBattleHeroes.js';
+import { getSharedProgress, selectedFactionId } from './progress.js';
 
 export class RandomBattleSystem {
     constructor(config, controls, progress) {
@@ -19,6 +20,16 @@ export class RandomBattleSystem {
         this.destroyed = false;
         this.disposers = [];
         this.settled = false;
+    }
+    /** 与 CampaignSystem 同一口径：注入进度与当前选用阵营一致则沿用，否则从 progressService 重新取当前阵营视图。 */
+    currentProgress() {
+        const injected = this.progress;
+        try {
+            if (injected && typeof injected === 'object' && injected.factionId === selectedFactionId()) return injected;
+            const current = getSharedProgress();
+            if (current && typeof current === 'object') { this.progress = current; return current; }
+        } catch (_) { /* 无存储环境（纯单测）回退注入进度 */ }
+        return injected;
     }
     init(ctx) {
         this.ctx = ctx;
@@ -66,11 +77,40 @@ export class RandomBattleSystem {
         command('random:officer-mode', (world, payload) => setOfficerMode(world, payload.mode));
         command('random:gear-equip', (world, payload) => equipGear(world, payload.id, payload.target));
         command('random:gear-scrap', (world, payload) => scrapGear(world, payload.id));
+        // 中立功能建筑：商店购买与雇佣兵营地雇佣沿用战役同一份函数。
+        command('random:market-buy', (world, payload) => marketBuy(world, payload.item));
+        command('random:use-item', (world, payload) => useConsumable(world, payload.item));
+        command('random:merc-hire', (world, payload) => hireMercenary(world, payload.merc));
+        // 回城补给军令入口（与战役同一事件名）。
+        this.disposers.push(ctx.events.on('hero:recall', () => {
+            const world = ctx.store.get();
+            if (world.mode !== 'random' || !ctx.state.is('playing')) return;
+            ctx.store.mutate(item => { const message = startHeroRecall(item, item.combatConfig || this.config); if (message) item.feedback = message; });
+        }));
+        // 交互攻击落石路障：同样由 UI 发 {id}，系统校验并写 feedback（随机战敌方建筑仍由英雄自动攻击）。
+        this.disposers.push(ctx.events.on('hero:attack-obstacle', payload => {
+            const world = ctx.store.get();
+            if (world.mode !== 'random' || !ctx.state.is('playing')) return;
+            ctx.store.mutate(item => {
+                const message = attackHeroObstacle(item, item.combatConfig || this.config, payload && payload.id);
+                if (message) item.feedback = message;
+            });
+        }));
+        // 统一交互（按下即响应）：有敌在普攻范围则迎战，否则岩石/空挥，全部走 heroCombat 同一判定。
+        this.disposers.push(ctx.events.on('hero:interact', payload => {
+            const world = ctx.store.get();
+            if (world.mode !== 'random' || !ctx.state.is('playing')) return;
+            ctx.store.mutate(item => {
+                const message = heroInteract(item, item.combatConfig || this.config, payload || {});
+                if (message) item.feedback = message;
+            });
+        }));
         this.disposers.push(ctx.state.subscribe(state => {
             if (ctx.store.get().mode !== 'random') return;
             this.controls.setPaused(state !== 'playing');
             if (state !== 'playing') ctx.store.mutate(world => {
                 world.hero.moving = false;
+                world.hero.aim = null;
                 world.input = { x: 0, y: 0 };
             });
         }));
@@ -92,7 +132,10 @@ export class RandomBattleSystem {
                 ctx.state.setState('menu');
                 return;
             }
-            const world = createRandomBattleWorld(this.config, this.progress, this.options, generated.map);
+            // 开局重新取当前阵营进度（切阵营后缓存的旧族对象不能再用）。
+            const progress = this.currentProgress();
+            this.progress = progress;
+            const world = createRandomBattleWorld(this.config, progress, this.options, generated.map);
             ctx.store.mutate(current => {
                 Object.keys(current).forEach(key => { delete current[key]; });
                 Object.assign(current, world);
@@ -116,6 +159,10 @@ export class RandomBattleSystem {
         const frame = this.controls.sample();
         ctx.store.mutate(current => {
             if (current.outcome) return;
+            if (frame.actions && frame.actions.recall && frame.actions.recall.pressed) {
+                const message = startHeroRecall(current, current.combatConfig || this.config);
+                if (message) current.feedback = message;
+            }
             updateHeroCombat(current, frame, current.combatConfig || this.config, dt);
             updateRandomBattle(current, this.config, dt);
         });

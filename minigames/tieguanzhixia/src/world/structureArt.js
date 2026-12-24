@@ -24,6 +24,19 @@ const STRUCTURE_ART = {
     lumberCampLocked: 'public/images/structures/building_lumber_camp_locked.webp',
     pass: 'public/images/structures/building_pass.webp',
     passLocked: 'public/images/structures/building_pass_locked.webp',
+    // 本轮新增聚落建筑：共享库没有专属原画时复用同风格既有建筑图，补齐建筑实体化缺口。
+    stable: 'public/images/structures/building_lumber_camp.webp',
+    forge: 'public/images/structures/building_forge.webp',
+    banner: 'public/images/structures/building_banner.webp',
+    wall: 'public/images/structures/building_point_barricade.webp',
+    repairShop: 'public/images/structures/building_point_barracks.webp',
+    taxOffice: 'public/images/structures/building_house.webp',
+    granary: 'public/images/structures/building_granary.webp',
+    market: 'public/images/structures/building_market.webp',
+    marketLocked: 'public/images/structures/building_market.webp',
+    mercenaryCamp: 'public/images/structures/building_merc_camp.webp',
+    mercenaryCampLocked: 'public/images/structures/building_merc_camp.webp',
+    spring: 'public/images/structures/building_spring.webp',
 };
 
 // 摆放参数：宽度按建筑自身的 w 乘系数，底边落在锚点下方 ground 像素处，与原来的地面接触线一致。
@@ -47,10 +60,29 @@ const FIT = {
     lumberCampLocked: { width: 1.05, ground: 8 },
     pass: { width: 1.05, ground: 8 },
     passLocked: { width: 1.05, ground: 8 },
+    stable: { width: 1.0, ground: 8 },
+    forge: { width: 1.1, ground: 18 },
+    banner: { width: 1.35, ground: 12 },
+    wall: { width: 1.05, ground: 8 },
+    repairShop: { width: 1.0, ground: 8 },
+    taxOffice: { width: 1.0, ground: 8 },
+    granary: { width: 1.05, ground: 24 },
+    market: { width: 1.05, ground: 18 },
+    marketLocked: { width: 1.05, ground: 18 },
+    mercenaryCamp: { width: 1.05, ground: 22 },
+    mercenaryCampLocked: { width: 1.05, ground: 22 },
+    spring: { width: 1.0, ground: 16 },
 };
 
 const images = {};
+const shadowImages = {};
 let started = false;
+
+// 建筑纯黑轮廓阴影底片：与建筑图同名同目录的 .shadow.png，离线由 scripts/gen-structure-shadows.mjs 生成。
+function shadowPathFor(srcPath) {
+    const name = srcPath.slice(0, srcPath.lastIndexOf('.'));
+    return name + '.shadow.png';
+}
 
 export function ensureStructureArt() {
     if (started || typeof document === 'undefined' || typeof Image === 'undefined') return;
@@ -60,6 +92,11 @@ export function ensureStructureArt() {
         image.onload = () => { try { if (image.naturalWidth > 0 && image.naturalHeight > 0) images[key] = image; } catch (_) { /* 图不可用时保留程序化造型 */ } };
         image.onerror = () => { };
         image.src = manifestPathToUrl(STRUCTURE_ART[key], { cacheBust: true });
+        // 阴影底片按同目录登记；加载失败时回退运行时剪影，不阻塞建筑本体。
+        const shadow = new Image();
+        shadow.onload = () => { try { if (shadow.naturalWidth > 0) shadowImages[key] = shadow; } catch (_) { } };
+        shadow.onerror = () => { };
+        shadow.src = manifestPathToUrl(shadowPathFor(STRUCTURE_ART[key]), { cacheBust: true });
     });
 }
 
@@ -75,16 +112,47 @@ export function structureArtKey(structure) {
     }
     // 随机战场商路上的落石路障：直接复用分点拒马那张图，不必另做一张。
     if (structure.kind === 'barricade') return 'pointBarricade';
+    // 中立商店/雇佣兵营地未占领时按既有 locked 口径去色压暗。
+    if (structure.kind === 'market' || structure.kind === 'mercenaryCamp') {
+        return structure.team === 'player' ? structure.kind : structure.kind + 'Locked';
+    }
     return STRUCTURE_ART[structure.kind] ? structure.kind : '';
+}
+
+const dimmedCache = {};
+function dimmedSprite(key, image) {
+    if (dimmedCache[key]) return dimmedCache[key];
+    if (typeof document === 'undefined') return null;
+    try {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth || image.width || 1;
+        canvas.height = image.naturalHeight || image.height || 1;
+        const g = canvas.getContext('2d');
+        if (!g) return null;
+        if ('filter' in g) g.filter = 'grayscale(.7) brightness(.78)';
+        g.drawImage(image, 0, 0, canvas.width, canvas.height);
+        if ('filter' in g) g.filter = 'none';
+        g.globalCompositeOperation = 'source-atop';
+        g.fillStyle = 'rgba(14,24,28,.18)';
+        g.fillRect(0, 0, canvas.width, canvas.height);
+        dimmedCache[key] = canvas;
+        return canvas;
+    } catch (_) {
+        return null;
+    }
 }
 
 export function structureSprite(structure) {
     const key = structureArtKey(structure);
     const image = key ? images[key] : null;
     if (!image) return null;
+    const drawImage = key === 'marketLocked' || key === 'mercenaryCampLocked' ? dimmedSprite(key, image) : image;
+    if (!drawImage) return null;
     const fit = FIT[key] || { width: 1.0, ground: 10 };
     const w = (structure.w || 200) * fit.width;
-    return { image, w, h: w * (image.naturalHeight / image.naturalWidth), ground: fit.ground };
+    const naturalWidth = drawImage.naturalWidth || drawImage.width || 1;
+    const naturalHeight = drawImage.naturalHeight || drawImage.height || 1;
+    return { image: drawImage, shadow: shadowImages[key] || null, w, h: w * (naturalHeight / naturalWidth), ground: fit.ground };
 }
 
 export function structureArtReady() {

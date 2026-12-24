@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T04:40:51.074Z",
+  "generatedAt": "2026-12-23T12:33:30.078Z",
   "quickStart": {
     "readme": "README.md",
     "htmlEntry": "index.html",
@@ -40,6 +40,10 @@
       "path": "src/adapters/drillRenderer.js",
       "purpose": "英雄美术缩放：原尺寸比小兵大一倍多，收小一档让主角和队伍比例更协调；碰撞与技能范围不变。",
       "exports": [
+        "FOG_TRANSITION_MS",
+        "FOG_SPREAD_MS",
+        "FOG_DELAY_PER_CELL_MS",
+        "FOG_STATE_COLORS",
         "DrillRenderer"
       ],
       "imports": [
@@ -52,6 +56,7 @@
         "../world/structureArt.js",
         "../world/unitArt.js",
         "../world/heroArt.js",
+        "../world/combatVfx.js",
         "../world/propArt.js",
         "../world/unitRig.js",
         "../world/terrainPaint.js"
@@ -64,13 +69,15 @@
         "drawCombatHero",
         "drawCombatEnemy",
         "drawCombatEffects",
+        "drawSkillAimOverlay",
         "drawCombatLabels"
       ],
       "imports": [
         "../systems/campaignOrders.js",
         "../world/unitArt.js",
         "../world/unitRig.js",
-        "../world/heroArt.js"
+        "../world/heroArt.js",
+        "../world/combatVfx.js"
       ]
     },
     {
@@ -146,7 +153,7 @@
     },
     {
       "path": "src/components/controls/GameControls.js",
-      "purpose": "只打字控件挡移动键；下拉框（战役面板的指挥目标）只抢方向键，不该建英雄的 WASD。",
+      "purpose": "普通按钮按下即置 action；options.aim=true 时额外记录按下→拖动的屏幕位移，供技能按下预览、",
       "exports": [
         "radialMove",
         "InputState",
@@ -166,8 +173,21 @@
       "imports": []
     },
     {
+      "path": "src/config/battleTreasures.js",
+      "purpose": "V1.1 局内一次性宝物（15 号规划 §3「局内宝物」）：野怪首领/关底敌将掉落，本局生效、不写跨局存档。",
+      "exports": [
+        "BATTLE_TREASURES",
+        "TREASURE_KINDS",
+        "TREASURE_BAG_SLOTS",
+        "TREASURE_MIN_LEVEL",
+        "battleTreasureById",
+        "treasureForDrop"
+      ],
+      "imports": []
+    },
+    {
       "path": "src/config/campaign.js",
-      "purpose": "战役数据：英雄原型、兵种、关卡变数、天赋与圣物。数值仅从配置读取，不写进系统。",
+      "purpose": "战役数据：天赋与圣物、关卡、发展规则、中立建筑等。数值仅从配置读取，不写进系统。",
       "exports": [
         "CAMPAIGN_VERSION",
         "HERO_ARCHETYPES",
@@ -183,6 +203,7 @@
         "RELICS",
         "ENEMY_BASE",
         "LEVELS",
+        "CHAPTER_SIDE_MISSIONS",
         "levelById",
         "talentEffectList",
         "relicEffectList",
@@ -205,23 +226,38 @@
         "TREE_OBSTACLE_RULES",
         "FOG_RULES",
         "ENEMY_SIGHT_RULES",
+        "NEUTRAL_RAID_RULES",
+        "ENEMY_CHASE_LOCK",
         "CLIFF_RULES",
         "MUD_RULES",
         "AMPHIBIOUS_RULES",
         "DEVELOP_PLANS",
         "TECH_LINES",
         "KEEP_UPGRADES",
+        "SETTLEMENT_RING_RADII",
+        "SETTLEMENT_BUILDINGS",
+        "SETTLEMENT_KINDS",
+        "REBUILD_RULES",
+        "MARKET_RULES",
+        "MERCENARY_RULES",
+        "SPRING_RULES",
+        "marketItem",
+        "mercenaryType",
+        "settlementBuildingForTech",
         "techNodeById"
       ],
       "imports": [
-        "./campaignExpansion.js"
+        "./campaignExpansion.js",
+        "./factions/ironCrown/heroes.js",
+        "./factions/ironCrown/units.js"
       ]
     },
     {
       "path": "src/config/campaignExpansion.js",
-      "purpose": "完整英雄系统的固定内容；局内物品绝不作为付费资产。",
+      "purpose": "清洗一份局外 meta。",
       "exports": [
         "ROSTER_RULES",
+        "INVENTORY_LIMIT",
         "SLOT_UPGRADE_RULES",
         "slotUpgradeCost",
         "slotUpgradeMul",
@@ -235,6 +271,13 @@
         "XP_LEVELS",
         "EQUIPMENT",
         "SLOT_NAMES",
+        "EQUIPMENT_SLOTS",
+        "EQUIPMENT_DROPS",
+        "EQUIPMENT_RECIPES",
+        "recipeById",
+        "recipesUsingEquipment",
+        "matchEquipmentRecipe",
+        "countOwnedEquipment",
         "SKILL_NAMES",
         "EXTRA_RELICS",
         "gearDefinition",
@@ -254,6 +297,85 @@
         "waveTactic"
       ],
       "imports": []
+    },
+    {
+      "path": "src/config/factions/ironCrown/heroes.js",
+      "purpose": "铁冠人类 · 英雄定义（原 config/campaign.js 的 HERO_ARCHETYPES 迁移，补 factionId）。",
+      "exports": [
+        "IRON_CROWN_FACTION",
+        "IRON_CROWN_HEROES"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/factions/ironCrown/index.js",
+      "purpose": "铁冠人类阵营配置入口：聚合本族英雄/兵种/天赋/圣物/战役/建筑/科技。",
+      "exports": [],
+      "imports": [
+        "./heroes.js",
+        "./units.js",
+        "../../chapterTactics.js",
+        "../../campaign.js"
+      ]
+    },
+    {
+      "path": "src/config/factions/ironCrown/units.js",
+      "purpose": "铁冠人类 · 兵种定义（原 UNIT_TYPES / MIX_KINDS / MIX_LEVELS 迁移，补 factionId 与通用标签）。",
+      "exports": [
+        "IRON_CROWN_UNITS",
+        "IRON_CROWN_MIX_LEVELS",
+        "IRON_CROWN_MIX_KINDS",
+        "ironCrownMixFromPreset"
+      ],
+      "imports": [
+        "./heroes.js"
+      ]
+    },
+    {
+      "path": "src/config/factions/registry.js",
+      "purpose": "技能 kind 契约：与 systems/heroCombat.js 的 castPrimarySkill / castSkill2 / castSkill3 分支一一对应。",
+      "exports": [
+        "FACTION_REGISTRY",
+        "DEFAULT_FACTION_ID",
+        "SKILL_KINDS",
+        "getFaction",
+        "listFactions",
+        "factionExists",
+        "resolveHero",
+        "resolveUnit",
+        "heroIdsOf",
+        "unitIdsOf",
+        "unitsOf",
+        "heroesOf",
+        "gachaHeroOf",
+        "gachaHeroesOf",
+        "chaptersOf",
+        "sideMissionsOf",
+        "resolveLevel",
+        "techLinesOf",
+        "techNodesOf",
+        "techNodeById",
+        "resolveTech",
+        "resolveBuilding",
+        "keepUpgradesOf",
+        "settlementBuildingsOf",
+        "settlementKindsOf",
+        "settlementRingRadiiOf",
+        "developPlansOf",
+        "talentsOf",
+        "relicsOf",
+        "defaultMixOf",
+        "openingUnitsOf",
+        "randomBattleUnitsOf",
+        "randomBattleInitialOf",
+        "metaWhitelistOf",
+        "randomBattleMixOf",
+        "validateRegistry"
+      ],
+      "imports": [
+        "./ironCrown/index.js",
+        "../shared/combat.js"
+      ]
     },
     {
       "path": "src/config/game.js",
@@ -280,11 +402,62 @@
       ]
     },
     {
+      "path": "src/config/neutralMonsters.js",
+      "purpose": "中立怪物（野怪）配置：五族群 × 五类共 25 只，关卡巢穴刷新、接敌英雄与贴身士兵、掉落资源。",
+      "exports": [
+        "NEUTRAL_FACTIONS",
+        "NEUTRAL_MONSTERS",
+        "LEVEL_NEUTRAL_CAMPS",
+        "neutralMonsterById",
+        "neutralFactionById",
+        "campsForLevel"
+      ],
+      "imports": []
+    },
+    {
       "path": "src/config/randomBattle.js",
       "purpose": "随机对战规则与数值：随机地形、营寨、兵种与产出节奏都从这里读取，不写进玩法代码。",
       "exports": [
         "RANDOM_BATTLE",
         "clampBattleOption"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/shared/combat.js",
+      "purpose": "共享战斗规则（15 号规划 §5.1 / 14 号 §2.4）：攻防类型克制矩阵 + 兵种角色/队形/行为标签。",
+      "exports": [
+        "ATTACK_TYPES",
+        "ARMOR_TYPES",
+        "UNIT_ROLES",
+        "FORMATIONS",
+        "BEHAVIORS",
+        "ATTACK_TYPE_NAMES",
+        "ARMOR_TYPE_NAMES",
+        "ROLE_NAMES",
+        "FORMATION_NAMES",
+        "BEHAVIOR_NAMES",
+        "COUNTER_MATRIX",
+        "damageTypeMul",
+        "formationOf",
+        "behaviorOf",
+        "attackTypeOf",
+        "armorTypeOf",
+        "combatMultiplier",
+        "counterHint"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/config/shared/stratagems.js",
+      "purpose": "计策栏（15 号规划 §8.1）：一次性指令做成可选计策，共用现有国王令次数，不新增资源/付费入口。",
+      "exports": [
+        "STRATAGEM_ORDER_COST",
+        "STRATAGEMS",
+        "STRATAGEM_SKINS",
+        "stratagemSkin",
+        "stratagemList",
+        "stratagemById"
       ],
       "imports": []
     },
@@ -315,6 +488,9 @@
       "exports": [
         "getSaveStatus",
         "saveJson",
+        "readSaveText",
+        "writeSaveText",
+        "onSaveWritten",
         "loadJson",
         "removeSave",
         "registerSaveLabels"
@@ -341,7 +517,7 @@
     },
     {
       "path": "src/ironCrown.js",
-      "purpose": "",
+      "purpose": "触摸分区与镜头/回城按钮布局：尺寸与左右手持从 layout.json 的 touch 配置读取，缺省用左下 1/3 × 1/2。",
       "exports": [],
       "imports": [
         "./core/gameApp.js",
@@ -354,19 +530,26 @@
         "./runtime/mapCamera.js",
         "./world/sceneMap.js",
         "./systems/campaignSystem.js",
+        "./systems/campaign.js",
         "./ui/game/CampaignUi.js",
         "./systems/progress.js",
+        "./systems/progressService.js",
+        "./ui/game/factionData.js",
         "./ui/game/CampaignExpansionUi.js",
         "./audio/CampaignAudio.js",
         "./ui/game/CampaignCommerce.js",
         "./systems/randomBattleSystem.js",
-        "./ui/game/RandomBattleUi.js"
+        "./ui/game/RandomBattleUi.js",
+        "./services/cloudSave.js",
+        "./ui/game/CloudSavePanel.js"
       ]
     },
     {
       "path": "src/local/partySceneRuntime.js",
       "purpose": "本地测试台场景运行时（仅在没有平台注入 PartyMakerSceneRuntime 时启用）。",
-      "exports": [],
+      "exports": [
+        "installLocalSceneRuntime"
+      ],
       "imports": []
     },
     {
@@ -384,11 +567,12 @@
     },
     {
       "path": "src/platformHost.js",
-      "purpose": "233 工具链装进本目录、并读完 .233-agent/233-skill.md 之后，",
+      "purpose": "铁冠之下 · H5 平台宿主。",
       "exports": [
-        "host"
+        "platform"
       ],
       "imports": [
+        "../vendor/platform/index.js",
         "../vendor/platform/hosts.js"
       ]
     },
@@ -466,7 +650,8 @@
       ],
       "imports": [
         "../runtime/selfTestAdapter.js",
-        "../runtime/ironCrownStatus.js"
+        "../runtime/ironCrownStatus.js",
+        "../config/factions/registry.js"
       ]
     },
     {
@@ -502,7 +687,7 @@
       "imports": [
         "../runtime/projectId.js",
         "../core/save.js",
-        "../systems/progress.js"
+        "../systems/progressService.js"
       ]
     },
     {
@@ -688,18 +873,79 @@
       "imports": [
         "../core/save.js",
         "./workerEconomy.js",
-        "./progress.js"
+        "./progress.js",
+        "./heroCombat.js"
+      ]
+    },
+    {
+      "path": "src/systems/battleLoop.js",
+      "purpose": "外层战斗步进。",
+      "exports": [
+        "runBattleLoop",
+        "stepAllyUnits",
+        "stepEnemyUnits"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/battleOutcome.js",
+      "purpose": "目标/胜负控制流适配（Phase 3B，设计 21）。",
+      "exports": [
+        "resolveBattleOutcome"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/battleRules.js",
+      "purpose": "前线战斗单位：存活、未倒地、生命 > 0、非工人、非带队官；**包含雇佣兵**。",
+      "exports": [
+        "heroAvailable",
+        "officerReady",
+        "isFieldCombatant",
+        "friendlyUnits",
+        "enemyTargetUnits",
+        "healableUnits",
+        "kingOrderUnits",
+        "capturePresence"
+      ],
+      "imports": [
+        "./officerUnit.js"
+      ]
+    },
+    {
+      "path": "src/systems/battleTreasureCore.js",
+      "purpose": "HUD 小背包宝物格的只读视图（与 DOM 无关的纯逻辑，战役/随机战共用）。",
+      "exports": [
+        "ownedTreasures",
+        "treasureBonus",
+        "treasureAura",
+        "treasureDropAllowed",
+        "dropBattleTreasure",
+        "applyTreasureEffect",
+        "takeBattleTreasure",
+        "treasureSummary",
+        "treasureSlotViews"
+      ],
+      "imports": [
+        "../config/battleTreasures.js",
+        "../config/campaignExpansion.js"
       ]
     },
     {
       "path": "src/systems/campaign.js",
-      "purpose": "P6 精修第二件：兵种升级Ⅰ。主城升到 3 级才排；走主城营建位，一次投入给全部兵种提一档。",
+      "purpose": "每步结算 DoT 与慢速计时：英雄慢速计时由 heroCombat.advanceTimers 负责，这里只处理英雄 DoT；",
       "exports": [
+        "ensureCombatStatusFields",
+        "applyEnemySkillStatus",
+        "tickCombatStatusEffects",
         "TUTORIAL_STEPS",
         "skipTutorial",
         "heroEffectiveConfig",
         "createCampaignWorld",
+        "spawnNeutralZone",
+        "tickNeutralZones",
         "pointGuardLimit",
+        "rebuildSettlement",
         "chooseTrainKind",
         "localRecruitSeconds",
         "recruitLocal",
@@ -708,6 +954,11 @@
         "rushDevelop",
         "cancelDevelop",
         "cancelTraining",
+        "updateNeutralFacilities",
+        "marketBuy",
+        "useConsumable",
+        "mercenarySlotsUsed",
+        "hireMercenary",
         "updateCampaign",
         "setQuota",
         "setPointQuota",
@@ -723,12 +974,26 @@
       ],
       "imports": [
         "./heroCombat.js",
+        "./officerUnit.js",
+        "./battleRules.js",
+        "./battleLoop.js",
+        "./vaultCore.js",
+        "./healing.js",
+        "./captureCore.js",
+        "./ruinsCore.js",
         "./projectiles.js",
         "../world/campaignNavigation.js",
         "../world/campaignCrowd.js",
         "../config/campaign.js",
+        "../config/factions/registry.js",
+        "../config/shared/combat.js",
         "./progress.js",
         "./workerEconomy.js",
+        "./economyCore.js",
+        "./reserveCore.js",
+        "./ordersCore.js",
+        "./developCore.js",
+        "./battleOutcome.js",
         "./campaignOrders.js",
         "./campaignObjectives.js",
         "../world/campaignSight.js",
@@ -736,12 +1001,14 @@
         "../world/campaignLayout.js",
         "./chapterTactics.js",
         "./campaignRoster.js",
-        "./campaignChapters.js"
+        "./campaignChapters.js",
+        "./unitAbilities.js",
+        "../config/neutralMonsters.js"
       ]
     },
     {
       "path": "src/systems/campaignChapters.js",
-      "purpose": "",
+      "purpose": "支线目标内容读本族 campaign.sideMissions（人族九关内容在 config/campaign.js 的 CHAPTER_SIDE_MISSIONS）；",
       "exports": [
         "sceneNodeActive",
         "initializeChapter",
@@ -751,7 +1018,8 @@
       ],
       "imports": [
         "./campaignOrders.js",
-        "./workerEconomy.js"
+        "./workerEconomy.js",
+        "../config/factions/registry.js"
       ]
     },
     {
@@ -764,8 +1032,8 @@
         "collectionSummary"
       ],
       "imports": [
-        "../config/campaign.js",
         "../config/campaignExpansion.js",
+        "../config/factions/registry.js",
         "./progress.js"
       ]
     },
@@ -809,37 +1077,56 @@
         "heroReach",
         "heroEngaged",
         "tickRoster",
-        "forgeBlockers",
         "rosterAction",
         "settleRoster",
         "metaAction"
       ],
       "imports": [
-        "../config/campaign.js",
         "../config/campaignExpansion.js",
+        "./battleTreasureCore.js",
+        "../config/factions/registry.js",
         "./campaignOrders.js",
         "../world/campaignSight.js",
         "../world/campaignNavigation.js",
         "./progress.js",
         "./workerEconomy.js",
-        "./campaignCollection.js"
+        "./vaultCore.js",
+        "./campaignCollection.js",
+        "./officerControl.js",
+        "./officerUnit.js",
+        "./heroAura.js"
       ]
     },
     {
       "path": "src/systems/campaignSystem.js",
-      "purpose": "战役系统：把战役世界接进唯一主循环，处理开局、指标指令、暂停与结算。",
+      "purpose": "取当前阵营进度：注入对象与当前选用阵营一致时沿用（兼容测试/内存进度，也能接住原地同步）；",
       "exports": [
         "CampaignSystem"
       ],
       "imports": [
         "./heroCombat.js",
         "./campaign.js",
-        "./campaignRoster.js"
+        "./campaignRoster.js",
+        "./campaignOrders.js",
+        "./stratagemCore.js",
+        "./targetInfo.js",
+        "./progress.js",
+        "../config/battleTreasures.js"
+      ]
+    },
+    {
+      "path": "src/systems/captureCore.js",
+      "purpose": "推进一步占点。",
+      "exports": [
+        "stepPointCapture"
+      ],
+      "imports": [
+        "./battleRules.js"
       ]
     },
     {
       "path": "src/systems/chapterTactics.js",
-      "purpose": "追击先交给原视线/锁敌系统；无接敌时才沿本关真实Scene路线行军。",
+      "purpose": "波次战术（阶段名/提示/分路）读本族 campaign.tactics；人族原表在 config/chapterTactics.js，由 ironCrown 配置引用。",
       "exports": [
         "initializeTactics",
         "announceTacticalWave",
@@ -847,8 +1134,35 @@
         "tickTactics",
         "tacticalRouteTarget"
       ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/contextTips.js",
+      "purpose": "情境提示（Phase 9，设计 27）：第一次游玩首局的非阻断提示，覆盖分点工事、市场、雇佣兵与施工。",
+      "exports": [
+        "CONTEXT_TIP_IDS",
+        "CONTEXT_TIP_NEAR",
+        "contextTipsOf",
+        "hasSeenContextTip",
+        "markContextTipSeen",
+        "onboardingActive",
+        "pickContextTip",
+        "contextTipStillValid",
+        "CONTEXT_TIP_POINT_ART"
+      ],
       "imports": [
-        "../config/chapterTactics.js"
+        "../config/campaign.js"
+      ]
+    },
+    {
+      "path": "src/systems/developCore.js",
+      "purpose": "返回本族科技线对象数组（已按纲领排序）。",
+      "exports": [
+        "orderTechLines",
+        "advanceDevelopProjects"
+      ],
+      "imports": [
+        "../config/factions/registry.js"
       ]
     },
     {
@@ -866,8 +1180,27 @@
       ]
     },
     {
+      "path": "src/systems/economyCore.js",
+      "purpose": "工人倒下：只记损耗，不凭空回收/增发资源。",
+      "exports": [
+        "RESOURCE_KINDS",
+        "RESOURCE_NAMES",
+        "stockOf",
+        "affordable",
+        "resourceShortage",
+        "shortageText",
+        "costParts",
+        "recordSpending",
+        "payResources",
+        "refundResources",
+        "recordWorkerCargoLoss",
+        "deliverCargo"
+      ],
+      "imports": []
+    },
+    {
       "path": "src/systems/gacha.js",
-      "purpose": "王城征募（常驻池）：招募券由服务器扣除，抽取、保底与记录在本地结算。",
+      "purpose": "王城征募（常驻池）：招募券由平台/本机军需扣除，抽取、保底与记录在本地结算。",
       "exports": [
         "GACHA_POOL",
         "heroChance",
@@ -877,38 +1210,131 @@
         "applyResult"
       ],
       "imports": [
-        "../config/campaign.js",
-        "../config/campaignExpansion.js"
+        "../config/campaignExpansion.js",
+        "../config/factions/registry.js"
+      ]
+    },
+    {
+      "path": "src/systems/healing.js",
+      "purpose": "推进一个医疗单位的一次治疗判定。",
+      "exports": [
+        "healNearby"
+      ],
+      "imports": [
+        "./battleRules.js",
+        "./projectiles.js"
+      ]
+    },
+    {
+      "path": "src/systems/heroAura.js",
+      "purpose": "把一个 hero.aura 折算到目标单位。调用前应已 resetAuraFields(unit)。",
+      "exports": [
+        "AURA_RADIUS",
+        "resetAuraFields",
+        "applyAuraToUnit"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/systems/heroAutoSkills.js",
+      "purpose": "尝试让带队官自动施放副技能；调用方负责递减冷却、提供当前目标。",
+      "exports": [
+        "canAutoCast",
+        "tryOfficerAutoSkill"
+      ],
+      "imports": [
+        "../config/factions/registry.js",
+        "./battleRules.js"
       ]
     },
     {
       "path": "src/systems/heroCombat.js",
-      "purpose": "仅原地修改传入的 world；deltaSeconds 为秒。宿主不调用时即完全冻结。",
+      "purpose": "英雄在出生点满血重置（自然复活与广告复活共用的唯一口径）。",
       "exports": [
         "createCombatState",
+        "resetHeroAtSpawn",
+        "heroStanceAllyMul",
+        "startHeroRecall",
         "applyDamageToEnemy",
         "applyDamageToHero",
         "spawnEffect",
+        "clearHeroAim",
+        "castHeroSkillNow",
+        "findHeroObstacle",
+        "attackHeroObstacle",
+        "attackHeroEnemy",
+        "attackHeroForward",
+        "resolveHeroInteract",
+        "heroInteract",
         "updateHeroCombat"
       ],
       "imports": [
         "../components/controls/GameControls.js",
         "../world/sceneMap.js",
         "../world/campaignNavigation.js",
+        "../config/campaign.js",
+        "../config/factions/registry.js",
+        "../config/shared/combat.js",
+        "./battleRules.js",
+        "./skillAim.js"
+      ]
+    },
+    {
+      "path": "src/systems/officerControl.js",
+      "purpose": "共享“面向目标 → 移动到射程 → 冷却好了出手”骨架。",
+      "exports": [
+        "tickOfficerTimers",
+        "tickOfficerCooldown",
+        "tickOfficerSkillTimers",
+        "castOfficerAutoSkill",
+        "stepOfficerAssault"
+      ],
+      "imports": [
+        "../config/factions/registry.js",
+        "../world/campaignNavigation.js",
+        "./heroAutoSkills.js"
+      ]
+    },
+    {
+      "path": "src/systems/officerUnit.js",
+      "purpose": "从已拥有英雄中选一个待命英雄：",
+      "exports": [
+        "OFFICER_BASE",
+        "OFFICER_REVIVE_SECONDS",
+        "chooseStandbyHeroId",
+        "createOfficer",
+        "assignOfficer",
+        "officerOf",
+        "isOfficer",
+        "isSquadCombatant"
+      ],
+      "imports": [
+        "../config/factions/registry.js"
+      ]
+    },
+    {
+      "path": "src/systems/ordersCore.js",
+      "purpose": "推进训练队列并返回完工订单。",
+      "exports": [
+        "advanceTrainingQueue",
+        "postGuardTotal"
+      ],
+      "imports": [
         "../config/campaign.js"
       ]
     },
     {
       "path": "src/systems/progress.js",
-      "purpose": "局外进度：战勋、通关、天赋、圣物、英雄与威胁等级。存储沿用项目隔离的存档封装。",
+      "purpose": "局外进度兼容层（多族框架 F2）。",
       "exports": [
         "getSharedProgress",
         "loadProgress",
         "saveProgress",
-        "levelUnlocked",
+        "reloadSharedProgress",
         "heroUnlocked",
         "unlockedHeroes",
         "unlockedRelics",
+        "levelUnlocked",
         "talentNode",
         "talentState",
         "buyTalent",
@@ -923,8 +1349,30 @@
         "importProgressBackup"
       ],
       "imports": [
+        "../config/campaignExpansion.js",
+        "../config/factions/registry.js",
+        "./progressService.js"
+      ]
+    },
+    {
+      "path": "src/systems/progressService.js",
+      "purpose": "局外进度服务（多族框架 F2）：全局层 + 阵营层两段存档。",
+      "exports": [
+        "loadGlobalMeta",
+        "saveGlobalMeta",
+        "loadFactionProgress",
+        "saveFactionProgress",
+        "getFactionProgress",
+        "switchFaction",
+        "selectedFactionId",
+        "resetFaction",
+        "reloadProgress",
+        "listSavedKeys",
+        "listKnownProgressKeys"
+      ],
+      "imports": [
         "../core/save.js",
-        "../config/campaign.js",
+        "../config/factions/registry.js",
         "../config/campaignExpansion.js"
       ]
     },
@@ -945,10 +1393,12 @@
     },
     {
       "path": "src/systems/randomBattle.js",
-      "purpose": "随机对战：随机地形上的多方混战。玩家带部队与盟友一起推掉敌方营寨，",
+      "purpose": "Phase 3A：随机带队官独立更新（officer 不再混在 world.allies 里，stepAllyUnits 不再承担 officer 更新）。",
       "exports": [
         "createRandomBattleWorld",
         "spawnBattleUnit",
+        "stepRandomOfficer",
+        "applyRandomAuras",
         "updateRandomBattle"
       ],
       "imports": [
@@ -958,10 +1408,23 @@
         "../world/campaignCrowd.js",
         "./campaign.js",
         "../config/campaign.js",
+        "../config/shared/combat.js",
+        "../config/factions/registry.js",
+        "./heroAura.js",
+        "./officerUnit.js",
+        "./battleRules.js",
+        "./officerControl.js",
+        "./battleOutcome.js",
+        "./battleLoop.js",
+        "./vaultCore.js",
+        "./reserveCore.js",
+        "./healing.js",
+        "./unitAbilities.js",
+        "./captureCore.js",
+        "./ruinsCore.js",
         "../world/campaignSight.js",
         "./campaignOrders.js",
-        "./progress.js",
-        "../config/campaignExpansion.js",
+        "../config/neutralMonsters.js",
         "../config/randomBattle.js",
         "./randomBattleOrders.js",
         "./randomBattleEconomy.js",
@@ -982,9 +1445,13 @@
       ],
       "imports": [
         "../config/randomBattle.js",
-        "../config/campaign.js",
+        "../config/factions/registry.js",
         "./randomBattleOrders.js",
-        "./randomBattleEconomy.js"
+        "./economyCore.js",
+        "./reserveCore.js",
+        "./vaultCore.js",
+        "./developCore.js",
+        "./battleRules.js"
       ]
     },
     {
@@ -1000,12 +1467,15 @@
       "imports": [
         "../world/campaignNavigation.js",
         "../config/randomBattle.js",
-        "./randomBattleOrders.js"
+        "./randomBattleOrders.js",
+        "./economyCore.js",
+        "./workerAI.js",
+        "./vaultCore.js"
       ]
     },
     {
       "path": "src/systems/randomBattleHeroes.js",
-      "purpose": "随机战场的英雄队伍与装备：一名带队官跟着英雄或守王城，击杀掉落装备可以拾取、装备；强度套用局外槽位强化。",
+      "purpose": "随机战场的英雄队伍与装备：一名带队官跟着英雄或守王城，击杀掉落装备可以拾取、装备；只使用本局强度，不继承战役局外成长。",
       "exports": [
         "createBattleHeroes",
         "noteBattleKill",
@@ -1020,7 +1490,10 @@
         "../config/randomBattle.js",
         "../world/campaignNavigation.js",
         "./randomBattleOrders.js",
-        "../config/campaignExpansion.js"
+        "../config/factions/registry.js",
+        "./progress.js",
+        "./officerControl.js",
+        "./officerUnit.js"
       ]
     },
     {
@@ -1050,10 +1523,13 @@
       ],
       "imports": [
         "../config/campaign.js",
+        "../config/factions/registry.js",
         "./campaign.js",
-        "./randomBattleEconomy.js",
+        "./vaultCore.js",
+        "./ordersCore.js",
         "../config/randomBattle.js",
-        "./campaignOrders.js"
+        "./campaignOrders.js",
+        "./battleRules.js"
       ]
     },
     {
@@ -1070,7 +1546,81 @@
         "./randomBattleOrders.js",
         "./campaign.js",
         "./randomBattleDevelop.js",
-        "./randomBattleHeroes.js"
+        "./randomBattleHeroes.js",
+        "./progress.js"
+      ]
+    },
+    {
+      "path": "src/systems/reserveCore.js",
+      "purpose": "城主储备线（Phase 8，设计 26）：局内公共库存的底部水位 + 独立“暂停城主花费”开关。",
+      "exports": [
+        "RESERVE_KINDS",
+        "RESERVE_MAX",
+        "initReserve",
+        "reserveOf",
+        "setReserve",
+        "setReservePaused",
+        "citySpendPaused",
+        "aiSpendable",
+        "aiAffordable",
+        "aiShortage",
+        "aiShortageText",
+        "reserveBlocks",
+        "aiPayResources"
+      ],
+      "imports": [
+        "./economyCore.js"
+      ]
+    },
+    {
+      "path": "src/systems/ruinsCore.js",
+      "purpose": "推进一步遗迹探索。",
+      "exports": [
+        "stepRuinsProgress"
+      ],
+      "imports": [
+        "../config/campaign.js",
+        "./battleRules.js"
+      ]
+    },
+    {
+      "path": "src/systems/skillAim.js",
+      "purpose": "技能瞄准（只读预览，不产生伤害/冷却/特效队列）：按下时给自动辅助，按住拖动时覆盖；抬起后由",
+      "exports": [
+        "AIM_DRAG_DEADZONE",
+        "AIM_FULL_DRAG",
+        "AIM_FALLBACK_DISTANCE",
+        "clearPath",
+        "canHitEnemy",
+        "skillRayRange",
+        "volleyRange",
+        "pickVolleyTarget",
+        "pickZoneTarget",
+        "pickAshTarget",
+        "pickAimEnemy",
+        "skillAimMode",
+        "skillForSlot",
+        "beginSkillAim",
+        "refreshSkillAim"
+      ],
+      "imports": [
+        "../world/sceneMap.js"
+      ]
+    },
+    {
+      "path": "src/systems/stratagemCore.js",
+      "purpose": "战役计策效果表：增援/插一票复用战役既有国王令实现；修补/照亮/火球走统一 spendKingOrder。",
+      "exports": [
+        "stratagemState",
+        "tickStratagemCooldowns",
+        "spendKingOrder",
+        "stratagemReason",
+        "castStratagem",
+        "noteStratagem",
+        "createCampaignStratagemEffects"
+      ],
+      "imports": [
+        "../config/shared/stratagems.js"
       ]
     },
     {
@@ -1078,6 +1628,68 @@
       "purpose": "玩法系统约定：经 store.mutate 修改世界，使用 EventBus 收发指令；不操作 DOM、画布或引擎。",
       "exports": [],
       "imports": []
+    },
+    {
+      "path": "src/systems/targetInfo.js",
+      "purpose": "下达目标标记：",
+      "exports": [
+        "buildTargetInfo",
+        "inspectTargetAt",
+        "resolveTargetById",
+        "showTargetInfo",
+        "clearTargetMark",
+        "markTarget"
+      ],
+      "imports": [
+        "../config/shared/combat.js",
+        "./campaignOrders.js"
+      ]
+    },
+    {
+      "path": "src/systems/unitAbilities.js",
+      "purpose": "投石车范围溅射：主目标由调用方先结算，这里只处理半径内的其它敌军与敌建筑。",
+      "exports": [
+        "antiMountedOf",
+        "applyMountedSlow",
+        "stepSupportAbilities",
+        "tickBlessTimers",
+        "splashAround"
+      ],
+      "imports": [
+        "./battleRules.js",
+        "./projectiles.js"
+      ]
+    },
+    {
+      "path": "src/systems/vaultCore.js",
+      "purpose": "开一局时初始化金库（两模式默认 20%）。每局重置；不写存档。",
+      "exports": [
+        "DEFAULT_VAULT_RATIO",
+        "initVault",
+        "vaultOf",
+        "setVaultRatio",
+        "vaultAfterDeposit",
+        "playerGoldAvailable",
+        "playerAffordable",
+        "playerShortage",
+        "playerShortageText",
+        "payPlayerResources",
+        "refundPlayerResources"
+      ],
+      "imports": [
+        "./economyCore.js"
+      ]
+    },
+    {
+      "path": "src/systems/workerAI.js",
+      "purpose": "推进一个载货工人的 haul/unload/deposit 状态。",
+      "exports": [
+        "stepWorkerCargo"
+      ],
+      "imports": [
+        "../world/campaignNavigation.js",
+        "./economyCore.js"
+      ]
     },
     {
       "path": "src/systems/workerEconomy.js",
@@ -1096,7 +1708,10 @@
       ],
       "imports": [
         "./campaignOrders.js",
-        "../world/campaignNavigation.js"
+        "../world/campaignNavigation.js",
+        "./economyCore.js",
+        "./workerAI.js",
+        "./vaultCore.js"
       ]
     },
     {
@@ -1113,10 +1728,16 @@
       "path": "src/ui/game/CampaignCommerce.js",
       "purpose": "军需与广告：进大厅军需页签与战场军需抽屉，分「资产 / 商品 / 订单」小页签，长订单翻页，不滚动。",
       "exports": [
+        "PROGRESS_BACKUP_FORMAT",
+        "PROGRESS_BACKUP_VERSION",
+        "isValidTapCommerceBackup",
+        "createProgressBackup",
+        "parseProgressBackup",
         "CampaignCommerce"
       ],
       "imports": [
         "../../core/save.js",
+        "../../platformHost.js",
         "./CampaignShop.js",
         "../../systems/progress.js",
         "../../systems/adRewards.js",
@@ -1131,18 +1752,23 @@
         "CampaignExpansionUi"
       ],
       "imports": [
-        "../../config/campaign.js",
         "../../config/campaignExpansion.js",
+        "../../config/factions/registry.js",
+        "./factionData.js",
         "../../systems/campaignRoster.js",
         "../../systems/progress.js",
         "../../core/save.js",
+        "./CampaignCommerce.js",
         "../../systems/campaignCollection.js",
-        "./panelPager.js"
+        "./panelPager.js",
+        "./gearIcons.js",
+        "./rosterXp.js",
+        "../../systems/battleTreasureCore.js"
       ]
     },
     {
       "path": "src/ui/game/CampaignGacha.js",
-      "purpose": "王城征募页签：招募入口、保底进度与记录。券由服务器扣除，抽取与保底在本地结算。",
+      "purpose": "王城征募页签：招募入口、保底进度与记录。TapTap 渠道券从本机军需扣除；233 渠道券由服务器扣除。",
       "exports": [
         "CampaignGacha"
       ],
@@ -1151,6 +1777,7 @@
         "../../config/campaignExpansion.js",
         "../../systems/progress.js",
         "../../systems/gacha.js",
+        "../../config/factions/registry.js",
         "./GachaStage.js"
       ]
     },
@@ -1164,7 +1791,11 @@
         "resultMarkup",
         "campaignMarkup"
       ],
-      "imports": []
+      "imports": [
+        "../../config/campaign.js",
+        "../publicAsset.js",
+        "./uiArt.js"
+      ]
     },
     {
       "path": "src/ui/game/campaignMapThumb.js",
@@ -1178,33 +1809,47 @@
     },
     {
       "path": "src/ui/game/CampaignShop.js",
-      "purpose": "商店只调用锁版托管内购；TapTap 渠道把宝石包转为看广告领取（内购服务由渠道 adapter 替换）。",
+      "purpose": "商店只调用 shared/platform commerce.iap；TapTap 渠道把宝石包转为看广告领取（由渠道 adapter 提供同一接口）。",
       "exports": [
         "CampaignShop"
       ],
       "imports": [
-        "../../core/save.js"
+        "../../core/save.js",
+        "../../platformHost.js"
       ]
     },
     {
       "path": "src/ui/game/CampaignUi.js",
-      "purpose": "战役界面：大厅（选关/英雄/天赋/圣物）、战场指标面板与结算报告。",
+      "purpose": "对齐当前阵营：progress.factionId 变了就重建所有按族渲染的内容表。",
       "exports": [
         "CampaignUi"
       ],
       "imports": [
         "../componentBase.js",
         "../../config/campaign.js",
+        "../../config/factions/registry.js",
+        "./factionData.js",
         "../../config/randomBattle.js",
+        "../../config/shared/stratagems.js",
+        "../../config/battleTreasures.js",
+        "../../systems/battleTreasureCore.js",
+        "../../systems/targetInfo.js",
         "../../systems/campaignOrders.js",
         "../../systems/progress.js",
         "../../systems/campaignRoster.js",
         "../../systems/campaign.js",
+        "../../systems/officerUnit.js",
         "./campaignLayout.js",
         "../publicAsset.js",
         "./panelPager.js",
         "./campaignMapThumb.js",
-        "../../config/campaignExpansion.js"
+        "../../config/campaignExpansion.js",
+        "./gearIcons.js",
+        "./rosterXp.js",
+        "./uiArt.js",
+        "../../systems/vaultCore.js",
+        "../../systems/reserveCore.js",
+        "../../systems/contextTips.js"
       ]
     },
     {
@@ -1234,7 +1879,7 @@
     },
     {
       "path": "src/ui/game/DrillUi.js",
-      "purpose": "交互/拾取没有单独生成图片，用同色描线的手袋矢量图补齐，避免按钮出现裸符号。",
+      "purpose": "交互判定的唯一来源：heroCombat.resolveHeroInteract（UI 显示、按下响应、runtime 执行共用同一份）。",
       "exports": [
         "DrillUi"
       ],
@@ -1242,10 +1887,30 @@
         "../componentBase.js",
         "./CharacterSampleViewer.js",
         "../uiId.js",
+        "../../systems/progressService.js",
+        "./factionData.js",
         "../../systems/drillSystem.js",
+        "../../systems/heroCombat.js",
         "../../config/campaignExpansion.js",
         "../../world/skillIcons.js",
         "../publicAsset.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/factionData.js",
+      "purpose": "取当前阵营定义。source 可以是 progress 视图、app 对象、阵营 id 或空值。",
+      "exports": [
+        "defaultFactionId",
+        "factionDef",
+        "activeFactionId",
+        "isFactionSelectable",
+        "factionList",
+        "factionLockLabel",
+        "factionContent",
+        "syncProgressInPlace"
+      ],
+      "imports": [
+        "../../config/factions/registry.js"
       ]
     },
     {
@@ -1253,6 +1918,14 @@
       "purpose": "招募演出：暗幕 + 召唤法阵 + 卡片翻面。只用 CSS 变换与 Canvas 粒子，兼容旧 WebView。",
       "exports": [
         "showGachaStage"
+      ],
+      "imports": []
+    },
+    {
+      "path": "src/ui/game/gearIcons.js",
+      "purpose": "",
+      "exports": [
+        "gearIconUrl"
       ],
       "imports": []
     },
@@ -1273,8 +1946,30 @@
       "imports": [
         "../componentBase.js",
         "../../config/randomBattle.js",
-        "../publicAsset.js"
+        "../publicAsset.js",
+        "./factionData.js"
       ]
+    },
+    {
+      "path": "src/ui/game/rosterXp.js",
+      "purpose": "局内英雄队伍的等级/经验展示辅助（只读，不新增持久化经验）。",
+      "exports": [
+        "rosterLevelInfo",
+        "rosterLevelText",
+        "skillPointsLeft",
+        "rosterLevelSummary"
+      ],
+      "imports": [
+        "../../config/campaignExpansion.js"
+      ]
+    },
+    {
+      "path": "src/ui/game/uiArt.js",
+      "purpose": "战斗 UI 图像资源：从本地 art/ 收集（已从 shared/art 复制的 sy-ui 图标、tgx 建筑与夜景背景）。",
+      "exports": [
+        "uiArtUrl"
+      ],
+      "imports": []
     },
     {
       "path": "src/ui/injectPublicImage.js",
@@ -1410,7 +2105,8 @@
         "resolveCampaignCrowd"
       ],
       "imports": [
-        "../utils/spatialHash.js"
+        "../utils/spatialHash.js",
+        "../systems/officerUnit.js"
       ]
     },
     {
@@ -1446,9 +2142,10 @@
     },
     {
       "path": "src/world/campaignSight.js",
-      "purpose": "视线只消费 Scene 派生的树冠与碰撞体；迷雾、锁敌、命中共用，不构建第二份地图。",
+      "purpose": "视野源预过滤：只保留 AABB 距 (x,y) 不超过 radius 的视野碰撞体（顺序与 map.colliders 一致；",
       "exports": [
         "treeBlocksSight",
+        "nearbyCampaignColliders",
         "campaignLineOfSight"
       ],
       "imports": []
@@ -1462,11 +2159,24 @@
       "imports": []
     },
     {
+      "path": "src/world/combatVfx.js",
+      "purpose": "战斗特效贴图：public/images/vfx 下的透明底单帧，缺图时调用方保留程序化兜底。",
+      "exports": [
+        "ensureCombatVfx",
+        "combatVfx"
+      ],
+      "imports": [
+        "../ui/publicAsset.js"
+      ]
+    },
+    {
       "path": "src/world/heroArt.js",
       "purpose": "英雄美术：public/images/heroes 下的透明底静态单图（Q版二头身，面朝右）。",
       "exports": [
         "ensureHeroArt",
+        "heroUsesIronCrownArt",
         "heroArtKey",
+        "heroRigKey",
         "heroSprite"
       ],
       "imports": [
@@ -1562,6 +2272,7 @@
       "purpose": "小兵美术：public/images/units 下的透明底静态单图。",
       "exports": [
         "ensureUnitArt",
+        "UNIT_ART_ALIAS",
         "allyArtKey",
         "foeArtKey",
         "unitSprite",
@@ -1575,6 +2286,7 @@
       "path": "src/world/unitRig.js",
       "purpose": "小兵分部件骨骼动画：按既有资源方案（静态分件图片 + 程序驱动的 2D 骨骼）驱动。",
       "exports": [
+        "workerGatherPose",
         "ensureUnitRigs",
         "unitRigReady",
         "drawUnitRig"
@@ -1599,7 +2311,8 @@
     ],
     "src/config/layout.json": [
       "profile",
-      "profiles"
+      "profiles",
+      "touch"
     ]
   },
   "assetIds": []

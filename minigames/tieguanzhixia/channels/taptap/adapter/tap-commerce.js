@@ -3,6 +3,9 @@
  *
  * TapTap H5 没有内购：原本的宝石包改为「完整观看激励视频领取」，
  * 钱包、订单、兑换与消耗保存在本机（存档键 tapCommerce），并随 TapTap 云存档同步。
+ * 同步按整份存档时间戳 last-write-wins（见 src/services/cloudSave.js），不是服务端钱包；
+ * 进度备份通过 CampaignCommerce.exportLocalBackup/restoreLocalBackup 整份导出/导入，
+ * 双端同时消费或领取时只保留较新上传的一份，不做逐笔对账。
  * 接口形状对齐 233 pm-assets / pm-iap，业务 src/services/* 无需改动。
  */
 import { loadJson, saveJson } from '../src/core/save.js';

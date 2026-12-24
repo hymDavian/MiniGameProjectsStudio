@@ -6,9 +6,16 @@ import { defineConfig } from "vite";
 import legacy from "@vitejs/plugin-legacy";
 import autoprefixer from "autoprefixer";
 import { gameApmReleasePlugin } from "mta-apm-aig/plugins/vite";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { sceneDocumentsPlugin } from "./build/scene-documents.mjs";
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [
+    // 场景 JSON 只在运行时 fetch，必须显式 emit；否则 dist 预览/无宿主环境无法进入战役与演练。
+    sceneDocumentsPlugin({ gameRoot: ROOT }),
     gameApmReleasePlugin(),
     legacy({
       targets: ["chrome >= 60"],

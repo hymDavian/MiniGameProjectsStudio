@@ -4,7 +4,10 @@ html,body { width:100%;height:100%;overflow:hidden; background:#789d8d; -webkit-
 .ic-world { position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden; }
 .ic-safe { position:absolute;top:16px;right:16px;bottom:16px;left:16px;top:var(--pm-ui-top,16px);right:var(--pm-ui-right,16px);bottom:var(--pm-ui-bottom,16px);left:var(--pm-ui-left,16px);pointer-events:none; }
 .ic-safe [hidden] { display:none !important; }
-.ic-safe button,.ic-stick { pointer-events:auto;touch-action:none; }
+.ic-safe button,.ic-stick,.ic-move-zone { pointer-events:auto;touch-action:none; }
+.ic-heading { cursor:pointer;pointer-events:auto;transition:border-color .12s ease,box-shadow .12s ease; }
+.ic-heading:hover,.ic-heading:focus-visible { border-color:var(--ic-gold);box-shadow:0 0 0 2px rgba(232,200,123,.25);outline:none; }
+.ic-heading:active { transform:translateY(1px); }
 .ic-safe button { color:var(--ic-text);font:inherit;font-weight:600;border:1px solid var(--ic-line);border-radius:7px;cursor:pointer;min-height:44px;padding:10px 17px;background:var(--ic-panel);-webkit-tap-highlight-color:transparent; }
 .ic-safe button:hover { border-color:var(--ic-gold); }
 .ic-safe button:focus-visible { outline:3px solid #a1dcf2;outline-offset:3px; }
@@ -22,6 +25,12 @@ html,body { width:100%;height:100%;overflow:hidden; background:#789d8d; -webkit-
 .ic-menu-title { max-width:64%;text-align:left; }
 .ic-menu-settings { flex:0 0 auto;min-width:40px;min-height:40px;padding:0 10px;font-size:18px;line-height:1;border-radius:10px;background:rgba(15,30,41,.72);color:#e9e2cf;border:1px solid rgba(226,202,131,.35);cursor:pointer; }
 .ic-menu-actions { position:relative;z-index:2;margin-top:auto;margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:0 24px 16px; }
+.ic-menu-factions { display:flex;flex-direction:column;gap:6px;width:236px; }
+.ic-menu-faction { display:flex;flex-direction:column;gap:2px;text-align:left;padding:8px 12px;border:1px solid rgba(226,202,131,.28);border-radius:10px;background:rgba(15,30,41,.6);color:#eef2e8;cursor:pointer;font:inherit; }
+.ic-menu-faction.active { border-color:rgba(226,202,131,.75);background:rgba(226,202,131,.16); }
+.ic-menu-faction.locked { opacity:.45;cursor:not-allowed; }
+.ic-menu-faction-name { font-size:13px;font-weight:600;color:#e9ce8b; }
+.ic-menu-faction-brief { font-size:10px;color:#9fb2af;line-height:1.4; }
 .ic-menu-campaign { width:236px;min-height:50px;font-size:16px; }
 .ic-menu-subs { display:flex;gap:10px; }
 .ic-menu-subs .ic-secondary { min-height:40px; }
@@ -40,7 +49,11 @@ html,body { width:100%;height:100%;overflow:hidden; background:#789d8d; -webkit-
 .ic-heading { display:flex;align-items:center;gap:6px;padding:5px 8px;border-left:2px solid var(--ic-gold); }
 .ic-avatar { flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2c4753,#1a2f38);border:1px solid rgba(226,202,131,.5);color:#e2ca83; }
 .ic-avatar svg { width:19px;height:19px;display:block; }
-.ic-vitals { display:flex;flex-direction:column;gap:2px;min-width:0; }
+.ic-vitals { display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto; }
+/* 英雄条按行包一层，战役模式可把生命文字放到血条右侧、等级条挂到卡内底部；演练模式用 display:contents 保持原竖排。 */
+.ic-vital-line { display:contents; }
+.ic-level-slot { min-width:0; }
+.ic-level-slot:empty { display:none; }
 .ic-bar { display:block;width:104px;height:6px;border-radius:3px;background:rgba(8,20,26,.86);border:1px solid rgba(226,202,131,.3);overflow:hidden; }
 .ic-bar i { display:block;height:100%;width:100%;border-radius:2px;transition:width .12s linear; }
 .ic-bar-hp i { background:linear-gradient(90deg,#8fd9a4,#5bbf7c); }
@@ -57,18 +70,28 @@ html,body { width:100%;height:100%;overflow:hidden; background:#789d8d; -webkit-
 .ic-objective p:nth-child(2) { margin-top:3px;font-size:14px;white-space:normal;line-height:1.5; }
 .ic-key-hint { font-size:10px;display:block;color:var(--ic-muted);margin-top:5px; }
 .ic-feedback { position:absolute;bottom:112px;left:50%;transform:translateX(-50%);width:480px;max-width:100%;padding:6px 14px;font-size:12px;line-height:1.5;text-align:center;border-radius:4px;background:rgba(18,40,41,.82);color:#ecebdc; }
-.ic-bottom { position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end; }
-.ic-stick-group { display:flex;align-items:center;flex-direction:column; }
-.ic-stick { width:108px;height:108px;position:relative;border-radius:50%;border:2px solid rgba(228,218,177,.65);background:rgba(14,35,44,.58);box-shadow:inset 0 0 0 12px rgba(182,202,195,.07); }
-.ic-stick-cross { position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:70px;font-weight:100;color:rgba(207,222,212,.12); }
-.ic-thumb { display:block;position:absolute;left:50%;top:50%;margin-left:-22px;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid #e5d6a5;background:#849995;box-shadow:0 3px 8px rgba(8,25,32,.4);pointer-events:none; }
-.ic-control-hint { margin-top:5px;font-size:10px;line-height:1.5;color:#f2f1de;text-shadow:0 1px 3px #1b3541; }
+.ic-bottom { position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:flex-end;align-items:flex-end; }
+/* 左下区域任意点按即成为摇杆圆心（尺寸与左右手持由 layout.json touch 配置写入 CSS 变量）。 */
+.ic-stick-group { position:absolute;left:0;bottom:0;width:var(--ic-move-w,34vw);height:var(--ic-move-h,50vh);pointer-events:none; }
+[style*="--ic-move-side: right"] .ic-stick-group { right:0;left:auto; }
+[style*="--ic-move-side: right"] .ic-control-hint { right:8px;left:auto; }
+.ic-move-zone { position:relative;width:100%;height:100%;display:block;background:transparent;pointer-events:auto;touch-action:none; }
+.ic-move-zone.is-touching { background:radial-gradient(circle at 50% 50%,rgba(226,202,131,.06),transparent 62%); }
+.ic-stick-cross { display:none; }
+.ic-thumb { display:none;position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;border:2px solid rgba(232,200,123,.8);background:rgba(132,153,149,.82);box-shadow:0 3px 8px rgba(8,25,32,.4);pointer-events:none;transform:translate(-50%,-50%); }
+.ic-control-hint { position:absolute;left:8px;bottom:6px;max-width:calc(100% - 16px);font-size:9px;line-height:1.4;color:rgba(242,241,222,.72);text-shadow:0 1px 3px #1b3541;pointer-events:none; }
+.ic-funcs { display:flex;align-items:flex-end;gap:6px;margin:0 8px 8px 0; }
+.ic-safe .ic-func-btn { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;min-width:62px;padding:4px 6px;border-radius:10px;font-size:11px;background:rgba(15,30,41,.86); }
+.ic-func-btn small { color:var(--ic-muted);font-size:9px;line-height:1.2; }
+.ic-func-btn.is-cooling { opacity:.62; }
 .ic-skills { position:relative;width:250px;height:160px;margin:0 0 8px 0;padding:0; }
 .ic-safe .ic-skill { position:absolute;width:72px;height:72px;min-height:0;padding:4px 3px;margin:0;border-radius:50%;border:2px solid rgba(226,202,131,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(8,20,28,.28); }
-/* 三个技能按钮沿弧线绕在右下角交互按钮的左上。 */
+/* 主技能与副技能两个按钮绕在右下角交互按钮的左上。 */
 .ic-arc-1 { left:178px;top:0; }
 .ic-arc-2 { left:104px;top:22px; }
 .ic-arc-3 { left:60px;top:84px; }
+/* 大招角标：贴在第三技能按钮右上角，纯标识不参与施法链路。 */
+.ic-ultimate-tag { position:absolute;top:-4px;right:-4px;padding:1px 4px;border-radius:7px;background:linear-gradient(90deg,#e8c87b,#c8944b);color:#23303a;font-size:8px;line-height:1.2;font-style:normal;font-weight:600;pointer-events:none; }
 .ic-safe .ic-interact { position:absolute;right:0;bottom:0;width:84px;height:84px;min-height:0;padding:4px 2px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid rgba(226,202,131,.55);background:rgba(15,30,41,.9); }
 .ic-interact span:nth-child(2) { font-size:12px; }
 .ic-interact small { color:var(--ic-muted);font-size:9px;line-height:1.3;margin-top:2px;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
@@ -96,6 +119,11 @@ html,body { width:100%;height:100%;overflow:hidden; background:#789d8d; -webkit-
 .ic-skill small { color:var(--ic-muted);font-size:9px;line-height:1.25;margin-top:2px; }
 .ic-safe .is-cooling { border-color:#72888e;background:rgba(22,40,52,.94); }
 .is-cooling .ic-skill-icon { color:#8ca0a3; }
+/* 大招未解锁：整钮置灰；充能中：半透明并保留金边提示，满充由可用态高亮。 */
+.ic-safe .is-locked { opacity:.5;border-color:#6d7d82;background:rgba(22,40,52,.94); }
+.ic-safe .is-locked .ic-skill-img, .ic-safe .is-locked .ic-skill-icon { color:#8ca0a3; filter:grayscale(.8) brightness(.72); }
+.ic-safe .is-charging { opacity:.72; }
+.ic-safe .is-charging .ic-skill-img, .ic-safe .is-charging .ic-skill-icon { color:#a9b7b4; }
 .ic-complete { position:absolute;top:78px;left:0;padding:12px 16px;text-align:center;width:340px;max-width:calc(100% - 154px); }
 .ic-complete strong { color:var(--ic-gold);font-size:15px; }
 .ic-complete p { font-size:12px;margin:7px 0 9px;line-height:1.5;color:var(--ic-muted); }
@@ -105,11 +133,11 @@ html,body { width:100%;height:100%;overflow:hidden; background:#789d8d; -webkit-
 .ic-pause .ic-small { margin-top:12px; }
 .ic-portrait { display:none; }
 @media (max-width:900px) and (orientation:landscape) {
- .ic-heading{padding:4px 7px;}.ic-phase{display:none;}.ic-objective{padding:7px 12px;}.ic-key-hint{display:none;}.ic-complete{padding:8px 12px;}.ic-complete p{margin:4px 0;}.ic-feedback{bottom:112px;font-size:11px;width:350px;}.ic-stick{width:94px;height:94px;}.ic-skills{transform:scale(.88);transform-origin:right bottom;}.ic-equip{bottom:182px;width:176px;}
+ .ic-heading{padding:4px 7px;}.ic-phase{display:none;}.ic-objective{padding:7px 12px;}.ic-key-hint{display:none;}.ic-complete{padding:8px 12px;}.ic-complete p{margin:4px 0;}.ic-feedback{bottom:112px;font-size:11px;width:350px;}.ic-stick-group{width:var(--ic-move-w,38vw);height:var(--ic-move-h,56vh);}.ic-skills{transform:scale(.88);transform-origin:right bottom;}.ic-equip{bottom:182px;width:176px;}
  .ic-menu h1{font-size:34px;margin:7px 0;}.ic-intro{font-size:12px;}.ic-safe .ic-primary{margin-top:14px;}.ic-device{margin-top:9px;}
 }
 @media (orientation:portrait) {
- .ic-heading{padding:4px 7px;}.ic-phase{display:none;}.ic-objective{top:78px;}.ic-complete{top:78px;}.ic-feedback{bottom:137px;font-size:11px;}.ic-stick{width:92px;height:92px;}.ic-skills{transform:scale(.94);transform-origin:right bottom;}.ic-equip{bottom:194px;width:180px;}.ic-portrait{display:block;position:absolute;left:0;bottom:112px;font-size:10px;color:#f0eedb;text-shadow:0 1px 2px #223e47;}.ic-control-hint{font-size:9px;}.ic-menu h1{font-size:38px;}
+ .ic-heading{padding:4px 7px;}.ic-phase{display:none;}.ic-objective{top:78px;}.ic-complete{top:78px;}.ic-feedback{bottom:137px;font-size:11px;}.ic-stick-group{width:var(--ic-move-w,42vw);height:var(--ic-move-h,44vh);}.ic-skills{transform:scale(.94);transform-origin:right bottom;}.ic-equip{bottom:194px;width:180px;}.ic-portrait{display:block;position:absolute;left:0;bottom:112px;font-size:10px;color:#f0eedb;text-shadow:0 1px 2px #223e47;}.ic-control-hint{font-size:9px;}.ic-menu h1{font-size:38px;}
 }
 .ic-camera-tools { position:absolute;top:0;right:100px;display:flex; }
 .ic-safe .ic-camera-tools button { padding:8px 10px;font-size:12px;min-width:78px; }
@@ -117,7 +145,15 @@ html,body { width:100%;height:100%;overflow:hidden; background:#789d8d; -webkit-
 .ic-map-box { position:absolute;top:78px;right:0;width:138px;padding:2px; }
 #map-mini { display:block;width:132px;height:82px;pointer-events:auto;touch-action:none;cursor:crosshair; }
 #map-mode { display:block;color:var(--ic-gold);font-size:10px;line-height:20px;text-align:center; }
-.ic-load-error { color:#efc294;font-size:12px;line-height:1.5;margin-top:8px; }
+/* 地图/开局加载失败提示：固定浮层，脱离 .ic-menu 的 overflow 裁剪；844×390 与 1280×720 均可见。
+   放在 .ic-safe 直接子级（不再塞进菜单流），pointer-events:none 不挡主菜单按钮；保留 id 与 role=alert。 */
+.ic-load-error {
+    position: fixed; left: var(--pm-ui-left, 16px); bottom: var(--pm-ui-bottom, 16px); z-index: 1300;
+    box-sizing: border-box; max-width: min(380px, calc(100vw - 32px)); margin: 0; padding: 8px 12px;
+    border-radius: 10px; border: 1px solid rgba(240, 150, 120, .75); background: rgba(70, 22, 18, .96);
+    color: #ffe3d6; font-size: 12px; line-height: 1.5; text-align: left;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .5); pointer-events: none;
+}
 .ic-load-error:empty { display:none; }
 #map-loading h2 { font-size:24px;margin:12px 0; }
 #map-load-return { margin-top:14px; }
@@ -160,3 +196,36 @@ html,body { width:100%;height:100%;overflow:hidden; background:#789d8d; -webkit-
 .ce-note{color:#eed599}
 
 .ce-confirm{position:absolute;z-index:1200;top:16px;right:16px;bottom:16px;left:16px;top:var(--pm-ui-top,16px);right:var(--pm-ui-right,16px);bottom:var(--pm-ui-bottom,16px);left:var(--pm-ui-left,16px);display:flex;align-items:center;justify-content:center;background:rgba(5,13,17,.82);pointer-events:auto;color:#eef2e8}.ce-confirm[hidden]{display:none}.ce-confirm-card{box-sizing:border-box;max-width:420px;width:100%;max-height:100%;overflow:auto;padding:20px;border:1px solid #d2bc7a;border-radius:10px;background:#142a22}.ce-confirm-card button{min-height:44px;min-width:90px;background:#496348;color:#fff;border:1px solid #b7bb89;border-radius:5px;font-size:15px;margin:6px}
+
+/* 暂停菜单：声音开关 / 配乐 / 音效 / 迷雾过渡；两列小面板，短屏优先不挡“继续演练”。 */
+.ic-pause { z-index: 70; }
+.ic-pause h2 { margin: 2px 0 12px; }
+.ic-pause-settings {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px;
+    margin: 10px 0 12px; padding: 8px 9px; text-align: left;
+    background: rgba(8, 19, 25, .66); border: 1px solid rgba(226, 202, 131, .28); border-radius: 9px;
+}
+.ic-pause-settings-head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 1px; }
+.ic-pause-settings-head b { font-size: 10px; color: #f0d998; letter-spacing: .04em; }
+.ic-pause-settings-head span { font-size: 8px; color: #91a7a4; }
+.ic-pause-set {
+    display: flex; align-items: center; justify-content: space-between; gap: 5px;
+    min-width: 0; padding: 4px 6px; border-radius: 7px;
+    background: rgba(226, 202, 131, .06); border: 1px solid rgba(226, 202, 131, .14);
+    font-size: 10px; color: #dfe9e3; cursor: pointer;
+}
+.ic-pause-set > span { flex: 0 0 auto; white-space: nowrap; }
+.ic-pause-set input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: #e2ca83; flex: 0 0 auto; }
+.ic-pause-set input[type="range"] { flex: 1 1 52px; min-width: 38px; width: 52px; height: 16px; margin: 0; accent-color: #e2ca83; }
+.ic-pause-set b { flex: 0 0 30px; text-align: right; font-size: 9px; font-weight: 600; color: #e9d59e; font-variant-numeric: tabular-nums; }
+.ic-pause-set.is-wide { grid-column: 1 / -1; }
+.ic-pause-set input[type="range"]:disabled { opacity: .4; cursor: default; }
+.ic-pause-set[hidden] { display: none !important; }
+@media (max-height: 560px) {
+    .ic-pause { padding: 12px 18px; }
+    .ic-pause h2 { margin: 6px 0; font-size: 20px; }
+    .ic-pause p { margin: 4px 0; font-size: 11px; }
+    .ic-pause-settings { margin: 6px 0 8px; padding: 6px 7px; gap: 4px 6px; }
+    .ic-pause .ic-primary { margin-top: 8px; min-height: 40px; }
+    .ic-pause .ic-small { margin-top: 6px; min-height: 34px; }
+}

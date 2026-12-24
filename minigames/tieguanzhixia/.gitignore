@@ -1,3 +1,13 @@
+# 依赖
 node_modules/
+
+# 渠道 / 打包构建产物（可再生成，不入库；根规则已覆盖 dist/、dist-zip/）
 dist/
+dist2/
+dist-zip/
+
+# 目录联接（由 tools/pipeline.mjs / distribution.mjs link 重建，不入库）
 /vendor/platform
+
+# 宣传剪辑工程过程文件（.mp4 成片由根规则忽略；剪辑工程草稿不入库）
+*.miora

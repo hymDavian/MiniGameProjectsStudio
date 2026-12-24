@@ -21,13 +21,14 @@ export const RANDOM_BATTLE = {
     defense: { interval: 2.2, range: 210, damage: 18 },
     production: { interval: 18, firstDelay: 10, playerCap: 8, allyCap: 7, enemyCap: 7 },
     // 敌方按兵种区分：步卒近战顶线、弓手远程、重卒血厚攻高但走得慢。
+    // attackType / armorType 走共享攻防克制表（src/config/shared/combat.js）。
     enemyKinds: {
-        grunt: { id: 'grunt', name: '步卒', hp: 112, attack: 15, speed: 82, range: 42, interval: 1.25, radius: 12 },
-        archer: { id: 'archer', name: '弓手', hp: 80, attack: 17, speed: 78, range: 150, interval: 1.5, radius: 11 },
-        brute: { id: 'brute', name: '重卒', hp: 190, attack: 23, speed: 70, range: 44, interval: 1.6, radius: 15 },
+        grunt: { id: 'grunt', name: '步卒', attackType: 'normal', armorType: 'light', hp: 112, attack: 15, speed: 82, range: 42, interval: 1.25, radius: 12 },
+        archer: { id: 'archer', name: '弓手', attackType: 'pierce', armorType: 'light', hp: 80, attack: 17, speed: 78, range: 150, interval: 1.5, radius: 11 },
+        brute: { id: 'brute', name: '重卒', attackType: 'normal', armorType: 'heavy', hp: 190, attack: 23, speed: 70, range: 44, interval: 1.6, radius: 15 },
         // 敌医疗兵给附近受伤的敌兵回血；敌飞行兵只有我方远程兵、英雄与箭塔火力能打。
-        medic: { id: 'medic', name: '医疗兵', hp: 100, attack: 10, speed: 80, range: 56, interval: 1.5, radius: 12, heal: { radius: 170, amount: 12, interval: 1.5 } },
-        flyer: { id: 'flyer', name: '飞行兵', hp: 86, attack: 16, speed: 108, range: 112, interval: 1.3, radius: 12, flying: true },
+        medic: { id: 'medic', name: '医疗兵', attackType: 'magic', armorType: 'light', hp: 100, attack: 10, speed: 80, range: 56, interval: 1.5, radius: 12, heal: { radius: 170, amount: 12, interval: 1.5 } },
+        flyer: { id: 'flyer', name: '飞行兵', attackType: 'pierce', armorType: 'air', hp: 86, attack: 16, speed: 108, range: 112, interval: 1.3, radius: 12, flying: true },
     },
     enemyOrder: ['grunt', 'archer', 'brute', 'medic', 'flyer'],
     aggro: { heroSquad: 320, structure: 300, unit: 260, hero: 250 },
@@ -86,7 +87,7 @@ export const RANDOM_BATTLE = {
         // 占下后的收益由工人来这里采运背回王城，不再自动入库。
         dropOffOffset: 60,
     },
-    // 商路遗迹：一次性探索点。要带至少 1 名士兵走到旁边搜一段时间，英雄独自搜不算；
+    // 商路遗迹：一次性探索点。英雄本人靠近（或非工人士兵在场）即可开搜，英雄独自搜也算；
     // 探明后搜出的金与石直接入库（数值沿用战役 RUINS_RULES.reward），不占点位、不能被拆。
     ruins: {
         name: '商路遗迹',
@@ -94,6 +95,14 @@ export const RANDOM_BATTLE = {
         exploreSeconds: 6,
         hp: 9999, w: 108, h: 112, radius: 60,
         edge: 240, baseGap: 480, structureGap: 280,
+    },
+    // 中立功能建筑：商店、雇佣兵营地可争夺，恢复泉水对双方开放。
+    facilities: {
+        edge: 240, baseGap: 520, structureGap: 280, gap: 360,
+        kinds: ['market', 'mercenaryCamp', 'spring'],
+        market: { name: '中立商店', w: 116, h: 112, radius: 58, hp: 900, captureRadius: 180 },
+        mercenaryCamp: { name: '雇佣兵营地', w: 124, h: 116, radius: 60, hp: 900, captureRadius: 180 },
+        spring: { name: '恢复泉水', w: 108, h: 96, radius: 54, hp: 9999, auraRadius: 170 },
     },
     // 地图上的岩石同时是采石来源：每块带真实储量，工人采一趟扣一趟，采完就废。
     rocks: { perRock: 90 },
@@ -119,13 +128,14 @@ export const RANDOM_BATTLE = {
         pointHoldChase: 230,
         returnArrive: 60,
     },
-    // 英雄队伍与装备：带队官是第二个能打的英雄（跟随英雄或守王城，倒下后读秒回城归队）；
-    // 每 dropEvery 个击杀在倒下的敌兵位置掉一件装备，装上后套用局外对应槽位的强化等级。
+    // 英雄队伍与装备：带队官是第二个能打的英雄（跟随英雄或守王城，倒下后 10 秒回城归队）。
+    // Phase 2B：随机战英雄/带队官也使用武器/护甲/饰品 3 槽临时装备（本局重置，不继承战役装备/槽位强化）。
+    // officer 数值与 officerUnit.OFFICER_BASE / OFFICER_REVIVE_SECONDS 保持同一基础值（此处保留给配置读数/兼容）。
     gear: {
         dropEvery: 6,
         maxItems: 12,
         pickupRadius: 90,
-        officer: { hp: 240, attack: 26, range: 58, interval: 1.1, speed: 112, radius: 14, reviveSeconds: 18 },
+        officer: { hp: 180, attack: 16, range: 110, interval: 1.3, speed: 110, radius: 13, reviveSeconds: 10 },
         defs: [
             { id: 'blade', name: '铁刃战剑', slot: 'weapon', attack: 0.16, health: 0 },
             { id: 'maul', name: '破阵战锤', slot: 'weapon', attack: 0.26, health: -0.05 },

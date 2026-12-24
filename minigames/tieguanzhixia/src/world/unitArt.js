@@ -16,6 +16,32 @@ const UNIT_ART = {
     ally_flyer: { path: 'public/images/units/unit_ally_flyer.webp', height: 44, foot: 7 },
     foe_medic: { path: 'public/images/units/unit_foe_medic.webp', height: 40, foot: 5 },
     foe_flyer: { path: 'public/images/units/unit_foe_flyer.webp', height: 44, foot: 6 },
+    ally_crossbow: { path: 'public/images/units/unit_ally_crossbow.webp', height: 36, foot: 3 },
+    neutral_fang_scout: { path: 'public/images/units/unit_neutral_fang_scout.webp', height: 36, foot: 4 },
+    neutral_fang_slinger: { path: 'public/images/units/unit_neutral_fang_slinger.webp', height: 34, foot: 4 },
+    neutral_fang_alpha: { path: 'public/images/units/unit_neutral_fang_alpha.webp', height: 40, foot: 5 },
+    neutral_fang_shaman: { path: 'public/images/units/unit_neutral_fang_shaman.webp', height: 36, foot: 4 },
+    neutral_fang_king: { path: 'public/images/units/unit_neutral_fang_king.webp', height: 44, foot: 5 },
+    neutral_bone_grunt: { path: 'public/images/units/unit_neutral_bone_grunt.webp', height: 36, foot: 4 },
+    neutral_bone_bowman: { path: 'public/images/units/unit_neutral_bone_bowman.webp', height: 34, foot: 4 },
+    neutral_bone_guard: { path: 'public/images/units/unit_neutral_bone_guard.webp', height: 40, foot: 5 },
+    neutral_bone_priest: { path: 'public/images/units/unit_neutral_bone_priest.webp', height: 36, foot: 4 },
+    neutral_bone_knight: { path: 'public/images/units/unit_neutral_bone_knight.webp', height: 42, foot: 5 },
+    neutral_rock_lizard: { path: 'public/images/units/unit_neutral_rock_lizard.webp', height: 36, foot: 4 },
+    neutral_rock_caster: { path: 'public/images/units/unit_neutral_rock_caster.webp', height: 36, foot: 4 },
+    neutral_rock_priest: { path: 'public/images/units/unit_neutral_rock_priest.webp', height: 36, foot: 4 },
+    neutral_rock_behemoth: { path: 'public/images/units/unit_neutral_rock_behemoth.webp', height: 42, foot: 5 },
+    neutral_rock_king: { path: 'public/images/units/unit_neutral_rock_king.webp', height: 46, foot: 6 },
+    neutral_bog_thrall: { path: 'public/images/units/unit_neutral_bog_thrall.webp', height: 36, foot: 4 },
+    neutral_bog_spitter: { path: 'public/images/units/unit_neutral_bog_spitter.webp', height: 34, foot: 4 },
+    neutral_bog_toad: { path: 'public/images/units/unit_neutral_bog_toad.webp', height: 30, foot: 3 },
+    neutral_bog_seer: { path: 'public/images/units/unit_neutral_bog_seer.webp', height: 36, foot: 4 },
+    neutral_bog_mother: { path: 'public/images/units/unit_neutral_bog_mother.webp', height: 42, foot: 5 },
+    neutral_wind_dart: { path: 'public/images/units/unit_neutral_wind_dart.webp', height: 30, foot: 3 },
+    neutral_wind_hawk: { path: 'public/images/units/unit_neutral_wind_hawk.webp', height: 34, foot: 4 },
+    neutral_wind_thrower: { path: 'public/images/units/unit_neutral_wind_thrower.webp', height: 36, foot: 4 },
+    neutral_wind_roc: { path: 'public/images/units/unit_neutral_wind_roc.webp', height: 40, foot: 5 },
+    neutral_wind_priest: { path: 'public/images/units/unit_neutral_wind_priest.webp', height: 36, foot: 4 },
 };
 
 const images = {};
@@ -33,15 +59,27 @@ export function ensureUnitArt() {
 }
 
 // 我方小兵：表里有的兵种用正式图，图片还没加载完或没有登记的兵种仍走程序化造型（按弓手兜底）。
-export function allyArtKey(unit) {
-    const kind = unit && unit.kind ? unit.kind : 'archer';
-    return images['ally_' + kind] ? 'ally_' + kind : '';
+// 雇佣兵复用现成兵种图（暂无独立贴图，缺口登记在更新计划第 4 节）。
+export const UNIT_ART_ALIAS = { bandit: 'shield', boar: 'rider' };
+
+// 现有我方小兵贴图/骨骼属于铁冠人类。新族兵种 id 可与人族重名，所以带 factionId 调用时
+// 只有铁冠才映射到现有资源；其他族返回不存在的美术键，绘制端自然回退程序化造型，不静默贴人族图。
+const ALLY_ART_OWNER = 'iron-crown';
+export function allyArtKey(unit, factionId) {
+    const raw = unit && unit.kind ? unit.kind : 'archer';
+    const faction = factionId || (unit && unit.factionId) || '';
+    if (faction && faction !== ALLY_ART_OWNER) return 'ally_' + faction + '_' + raw;
+    const kind = UNIT_ART_ALIAS[raw] || raw;
+    return 'ally_' + kind;
 }
 
-// 敌方小兵：同样按表取图，缺图时退回程序化造型。
+// 敌方小兵：同样按表取键，缺图时退回程序化造型；中立野怪按 neutralKey 取专属图。
 export function foeArtKey(enemy) {
+    if (enemy && enemy.neutralKey) {
+        return 'neutral_' + enemy.neutralKey;
+    }
     const kind = (enemy && enemy.kind) || 'grunt';
-    return images['foe_' + kind] ? 'foe_' + kind : '';
+    return 'foe_' + kind;
 }
 
 export function unitSprite(key) {

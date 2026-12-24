@@ -271,6 +271,39 @@ function placePoints(rng, bases, structures, terrain, width, height) {
     return list;
 }
 
+// 中立功能建筑（商店 / 雇佣兵营地 / 恢复泉水）：每局各一座，落在野外开阔地，远离营寨与已有建筑。
+function placeFacilities(rng, bases, structures, terrain, width, height) {
+    const cfg = RANDOM_BATTLE.facilities;
+    const walkable = (x, y) => terrainWalkable(terrain, x, y)
+        && !insideAny(terrain.ford, x, y, 40) && !insideAny(terrain.water, x, y, 40)
+        && !insideAny(terrain.rush, x, y, 60) && !insideAny(terrain.cliff, x, y, 60);
+    const list = [];
+    cfg.kinds.forEach((kind, index) => {
+        const spec = cfg[kind];
+        if (!spec) return;
+        for (let attempt = 0; attempt < 200; attempt++) {
+            const x = between(rng, cfg.edge, width - cfg.edge);
+            const y = between(rng, cfg.edge, height - cfg.edge);
+            if (!walkable(x, y)) continue;
+            if (!bases.every(base => Math.hypot(base.x - x, base.y - y) >= cfg.baseGap)) continue;
+            const all = structures.concat(list);
+            if (!all.every(item => Math.hypot(item.x - x, item.y - y) >= cfg.structureGap + (item.radius || 90))) continue;
+            if (!list.every(item => Math.hypot(item.x - x, item.y - y) >= cfg.gap)) continue;
+            const item = {
+                id: 'facility-' + kind, kind, team: 'neutral', faction: 'neutral', name: spec.name,
+                x, y, w: spec.w, h: spec.h, hp: spec.hp, maxHp: spec.hp, radius: spec.radius,
+                alive: true, hurtTime: 0, capture: 0, cooldown: 0,
+                nodeId: 'random-' + kind, colliderId: 'collider:' + kind,
+            };
+            if (spec.captureRadius) item.captureRadius = spec.captureRadius;
+            if (spec.auraRadius) item.auraRadius = spec.auraRadius;
+            list.push(item);
+            break;
+        }
+    });
+    return list;
+}
+
 // 商路遗迹：一次性探索点，不占点位也不参战，只按坐标对齐成一座中立建筑（贴图沿用战役的遗迹图）。
 function placeRuins(rng, bases, structures, terrain, width, height) {
     const cfg = RANDOM_BATTLE.ruins;
@@ -524,8 +557,10 @@ export function generateRandomBattleMap(seed, options) {
         const allStructures = structures.concat(points);
         if (!validateLayout(terrain, bases, allStructures, width, height)) continue;
         // 阶段 4：商路遗迹（一次性探索点）与拦在商路上的落石路障，一起进建筑表与通行校验。
-        const ruins = placeRuins(rng, bases, allStructures, terrain, width, height);
-        const withRuins = ruins ? allStructures.concat([ruins]) : allStructures;
+        const facilities = placeFacilities(rng, bases, allStructures, terrain, width, height);
+        const withFacilities = allStructures.concat(facilities);
+        const ruins = placeRuins(rng, bases, withFacilities, terrain, width, height);
+        const withRuins = ruins ? withFacilities.concat([ruins]) : withFacilities;
         const barricades = placeBarricades(rng, bases, withRuins, terrain, width, height);
         const placed = withRuins.concat(barricades);
         if (!validateLayout(terrain, bases, placed, width, height)) continue;
@@ -535,6 +570,7 @@ export function generateRandomBattleMap(seed, options) {
         // 运行期地图同时带上营寨与地形定义，玩法直接读同一份生成结果。
         map.structures = placed;
         map.points = points;
+        map.facilities = facilities;
         map.ruins = ruins;
         map.barricades = barricades;
         map.rocks = decor.filter(item => item.kind === 'rock').map(item => ({

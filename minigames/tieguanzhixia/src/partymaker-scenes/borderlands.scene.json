@@ -1,7 +1,7 @@
 {
   "format": "partymaker-scene-2d",
   "version": 1,
-  "revision": 20,
+  "revision": 22,
   "sceneId": "borderlands",
   "name": "王城边境 · 九关战役",
   "canvas": {
@@ -2467,8 +2467,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1360.0,
-        "y": 1390.0,
+        "x": 1360,
+        "y": 1390,
         "width": 1801.8,
         "height": 150,
         "rotation": -15.3,
@@ -2514,11 +2514,11 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2750.0,
-        "y": 960.0,
+        "x": 2750,
+        "y": 960,
         "width": 1230.5,
         "height": 120,
-        "rotation": -20.0,
+        "rotation": -20,
         "anchorX": 0.5,
         "anchorY": 0.5
       },
@@ -2561,10 +2561,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2430.0,
-        "y": 1930.0,
-        "width": 400.0,
-        "height": 260.0,
+        "x": 2430,
+        "y": 1930,
+        "width": 400,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -2609,10 +2609,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2430.0,
-        "y": 1930.0,
-        "width": 130.0,
-        "height": 260.0,
+        "x": 2430,
+        "y": 1930,
+        "width": 130,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -2657,10 +2657,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2790.0,
-        "y": 1900.0,
-        "width": 140.0,
-        "height": 240.0,
+        "x": 2790,
+        "y": 1900,
+        "width": 140,
+        "height": 240,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -2705,10 +2705,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1780.0,
-        "y": 1500.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 1780,
+        "y": 1500,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -2753,10 +2753,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2600.0,
-        "y": 1130.0,
-        "width": 200.0,
-        "height": 120.0,
+        "x": 2600,
+        "y": 1130,
+        "width": 200,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -2801,10 +2801,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1340.0,
-        "y": 1300.0,
-        "width": 320.0,
-        "height": 260.0,
+        "x": 1340,
+        "y": 1300,
+        "width": 320,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -2849,10 +2849,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1340.0,
-        "y": 1170.0,
-        "width": 320.0,
-        "height": 24.0,
+        "x": 1340,
+        "y": 1170,
+        "width": 320,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -2898,9 +2898,9 @@
       "sortOffset": 0,
       "transform": {
         "x": 1227.5,
-        "y": 1430.0,
-        "width": 95.0,
-        "height": 24.0,
+        "y": 1430,
+        "width": 95,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -2946,9 +2946,9 @@
       "sortOffset": 0,
       "transform": {
         "x": 1452.5,
-        "y": 1430.0,
-        "width": 95.0,
-        "height": 24.0,
+        "y": 1430,
+        "width": 95,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -2993,10 +2993,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1180.0,
-        "y": 1300.0,
-        "width": 24.0,
-        "height": 260.0,
+        "x": 1180,
+        "y": 1300,
+        "width": 24,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -3041,10 +3041,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1500.0,
-        "y": 1300.0,
-        "width": 24.0,
-        "height": 260.0,
+        "x": 1500,
+        "y": 1300,
+        "width": 24,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -3089,10 +3089,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1340.0,
-        "y": 1465.0,
-        "width": 130.0,
-        "height": 120.0,
+        "x": 1340,
+        "y": 1465,
+        "width": 130,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -3661,8 +3661,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1560.0,
-        "y": 910.0,
+        "x": 1560,
+        "y": 910,
         "width": 2095.8,
         "height": 150,
         "rotation": 10.8,
@@ -3708,8 +3708,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2940.0,
-        "y": 930.0,
+        "x": 2940,
+        "y": 930,
         "width": 892.6,
         "height": 120,
         "rotation": -24.1,
@@ -3755,10 +3755,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1180.0,
-        "y": 1260.0,
-        "width": 200.0,
-        "height": 400.0,
+        "x": 1180,
+        "y": 1260,
+        "width": 200,
+        "height": 400,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -3803,10 +3803,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1180.0,
-        "y": 1370.0,
-        "width": 200.0,
-        "height": 150.0,
+        "x": 1180,
+        "y": 1370,
+        "width": 200,
+        "height": 150,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -3851,10 +3851,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1180.0,
-        "y": 880.0,
-        "width": 200.0,
-        "height": 360.0,
+        "x": 1180,
+        "y": 880,
+        "width": 200,
+        "height": 360,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -3899,10 +3899,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1500.0,
-        "y": 1700.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 1500,
+        "y": 1700,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -3947,10 +3947,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2420.0,
-        "y": 1440.0,
-        "width": 220.0,
-        "height": 110.0,
+        "x": 2420,
+        "y": 1440,
+        "width": 220,
+        "height": 110,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -3995,10 +3995,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2120.0,
-        "y": 820.0,
-        "width": 380.0,
-        "height": 280.0,
+        "x": 2120,
+        "y": 820,
+        "width": 380,
+        "height": 280,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -4043,10 +4043,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2120.0,
-        "y": 680.0,
-        "width": 380.0,
-        "height": 24.0,
+        "x": 2120,
+        "y": 680,
+        "width": 380,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -4091,10 +4091,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1970.0,
-        "y": 960.0,
-        "width": 80.0,
-        "height": 24.0,
+        "x": 1970,
+        "y": 960,
+        "width": 80,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -4139,10 +4139,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2230.0,
-        "y": 960.0,
-        "width": 160.0,
-        "height": 24.0,
+        "x": 2230,
+        "y": 960,
+        "width": 160,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -4187,10 +4187,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1930.0,
-        "y": 820.0,
-        "width": 24.0,
-        "height": 280.0,
+        "x": 1930,
+        "y": 820,
+        "width": 24,
+        "height": 280,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -4235,10 +4235,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2310.0,
-        "y": 820.0,
-        "width": 24.0,
-        "height": 280.0,
+        "x": 2310,
+        "y": 820,
+        "width": 24,
+        "height": 280,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -4283,10 +4283,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2080.0,
-        "y": 995.0,
-        "width": 140.0,
-        "height": 120.0,
+        "x": 2080,
+        "y": 995,
+        "width": 140,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -4855,8 +4855,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1465.0,
-        "y": 1330.0,
+        "x": 1465,
+        "y": 1330,
         "width": 2200.2,
         "height": 150,
         "rotation": -36.1,
@@ -4902,8 +4902,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2805.0,
-        "y": 560.0,
+        "x": 2805,
+        "y": 560,
         "width": 1050.4,
         "height": 120,
         "rotation": -16.4,
@@ -4949,10 +4949,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1800.0,
-        "y": 700.0,
-        "width": 360.0,
-        "height": 280.0,
+        "x": 1800,
+        "y": 700,
+        "width": 360,
+        "height": 280,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -4997,10 +4997,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1800.0,
-        "y": 480.0,
-        "width": 360.0,
-        "height": 160.0,
+        "x": 1800,
+        "y": 480,
+        "width": 360,
+        "height": 160,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -5045,10 +5045,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1980.0,
-        "y": 1000.0,
-        "width": 220.0,
-        "height": 120.0,
+        "x": 1980,
+        "y": 1000,
+        "width": 220,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -5093,10 +5093,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1350.0,
-        "y": 1380.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 1350,
+        "y": 1380,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -5141,10 +5141,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2620.0,
-        "y": 1420.0,
-        "width": 320.0,
-        "height": 260.0,
+        "x": 2620,
+        "y": 1420,
+        "width": 320,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -5189,10 +5189,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2620.0,
-        "y": 1290.0,
-        "width": 320.0,
-        "height": 24.0,
+        "x": 2620,
+        "y": 1290,
+        "width": 320,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -5238,9 +5238,9 @@
       "sortOffset": 0,
       "transform": {
         "x": 2547.5,
-        "y": 1550.0,
-        "width": 175.0,
-        "height": 24.0,
+        "y": 1550,
+        "width": 175,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -5285,10 +5285,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2460.0,
-        "y": 1420.0,
-        "width": 24.0,
-        "height": 260.0,
+        "x": 2460,
+        "y": 1420,
+        "width": 24,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -5333,10 +5333,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2780.0,
-        "y": 1420.0,
-        "width": 24.0,
-        "height": 260.0,
+        "x": 2780,
+        "y": 1420,
+        "width": 24,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -5381,10 +5381,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2700.0,
-        "y": 1585.0,
-        "width": 130.0,
-        "height": 120.0,
+        "x": 2700,
+        "y": 1585,
+        "width": 130,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -6583,8 +6583,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2130.0,
-        "y": 1460.0,
+        "x": 2130,
+        "y": 1460,
         "width": 1596.9,
         "height": 150,
         "rotation": -34.9,
@@ -6630,8 +6630,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3070.0,
-        "y": 910.0,
+        "x": 3070,
+        "y": 910,
         "width": 717.9,
         "height": 120,
         "rotation": -19.5,
@@ -6677,10 +6677,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 880.0,
-        "y": 1450.0,
-        "width": 180.0,
-        "height": 520.0,
+        "x": 880,
+        "y": 1450,
+        "width": 180,
+        "height": 520,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -6725,10 +6725,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2180.0,
-        "y": 1150.0,
-        "width": 180.0,
-        "height": 660.0,
+        "x": 2180,
+        "y": 1150,
+        "width": 180,
+        "height": 660,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -6773,10 +6773,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 880.0,
-        "y": 1640.0,
-        "width": 180.0,
-        "height": 130.0,
+        "x": 880,
+        "y": 1640,
+        "width": 180,
+        "height": 130,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -6821,10 +6821,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2180.0,
-        "y": 960.0,
-        "width": 180.0,
-        "height": 150.0,
+        "x": 2180,
+        "y": 960,
+        "width": 180,
+        "height": 150,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -6869,10 +6869,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2180.0,
-        "y": 1350.0,
-        "width": 180.0,
-        "height": 150.0,
+        "x": 2180,
+        "y": 1350,
+        "width": 180,
+        "height": 150,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -6917,10 +6917,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2180.0,
-        "y": 660.0,
-        "width": 180.0,
-        "height": 320.0,
+        "x": 2180,
+        "y": 660,
+        "width": 180,
+        "height": 320,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -6965,10 +6965,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1680.0,
-        "y": 1380.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 1680,
+        "y": 1380,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -7013,10 +7013,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2780.0,
-        "y": 1430.0,
-        "width": 220.0,
-        "height": 120.0,
+        "x": 2780,
+        "y": 1430,
+        "width": 220,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -7061,10 +7061,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1600.0,
-        "y": 1080.0,
-        "width": 220.0,
-        "height": 110.0,
+        "x": 1600,
+        "y": 1080,
+        "width": 220,
+        "height": 110,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -7109,10 +7109,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1160.0,
-        "y": 1420.0,
-        "width": 300.0,
-        "height": 220.0,
+        "x": 1160,
+        "y": 1420,
+        "width": 300,
+        "height": 220,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -7157,10 +7157,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1160.0,
-        "y": 1310.0,
-        "width": 300.0,
-        "height": 24.0,
+        "x": 1160,
+        "y": 1310,
+        "width": 300,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -7205,10 +7205,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1080.0,
-        "y": 1530.0,
-        "width": 140.0,
-        "height": 24.0,
+        "x": 1080,
+        "y": 1530,
+        "width": 140,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -7253,10 +7253,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1290.0,
-        "y": 1530.0,
-        "width": 40.0,
-        "height": 24.0,
+        "x": 1290,
+        "y": 1530,
+        "width": 40,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -7301,10 +7301,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1010.0,
-        "y": 1420.0,
-        "width": 24.0,
-        "height": 220.0,
+        "x": 1010,
+        "y": 1420,
+        "width": 24,
+        "height": 220,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -7349,10 +7349,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1310.0,
-        "y": 1420.0,
-        "width": 24.0,
-        "height": 220.0,
+        "x": 1310,
+        "y": 1420,
+        "width": 24,
+        "height": 220,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -7397,10 +7397,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1210.0,
-        "y": 1565.0,
-        "width": 120.0,
-        "height": 120.0,
+        "x": 1210,
+        "y": 1565,
+        "width": 120,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8431,8 +8431,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1640.0,
-        "y": 1535.0,
+        "x": 1640,
+        "y": 1535,
         "width": 2112.9,
         "height": 150,
         "rotation": -6.4,
@@ -8478,9 +8478,9 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2995.0,
-        "y": 1070.0,
-        "width": 1029.0,
+        "x": 2995,
+        "y": 1070,
+        "width": 1029,
         "height": 120,
         "rotation": -46.3,
         "anchorX": 0.5,
@@ -8525,10 +8525,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2000.0,
-        "y": 1500.0,
-        "width": 200.0,
-        "height": 1000.0,
+        "x": 2000,
+        "y": 1500,
+        "width": 200,
+        "height": 1000,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8573,10 +8573,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2000.0,
-        "y": 1890.0,
-        "width": 200.0,
-        "height": 200.0,
+        "x": 2000,
+        "y": 1890,
+        "width": 200,
+        "height": 200,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8621,10 +8621,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2000.0,
-        "y": 780.0,
-        "width": 200.0,
-        "height": 440.0,
+        "x": 2000,
+        "y": 780,
+        "width": 200,
+        "height": 440,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8669,10 +8669,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2380.0,
-        "y": 1520.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 2380,
+        "y": 1520,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8717,10 +8717,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1450.0,
-        "y": 1660.0,
-        "width": 220.0,
-        "height": 130.0,
+        "x": 1450,
+        "y": 1660,
+        "width": 220,
+        "height": 130,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8765,10 +8765,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2740.0,
-        "y": 860.0,
-        "width": 320.0,
-        "height": 260.0,
+        "x": 2740,
+        "y": 860,
+        "width": 320,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8813,10 +8813,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2740.0,
-        "y": 730.0,
-        "width": 320.0,
-        "height": 24.0,
+        "x": 2740,
+        "y": 730,
+        "width": 320,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8862,9 +8862,9 @@
       "sortOffset": 0,
       "transform": {
         "x": 2607.5,
-        "y": 990.0,
-        "width": 55.0,
-        "height": 24.0,
+        "y": 990,
+        "width": 55,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8910,9 +8910,9 @@
       "sortOffset": 0,
       "transform": {
         "x": 2832.5,
-        "y": 990.0,
-        "width": 135.0,
-        "height": 24.0,
+        "y": 990,
+        "width": 135,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -8957,10 +8957,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2580.0,
-        "y": 860.0,
-        "width": 24.0,
-        "height": 260.0,
+        "x": 2580,
+        "y": 860,
+        "width": 24,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -9005,10 +9005,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2900.0,
-        "y": 860.0,
-        "width": 24.0,
-        "height": 260.0,
+        "x": 2900,
+        "y": 860,
+        "width": 24,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -9053,10 +9053,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2700.0,
-        "y": 1025.0,
-        "width": 130.0,
-        "height": 120.0,
+        "x": 2700,
+        "y": 1025,
+        "width": 130,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10171,8 +10171,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1600.0,
-        "y": 1360.0,
+        "x": 1600,
+        "y": 1360,
         "width": 2063.6,
         "height": 150,
         "rotation": 3.4,
@@ -10218,8 +10218,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2960.0,
-        "y": 1090.0,
+        "x": 2960,
+        "y": 1090,
         "width": 1036.7,
         "height": 120,
         "rotation": -42.5,
@@ -10265,10 +10265,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2160.0,
-        "y": 1400.0,
-        "width": 400.0,
-        "height": 620.0,
+        "x": 2160,
+        "y": 1400,
+        "width": 400,
+        "height": 620,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10313,10 +10313,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2160.0,
-        "y": 1630.0,
-        "width": 400.0,
-        "height": 150.0,
+        "x": 2160,
+        "y": 1630,
+        "width": 400,
+        "height": 150,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10361,10 +10361,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2840.0,
-        "y": 1700.0,
-        "width": 200.0,
-        "height": 320.0,
+        "x": 2840,
+        "y": 1700,
+        "width": 200,
+        "height": 320,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10409,10 +10409,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1500.0,
-        "y": 1150.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 1500,
+        "y": 1150,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10457,10 +10457,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2520.0,
-        "y": 1560.0,
-        "width": 220.0,
-        "height": 120.0,
+        "x": 2520,
+        "y": 1560,
+        "width": 220,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10505,10 +10505,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2760.0,
-        "y": 820.0,
-        "width": 340.0,
-        "height": 260.0,
+        "x": 2760,
+        "y": 820,
+        "width": 340,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10553,10 +10553,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2760.0,
-        "y": 690.0,
-        "width": 340.0,
-        "height": 24.0,
+        "x": 2760,
+        "y": 690,
+        "width": 340,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10602,9 +10602,9 @@
       "sortOffset": 0,
       "transform": {
         "x": 2662.5,
-        "y": 950.0,
-        "width": 145.0,
-        "height": 24.0,
+        "y": 950,
+        "width": 145,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10650,9 +10650,9 @@
       "sortOffset": 0,
       "transform": {
         "x": 2897.5,
-        "y": 950.0,
-        "width": 65.0,
-        "height": 24.0,
+        "y": 950,
+        "width": 65,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10697,10 +10697,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2590.0,
-        "y": 820.0,
-        "width": 24.0,
-        "height": 260.0,
+        "x": 2590,
+        "y": 820,
+        "width": 24,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10745,10 +10745,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2930.0,
-        "y": 820.0,
-        "width": 24.0,
-        "height": 260.0,
+        "x": 2930,
+        "y": 820,
+        "width": 24,
+        "height": 260,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -10793,10 +10793,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2800.0,
-        "y": 985.0,
-        "width": 130.0,
-        "height": 120.0,
+        "x": 2800,
+        "y": 985,
+        "width": 130,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -11995,8 +11995,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1470.0,
-        "y": 1420.0,
+        "x": 1470,
+        "y": 1420,
         "width": 1958.7,
         "height": 150,
         "rotation": -23.6,
@@ -12042,8 +12042,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2760.0,
-        "y": 780.0,
+        "x": 2760,
+        "y": 780,
         "width": 1047.9,
         "height": 120,
         "rotation": -31.8,
@@ -12089,10 +12089,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2920.0,
-        "y": 1060.0,
-        "width": 900.0,
-        "height": 160.0,
+        "x": 2920,
+        "y": 1060,
+        "width": 900,
+        "height": 160,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12137,10 +12137,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2880.0,
-        "y": 1060.0,
-        "width": 220.0,
-        "height": 160.0,
+        "x": 2880,
+        "y": 1060,
+        "width": 220,
+        "height": 160,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12185,10 +12185,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3230.0,
-        "y": 1060.0,
-        "width": 320.0,
-        "height": 160.0,
+        "x": 3230,
+        "y": 1060,
+        "width": 320,
+        "height": 160,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12233,10 +12233,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1960.0,
-        "y": 1400.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 1960,
+        "y": 1400,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12281,10 +12281,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2620.0,
-        "y": 1460.0,
-        "width": 220.0,
-        "height": 120.0,
+        "x": 2620,
+        "y": 1460,
+        "width": 220,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12329,10 +12329,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3140.0,
-        "y": 470.0,
-        "width": 1280.0,
-        "height": 760.0,
+        "x": 3140,
+        "y": 470,
+        "width": 1280,
+        "height": 760,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12377,10 +12377,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3140.0,
-        "y": 90.0,
-        "width": 1280.0,
-        "height": 24.0,
+        "x": 3140,
+        "y": 90,
+        "width": 1280,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12425,10 +12425,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2620.0,
-        "y": 850.0,
-        "width": 240.0,
-        "height": 24.0,
+        "x": 2620,
+        "y": 850,
+        "width": 240,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12473,10 +12473,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3380.0,
-        "y": 850.0,
-        "width": 800.0,
-        "height": 24.0,
+        "x": 3380,
+        "y": 850,
+        "width": 800,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12521,10 +12521,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2500.0,
-        "y": 470.0,
-        "width": 24.0,
-        "height": 760.0,
+        "x": 2500,
+        "y": 470,
+        "width": 24,
+        "height": 760,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12569,10 +12569,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3780.0,
-        "y": 470.0,
-        "width": 24.0,
-        "height": 760.0,
+        "x": 3780,
+        "y": 470,
+        "width": 24,
+        "height": 760,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -12617,10 +12617,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2860.0,
-        "y": 885.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 2860,
+        "y": 885,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13441,8 +13441,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1560.0,
-        "y": 1560.0,
+        "x": 1560,
+        "y": 1560,
         "width": 2000.3,
         "height": 150,
         "rotation": -8.3,
@@ -13488,8 +13488,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2925.0,
-        "y": 1090.0,
+        "x": 2925,
+        "y": 1090,
         "width": 1104.8,
         "height": 120,
         "rotation": -39.2,
@@ -13535,10 +13535,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2880.0,
-        "y": 900.0,
-        "width": 220.0,
-        "height": 900.0,
+        "x": 2880,
+        "y": 900,
+        "width": 220,
+        "height": 900,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13583,10 +13583,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2880.0,
-        "y": 1230.0,
-        "width": 220.0,
-        "height": 180.0,
+        "x": 2880,
+        "y": 1230,
+        "width": 220,
+        "height": 180,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13631,10 +13631,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2880.0,
-        "y": 620.0,
-        "width": 220.0,
-        "height": 340.0,
+        "x": 2880,
+        "y": 620,
+        "width": 220,
+        "height": 340,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13679,10 +13679,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1680.0,
-        "y": 1420.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 1680,
+        "y": 1420,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13727,10 +13727,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2320.0,
-        "y": 1700.0,
-        "width": 220.0,
-        "height": 120.0,
+        "x": 2320,
+        "y": 1700,
+        "width": 220,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13775,10 +13775,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1900.0,
-        "y": 860.0,
-        "width": 320.0,
-        "height": 240.0,
+        "x": 1900,
+        "y": 860,
+        "width": 320,
+        "height": 240,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13823,10 +13823,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1900.0,
-        "y": 740.0,
-        "width": 320.0,
-        "height": 24.0,
+        "x": 1900,
+        "y": 740,
+        "width": 320,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13872,9 +13872,9 @@
       "sortOffset": 0,
       "transform": {
         "x": 1787.5,
-        "y": 980.0,
-        "width": 95.0,
-        "height": 24.0,
+        "y": 980,
+        "width": 95,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13920,9 +13920,9 @@
       "sortOffset": 0,
       "transform": {
         "x": 2012.5,
-        "y": 980.0,
-        "width": 95.0,
-        "height": 24.0,
+        "y": 980,
+        "width": 95,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -13967,10 +13967,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1740.0,
-        "y": 860.0,
-        "width": 24.0,
-        "height": 240.0,
+        "x": 1740,
+        "y": 860,
+        "width": 24,
+        "height": 240,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -14015,10 +14015,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2060.0,
-        "y": 860.0,
-        "width": 24.0,
-        "height": 240.0,
+        "x": 2060,
+        "y": 860,
+        "width": 24,
+        "height": 240,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -14063,10 +14063,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1900.0,
-        "y": 1015.0,
-        "width": 130.0,
-        "height": 120.0,
+        "x": 1900,
+        "y": 1015,
+        "width": 130,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15307,8 +15307,8 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1630.0,
-        "y": 1550.0,
+        "x": 1630,
+        "y": 1550,
         "width": 2141.7,
         "height": 150,
         "rotation": -8.3,
@@ -15354,9 +15354,9 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2980.0,
-        "y": 980.0,
-        "width": 1116.0,
+        "x": 2980,
+        "y": 980,
+        "width": 1116,
         "height": 120,
         "rotation": -52.7,
         "anchorX": 0.5,
@@ -15401,10 +15401,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2310.0,
-        "y": 1435.0,
-        "width": 200.0,
-        "height": 870.0,
+        "x": 2310,
+        "y": 1435,
+        "width": 200,
+        "height": 870,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15449,10 +15449,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2310.0,
-        "y": 1740.0,
-        "width": 200.0,
-        "height": 190.0,
+        "x": 2310,
+        "y": 1740,
+        "width": 200,
+        "height": 190,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15497,10 +15497,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2310.0,
-        "y": 925.0,
-        "width": 200.0,
-        "height": 150.0,
+        "x": 2310,
+        "y": 925,
+        "width": 200,
+        "height": 150,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15545,10 +15545,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 1700.0,
-        "y": 1360.0,
-        "width": 240.0,
-        "height": 120.0,
+        "x": 1700,
+        "y": 1360,
+        "width": 240,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15593,10 +15593,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2660.0,
-        "y": 1600.0,
-        "width": 220.0,
-        "height": 120.0,
+        "x": 2660,
+        "y": 1600,
+        "width": 220,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15641,10 +15641,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3200.0,
-        "y": 470.0,
-        "width": 1200.0,
-        "height": 780.0,
+        "x": 3200,
+        "y": 470,
+        "width": 1200,
+        "height": 780,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15689,10 +15689,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3200.0,
-        "y": 80.0,
-        "width": 1200.0,
-        "height": 24.0,
+        "x": 3200,
+        "y": 80,
+        "width": 1200,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15737,10 +15737,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2740.0,
-        "y": 860.0,
-        "width": 280.0,
-        "height": 24.0,
+        "x": 2740,
+        "y": 860,
+        "width": 280,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15785,10 +15785,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3440.0,
-        "y": 860.0,
-        "width": 720.0,
-        "height": 24.0,
+        "x": 3440,
+        "y": 860,
+        "width": 720,
+        "height": 24,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15833,10 +15833,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2600.0,
-        "y": 225.0,
-        "width": 24.0,
-        "height": 290.0,
+        "x": 2600,
+        "y": 225,
+        "width": 24,
+        "height": 290,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15881,10 +15881,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2600.0,
-        "y": 715.0,
-        "width": 24.0,
-        "height": 290.0,
+        "x": 2600,
+        "y": 715,
+        "width": 24,
+        "height": 290,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15929,10 +15929,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 3800.0,
-        "y": 470.0,
-        "width": 24.0,
-        "height": 780.0,
+        "x": 3800,
+        "y": 470,
+        "width": 24,
+        "height": 780,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -15977,10 +15977,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2980.0,
-        "y": 895.0,
-        "width": 200.0,
-        "height": 120.0,
+        "x": 2980,
+        "y": 895,
+        "width": 200,
+        "height": 120,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -16025,10 +16025,10 @@
       "sortAnchorY": 0,
       "sortOffset": 0,
       "transform": {
-        "x": 2565.0,
-        "y": 470.0,
-        "width": 120.0,
-        "height": 200.0,
+        "x": 2565,
+        "y": 470,
+        "width": 120,
+        "height": 200,
         "rotation": 0,
         "anchorX": 0.5,
         "anchorY": 0.5
@@ -17040,7 +17040,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 611.5,
-        "y": 1831.0,
+        "y": 1831,
         "width": 110,
         "height": 187,
         "rotation": 0,
@@ -17129,7 +17129,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3444.0,
+        "x": 3444,
         "y": 2177.5,
         "width": 110,
         "height": 187,
@@ -17219,8 +17219,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 608.0,
-        "y": 2142.0,
+        "x": 608,
+        "y": 2142,
         "width": 130,
         "height": 195,
         "rotation": 0,
@@ -17354,8 +17354,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2033.0,
-        "y": 542.0,
+        "x": 2033,
+        "y": 542,
         "width": 130,
         "height": 195,
         "rotation": 0,
@@ -17399,8 +17399,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 414.0,
-        "y": 1744.0,
+        "x": 414,
+        "y": 1744,
         "width": 140,
         "height": 238,
         "rotation": 0,
@@ -17490,7 +17490,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 2705.5,
-        "y": 1796.0,
+        "y": 1796,
         "width": 110,
         "height": 176,
         "rotation": 0,
@@ -17535,7 +17535,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 2582.5,
-        "y": 510.0,
+        "y": 510,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -17580,7 +17580,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1048.5,
-        "y": 1118.0,
+        "y": 1118,
         "width": 120,
         "height": 192,
         "rotation": 0,
@@ -17624,7 +17624,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1966.0,
+        "x": 1966,
         "y": 1729.5,
         "width": 120,
         "height": 192,
@@ -17759,7 +17759,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3336.0,
+        "x": 3336,
         "y": 1329.5,
         "width": 160,
         "height": 100,
@@ -17804,7 +17804,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2565.0,
+        "x": 2565,
         "y": 642.5,
         "width": 160,
         "height": 100,
@@ -17895,7 +17895,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1603.5,
-        "y": 1996.0,
+        "y": 1996,
         "width": 140,
         "height": 238,
         "rotation": 0,
@@ -17939,8 +17939,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3316.0,
-        "y": 2067.0,
+        "x": 3316,
+        "y": 2067,
         "width": 140,
         "height": 238,
         "rotation": 0,
@@ -17984,8 +17984,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2467.0,
-        "y": 585.0,
+        "x": 2467,
+        "y": 585,
         "width": 120,
         "height": 192,
         "rotation": 0,
@@ -18030,7 +18030,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 256.5,
-        "y": 2134.0,
+        "y": 2134,
         "width": 120,
         "height": 180,
         "rotation": 0,
@@ -18075,7 +18075,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1660.5,
-        "y": 2268.0,
+        "y": 2268,
         "width": 120,
         "height": 204,
         "rotation": 0,
@@ -18119,7 +18119,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3243.0,
+        "x": 3243,
         "y": 1325.5,
         "width": 120,
         "height": 192,
@@ -18164,8 +18164,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1983.0,
-        "y": 391.0,
+        "x": 1983,
+        "y": 391,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -18209,8 +18209,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 828.0,
-        "y": 1334.0,
+        "x": 828,
+        "y": 1334,
         "width": 120,
         "height": 204,
         "rotation": 0,
@@ -18255,7 +18255,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1497.5,
-        "y": 1860.0,
+        "y": 1860,
         "width": 140,
         "height": 224,
         "rotation": 0,
@@ -18344,8 +18344,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2635.0,
-        "y": 586.0,
+        "x": 2635,
+        "y": 586,
         "width": 110,
         "height": 187,
         "rotation": 0,
@@ -18390,7 +18390,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 414.5,
-        "y": 1992.0,
+        "y": 1992,
         "width": 130,
         "height": 221,
         "rotation": 0,
@@ -18435,7 +18435,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1985.5,
-        "y": 2213.0,
+        "y": 2213,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -18479,8 +18479,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3286.0,
-        "y": 1766.0,
+        "x": 3286,
+        "y": 1766,
         "width": 130,
         "height": 195,
         "rotation": 0,
@@ -18524,8 +18524,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2254.0,
-        "y": 521.0,
+        "x": 2254,
+        "y": 521,
         "width": 120,
         "height": 180,
         "rotation": 0,
@@ -18614,7 +18614,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2116.0,
+        "x": 2116,
         "y": 2189.5,
         "width": 160,
         "height": 100,
@@ -18705,7 +18705,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 2689.5,
-        "y": 414.0,
+        "y": 414,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -18794,8 +18794,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 816.0,
-        "y": 1177.0,
+        "x": 816,
+        "y": 1177,
         "width": 130,
         "height": 221,
         "rotation": 0,
@@ -18840,7 +18840,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 2013.5,
-        "y": 2093.0,
+        "y": 2093,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -18885,7 +18885,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3028.5,
-        "y": 2037.0,
+        "y": 2037,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -18930,7 +18930,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3204.5,
-        "y": 1584.0,
+        "y": 1584,
         "width": 120,
         "height": 180,
         "rotation": 0,
@@ -18974,8 +18974,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1507.0,
-        "y": 443.0,
+        "x": 1507,
+        "y": 443,
         "width": 110,
         "height": 165,
         "rotation": 0,
@@ -19019,7 +19019,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 530.0,
+        "x": 530,
         "y": 1498.5,
         "width": 130,
         "height": 208,
@@ -19065,7 +19065,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1540.5,
-        "y": 1715.0,
+        "y": 1715,
         "width": 130,
         "height": 195,
         "rotation": 0,
@@ -19155,7 +19155,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3587.5,
-        "y": 1292.0,
+        "y": 1292,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -19200,7 +19200,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1227.5,
-        "y": 319.0,
+        "y": 319,
         "width": 110,
         "height": 187,
         "rotation": 0,
@@ -19244,8 +19244,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 613.0,
-        "y": 2186.0,
+        "x": 613,
+        "y": 2186,
         "width": 120,
         "height": 192,
         "rotation": 0,
@@ -19334,8 +19334,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2350.0,
-        "y": 2048.0,
+        "x": 2350,
+        "y": 2048,
         "width": 110,
         "height": 187,
         "rotation": 0,
@@ -19379,7 +19379,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3141.0,
+        "x": 3141,
         "y": 1741.5,
         "width": 120,
         "height": 192,
@@ -19425,7 +19425,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1357.5,
-        "y": 599.0,
+        "y": 599,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -19470,7 +19470,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1144.5,
-        "y": 1453.0,
+        "y": 1453,
         "width": 140,
         "height": 238,
         "rotation": 0,
@@ -19605,7 +19605,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3553.5,
-        "y": 1092.0,
+        "y": 1092,
         "width": 120,
         "height": 192,
         "rotation": 0,
@@ -19694,8 +19694,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 566.0,
-        "y": 1329.0,
+        "x": 566,
+        "y": 1329,
         "width": 130,
         "height": 221,
         "rotation": 0,
@@ -19739,7 +19739,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1710.0,
+        "x": 1710,
         "y": 1826.5,
         "width": 140,
         "height": 210,
@@ -19784,7 +19784,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2515.0,
+        "x": 2515,
         "y": 1942.5,
         "width": 120,
         "height": 180,
@@ -19875,7 +19875,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1301.5,
-        "y": 445.0,
+        "y": 445,
         "width": 110,
         "height": 176,
         "rotation": 0,
@@ -19965,7 +19965,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 171.5,
-        "y": 1777.0,
+        "y": 1777,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -20055,7 +20055,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 2252.5,
-        "y": 2215.0,
+        "y": 2215,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -20099,7 +20099,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3132.0,
+        "x": 3132,
         "y": 1232.5,
         "width": 160,
         "height": 100,
@@ -20144,7 +20144,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 847.0,
+        "x": 847,
         "y": 2222.5,
         "width": 160,
         "height": 100,
@@ -20189,7 +20189,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 287.0,
+        "x": 287,
         "y": 2089.5,
         "width": 110,
         "height": 176,
@@ -20234,7 +20234,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2002.0,
+        "x": 2002,
         "y": 2010.5,
         "width": 110,
         "height": 165,
@@ -20279,7 +20279,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2835.0,
+        "x": 2835,
         "y": 1228.5,
         "width": 120,
         "height": 192,
@@ -20325,7 +20325,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3199.5,
-        "y": 295.0,
+        "y": 295,
         "width": 140,
         "height": 224,
         "rotation": 0,
@@ -20414,7 +20414,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2168.0,
+        "x": 2168,
         "y": 2313.5,
         "width": 110,
         "height": 187,
@@ -20459,8 +20459,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2655.0,
-        "y": 1311.0,
+        "x": 2655,
+        "y": 1311,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -20504,8 +20504,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3010.0,
-        "y": 295.0,
+        "x": 3010,
+        "y": 295,
         "width": 120,
         "height": 204,
         "rotation": 0,
@@ -20550,7 +20550,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 277.5,
-        "y": 1482.0,
+        "y": 1482,
         "width": 130,
         "height": 195,
         "rotation": 0,
@@ -20640,7 +20640,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3209.5,
-        "y": 1112.0,
+        "y": 1112,
         "width": 120,
         "height": 180,
         "rotation": 0,
@@ -20684,8 +20684,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2818.0,
-        "y": 433.0,
+        "x": 2818,
+        "y": 433,
         "width": 120,
         "height": 180,
         "rotation": 0,
@@ -20730,7 +20730,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 670.5,
-        "y": 2184.0,
+        "y": 2184,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -20819,8 +20819,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3638.0,
-        "y": 1268.0,
+        "x": 3638,
+        "y": 1268,
         "width": 110,
         "height": 187,
         "rotation": 0,
@@ -21000,7 +21000,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 508.5,
-        "y": 1979.0,
+        "y": 1979,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -21135,7 +21135,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 2729.5,
-        "y": 265.0,
+        "y": 265,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -21180,7 +21180,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 674.5,
-        "y": 1348.0,
+        "y": 1348,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -21224,7 +21224,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 839.0,
+        "x": 839,
         "y": 2141.5,
         "width": 120,
         "height": 204,
@@ -21269,7 +21269,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1658.0,
+        "x": 1658,
         "y": 1650.5,
         "width": 130,
         "height": 221,
@@ -21315,7 +21315,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 2673.5,
-        "y": 2034.0,
+        "y": 2034,
         "width": 120,
         "height": 192,
         "rotation": 0,
@@ -21404,7 +21404,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2025.0,
+        "x": 2025,
         "y": 468.5,
         "width": 110,
         "height": 187,
@@ -21449,8 +21449,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 272.0,
-        "y": 2157.0,
+        "x": 272,
+        "y": 2157,
         "width": 140,
         "height": 224,
         "rotation": 0,
@@ -21494,8 +21494,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1716.0,
-        "y": 2220.0,
+        "x": 1716,
+        "y": 2220,
         "width": 140,
         "height": 224,
         "rotation": 0,
@@ -21540,7 +21540,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 2470.5,
-        "y": 2158.0,
+        "y": 2158,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -21584,8 +21584,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3151.0,
-        "y": 1667.0,
+        "x": 3151,
+        "y": 1667,
         "width": 130,
         "height": 195,
         "rotation": 0,
@@ -21630,7 +21630,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1871.5,
-        "y": 364.0,
+        "y": 364,
         "width": 120,
         "height": 204,
         "rotation": 0,
@@ -21675,7 +21675,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 445.5,
-        "y": 2086.0,
+        "y": 2086,
         "width": 120,
         "height": 180,
         "rotation": 0,
@@ -21719,7 +21719,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1522.0,
+        "x": 1522,
         "y": 1994.5,
         "width": 130,
         "height": 208,
@@ -21765,7 +21765,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 2408.5,
-        "y": 1621.0,
+        "y": 1621,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -21809,7 +21809,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3272.0,
+        "x": 3272,
         "y": 1732.5,
         "width": 120,
         "height": 192,
@@ -21854,7 +21854,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2791.0,
+        "x": 2791,
         "y": 578.5,
         "width": 110,
         "height": 165,
@@ -21989,7 +21989,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1631.0,
+        "x": 1631,
         "y": 2006.5,
         "width": 160,
         "height": 100,
@@ -22034,7 +22034,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2295.0,
+        "x": 2295,
         "y": 1641.5,
         "width": 160,
         "height": 100,
@@ -22080,7 +22080,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3123.5,
-        "y": 1892.0,
+        "y": 1892,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -22124,8 +22124,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 162.0,
-        "y": 1979.0,
+        "x": 162,
+        "y": 1979,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -22169,7 +22169,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 608.0,
+        "x": 608,
         "y": 2077.5,
         "width": 110,
         "height": 165,
@@ -22214,8 +22214,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1612.0,
-        "y": 2167.0,
+        "x": 1612,
+        "y": 2167,
         "width": 130,
         "height": 195,
         "rotation": 0,
@@ -22304,7 +22304,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1481.0,
+        "x": 1481,
         "y": 620.5,
         "width": 110,
         "height": 187,
@@ -22350,7 +22350,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3514.5,
-        "y": 1413.0,
+        "y": 1413,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -22394,8 +22394,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1037.0,
-        "y": 1773.0,
+        "x": 1037,
+        "y": 1773,
         "width": 120,
         "height": 192,
         "rotation": 0,
@@ -22440,7 +22440,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1730.5,
-        "y": 2115.0,
+        "y": 2115,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -22484,7 +22484,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3177.0,
+        "x": 3177,
         "y": 2097.5,
         "width": 130,
         "height": 208,
@@ -22575,7 +22575,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3290.5,
-        "y": 1388.0,
+        "y": 1388,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -22619,7 +22619,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 492.0,
+        "x": 492,
         "y": 2073.5,
         "width": 130,
         "height": 221,
@@ -22665,7 +22665,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1390.5,
-        "y": 2064.0,
+        "y": 2064,
         "width": 120,
         "height": 204,
         "rotation": 0,
@@ -22709,8 +22709,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3360.0,
-        "y": 1546.0,
+        "x": 3360,
+        "y": 1546,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -22755,7 +22755,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1527.5,
-        "y": 349.0,
+        "y": 349,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -22800,7 +22800,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3611.5,
-        "y": 1329.0,
+        "y": 1329,
         "width": 130,
         "height": 221,
         "rotation": 0,
@@ -22844,7 +22844,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 840.0,
+        "x": 840,
         "y": 2015.5,
         "width": 130,
         "height": 221,
@@ -22889,8 +22889,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 919.0,
-        "y": 1212.0,
+        "x": 919,
+        "y": 1212,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -22935,7 +22935,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1707.5,
-        "y": 2244.0,
+        "y": 2244,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -22979,8 +22979,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3489.0,
-        "y": 1009.0,
+        "x": 3489,
+        "y": 1009,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -23069,8 +23069,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 534.0,
-        "y": 1554.0,
+        "x": 534,
+        "y": 1554,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -23114,8 +23114,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 792.0,
-        "y": 2159.0,
+        "x": 792,
+        "y": 2159,
         "width": 120,
         "height": 204,
         "rotation": 0,
@@ -23159,8 +23159,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1758.0,
-        "y": 772.0,
+        "x": 1758,
+        "y": 772,
         "width": 120,
         "height": 192,
         "rotation": 0,
@@ -23339,7 +23339,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1833.0,
+        "x": 1833,
         "y": 623.5,
         "width": 120,
         "height": 192,
@@ -23385,7 +23385,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1547.5,
-        "y": 2236.0,
+        "y": 2236,
         "width": 120,
         "height": 180,
         "rotation": 0,
@@ -23430,7 +23430,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3623.5,
-        "y": 2038.0,
+        "y": 2038,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -23565,7 +23565,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1221.5,
-        "y": 2292.0,
+        "y": 2292,
         "width": 130,
         "height": 195,
         "rotation": 0,
@@ -23789,7 +23789,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3265.0,
+        "x": 3265,
         "y": 1702.5,
         "width": 120,
         "height": 192,
@@ -23834,8 +23834,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1085.0,
-        "y": 2203.0,
+        "x": 1085,
+        "y": 2203,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -23969,7 +23969,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2517.0,
+        "x": 2517,
         "y": 1601.5,
         "width": 160,
         "height": 100,
@@ -24059,7 +24059,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 871.0,
+        "x": 871,
         "y": 1922.5,
         "width": 130,
         "height": 221,
@@ -24194,7 +24194,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1538.0,
+        "x": 1538,
         "y": 780.5,
         "width": 110,
         "height": 187,
@@ -24284,7 +24284,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 225.0,
+        "x": 225,
         "y": 2091.5,
         "width": 140,
         "height": 238,
@@ -24330,7 +24330,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1251.5,
-        "y": 2297.0,
+        "y": 2297,
         "width": 140,
         "height": 238,
         "rotation": 0,
@@ -24464,8 +24464,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2839.0,
-        "y": 1508.0,
+        "x": 2839,
+        "y": 1508,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -24599,8 +24599,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2326.0,
-        "y": 383.0,
+        "x": 2326,
+        "y": 383,
         "width": 110,
         "height": 187,
         "rotation": 0,
@@ -24645,7 +24645,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1246.5,
-        "y": 715.0,
+        "y": 715,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -24689,8 +24689,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3240.0,
-        "y": 2196.0,
+        "x": 3240,
+        "y": 2196,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -24734,7 +24734,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1137.0,
+        "x": 1137,
         "y": 1646.5,
         "width": 130,
         "height": 221,
@@ -24824,7 +24824,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 2870.0,
+        "x": 2870,
         "y": 338.5,
         "width": 120,
         "height": 204,
@@ -25004,7 +25004,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3513.0,
+        "x": 3513,
         "y": 1849.5,
         "width": 160,
         "height": 100,
@@ -25049,7 +25049,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1122.0,
+        "x": 1122,
         "y": 908.5,
         "width": 160,
         "height": 100,
@@ -25139,7 +25139,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1607.0,
+        "x": 1607,
         "y": 1775.5,
         "width": 120,
         "height": 192,
@@ -25185,7 +25185,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1400.5,
-        "y": 621.0,
+        "y": 621,
         "width": 130,
         "height": 221,
         "rotation": 0,
@@ -25229,7 +25229,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3088.0,
+        "x": 3088,
         "y": 1959.5,
         "width": 130,
         "height": 221,
@@ -25319,7 +25319,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1880.0,
+        "x": 1880,
         "y": 2252.5,
         "width": 130,
         "height": 195,
@@ -25365,7 +25365,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1780.5,
-        "y": 708.0,
+        "y": 708,
         "width": 120,
         "height": 180,
         "rotation": 0,
@@ -25410,7 +25410,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 3282.5,
-        "y": 2083.0,
+        "y": 2083,
         "width": 140,
         "height": 224,
         "rotation": 0,
@@ -25454,7 +25454,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 866.0,
+        "x": 866,
         "y": 1938.5,
         "width": 120,
         "height": 180,
@@ -25544,8 +25544,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1902.0,
-        "y": 535.0,
+        "x": 1902,
+        "y": 535,
         "width": 140,
         "height": 210,
         "rotation": 0,
@@ -25725,7 +25725,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1599.5,
-        "y": 286.0,
+        "y": 286,
         "width": 130,
         "height": 195,
         "rotation": 0,
@@ -25769,8 +25769,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3213.0,
-        "y": 1596.0,
+        "x": 3213,
+        "y": 1596,
         "width": 130,
         "height": 208,
         "rotation": 0,
@@ -25815,7 +25815,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 490.5,
-        "y": 1125.0,
+        "y": 1125,
         "width": 110,
         "height": 176,
         "rotation": 0,
@@ -25859,8 +25859,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1758.0,
-        "y": 1584.0,
+        "x": 1758,
+        "y": 1584,
         "width": 120,
         "height": 192,
         "rotation": 0,
@@ -25949,7 +25949,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3329.0,
+        "x": 3329,
         "y": 1603.5,
         "width": 110,
         "height": 176,
@@ -25994,7 +25994,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1129.0,
+        "x": 1129,
         "y": 1248.5,
         "width": 160,
         "height": 100,
@@ -26040,7 +26040,7 @@
       "sortOffset": 0,
       "transform": {
         "x": 1425.5,
-        "y": 2209.0,
+        "y": 2209,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -26084,7 +26084,7 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1202.0,
+        "x": 1202,
         "y": 253.5,
         "width": 160,
         "height": 100,
@@ -26129,8 +26129,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 3461.0,
-        "y": 1839.0,
+        "x": 3461,
+        "y": 1839,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -26174,8 +26174,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 750.0,
-        "y": 2204.0,
+        "x": 750,
+        "y": 2204,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -26219,8 +26219,8 @@
       "sortAnchorY": 1,
       "sortOffset": 0,
       "transform": {
-        "x": 1669.0,
-        "y": 2077.0,
+        "x": 1669,
+        "y": 2077,
         "width": 160,
         "height": 100,
         "rotation": 0,
@@ -26247,6 +26247,1734 @@
         "role": "decoration",
         "logicKey": "c9_rock_6",
         "tags": [
+          "level-9"
+        ]
+      }
+    },
+    {
+      "id": "c1-anchor-market",
+      "type": "shape",
+      "name": "第1关 · 中立商店",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 313,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1928,
+        "y": 1273,
+        "width": 116,
+        "height": 112,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第1关·中立商店",
+        "params": {
+          "color": "#b58a6b",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c1_anchor_market",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-market",
+          "level-1"
+        ]
+      }
+    },
+    {
+      "id": "c1-anchor-mercenary-camp",
+      "type": "shape",
+      "name": "第1关 · 雇佣兵营地",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 314,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1768,
+        "y": 1680,
+        "width": 124,
+        "height": 116,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第1关·雇佣兵营地",
+        "params": {
+          "color": "#9a8f7a",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c1_anchor_mercenary_camp",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-mercenary-camp",
+          "level-1"
+        ]
+      }
+    },
+    {
+      "id": "c1-anchor-spring",
+      "type": "shape",
+      "name": "第1关 · 恢复泉水",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 315,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 840,
+        "y": 1145,
+        "width": 108,
+        "height": 96,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第1关·恢复泉水",
+        "params": {
+          "color": "#6aa9b6",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c1_anchor_spring",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-spring",
+          "level-1"
+        ]
+      }
+    },
+    {
+      "id": "c2-anchor-market",
+      "type": "shape",
+      "name": "第2关 · 中立商店",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 316,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2224,
+        "y": 1614,
+        "width": 116,
+        "height": 112,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第2关·中立商店",
+        "params": {
+          "color": "#b58a6b",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c2_anchor_market",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-market",
+          "level-2"
+        ]
+      }
+    },
+    {
+      "id": "c2-anchor-mercenary-camp",
+      "type": "shape",
+      "name": "第2关 · 雇佣兵营地",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 317,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1820,
+        "y": 1100,
+        "width": 124,
+        "height": 116,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第2关·雇佣兵营地",
+        "params": {
+          "color": "#9a8f7a",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c2_anchor_mercenary_camp",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-mercenary-camp",
+          "level-2"
+        ]
+      }
+    },
+    {
+      "id": "c2-anchor-spring",
+      "type": "shape",
+      "name": "第2关 · 恢复泉水",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 318,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1820,
+        "y": 620,
+        "width": 108,
+        "height": 96,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第2关·恢复泉水",
+        "params": {
+          "color": "#6aa9b6",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c2_anchor_spring",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-spring",
+          "level-2"
+        ]
+      }
+    },
+    {
+      "id": "c3-anchor-market",
+      "type": "shape",
+      "name": "第3关 · 中立商店",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 319,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1988,
+        "y": 1192,
+        "width": 116,
+        "height": 112,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第3关·中立商店",
+        "params": {
+          "color": "#b58a6b",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c3_anchor_market",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-market",
+          "level-3"
+        ]
+      }
+    },
+    {
+      "id": "c3-anchor-mercenary-camp",
+      "type": "shape",
+      "name": "第3关 · 雇佣兵营地",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 320,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1788,
+        "y": 1960,
+        "width": 124,
+        "height": 116,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第3关·雇佣兵营地",
+        "params": {
+          "color": "#9a8f7a",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c3_anchor_mercenary_camp",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-mercenary-camp",
+          "level-3"
+        ]
+      }
+    },
+    {
+      "id": "c3-anchor-spring",
+      "type": "shape",
+      "name": "第3关 · 恢复泉水",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 321,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1225,
+        "y": 1090,
+        "width": 108,
+        "height": 96,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第3关·恢复泉水",
+        "params": {
+          "color": "#6aa9b6",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c3_anchor_spring",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-spring",
+          "level-3"
+        ]
+      }
+    },
+    {
+      "id": "c4-anchor-market",
+      "type": "shape",
+      "name": "第4关 · 中立商店",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 322,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1918,
+        "y": 948,
+        "width": 116,
+        "height": 112,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第4关·中立商店",
+        "params": {
+          "color": "#b58a6b",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c4_anchor_market",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-market",
+          "level-4"
+        ]
+      }
+    },
+    {
+      "id": "c4-anchor-mercenary-camp",
+      "type": "shape",
+      "name": "第4关 · 雇佣兵营地",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 323,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2050,
+        "y": 1746,
+        "width": 124,
+        "height": 116,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第4关·雇佣兵营地",
+        "params": {
+          "color": "#9a8f7a",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c4_anchor_mercenary_camp",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-mercenary-camp",
+          "level-4"
+        ]
+      }
+    },
+    {
+      "id": "c4-anchor-spring",
+      "type": "shape",
+      "name": "第4关 · 恢复泉水",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 324,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1460,
+        "y": 1340,
+        "width": 108,
+        "height": 96,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第4关·恢复泉水",
+        "params": {
+          "color": "#6aa9b6",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c4_anchor_spring",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-spring",
+          "level-4"
+        ]
+      }
+    },
+    {
+      "id": "c5-anchor-market",
+      "type": "shape",
+      "name": "第5关 · 中立商店",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 325,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2220,
+        "y": 1216,
+        "width": 116,
+        "height": 112,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第5关·中立商店",
+        "params": {
+          "color": "#b58a6b",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c5_anchor_market",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-market",
+          "level-5"
+        ]
+      }
+    },
+    {
+      "id": "c5-anchor-mercenary-camp",
+      "type": "shape",
+      "name": "第5关 · 雇佣兵营地",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 326,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1621,
+        "y": 1848,
+        "width": 124,
+        "height": 116,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第5关·雇佣兵营地",
+        "params": {
+          "color": "#9a8f7a",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c5_anchor_mercenary_camp",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-mercenary-camp",
+          "level-5"
+        ]
+      }
+    },
+    {
+      "id": "c5-anchor-spring",
+      "type": "shape",
+      "name": "第5关 · 恢复泉水",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 327,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 820,
+        "y": 1150,
+        "width": 108,
+        "height": 96,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第5关·恢复泉水",
+        "params": {
+          "color": "#6aa9b6",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c5_anchor_spring",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-spring",
+          "level-5"
+        ]
+      }
+    },
+    {
+      "id": "c6-anchor-market",
+      "type": "shape",
+      "name": "第6关 · 中立商店",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 328,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2153,
+        "y": 905,
+        "width": 116,
+        "height": 112,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第6关·中立商店",
+        "params": {
+          "color": "#b58a6b",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c6_anchor_market",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-market",
+          "level-6"
+        ]
+      }
+    },
+    {
+      "id": "c6-anchor-mercenary-camp",
+      "type": "shape",
+      "name": "第6关 · 雇佣兵营地",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 329,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1857,
+        "y": 1513,
+        "width": 124,
+        "height": 116,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第6关·雇佣兵营地",
+        "params": {
+          "color": "#9a8f7a",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c6_anchor_mercenary_camp",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-mercenary-camp",
+          "level-6"
+        ]
+      }
+    },
+    {
+      "id": "c6-anchor-spring",
+      "type": "shape",
+      "name": "第6关 · 恢复泉水",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 330,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1160,
+        "y": 1000,
+        "width": 108,
+        "height": 96,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第6关·恢复泉水",
+        "params": {
+          "color": "#6aa9b6",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c6_anchor_spring",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-spring",
+          "level-6"
+        ]
+      }
+    },
+    {
+      "id": "c7-anchor-market",
+      "type": "shape",
+      "name": "第7关 · 中立商店",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 331,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1750,
+        "y": 1665,
+        "width": 116,
+        "height": 112,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第7关·中立商店",
+        "params": {
+          "color": "#b58a6b",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c7_anchor_market",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-market",
+          "level-7"
+        ]
+      }
+    },
+    {
+      "id": "c7-anchor-mercenary-camp",
+      "type": "shape",
+      "name": "第7关 · 雇佣兵营地",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 332,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2070,
+        "y": 1220,
+        "width": 124,
+        "height": 116,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第7关·雇佣兵营地",
+        "params": {
+          "color": "#9a8f7a",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c7_anchor_mercenary_camp",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-mercenary-camp",
+          "level-7"
+        ]
+      }
+    },
+    {
+      "id": "c7-anchor-spring",
+      "type": "shape",
+      "name": "第7关 · 恢复泉水",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 333,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1220,
+        "y": 1680,
+        "width": 108,
+        "height": 96,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第7关·恢复泉水",
+        "params": {
+          "color": "#6aa9b6",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c7_anchor_spring",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-spring",
+          "level-7"
+        ]
+      }
+    },
+    {
+      "id": "c8-anchor-market",
+      "type": "shape",
+      "name": "第8关 · 中立商店",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 334,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2093,
+        "y": 1325,
+        "width": 116,
+        "height": 112,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第8关·中立商店",
+        "params": {
+          "color": "#b58a6b",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c8_anchor_market",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-market",
+          "level-8"
+        ]
+      }
+    },
+    {
+      "id": "c8-anchor-mercenary-camp",
+      "type": "shape",
+      "name": "第8关 · 雇佣兵营地",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 335,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1643,
+        "y": 2089,
+        "width": 124,
+        "height": 116,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第8关·雇佣兵营地",
+        "params": {
+          "color": "#9a8f7a",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c8_anchor_mercenary_camp",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-mercenary-camp",
+          "level-8"
+        ]
+      }
+    },
+    {
+      "id": "c8-anchor-spring",
+      "type": "shape",
+      "name": "第8关 · 恢复泉水",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 336,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 810,
+        "y": 1170,
+        "width": 108,
+        "height": 96,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第8关·恢复泉水",
+        "params": {
+          "color": "#6aa9b6",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c8_anchor_spring",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-spring",
+          "level-8"
+        ]
+      }
+    },
+    {
+      "id": "c9-anchor-market",
+      "type": "shape",
+      "name": "第9关 · 中立商店",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 337,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2108,
+        "y": 1052,
+        "width": 116,
+        "height": 112,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第9关·中立商店",
+        "params": {
+          "color": "#b58a6b",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c9_anchor_market",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-market",
+          "level-9"
+        ]
+      }
+    },
+    {
+      "id": "c9-anchor-mercenary-camp",
+      "type": "shape",
+      "name": "第9关 · 雇佣兵营地",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 338,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1638,
+        "y": 2094,
+        "width": 124,
+        "height": 116,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第9关·雇佣兵营地",
+        "params": {
+          "color": "#9a8f7a",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c9_anchor_mercenary_camp",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-mercenary-camp",
+          "level-9"
+        ]
+      }
+    },
+    {
+      "id": "c9-anchor-spring",
+      "type": "shape",
+      "name": "第9关 · 恢复泉水",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 339,
+      "visible": true,
+      "locked": false,
+      "sortGroupId": "ground-y",
+      "sortAnchorY": 1,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1390,
+        "y": 1310,
+        "width": 108,
+        "height": 96,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 1
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "editorPreview": {
+        "mode": "procedural",
+        "presetId": "building",
+        "label": "第9关·恢复泉水",
+        "params": {
+          "color": "#6aa9b6",
+          "accentColor": "#7a6a54",
+          "mapMarker": true
+        }
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "c9_anchor_spring",
+        "tags": [
+          "landmark",
+          "neutral",
+          "campaign-layout",
+          "anchor-spring",
+          "level-9"
+        ]
+      }
+    },
+    {
+      "id": "wild-spawn-c1",
+      "type": "shape",
+      "name": "第1关 · 野怪营地（急流）",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 200,
+      "visible": false,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2790,
+        "y": 1900,
+        "width": 30,
+        "height": 30,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "wild_spawn_c1",
+        "tags": [
+          "logic-only",
+          "wild_spawn",
+          "level-1"
+        ]
+      }
+    },
+    {
+      "id": "wild-spawn-c2",
+      "type": "shape",
+      "name": "第2关 · 野怪营地（急流）",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 200,
+      "visible": false,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1180,
+        "y": 880,
+        "width": 30,
+        "height": 30,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "wild_spawn_c2",
+        "tags": [
+          "logic-only",
+          "wild_spawn",
+          "level-2"
+        ]
+      }
+    },
+    {
+      "id": "wild-spawn-c3",
+      "type": "shape",
+      "name": "第3关 · 野怪营地（遗迹）",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 200,
+      "visible": false,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1360,
+        "y": 2120,
+        "width": 30,
+        "height": 30,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "wild_spawn_c3",
+        "tags": [
+          "logic-only",
+          "wild_spawn",
+          "level-3"
+        ]
+      }
+    },
+    {
+      "id": "wild-spawn-c4",
+      "type": "shape",
+      "name": "第4关 · 野怪营地（遗迹）",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 200,
+      "visible": false,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 700,
+        "y": 2050,
+        "width": 30,
+        "height": 30,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "wild_spawn_c4",
+        "tags": [
+          "logic-only",
+          "wild_spawn",
+          "level-4"
+        ]
+      }
+    },
+    {
+      "id": "wild-spawn-c5",
+      "type": "shape",
+      "name": "第5关 · 野怪营地（高地）",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 200,
+      "visible": false,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2740,
+        "y": 860,
+        "width": 30,
+        "height": 30,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "wild_spawn_c5",
+        "tags": [
+          "logic-only",
+          "wild_spawn",
+          "level-5"
+        ]
+      }
+    },
+    {
+      "id": "wild-spawn-c6",
+      "type": "shape",
+      "name": "第6关 · 野怪营地（高地）",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 200,
+      "visible": false,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 2760,
+        "y": 820,
+        "width": 30,
+        "height": 30,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "wild_spawn_c6",
+        "tags": [
+          "logic-only",
+          "wild_spawn",
+          "level-6"
+        ]
+      }
+    },
+    {
+      "id": "wild-spawn-c7",
+      "type": "shape",
+      "name": "第7关 · 野怪营地（泥沼）",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 200,
+      "visible": false,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1960,
+        "y": 1400,
+        "width": 30,
+        "height": 30,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "wild_spawn_c7",
+        "tags": [
+          "logic-only",
+          "wild_spawn",
+          "level-7"
+        ]
+      }
+    },
+    {
+      "id": "wild-spawn-c8",
+      "type": "shape",
+      "name": "第8关 · 野怪营地（泥沼）",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 200,
+      "visible": false,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 1680,
+        "y": 1420,
+        "width": 30,
+        "height": 30,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "wild_spawn_c8",
+        "tags": [
+          "logic-only",
+          "wild_spawn",
+          "level-8"
+        ]
+      }
+    },
+    {
+      "id": "wild-spawn-c9",
+      "type": "shape",
+      "name": "第9关 · 野怪营地（高地）",
+      "layerId": "objects",
+      "parentId": null,
+      "order": 200,
+      "visible": false,
+      "locked": false,
+      "sortGroupId": "fixed",
+      "sortAnchorY": 0,
+      "sortOffset": 0,
+      "transform": {
+        "x": 3200,
+        "y": 470,
+        "width": 30,
+        "height": 30,
+        "rotation": 0,
+        "anchorX": 0.5,
+        "anchorY": 0.5
+      },
+      "appearance": {
+        "opacity": 1,
+        "flipX": false,
+        "flipY": false
+      },
+      "resource": {
+        "assetId": ""
+      },
+      "gameplay": {
+        "role": "decoration",
+        "logicKey": "wild_spawn_c9",
+        "tags": [
+          "logic-only",
+          "wild_spawn",
           "level-9"
         ]
       }

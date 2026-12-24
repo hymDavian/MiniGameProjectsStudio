@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "前腿",
+      "description": "提取Q版泥沼巫祝的前腿，保持原图位置、比例、造型与配色不变，边缘干净无多余内容。",
+      "bounding_box": {
+        "absolute": [
+          356,
+          868,
+          712,
+          937
+        ],
+        "normalized": [
+          348,
+          848,
+          695,
+          915
+        ]
+      },
+      "width": 801,
+      "height": 157,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 125757
+    },
+    {
+      "path": "public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "后腿",
+      "description": "提取Q版泥沼巫祝的后腿，保持原图位置、比例、造型与配色不变，边缘干净无多余内容。",
+      "bounding_box": {
+        "absolute": [
+          663,
+          799,
+          762,
+          907
+        ],
+        "normalized": [
+          647,
+          780,
+          744,
+          886
+        ]
+      },
+      "width": 216,
+      "height": 236,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 50976
+    },
+    {
+      "path": "public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "躯干（含披挂）",
+      "description": "提取Q版泥沼巫祝的躯干，包含粘液披挂与骨饰项链，保持原图位置、比例、造型与配色不变，边缘干净无多余内容。",
+      "bounding_box": {
+        "absolute": [
+          58,
+          239,
+          762,
+          938
+        ],
+        "normalized": [
+          57,
+          233,
+          744,
+          916
+        ]
+      },
+      "width": 823,
+      "height": 813,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 669099
+    },
+    {
+      "path": "public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "头（含蘑菇伞冠与面部）",
+      "description": "提取Q版泥沼巫祝的头部，包含蘑菇伞冠与面部部分，保持原图位置、比例、造型与配色不变，边缘干净无多余内容。",
+      "bounding_box": {
+        "absolute": [
+          211,
+          78,
+          834,
+          552
+        ],
+        "normalized": [
+          206,
+          76,
+          814,
+          539
+        ]
+      },
+      "width": 919,
+      "height": 700,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 643300
+    },
+    {
+      "path": "public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "前臂",
+      "description": "提取Q版泥沼巫祝的前臂，保持原图位置、比例、造型与配色不变，边缘干净无多余内容。",
+      "bounding_box": {
+        "absolute": [
+          339,
+          488,
+          594,
+          775
+        ],
+        "normalized": [
+          331,
+          477,
+          580,
+          757
+        ]
+      },
+      "width": 509,
+      "height": 575,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 292675
+    },
+    {
+      "path": "public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "后臂",
+      "description": "提取Q版泥沼巫祝的后臂，保持原图位置、比例、造型与配色不变，边缘干净无多余内容。",
+      "bounding_box": {
+        "absolute": [
+          659,
+          540,
+          812,
+          721
+        ],
+        "normalized": [
+          644,
+          527,
+          793,
+          704
+        ]
+      },
+      "width": 305,
+      "height": 362,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 110410
+    },
+    {
+      "path": "public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/c4b3c0af-e545-45bc-baec-fb167a39d00d/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "手中的泥木法杖",
+      "description": "提取Q版泥沼巫祝手中握持的泥木法杖，包含顶部小蘑菇与滴落的粘液，保持原图位置、比例、造型与配色不变，边缘干净无多余内容。",
+      "bounding_box": {
+        "absolute": [
+          408,
+          410,
+          965,
+          853
+        ],
+        "normalized": [
+          398,
+          400,
+          942,
+          833
+        ]
+      },
+      "width": 864,
+      "height": 686,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 592704
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

@@ -7,7 +7,7 @@
 //   玩法系统(src/systems/, 实现 SystemPort) + 渲染适配器(src/adapters/, 实现 RendererPort) +
 //   UI 组件(src/ui/, 继承 UiComponent 并携带 uiId)。
 // 本文件当前仅为模板落地页；开工后请改为 GameApp 启动流程，不要在 main.js 堆业务逻辑。
-import { trackStage } from "./runtime/apm.js";
+import { trackStage, markContentReady } from "./runtime/apm.js";
 import gameConfig from "./config/game.js";
 import { registerAssetsFromManifest } from "./utils/registerManifestAssets.js";
 import { assetsReady } from "./utils/renderAsset.js";
@@ -42,6 +42,8 @@ void assetsReady.then(async () => {
     const { installLocalSceneRuntime } = await import('./local/partySceneRuntime.js');
     installLocalSceneRuntime();
     await startIronCrown();
+    // 首屏已真正可操作：结束 APM 的加载期保护，开始白屏/卡死判定。
+    markContentReady();
 }).catch(error => {
     console.error('[游戏] 演练场启动失败', error);
     console.error('[游戏] 启动堆栈追踪', String((error && error.stack) || error));

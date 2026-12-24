@@ -40,6 +40,27 @@ function boxOf(node) {
     boxes.set(node, box);
     return box;
 }
+/**
+ * 视野源预过滤：只保留 AABB 距 (x,y) 不超过 radius 的视野碰撞体（顺序与 map.colliders 一致；
+ * 已提前排除无 collider 与 :trunk 节点，与 campaignLineOfSight 的过滤口径相同）。
+ * 长度 ≤ radius 的视线只可能命中这些碰撞体；因此筛掉的一定不会命中，结果与传全量 colliders 完全一致。
+ * 供 markFog 等"同一视野源、同一半径内大量目标"的调用方一次筛好复用；不传时 campaignLineOfSight 仍扫全量。
+ */
+export function nearbyCampaignColliders(world, x, y, radius) {
+    const colliders = world && world.map && world.map.colliders || [];
+    if (!(radius >= 0) || !Number.isFinite(radius)) return colliders;
+    const r2 = radius * radius;
+    const out = [];
+    for (let n = 0; n < colliders.length; n++) {
+        const node = colliders[n];
+        if (!node || !node.collider || String(node.id).indexOf(':trunk') !== -1) continue;
+        const box = boxOf(node);
+        const dx = box.minX > x ? box.minX - x : (x > box.maxX ? x - box.maxX : 0);
+        const dy = box.minY > y ? box.minY - y : (y > box.maxY ? y - box.maxY : 0);
+        if (dx * dx + dy * dy <= r2) out.push(node);
+    }
+    return out;
+}
 function segmentHitsBox(ax, ay, bx, by, box) {
     // 线段与包围盒求交：围盒完全错开时，视线采样点不可能落进这个碰撞体。
     let t0 = 0, t1 = 1;
@@ -65,10 +86,11 @@ function segmentHitsBox(ax, ay, bx, by, box) {
     }
     return true;
 }
-export function campaignLineOfSight(world, ax, ay, bx, by, nearby) {
+export function campaignLineOfSight(world, ax, ay, bx, by, nearby, nearbyColliders) {
     const trees = nearby || (world.trees || []);
     if (treeBlocksSight(ax, ay, bx, by, trees)) return false;
-    const colliders = world.map && world.map.colliders || [];
+    // nearbyColliders 可选：只接受 nearbyCampaignColliders 的保守子集（见该函数说明），不传即全量。
+    const colliders = nearbyColliders || (world.map && world.map.colliders || []);
     const steps = Math.ceil(Math.hypot(bx - ax, by - ay) / 8);
     for (let n = 0; n < colliders.length; n++) {
         const node = colliders[n];

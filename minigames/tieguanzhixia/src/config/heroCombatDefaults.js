@@ -4,7 +4,7 @@ const FIELDS = {
     heroAttackWindup:[0.18,0.05,0.8], heroAttackDuration:[0.42,0.15,1.5],
     shieldDamage:[65,1,300], shieldRange:[135,50,250], shieldArcDegrees:[120,45,180],
     shieldStun:[1.1,0,3], shieldKnockback:[35,0,100],
-    dashSeconds:[0.16,0.08,0.5], heroRespawnSeconds:[10,5,30],
+    heroRespawnSeconds:[10,5,30],
     recallSeconds:[5,2,10], recallCooldown:[60,15,120], recallDisengageSeconds:[3,1,8],
     beastHealth:[100,30,500], beastAttack:[16,1,100], beastSpeed:[74,20,160],
     beastAggroRange:[220,80,500], beastLeashRange:[340,120,800],

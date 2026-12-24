@@ -1,19 +1,17 @@
 import { campaignEnemyVisible } from './campaignOrders.js';
 import { recordSupplementIncome } from './workerEconomy.js';
+import { sideMissionsOf, DEFAULT_FACTION_ID } from '../config/factions/registry.js';
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const CONTENT=[
- ['商路清野','带至少一名士兵护送至商路补给点。','visit',{food:24}],
- ['矿点争夺','占领矿点并让运输哨有士兵驻留20秒。','mine-hold',{stone:30}],
- ['浓雾夜袭','英雄侦察到夜袭碑，并由士兵护送会合。','scout',{gold:40}],
- ['坚守三刻','保住王城，并将机动部队留在救援点20秒。','rescue',{food:36}],
- ['断桥','由浅滩绕到东岸，英雄与士兵共同抵达。','ford',{wood:40}],
- ['双线','夺取外矿与林场，建立双线补给。','two-posts',{stone:36}],
- ['高地','英雄与士兵共同到达崖顶侦察台。','high',{gold:55}],
- ['铁壁','占领外矿，并让补给点持续有兵20秒。','mine-hold',{food:40}],
- ['王庭决战','击败末波敌将；前哨与主寨分别指挥进攻。','commander',{gold:60}]
-];
+// 支线目标内容读本族 campaign.sideMissions（人族九关内容在 config/campaign.js 的 CHAPTER_SIDE_MISSIONS）；
+// 新阵营没配时只保留空的章节容器（末波敌将等通用字段仍照常工作），不套用人族支线。
 export function sceneNodeActive(node,level){const tags=node.gameplay&&node.gameplay.tags||[];const list=tags.filter(x=>/^level-\d+$/.test(x));return !list.length||list.includes('level-'+level);}
-export function initializeChapter(w){const spec=CONTENT[w.levelId-1],node=w.map.document.nodes.find(n=>(n.gameplay&&n.gameplay.tags||[]).includes('chapter-objective')&&sceneNodeActive(n,w.levelId));w.chapter={title:spec[0],brief:spec[1],type:spec[2],rewards:spec[3],marker:node?{x:node.transform.x,y:node.transform.y,name:node.name}:null,held:0,done:false,claimed:false,commanderDefeated:false};}
+export function initializeChapter(w){
+ const missions=sideMissionsOf(w.faction?w.faction.id:DEFAULT_FACTION_ID);
+ const spec=Array.isArray(missions)?missions[w.levelId-1]:null;
+ const node=w.map.document.nodes.find(n=>(n.gameplay&&n.gameplay.tags||[]).includes('chapter-objective')&&sceneNodeActive(n,w.levelId));
+ if(!spec){w.chapter={title:'',brief:'',type:'none',rewards:{},marker:null,held:0,done:false,claimed:false,commanderDefeated:false};return;}
+ w.chapter={title:spec[0],brief:spec[1],type:spec[2],rewards:spec[3],marker:node?{x:node.transform.x,y:node.transform.y,name:node.name}:null,held:0,done:false,claimed:false,commanderDefeated:false};
+}
 export function chapterKill(w,e){if(w.chapter&&e.kind==='commander')w.chapter.commanderDefeated=true;}
 export function tickChapter(w,dt){const q=w.chapter;if(!q||q.done||!q.marker)return;const at=w.allies.filter(u=>u.alive&&u.kind!=='worker'&&distance(u,q.marker)<150),hero=distance(w.hero,q.marker)<180&&!w.hero.down;const owned=kind=>w.structures.some(s=>s.kind===kind&&s.alive&&s.team==='player');let condition=false;
  if(['visit','scout','ford','high'].includes(q.type))condition=hero&&at.length>0&&campaignEnemyVisible(w,q.marker);

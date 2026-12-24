@@ -1,7 +1,7 @@
 {
   "format": "partymaker-scene-manifest",
   "version": 1,
-  "revision": 28,
+  "revision": 29,
   "entrySceneId": "borderlands",
   "startupMode": "game",
   "editorPreferences": {
@@ -279,6 +279,236 @@
     {
       "path": "public/images/props/rock_boulder.webp",
       "name": "环境美术 · 砸不动的巨岩",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_ally_crossbow.webp",
+      "name": "小兵美术 · 我方弩手",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_fang_scout.webp",
+      "name": "野怪美术 · 獠牙斥候",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_fang_slinger.webp",
+      "name": "野怪美术 · 狼牙投石手",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_fang_alpha.webp",
+      "name": "野怪美术 · 獠牙头狼",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_fang_shaman.webp",
+      "name": "野怪美术 · 狼牙萨满",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_fang_king.webp",
+      "name": "野怪美术 · 狼王",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bone_grunt.webp",
+      "name": "野怪美术 · 骸骨步兵",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bone_bowman.webp",
+      "name": "野怪美术 · 骸骨弓手",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bone_guard.webp",
+      "name": "野怪美术 · 骸骨卫士",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bone_priest.webp",
+      "name": "野怪美术 · 骸骨祭司",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bone_knight.webp",
+      "name": "野怪美术 · 骸骨骑士",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_rock_lizard.webp",
+      "name": "野怪美术 · 岩壳蜥蜴",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_rock_caster.webp",
+      "name": "野怪美术 · 岩壳术士",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_rock_priest.webp",
+      "name": "野怪美术 · 岩壳祭司",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_rock_behemoth.webp",
+      "name": "野怪美术 · 岩壳巨兽",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_rock_king.webp",
+      "name": "野怪美术 · 岩壳王",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bog_thrall.webp",
+      "name": "野怪美术 · 沼泽仆从",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bog_spitter.webp",
+      "name": "野怪美术 · 沼泽喷吐者",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bog_toad.webp",
+      "name": "野怪美术 · 沼泽蟾蜍",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bog_seer.webp",
+      "name": "野怪美术 · 沼泽先知",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_bog_mother.webp",
+      "name": "野怪美术 · 沼泽母蛛",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_wind_dart.webp",
+      "name": "野怪美术 · 风翼飞镖",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_wind_hawk.webp",
+      "name": "野怪美术 · 风翼隼",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_wind_thrower.webp",
+      "name": "野怪美术 · 风翼投掷手",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_wind_roc.webp",
+      "name": "野怪美术 · 风翼大鹏",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/units/unit_neutral_wind_priest.webp",
+      "name": "野怪美术 · 风翼祭司",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_fang_attack.webp",
+      "name": "野怪特效 · 爪牙攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_fang_hit.webp",
+      "name": "野怪特效 · 爪牙受击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_fang_king_attack.webp",
+      "name": "野怪特效 · 狼王攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_fang_king_hit.webp",
+      "name": "野怪特效 · 狼王受击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_bone_attack.webp",
+      "name": "野怪特效 · 骸骨攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_bone_hit.webp",
+      "name": "野怪特效 · 骸骨受击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_bone_knight_attack.webp",
+      "name": "野怪特效 · 骸骨骑士攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_bone_knight_hit.webp",
+      "name": "野怪特效 · 骸骨骑士受击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_rock_attack.webp",
+      "name": "野怪特效 · 岩壳攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_rock_hit.webp",
+      "name": "野怪特效 · 岩壳受击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_rock_king_attack.webp",
+      "name": "野怪特效 · 岩壳王攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_rock_king_hit.webp",
+      "name": "野怪特效 · 岩壳王受击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_bog_attack.webp",
+      "name": "野怪特效 · 沼泽攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_bog_hit.webp",
+      "name": "野怪特效 · 沼泽受击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_bog_mother_attack.webp",
+      "name": "野怪特效 · 母蛛攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_bog_mother_hit.webp",
+      "name": "野怪特效 · 母蛛受击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_wind_attack.webp",
+      "name": "野怪特效 · 翼风攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_wind_hit.webp",
+      "name": "野怪特效 · 翼风受击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_wind_roc_attack.webp",
+      "name": "野怪特效 · 大鹏攻击",
+      "category": "ui"
+    },
+    {
+      "path": "public/images/vfx/fx_neutral_wind_roc_hit.webp",
+      "name": "野怪特效 · 大鹏受击",
       "category": "ui"
     }
   ],

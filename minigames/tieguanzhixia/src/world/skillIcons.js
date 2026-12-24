@@ -7,6 +7,15 @@ export const SKILL_ICON_PATHS = {
     recall: 'public/images/icons/skill_recall-19d9c8575b.webp',
     arrow: 'public/images/icons/skill_pierce-64b35b9080.webp',
     curse: 'public/images/icons/skill_curse-783573e0d0.webp',
+    'guard-wall': 'public/images/icons/skill_guard-wall.webp',
+    'guarding-stance': 'public/images/icons/skill_guard-wall.webp',
+    'rapid-volley': 'public/images/icons/skill_rapid-volley.webp',
+    'rejuvenation': 'public/images/icons/skill_rejuvenation.webp',
+    'iron-quake': 'public/images/icons/skill_iron-quake.webp',
+    'thorn-trap': 'public/images/icons/skill_thorn-bind.webp',
+    'flame-storm': 'public/images/icons/skill_flame-storm.webp',
+    'lancer-charge': 'public/images/icons/skill_lancer-charge.webp',
+    'lancer-sweep': 'public/images/icons/skill_lancer-sweep.webp',
 };
 
 export function skillIconUrl(key) {

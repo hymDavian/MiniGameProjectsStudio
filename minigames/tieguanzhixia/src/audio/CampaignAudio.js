@@ -3,6 +3,7 @@ import { loadJson, saveJson } from '../core/save.js';
 import { publicAsset } from '../ui/publicAsset.js';
 
 const clamp = x => Math.max(0, Math.min(1, Number(x) || 0));
+const clampSpeed = x => { const n = Number(x); return Number.isFinite(n) ? Math.max(.5, Math.min(2, n)) : 1; };
 
 // 生成后经过降混与降采样的单声道文件；路径固定，替换文件不需要改代码。
 const BGM_PATH = 'public/audio/bgm/campaign_loop.wav';
@@ -20,7 +21,8 @@ const SFX_PATHS = {
 export class CampaignAudio {
     constructor(root) {
         const raw = loadJson('audioSettings', {}), saved = raw && typeof raw === 'object' ? raw : {};
-        this.settings = { muted: Boolean(saved.muted), music: saved.music == null ? .25 : clamp(saved.music), sfx: saved.sfx == null ? .5 : clamp(saved.sfx) };
+        // fogTransition / fogSpeed 与声音设置共用 audioSettings 键（兼容旧存档）；默认开启、1.0×，暂停/大厅都可调。
+        this.settings = { muted: Boolean(saved.muted), music: saved.music == null ? .25 : clamp(saved.music), sfx: saved.sfx == null ? .5 : clamp(saved.sfx), fogTransition: saved.fogTransition !== false, fogSpeed: saved.fogSpeed == null ? 1 : clampSpeed(saved.fogSpeed) };
         this.ctx = null; this.root = root; this.step = 0; this.next = 0; this.last = {}; this.nextEffect = 0;
         this.clips = {};            // 已解码的音频片段：music 与各提示音
         this.musicSource = null;    // 正在循环的配乐源节点
@@ -69,6 +71,8 @@ export class CampaignAudio {
     configure(key, value) {
         if (key === 'muted') this.settings.muted = Boolean(value);
         else if (key === 'music' || key === 'sfx') this.settings[key] = clamp(value);
+        else if (key === 'fogTransition') this.settings.fogTransition = Boolean(value);
+        else if (key === 'fogSpeed') this.settings.fogSpeed = clampSpeed(value);
         saveJson('audioSettings', this.settings);
         this.resume();
     }

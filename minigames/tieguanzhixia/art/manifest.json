@@ -1,4 +1,425 @@
 {
   "version": 1,
-  "copied": []
+  "copied": [
+    {
+      "id": "icons.sy.equip.iron_sword",
+      "path": "icons/sy/equipment/sy-equip-iron-sword.webp",
+      "sha256": "7bfceab293fed25106e69b64210532e5853d3303b953ba0bc3c1bdd35f331612",
+      "copiedAt": "2026-12-21T13:56:13.826Z"
+    },
+    {
+      "id": "icons.sy.equip.hunter_bow",
+      "path": "icons/sy/equipment/sy-equip-hunter-bow.webp",
+      "sha256": "aa4ba8d00478939859726bdac058eef091dc7958d947fd9d0543a101e75f21d4",
+      "copiedAt": "2026-12-21T13:56:13.954Z"
+    },
+    {
+      "id": "icons.sy.equip.ember_staff",
+      "path": "icons/sy/equipment/sy-equip-ember-staff.webp",
+      "sha256": "65bbf817a289401c9b461e2c47a25f6b8327f407d28bbdc72b491965e2b7d089",
+      "copiedAt": "2026-12-21T13:56:14.056Z"
+    },
+    {
+      "id": "icons.sy.equip.whisper_blade",
+      "path": "icons/sy/equipment/sy-equip-whisper-blade.webp",
+      "sha256": "7d6f23864aac58a858a23e35623cab95baf8e33aef78be5555b325d3ccf6d295",
+      "copiedAt": "2026-12-21T13:56:14.167Z"
+    },
+    {
+      "id": "icons.de.de-item-weapon-polearm",
+      "path": "icons/item/de-item-weapon-polearm.webp",
+      "sha256": "26f832f6d3df9d09fee454f00a471cadbc68f2420cf5e5ec345cde05f15d1269",
+      "copiedAt": "2026-12-21T13:56:14.273Z"
+    },
+    {
+      "id": "icons.sy.equip.ash_blade",
+      "path": "icons/sy/equipment/sy-equip-ash-blade.webp",
+      "sha256": "24bf3484798ddf523f23e6d18e920c73c3b80377fd283d12f14844767be6a353",
+      "copiedAt": "2026-12-21T13:56:14.370Z"
+    },
+    {
+      "id": "icons.sy.equip.leather_vest",
+      "path": "icons/sy/equipment/sy-equip-leather-vest.webp",
+      "sha256": "1d62f6588f6c411b467296d59194f69fef4970511f42bde14f2ca790e8089dc5",
+      "copiedAt": "2026-12-21T13:56:14.467Z"
+    },
+    {
+      "id": "icons.sy.equip.iron_plate",
+      "path": "icons/sy/equipment/sy-equip-iron-plate.webp",
+      "sha256": "77740230fead05b126d07a05adc4d074b10b3b8ac8b5b27947b47e0262d91b4a",
+      "copiedAt": "2026-12-21T13:56:14.563Z"
+    },
+    {
+      "id": "icons.sy.equip.arcane_robe",
+      "path": "icons/sy/equipment/sy-equip-arcane-robe.webp",
+      "sha256": "778d6dd77738f2f8b455b9de344456af9fbc637a9d73fec371466b933c999d38",
+      "copiedAt": "2026-12-21T13:56:14.666Z"
+    },
+    {
+      "id": "icons.de.de-item-armor",
+      "path": "icons/item/de-item-armor.webp",
+      "sha256": "dd58e383f2907187d3acba75e36396d8026d014b82e62cd09972a4fbe1f0ca2f",
+      "copiedAt": "2026-12-21T13:56:14.767Z"
+    },
+    {
+      "id": "icons.sy.equip.shadow_cloak",
+      "path": "icons/sy/equipment/sy-equip-shadow-cloak.webp",
+      "sha256": "eceae46113e989b4ef3bbefbb5211ee139f88559b0e3de404dfb4704120277ac",
+      "copiedAt": "2026-12-21T13:56:14.867Z"
+    },
+    {
+      "id": "icons.sy.equip.gilded_armor",
+      "path": "icons/sy/equipment/sy-equip-gilded-armor.webp",
+      "sha256": "9863b6bc76c6d798bf6e7fda4ee4d550c12ba7d97dbea13a0ee2522a9263e6fe",
+      "copiedAt": "2026-12-21T13:56:14.968Z"
+    },
+    {
+      "id": "icons.de.de-item-ring",
+      "path": "icons/item/de-item-ring.webp",
+      "sha256": "4b1d702288be389bba05d47b127ae89b720f72ab87b05da9e38439ef74e79971",
+      "copiedAt": "2026-12-21T13:56:15.080Z"
+    },
+    {
+      "id": "icons.de.de-item-amulet",
+      "path": "icons/item/de-item-amulet.webp",
+      "sha256": "3769f205ec7473c9b6f3925de921ebc77bb069ab9c55b65d2a72bd1a444bcec4",
+      "copiedAt": "2026-12-21T13:56:15.201Z"
+    },
+    {
+      "id": "icons.sy.equip.guardian_seal",
+      "path": "icons/sy/equipment/sy-equip-guardian-seal.webp",
+      "sha256": "162a89edb318c2a2f06d50020347d2e4575be1e912841af2e73e294acd0e476d",
+      "copiedAt": "2026-12-21T13:56:15.305Z"
+    },
+    {
+      "id": "icons.fwz.item.gem-iron",
+      "path": "icons/fwz/items/gem-iron.webp",
+      "sha256": "46014b7b9a80239721723afcb1e6d11e375f4cc0f95b4f5b42883a9da1dad260",
+      "copiedAt": "2026-12-21T13:56:15.418Z"
+    },
+    {
+      "id": "icons.sy.equip.ember_circlet",
+      "path": "icons/sy/equipment/sy-equip-ember-circlet.webp",
+      "sha256": "20fc694d64ab1c89a7c9f8b077e8f929a0d3d0427180d9462836219378c4b988",
+      "copiedAt": "2026-12-21T13:56:15.497Z"
+    },
+    {
+      "id": "icons.sy.equip.void_ring",
+      "path": "icons/sy/equipment/sy-equip-void-ring.webp",
+      "sha256": "49b16e14d4ff0057f442f08338443148f77a6a640eaa9df1835320bdc7d21b1f",
+      "copiedAt": "2026-12-21T13:56:15.575Z"
+    },
+    {
+      "id": "characters.cbzf.building.abattoir",
+      "path": "characters/cbzf/buildings/bld-abattoir.webp",
+      "sha256": "2eae36cd8dd8ea81e70a2ff1c7286ee22f6650616f0782600de487a087ba9b07",
+      "copiedAt": "2026-12-21T14:12:50.787Z"
+    },
+    {
+      "id": "characters.cbzf.building.spear_tower",
+      "path": "characters/cbzf/buildings/bld-spear-tower.webp",
+      "sha256": "c3b1fa4982455e4442e706f371a27d75270a6e6b85a8cd3e2c4e46e4c0f599a3",
+      "copiedAt": "2026-12-21T14:12:50.852Z"
+    },
+    {
+      "id": "characters.cbzf.building.farm",
+      "path": "characters/cbzf/buildings/bld-farm.webp",
+      "sha256": "dbe2e37cf88b87724b4c4855aa53d0b04f791c101b0bf44d44d60f76eaec00f9",
+      "copiedAt": "2026-12-21T14:12:50.912Z"
+    },
+    {
+      "id": "characters.cbzf.building.barracks",
+      "path": "characters/cbzf/buildings/bld-barracks.webp",
+      "sha256": "f38c1c147ab78e825acf0b5f1c8c772bd10dae12ca8b4bd7fe7590b2cffb6a49",
+      "copiedAt": "2026-12-21T14:12:50.972Z"
+    },
+    {
+      "id": "characters.cbzf.building.witch_tent",
+      "path": "characters/cbzf/buildings/bld-witch-tent.webp",
+      "sha256": "480000882573a8c857075b3c523cbd5cde6be61d141c04cf8ce2b79cc1a89ff6",
+      "copiedAt": "2026-12-21T14:12:51.034Z"
+    },
+    {
+      "id": "icons.sy.event.soul_well",
+      "path": "icons/sy/event/sy-event-soul-well.webp",
+      "sha256": "d884591d484da1f1d262526b84d5b5e586787d04a560436c495f9f3484507d31",
+      "copiedAt": "2026-12-21T14:12:51.096Z"
+    },
+    {
+      "id": "icons.cbzf.skill.paladin_rally",
+      "path": "icons/cbzf/skills/skill-paladin-rally.webp",
+      "sha256": "ffaa10a1b547dec74bbbca24773e889198ca027e0518f37cf40cef8784ee859c",
+      "copiedAt": "2026-12-21T14:12:51.160Z"
+    },
+    {
+      "id": "icons.cbzf.skill.ranger_volley",
+      "path": "icons/cbzf/skills/skill-ranger-volley.webp",
+      "sha256": "3a94234cdac75a03020d1dc633c8f86773b327f423d722b2d6aacd44cd182221",
+      "copiedAt": "2026-12-21T14:12:51.225Z"
+    },
+    {
+      "id": "icons.cbzf.skill.paladin_heal",
+      "path": "icons/cbzf/skills/skill-paladin-heal.webp",
+      "sha256": "a623a2a2af7f62378531f12fb47a6c2d812afd5e998844259b9395b37aa6aaa8",
+      "copiedAt": "2026-12-21T14:12:51.293Z"
+    },
+    {
+      "id": "vfx.sy.fx.fx_skill_shield_wall",
+      "path": "vfx/sy/sy-fx-fx-skill-shield-wall.webp",
+      "sha256": "3b1bc951972708c4c7b5e1c2ce67fd4ecb7458263325677c52d35df5d51fc2f9",
+      "copiedAt": "2026-12-21T14:15:30.132Z"
+    },
+    {
+      "id": "vfx.sy.fx.fx_skill_group_heal",
+      "path": "vfx/sy/sy-fx-fx-skill-group-heal.webp",
+      "sha256": "54096925206d083106f5e439b1ed71b29e1855d9c6ab76f6d0dd5494f9c3f28c",
+      "copiedAt": "2026-12-21T14:15:30.212Z"
+    },
+    {
+      "id": "vfx.sy.fx.fx_skill_multi_shot",
+      "path": "vfx/sy/sy-fx-fx-skill-multi-shot.webp",
+      "sha256": "edcfd8091d743134c0185f35f35e3ce651bb663bf7c1870e1eaa91a93dbfa44b",
+      "copiedAt": "2026-12-21T14:15:30.291Z"
+    },
+    {
+      "id": "vfx.sy.fx.fx_skill_purifying_spring",
+      "path": "vfx/sy/sy-fx-fx-skill-purifying-spring.webp",
+      "sha256": "861c2ddfa29c20b7ef21c4b48d4379e4e03bc9f15ab95ff622ccedcb8ef2ed56",
+      "copiedAt": "2026-12-21T14:15:30.374Z"
+    },
+    {
+      "id": "ui.sy.gen.ui_icon_potion-ff34563013",
+      "path": "ui/sy/generated/sy-ui-icon-potion-ff34563013.webp",
+      "sha256": "34b529eac601fbd29cddb73eed8d6053c1a4238a392265e57b41030b7f68ec2d",
+      "copiedAt": "2026-12-21T14:41:34.066Z"
+    },
+    {
+      "id": "icons.fwz.item.icon-scroll",
+      "path": "icons/fwz/items/icon-scroll.webp",
+      "sha256": "bdd83cb2ac4ffd51b5316856277369b6208bf1e9a20c5767df8fd8fb945813d2",
+      "copiedAt": "2026-12-21T14:41:34.297Z"
+    },
+    {
+      "id": "icons.tgx.skill.recall",
+      "path": "icons/tgx/skills/recall.webp",
+      "sha256": "2118d3310e1239c1dc64569175cb43fd3481d16410a0b11916afc039ff04f26f",
+      "copiedAt": "2026-12-21T14:41:34.571Z"
+    },
+    {
+      "id": "icons.fwz.item.icon-eye",
+      "path": "icons/fwz/items/icon-eye.webp",
+      "sha256": "99fbfb7d8fce344b3aff560d383222692d62a0118db6a7bf95b7e875889f0d7c",
+      "copiedAt": "2026-12-21T14:41:34.864Z"
+    },
+    {
+      "id": "icons.cbzf.skill.paladin_whirl",
+      "path": "icons/cbzf/skills/skill-paladin-whirl.webp",
+      "sha256": "0c3317a5836268c1955000cee071bfe60587aa73fc9761d03347a702f3ed9500",
+      "copiedAt": "2026-12-21T14:56:17.707Z"
+    },
+    {
+      "id": "icons.de.de-skill-druid-thorn-bind",
+      "path": "icons/skill/de-skill-druid-thorn-bind.webp",
+      "sha256": "d683c1b149bf9afbe81c51b7da835d76f5e560fe57319ea00991e711bce87085",
+      "copiedAt": "2026-12-21T14:56:17.939Z"
+    },
+    {
+      "id": "icons.de.de-skill-sorceress-fireball",
+      "path": "icons/skill/de-skill-sorceress-fireball.webp",
+      "sha256": "559100b6ed8144995d756e92d9016f28e07191e281d9e7b01c789511f318534c",
+      "copiedAt": "2026-12-21T14:56:18.155Z"
+    },
+    {
+      "id": "icons.de.de-skill-paladin-charge",
+      "path": "icons/skill/de-skill-paladin-charge.webp",
+      "sha256": "311feaf0fc68cf3de65acb607b69861aa46e495f953ce05803f2eafcd40ac6f1",
+      "copiedAt": "2026-12-21T14:56:18.363Z"
+    },
+    {
+      "id": "vfx.sy.fx.fx_skill_earthbreaker",
+      "path": "vfx/sy/sy-fx-fx-skill-earthbreaker.webp",
+      "sha256": "b2e7cd04f1df60e9b96c27c465ab429cf87f31cc4159fcde0e048348d008e85f",
+      "copiedAt": "2026-12-21T14:56:18.697Z"
+    },
+    {
+      "id": "vfx.sy.fx.fx_skill_plague_field",
+      "path": "vfx/sy/sy-fx-fx-skill-plague-field.webp",
+      "sha256": "ce3cd45af9611414f8af35999d8cc917938e62f0c431e92790e26a75aa0584e7",
+      "copiedAt": "2026-12-21T14:56:18.936Z"
+    },
+    {
+      "id": "vfx.sy.fx.fx_skill_flame_burst",
+      "path": "vfx/sy/sy-fx-fx-skill-flame-burst.webp",
+      "sha256": "3e9d085492674776950d9ca9d91784a1c9a4c482cdc83ef7f2ebf76d82ae5faf",
+      "copiedAt": "2026-12-21T14:56:19.115Z"
+    },
+    {
+      "id": "vfx.sy.fx.fx_skill_hammer_smash",
+      "path": "vfx/sy/sy-fx-fx-skill-hammer-smash.webp",
+      "sha256": "9fc771fee22cb4d5733d2ad61ce87e4fb5acf4a8fc6c0ff5f1ffff959494b2e5",
+      "copiedAt": "2026-12-21T14:56:19.268Z"
+    },
+    {
+      "id": "icons.de.de-skill-berserker-whirlwind",
+      "path": "icons/skill/de-skill-berserker-whirlwind.webp",
+      "sha256": "fa620572638d23a0bf54f8901da80db1044974a4c6eb325da90033854bf9c1bb",
+      "copiedAt": "2026-12-21T14:58:54.519Z"
+    },
+    {
+      "id": "vfx.sy.fx.fx_skill_war_chant",
+      "path": "vfx/sy/sy-fx-fx-skill-war-chant.webp",
+      "sha256": "ee28a5522f4b6516e5e9387f02deb3bb877d9ff311d7f1616ebe8aec573634e2",
+      "copiedAt": "2026-12-21T14:58:54.641Z"
+    },
+    {
+      "id": "icons.sy.ui.atk",
+      "path": "icons/sy-ui-atk.svg",
+      "sha256": "34286a060432521503714e9b2e44ada35abfb8efc4327c3580f32720abeabd9c",
+      "copiedAt": "2026-12-22T22:03:26.212Z"
+    },
+    {
+      "id": "icons.sy.ui.def",
+      "path": "icons/sy-ui-def.svg",
+      "sha256": "d94defe3dbe42a89b9a28f99b4fa88f8a554353123cd017cf72644bced85fed9",
+      "copiedAt": "2026-12-22T22:03:26.318Z"
+    },
+    {
+      "id": "icons.sy.ui.hp",
+      "path": "icons/sy-ui-hp.svg",
+      "sha256": "deb1ac0cd398a3341d1d3aff6b1a4d91ed759c648fccf81ce5eb5a11629d13fd",
+      "copiedAt": "2026-12-22T22:03:26.415Z"
+    },
+    {
+      "id": "icons.sy.ui.bag",
+      "path": "icons/sy-ui-bag.svg",
+      "sha256": "b577f4710ae62908d87796ce5e00daadfb67958ed39deb3df346d7f5a3e1792e",
+      "copiedAt": "2026-12-22T22:03:26.516Z"
+    },
+    {
+      "id": "icons.sy.ui.camp",
+      "path": "icons/sy-ui-camp.svg",
+      "sha256": "32f8a806724bc96c11ced95bb07b2c929dcbf78a5774df3e263cb5aab79a4433",
+      "copiedAt": "2026-12-22T22:03:26.618Z"
+    },
+    {
+      "id": "icons.sy.ui.hall",
+      "path": "icons/sy-ui-hall.svg",
+      "sha256": "70cd6e8e7ba85fb36a001c967b9233828a8db197a76e0e26453b6e94f31fc614",
+      "copiedAt": "2026-12-22T22:03:26.722Z"
+    },
+    {
+      "id": "icons.sy.ui.settings",
+      "path": "icons/sy-ui-settings.svg",
+      "sha256": "04c3bedb49a1c3baa9206cf415b41cc3c3737978ea54ae5e2f19bb29e698810c",
+      "copiedAt": "2026-12-22T22:03:26.827Z"
+    },
+    {
+      "id": "icons.sy.ui.party",
+      "path": "icons/sy-ui-party.svg",
+      "sha256": "0e11171ee5d92913a6fc4f6cf9f9ded23ac54abf6b3d137b68a88f9cfdc94975",
+      "copiedAt": "2026-12-22T22:03:26.932Z"
+    },
+    {
+      "id": "icons.sy.ui.ticket",
+      "path": "icons/sy-ui-ticket.svg",
+      "sha256": "96e02ed9b1dc12d62c0fa1ad25525bc1541deb339bec8b5f9532aa019ac18994",
+      "copiedAt": "2026-12-22T22:03:27.033Z"
+    },
+    {
+      "id": "icons.sy.ui.exchange",
+      "path": "icons/sy-ui-exchange.svg",
+      "sha256": "2c37b856cd6fa480391e82c53742c2b9689fe374d5b06ab8904cb04e60b5ca5f",
+      "copiedAt": "2026-12-22T22:03:27.129Z"
+    },
+    {
+      "id": "icons.sy.ui.codex",
+      "path": "icons/sy-ui-codex.svg",
+      "sha256": "55fdaae8a8ef979c8c38e099466eea9909414d8dc8ab49219dfa8267167ed7f1",
+      "copiedAt": "2026-12-22T22:03:27.244Z"
+    },
+    {
+      "id": "icons.sy.ui.ad",
+      "path": "icons/sy-ui-ad.svg",
+      "sha256": "97cae6d47e9798fee5b5d1d866bcd2e1743724ee6a6dd2d20dfd41b5a756d7cc",
+      "copiedAt": "2026-12-22T22:03:27.347Z"
+    },
+    {
+      "id": "icons.sy.ui.floor",
+      "path": "icons/sy-ui-floor.svg",
+      "sha256": "f16176996137e18678249fd00d034a24006ee6159b29c27fe0dff1786fcc0045",
+      "copiedAt": "2026-12-22T22:03:27.447Z"
+    },
+    {
+      "id": "icons.sy.ui.stun",
+      "path": "icons/sy-ui-stun.svg",
+      "sha256": "d695f3b5897a75e423993ff9bccf6cec43d374a53c57a098c5b273de9f41e8d3",
+      "copiedAt": "2026-12-22T22:03:27.576Z"
+    },
+    {
+      "id": "characters.tgx.building.keep",
+      "path": "characters/tgx/buildings/keep.webp",
+      "sha256": "ddf4052c52fe7c98953aec3b4940fc50fac1eb1fcc8796b9b96fcb4eab7dfc7b",
+      "copiedAt": "2026-12-22T22:03:27.698Z"
+    },
+    {
+      "id": "characters.tgx.building.tower",
+      "path": "characters/tgx/buildings/tower.webp",
+      "sha256": "bb3772ad31c99deab17f4e8724e2abb057d852686fba828bec1e2df451705a26",
+      "copiedAt": "2026-12-22T22:03:27.804Z"
+    },
+    {
+      "id": "characters.tgx.building.barracks",
+      "path": "characters/tgx/buildings/barracks.webp",
+      "sha256": "75627cce2968159f3e6a856cba23d5291ac2549d8d5d19bc4b2ae3067ede6ba1",
+      "copiedAt": "2026-12-22T22:03:27.912Z"
+    },
+    {
+      "id": "characters.tgx.building.mine",
+      "path": "characters/tgx/buildings/mine.webp",
+      "sha256": "1461e21d9921602bab3ba58cb32f3888e55a6076f90b0223c65dd00b534229b5",
+      "copiedAt": "2026-12-22T22:03:28.020Z"
+    },
+    {
+      "id": "characters.tgx.building.lumber_camp",
+      "path": "characters/tgx/buildings/lumber-camp.webp",
+      "sha256": "7a834a8d18a3cec1e96c6861e45c8a358382f37bf0fa421612f1dba0c05023c2",
+      "copiedAt": "2026-12-22T22:03:28.123Z"
+    },
+    {
+      "id": "characters.tgx.building.pass",
+      "path": "characters/tgx/buildings/pass.webp",
+      "sha256": "070c98cfdee601a099dab988e7c943364bfda8c9810d01e920dbca9e589b4eca",
+      "copiedAt": "2026-12-22T22:03:28.249Z"
+    },
+    {
+      "id": "characters.tgx.building.point_tower",
+      "path": "characters/tgx/buildings/point-tower.webp",
+      "sha256": "2ea0b5249b58307e563d9ad32bcea87cb83c1b493c8fa7de521b92e24272f6c7",
+      "copiedAt": "2026-12-22T22:03:28.363Z"
+    },
+    {
+      "id": "characters.tgx.building.point_barracks",
+      "path": "characters/tgx/buildings/point-barracks.webp",
+      "sha256": "cbcc279165299ab0ec2f29bb7f86c6f6cd73f52aa71df27ad0b0f8e7cad8b3ef",
+      "copiedAt": "2026-12-22T22:03:28.475Z"
+    },
+    {
+      "id": "characters.tgx.building.ruins",
+      "path": "characters/tgx/buildings/ruins.webp",
+      "sha256": "ee8f2b4da0b0afd5a1b37b6c12363867cc1b508ac7ff7013326635cac709cf8c",
+      "copiedAt": "2026-12-22T22:03:28.640Z"
+    },
+    {
+      "id": "ui.tgx.bg.night-battlefield",
+      "path": "ui/tgx/bg/night-battlefield.webp",
+      "sha256": "31c0aa23765d25386d99fe31c6d29f2176a633f49d42db5e9f583a2688a713fa",
+      "copiedAt": "2026-12-22T22:03:28.781Z"
+    },
+    {
+      "id": "characters.tgx.building.point_barricade",
+      "path": "characters/tgx/buildings/point-barricade.webp",
+      "sha256": "97ba0eb2898bd0854159f004c1626fbf37f34bdc8ed83b49187a0231c22e4040",
+      "copiedAt": "2026-12-23T00:09:27.690Z"
+    }
+  ]
 }

@@ -1,5 +1,6 @@
 // 单位局部避让与圆形身体分离，不建立第二套地形/寻路真源。
 import { SpatialHash } from '../utils/spatialHash.js';
+import { officerOf } from '../systems/officerUnit.js';
 
 const GAP = 8;
 const PASSES = 12;
@@ -32,6 +33,9 @@ function rebuild(world, cache) {
         cache.hash.insert(unit.x, unit.y, unit);
     };
     world.allies.forEach(add);
+    // 方案 A：officer 不在 allies，这里显式纳入碰撞体（两模式一致）；若旧夹具仍把它放进 allies，用 order 去重只加一次。
+    const officer = officerOf(world);
+    if (officer && !cache.order.has(officer)) add(officer);
     world.enemies.forEach(unit => { if (unit.external) add(unit); });
     if (world.hero && !world.hero.down) {
         cache.heroBody.x = world.hero.x; cache.heroBody.y = world.hero.y;

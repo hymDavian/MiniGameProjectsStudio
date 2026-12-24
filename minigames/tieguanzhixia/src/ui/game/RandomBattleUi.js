@@ -3,6 +3,7 @@
 import { UiComponent } from '../componentBase.js';
 import { RANDOM_BATTLE } from '../../config/randomBattle.js';
 import { publicAsset } from '../publicAsset.js';
+import { factionDef } from './factionData.js';
 
 const putText = (el, value) => { if (el && el.textContent !== value) el.textContent = value; };
 
@@ -26,6 +27,7 @@ export class RandomBattleUi extends UiComponent {
                     <button class="cc-close" id="random-hall-close" type="button" aria-label="返回主菜单">\u2715</button>
                 </header>
                 <div class="rb-hall-body">
+                    <p class="cc-line" id="random-hall-faction" data-ui-id="random.faction">出战阵营：—</p>
                     <p class="cc-hint">带部队推掉敌方全部建筑就赢；王城被攻破就输。开局后从底部图标坞下达军令、调守备、招兵与修箭塔。</p>
                     <div class="cc-mix-row">
                         <span class="cc-mix-name">敌方营寨</span>
@@ -59,7 +61,7 @@ export class RandomBattleUi extends UiComponent {
         const q = id => this.el.querySelector('#' + id);
         this.els = {
             hall: q('random-hall'), enemyChips: q('random-enemy-chips'), allyChips: q('random-ally-chips'),
-            note: q('random-hall-note'), result: q('random-result'),
+            note: q('random-hall-note'), faction: q('random-hall-faction'), result: q('random-result'),
             resultTitle: q('random-result-title'), resultDetail: q('random-result-detail'),
         };
         const addChip = (box, attribute, from, to) => {
@@ -91,7 +93,9 @@ export class RandomBattleUi extends UiComponent {
         };
         this.el.addEventListener('click', onClick);
         this.disposers.push(() => this.el.removeEventListener('click', onClick));
-        this.disposers.push(this.app.events.on('random:open-hall', () => { this.hallOpen = true; this.render(); }));
+        this.disposers.push(this.app.events.on('random:open-hall', () => { this.hallOpen = true; this.els.result.hidden = true; this.render(); }));
+        // 切族/云存档恢复后刷新大厅的“出战阵营”读数（大厅本身不重选阵营，沿用主菜单选择）。
+        this.disposers.push(this.app.events.on('faction:changed', () => this.render()));
         this.disposers.push(this.app.store.subscribe(() => this.render()));
         this.disposers.push(this.app.state.subscribe(() => this.render()));
         return this;
@@ -112,6 +116,9 @@ export class RandomBattleUi extends UiComponent {
         Array.prototype.forEach.call(this.els.enemyChips.children, chip => chip.classList.toggle('is-active', Number(chip.dataset.enemies) === this.enemies));
         Array.prototype.forEach.call(this.els.allyChips.children, chip => chip.classList.toggle('is-active', Number(chip.dataset.allies) === this.allies));
         putText(this.els.note, '敌方 ' + this.enemies + ' 个营寨（主寨＋前哨＋箭塔）· 盟友 ' + this.allies + ' 个营寨会自行出兵助战。');
+        // 出战阵营随主菜单选择刷新，不在随机对战大厅另写一套选择；AI 盟友/对手配置沿用战场规则。
+        const current = factionDef(this.app.progress || this.app.factionId);
+        putText(this.els.faction, '出战阵营：' + (current ? (current.name || current.title || current.id) : '—'));
         if (!resultOpen) return;
         const report = world.report;
         putText(this.els.resultTitle, report.result === 'victory' ? '随机对战 · 胜利' : '随机对战 · 失败');

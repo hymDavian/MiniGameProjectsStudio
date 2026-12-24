@@ -37,6 +37,13 @@ export class InputState {
             writable: true,
             value: []
         });
+        // 技能按钮的拖动瞄准：原始屏幕位移（dx 向右、dy 向下），按下到抬起期间保留；sample 后清掉已结束项。
+        Object.defineProperty(this, "aims", {
+            enumerable: true,
+            configurable: true,
+            writable: true,
+            value: new Map()
+        });
         Object.defineProperty(this, "order", {
             enumerable: true,
             configurable: true,
@@ -52,7 +59,7 @@ export class InputState {
         if (!Number.isInteger(edgeLimit) || edgeLimit < 1 || edgeLimit > 1024)
             throw new RangeError('Invalid edge limit');
     }
-    setAction(action, source, down) {
+    setAction(action, source, down, options = {}) {
         let held = this.sources.get(action);
         if (!held) {
             held = new Set();
@@ -70,7 +77,28 @@ export class InputState {
             this.dropped++;
             return;
         }
-        this.edges.push({ action, down: after });
+        // pointercancel/失焦/取消手势产生 cancelled 而不是 released：技能预览只清理、绝不施放。
+        this.edges.push({ action, down: after, cancel: !down && Boolean(options && options.cancel) });
+    }
+    setAim(action, source, data = {}) {
+        this.aims.set(action, {
+            source,
+            x: Number(data.x) || 0,
+            y: Number(data.y) || 0,
+            originX: Number(data.originX) || 0,
+            originY: Number(data.originY) || 0,
+            dx: Number(data.dx) || 0,
+            dy: Number(data.dy) || 0,
+            released: false,
+            cancelled: false,
+        });
+    }
+    releaseAim(action, source, options = {}) {
+        const aim = this.aims.get(action);
+        if (!aim || aim.source !== source)
+            return;
+        aim.released = true;
+        aim.cancelled = Boolean(options && options.cancel);
     }
     setMove(source, x, y, deadzone = 0) {
         const move = radialMove(x, y, deadzone);
@@ -86,22 +114,40 @@ export class InputState {
     sample() {
         const actions = Object.create(null);
         for (const [action, sources] of this.sources)
-            actions[action] = { held: sources.size > 0, pressed: 0, released: 0 };
-        for (const edge of this.edges)
-            actions[edge.action][edge.down ? 'pressed' : 'released']++;
+            actions[action] = { held: sources.size > 0, pressed: 0, released: 0, cancelled: 0 };
+        for (const edge of this.edges) {
+            if (!actions[edge.action])
+                actions[edge.action] = { held: false, pressed: 0, released: 0, cancelled: 0 };
+            if (edge.down)
+                actions[edge.action].pressed++;
+            else if (edge.cancel)
+                actions[edge.action].cancelled++;
+            else
+                actions[edge.action].released++;
+        }
         for (const action of Object.values(actions))
             Object.freeze(action);
+        const aims = Object.create(null);
+        for (const [action, aim] of this.aims) {
+            aims[action] = Object.freeze({
+                dx: aim.dx, dy: aim.dy, x: aim.x, y: aim.y,
+                originX: aim.originX, originY: aim.originY,
+                released: aim.released, cancelled: aim.cancelled,
+            });
+            if (aim.released || aim.cancelled)
+                this.aims.delete(action);
+        }
         let latest = { move: ZERO, order: -1 };
         for (const value of this.moves.values())
             if (value.order > latest.order)
                 latest = value;
-        const frame = Object.freeze({ move: latest.move, actions: Object.freeze(actions), droppedEdges: this.dropped });
+        const frame = Object.freeze({ move: latest.move, actions: Object.freeze(actions), aims: Object.freeze(aims), droppedEdges: this.dropped });
         this.edges = [];
         this.dropped = 0;
         return frame;
     }
     /** Pause/cancel clears pending edges too: never replay an old jump on resume. */
-    reset() { this.sources.clear(); this.moves.clear(); this.edges = []; this.dropped = 0; }
+    reset() { this.sources.clear(); this.moves.clear(); this.aims.clear(); this.edges = []; this.dropped = 0; }
 }
 const DIRECTIONS = {
     ArrowLeft: { x: -1, y: 0 }, KeyA: { x: -1, y: 0 },
@@ -314,15 +360,75 @@ export class GameControls {
             }
         }, release);
     }
-    bindButton(action, button) {
+    /** 触摸分区摇杆：左下任意位置按下即圆心，拖动方向与距离换算移动向量，不再固定圆盘底座。 */
+    bindMoveZone(zone, thumb) {
+        const source = `move-zone-${++this.nextBinding}`;
+        let origin = null;
+        const hideThumb = () => {
+            if (thumb) {
+                thumb.style.display = 'none';
+                thumb.style.left = '0px';
+                thumb.style.top = '0px';
+            }
+            zone.classList.remove('is-touching');
+        };
+        const release = () => {
+            origin = null;
+            this.state.setMove(source, 0, 0);
+            hideThumb();
+        };
+        return this.bindContact(zone, point => {
+            const rect = zone.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) { release(); return; }
+            if (!origin) {
+                origin = { x: point.x, y: point.y };
+                zone.classList.add('is-touching');
+                if (thumb) {
+                    thumb.style.display = 'block';
+                    thumb.style.left = Math.round(point.x - rect.left) + 'px';
+                    thumb.style.top = Math.round(point.y - rect.top) + 'px';
+                }
+            }
+            const maxRadius = Math.max(42, Math.min(78, Math.min(rect.width, rect.height) * 0.3));
+            const dx = point.x - origin.x, dy = point.y - origin.y;
+            const length = Math.hypot(dx, dy);
+            const clamped = length > maxRadius ? maxRadius / length : 1;
+            this.state.setMove(source, dx / maxRadius, -dy / maxRadius, this.deadzone);
+            if (thumb) {
+                const visual = radialMove(dx / maxRadius, -dy / maxRadius);
+                thumb.style.left = Math.round(origin.x - rect.left + visual.x * maxRadius) + 'px';
+                thumb.style.top = Math.round(origin.y - rect.top - visual.y * maxRadius) + 'px';
+            }
+        }, release);
+    }
+    /**
+     * 普通按钮按下即置 action；options.aim=true 时额外记录按下→拖动的屏幕位移，供技能按下预览、
+     * 拖动调整、抬起释放（GameControls 只负责采集，不判定该不该施放）。取消手势走 cancelled 边沿。
+     */
+    bindButton(action, button, options = {}) {
         const source = `button-${++this.nextBinding}`;
         const original = button.getAttribute('data-pressed');
-        return this.bindContact(button, () => {
+        const aimEnabled = Boolean(options && options.aim);
+        let origin = null;
+        return this.bindContact(button, (point) => {
+            if (aimEnabled) {
+                if (!origin)
+                    origin = { x: point.x, y: point.y };
+                this.state.setAim(action, source, {
+                    x: point.x, y: point.y, originX: origin.x, originY: origin.y,
+                    dx: point.x - origin.x, dy: point.y - origin.y,
+                });
+            }
             this.state.setAction(action, source, true);
             button.setAttribute('data-pressed', 'true');
-        }, () => {
-            // Actions fire on press; cancellation stops held, without undoing that press.
-            this.state.setAction(action, source, false);
+        }, (reason = 'up') => {
+            const cancelled = reason !== 'up';
+            if (aimEnabled) {
+                origin = null;
+                this.state.releaseAim(action, source, { cancel: cancelled });
+            }
+            // 正常抬起产生 released（heroCombat 在抬起时施放）；取消只清预览、不施放。
+            this.state.setAction(action, source, false, { cancel: cancelled });
             if (original === null)
                 button.removeAttribute('data-pressed');
             else
@@ -355,10 +461,11 @@ export class GameControls {
             target.addEventListener(type, fn, { passive });
             listeners.push(() => target.removeEventListener(type, fn));
         };
-        const reset = () => {
+        // reason: 'up' 正常抬起；'cancel' pointercancel/失焦/取消手势（技能不施放）。
+        const reset = (reason = 'cancel') => {
             const id = active;
             active = null;
-            release();
+            release(reason);
             if (id !== null)
                 try {
                     if (zone.hasPointerCapture?.(id))
@@ -395,7 +502,7 @@ export class GameControls {
             for (const name of ['pointerup', 'pointercancel', 'lostpointercapture'])
                 listen(name === 'lostpointercapture' ? zone : win, name, ((e) => {
                     if (active === e.pointerId)
-                        reset();
+                        reset(name === 'pointerup' ? 'up' : 'cancel');
                 }));
             listen(win, 'pointerout', ((e) => {
                 if (active !== e.pointerId || e.relatedTarget !== null)
@@ -406,7 +513,7 @@ export class GameControls {
                 }
                 catch { /* unsupported */ }
                 if (!captured)
-                    reset();
+                    reset('cancel');
             }));
         }
         else {
@@ -430,7 +537,7 @@ export class GameControls {
                 listen(win, name, ((e) => {
                     lastTouch = Date.now();
                     if (Array.from(e.changedTouches).some(t => t.identifier === active))
-                        reset();
+                        reset(name === 'touchend' ? 'up' : 'cancel');
                 }));
             listen(zone, 'mousedown', ((e) => {
                 if (e.button === 0 && Date.now() - lastTouch > 800)
@@ -441,10 +548,10 @@ export class GameControls {
                     move({ id: -1, x: e.clientX, y: e.clientY });
             }));
             listen(win, 'mouseup', () => { if (active === -1)
-                reset(); });
+                reset('up'); });
             listen(win, 'mouseout', ((e) => {
                 if (active === -1 && e.relatedTarget === null)
-                    reset();
+                    reset('cancel');
             }));
         }
         const binding = { reset, destroy: () => {

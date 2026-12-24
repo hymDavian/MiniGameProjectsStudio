@@ -1,5 +1,9 @@
 // 战役界面版式真源：大厅分区页签、战场顶部条与图标坞抽屉、结算卡片。
 // 版式要点：信息按功能分区收进固定面板，一格一图一数，长列表翻页，不使用滚动容器。
+import { MARKET_RULES } from '../../config/campaign.js';
+import { publicAsset } from '../publicAsset.js';
+import { uiArtUrl } from './uiArt.js';
+
 const svg = body => '<svg class="cc-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' + body + '</svg>';
 
 export const ICON = {
@@ -46,19 +50,24 @@ const NAV_AFTER = [
     ['system', '设置', ICON.system],
 ];
 
-// 战斗常用功能直接放在底部图标坞；其余收进小地图下方的「更多」二级页。
+// 战斗主界面只保留三个操作入口：指挥、军务、情报；广告/补给收进右上角「补给」。
+// 兵种/发展/分点/设施/英雄与采运/战况/台账都从这两个图标棋盘进入子页。
 const HUD_DOCK = [
-    ['order', '指挥', ICON.order],
-    ['work', '采运', ICON.work],
-    ['army', '部队', ICON.army],
-    ['field', '战况', ICON.field],
+    ['order', '指挥', '<img class="cc-dock-art" src="' + uiArtUrl('icons/sy-ui-hall.svg') + '" alt="">'],
+    ['military', '军务', '<img class="cc-dock-art" src="' + uiArtUrl('icons/sy-ui-party.svg') + '" alt="">'],
+    ['intel', '情报', '<img class="cc-dock-art" src="' + uiArtUrl('icons/sy-ui-codex.svg') + '" alt="">'],
 ];
 const HUD_MORE = [
-    ['posts', '分点', ICON.posts],
-    ['dev', '发展', ICON.dev],
-    ['hero', '英雄', ICON.hero],
-    ['market', '军需', ICON.market],
+    ['stratagem', '计策', ICON.order],
+    ['market', '补给站', ICON.market],
 ];
+
+// 战斗 UI 图像：图标来自已复制的 shared/art（sy-ui、tgx buildings），不改变任何玩法资源。
+const artImg = (path, alt = '') => '<img class="cc-art" src="' + uiArtUrl(path) + '" alt="' + alt + '" loading="lazy" draggable="false">';
+const hubBanner = (title, sub) => '<div class="cc-hub-banner" style="background-image:url(\'' + uiArtUrl('ui/tgx/bg/night-battlefield.webp') + '\')">'
+    + '<span class="cc-hub-banner-title">' + title + '</span><span class="cc-hub-banner-sub">' + sub + '</span></div>';
+const hubCard = (key, target, image, title, sub, attrs = '') => '<button class="cc-hub-card" type="button" data-hub-card="' + key + '" data-hud-more="' + target + '" data-hud-parent="' + (key === 'work' || key === 'field' || key === 'ledger' ? 'intel' : 'military') + '" ' + attrs + ' aria-label="' + title + '">'
+    + '<span class="cc-hub-art">' + artImg(image, title) + '</span><b>' + title + '</b><small>' + sub + '</small></button>';
 
 const RES = [
     ['gold', '金币', ICON.coin],
@@ -69,6 +78,22 @@ const RES = [
     ['worker', '工人', ICON.worker],
     ['keep', '王城', ICON.keep],
 ];
+
+// 城主储备线：四项公共库存各一条绝对水位；与英雄金库分页放在同一个弹窗里，避免顶部再挤入口。
+const RESERVE_RES = [
+    ['gold', '金', '金币', ICON.coin],
+    ['wood', '木', '木材', ICON.wood],
+    ['stone', '石', '石料', ICON.stone],
+    ['food', '粮', '口粮', ICON.food],
+];
+const reserveRow = item => '<div class="cc-reserve-row" data-reserve-row="' + item[0] + '">'
+    + '<span class="cc-reserve-name"><i class="cc-reserve-ico">' + item[3] + '</i>' + item[1]
+    + '<small>公共 <b id="campaign-reserve-stock-' + item[0] + '">0</b></small></span>'
+    + '<span class="cc-reserve-stepper">'
+    + '<button type="button" data-reserve-kind="' + item[0] + '" data-reserve-step="-10" aria-label="减少' + item[2] + '储备线">−</button>'
+    + '<b id="campaign-reserve-value-' + item[0] + '">0</b>'
+    + '<button type="button" data-reserve-kind="' + item[0] + '" data-reserve-step="10" aria-label="增加' + item[2] + '储备线">+</button>'
+    + '</span></div>';
 
 const resource = item => '<span class="cc-pill cc-pill-' + item[0] + '" aria-label="' + item[1] + '" title="' + item[1] + '">'
     + '<i class="cc-pill-ico">' + item[2] + '</i><b id="campaign-' + item[0] + '">'
@@ -155,6 +180,17 @@ export function hallMarkup() {
         + '</div></section>';
 }
 
+// 等级 + 经验 A/B：挂载时搬进左上英雄状态卡（#hero-level-slot），与生命/技能条合成一张卡。
+// 用户反馈旧版塞在右上任务面板 8.5px 小字里根本看不到，又反馈“距下一级/技能点”太长被截断；
+// 这里只保留短文本 + 进度条，完整信息放在 aria/title 与队伍页。
+const LEVEL_HUD = '<div class="cc-level-hud" id="campaign-level-xp" title="队伍等级与经验全队共享，每局重置；升级获得 1 点技能点" hidden>'
+    + '<span class="cc-level-pill" data-level-pill>Lv.1</span>'
+    + '<span class="cc-level-main"><span class="cc-level-text" data-level-text> · 经验 0/40</span>'
+    + '<span class="cc-level-bar" aria-hidden="true"><i data-level-bar></i></span></span></div>';
+
+// 英雄当前减益（中毒/减速 + 来源）。只在有减益时显示，紧贴英雄状态卡下方，解释“为什么在掉血”。
+const HERO_STATUS = '<div class="cc-hero-status" id="campaign-hero-status" role="status" hidden></div>';
+
 // 左上角常驻：兵力条（守备/出战）与三个常用入口，从抽屉里抽到主界面。
 const VITALS = '<div class="cc-vitals" id="cc-vitals">'
     + '<label class="cc-force" for="cc-force-slider"><span class="cc-force-text">守备/出战 <b id="cc-force-count">0/0</b></span>'
@@ -163,30 +199,75 @@ const VITALS = '<div class="cc-vitals" id="cc-vitals">'
     + '<button class="cc-order cc-vital-btn" id="cc-mix-open" type="button" aria-haspopup="dialog" aria-expanded="false">兵种</button>'
     + '<button class="cc-order cc-vital-btn" id="cc-follow-btn" type="button" aria-pressed="false">跟随英雄</button>'
     + '<button class="cc-order cc-vital-btn" id="cc-regroup-btn" type="button" aria-pressed="false">集合回城</button>'
+    + '<button class="cc-order cc-vital-btn" id="cc-recall-btn" type="button" title="站定脱战后引导回城补给（移动或受击会中断）">回城</button>'
     + '</div></div>';
 
-// 兵种配比弹窗：从「部队」面板抽出来，点左上角「兵种」才展开，里面是实编、四档配比与守备滑块。
-const MIX_MODAL = '<div class="cc-mix-modal" id="cc-mix-modal" role="dialog" aria-label="兵种配比" hidden>'
-    + '<header class="cc-mix-head"><b>兵种配比</b><button class="cc-close" id="cc-mix-close" type="button" aria-label="收起配比">\u2715</button></header>'
+// 兵种面板：左侧棋盘格兵牌，右侧所选兵种详情与分配；未解锁置灰并标注解锁条件。
+const MIX_MODAL = '<div class="cc-mix-modal" id="cc-mix-modal" role="dialog" aria-label="兵种面板" hidden>'
+    + '<header class="cc-mix-head"><b>兵种面板</b><button class="cc-close" id="cc-mix-close" type="button" aria-label="收起兵种面板">\u2715</button></header>'
+    + '<div class="cc-mix-layout">'
+    + '<div class="cc-mix-board" id="campaign-priority" aria-label="兵种棋盘格"></div>'
+    + '<aside class="cc-mix-detail" id="cc-mix-detail" aria-label="所选兵种详情"><div class="cc-mix-details" id="campaign-mix-details"></div></aside>'
+    + '</div>'
+    + '<div class="cc-mix-foot">'
     + '<p class="cc-line" id="campaign-roles">实编：守备 0 · 机动 0</p>'
-    + '<div class="cc-mix" id="campaign-priority"></div>'
     + '<label class="cc-slider">守备 <b id="campaign-quota">4</b>'
     + '<input type="range" id="campaign-quota-slider" min="0" max="12" step="1" value="4" aria-label="守备编制"></label>'
-    + '<p class="cc-line cc-warn" id="campaign-conversion" hidden>—</p></div>';
+    + '<p class="cc-line cc-warn" id="campaign-conversion" hidden>—</p></div></div>';
 
 // 装备栏：直接摆在底部四键左侧，三个栏位对应英雄身上的武器／护甲／饰品，每格带一个丢弃按钮。
 const GEAR_SLOTS = [['weapon', '武器'], ['armor', '护甲'], ['trinket', '饰品']];
 const GEAR = '<div class="cc-gear" id="cc-gear" hidden>'
-    + GEAR_SLOTS.map(slot => '<div class="cc-gear-slot" data-gear-slot="' + slot[0] + '">'
+    + GEAR_SLOTS.map(slot => '<div class="cc-gear-item">'
+        + '<button class="cc-gear-drop" type="button" data-gear-drop="' + slot[0] + '" disabled>丢弃</button>'
+        + '<div class="cc-gear-slot" data-gear-slot="' + slot[0] + '">'
         + '<span class="cc-gear-label">' + slot[1] + '</span>'
-        + '<b class="cc-gear-name" id="cc-gear-' + slot[0] + '">空</b>'
-        + '<button class="cc-gear-drop" type="button" data-gear-drop="' + slot[0] + '" disabled>丢弃</button></div>').join('')
+        + '<img class="cc-gear-icon" id="cc-gear-icon-' + slot[0] + '" alt="" hidden>'
+        + '<b class="cc-gear-name" id="cc-gear-' + slot[0] + '">空</b></div></div>').join('')
     + '</div>';
 
 // 点位浮动菜单：英雄靠近可操作的点位时，才在该点旁边冒出能对它下的指令。
 const POINT_MENU = '<div class="cc-point-menu" id="cc-point-menu" hidden>'
-    + '<b class="cc-point-title" id="cc-point-title">点位</b>'
-    + '<div class="cc-point-actions" id="cc-point-actions"></div></div>';
+    + '<div class="cc-point-left">'
+    + '<div class="cc-point-head"><img class="cc-point-art" id="cc-point-art" alt=""><div class="cc-point-heading"><b class="cc-point-title" id="cc-point-title">点位</b><small class="cc-point-sub" id="cc-point-sub"></small></div></div>'
+    + '<div class="cc-point-actions" id="cc-point-actions"></div></div>'
+    + '<div class="cc-point-builds" id="cc-point-builds" hidden></div></div>';
+
+// 目标信息卡：点画布上的可见敌军/野怪/敌方建筑后弹出，展示血量、类型、克制提示与掉落，并可下战术标记。
+const TARGET_CARD = '<div class="cc-target-card" id="campaign-target-card" role="dialog" aria-label="目标信息" hidden>'
+    + '<header class="cc-target-head"><b id="cc-target-name">—</b><button class="cc-close" id="cc-target-close" type="button" aria-label="关闭目标信息">\u2715</button></header>'
+    + '<div class="cc-target-hp"><i id="cc-target-hp-bar"></i><span id="cc-target-hp-text">0/0</span></div>'
+    + '<p class="cc-target-types" id="cc-target-types">—</p>'
+    + '<p class="cc-target-role" id="cc-target-role" hidden>—</p>'
+    + '<p class="cc-target-ultimate" id="cc-target-ultimate" hidden>—</p>'
+    + '<p class="cc-target-counter" id="cc-target-counter">—</p>'
+    + '<p class="cc-target-drops" id="cc-target-drops">—</p>'
+    + '<p class="cc-target-friendly" id="cc-target-friendly" hidden>己方目标，无需下达战术标记</p>'
+    + '<div class="cc-target-actions" id="cc-target-actions">'
+    + '<button type="button" data-target-action="attack">进攻</button>'
+    + '<button type="button" data-target-action="focus">集火</button>'
+    + '<button type="button" data-target-action="avoid">绕开</button>'
+    + '</div></div>';
+
+// 消耗品栏：商店买到的道具先入栏，再从这里点击使用；空栏也保留入口与图标。
+// 消耗品横向并排、名称置于图标下方；其下是「宝物」抽屉按钮，点开后在按钮右侧并排展示本局已获得宝物。
+const CONSUMABLES = '<div class="cc-consumables" id="cc-consumables" role="group" aria-label="消耗品">'
+    // 消耗品横排：纯图标 + 下方短名，名称文本不参与点击。
+    + '<div class="cc-consumables-row">'
+    + MARKET_RULES.items.map(item => '<button class="cc-consumable" type="button" data-consumable="' + item.id + '" disabled title="' + item.brief + '">'
+        + '<img class="cc-consumable-ico" src="' + publicAsset(item.icon) + '" alt="">'
+        + '<span class="cc-consumable-name">' + (item.short || item.name) + '</span>'
+        + '<b class="cc-consumable-count" data-consumable-count="' + item.id + '" hidden>0</b></button>').join('')
+    + '</div>'
+    // 宝物抽屉：折叠按钮（显示本局已获宝物数）；展开后右侧并排展示全部已有宝物，只读点击读说明。
+    + '<div class="cc-treasure-drawer">'
+    + '<button class="cc-treasure-toggle" id="cc-treasure-toggle" type="button" aria-expanded="false" aria-label="展开本局宝物列表">'
+        + '<i class="cc-treasure-toggle-ico">' + ICON.relic + '</i><span class="cc-treasure-toggle-name">宝物</span>'
+        + '<b class="cc-treasure-toggle-count" data-treasure-count hidden>0</b></button>'
+    + '<div class="cc-treasure-panel" id="cc-treasure-panel" hidden>'
+        + '<div class="cc-treasure-row" id="cc-treasure-row"></div>'
+        + '</div>'
+    + '</div></div>';
 
 export function hudMarkup() {
     const dock = HUD_DOCK.map(tab => '<button type="button" class="cc-dock-btn" data-hud-tab="' + tab[0] + '" aria-label="' + tab[1] + '"><i class="cc-dock-ico">' + tab[2] + '</i><span>' + tab[1] + '</span></button>').join('');
@@ -195,24 +276,27 @@ export function hudMarkup() {
         + '<div class="cc-alarm-edge" id="campaign-alarm-edge" hidden></div>'
         + '<div class="cc-alarm-banner" id="campaign-home-alarm" hidden role="alert">王城遇袭 · 机动部队继续跟随英雄，守备留守王城</div>'
         + '<header class="cc-top">'
-        + '<div class="cc-res" id="campaign-res">' + RES.map(resource).join('') + '</div>'
+        + '<div class="cc-res" id="campaign-res">' + RES.map(resource).join('')
+        + '<button class="cc-pill cc-pill-vault" id="campaign-vault" type="button" aria-label="英雄金库" title="英雄金库：工人运回的金币按比例存入；城主只花公共金；你买入时优先用金库">'
+        + '<i class="cc-pill-ico">' + ICON.coin + '</i><span class="cc-pill-name">金库</span><b id="campaign-vault-gold">0</b><span class="cc-vault-ratio" id="campaign-vault-ratio">20%</span></button></div>'
         + '<div class="cc-mission"><p class="cc-level-name" id="campaign-level-name">—</p><p class="cc-objective" id="campaign-objective">目标：—</p></div>'
         + '<div class="cc-minimap" id="campaign-minimap-wrap"><canvas id="campaign-minimap" width="80" height="50" aria-label="小地图三态：未探索、已探索、当前可见"></canvas>'
         + '<p class="cc-minimap-note" id="campaign-minimap-note">小地图：—</p></div></header>'
-        + VITALS + MIX_MODAL
-        + '<button class="cc-more-btn" id="campaign-more" type="button" aria-label="更多战场功能"><i class="cc-ico">' + ICON.more + '</i><span>更多</span></button>'
+        // 等级/经验挂载后搬进英雄状态卡；左列顺序：减益 → 守备/指挥 → 消耗品（放大到左列宽，放在最下方）。
+        + '<div class="cc-left-stack">' + LEVEL_HUD + HERO_STATUS + VITALS + CONSUMABLES + '</div>' + MIX_MODAL + TARGET_CARD
+        + '<button class="cc-more-btn" id="campaign-more" type="button" aria-label="补给站"><i class="cc-ico">' + ICON.shop + '</i><span>补给</span></button>'
         + '<div class="cc-guide" id="campaign-guide" hidden>'
         + '<div class="cc-guide-mask" data-guide-mask="top"></div><div class="cc-guide-mask" data-guide-mask="bottom"></div>'
         + '<div class="cc-guide-mask" data-guide-mask="left"></div><div class="cc-guide-mask" data-guide-mask="right"></div>'
         + '<div class="cc-guide-ring" id="campaign-guide-ring"></div>'
         + '<div class="cc-guide-arrow" id="campaign-guide-arrow" aria-hidden="true"></div>'
         + '<div class="cc-coach" id="campaign-coach" role="dialog" aria-live="polite">'
-        + '<p class="cc-coach-line"><b id="campaign-coach-step">引导 1/8</b><span class="cc-coach-title" id="campaign-coach-title"></span></p>'
+        + '<p class="cc-coach-line"><b id="campaign-coach-step">引导 1/6</b><span class="cc-coach-title" id="campaign-coach-title"></span></p>'
         + '<p class="cc-coach-text" id="campaign-coach-text">—</p>'
         + '<div class="cc-coach-foot"><button class="cc-coach-skip" id="campaign-coach-skip" type="button">跳过引导</button>'
         + '<span class="cc-coach-tip" id="campaign-coach-tip">按高亮处操作，完成后自动进入下一步</span></div></div></div>'
         + '<div class="cc-drawer" id="campaign-drawer" hidden>'
-        + '<header class="cc-drawer-head"><b id="campaign-drawer-title">指挥</b><button class="cc-close" type="button" data-hud-close aria-label="收起面板">\u2715</button></header>'
+        + '<header class="cc-drawer-head"><button class="cc-drawer-back" id="campaign-drawer-back" type="button" aria-label="返回上一级" hidden>\u2039</button><b id="campaign-drawer-title">指挥</b><button class="cc-close" type="button" data-hud-close aria-label="收起面板">\u2715</button></header>'
         + '<div class="cc-drawer-body">'
         + '<section class="cc-panel" data-hud-page="order">'
         + '<label class="cc-field" for="campaign-command-target">指挥目标<select id="campaign-command-target">'
@@ -224,6 +308,32 @@ export function hudMarkup() {
         + '<button class="cc-order" id="campaign-command-defend" type="button" aria-pressed="false">驻守目标</button>'
         + '<button class="cc-order" id="campaign-command-regroup" type="button" aria-pressed="false">集合回城</button></div>'
         + '<p class="cc-hint" id="campaign-command-hint">选择目标后点击命令，选择本身不会发令。</p></section>'
+        + '<section class="cc-panel cc-hub-page" data-hud-page="military">'
+        + hubBanner('军务', '建设 · 招兵 · 设施')
+        + '<div class="cc-hub-grid">'
+        + '<div class="cc-hub-card cc-hub-card-build" data-hub-card="build">'
+        + '<span class="cc-hub-art">' + artImg('characters/tgx/buildings/tower.webp', '箭塔') + '</span>'
+        + '<b>修箭塔</b><small id="campaign-hub-build-note">金 60 · 木 100</small>'
+        + '<button class="cc-hub-action" id="campaign-hub-build" type="button" data-hub-action="build-tower">建造</button></div>'
+        + hubCard('army', 'army', 'characters/tgx/buildings/barracks.webp', '部队', '招兵 · 配比 · 装备')
+        + hubCard('dev', 'dev', 'characters/tgx/buildings/keep.webp', '发展', '科技 · 纲领 · 排程')
+        + hubCard('posts', 'posts', 'characters/tgx/buildings/mine.webp', '分点', '守备 · 本地招兵 · 工事')
+        + hubCard('facilities', 'facilities', 'icons/sy-ui-camp.svg', '设施', '市场 · 雇佣兵')
+        + '<button class="cc-hub-card" type="button" data-hub-card="hero" data-hud-more="hero" data-hud-parent="military" aria-label="英雄">'
+        + '<span class="cc-hub-art"><img class="cc-art" src="' + publicAsset('images/heroes/hero_guard.webp') + '" alt="英雄" loading="lazy" draggable="false"></span>'
+        + '<b>英雄</b><small>装备 · 队伍 · 营地</small></button>'
+        + '</div></section>'
+        + '<section class="cc-panel cc-hub-page" data-hud-page="intel">'
+        + hubBanner('情报', '采运 · 战况 · 台账')
+        + '<div class="cc-hub-grid cc-hub-grid-intel">'
+        + hubCard('work', 'work', 'icons/sy-ui-bag.svg', '采运', '派工 · 在途 · 入库')
+        + hubCard('field', 'field', 'icons/sy-ui-codex.svg', '战况', '目标 · 侦察 · 波次')
+        + hubCard('ledger', 'dev', 'icons/sy-ui-ticket.svg', '台账', '正在做 · 卡点 · 预计', 'data-chip-jump="ledger"')
+        + '</div></section>'
+        + '<section class="cc-panel cc-hub-page" data-hud-page="facilities">'
+        + hubBanner('设施', '市场 · 雇佣兵营地')
+        + '<div class="cc-facility-grid" id="campaign-facilities"></div>'
+        + '</section>'
         + '<section class="cc-panel" data-hud-page="work">'
         + '<div class="cc-economy" aria-label="工人派工、运输与已交付资源">'
         + '<p class="cc-line"><b>派工</b>伐木<span id="campaign-dispatch-wood">0</span> 家矿<span id="campaign-dispatch-home">0/0</span> 外矿<span id="campaign-dispatch-outer">0/0</span> 采石<span id="campaign-dispatch-stone">0</span> 收粮<span id="campaign-dispatch-food">0</span></p>'
@@ -242,12 +352,10 @@ export function hudMarkup() {
             + '<button class="cc-order" id="campaign-cancel" type="button">取消在建</button>'
             + '<button class="cc-order" id="campaign-cancel-train" type="button">取消训练</button>'
             + '<button class="cc-order cc-danger" id="campaign-surrender" type="button">撤军结算</button>'
-            + '<button class="cc-order" id="campaign-recruit-shield" type="button" hidden>招盾兵</button>'
-            + '<button class="cc-order" id="campaign-recruit-archer" type="button" hidden>招弓手</button>'
-            + '<button class="cc-order" id="campaign-recruit-rider" type="button" hidden>招游骑</button>'
-            + '<button class="cc-order" id="campaign-recruit-wader" type="button" hidden>招涉水佣兵</button>'
-            + '<button class="cc-order" id="campaign-recruit-medic" type="button" hidden>招医疗兵</button>'
-            + '<button class="cc-order" id="campaign-recruit-flyer" type="button" hidden>招飞行兵</button></div>'
+            + '</div>'
+            // 随机对战招兵按钮按当前阵营的 randomBattle.units 动态生成（见 CampaignUi.buildRecruitButtons），
+            // 不再把人族六个兵种 id 写死在版式里；保留 #campaign-recruit-<kind> 的 id 供自检定位。
+            + '<div class="cc-actions" id="campaign-recruit-buttons" aria-label="随机对战招兵"></div>'
             + '<p class="cc-hint" id="campaign-recruit-note" hidden>—</p>'
             + '<div id="campaign-officer-row" hidden>'
             + '<p class="cc-line" id="campaign-officer">带队官：—</p>'
@@ -262,12 +370,15 @@ export function hudMarkup() {
         + postBody('mine', '矿点守备', true) + postBody('pass', '关隘守备', false) + postBody('lumberCamp', '林场守备', false)
         + '</section>'
         + '<section class="cc-panel" data-hud-page="dev">'
-        + chips([['plan', '纲领'], ['lane', '排程'], ['ledger', '台账']])
+        + chips([['tech', '科技'], ['plan', '纲领'], ['lane', '排程'], ['ledger', '台账']])
+        + chipBody('tech', '<div class="cc-techtree" id="campaign-tech-tree"></div>'
+            + '<div class="cc-tech-detail" id="campaign-tech-detail"><p class="cc-hint">点选科技格查看落成建筑与数值；点「优先」用国王令插一票。</p></div>'
+            + '<p class="cc-hint" id="campaign-ai-queue">排程：—</p>', true)
         + chipBody('plan', '<div class="cc-plans" id="campaign-plans"></div><p class="cc-line" id="campaign-develop">发展：—</p>'
             + '<div class="cc-actions" id="campaign-build-keep-row"><button class="cc-order" id="campaign-build-keep" type="button">修箭塔</button></div>'
             + '<p class="cc-hint" id="campaign-tower-note">主城箭塔：—</p>'
             + '<div class="cc-actions" id="campaign-accelerate-row"><button class="cc-order" id="campaign-accelerate" type="button">花金币加速</button></div>'
-            + '<p class="cc-hint" id="campaign-accelerate-note">—</p>', true)
+            + '<p class="cc-hint" id="campaign-accelerate-note">—</p>', false)
         + chipBody('lane', '<p class="cc-line" id="campaign-subbase" hidden>分基地：—</p><p class="cc-line" id="campaign-lanes" hidden>建造位：—</p><p class="cc-hint">占下分点后才会有分基地扩建与工事。</p>')
         + chipBody('ledger', '<div class="cc-ledger">'
             + '<p><span>正在做</span><b id="campaign-action">—</b></p>'
@@ -291,10 +402,40 @@ export function hudMarkup() {
         + chipBody('proof', '<p class="cc-line" id="campaign-growth">成长：—</p><p class="cc-hint">战勋与天赋在大厅查看；本局成长只在本局生效。</p>')
         + '</section>'
         + '<section class="cc-panel" data-hud-page="hero"><div class="cc-slot" data-hud-slot="hero"></div></section>'
+        + '<section class="cc-panel" data-hud-page="stratagem"><div class="cc-slot" data-hud-slot="stratagem"></div></section>'
         + '<section class="cc-panel" data-hud-page="market"><div class="cc-slot" data-hud-slot="market"></div></section>'
-        + '<section class="cc-panel" data-hud-page="more"><p class="cc-hint">不常用的功能收在这里，点一下即可展开。</p>'
+        + '<section class="cc-panel" data-hud-page="more"><p class="cc-hint">补给站：广告补给与宝石。市场/雇佣兵在「军务 → 设施」。</p>'
         + '<div class="cc-more-grid">' + more + '</div></section>'
         + '</div></div>'
+        + '<div class="cc-vault-pop" id="campaign-vault-pop" hidden>'
+        + '<div class="cc-vault-backdrop" id="campaign-vault-backdrop"></div>'
+        + '<section class="cc-vault-card" role="dialog" aria-modal="true" aria-label="金库与城主储备">'
+        + '<header class="cc-vault-head"><span class="cc-vault-crest">' + ICON.coin + '</span><div><b>金库与储备</b><small>工人金入金库 · 城主只花储备线以上的公共库存</small></div><button class="cc-close" id="campaign-vault-close" type="button" aria-label="关闭金库与储备">\u2715</button></header>'
+        + '<div class="cc-vault-tabs" role="tablist" aria-label="金库与城主储备">'
+        + '<button class="cc-vault-tab is-active" type="button" role="tab" aria-selected="true" data-vault-tab="gold">英雄金库</button>'
+        + '<button class="cc-vault-tab" type="button" role="tab" aria-selected="false" data-vault-tab="reserve">城主储备</button>'
+        + '</div>'
+        + '<div class="cc-vault-pane" data-vault-pane="gold">'
+        + '<div class="cc-vault-balances"><div><span>公共金</span><b id="campaign-vault-public">0</b></div><div class="is-vault"><span>金库</span><b id="campaign-vault-gold-big">0</b></div></div>'
+        + '<p class="cc-vault-note">工人运回的金币按比例直接进入金库；城主只花公共金。你修箭塔、雇佣兵、市场、分点招兵时优先用金库。</p>'
+        + '<label class="cc-vault-ratio">存入比例 <b id="campaign-vault-ratio-label">20%</b>'
+        + '<input id="campaign-vault-slider" type="range" min="0" max="100" step="10" value="20" aria-label="工人金存入金库的比例"></label>'
+        + '<div class="cc-vault-presets">'
+        + '<button type="button" data-vault-ratio="0">全留公共</button><button type="button" data-vault-ratio="20">存 20%</button><button type="button" data-vault-ratio="50">存 50%</button><button type="button" data-vault-ratio="100">全存金库</button>'
+        + '</div>'
+        + '<p class="cc-vault-foot" id="campaign-vault-foot">当前每笔工人金约 20% 入金库。</p>'
+        + '</div>'
+        + '<div class="cc-vault-pane" data-vault-pane="reserve" hidden>'
+        + '<p class="cc-vault-note">城主只花储备线以上的公共库存；0 = 不设。你的主动花费不受影响，仍可动用金库与公共库存。</p>'
+        + '<div class="cc-reserve-grid">' + RESERVE_RES.map(reserveRow).join('') + '</div>'
+        + '<label class="cc-reserve-pause"><input id="campaign-reserve-pause" type="checkbox"><span><b>暂停城主自动花费</b><small>新的训练/招工/发展先停下；在建与你的命令照常</small></span></label>'
+        + '<p class="cc-vault-foot" id="campaign-reserve-foot">城主：正常花费 · 储备线内不可动用。</p>'
+        + '</div>'
+        + '</section></div>'
+        + '<div class="cc-context-tip" id="campaign-context-tip" role="status" aria-live="polite" hidden>'
+        + '<div class="cc-context-art" id="campaign-context-art" aria-hidden="true"></div>'
+        + '<div class="cc-context-copy"><b id="campaign-context-title"></b><p id="campaign-context-text"></p></div>'
+        + '<button class="cc-context-close" id="campaign-context-close" type="button" aria-label="关闭提示">知道了</button></div>'
         + '<p class="cc-feedback" id="campaign-feedback"></p>'
         + '<nav class="cc-dock" id="campaign-dock" aria-label="战场功能">' + GEAR + dock + '</nav>'
         + POINT_MENU + '</section>';

@@ -3,9 +3,11 @@
 import { moveCampaignUnit, campaignCanWalk } from '../world/campaignNavigation.js';
 import { RANDOM_BATTLE } from '../config/randomBattle.js';
 import { pushLog } from './randomBattleOrders.js';
+import { recordSpending, recordWorkerCargoLoss } from './economyCore.js';
+import { stepWorkerCargo } from './workerAI.js';
+import { vaultAfterDeposit } from './vaultCore.js';
 
 const ARRIVE = 34;
-const CARRY_KINDS = ['gold', 'wood', 'stone', 'food'];
 const WORK_STATE = { gold: 'gatherGold', wood: 'chop', stone: 'quarry', food: 'harvest' };
 // 装卸位置按工人编号分格，避免全部挤在同一个点。
 const slotOf = worker => (Number(String(worker.id).split(':')[1]) || 0) % 6;
@@ -172,41 +174,26 @@ function gatherSeconds(world, found) {
     if (found.kind === 'stone') return found.source.kind === 'keep' ? c.keepStoneSeconds : c.stoneSeconds;
     return found.source.kind === 'pass' ? c.passSeconds : c.keepFoodSeconds;
 }
-// 唯一入库写口：背到王城卸完货才进库存。
-function deposit(world, worker) {
-    const e = world.economy, kind = worker.carryKind, amount = Number(worker.carry) || 0;
-    const origin = worker.carryOriginId || '';
-    worker.carry = 0; worker.carryKind = ''; worker.unloadRemaining = 0;
-    if (CARRY_KINDS.indexOf(kind) === -1 || !(amount > 0)) return;
-    world.resources[kind] = (Number(world.resources[kind]) || 0) + amount;
-    if (kind === 'gold') {
-        e.deliveredGold += amount; e.goldTrips++;
-        if (origin.indexOf('point-') === 0) { e.deliveredOuterGold += amount; e.outerTrips++; }
-    } else if (kind === 'wood') { e.deliveredWood += amount; e.woodTrips++; }
-    else if (kind === 'stone') { e.deliveredStone += amount; e.stoneTrips++; }
-    else { e.deliveredFood += amount; e.foodTrips++; }
-    e.deliveries.push({ id: ++e.serial, kind, amount, sourceId: origin, x: worker.x, y: worker.y, life: 1.4, duration: 1.4 });
-    if (e.deliveries.length > 12) e.deliveries.shift();
-    worker.carryOriginId = '';
-    worker.state = 'toSource'; worker.workProgress = 0; worker.gatherTime = 0;
-}
-
+// 载货 → 到卸货点 → 卸货 → 入库统一走共享 workerAI.stepWorkerCargo；入库/清空携带由 economyCore.deliverCargo 唯一写口完成。
+// 随机的到达/停靠距离（34/22）、外矿金判定（来源 id 以 point- 开头）与入库后的状态复位仍由本模式回调保留。
 function stepWorker(world, worker, dt) {
     const e = world.economy;
     if (!keepOf(world)) return;
     if (worker.carry > 0) {
-        const point = deliveryPoint(world, worker);
-        if (!point) return;
-        if (Math.hypot(worker.x - point.x, worker.y - point.y) > ARRIVE) {
-            worker.state = 'haul'; worker.moving = true; worker.workProgress = 1;
-            moveCampaignUnit(world, worker, point.x, point.y, worker.speed, dt, 22);
-            return;
-        }
-        worker.moving = false;
-        if (worker.state !== 'unload') { worker.state = 'unload'; worker.unloadRemaining = e.config.unloadSeconds; }
-        worker.unloadRemaining = Math.max(0, worker.unloadRemaining - dt);
-        worker.workProgress = 1 - worker.unloadRemaining / e.config.unloadSeconds;
-        if (worker.unloadRemaining <= 0) deposit(world, worker);
+        stepWorkerCargo(world, worker, dt, {
+            deliveryPoint: () => deliveryPoint(world, worker),
+            arrive: ARRIVE,
+            stop: 22,
+            markMovingOnHaul: true,
+            outer: w => String(w.carryOriginId || '').indexOf('point-') === 0,
+            onDeposited: delivered => {
+                if (!delivered) return;
+                // 工人运回金（城下/外矿）入库后按金库比例划入；非工人金不经过这里；deliveredGold 仍记 gross。
+                vaultAfterDeposit(world, delivered);
+                // 与旧入库逻辑尾段一致：卸完货直接回岗位出发点，重新开始采集计时。
+                worker.state = 'toSource'; worker.workProgress = 0; worker.gatherTime = 0;
+            },
+        });
         return;
     }
     const found = sourceFor(world, worker);
@@ -315,27 +302,14 @@ function stepHiring(world, dt) {
     if (spawnBattleWorker(world, faction)) pushLog(world, 'economy', '王城补了一名工人（上限 ' + e.workerCap + ' 名）');
 }
 
-/** 花出去的钱在库存里已经扣过，这里只补台账。 */
+/** 花出去的钱在库存里已经扣过，这里只补台账（委托共享 economyCore.recordSpending）。 */
 export function recordBattleSpending(world, cost) {
-    const e = world.economy;
-    if (!e || !cost) return;
-    e.spentGold += cost.gold || 0;
-    e.spentWood += cost.wood || 0;
-    e.spentStone = (e.spentStone || 0) + (cost.stone || 0);
-    e.spentFood = (e.spentFood || 0) + (cost.food || 0);
+    recordSpending(world, cost);
 }
 
-/** 工人倒下：背上的货丢了，来源那边的储量不动。 */
+/** 工人倒下：背上的货丢了，来源那边的储量不动（委托共享 economyCore.recordWorkerCargoLoss；随机不写日志/来源树）。 */
 export function recordBattleWorkerLoss(world, worker) {
-    const e = world.economy;
-    if (!e || !worker) return;
-    e.workerLosses = (e.workerLosses || 0) + 1;
-    const kind = worker.carryKind, amount = Number(worker.carry) || 0;
-    if (!(amount > 0)) return;
-    if (kind === 'gold') e.lostGold += amount;
-    else if (kind === 'wood') e.lostWood += amount;
-    else if (kind === 'stone') e.lostStone = (e.lostStone || 0) + amount;
-    else if (kind === 'food') e.lostFood = (e.lostFood || 0) + amount;
+    recordWorkerCargoLoss(world, worker);
 }
 
 export function updateBattleEconomy(world, dt) {

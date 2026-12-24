@@ -1,0 +1,10 @@
+{
+  "note": "TapTap 渠道包从 dist 删除的 233 专属 / 后台编辑素材（非运行时资源）。运行时图片、音频、场景 JSON 不在此列。",
+  "dirs": [
+    "platform-sdk",
+    "vendor",
+    "project-covers",
+    "project-icons",
+    "screenshots"
+  ]
+}

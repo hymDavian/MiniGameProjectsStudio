@@ -3,21 +3,49 @@
  *
  * 真实桥接对象由 TapTap 渠道 adapter 注入 window.__PM_CLOUD_SAVE_BRIDGE__；
  * 233 乐园 / 本地开发没有桥时返回 unsupported，不改变原有本地存档行为。
- * 冲突规则：比较本地最后写入时间与云端 savedAt，较新的一侧覆盖另一侧。
+ * 自动对齐规则：比较本地最后写入时间与云端 savedAt，较新的一侧覆盖另一侧；手动“从云端恢复”是用户主动覆盖本地。
+ *
+ * last-write-wins 边界：云档以“整份存档”为单位比较 savedAt，较新整份覆盖较旧整份，
+ * 不做逐键/逐笔合并。两台设备都离线游玩后先后上传时，只保留最后一次上传的整份数据；
+ * 尤其 TapTap 的 tapCommerce（本机军需钱包/订单/广告分段）也遵循这一规则，
+ * 它是本地广告奖励钱包，不是服务端权威余额，不能防双端同时消费或领取。
  */
 import { getProjectId } from '../runtime/projectId.js';
 import { readSaveText, writeSaveText, onSaveWritten } from '../core/save.js';
-import { reloadSharedProgress } from '../systems/progress.js';
+import { reloadProgress, listSavedKeys, listKnownProgressKeys } from '../systems/progressService.js';
 
 const BRIDGE_KEY = '__PM_CLOUD_SAVE_BRIDGE__';
 const NAMESPACE = `pm:${getProjectId() || 'unknown'}`;
 const AUTH_CACHE_KEY = `${NAMESPACE}:ic.cloudAuth`;
 const LOCAL_STAMP_KEY = `${NAMESPACE}:ic.cloudLocalAt`;
 const ARCHIVE_KEY = 'auto_save';
-// 仅同步本地落盘的永久进度与设置；军需余额由平台账户保管，不写本地。
+// 仅同步本地落盘的永久进度、设置与 TapTap 本机军需（tapCommerce）。
+// 233 的宝石/券/订单由平台账户保管，不写本地，也不会进入本档；TapTap 的 tapCommerce 是本地
+// 广告奖励钱包/订单/广告分段，随整份云档同步，但不是服务端钱包（见文件头 last-write-wins）。
 // 待确认交易（pendingCommerce/pendingOrderBuy/pendingAdGem/pendingDraw 等）刻意不进云档，
 // 避免双端恢复出同一笔未决请求导致重复扣款，只保留在本机。
-const CLOUD_KEYS = ['campaignSave', 'campaignBackup', 'adGemClaims', 'campaignAdQuota', 'audioSettings'];
+// 永久进度键由 progressService 动态给出（全局层 + 阵营层）；其余为设置键与本机军需键。
+const STATIC_KEYS = ['adGemClaims', 'campaignAdQuota', 'audioSettings'];
+// TapTap 本地军需键（channels/taptap/adapter/tap-commerce.js 的 STATE_KEY）。
+// 只有 TapTap 渠道会存在；233 没有该键时 collect/restore 不会多写任何东西，行为不变。
+const TAPTAP_LOCAL_KEYS = ['tapCommerce'];
+// 旧版单键存档：仅用于恢复/迁移兼容，新上传不再写入旧键。
+const LEGACY_KEYS = ['campaignSave', 'campaignBackup'];
+function cloudKeys() {
+  return [...listSavedKeys(), ...STATIC_KEYS, ...TAPTAP_LOCAL_KEYS];
+}
+// 恢复方向不能只看本地已有哪些键：新设备的 listSavedKeys 里没有阵营键，
+// 否则云端带来的 faction:<id> 会被忽略，随后空本地档还可能反覆盖云端。
+function restoreKeys(payload) {
+  const allowed = new Set([...listKnownProgressKeys(), ...STATIC_KEYS, ...TAPTAP_LOCAL_KEYS]);
+  const keys = Object.keys(payload && payload.data ? payload.data : {}).filter(key => allowed.has(key));
+  // 旧版云档只有 campaignSave：仅当云端没有新结构进度键时才作为迁移源写回，避免旧键盖过新结构。
+  const hasNewProgress = keys.some(key => key === 'metaGlobal' || key.indexOf('faction:') === 0);
+  if (!hasNewProgress) {
+    LEGACY_KEYS.forEach(key => { if (payload && payload.data && typeof payload.data[key] === 'string' && keys.indexOf(key) === -1) keys.push(key); });
+  }
+  return keys;
+}
 const SYNC_DEBOUNCE_MS = 3000;
 const RETRY_LIMIT = 5;
 
@@ -94,12 +122,13 @@ export function subscribeCloudStatus(listener) {
 }
 
 function hasLocalSave() {
-  return CLOUD_KEYS.some(key => typeof readSaveText(key) === 'string');
+  return [...cloudKeys(), ...LEGACY_KEYS].some(key => typeof readSaveText(key) === 'string');
 }
 
 function collectPayload(stamp) {
   const data = {};
-  CLOUD_KEYS.forEach((key) => {
+  // 只写本地实际存在的键：233 没有 tapCommerce 就不上传；TapTap 有本机军需才带上。
+  cloudKeys().forEach((key) => {
     const text = readSaveText(key);
     if (typeof text === 'string') data[key] = text;
   });
@@ -118,7 +147,10 @@ function parsePayload(raw) {
 
 function applyPayload(payload) {
   let applied = false;
-  CLOUD_KEYS.forEach((key) => {
+  // 恢复范围 = 本地已有键 + 云端 payload 中属于已注册阵营/白名单的键。
+  // 整份云档按 savedAt 取较新一份（last-write-wins）；tapCommerce 也整体覆盖，不逐笔合并。
+  const keys = new Set([...cloudKeys(), ...restoreKeys(payload)]);
+  keys.forEach((key) => {
     const text = payload.data[key];
     if (typeof text !== 'string') return;
     if (readSaveText(key) === text) return;
@@ -126,7 +158,7 @@ function applyPayload(payload) {
   });
   writeStamp(Number(payload.savedAt) || Date.now());
   if (applied) {
-    try { reloadSharedProgress(); } catch (_) { /* 进度对象尚未建立时由下次读取加载 */ }
+    try { reloadProgress(); } catch (_) { /* 进度对象尚未建立时由下次读取加载 */ }
     try { window.dispatchEvent(new CustomEvent('pm:cloud-restored')); } catch (_) { /* 无 DOM 环境忽略 */ }
   }
   return applied;

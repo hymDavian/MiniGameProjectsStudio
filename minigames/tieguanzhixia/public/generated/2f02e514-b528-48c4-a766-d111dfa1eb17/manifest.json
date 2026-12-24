@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "后侧大翼",
+      "description": "雷云巨鸟位于背景侧的蓝青色带白斑大翅膀，保持原图画风，边缘完整，不包含其他任何部件内容",
+      "bounding_box": {
+        "absolute": [
+          672,
+          150,
+          942,
+          593
+        ],
+        "normalized": [
+          656,
+          146,
+          920,
+          579
+        ]
+      },
+      "width": 504,
+      "height": 827,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 416808
+    },
+    {
+      "path": "public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "躯干",
+      "description": "雷云巨鸟的躯干部分，包含胸部羽毛、雷云尾羽、底部带闪电的黑色雷云，保持原图画风，边缘完整，不包含头部、翅膀、爪子、独立雷珠内容",
+      "bounding_box": {
+        "absolute": [
+          181,
+          463,
+          700,
+          938
+        ],
+        "normalized": [
+          177,
+          452,
+          684,
+          916
+        ]
+      },
+      "width": 813,
+      "height": 740,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 601620
+    },
+    {
+      "path": "public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "前侧大翼",
+      "description": "雷云巨鸟位于前景侧的蓝青色带白斑大翅膀，保持原图画风，边缘完整，不包含其他任何部件内容",
+      "bounding_box": {
+        "absolute": [
+          81,
+          79,
+          561,
+          603
+        ],
+        "normalized": [
+          79,
+          77,
+          548,
+          589
+        ]
+      },
+      "width": 726,
+      "height": 794,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 576444
+    },
+    {
+      "path": "public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "头",
+      "description": "雷云巨鸟的头部，包含勾喙、翎冠、小角与头部羽毛，保持原图画风，边缘完整，不包含其他任何部件内容",
+      "bounding_box": {
+        "absolute": [
+          516,
+          260,
+          745,
+          495
+        ],
+        "normalized": [
+          504,
+          254,
+          728,
+          483
+        ]
+      },
+      "width": 459,
+      "height": 469,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 215271
+    },
+    {
+      "path": "public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "后爪",
+      "description": "雷云巨鸟的后爪，含金爪与黑色尖爪，保持原图画风，边缘完整，不与躯干合并，不包含其他部件内容",
+      "bounding_box": {
+        "absolute": [
+          513,
+          693,
+          640,
+          796
+        ],
+        "normalized": [
+          501,
+          677,
+          625,
+          777
+        ]
+      },
+      "width": 254,
+      "height": 205,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 52070
+    },
+    {
+      "path": "public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "前爪",
+      "description": "雷云巨鸟的前爪，含金爪与黑色尖爪，保持原图画风，边缘完整，不与躯干合并，不包含其他部件内容",
+      "bounding_box": {
+        "absolute": [
+          659,
+          649,
+          806,
+          764
+        ],
+        "normalized": [
+          644,
+          634,
+          787,
+          746
+        ]
+      },
+      "width": 294,
+      "height": 229,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 67326
+    },
+    {
+      "path": "public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/2f02e514-b528-48c4-a766-d111dfa1eb17/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "雷珠",
+      "description": "雷云巨鸟胸前发光的雷球，完整一整块，保持原图画风，不绘制到翅膀上，不包含其他部件内容",
+      "bounding_box": {
+        "absolute": [
+          608,
+          509,
+          713,
+          618
+        ],
+        "normalized": [
+          594,
+          497,
+          696,
+          604
+        ]
+      },
+      "width": 209,
+      "height": 218,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 45562
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}

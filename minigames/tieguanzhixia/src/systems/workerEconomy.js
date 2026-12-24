@@ -1,6 +1,10 @@
 // 真实采集物流：资源从来源进入工人货物，只有抵达王城并卸货完成才进入库存。
+// 资源扣退/台账/损耗/入库唯一写口走共享 economyCore；载货→卸货→入库状态机走共享 workerAI；来源/采集/派工/招工仍是战役模式适配。
 import { campaignEnemyVisible } from './campaignOrders.js';
 import { moveCampaignUnit, campaignCanWalk } from '../world/campaignNavigation.js';
+import { RESOURCE_KINDS as CARRY_KINDS, recordSpending, recordWorkerCargoLoss } from './economyCore.js';
+import { stepWorkerCargo } from './workerAI.js';
+import { vaultAfterDeposit } from './vaultCore.js';
 
 const ARRIVE = 36;
 function number(value, fallback, min, max) {
@@ -99,33 +103,13 @@ export function recordSupplementIncome(world, source, reward) {
         row[kind] = (row[kind] || 0) + amount;
     });
 }
+/** 战役兼容包装：台账统一委托共享 economyCore.recordSpending（战役 payResources 已直接记账，此入口供 campaignRoster 等旧调用点）。 */
 export function recordWorkerSpending(world, cost) {
-    if (!world.economy) return;
-    world.economy.spentGold += cost.gold || 0;
-    world.economy.spentWood += cost.wood || 0;
-    world.economy.spentStone = (world.economy.spentStone || 0) + (cost.stone || 0);
-    world.economy.spentFood = (world.economy.spentFood || 0) + (cost.food || 0);
+    return recordSpending(world, cost);
 }
-/** 工人倒下时单独记损耗：已背在身上的货丢失，未采出的储量仍留在来源处。 */
+/** 工人倒下时单独记损耗：已背在身上的货丢失，未采出的储量仍留在来源处；战役保留日志与来源树 lostWood。 */
 export function recordWorkerLoss(world, unit) {
-    const e = world.economy;
-    if (!e || !unit) return;
-    e.workerLosses = (e.workerLosses || 0) + 1;
-    const kind = unit.carryKind, amount = Number(unit.carry) || 0;
-    if (!(amount > 0)) return;
-    if (kind === 'gold') e.lostGold = (e.lostGold || 0) + amount;
-    else if (kind === 'wood') {
-        e.lostWood = (e.lostWood || 0) + amount;
-        const source = (world.trees || []).find(tree => tree.id === unit.carryOriginId);
-        if (source) source.lostWood = (source.lostWood || 0) + amount;
-    }
-    else if (kind === 'stone') e.lostStone = (e.lostStone || 0) + amount;
-    else if (kind === 'food') e.lostFood = (e.lostFood || 0) + amount;
-    const unitText = { gold: ' 金', wood: ' 木', stone: ' 石', food: ' 粮' }[kind] || '';
-    if (world.log) {
-        world.log.push({ t: Math.round(world.elapsed || 0), kind: 'loss', text: '工人倒下，丢失 ' + Math.round(amount) + unitText });
-        if (world.log.length > 60) world.log.shift();
-    }
+    return recordWorkerCargoLoss(world, unit, { log: true, trees: world && world.trees });
 }
 export function tickWorkerEconomy(world, dt) {
     const e = world.economy;
@@ -222,7 +206,6 @@ function foodSource(world, unit) {
     const point = validPoint(world, farm.x + (index % 3 - 1) * 26, farm.y + 34);
     return point ? { point, source: farm } : null;
 }
-const CARRY_KINDS = ['gold', 'wood', 'stone', 'food'];
 const TO_STATE = { gold: 'toGold', wood: 'toWood', stone: 'toStone', food: 'toFood' };
 const WORK_STATE = { gold: 'gatherGold', wood: 'chop', stone: 'quarry', food: 'harvest' };
 function sourceFor(world, unit, kind) {
@@ -289,65 +272,52 @@ function deliveryPoint(world, unit) {
     }
     return validPoint(world, e.dropOff.x + (index % 3 - 1) * 32, e.dropOff.y + Math.floor(index / 3) * 30);
 }
-function deposit(world, unit) {
-    const kind = unit.carryKind, amount = unit.carry, e = world.economy;
-    if (CARRY_KINDS.indexOf(kind) === -1 || !(amount > 0)) { startTrip(world, unit); return; }
-    // 唯一采集入库写口：载货完成卸货后原样入账，拾取和行走都不改库存。
-    world.resources[kind] = (Number(world.resources[kind]) || 0) + amount;
-    if (kind === 'gold') {
-        e.deliveredGold += amount; e.goldTrips++;
-        if (unit.carrySource === 'outer') { e.deliveredOuterGold += amount; e.outerTrips++; }
-    }
-    else if (kind === 'wood') {
-        e.deliveredWood += amount; e.woodTrips++;
-        const source = (world.trees || []).find(tree => tree.id === unit.carryOriginId);
-        if (source) {
-            source.deliveredWood = (source.deliveredWood || 0) + amount;
-            source.deliveredWoodTrips = (source.deliveredWoodTrips || 0) + 1;
-        }
-    }
-    else if (kind === 'stone') { e.deliveredStone += amount; e.stoneTrips++; }
-    else { e.deliveredFood += amount; e.foodTrips++; }
-    e.deliveries.push({ id: ++e.serial, kind, amount, sourceId: unit.carryOriginId || '', x: unit.x, y: unit.y, life: 1.4, duration: 1.4 });
-    if (e.deliveries.length > 12) e.deliveries.shift();
-    unit.carry = 0; unit.carryKind = ''; unit.carrySource = ''; unit.carryOriginId = ''; unit.unloadRemaining = 0;
-    startTrip(world, unit);
-}
-
 export function updateWorkerEconomy(world, unit, dt) {
     if (!world.economy || !unit.alive || unit.hp <= 0 || !Number.isFinite(dt) || dt <= 0) return;
     const e = world.economy, keep = structure(world, 'keep');
     if (!keep || !keep.alive) return;
     // 工人不做碰撞：不再因为站到墙体或水面格子里被钉住，直接接着按目标移动。
     if (unit.carry > 0) {
-        const point = deliveryPoint(world, unit);
-        if (!point) { unit.workReason = '基地卸货点暂不可通行'; return; }
-        unit.deliveryPoint = point;
-        if (distance(unit, point) > ARRIVE) {
-            unit.state = 'haul'; unit.workProgress = 1; unit.unloadRemaining = 0;
-            const beforeX = unit.x, beforeY = unit.y;
-            moveCampaignUnit(world, unit, point.x, point.y, unit.speed, dt, 24);
-            // 背货回城被堵住时不能干站着：累计原地不动的时间，超时就换一个卸货点重算路线，并写清卡点。
-            const moved = Math.hypot(unit.x - beforeX, unit.y - beforeY);
-            unit.haulStall = moved < unit.speed * dt * 0.25 ? (Number(unit.haulStall) || 0) + dt : 0;
-            if (unit.haulStall > 2) {
-                unit.haulStall = 0;
-                unit.deliveryShift = ((Number(unit.deliveryShift) || 0) + 1) % 9;
-                unit.navigationRoute = null;
-                unit.workReason = '回城卸货被堵，换一个卸货点绕行';
-                world.stats.blocked = (world.stats.blocked || 0) + 1;
-                if (world.log && (!unit.stallLoggedAt || (world.elapsed || 0) - unit.stallLoggedAt > 8)) {
-                    unit.stallLoggedAt = world.elapsed || 0;
-                    world.log.push({ t: Math.round(world.elapsed || 0), kind: 'dispatch', text: '背货工人回城被堵，已换卸货点绕行' });
-                    if (world.log.length > 60) world.log.shift();
+        // 载货 → 到卸货点 → 卸货 → 入库统一走共享 workerAI.stepWorkerCargo（入库由 economyCore.deliverCargo 唯一写口完成）；
+        // 战役专属的卡点换卸货点、来源树 deliveredWood 记账、日志与入库后 startTrip 仍由本模式回调保留。
+        stepWorkerCargo(world, unit, dt, {
+            deliveryPoint: () => deliveryPoint(world, unit),
+            arrive: ARRIVE,
+            stop: 24,
+            assignDeliveryPoint: true,
+            resetUnloadOnHaul: true,
+            outer: () => unit.carrySource === 'outer',
+            onNoDeliveryPoint: () => { unit.workReason = '基地卸货点暂不可通行'; },
+            onHaulMoved: ({ beforeX, beforeY, moved }) => {
+                // 背货回城被堵住时不能干站着：累计原地不动的时间，超时就换一个卸货点重算路线，并写清卡点。
+                unit.haulStall = moved < unit.speed * dt * 0.25 ? (Number(unit.haulStall) || 0) + dt : 0;
+                if (unit.haulStall > 2) {
+                    unit.haulStall = 0;
+                    unit.deliveryShift = ((Number(unit.deliveryShift) || 0) + 1) % 9;
+                    unit.navigationRoute = null;
+                    unit.workReason = '回城卸货被堵，换一个卸货点绕行';
+                    world.stats.blocked = (world.stats.blocked || 0) + 1;
+                    if (world.log && (!unit.stallLoggedAt || (world.elapsed || 0) - unit.stallLoggedAt > 8)) {
+                        unit.stallLoggedAt = world.elapsed || 0;
+                        world.log.push({ t: Math.round(world.elapsed || 0), kind: 'dispatch', text: '背货工人回城被堵，已换卸货点绕行' });
+                        if (world.log.length > 60) world.log.shift();
+                    }
                 }
-            }
-            return;
-        }
-        if (unit.state !== 'unload') { unit.state = 'unload'; unit.unloadRemaining = e.config.unloadSeconds; }
-        unit.unloadRemaining = Math.max(0, unit.unloadRemaining - dt);
-        unit.workProgress = 1 - unit.unloadRemaining / e.config.unloadSeconds;
-        if (unit.unloadRemaining <= 0) deposit(world, unit);
+            },
+            onDeposited: delivered => {
+                // 工人运回金入库后按金库比例从公共库存划入金库（城下/外矿都划；非工人金不走这里）；deliveredGold 仍记 gross。
+                vaultAfterDeposit(world, delivered);
+                // 来源树只记真实卸货：入库/清空携带已由共享 deliverCargo 完成，这里补树来源的 deliveredWood 后出发下一趟。
+                if (delivered && delivered.kind === 'wood') {
+                    const source = (world.trees || []).find(tree => tree.id === delivered.origin);
+                    if (source) {
+                        source.deliveredWood = (source.deliveredWood || 0) + delivered.amount;
+                        source.deliveredWoodTrips = (source.deliveredWoodTrips || 0) + 1;
+                    }
+                }
+                startTrip(world, unit);
+            },
+        });
         return;
     }
     // 城主暂未分配岗位时原地待命，不采集、不产生收益，等下一次派工。

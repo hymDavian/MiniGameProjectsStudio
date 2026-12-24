@@ -14,7 +14,14 @@ const PROP_ART = {
 };
 
 const images = {};
+const shadowImages = {};
 let started = false;
+
+// 环境物件纯黑轮廓阴影底片：与本体同名同目录的 .shadow.png，离线由 scripts/gen-structure-shadows.mjs 生成。
+function shadowPathFor(srcPath) {
+    const name = srcPath.slice(0, srcPath.lastIndexOf('.'));
+    return name + '.shadow.png';
+}
 
 export function ensurePropArt() {
     if (started || typeof document === 'undefined' || typeof Image === 'undefined') return;
@@ -24,6 +31,10 @@ export function ensurePropArt() {
         image.onload = () => { try { if (image.naturalWidth > 0 && image.naturalHeight > 0) images[key] = image; } catch (_) { /* 图不可用时保留程序化造型 */ } };
         image.onerror = () => { };
         image.src = manifestPathToUrl(PROP_ART[key], { cacheBust: true });
+        const shadow = new Image();
+        shadow.onload = () => { try { if (shadow.naturalWidth > 0) shadowImages[key] = shadow; } catch (_) { } };
+        shadow.onerror = () => { };
+        shadow.src = manifestPathToUrl(shadowPathFor(PROP_ART[key]), { cacheBust: true });
     });
 }
 
@@ -56,7 +67,7 @@ export function propSprite(kind, node) {
     else { key = variantKey('rock', node); maxH = H * 1.15; maxW = W; }
     const fit = fitSprite(images[key], maxH, maxW);
     if (!fit) return null;
-    return { image: fit.image, w: fit.w, h: fit.h, ground: 2 };
+    return { image: fit.image, shadow: shadowImages[key] || null, w: fit.w, h: fit.h, ground: 2 };
 }
 
 export function propArtReady() {

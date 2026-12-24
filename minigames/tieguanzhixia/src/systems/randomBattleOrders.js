@@ -1,29 +1,46 @@
 // 随机对战的指挥层：军令、守备额度、兵种配比、招募训练、修建箭塔、国王令与军需。
 // 与战役里玩家能下达的每一条战斗指令保持同一套含义，只是对象换成随机战场的多方营寨。
-import { UNIT_TYPES, MIX_LEVELS, POINT_GUARD_RULES, pointBuildChoice } from '../config/campaign.js';
+import { MIX_LEVELS, POINT_GUARD_RULES, pointBuildChoice } from '../config/campaign.js';
+import { DEFAULT_FACTION_ID, unitsOf, randomBattleUnitsOf, randomBattleMixOf } from '../config/factions/registry.js';
 import { pointGuardLimit } from './campaign.js';
-import { recordBattleSpending } from './randomBattleEconomy.js';
+import { playerAffordable, payPlayerResources, refundPlayerResources } from './vaultCore.js';
+import { advanceTrainingQueue, postGuardTotal } from './ordersCore.js';
 import { RANDOM_BATTLE } from '../config/randomBattle.js';
 import { campaignEnemyVisible } from './campaignOrders.js';
+import { isSquadCombatant, isOfficer, kingOrderUnits } from './battleRules.js';
 
-const KINDS = { shield: '盾兵', archer: '弓手', rider: '游骑', wader: '涉水佣兵', medic: '医疗兵', flyer: '飞行兵' };
-// 随机对战里六种兵都能招：随机战场没有科技建筑，所以游骑与涉水佣兵直接开放。
-const MIX_ORDER = ['shield', 'archer', 'rider', 'wader', 'medic', 'flyer'];
+// 随机对战可招募兵种按阵营配置动态枚举（人族六兵种：盾/弓/游骑/涉水/医疗/飞行，弩手不参战）；
+// 随机战场没有科技建筑，所以带 unlock 的兵种也直接开放。不再写死人族兵种 id 与名称。
 const LOG_LIMIT = 8;
+function battleFactionId(world) {
+    return world && world.faction ? world.faction.id : DEFAULT_FACTION_ID;
+}
+function battleKinds(world) {
+    const pool = unitsOf(battleFactionId(world));
+    return randomBattleUnitsOf(battleFactionId(world)).filter(id => Boolean(pool[id]) && id !== 'worker');
+}
+function battleKindName(world, kind) {
+    const type = unitsOf(battleFactionId(world))[kind];
+    return type && type.name ? type.name : (kind || '兵种');
+}
+function battleMix(world) {
+    const base = randomBattleMixOf(battleFactionId(world));
+    const own = world.mix && typeof world.mix === 'object' ? world.mix : {};
+    Object.keys(own).forEach(id => {
+        if (base[id] === undefined) return;
+        const value = Number(own[id]);
+        if (Number.isFinite(value)) base[id] = clamp(Math.round(value), 0, 3);
+    });
+    return base;
+}
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 // 编制、岗位、招募都只算战斗单位：工人不进编制、不站岗、不听军令。
-const squadOf = (world, team) => world.allies.filter(unit => unit.alive && unit.kind !== 'worker' && unit.kind !== 'officer' && (!team || unit.team === team));
+const squadOf = (world, team) => world.allies.filter(unit => isSquadCombatant(unit) && (!team || unit.team === team));
 const keepOf = world => world.structures.find(item => item.alive && item.team === 'player' && item.kind === 'keep');
 // 分点驻守岗位（mine / pass / lumber）：改王城守备额度、集合回城与国王令都不动这批人。
 const postRole = role => Boolean(role) && POINT_GUARD_RULES.posts.some(post => post.role === role);
 const CAPTURE_KINDS = ['mine', 'lumberCamp', 'pass'];
-// 各分点已分到的守备名额合计：与王城守备共用同一份总编制，所以王城额度要给它留位。
-function postGuardTotal(world) {
-    return POINT_GUARD_RULES.posts.reduce((sum, post) => {
-        const want = Math.max(0, Math.round(Number(world.quotas && world.quotas[post.kind]) || 0));
-        return sum + Math.min(want, pointGuardLimit(world, post.kind));
-    }, 0);
-}
+// 分点守备合计与资源扣退统一走共享 ordersCore/economyCore：postGuardTotal(world, pointGuardLimit) 按名额与上限取和。
 // 点位探明判定：直接读随机世界那张三态迷雾表（已探索或当前可见都算探明）。
 function pointSeen(world, item) {
     const fog = world.fog;
@@ -47,37 +64,7 @@ export function costText(cost) {
     if (cost.food) parts.push('粮 ' + cost.food);
     return parts.join(' ') || '免费';
 }
-// 金木石粮只有一份库存：采运入库与扣费都走 world.resources（world.supply 是同一个对象）。
-const stockOf = world => world.resources || world.supply;
-function affordable(world, cost) {
-    const stock = stockOf(world);
-    return stock.gold >= (cost.gold || 0) && stock.wood >= (cost.wood || 0)
-        && (Number(stock.stone) || 0) >= (cost.stone || 0) && stock.food >= (cost.food || 0);
-}
-function pay(world, cost) {
-    const stock = stockOf(world);
-    stock.gold = Math.max(0, stock.gold - (cost.gold || 0));
-    stock.wood = Math.max(0, stock.wood - (cost.wood || 0));
-    stock.stone = Math.max(0, (Number(stock.stone) || 0) - (cost.stone || 0));
-    stock.food = Math.max(0, stock.food - (cost.food || 0));
-    recordBattleSpending(world, cost);
-}
-function refund(world, cost) {
-    const stock = stockOf(world);
-    stock.gold += cost.gold || 0;
-    stock.wood += cost.wood || 0;
-    stock.stone = (Number(stock.stone) || 0) + (cost.stone || 0);
-    stock.food += cost.food || 0;
-    // 退单单记一笔，库存余额才能和台账对得上。
-    if (world.stats) {
-        const refunded = world.stats.refunded || (world.stats.refunded = { gold: 0, wood: 0, stone: 0, food: 0 });
-        refunded.gold += cost.gold || 0;
-        refunded.wood += cost.wood || 0;
-        refunded.stone += cost.stone || 0;
-        refunded.food += cost.food || 0;
-    }
-}
-
+// 金木石粮只有一份库存：采运入库/扣费/退款统一走 economyCore（world.resources 与 world.supply 同一对象）。
 /** 开局把玩家这一局的军需、编制、守备、配比与军令全部就位。 */
 export function initBattleOrders(world, bonus) {
     const rules = RANDOM_BATTLE;
@@ -92,7 +79,8 @@ export function initBattleOrders(world, bonus) {
     world.quotas = { guard: Math.min(world.cap, rules.quota.default), mine: 0, pass: 0, lumberCamp: 0 };
     world.pointGuard = {};
     POINT_GUARD_RULES.posts.forEach(post => { world.pointGuard[post.kind] = POINT_GUARD_RULES.defaultMode; });
-    world.mix = Object.assign({ shield: 2, archer: 2, rider: 0, wader: 0, medic: 0, flyer: 0 }, rules.mix);
+    // 默认配比按本族配置（人族沿用盾弓各 2 档；新阵营取 randomBattle.mix 或前两个兵种）。
+    world.mix = randomBattleMixOf(battleFactionId(world));
     world.kingOrders = rules.kingOrders + (extra.kingOrderBonus || 0);
     world.kingOrdersMax = world.kingOrders;
     world.training = [];
@@ -115,7 +103,7 @@ export function randomTargets(world) {
     return world.structures.filter(item => {
         if (!item.alive) return false;
         if (item.team === 'enemy') return !world.fog || campaignEnemyVisible(world, item);
-        // 商路路障不是能驻守的点，也不当命令目标：英雄与机动部队路过时顺手拆。
+        // 商路路障不是能驻守的点，也不当命令目标：英雄本人改用交互按钮攻击；跟随英雄的普通部队仍可顺手拆。
         if (item.kind === 'barricade') return false;
         // 分点箭塔不是驻守目标：守的是点位本身，塔自己开火。
         if (item.kind === 'pointTower') return false;
@@ -168,7 +156,7 @@ export function setRandomCommand(world, type, targetId) {
 /** 守备额度：留守王城的名额，其余为随军机动；改额度只换岗位，不凭空多出兵。 */
 export function setRandomQuota(world, guard) {
     if (!world || world.mode !== 'random' || world.outcome) return '随机对战不在进行中。';
-    const max = Math.min(world.cap - postGuardTotal(world), RANDOM_BATTLE.quota.max);
+    const max = Math.min(world.cap - postGuardTotal(world, pointGuardLimit), RANDOM_BATTLE.quota.max);
     const value = clamp(Math.round(Number(guard) || 0), RANDOM_BATTLE.quota.min, Math.max(RANDOM_BATTLE.quota.min, max));
     world.quotas.guard = value;
     world.stats.quotaChanges++;
@@ -218,29 +206,34 @@ export function syncPointGuards(world) {
 
 export function setRandomMix(world, kind, level) {
     if (!world || world.mode !== 'random' || world.outcome) return '随机对战不在进行中。';
-    if (!KINDS[kind]) return '随机对战可调盾兵、弓手、游骑、涉水佣兵、医疗兵与飞行兵。';
+    const kinds = battleKinds(world);
+    if (kinds.indexOf(kind) === -1) return '本族随机对战可调兵种：' + kinds.map(id => battleKindName(world, id)).join('、') + '。';
     const value = clamp(Math.round(Number(level) || 0), 0, 3);
-    world.mix = Object.assign({ shield: 2, archer: 2, rider: 0, wader: 0, medic: 0, flyer: 0 }, world.mix, { [kind]: value });
+    const next = battleMix(world);
+    next[kind] = value;
+    world.mix = next;
     world.stats.mixChanges++;
-    world.feedback = '兵种配比：' + MIX_ORDER.map(id => KINDS[id] + MIX_LEVELS[Math.max(0, Math.min(3, Number(world.mix[id]) || 0))].label).join('、')
+    world.feedback = '兵种配比：' + kinds.map(id => battleKindName(world, id) + MIX_LEVELS[Math.max(0, Math.min(3, Number(next[id]) || 0))].label).join('、')
         + '，营寨按档位补兵。';
     pushLog(world, 'mix', world.feedback);
     return '';
 }
 
-/** 营寨按配比档位决定下一个补出来的兵种；四档全停在 0 时兜底出盾兵，不会卡住生产。 */
+/** 营寨按配比档位决定下一个补出来的兵种；四档全停在 0 时兜底出本族第一个可招募兵种（人族为盾兵），不会卡住生产。 */
 export function pickProductionKind(world) {
-    const mix = world.mix || { shield: 2, archer: 2 };
-    const weights = MIX_ORDER.map(id => Math.max(0, Math.round(mix[id] || 0)));
+    const kinds = battleKinds(world);
+    if (!kinds.length) return '';
+    const mix = battleMix(world);
+    const weights = kinds.map(id => Math.max(0, Math.round(mix[id] || 0)));
     const total = weights.reduce((sum, value) => sum + value, 0);
-    if (total <= 0) return 'shield';
+    if (total <= 0) return kinds[0];
     world.productionCursor = (world.productionCursor || 0) + 1;
     let cursor = world.productionCursor % total;
-    for (let i = 0; i < MIX_ORDER.length; i++) {
-        if (cursor < weights[i]) return MIX_ORDER[i];
+    for (let i = 0; i < kinds.length; i++) {
+        if (cursor < weights[i]) return kinds[i];
         cursor -= weights[i];
     }
-    return 'shield';
+    return kinds[0];
 }
 
 // 招兵花费与工期受发展科技影响（「船坞」打 8.5 折、「兵营」训练快 20%），没建成时就是原价原工期。
@@ -261,18 +254,20 @@ export function recruitSeconds(world, type) {
 
 export function recruitRandom(world, kind) {
     if (!world || world.mode !== 'random' || world.outcome) return '随机对战不在进行中。';
-    const type = UNIT_TYPES[kind];
-    if (!type || !KINDS[kind]) return '只能招募盾兵、弓手、游骑、涉水佣兵、医疗兵或飞行兵。';
+    const pool = unitsOf(world.faction ? world.faction.id : DEFAULT_FACTION_ID);
+    const type = pool[kind];
+    if (!type || battleKinds(world).indexOf(kind) === -1) return '本族随机对战可招募：' + battleKinds(world).map(id => battleKindName(world, id)).join('、') + '。';
     const squad = squadOf(world, 'player').length;
     if (squad + world.training.length >= world.cap) return '编制已满：王城最多 ' + world.cap + ' 名，等腾出名额再招。';
     const cost = recruitCost(world, type.cost);
-    if (!affordable(world, cost)) return '军需不够：' + KINDS[kind] + '要 ' + costText(cost) + '。';
-    pay(world, cost);
+    if (!playerAffordable(world, cost)) return '军需不够：' + battleKindName(world, kind) + '要 ' + costText(cost) + '。';
+    // 玩家招募：金币金库优先→公共库存；订单记录 paidVault，退单时按原支付构成退回。
+    const paidVault = payPlayerResources(world, cost);
     const seconds = recruitSeconds(world, type);
-    // 订单存下当时真正付的价，退单时按同一份退回。
-    world.training.push({ id: 'train:' + (++world.trainSerial), kind, cost, remaining: seconds, total: seconds });
-    world.feedback = '开始训练' + KINDS[kind] + '（' + seconds + ' 秒，' + costText(cost) + '），练成后在王城旁到岗。';
-    pushLog(world, 'train', '招募' + KINDS[kind]);
+    // 订单存下当时真正付的价与金库支付构成，退单时按同一份退回。
+    world.training.push({ id: 'train:' + (++world.trainSerial), kind, cost, paidVault, remaining: seconds, total: seconds });
+    world.feedback = '开始训练' + battleKindName(world, kind) + '（' + seconds + ' 秒，' + costText(cost) + '），练成后在王城旁到岗。';
+    pushLog(world, 'train', '招募' + battleKindName(world, kind));
     return '';
 }
 
@@ -280,11 +275,13 @@ export function cancelRandomTraining(world) {
     if (!world || world.mode !== 'random' || world.outcome) return '随机对战不在进行中。';
     if (!world.training.length) return '没有在训练的新兵。';
     const job = world.training.pop();
-    const type = UNIT_TYPES[job.kind];
+    const pool = unitsOf(world.faction ? world.faction.id : DEFAULT_FACTION_ID);
+    const type = pool[job.kind];
     const back = job.cost || (type ? type.cost : null);
-    if (back) refund(world, back);
+    // 玩家训练退单按原支付构成退回（paidVault 回金库、其余回公共库存）；旧订单无 paidVault 时全回库存。
+    if (back) refundPlayerResources(world, back, job.paidVault, { recordRefund: true });
     world.feedback = '已退单，退回 ' + (back ? costText(back) : '军需') + '。';
-    pushLog(world, 'train', '退回' + (KINDS[job.kind] || '新兵') + '训练');
+    pushLog(world, 'train', '退回' + battleKindName(world, job.kind) + '训练');
     return '';
 }
 
@@ -294,8 +291,8 @@ export function buildRandomTower(world) {
     if (world.builds.some(job => job.kind === 'tower')) return '箭塔正在施工，等它落成再动工。';
     if (world.structures.filter(item => item.alive && item.built && item.kind === 'tower').length >= rule.limit) return '王城周围最多 ' + rule.limit + ' 座箭塔。';
     if (!keepOf(world)) return '王城已被攻破，无法施工。';
-    if (!affordable(world, rule.cost)) return '军需不够：箭塔要 ' + costText(rule.cost) + '。';
-    pay(world, rule.cost);
+    if (!playerAffordable(world, rule.cost)) return '军需不够：箭塔要 ' + costText(rule.cost) + '。';
+    payPlayerResources(world, rule.cost);
     world.builds.push({ id: 'build:' + (++world.buildSerial), kind: 'tower', remaining: rule.seconds, total: rule.seconds });
     world.feedback = '开工修建箭塔（' + rule.seconds + ' 秒），落成后会自动射击靠近王城的敌军，连飞行兵也打。';
     pushLog(world, 'build', '开工修建箭塔');
@@ -312,8 +309,8 @@ export function buildPointTower(world, pointId, pointKind) {
     if (point.team !== 'player') return point.name + '还没占下来：先派部队占下，才能在点旁修箭塔。';
     if (world.structures.some(item => item.alive && item.kind === 'pointTower' && item.postId === point.id)) return point.name + '已经有箭塔了。';
     if ((world.builds || []).some(job => job.kind === 'pointTower' && job.pointId === point.id)) return point.name + '的箭塔正在施工，等它落成再动工。';
-    if (!affordable(world, choice.cost)) return '军需不够：' + point.name + '箭塔要 ' + costText(choice.cost) + '。';
-    pay(world, choice.cost);
+    if (!playerAffordable(world, choice.cost)) return '军需不够：' + point.name + '箭塔要 ' + costText(choice.cost) + '。';
+    payPlayerResources(world, choice.cost);
     world.builds.push({
         id: 'build:' + (++world.buildSerial), kind: 'pointTower', pointId: point.id, pointKind: point.kind,
         remaining: choice.seconds, total: choice.seconds,
@@ -332,13 +329,17 @@ export function useRandomKingOrder(world, spawnUnit) {
     const kind = pickProductionKind(world);
     const faction = world.factions.find(item => item.team === 'player');
     let recruited = 0;
+    // 编制口径与 recruitRandom/stepProduction 一致：场上小队 + 已付款在训订单都占名额，不能靠国王令超编。
+    // （战役 useKingOrder 走的 spawnUnit 已把在训队列计入编制；随机战 spawnBattleUnit 不做这层校验，必须在此补。）
+    let committed = squadOf(world, 'player').length + (Array.isArray(world.training) ? world.training.length : 0);
     for (let i = 0; i < 2 && faction; i++) {
-        if (squadOf(world, 'player').length >= world.cap) break;
-        if (spawnUnit && spawnUnit(world, faction, kind)) recruited++;
+        if (committed >= world.cap) break;
+        if (spawnUnit && spawnUnit(world, faction, kind)) { recruited++; committed++; }
     }
-    world.allies.forEach(unit => { if (unit.alive) unit.hp = unit.maxHp; });
+    // 国王令回血用共享 kingOrderUnits：显式含带队官与工人/雇佣兵/AI 盟友，仍不含英雄（英雄另有回城/治疗手段）。
+    for (const unit of kingOrderUnits(world)) unit.hp = unit.maxHp;
     world.feedback = '国王令：全体部队回满血'
-        + (recruited > 0 ? '，王城增援 ' + recruited + ' 名' + KINDS[kind] : '（编制已满，没有新增援兵）') + '。';
+        + (recruited > 0 ? '，王城增援 ' + recruited + ' 名' + battleKindName(world, kind) : '（编制已满，没有新增援兵）') + '。';
     pushLog(world, 'order', world.feedback);
     return '';
 }
@@ -347,18 +348,17 @@ export function useRandomKingOrder(world, spawnUnit) {
 export function stepBattleOrders(world, dt, hooks) {
     if (!world.supply) return;
     // 资源只靠工人卸货入库（见 randomBattleEconomy），这里不再按时间白给，只推进训练与施工。
-    for (let i = world.training.length - 1; i >= 0; i--) {
-        const job = world.training[i];
-        job.remaining -= dt;
-        if (job.remaining > 0) continue;
-        world.training.splice(i, 1);
+    // 训练队列推进/出队统一走共享 ordersCore：随机没有建造位限制，全部订单都推进；
+    // 到期项自尾向头出队并结算，顺序与旧的反向 for 循环（先尾后头 spawn/播报）一致。
+    const finished = advanceTrainingQueue(world.training, dt, { slots: world.training.length, drain: 'all' });
+    for (const job of finished) {
         const faction = world.factions.find(item => item.team === 'player');
         if (!hooks || !hooks.spawnUnit || !faction) continue;
         const unit = hooks.spawnUnit(world, faction, job.kind);
         if (!unit) continue;
         world.stats.recruited++;
-        pushLog(world, 'train', (KINDS[job.kind] || '新兵') + '训练完成，到岗');
-        world.feedback = (KINDS[job.kind] || '新兵') + '练成，已在王城旁到岗。';
+        pushLog(world, 'train', battleKindName(world, job.kind) + '训练完成，到岗');
+        world.feedback = battleKindName(world, job.kind) + '练成，已在王城旁到岗。';
     }
     for (let i = world.builds.length - 1; i >= 0; i--) {
         const job = world.builds[i];
@@ -395,8 +395,8 @@ export function battleUnitPost(world, unit) {
         return { anchor: own, engageRadius: RANDOM_BATTLE.aggro.unit, structureReach: Infinity, autonomous: true };
     }
     if (unit.role === 'guard') return { anchor: home, engageRadius: 300, structureReach: 0, guard: true };
-    // 带队官：岗位由自己的按钮定（跟随英雄 / 守王城），不占编制也不听军令。
-    if (unit.role === 'officer') {
+    // 带队官：岗位由自己的按钮定（跟随英雄 / 守王城），不占编制也不听军令；只由 stepRandomOfficer 驱动。
+    if (isOfficer(unit)) {
         if (world.officerMode === 'hold') return { anchor: home, engageRadius: 320, structureReach: 0, guard: true };
         return { anchor: hero, engageRadius: RANDOM_BATTLE.aggro.heroSquad, structureReach: RANDOM_BATTLE.aggro.structure, follow: true };
     }

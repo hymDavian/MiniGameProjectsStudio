@@ -13,10 +13,18 @@
 **/dist/
 **/exports/
 **/h5/
+# shared/platform/h5 是平台源码（createPlatform / createLeyuanHost / 能力实现），不是 H5 构建产物；
+# 上面的 **/h5/ 会误伤它，必须放行，否则平台层改动无法随 git 交付。
+!shared/platform/h5/
+!shared/platform/h5/**
 **/dist-zip/
 **/public-compact/
 # 游戏与渠道构建输出（不影响 shared/distribution/build 源码目录）
 /minigames/*/build/
+# 铁冠之下 exception：build/ 下放的是构建辅助源码（vite-channel / scene-documents / 裁剪清单），
+# 不是产物；root/release 构建会 import 它们，必须可入库（其它子游戏仍按上一行忽略）。
+!minigames/tieguanzhixia/build/
+!minigames/tieguanzhixia/build/**
 **/channels/**/build/
 # 可再生成的分发包 / 历史发布压缩包
 **/exports/*.zip

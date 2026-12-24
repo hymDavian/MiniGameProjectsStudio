@@ -11,6 +11,11 @@ import legacy from "@vitejs/plugin-legacy";
 import postcssPresetEnv from "postcss-preset-env";
 import autoprefixer from "autoprefixer";
 import { gameApmReleasePlugin } from "mta-apm-aig/plugins/vite";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { sceneDocumentsPlugin } from "./build/scene-documents.mjs";
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   base: "./",
@@ -19,6 +24,8 @@ export default defineConfig({
     __PM_SELF_TEST_ENABLED__: JSON.stringify(false),
   },
   plugins: [
+    // 场景 JSON 只在运行时 fetch，必须显式 emit；release 包同样需要（见 build/scene-documents.mjs）。
+    sceneDocumentsPlugin({ gameRoot: ROOT }),
     gameApmReleasePlugin(),
     legacy({
       targets: ["ie >= 11", "chrome >= 60"],

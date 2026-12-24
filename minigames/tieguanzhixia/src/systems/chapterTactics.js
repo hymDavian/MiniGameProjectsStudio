@@ -1,7 +1,23 @@
-import { chapterTactic, waveTactic } from '../config/chapterTactics.js';
+// 波次战术（阶段名/提示/分路）读本族 campaign.tactics；人族原表在 config/chapterTactics.js，由 ironCrown 配置引用。
+// 新阵营没配时用通用兜底文案与单路阵型，不套用人族关卡战术。
 const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+const GENERIC_TACTIC = {
+    opening: '备战', hint: '本族尚未配置专属波次战术：敌军按关卡波次从主寨/前哨出动，跟随英雄或按军令推进。',
+    waves: [{ name: '敌袭', brief: '敌军来袭，守住王城并完成关卡目标。', lanes: [{ squad: 'keep', route: '' }] }],
+};
+function tacticRule(world) {
+    const cfg = world && world.faction && world.faction.config;
+    const list = cfg && cfg.campaign && Array.isArray(cfg.campaign.tactics) ? cfg.campaign.tactics : null;
+    if (list && list.length) return list.find(item => item.id === world.levelId) || list[0];
+    return GENERIC_TACTIC;
+}
+function waveRule(world, index) {
+    const rule = tacticRule(world);
+    const waves = Array.isArray(rule.waves) && rule.waves.length ? rule.waves : GENERIC_TACTIC.waves;
+    return waves[index] || waves[waves.length - 1];
+}
 export function initializeTactics(world) {
-    const rule = chapterTactic(world.levelId), routes = {};
+    const rule = tacticRule(world), routes = {};
     world.map.nodes.forEach(node => {
         const tags = node.gameplay && node.gameplay.tags || [];
         if (!tags.includes('tactics-route')) return;
@@ -16,14 +32,14 @@ export function initializeTactics(world) {
     tickTactics(world);
 }
 export function announceTacticalWave(world, index) {
-    const wave = waveTactic(world.levelId,index);
+    const wave = waveRule(world,index);
     world.tactics.waveIndex = index;
     world.tactics.phase = wave.name;
     world.tactics.brief = wave.brief;
     return wave;
 }
 export function tacticalLane(world, index, slot) {
-    const wave = waveTactic(world.levelId,index), lanes=wave.lanes;
+    const wave = waveRule(world,index), lanes=Array.isArray(wave.lanes)&&wave.lanes.length?wave.lanes:GENERIC_TACTIC.waves[0].lanes;
     return lanes[slot % lanes.length];
 }
 export function tickTactics(world) {

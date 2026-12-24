@@ -8,10 +8,10 @@ html.rb-mode .ic-objective,
 html.rb-mode .ic-complete,
 html.rb-mode .ic-map-box,
 html.rb-mode .ic-feedback { display: none !important; }
-/* 右上竖列紧跟战役那套新排布：小地图卡片放大下移，视角按钮竖排贴卡片左侧（随机模式没有「更多」，暂停单独占最上一行最右）。 */
-html.rb-mode .ic-camera-tools { top: 38px; right: 156px; left: auto; width: 58px; display: flex; flex-direction: column; gap: 4px; }
+/* 右上第一行：视野按钮贴暂停左侧（与战役同一口径）；小地图卡片在其下方。 */
+html.rb-mode .ic-camera-tools { top: 2px; right: 108px; left: auto; width: auto; display: flex; flex-direction: row; gap: 4px; }
 html.rb-mode .ic-camera-tools button {
-    flex: 1; min-width: 0; min-height: 24px; padding: 2px 4px; font-size: 10px; border-radius: 7px;
+    flex: 1; min-width: 58px; min-height: 24px; padding: 2px 4px; font-size: 10px; border-radius: 7px;
     background: rgba(12,24,30,.62); border: 1px solid rgba(226,202,131,.22);
 }
 html.rb-mode .ic-camera-tools button + button { margin-left: 0; }
@@ -19,6 +19,7 @@ html.rb-mode #drill-pause { position: absolute; top: 2px; right: 0; width: 34px;
 /* 与战役同一处理：装备确认弹窗居中靠下，不压右上竖列。 */
 html.rb-mode .ic-equip { left: 50%; right: auto; bottom: 200px; transform: translateX(-50%); z-index: 20; }
 html.rb-mode .ic-portrait { display: none !important; }
+html.rb-mode .ic-funcs { display: none !important; }
 @media (orientation: portrait) {
     html.rb-mode .cc-dock { left: 0; transform: none; }
 }
@@ -30,9 +31,13 @@ html.rb-mode #campaign-target-hint,
 html.rb-mode [data-hud-page="posts"],
 html.rb-mode [data-hud-page="hero"],
 html.rb-mode [data-hud-page="market"],
+html.rb-mode [data-hud-page="more"],
+html.rb-mode #campaign-more,
 html.rb-mode [data-hud-more="posts"],
 html.rb-mode [data-hud-more="hero"],
 html.rb-mode [data-hud-more="market"],
+html.rb-mode [data-hub-card="posts"],
+html.rb-mode [data-hub-card="hero"],
 html.rb-mode #campaign-surrender { display: none !important; }
 
 .rb-layer {
@@ -58,8 +63,8 @@ html.rb-mode #campaign-surrender { display: none !important; }
 }
 /* 窄屏（手机竖屏）：战役那套窄屏规则对 .cc-minimap/.cc-mission 是通用选择器，这里补视角按钮与暂停。 */
 @media (max-width: 720px) {
-    html.rb-mode .ic-camera-tools { top: 132px; right: 0; width: 106px; flex-direction: row; gap: 3px; }
-    html.rb-mode .ic-camera-tools button { font-size: 8px; min-height: 20px; padding: 1px 2px; }
+    html.rb-mode .ic-camera-tools { top: 2px; right: 104px; width: auto; flex-direction: row; gap: 3px; }
+    html.rb-mode .ic-camera-tools button { font-size: 8px; min-height: 20px; padding: 1px 2px; min-width: 48px; }
     html.rb-mode #drill-pause { top: 2px; }
 }
 @media (max-height: 430px) {
@@ -69,23 +74,9 @@ html.rb-mode #campaign-surrender { display: none !important; }
     html.rb-mode .cc-minimap canvas { width: 100%; height: 70px; }
     html.rb-mode .cc-minimap-note { height: 12px; font-size: 8px; line-height: 12px; }
     html.rb-mode .cc-mission { top: 130px; width: 122px; }
-    html.rb-mode .ic-camera-tools { top: 34px; right: 128px; width: 52px; flex-direction: column; }
-    html.rb-mode .ic-camera-tools button { font-size: 9px; min-height: 22px; }
+    html.rb-mode .ic-camera-tools { top: 2px; right: 108px; width: auto; flex-direction: row; }
+    html.rb-mode .ic-camera-tools button { font-size: 9px; min-height: 22px; min-width: 52px; }
     html.rb-mode #drill-pause { top: 2px; }
 }
-/* 野外点位浮动菜单：随机战场里只留驻守与派兵占领，窄屏与矮横屏各压紧一档，不与摇杆、资源胶囊抢地方。 */
-html.rb-mode .cc-point-menu { max-width: 208px; padding: 4px 5px; gap: 3px; }
-html.rb-mode .cc-point-btn { min-height: 22px; font-size: 9px; padding: 1px 5px; }
-@media (max-width: 720px) {
-    html.rb-mode .cc-point-menu { max-width: 190px; padding: 3px 4px; }
-    html.rb-mode .cc-point-step { flex: 0 0 24px; width: 24px; min-width: 24px; height: 24px; min-height: 24px; }
-    html.rb-mode .cc-point-recall { flex: 0 0 58px; width: 58px; min-width: 58px; height: 24px; min-height: 24px; }
-}
-@media (max-height: 430px) and (orientation: landscape) {
-    html.rb-mode .cc-point-menu { max-width: 186px; gap: 2px; padding: 3px 4px; }
-    html.rb-mode .cc-point-title { font-size: 9px; }
-    html.rb-mode .cc-point-btn { min-height: 20px; font-size: 8px; padding: 1px 4px; }
-    html.rb-mode .cc-point-garrison-text { font-size: 9px; }
-    html.rb-mode .cc-point-step { flex: 0 0 22px; width: 22px; min-width: 22px; height: 22px; min-height: 22px; font-size: 12px; }
-    html.rb-mode .cc-point-recall { flex: 0 0 56px; width: 56px; min-width: 56px; height: 22px; min-height: 22px; font-size: 8px; }
-}
+/* 点位操作条在随机战场沿用 campaign.css 的同一套 fixed 底部动作条版式；
+   旧的“随营地浮动、206/208/186px 窄条”覆盖规则已移除（否则会压坏左列驻守/回归与右列工事卡）。 */

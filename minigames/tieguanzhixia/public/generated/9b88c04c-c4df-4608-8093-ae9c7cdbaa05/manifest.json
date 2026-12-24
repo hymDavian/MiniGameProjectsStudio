@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "label": "拆分图层",
+  "artifacts": [
+    {
+      "path": "public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/00.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/00.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 0,
+      "width": 1024,
+      "height": 1024,
+      "has_alpha": false,
+      "has_transparency": false,
+      "upstream_format": "PNG",
+      "upstream_pixels": 1048576
+    },
+    {
+      "path": "public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/01.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/01.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 1,
+      "name": "后腿",
+      "description": "提取骷髅兵的后腿骨骸，包含足部骨骼，保留原有骨骼的全部造型与配色，不做任何改动，边缘干净，透明底",
+      "bounding_box": {
+        "absolute": [
+          562,
+          586,
+          732,
+          920
+        ],
+        "normalized": [
+          549,
+          572,
+          715,
+          898
+        ]
+      },
+      "width": 339,
+      "height": 667,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 226113
+    },
+    {
+      "path": "public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/02.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/02.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 2,
+      "name": "前腿",
+      "description": "提取骷髅兵的前腿骨骸，包含足部骨骼，保留原有骨骼的全部造型与配色，不做任何改动，边缘干净，透明底",
+      "bounding_box": {
+        "absolute": [
+          287,
+          581,
+          473,
+          938
+        ],
+        "normalized": [
+          280,
+          567,
+          462,
+          916
+        ]
+      },
+      "width": 373,
+      "height": 714,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 266322
+    },
+    {
+      "path": "public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/03.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/03.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 3,
+      "name": "躯干",
+      "description": "提取骷髅兵的躯干部分，包含骨骸胸腔、脊柱、骨盆、肩甲与破损布片，保留原有全部造型与配色，不做任何改动，边缘干净，透明底",
+      "bounding_box": {
+        "absolute": [
+          352,
+          269,
+          680,
+          652
+        ],
+        "normalized": [
+          344,
+          263,
+          664,
+          637
+        ]
+      },
+      "width": 656,
+      "height": 767,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 503152
+    },
+    {
+      "path": "public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/04.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/04.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 4,
+      "name": "后臂",
+      "description": "提取骷髅兵空闲的后臂骨骸，保留原有骨骼的全部造型与配色，不做任何改动，边缘干净，透明底",
+      "bounding_box": {
+        "absolute": [
+          641,
+          359,
+          788,
+          708
+        ],
+        "normalized": [
+          626,
+          351,
+          770,
+          691
+        ]
+      },
+      "width": 293,
+      "height": 698,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 204514
+    },
+    {
+      "path": "public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/05.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/05.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 5,
+      "name": "前臂",
+      "description": "提取骷髅兵持剑的前臂骨骸，保留原有骨骼的全部造型与配色，不做任何改动，边缘干净，透明底",
+      "bounding_box": {
+        "absolute": [
+          263,
+          379,
+          416,
+          654
+        ],
+        "normalized": [
+          257,
+          370,
+          406,
+          639
+        ]
+      },
+      "width": 307,
+      "height": 551,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 169157
+    },
+    {
+      "path": "public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/06.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/06.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 6,
+      "name": "骨刀",
+      "description": "提取骷髅兵手中的生锈铁骨刀，保留原有锈迹、金属质感的全部造型与配色，不做任何改动，边缘干净，透明底",
+      "bounding_box": {
+        "absolute": [
+          237,
+          552,
+          544,
+          786
+        ],
+        "normalized": [
+          231,
+          539,
+          531,
+          768
+        ]
+      },
+      "width": 614,
+      "height": 468,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 287352
+    },
+    {
+      "path": "public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/07.webp",
+      "artifact_ref": "artifact://project/64abf8e8-e85f-43bd-b332-21e0f38ccd82/public/generated/9b88c04c-c4df-4608-8093-ae9c7cdbaa05/07.webp",
+      "kind": "image",
+      "mime_type": "image/webp",
+      "z_index": 7,
+      "name": "骷髅头",
+      "description": "提取Q版骷髅兵的骷髅头本体，保留原有裂纹、绿色发光眼的全部造型与配色，不做任何改动，边缘干净，透明底",
+      "bounding_box": {
+        "absolute": [
+          501,
+          79,
+          756,
+          356
+        ],
+        "normalized": [
+          489,
+          77,
+          738,
+          348
+        ]
+      },
+      "width": 509,
+      "height": 554,
+      "has_alpha": true,
+      "has_transparency": true,
+      "upstream_format": "PNG",
+      "upstream_pixels": 281986
+    }
+  ],
+  "kind": "layer_stack",
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  }
+}
