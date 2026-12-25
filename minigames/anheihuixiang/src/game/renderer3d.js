@@ -4157,7 +4157,10 @@ export class ThreeWorldRenderer {
                 const bubbles = [];
                 let inner = null;
                 let barrel = null;
-                if (trap.kind === 'spike_trap') {
+                // 低配只留地面圆盘和预警明暗，尖刺、浮泡等装饰不建。
+                if (trap.lowPower) {
+                    /* 判定与预警仍由圆盘状态表现。 */
+                } else if (trap.kind === 'spike_trap') {
                     const spikeMat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.5, depthWrite: false });
                     for (let i = 0; i < 5; i++) {
                         const angle = (i / 5) * Math.PI * 2;
@@ -4234,13 +4237,15 @@ export class ThreeWorldRenderer {
                 || run.map.visible[ty * MAP_W + tx] === 1;
             entry.group.visible = explored;
             entry.group.position.set(trap.x * U, 0, trap.y * U);
-            const pulse = trap.reward
-                ? 0.4 + Math.sin(this.time * 0.004 + trap.x * 0.01) * 0.18
-                : trap.state === 'active'
-                    ? 0.75 + Math.sin(this.time * 0.03) * 0.2
-                    : trap.state === 'telegraph'
-                        ? 0.4 + Math.sin(this.time * 0.02) * 0.18
-                        : 0.18;
+            const pulse = trap.lowPower
+                ? (trap.state === 'active' ? 0.8 : trap.state === 'telegraph' ? 0.55 : 0.22)
+                : trap.reward
+                    ? 0.4 + Math.sin(this.time * 0.004 + trap.x * 0.01) * 0.18
+                    : trap.state === 'active'
+                        ? 0.75 + Math.sin(this.time * 0.03) * 0.2
+                        : trap.state === 'telegraph'
+                            ? 0.4 + Math.sin(this.time * 0.02) * 0.18
+                            : 0.18;
             entry.disc.material.opacity = pulse;
             if (entry.inner) entry.inner.material.opacity = pulse * 0.8;
             for (const spike of entry.spikes) spike.material.opacity = pulse * 1.1;

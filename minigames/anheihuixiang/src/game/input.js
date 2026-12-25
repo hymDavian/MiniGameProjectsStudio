@@ -26,14 +26,11 @@ export class InputController {
             actions: {
                 attack: ['KeyJ', 'Space'],
                 sprint: ['ShiftLeft', 'ShiftRight'],
+                // 技能在按下时直投，采样只给持续引导提供 held。
                 skill1: ['Digit1'],
                 skill2: ['Digit2'],
                 skill3: ['Digit3'],
                 skill4: ['Digit4'],
-                potion1: ['KeyZ'],
-                potion2: ['KeyX'],
-                townScroll: ['KeyT'],
-                interact: ['KeyF'],
             },
             sprintStick: 0.72,
             deadzone: 0.14,
@@ -60,7 +57,6 @@ export class InputController {
         this.skillOrigin = { x: 0, y: 0 };
         this.touchChannelIndex = -1;
         this.suppressSkillClick = { index: -1, until: 0 };
-        this.pendingInteract = 0;
         this.disposers = [];
         this.bound = false;
         this.hotkeyDown = (e) => this.onHotkey(e);
@@ -68,9 +64,9 @@ export class InputController {
         this.onSkillPointerMove = (e) => this.moveSkillPointer(e);
         this.onSkillPointerUp = (e) => this.endSkillPointer(e, true);
         this.onSkillPointerCancel = (e) => this.endSkillPointer(e, false);
-        this.onWindowBlur = () => this.cancelSkillAim();
+        this.onWindowBlur = () => this.cancelPointers();
         this.onVisibility = () => {
-            if (document.hidden) this.cancelSkillAim();
+            if (document.hidden) this.cancelPointers();
         };
         window.addEventListener('keydown', this.hotkeyDown, { passive: false });
         this.disposers.push(() => window.removeEventListener('keydown', this.hotkeyDown));
@@ -92,21 +88,33 @@ export class InputController {
         });
         this.stateUnsub = this.state.subscribe((next) => {
             this.setPaused(next !== 'playing');
-            if (next !== 'playing') this.cancelSkillAim();
         });
         this.disposers.push(this.stateUnsub);
-        this.controls.setPaused(this.state.state !== 'playing');
+        this.setPaused(this.state.state !== 'playing');
+    }
+
+    canInput() {
+        return this.controls.enabled && this.state.state === 'playing' && !this.store.get().ui.openPanel
+            && !isLoadingBlocking() && !(window.innerHeight > window.innerWidth + 8);
+    }
+
+    cancelPointers() {
+        this.mouseDown = false;
+        this.mouseAimActive = false;
+        this.aimAttackPending = false;
+        this.releaseAimStick?.();
+        this.cancelSkillAim();
     }
 
     attachCanvas(canvas) {
         this.canvas = canvas;
         if (!canvas) return;
         const onMove = (e) => {
-            if (e.pointerType === 'touch') return;
+            if (e.pointerType === 'touch' || !this.canInput()) return;
             this.updateMouseAim(e.clientX, e.clientY);
         };
         const onDown = (e) => {
-            if (e.button !== 0) return;
+            if (e.button !== 0 || !this.canInput()) return;
             if (e.pointerType === 'touch') {
                 this.tapWorld(e.clientX, e.clientY);
                 return;
@@ -114,16 +122,18 @@ export class InputController {
             this.updateMouseAim(e.clientX, e.clientY);
             this.mouseDown = true;
         };
-        const onUp = () => { this.mouseDown = false; };
+        const onUp = (e) => { if (e.pointerType !== 'touch') this.mouseDown = false; };
         const onLeave = () => { this.mouseDown = false; };
         canvas.addEventListener('pointermove', onMove);
         canvas.addEventListener('pointerdown', onDown);
         window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
         canvas.addEventListener('pointerleave', onLeave);
         this.disposers.push(() => {
             canvas.removeEventListener('pointermove', onMove);
             canvas.removeEventListener('pointerdown', onDown);
             window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
             canvas.removeEventListener('pointerleave', onLeave);
         });
     }
@@ -204,6 +214,7 @@ export class InputController {
             this.aimPointer = null;
             if (thumb) thumb.style.transform = original;
         };
+        this.releaseAimStick = release;
         const update = (e) => {
             const rect = zone.getBoundingClientRect();
             if (rect.width <= 0 || rect.height <= 0) return;
@@ -221,6 +232,7 @@ export class InputController {
             }
         };
         const down = (e) => {
+            if (!this.canInput() || this.aimPointer !== null) return;
             if (e.button !== undefined && e.button !== 0) return;
             e.preventDefault();
             e.stopPropagation();
@@ -237,15 +249,18 @@ export class InputController {
         };
         const up = (e) => {
             if (this.aimPointer !== e.pointerId) return;
+            if (e.type !== 'pointerup') this.aimAttackPending = false;
             release();
         };
         zone.addEventListener('pointerdown', down);
         zone.addEventListener('pointermove', move);
+        zone.addEventListener('lostpointercapture', up);
         window.addEventListener('pointerup', up);
         window.addEventListener('pointercancel', up);
         this.disposers.push(() => {
             zone.removeEventListener('pointerdown', down);
             zone.removeEventListener('pointermove', move);
+            zone.removeEventListener('lostpointercapture', up);
             window.removeEventListener('pointerup', up);
             window.removeEventListener('pointercancel', up);
             release();
@@ -278,8 +293,7 @@ export class InputController {
         if (e.button !== undefined && e.button !== 0) return;
         // 鼠标保留原有的“瞄准后点击”路径；触摸/手写笔进入按住拖拽。
         if (e.pointerType === 'mouse') return;
-        if (this.state.state !== 'playing') return;
-        if (this.store.get().ui.openPanel) return;
+        if (!this.canInput()) return;
         const btn = e.target instanceof Element ? e.target.closest('[data-skill-trigger]') : null;
         if (!btn || !this.root.contains(btn)) return;
         if (this.skillPointer !== null) return;
@@ -351,11 +365,10 @@ export class InputController {
             } catch { /* already released */ }
         }
         this.hideSkillOverlay();
-        if (!cast) return;
-        if (this.state.state !== 'playing' || this.store.get().ui.openPanel) return;
+        this.suppressSkillClick = { index, until: this.now() + 500 };
+        if (!cast || !this.canInput()) return;
         // 引导分支按下时已施法一次；抬起仅结束按住，不再重复触发。
         if (wasChannel) return;
-        this.suppressSkillClick = { index, until: this.now() + 500 };
         this.events.emit('game:cast', {
             index, aim, assist: aimState.directional && !hasDirection, power: aimState.power,
         });
@@ -434,6 +447,7 @@ export class InputController {
             return;
         }
         const btn = this.skillButton;
+        this.suppressSkillClick = { index: this.skillAim.index, until: this.now() + 500 };
         const releaseIndex = this.touchChannelIndex;
         if (releaseIndex >= 0) this.controls.state.setAction(`skill${releaseIndex + 1}`, 'touch', false);
         this.touchChannelIndex = -1;
@@ -483,10 +497,9 @@ export class InputController {
         const skillCodes = ['Digit1', 'Digit2', 'Digit3', 'Digit4'];
         const directKeys = [...skillCodes, 'KeyF', 'KeyZ', 'KeyX', 'KeyT'];
         if (directKeys.includes(code)) {
-            // 1-4/F/Z/X/T 属于即时战斗动作。即使主循环因短暂暂停/加载/竖屏吞掉了采样，
-            // 热键本身也直接下发；真实可操作守卫仍由世界系统判断并反馈。
+            // 1-4/F/Z/X/T 只直投一次。暂停期间不排队，恢复后不补放。
             e.preventDefault();
-            if (e.repeat) return;
+            if (e.repeat || !this.canInput()) return;
             if (skillCodes.includes(code)) {
                 const index = skillCodes.indexOf(code);
                 if (this.world?.requestDirectCast) this.world.requestDirectCast(index);
@@ -554,11 +567,6 @@ export class InputController {
         const aimHeld = this.aimStickActive || this.aimAttackPending;
         const attackHeld = this.mouseDown || aimHeld || !!actions.attack?.held;
         this.aimAttackPending = false;
-        // 暂停/切后台吞掉普通边缘后，补记一次交互按下；回到可操作帧立即消费，避免 F 键被静默丢弃。
-        const interactPressed = actions.interact?.pressed || 0;
-        this.pendingInteract += interactPressed;
-        const interact = Math.min(this.pendingInteract, 1);
-        this.pendingInteract = 0;
         const result = {
             move: { x: frame.move.x, y: -frame.move.y },
             aim: { x: aim.x, y: aim.y },
@@ -566,12 +574,6 @@ export class InputController {
             attackHeld,
             skillAiming: this.skillAim.active,
             attackPressed: (actions.attack?.pressed || 0) > 0,
-            skills: [
-                actions.skill1?.pressed || 0,
-                actions.skill2?.pressed || 0,
-                actions.skill3?.pressed || 0,
-                actions.skill4?.pressed || 0,
-            ],
             skillHeld: [
                 !!actions.skill1?.held,
                 !!actions.skill2?.held,
@@ -581,7 +583,7 @@ export class InputController {
             potions: [actions.potion1?.pressed || 0, actions.potion2?.pressed || 0],
             sprintHeld: !!actions.sprint?.held || this.moveStickSprint(frame.move),
             townScroll: actions.townScroll?.pressed || 0,
-            interact,
+            interact: actions.interact?.pressed ? 1 : 0,
             skillAim: this.skillAim.active && this.skillAim.directional
                 ? {
                     index: this.skillAim.index,
@@ -596,16 +598,9 @@ export class InputController {
     }
 
     setPaused(paused) {
-        paused = paused || isLoadingBlocking();
+        paused = paused || isLoadingBlocking() || window.innerHeight > window.innerWidth + 8;
         this.controls.setPaused(paused);
-        if (paused) {
-            this.mouseDown = false;
-            this.aimStickActive = false;
-            this.aimAttackPending = false;
-            this.cancelSkillAim();
-        } else {
-            this.pendingInteract = 0;
-        }
+        if (paused) this.cancelPointers();
     }
 
     destroy() {

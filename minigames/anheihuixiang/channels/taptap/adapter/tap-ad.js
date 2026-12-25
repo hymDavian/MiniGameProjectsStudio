@@ -52,16 +52,7 @@ function defer() {
   return { promise, resolve };
 }
 
-let instance = null;
-let pending = null;
-
-function settle(result) {
-  if (pending) {
-    const p = pending;
-    pending = null;
-    p.resolve(result);
-  }
-}
+let active = null;
 
 function createInstance(tapHost, adUnitId) {
   // H5 / TapTap 制造：后台开通后广告位自动绑定，adUnitId 可省略；
@@ -69,39 +60,7 @@ function createInstance(tapHost, adUnitId) {
   const params = { orientation: currentOrientation() };
   if (adUnitId) params.adUnitId = adUnitId;
 
-  const ad = tapHost.createRewardedVideoAd(params);
-
-  ad.onError((err) => {
-    settle({
-      success: false,
-      status: AD_STATUS.FAILED,
-      reason: 'failed',
-      mocked: false,
-      raw: err,
-    });
-  });
-
-  ad.onClose((res) => {
-    if (res && res.isEnded) {
-      settle({
-        success: true,
-        status: AD_STATUS.REWARDED,
-        reason: 'rewarded',
-        mocked: false,
-        raw: res,
-      });
-    } else {
-      settle({
-        success: false,
-        status: AD_STATUS.CLOSED,
-        reason: 'closed',
-        mocked: false,
-        raw: res,
-      });
-    }
-  });
-
-  return ad;
+  return tapHost.createRewardedVideoAd(params);
 }
 
 async function showRewardVideoAd(options = {}) {
@@ -111,44 +70,62 @@ async function showRewardVideoAd(options = {}) {
   if (!tapHost) {
     return { success: false, status: null, reason: 'sdk_missing', mocked: false };
   }
-
-  const timeoutMs = options.timeoutMs || 120000;
-
-  try {
-    if (!instance) {
-      instance = createInstance(tapHost, adUnitId);
-    }
-
-    pending = defer();
-    const timer = setTimeout(() => {
-      settle({ success: false, status: null, reason: 'timeout', mocked: false });
-    }, timeoutMs);
-
-    try {
-      await instance.load().catch(() => undefined);
-      await instance.show().catch(async () => {
-        try {
-          await instance.load();
-          await instance.show();
-        } catch (retryError) {
-          settle({
-            success: false,
-            status: AD_STATUS.FAILED,
-            reason: 'failed',
-            mocked: false,
-            raw: retryError,
-          });
-        }
-      });
-
-      return await pending.promise;
-    } finally {
-      // 异常与提前 settle 都要清掉超时定时器，否则会残留最长 120 秒的空转定时器。
-      clearTimeout(timer);
-    }
-  } catch (error) {
-    return { success: false, status: null, reason: 'exception', mocked: false, error };
+  if (active) {
+    return { success: false, status: null, reason: 'busy', mocked: false };
   }
+
+  // 每轮独立持有实例和结果，旧回调不能结算下一轮。
+  const request = defer();
+  let ad;
+  let settled = false;
+  const settle = (result) => {
+    if (settled) return;
+    settled = true;
+    request.resolve(result);
+  };
+  const onError = (raw) => settle({
+    success: false, status: AD_STATUS.FAILED, reason: 'failed', mocked: false, raw,
+  });
+  const onClose = (raw) => {
+    const success = raw?.isEnded === true;
+    settle({
+      success, status: success ? AD_STATUS.REWARDED : AD_STATUS.CLOSED,
+      reason: success ? 'rewarded' : 'closed', mocked: false, raw,
+    });
+  };
+
+  async function play() {
+    try { await ad.load(); } catch { /* 首次预加载失败仍尝试展示 */ }
+    if (settled) return;
+    try {
+      await ad.show();
+    } catch {
+      if (settled) return;
+      await ad.load();
+      if (!settled) await ad.show();
+    }
+  }
+
+  active = settle;
+  const timer = setTimeout(() => {
+    settle({ success: false, status: null, reason: 'timeout', mocked: false });
+  }, options.timeoutMs || 120000);
+  try {
+    ad = createInstance(tapHost, adUnitId);
+    ad.onError(onError);
+    ad.onClose(onClose);
+    // 完播可能先于 show 返回；只等待本轮回调或超时。
+    if (!settled) play().catch(onError);
+  } catch (error) {
+    settle({ success: false, status: null, reason: 'exception', mocked: false, error });
+  }
+  const result = await request.promise;
+  clearTimeout(timer);
+  try { ad?.offClose?.(onClose); } catch { /* ignore */ }
+  try { ad?.offError?.(onError); } catch { /* ignore */ }
+  try { ad?.destroy?.(); } catch { /* ignore */ }
+  active = null;
+  return result;
 }
 
 export const rewardAd = {
@@ -157,10 +134,6 @@ export const rewardAd = {
   isSdkLoaded,
   isMockMode: () => false,
   destroy() {
-    if (instance && typeof instance.destroy === 'function') {
-      try { instance.destroy(); } catch (error) { /* ignore */ }
-    }
-    instance = null;
-    pending = null;
+    active?.({ success: false, status: AD_STATUS.CLOSED, reason: 'closed', mocked: false });
   },
 };

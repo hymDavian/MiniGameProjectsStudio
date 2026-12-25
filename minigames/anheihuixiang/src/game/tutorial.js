@@ -2,6 +2,7 @@
 import { newTutorial, TUTORIAL_STEPS } from './tutorialState.js';
 import { createEquipment, makeRune, makeGem } from './itemFactory.js';
 import { createRng } from './rng.js';
+import { diagnostics } from './stageDiagnostics.js';
 import { MONSTERS } from './data/monsters.js';
 import { BASE_BY_KEY } from './data/items.js';
 import { isWalkable, hasLineOfSight } from './dungeon.js';
@@ -221,6 +222,7 @@ export class TutorialGuide {
         t.earned = true;
         const items = this.makeRewards();
         items.forEach((item) => this.w.dropGroundItem(run, item, monster.x, monster.y));
+        if (diagnostics) items.forEach((item) => diagnostics.item('tutorial', run.depth, item, 'tutorial'));
         this.step('pickup');
         this.w.toast('试炼掉落：蓝色戒指、双孔白武器、2 枚符文、3 颗碎裂红宝石。走近拾取！', 'good', true);
         return true;

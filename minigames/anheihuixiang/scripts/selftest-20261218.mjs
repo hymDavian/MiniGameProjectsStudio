@@ -574,7 +574,7 @@ check('town scroll: empty prompts emergency buy, poor gold blocked, owned scroll
         const profile = createProfile('sorceress');
         profile.townScrolls = 0;
         profile.gold = 0;
-        const run = { player: { x: 5, y: 7, dead: false } };
+        const run = { player: { x: 5, y: 7, dead: false, hp: 10 } };
         const confirmPayload = { value: null };
         const events = {
             on() {},
@@ -585,7 +585,9 @@ check('town scroll: empty prompts emergency buy, poor gold blocked, owned scroll
             toasts: [],
             events,
             confirmPayload,
-            world: { profile, run, screen: 'playing' },
+            world: { profile, run, screen: 'playing', ui: {} },
+            state: { is: name => name === 'playing' },
+            canCombatAct: WorldSystem.prototype.canCombatAct,
             toast(text, tone) { this.toasts.push({ text, tone }); },
             saveCurrentRunCheckpoint() { return { ok: true }; },
             effect() {}, sfx: null,
@@ -855,6 +857,11 @@ check('sell filter: rarity groups and class-only', () => {
         // 教学期不投放主动机关。
         const tutorialTraps = traps.spawnTraps(run, { tutorialActive: true, interactables: [] });
         assert.deepEqual(tutorialTraps, []);
+
+        const lowRun = { depth: 3, map, player, rng: createRng(999), monsters: [] };
+        const lowPowerTraps = traps.spawnTraps(lowRun, { tutorialActive: false, lowPower: true, interactables: [] });
+        assert.ok(lowPowerTraps.some((trap) => !trap.reward), 'lowPower still places threatening traps');
+        assert.ok(lowPowerTraps.every((trap) => trap.lowPower));
 
         const placed = traps.spawnTraps(run, { tutorialActive: false, interactables: [] });
         assert.ok(Array.isArray(placed));

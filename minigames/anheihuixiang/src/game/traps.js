@@ -255,9 +255,7 @@ export function spawnTraps(run, opts = {}) {
     if (!map || !map.tiles) return [];
     // 教学引导期不投放主动机关。
     if (opts.tutorialActive) return [];
-    // 低性能档：降级为不投放机关，优先保证帧率与少一条更新链。
-    if (opts.lowPower) return [];
-
+    // 低性能档仍投放机关：判定和预警保留，只减表现。
     const depth = run.depth || 1;
     const density = depthDensity(depth);
     const base = baseMonsterAttack(depth);

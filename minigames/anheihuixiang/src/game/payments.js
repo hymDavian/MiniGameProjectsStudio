@@ -164,7 +164,7 @@ function loadLocalWallet() {
 }
 
 function persistLocalWallet() {
-    saveJson(LOCAL_WALLET_KEY, state.wallet);
+    return saveJson(LOCAL_WALLET_KEY, state.wallet);
 }
 
 function localItem(kind, key) {
@@ -198,10 +198,15 @@ function spendLocalEmber(amount) {
     return true;
 }
 
-/** 本地渠道发余烬币（广告完播后调用），直接持久化并返回钱包。 */
+/** 广告完播后在副本上加币，避免保存失败时污染界面持有的钱包。 */
 export function awardLocalEmber(amount) {
+    const previous = state.wallet;
+    state.wallet = { ...previous, items: previous.items.map((item) => ({ ...item })) };
     addLocalItem('currency', 'ember', amount);
-    persistLocalWallet();
+    if (!persistLocalWallet().ok) {
+        state.wallet = previous;
+        return null;
+    }
     return state.wallet;
 }
 
@@ -269,7 +274,7 @@ export async function startPayments(reconnect = false) {
                 const orders = await service.GetOrdersAsync();
                 state.orders = Array.isArray(orders?.items) ? orders.items : [];
                 const active = state.orders.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
-                    .find((order) => order && order.status !== 'delivered' && order.status !== 'cancelled');
+                    .find((order) => order && !['delivered', 'cancelled', 'unpaid'].includes(order.status));
                 state.pendingOrder = active?.cpOrderId || null;
             } catch (error) {
                 state.error = `${commerceFailure('查询历史订单', error)}；原订单状态未确认，请勿重复购买`;
@@ -300,7 +305,9 @@ export async function refreshWallet() {
     }
     if (!service) return { ok: false, error: state.error || '内购服务未就绪' };
     try {
-        state.wallet = await service.GetAssetsAsync();
+        const wallet = await service.GetAssetsAsync();
+        if (!Array.isArray(wallet?.items)) throw new Error('资产快照无效');
+        state.wallet = wallet;
         state.error = '';
         return { ok: true, wallet: state.wallet };
     } catch (error) {
@@ -326,22 +333,37 @@ function purchaseStatusMessage(result) {
     return '支付结果待确认，请查询原订单，勿重复购买';
 }
 
+async function confirmedDelivery(result) {
+    state.pendingOrder = null;
+    // 发货已确认，缺快照只查余额，不能把旧钱包当成本单到账结果。
+    if (Array.isArray(result.assets?.items)) {
+        state.wallet = result.assets;
+    } else {
+        const refreshed = await refreshWallet();
+        if (!refreshed.ok) {
+            return { ok: true, delivered: true, wallet: null, result,
+                warning: '服务器已确认发货，余额待刷新，请重试连接，勿重复购买' };
+        }
+    }
+    return { ok: true, delivered: true, wallet: state.wallet, result };
+}
+
 export async function buyProduct(code) {
     if (!state.ready) return { ok: false, error: state.error || '内购服务未就绪' };
     if (isLocalCommerceChannel()) {
         return { ok: false, error: '当前渠道不支持充值购买余烬币，可通过观看激励广告获取' };
     }
     if (!service) return { ok: false, error: state.error || '内购服务未就绪' };
+    if (state.pendingOrder) {
+        return { ok: false, pendingOrder: state.pendingOrder, error: '请先查询原订单，勿重复购买' };
+    }
     if (!isProductAvailable(state.catalog.find((item) => item.kind === 'sku' && item.code === code))) {
         return { ok: false, error: '该商品已关闭或不可购买' };
     }
     try {
         const result = await service.PurchaseAsync(code);
+        if (result?.delivered) return confirmedDelivery(result);
         if (result?.assets) state.wallet = result.assets;
-        if (result?.delivered) {
-            state.pendingOrder = null;
-            return { ok: true, delivered: true, wallet: state.wallet, result };
-        }
         if (result?.cancelled && result?.order?.paymentStarted === false) {
             if (state.pendingOrder === result.order.cpOrderId) state.pendingOrder = null;
         } else if (result?.order?.cpOrderId) state.pendingOrder = result.order.cpOrderId;
@@ -370,10 +392,13 @@ export async function recoverPurchase(orderId) {
     if (!orderId) return { ok: false, error: '没有待确认订单' };
     try {
         const result = await service.RecoverPurchaseAsync(orderId);
+        if (result?.delivered) return confirmedDelivery(result);
         if (result?.assets) state.wallet = result.assets;
-        if (result?.delivered) {
+        // 仅在原单明确未付款、已取消或尚未发起且允许续付时解除购买拦截。
+        if (result?.order?.status === 'unpaid' || result?.order?.status === 'cancelled'
+            || (result?.order?.paymentStarted === false && (result.cancelled || result.canResumePayment))) {
             state.pendingOrder = null;
-            return { ok: true, delivered: true, wallet: state.wallet, result };
+            return { ok: true, delivered: false, cancelled: true, message: '原订单未付款，可重新选择购买', result };
         }
         return { ok: true, delivered: false, message: purchaseStatusMessage(result), order: result?.order || null, result };
     } catch (error) {

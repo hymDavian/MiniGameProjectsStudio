@@ -47,10 +47,11 @@ import {
 } from './camp.js';
 import { materialKey, stackItemFromMaterialKey } from './itemFactory.js';
 import { dropItemCount, guaranteedDropRarity } from './dropPolicy.js';
+import { diagnostics } from './stageDiagnostics.js';
 import {
     WORLDSTONE_KEY, applyWorldstoneEnhance, applyWorldstoneUnbind, challengeDeepest,
     emptyWorldstone, hasWorldstoneInvestment, matchWorldstoneRecipe, rememberWorldstoneDepth,
-    rollWorldstoneShard, worldstoneCycleCount, worldstoneMonsterMultipliers, worldstoneSkillBonus,
+    rollWorldstoneShard, worldstoneDropChance, worldstoneCycleCount, worldstoneMonsterMultipliers, worldstoneSkillBonus,
 } from './worldstone.js';
 import {
     addStackMaterial, availableCount, consumeMaterialUnits, materialUnit, resolveCubeItems,
@@ -58,7 +59,7 @@ import {
 } from './stackInventory.js';
 import {
     INVENTORY_SIZE, addExperience, addToInventory, createProfile, currentAura, cycleAura,
-    deriveStats, effectiveSkillRank, equipItem, equipToBear, unequipBearSlot, expToNext, moveToStash, sanitizeProfile, spendSkillPoint, takeFromStash, sprintStaminaMax,
+    deriveStats, effectiveSkillRank, equipItem, equipToBear, unequipBearSlot, expToNext, moveToStash, spendSkillPoint, takeFromStash, sprintStaminaMax,
     trackBestItem, unequipSlot, removeFromInventory, activeSetBonuses, addToStash, stashCapacity,
     getSetAwake, addSetAwakeProgress, SET_AWAKE_MAX_TIER,
     hasMilestoneClaim, markMilestoneClaimed,
@@ -96,9 +97,9 @@ import {
     saveRunCheckpoint,
 } from './runCheckpoint.js';
 import {
-    adoptForeignSaveKey, findForeignSaveKeys, listCorruptBackupKeys, loadJson, loadJsonDetailed,
-    readRawSave, readRawStorageKey, removeSave, saveJson, writeRawSave,
+    listCorruptBackupKeys, loadJson, loadJsonDetailed, readRawStorageKey, removeSave, saveJson, writeRawSave,
 } from '../core/save.js';
+import { backupBeforeChange, CLOUD_BACKUP, loadLocalSlots, MIGRATION_BACKUP, recoveryCandidate } from './saveMigration.js';
 import {
     cachedAuth, clearCachedAuth, cloudCheckSession, cloudLoadProfile, cloudLogin, cloudSaveAvailable, cloudSaveProfile,
 } from '../services/CloudSaveService.js';
@@ -115,7 +116,7 @@ import {
     spawnTraps, updateTrap, activeTargets, monsterTrapMult, monsterImmuneToTrapControl,
     rockLanding, unitInRadius,
 } from './traps.js';
-import { moveToSharedStash, sanitizeSharedStash, takeFromSharedStash } from './sharedStash.js';
+import { moveToSharedStash, takeFromSharedStash } from './sharedStash.js';
 import {
     BASE_SLOT_COUNT, MAX_SLOT_COUNT, SAVE_KEY, SAVE_SLOTS_KEY,
     CHARACTER_SLOT_CODE, CHARACTER_SLOT_TOKEN,
@@ -132,7 +133,7 @@ import {
 import { createInitialWorld } from './worldInitialState.js';
 import {
     buildSlotsSaveSnapshot, serializeCloudPayloadSnapshot, parseCloudPayloadSnapshot,
-    normalizeCloudPayload, findFirstEmptySlot, buildSlotMetaEntries, collectCheckpointSnapshot,
+    normalizeCloudPayload, validSlotsPayload, findFirstEmptySlot, buildSlotMetaEntries, collectCheckpointSnapshot,
 } from './worldSaveCore.js';
 
 export { createInitialWorld };
@@ -159,7 +160,7 @@ function compactInPlace(arr, keep) {
  * 仅自测夹具（__PM_SELF_TEST_ENABLED__）或预览调试（URL 带 ?gm=1）下开启；
  * 正式发布构建关闭，避免每命中/每施法在控制台刷日志带来的噪声与开销。
  */
-const DEBUG_COMBAT_LOG = (typeof window !== 'undefined')
+const DEBUG_COMBAT_LOG = import.meta.env?.DEV === true && (typeof window !== 'undefined')
     && (window.__PM_SELF_TEST_ENABLED__ === true
         || (() => {
             try { return new URLSearchParams(window.location.search).get('gm') === '1'; }
@@ -248,15 +249,15 @@ export class WorldSystem {
         return this.world?.profile || null;
     }
 
-    init(ctx) {
+    async init(ctx) {
         this.store = ctx.store;
         this.events = ctx.events;
         this.state = ctx.state;
         this.world = this.store.get();
         this.ensureLeaderboardState();
         this.tutorial = new TutorialGuide(this);
-        this.loadSavedProfile();
-        void this.bootCloud();
+        await this.loadSavedProfile();
+        if (!this.saveBlocked) void this.bootCloud().finally(() => this.notify());
         this.bindEvents();
         // 移动端切后台/刷新/关闭页面时补一次检查点，保证下一次进入能继续本层。
         this.pageHideHandler = () => {
@@ -342,94 +343,79 @@ export class WorldSystem {
         return result;
     }
 
-    /**
-     * 标准键缺失或损坏时，从旧前缀 / 裸 key 恢复同一份存档。
-     * 典型场景：项目 ID 变更、入口域名变更、更早版本的裸 key —— 数据还在，只是读不到。
-     * 只在标准键不可用时才迁移，绝不覆盖可解析的当前存档。
-     */
-    recoverForeignSave(key, isSlots) {
-        const current = readRawSave(key);
-        if (current !== null && current !== '') {
-            try {
-                JSON.parse(current);
-                return false;
-            } catch {
-                /* 当前键已损坏（调用方已备份），继续尝试外来副本。 */
-            }
-        }
-        const candidates = findForeignSaveKeys(key);
-        if (!candidates.length) return false;
-        let best = null;
-        let bestScore = -1;
-        for (const item of candidates) {
-            let score = -1;
-            try {
-                const parsed = JSON.parse(item.raw);
-                if (isSlots) {
-                    if (parsed && Array.isArray(parsed.slots)) {
-                        // 槽位数量优先，其次按保存时间，优先恢复进度最多的那份。
-                        score = parsed.slots.filter(Boolean).length * 1e13 + (Number(parsed.savedAt) || 0);
-                    }
-                } else if (parsed && typeof parsed === 'object' && parsed.classId) {
-                    score = 1e13 + (Number(parsed.level) || 0);
-                }
-            } catch {
-                score = -1;
-            }
-            if (score > bestScore) {
-                bestScore = score;
-                best = item;
-            }
-        }
-        if (!best || bestScore < 0) return false;
-        const adopted = adoptForeignSaveKey(best.storageKey, key);
-        if (adopted.ok) {
-            this.saveNotice = `已从旧版本恢复${isSlots ? '角色存档' : '当前角色'}（原键 ${best.storageKey}）`;
-        }
-        return adopted.ok;
-    }
-
-    loadSavedProfile() {
-        this.saveNotice = '';
-        const first = loadJsonDetailed(SAVE_SLOTS_KEY, null);
-        if (first.reason === 'corrupt') this.backupCorruptSave(SAVE_SLOTS_KEY, first.raw, '角色存档');
-        this.recoverForeignSave(SAVE_SLOTS_KEY, true);
-
-        const stored = loadJsonDetailed(SAVE_SLOTS_KEY, null);
-        let hadStored = false;
-        if (stored.ok && stored.data && Array.isArray(stored.data.slots)) {
-            hadStored = true;
-            this.localSavedAt = Number(stored.data.savedAt) || 0;
-            this.savedProfiles = emptySlots();
-            stored.data.slots.slice(0, MAX_SLOT_COUNT).forEach((raw, index) => {
-                this.savedProfiles[index] = sanitizeProfile(raw);
-            });
-            this.activeSlot = clamp(Math.round(Number(stored.data.activeSlot) || 0), 0, MAX_SLOT_COUNT - 1);
-            this.sharedStash = sanitizeSharedStash(stored.data.sharedStash);
-        }
-        if (!hadStored) {
-            const legacyRead = loadJsonDetailed(SAVE_KEY, null);
-            if (legacyRead.reason === 'corrupt') this.backupCorruptSave(SAVE_KEY, legacyRead.raw, '当前角色存档');
-            this.recoverForeignSave(SAVE_KEY, false);
-            const legacy = sanitizeProfile(loadJson(SAVE_KEY, null));
-            if (legacy) {
-                this.savedProfiles = emptySlots();
-                this.savedProfiles[0] = legacy;
-                this.activeSlot = 0;
-                this.saveSlots();
-            }
-        }
-        this.savedProfile = this.savedProfiles[this.activeSlot] || null;
+    installSlots(normalized, savedAt) {
+        this.savedProfiles = normalized.slots;
+        this.activeSlot = normalized.activeSlot;
+        this.sharedStash = normalized.sharedStash;
+        this.localSavedAt = savedAt;
         this.refreshSlotMeta();
         this.refreshRunCheckpoint();
-        // 备份/恢复提示写进 meta，由菜单常驻显示，避免启动时 toast 早于界面订阅而丢失。
+    }
+
+    async loadSavedProfile() {
+        this.saveNotice = '';
+        this.recovery = null;
+        const result = await loadLocalSlots();
+        this.saveBlocked = !result.ok;
+        if (!result.ok) {
+            const messages = {
+                invalid_slots: '存档格式异常或版本过新',
+                migration_failed: '旧档转换失败',
+                quota_exceeded: '本地存储已满',
+                backup_failed: '旧档备份校验失败',
+                save_changed: '存档已在其他页面更新',
+            };
+            if (result.reason === 'corrupt') {
+                const backup = this.backupCorruptSave(result.key, result.raw, '角色存档');
+                if (backup.ok && result.key === SAVE_SLOTS_KEY) {
+                    const candidate = await recoveryCandidate();
+                    if (candidate) this.recovery = { ...candidate, damaged: result.raw };
+                }
+            } else this.saveNotice = messages[result.reason] || '本地存储不可用';
+            this.saveNotice += '。已暂停写入，原档未覆盖，请重试。';
+        } else if (result.migrated) {
+            this.saveNotice = '已备份并迁移旧角色存档';
+        }
+        if (result.normalized) this.installSlots(result.normalized, result.savedAt);
+        else this.refreshSlotMeta();
+        this.world.meta.saveBlocked = this.saveBlocked;
         this.world.meta.saveNotice = this.saveNotice;
         this.world.meta.saveError = '';
         if (this.saveNotice) this.toast(this.saveNotice, 'warn', true);
     }
 
+    restoreLocalBackup() {
+        const copy = this.recovery;
+        if (!this.saveBlocked || !copy || this.world.profile) return;
+        if (loadJsonDetailed(SAVE_SLOTS_KEY, null).raw !== copy.damaged) {
+            this.toast('存档已变化，请重新加载后再试', 'warn');
+            return;
+        }
+        const savedAt = Date.now();
+        const result = saveJson(SAVE_SLOTS_KEY, buildSlotsSaveSnapshot({
+            ...copy.normalized, savedProfiles: copy.normalized.slots, savedAt,
+        }));
+        if (!result.ok) return this.reportStorageFailure(result.reason);
+        clearAllRunCheckpoints();
+        this.recovery = null;
+        this.saveBlocked = false;
+        this.installSlots(copy.normalized, savedAt);
+        Object.assign(this.world.meta, { saveError: '', saveBlocked: false, saveNotice: '已从本地副本恢复角色，损坏原文仍保留。' });
+        this.notify();
+    }
+
     saveSlots(syncAlias = false) {
-        const results = [];
+        if (this.saveBlocked) return { ok: false, reason: 'save_blocked' };
+        const savedAt = Date.now();
+        const result = saveJson(SAVE_SLOTS_KEY, buildSlotsSaveSnapshot({
+            activeSlot: this.activeSlot, savedProfiles: this.savedProfiles, sharedStash: this.sharedStash, savedAt,
+        }));
+        if (!result.ok) {
+            this.reportStorageFailure(result.reason);
+            return result;
+        }
+        this.localSavedAt = savedAt;
+        this.world.meta.saveError = '';
         // 标签元数据只需本次会话写一次；周期性存档不再重复序列化同一份映射。
         if (!this.saveMetaReady) {
             const labels = {};
@@ -442,31 +428,16 @@ export class WorldSystem {
             const metaResult = saveJson('meta:keyLabelMap', { version: 1, updatedAt: Date.now(),
                 keyLabels: Object.assign({}, oldLabels?.keyLabels, { [SAVE_SLOTS_KEY]: '角色槽存档', [SAVE_KEY]: '当前角色存档',
                     stackInventory: '堆叠材料库存' }), labels: Object.assign({}, oldLabels?.labels, labels) });
-            results.push(metaResult);
             if (metaResult.ok !== false) this.saveMetaReady = true;
         }
-        const savedAt = Date.now();
-        const slotsResult = saveJson(SAVE_SLOTS_KEY, buildSlotsSaveSnapshot({
-            activeSlot: this.activeSlot,
-            savedProfiles: this.savedProfiles,
-            sharedStash: this.sharedStash,
-            savedAt,
-        }));
-        results.push(slotsResult);
-        if (slotsResult.ok !== false) this.localSavedAt = savedAt;
         // 兼容旧档的当前角色副本只在强制保存（切后台/退出/切槽）时同步，
         // 避免每 10 秒重复写一份全量档案。
         if (syncAlias) {
             const active = this.savedProfiles[this.activeSlot] || this.savedProfiles.find(Boolean) || null;
-            if (active) results.push(saveJson(SAVE_KEY, active));
-            else results.push(removeSave(SAVE_KEY));
+            const alias = active ? saveJson(SAVE_KEY, active) : removeSave(SAVE_KEY);
+            if (!alias.ok) this.world.meta.saveNotice = '角色槽已保存，旧版兼容副本更新失败';
         }
-        const failed = results.find((result) => result && result.ok === false);
-        const outcome = failed ? { ok: false, reason: failed.reason || 'storage_unavailable' } : { ok: true, reason: '' };
-        // 存储失败必须让玩家看见：静默失败等于每次进游戏都是新档。
-        if (outcome.ok) this.world.meta.saveError = '';
-        else this.reportStorageFailure(outcome.reason);
-        return outcome;
+        return result;
     }
 
     /** 本地存储失败提示：菜单常驻显示 + 每分钟最多一次 toast。 */
@@ -495,17 +466,31 @@ export class WorldSystem {
         return parseCloudPayloadSnapshot(text);
     }
 
-    applyCloudPayload(parsed) {
+    async applyCloudPayload(parsed) {
+        if (this.saveBlocked || this.world.profile || this.demoActive) return false;
         const payload = typeof parsed === 'string' ? this.parseCloudPayload(parsed) : parsed;
-        const normalized = normalizeCloudPayload(payload);
+        let normalized;
+        try { normalized = normalizeCloudPayload(payload); } catch { return false; }
         if (!normalized) return false;
-        this.savedProfiles = normalized.slots;
-        this.activeSlot = normalized.activeSlot;
-        this.savedProfile = this.savedProfiles[this.activeSlot] || null;
-        this.sharedStash = normalized.sharedStash;
-        this.saveSlots(false);
-        this.refreshSlotMeta();
-        this.refreshRunCheckpoint();
+        const current = loadJsonDetailed(SAVE_SLOTS_KEY, null);
+        if (!current.ok) return false;
+        if (current.raw) {
+            if (!validSlotsPayload(current.data)) return false;
+            const backup = await backupBeforeChange(CLOUD_BACKUP, current.raw);
+            if (!backup.ok || this.world.profile || loadJsonDetailed(SAVE_SLOTS_KEY, null).raw !== current.raw) return false;
+        }
+        // 先提交本地，再切换内存；写入失败时继续使用原槽位、公共库和检查点。
+        const savedAt = Number(payload.savedAt) || Date.now();
+        const result = saveJson(SAVE_SLOTS_KEY, buildSlotsSaveSnapshot({
+            ...normalized, savedProfiles: normalized.slots, savedAt,
+        }));
+        if (!result.ok) return false;
+        for (let i = 0; i < MAX_SLOT_COUNT; i++) {
+            const old = this.savedProfiles[i];
+            const next = normalized.slots[i];
+            if (!old || !next || old.createdAt !== next.createdAt || old.classId !== next.classId) clearRunCheckpoint(i);
+        }
+        this.installSlots(normalized, savedAt);
         return true;
     }
 
@@ -516,6 +501,7 @@ export class WorldSystem {
             return;
         }
         if (this.cloud.authed) {
+            this.cloud.uploadBlocked = true;
             const session = await cloudCheckSession();
             if (!session.ok && session.reason === 'session_expired') {
                 clearCachedAuth();
@@ -525,7 +511,7 @@ export class WorldSystem {
                 this.cloud.avatar = '';
                 this.cloud.status = 'anonymous';
                 this.cloud.message = 'TapTap 登录已过期，请重新登录同步存档';
-                this.world.ui?.refreshUI?.();
+                this.cloud.uploadBlocked = false;
                 return;
             }
         }
@@ -533,14 +519,16 @@ export class WorldSystem {
     }
 
     async syncCloudOnBoot() {
-        if (!this.cloud.available) return;
+        if (!this.cloud.available || this.saveBlocked) return;
         if (!this.cloud.authed) {
             this.cloud.status = 'anonymous';
             this.cloud.message = '登录后可同步云端存档';
             return;
         }
         this.cloud.status = 'loading';
+        this.cloud.uploadBlocked = true;
         this.cloud.message = '正在读取云端存档…';
+        const localAtStart = this.localSavedAt;
         const remote = await cloudLoadProfile(SAVE_SLOTS_KEY);
         if (!remote.ok) {
             this.cloud.status = 'offline';
@@ -551,16 +539,28 @@ export class WorldSystem {
             return;
         }
         const parsed = this.parseCloudPayload(remote.data);
-        if (!parsed) {
+        if (!remote.data) {
+            this.cloud.uploadBlocked = false;
             this.cloud.status = 'ready';
             this.cloud.message = '云端暂无存档，将以本地存档为准';
+            return;
+        }
+        if (!validSlotsPayload(parsed)) {
+            this.cloud.status = 'offline';
+            this.cloud.message = '云端存档格式异常，已保留本地进度并暂停自动同步';
             return;
         }
         // 冲突判定：本地有进度且不比云端旧时保留本地并回写云端；
         // 只有云端更新（或本地为空）才用云端覆盖，避免未登录/离线期间的进度被旧云档吃掉。
         const remoteAt = Number(parsed.savedAt) || 0;
-        const hasLocal = this.savedProfiles.some(Boolean);
+        if (this.localSavedAt !== localAtStart && remoteAt > localAtStart) {
+            this.cloud.status = 'offline';
+            this.cloud.message = '读取期间本地进度已变化，已暂停同步，请回主菜单重新同步';
+            return;
+        }
+        const hasLocal = this.localSavedAt > 0 || this.savedProfiles.some(Boolean) || this.sharedStash.length > 0;
         if (hasLocal && this.localSavedAt >= remoteAt) {
+            this.cloud.uploadBlocked = false;
             this.cloud.status = 'ready';
             this.cloud.message = '云端存档不比本地新，已保留本地存档';
             if (this.isAutoCloudUploadEnabled()) {
@@ -569,18 +569,19 @@ export class WorldSystem {
             } else {
                 this.cloud.message = '已保留本地进度（自动上传已关闭）';
             }
-            this.world.ui?.refreshUI?.();
             return;
         }
-        if (this.applyCloudPayload(parsed)) {
+        if (await this.applyCloudPayload(parsed)) {
+            this.cloud.uploadBlocked = false;
             this.cloud.status = 'ready';
             this.cloud.message = '云端存档已恢复';
             // 覆盖了本地已有进度时明确告知，避免玩家以为进度凭空消失。
             if (hasLocal) this.toast('已用云端存档覆盖本地进度', 'info');
-            this.world.ui?.refreshUI?.();
         } else {
-            this.cloud.status = 'ready';
-            this.cloud.message = '云端暂无存档，将以本地存档为准';
+            this.cloud.status = 'offline';
+            this.cloud.message = this.world.profile
+                ? '角色已进入游戏，已暂停同步，请回主菜单重新同步'
+                : '云档恢复失败，未替换本地进度，请检查存储空间后重试';
         }
     }
 
@@ -601,8 +602,12 @@ export class WorldSystem {
     /** 清档 / 删槽后立即同步云端；失败时明确告知玩家云端仍是旧档。 */
     syncCloudAfterLocalDelete() {
         if (!this.cloud.available || !this.cloud.authed || this.demoActive) return;
+        if (this.cloud.pendingUpload) {
+            this.cloud.deleteQueued = true;
+            return;
+        }
         void this.uploadCloudProfile('manual').then((result) => {
-            if (!result.ok && result.reason !== 'pending') {
+            if (!result.ok || result.reason === 'pending' || result.reason === 'rate_limited') {
                 this.toast('本地已清除，但云端存档未能同步；请稍后重新同步，避免旧档被恢复。', 'warn');
             }
         });
@@ -610,10 +615,11 @@ export class WorldSystem {
 
     /** 自动上传总闸门：读取角色偏好。手动上传不经过此判断，永远可用。 */
     isAutoCloudUploadEnabled() {
-        return this.world?.profile?.settings?.autoCloudUpload !== false;
+        return (this.world?.profile || this.savedProfile)?.settings?.autoCloudUpload !== false;
     }
 
     async uploadCloudProfile(reason = 'auto') {
+        if (this.saveBlocked || this.cloud.uploadBlocked) return { ok: false, reason: 'sync_blocked' };
         if (!this.cloud.available || !this.cloud.authed || this.demoActive) {
             return { ok: false, reason: this.demoActive ? 'demo' : 'not_authed' };
         }
@@ -643,6 +649,11 @@ export class WorldSystem {
             return result;
         } finally {
             this.cloud.pendingUpload = false;
+            if (this.cloud.deleteQueued) {
+                this.cloud.deleteQueued = false;
+                this.syncCloudAfterLocalDelete();
+            }
+            this.notify();
         }
     }
 
@@ -703,7 +714,7 @@ export class WorldSystem {
         this.activeSlot = clamp(this.activeSlot, 0, MAX_SLOT_COUNT - 1);
         const result = this.saveSlots(force);
         this.refreshSlotMeta();
-        this.saveDirty = false;
+        this.saveDirty = !result.ok;
         // 保存失败只保留可观察状态，不回滚内存奖励/进度；下一次保存会重试。
         if (this.world.profile?.quest) {
             this.world.profile.quest.saveState = result.ok ? 'clean' : 'dirty';
@@ -750,6 +761,7 @@ export class WorldSystem {
 
     /** 保存当前 run 的最小恢复态；不写 profile，也不序列化地图/怪物/掉落。 */
     saveCurrentRunCheckpoint(source = 'auto') {
+        if (this.saveBlocked) return { ok: false, reason: 'save_blocked' };
         if (this.demoActive) return { ok: false, reason: 'demo' };
         const w = this.world;
         const run = w.run;
@@ -858,6 +870,7 @@ export class WorldSystem {
         this.on('game:selectSlot', (p) => this.selectSlot(p?.slot));
         this.on('game:deleteSlot', (p) => this.deleteSlot(p?.slot));
         this.on('game:resetSave', () => this.resetSave());
+        this.on('game:restoreBackup', () => this.restoreLocalBackup());
         this.on('game:enterDungeon', (p) => this.enterDungeon(p?.depth, { draft: true }));
         this.on('game:resume', () => this.resumeRun());
         this.on('game:resumeCheckpoint', () => this.resumeRunCheckpoint());
@@ -1025,6 +1038,7 @@ export class WorldSystem {
     }
 
     startNewGame(classId, overwrite = false, slotIndex = null, options = {}) {
+        if (this.saveBlocked) return this.toast(this.saveNotice, 'warn', true);
         let slot = Number.isInteger(slotIndex) ? slotIndex : (overwrite ? this.activeSlot : this.firstEmptySlot());
         if (slot < 0) {
             this.toast(`角色槽已满（${this.maxSlots}/${MAX_SLOT_COUNT}），可在余烬商店购买角色槽。`, 'warn');
@@ -1038,14 +1052,21 @@ export class WorldSystem {
             this.toast(`角色槽 ${slot + 1} 已有角色，请选择空槽位。`, 'warn');
             return;
         }
-        // 新角色覆盖同槽位时，旧远征的祝福与层间检查点一并结束。
+        const profile = createProfile(classId || 'sorceress');
+        if (this.sfx) profile.settings.sound = !this.sfx.muted;
+        const old = this.savedProfiles[slot];
+        const previousSlot = this.activeSlot;
+        this.activeSlot = slot;
+        this.savedProfiles[slot] = profile;
+        // 先提交角色槽，写满时不能丢掉旧角色的检查点或进入无法保存的远征。
+        if (!this.saveSlots(true).ok) {
+            this.savedProfiles[slot] = old;
+            this.activeSlot = previousSlot;
+            return;
+        }
         this.releaseRunBlessings(this.world.run, 'replace');
         this.clearRunCheckpointForSlot(slot);
         this.world.run = null;
-        const profile = createProfile(classId || 'sorceress');
-        if (this.sfx) profile.settings.sound = !this.sfx.muted;
-        this.activeSlot = slot;
-        this.savedProfiles[slot] = profile;
         this.savedProfile = profile;
         this.world.profile = profile;
         this.refreshRunCheckpoint();
@@ -1058,7 +1079,8 @@ export class WorldSystem {
         this.world.ui.shopStock = [];
         this.world.ui.blessingDraft = null;
         this.world.ui.blessingPanel = false;
-        this.persistNow(true);
+        this.refreshSlotMeta();
+        if (this.isAutoCloudUploadEnabled()) void this.uploadCloudProfile('auto');
         this.applyPaidWallet(this.world.ui.paid.wallet);
         if (options.direct === true) {
             // 职业试玩/职业卡直达：新角色不再进营地，选择初始祝福后直接进入第 1 层。
@@ -1074,6 +1096,7 @@ export class WorldSystem {
     }
 
     continueGame(slotIndex = null) {
+        if (this.saveBlocked) return this.toast(this.saveNotice, 'warn', true);
         let slot = Number.isInteger(slotIndex) ? slotIndex : this.activeSlot;
         if (!this.savedProfiles[slot]) {
             slot = this.savedProfiles.findIndex(Boolean);
@@ -1127,6 +1150,7 @@ export class WorldSystem {
     }
 
     selectSlot(slotIndex) {
+        if (this.saveBlocked || this.world.profile) return;
         const slot = Number.isInteger(slotIndex) ? slotIndex : -1;
         if (slot < 0 || slot >= MAX_SLOT_COUNT) return;
         if (slot >= this.maxSlots) {
@@ -1136,14 +1160,13 @@ export class WorldSystem {
         this.activeSlot = slot;
         this.refreshSlotMeta();
         this.refreshRunCheckpoint();
-        this.saveSlots(true);
         this.notify();
     }
 
     deleteSlot(slotIndex) {
         const slot = Number.isInteger(slotIndex) ? slotIndex : -1;
         if (slot < 0 || slot >= MAX_SLOT_COUNT) return;
-        if (this.world.run) {
+        if (this.world.profile || this.world.run || this.saveBlocked) {
             this.toast('请先返回主菜单，再删除角色槽。', 'warn');
             return;
         }
@@ -1151,28 +1174,46 @@ export class WorldSystem {
             this.toast('该角色槽已经为空。', 'info');
             return;
         }
+        const previous = this.savedProfiles[slot];
+        const previousSlot = this.activeSlot;
         this.savedProfiles[slot] = null;
-        this.clearRunCheckpointForSlot(slot);
         if (this.activeSlot === slot) {
             const next = this.savedProfiles.findIndex(Boolean);
             this.activeSlot = next >= 0 ? next : 0;
         }
+        if (!this.saveSlots(true).ok) {
+            this.savedProfiles[slot] = previous;
+            this.activeSlot = previousSlot;
+            return;
+        }
+        this.clearRunCheckpointForSlot(slot);
         this.refreshSlotMeta();
         this.refreshRunCheckpoint();
-        this.saveSlots(true);
         this.syncCloudAfterLocalDelete();
         this.notify();
         this.toast(`角色槽 ${slot + 1} 已清空。`, 'warn');
     }
 
     resetSave() {
+        // 已确认清空也保留带时间戳的空槽记录：旧前缀、兼容别名或较早云档不能复活旧角色。
+        const savedAt = Date.now();
+        const slots = emptySlots();
+        const result = saveJson(SAVE_SLOTS_KEY, buildSlotsSaveSnapshot({
+            activeSlot: 0, savedProfiles: slots, sharedStash: [], savedAt,
+        }));
+        if (!result.ok) return this.reportStorageFailure(result.reason);
         this.endRunQuests('leave');
         this.releaseRunBlessings(this.world.run, 'reset');
         clearAllRunCheckpoints();
         this.world.runCheckpoint = null;
-        removeSave(SAVE_KEY);
-        removeSave(SAVE_SLOTS_KEY);
-        this.savedProfiles = emptySlots();
+        const cleared = [SAVE_KEY, MIGRATION_BACKUP, CLOUD_BACKUP].map(removeSave);
+        this.recovery = null;
+        this.saveBlocked = false;
+        this.saveDirty = false;
+        this.localSavedAt = savedAt;
+        this.saveNotice = cleared.every(entry => entry.ok) ? '' : '旧版兼容副本或备份清理失败';
+        Object.assign(this.world.meta, { saveBlocked: false, saveNotice: this.saveNotice, saveError: '' });
+        this.savedProfiles = slots;
         this.sharedStash = [];
         this.activeSlot = 0;
         this.savedProfile = null;
@@ -1189,7 +1230,7 @@ export class WorldSystem {
         this.world.ui.blessingPanel = false;
         this.refreshSlotMeta();
         if (!this.state.is('menu')) this.state.setState('menu');
-        // 本地存档键已删除，云端必须一起清；否则下次启动会把已删除的角色全部恢复。
+        // 同步带时间戳的空档。
         this.syncCloudAfterLocalDelete();
         this.notify();
         this.toast('全部角色槽已清除。', 'warn');
@@ -1841,6 +1882,7 @@ export class WorldSystem {
             return result;
         }
         profile.gold = Math.max(0, Math.round(Number(profile.gold) || 0)) + result.gold;
+        diagnostics?.gold('weekly', profile.gold, result.gold);
         this.queueSave();
         this.grantEmberXp(result.xp, 'weekly');
         this.toast(`周常奖励：${result.goal.title} +${result.gold} 金币、+${result.xp} 余烬经验。`, 'legend', true);
@@ -1921,6 +1963,7 @@ export class WorldSystem {
         // 挑战层首通额外金币；只在该层词缀存在时发放一次。
         const challengeGold = challengeClearGold(run.challenge, firstClear);
         if (challengeGold > 0) profile.gold = Math.max(0, Math.round(Number(profile.gold) || 0)) + challengeGold;
+        if (challengeGold > 0) diagnostics?.gold('challenge_clear', profile.gold, challengeGold);
         if (firstClear && run.challenge) {
             this.awardEchoSource('challenge', `d${depth}`, ECHO_RULES.challenge);
         }
@@ -1953,6 +1996,8 @@ export class WorldSystem {
                 markMilestoneClaimed(profile, depth);
                 const milestoneGold = 200 + depth * 20;
                 profile.gold = Math.max(0, Math.round(Number(profile.gold) || 0)) + milestoneGold;
+                diagnostics?.gold('milestone', profile.gold, milestoneGold);
+                diagnostics?.item('milestone', depth, item, 'milestone');
                 milestoneReward = { milestone, itemName: item.name, gold: milestoneGold };
                 this.toast(`${milestone.label} 保底：${item.name} +${milestoneGold} 金币`, 'legend', true);
             } else {
@@ -2285,6 +2330,7 @@ export class WorldSystem {
             return { ok: false, reason: 'unavailable', message: quote.reason || '' };
         }
         profile.gold = Math.max(0, profile.gold - quote.cost);
+        diagnostics?.gold('revive', profile.gold, -quote.cost);
         run.reviveUsed = true;
         // 复活不重写检查点，也不能借此刷新本层；只有正常进入下一层才生成新检查点。
         run.checkpointSpent = true;
@@ -2592,7 +2638,7 @@ export class WorldSystem {
                     return { ok: false, reason: 'exchange_failed', error: draft.error };
                 }
                 paid.wallet = result.wallet || paid.wallet;
-                this.applyPaidWallet(paid.wallet);
+                this.applyPaidWallet(paid.wallet, 'blessing');
             } else {
                 if (draft.extraAdLimit <= 0) {
                     draft.error = '当前配置不提供广告额外祝福';
@@ -2645,6 +2691,7 @@ export class WorldSystem {
                 run.blessingNewDiscoveries = (run.blessingNewDiscoveries || 0) + this.recordBlessingDiscovery(profile, result);
                 if (result.fallback) {
                     profile.gold += result.gold || 50;
+                    diagnostics?.gold('blessing_fallback', profile.gold, result.gold || 50);
                     this.addFloating(run.player.x, run.player.y - 30, `+${result.gold || 50} 金币`, '#f2d45c', 0.8, false, { category: 'gold' });
                 }
                 markBlessingShrine(run.blessings);
@@ -2945,6 +2992,7 @@ export class WorldSystem {
             return;
         }
         profile.gold -= cost;
+        diagnostics?.gold('shop_refresh', profile.gold, -cost);
         this.world.ui.shopBuilt = false;
         this.world.ui.shopStock = [];
         this.ensureShop();
@@ -3133,7 +3181,8 @@ export class WorldSystem {
         paid.wallet = state.wallet || { revision: 0, items: [] };
         paid.orders = Array.isArray(state.orders) ? state.orders : [];
         paid.pendingOrder = state.pendingOrder || null;
-        if (paid.ready) this.applyPaidWallet(paid.wallet);
+        if (paid.ready) this.applyPaidWallet(paid.wallet, 'connect');
+        else diagnostics?.ember(null, 'connect_failed');
         paid.last = state.error ? { status: 'error', message: state.error }
             : { status: 'ready', message: '内购账户、商品和资产已连接' };
         this.refreshUI();
@@ -3164,12 +3213,14 @@ export class WorldSystem {
         if (!ads.ready || !ads.supported) {
             await this.initAds();
             if (!ads.ready || !ads.supported) {
+                diagnostics?.ad('ember', 'unavailable');
                 ads.last = { status: 'error', message: ads.error || '广告尚未就绪，请重新检测' };
                 this.refreshUI();
                 return;
             }
         }
         if (ads.count >= ads.limit) {
+            diagnostics?.ad('ember', 'limit');
             ads.last = { status: 'limit', message: `今日${ads.limit}次广告奖励已用完` };
             this.refreshUI();
             return;
@@ -3191,7 +3242,7 @@ export class WorldSystem {
         if (result.ok) {
             if (result.wallet) {
                 this.world.ui.paid.wallet = result.wallet;
-                this.applyPaidWallet(result.wallet);
+                this.applyPaidWallet(result.wallet, 'ad');
             } else {
                 await this.refreshPaidWallet();
             }
@@ -3223,8 +3274,9 @@ export class WorldSystem {
             paid.wallet = result.wallet;
             paid.error = '';
             paid.last = { status: 'ready', message: '资产余额已刷新' };
-            this.applyPaidWallet(result.wallet);
+            this.applyPaidWallet(result.wallet, 'refresh');
         } else {
+            diagnostics?.ember(null, 'refresh_failed');
             paid.ready = false;
             paid.error = result.error;
             paid.last = { status: 'error', message: result.error };
@@ -3233,10 +3285,11 @@ export class WorldSystem {
         this.refreshUI();
     }
 
-    applyPaidWallet(wallet) {
+    applyPaidWallet(wallet, reason = 'apply') {
         const profile = this.world.profile;
         const paid = this.world.ui.paid;
         paid.wallet = wallet || paid.wallet;
+        diagnostics?.ember(walletAmount(paid.wallet, 'currency', 'ember'), reason);
         this.refreshSlotMeta();
         if (!profile) {
             this.refreshUI();
@@ -3262,9 +3315,25 @@ export class WorldSystem {
         if (this.world.ui.openPanel !== 'camp') this.toast(text, tone, big);
     }
 
+    applyPaidDelivery(result, reason) {
+        const paid = this.world.ui.paid;
+        paid.pendingOrder = null;
+        if (!result.wallet) {
+            paid.ready = false;
+            paid.error = result.warning;
+            paid.last = { status: 'delivered', message: result.warning };
+            this.paidToast(result.warning, 'warn');
+            return;
+        }
+        const purchase = reason === 'purchase';
+        paid.last = { status: 'delivered', message: purchase ? '购买成功，余烬币已到账' : '订单已到账' };
+        this.applyPaidWallet(result.wallet, reason);
+        this.paidToast(paid.last.message, purchase ? 'legend' : 'good', true);
+    }
+
     async buyPaid(code) {
         const paid = this.world.ui.paid;
-        if (paid.busy) return;
+        if (paid.busy || paid.pendingOrder) return;
         if (!paid.ready) {
             this.toast(paid.error || '内购服务尚未就绪，请稍后重试', 'warn');
             return;
@@ -3287,11 +3356,7 @@ export class WorldSystem {
             return;
         }
         if (result.delivered) {
-            paid.wallet = result.wallet || await refreshWallet().then((r) => r.wallet || paid.wallet).catch(() => paid.wallet);
-            paid.pendingOrder = null;
-            paid.last = { status: 'delivered', message: '购买成功，余烬币已到账' };
-            this.applyPaidWallet(paid.wallet);
-            this.paidToast(paid.last.message, 'legend', true);
+            this.applyPaidDelivery(result, 'purchase');
             this.emitTest('game:bought', { code, delivered: true });
         } else if (result.cancelled) {
             paid.pendingOrder = result.pendingOrder || null;
@@ -3343,7 +3408,7 @@ export class WorldSystem {
                 status: 'delivered',
                 message: code === CHARACTER_SLOT_CODE ? `兑换成功，角色槽已扩充至 ${this.maxSlots + 1} 个` : '兑换成功',
             };
-            this.applyPaidWallet(paid.wallet);
+            this.applyPaidWallet(paid.wallet, 'exchange');
             this.paidToast(paid.last.message, 'good', true);
             this.emitTest('game:exchanged', { code, delivered: true });
         } else {
@@ -3424,7 +3489,7 @@ export class WorldSystem {
         }
 
         paid.wallet = result.wallet || paid.wallet;
-        this.applyPaidWallet(paid.wallet);
+        this.applyPaidWallet(paid.wallet, 'service');
         let applied = null;
         let where = '';
         let applyError = '';
@@ -3495,11 +3560,11 @@ export class WorldSystem {
             paid.last = { status: 'error', message: result.error || '查询原订单失败，请稍后查询，勿重复购买' };
             this.paidToast(paid.last.message, 'warn');
         } else if (result.delivered) {
-            paid.wallet = result.wallet || paid.wallet;
+            this.applyPaidDelivery(result, 'recover');
+        } else if (result.cancelled) {
             paid.pendingOrder = null;
-            paid.last = { status: 'delivered', message: '订单已到账' };
-            this.applyPaidWallet(paid.wallet);
-            this.paidToast(paid.last.message, 'good', true);
+            paid.last = { status: 'cancelled', message: result.message };
+            this.paidToast(paid.last.message, 'info');
         } else {
             paid.last = { status: 'pending', message: result.message || '订单尚未到账，请稍后再次查询' };
             this.paidToast(paid.last.message, 'warn');
@@ -3550,6 +3615,7 @@ export class WorldSystem {
             }
         }
         if (initialGold > 0) profile.gold += initialGold;
+        if (initialGold > 0) diagnostics?.gold('initial_blessing_fallback', profile.gold, initialGold);
         const blessingMods = blessingStatMods(runtime);
         // 先汇总装备/套装，再按有效光环等级选择光环并重算一次带光环的属性。
         const baseStats = deriveStats(profile, { buffs: [], blessings: blessingMods });
@@ -4157,9 +4223,10 @@ export class WorldSystem {
     }
 
     /** 任务符文走真实地面拾取与堆叠入口；受 90 件上限保护，不占装备格。 */
-    dropQuestRune(run, x, y, questSource = 'SID09') {
+    dropQuestRune(run, x, y, questSource = 'SID09', tier = 'quest') {
         if (!run) return null;
         const item = rollRune(run.questRng, Math.max(1, run.depth));
+        diagnostics?.item(tier, run.depth, item, 'quest_rune');
         const spot = isWalkable(run.map, x, y, 8) ? { x, y } : { x: run.player.x, y: run.player.y };
         const ground = {
             id: uid('g'),
@@ -4184,6 +4251,7 @@ export class WorldSystem {
             const p = { x: (room.cx + 0.5) * TILE, y: (room.cy + 0.5) * TILE };
             if (!isWalkable(map, p.x, p.y, 8)) continue;
             const item = rollRune(rng, Math.max(1, run.depth));
+            diagnostics?.item('secret', run.depth, item, 'secret_room');
             run.groundItems.push({
                 id: uid('g'),
                 item,
@@ -4799,7 +4867,9 @@ export class WorldSystem {
         // 祝福计时与周期触发只在可战斗分支推进。
         this.updateBlessingTicks(run, dt);
         this.updateInteractChannels(run);
+        if (!this.canCombatAct(run)) return;
         this.updatePlayerInput(run, frame, dtSec);
+        if (!this.canCombatAct(run)) return;
         this.updateRoomVisit(run);
         w.view.skillAim = this.previewSkillAim(run, frame?.skillAim);
         this.tutorial.update(run);
@@ -4928,7 +4998,7 @@ export class WorldSystem {
             if (frame.potions[0] > 0) this.usePotion('hp');
             if (frame.potions[1] > 0) this.usePotion('mp');
         }
-        if (frame.townScroll > 0) this.useTownScroll();
+        if (frame.townScroll > 0) return this.useTownScroll();
         // F 与现有触屏交互按钮共用输入动作，统一进入 requestInteract。
         if (frame.interact > 0) this.requestInteract('keyboard');
     }
@@ -5004,11 +5074,13 @@ export class WorldSystem {
         return target;
     }
 
-    damageAlly(run, ally, amount, element, sourceName) {
+    damageAlly(run, ally, amount, element, sourceName, action = 'basic') {
         if (!ally || ally.hp <= 0) return 0;
         const mult = TUNING.passive.druidWolfDamageTakenMult ?? 1;
         const dmg = Math.max(1, Math.round(amount * mult));
+        const before = ally.hp;
         ally.hp -= dmg;
+        diagnostics?.incoming(sourceName, { action }, element, before, ally.hp, amount, dmg, 'hit', { mult }, ally.id);
         ally.lastHitAt = this.time;
         this.addFloating(ally.x, ally.y - ally.radius - 10, `-${dmg}`, '#c9d8b8', 0.6, false, { category: 'normalDamage' });
         if (ally.hp <= 0) {
@@ -5136,7 +5208,9 @@ export class WorldSystem {
             // 双刃剑：按挥击结算，每次普攻挥击只扣一次 4% 最大生命（多目标不叠加、不致死）。
             if (doubleEdge && hits > 0) {
                 const selfLoss = Math.max(1, Math.round(stats.maxLife * TUNING.passive.doubleEdgeSelfLossRatio));
+                const before = p.hp;
                 p.hp = Math.max(1, p.hp - selfLoss);
+                diagnostics?.direct('player', 'double_edge', 'physical', before, p.hp, selfLoss);
             }
             // 伤害转化：每次普攻命中至少 1 个目标消耗 4% 最大法力（多目标只扣一次）；先尝试自动蓝药，仍不足才关闭。
             if (damageConvert && hits > 0) {
@@ -5321,8 +5395,7 @@ export class WorldSystem {
             || (skill.id === 'frenzy' && branch.id === 'double_edge')
             || (skill.id === 'battle_cry' && branch.id === 'damage_convert')
             || (skill.id === 'thorn_bind' && branch.id === 'werewolf_form');
-        // 一次按键会同时走「直投回调」与「动作采样」两条路径：普通技能靠冷却挡住第二次，
-        // 开关技能跳过冷却，这里加短窗口去重，避免同一按键把刚开启的开关又立刻关掉。
+        // 开关技能跳过冷却，保留短窗口防抖。
         if (isToggle) {
             const last = p.lastToggleCast || {};
             if (last.skillId === skill.id && this.time - (last.time || 0) < 220) {
@@ -6664,6 +6737,9 @@ export class WorldSystem {
         const quiet = opts.quiet === true;
         const noStatus = opts.noStatus === true;
         if (m.dodge && Math.random() < m.dodge) {
+            diagnostics?.monster(m, opts.source, m.hp, parts.filter(Boolean).map((part) => ({
+                element: part.element || 'physical', base: part.amount, resolved: 0,
+            })), 0, null, 'dodge');
             this.addFloating(m.x, m.y - 20, '闪避', '#b8b8c8', 0.6, false, { category: 'status' });
             return 0;
         }
@@ -6712,6 +6788,7 @@ export class WorldSystem {
         let total = 0;
         let color = '#e9e2d2';
         const elemHit = { fire: 0, cold: 0, light: 0 };
+        const breakdown = diagnostics ? [] : null;
         for (const part of sourceParts) {
             let amount = part.amount * critMult * damageMult * eliteMult;
             const element = part.element || 'physical';
@@ -6719,6 +6796,7 @@ export class WorldSystem {
             if (element === 'light') {
                 amount *= 1 + (Math.random() * 2 - 1) * TUNING.status.light.jitter;
             }
+            const scaled = amount;
             color = {
                 physical: '#e9e2d2', fire: '#ff7a3c', cold: '#7cc8ff', light: '#ffe36e',
                 poison: '#5c8f3e', magic: '#b68cff', holy: '#ffe9a8',
@@ -6734,11 +6812,13 @@ export class WorldSystem {
                 const effResist = clamp(((m.resist?.[element] || 0) + this.vulnResist(m, element)) - pen, -50, 90);
                 amount *= 1 - effResist / 100;
             }
+            const mitigated = amount;
             if (m.tags.indexOf('undead') >= 0) {
                 amount *= 1 + (stats.damageVsUndead || 0) / 100;
                 if (opts.undeadMultiplier) amount *= opts.undeadMultiplier;
             }
             if (elemHit[element] !== undefined) elemHit[element] += amount;
+            breakdown?.push({ element, base: part.amount, scaled, mitigated, resolved: amount });
             total += amount;
         }
         // 伤害转化：最终伤害倍率（抗性减免之后，独立乘区）。
@@ -6751,6 +6831,7 @@ export class WorldSystem {
             const removalRatio = 0.02 + 0.005 * (this.world.profile?.skills.holy_shield || 0);
             lifeRemoval = Math.max(1, Math.round((m.maxHp || m.hp) * removalRatio));
         }
+        const hpBefore = m.hp;
         m.hp -= total + lifeRemoval;
         if (!quiet) m.hitFlash = 85;
         m.aggroed = true;
@@ -6845,7 +6926,7 @@ export class WorldSystem {
         if (m.key === 'mirror_stalker' && total > 0) {
             if (m.shieldUp) {
                 m.shieldUp = false;
-                this.damagePlayer(run, Math.max(1, Math.round(total * 0.5)), 'cold', m.name);
+                this.damagePlayer(run, Math.max(1, Math.round(total * 0.5)), 'cold', m.name, { action: 'mirror' });
                 this.effect('nova', m.x, m.y, m.accent, 0.35, 40);
             } else {
                 m.shieldUp = true;
@@ -6862,6 +6943,10 @@ export class WorldSystem {
                 this.addFloating(m.x, m.y - m.radius - 26, '处决', '#ffcf5c', 0.9, true, { category: 'status' });
             }
         }
+        diagnostics?.monster(m, opts.source, hpBefore, breakdown, total, {
+            crit, critMult, damageMult, eliteMult, lifeRemoval,
+            convertMult: damageConvert ? TUNING.passive.damageConvertMult : 1,
+        }, m.hp === 0 && hpBefore > total + lifeRemoval ? 'execute' : 'hit');
         if (m.hp <= 0) {
             this.killMonster(run, m);
         } else if (!opts.noChain && !opts.chained) {
@@ -6904,9 +6989,11 @@ export class WorldSystem {
         const stats = run.stats;
         const ctx = { depth: run.depth, hpRatio: p.hp / Math.max(1, stats.maxLife) };
         const isTrap = opts.isTrap === true;
+        const hpBefore = p.hp;
         const procs = run.blessings ? collectBlessingProcs(run.blessings, 'onHurt', this.time) : [];
         const dodge = clamp(blessingQuery(run.blessings, 'defense.dodgeChance', ctx), 0, 40);
         if (dodge > 0 && Math.random() * 100 < dodge) {
+            diagnostics?.incoming(sourceName, opts, element, hpBefore, p.hp, amount, 0, 'dodge');
             this.addFloating(p.x, p.y - 26, '闪避', '#7fd8d0', 0.6, false, { category: 'status' });
             this.effect('block', p.x, p.y, '#7fd8d0', 0.2, 20);
             this.sfx?.play('dodge');
@@ -6914,6 +7001,7 @@ export class WorldSystem {
             return 0;
         }
         if (Math.random() * 100 < stats.blockChance) {
+            diagnostics?.incoming(sourceName, opts, element, hpBefore, p.hp, amount, 0, 'block');
             this.addFloating(p.x, p.y - 26, '格挡', '#f2d45c', 0.6, false, { category: 'status' });
             this.effect('block', p.x, p.y, '#f2d45c', 0.2, 20);
             this.sfx?.play('block');
@@ -6921,6 +7009,7 @@ export class WorldSystem {
             return 0;
         }
         let dmg = amount * (1 + blessingQuery(run.blessings, 'risk.monsterDamage', ctx) / 100);
+        const formula = diagnostics ? { afterRisk: dmg } : null;
         const convertActive = p.buffs.some((b) => b.id === 'damage_convert');
         if (element === 'physical') {
             // 伤害转化期间防御归零：物理减免按 0 防御计算。
@@ -6930,13 +7019,16 @@ export class WorldSystem {
             const res = stats[element + 'Res'] ?? stats.allRes ?? 0;
             dmg *= 1 - clamp(res, -50, 75) / 100;
         }
+        if (formula) formula.afterDefense = dmg;
         dmg *= 1 - (stats.reduceDamage || 0) / 100;
+        if (formula) formula.afterReduction = dmg;
         // 机关防护：只对机关伤害生效，不影响怪物伤害。
         if (isTrap) {
             const trapReduction = clamp(blessingQuery(run.blessings, 'defense.trapDamage', ctx), 0, 40);
             dmg *= 1 - trapReduction / 100;
         }
         dmg = Math.max(1, Math.round(dmg));
+        if (formula) formula.beforeShield = dmg;
         // 护盾在扣血前按优先级分层吸收；来源与冷却由祝福 proc 维护。
         const shield = Math.max(0, p.blessingShield || 0);
         if (shield > 0 && this.time <= (p.blessingShieldUntil || 0)) {
@@ -6945,11 +7037,13 @@ export class WorldSystem {
             dmg -= absorbed;
             if (absorbed > 0) this.addFloating(p.x, p.y - 42, `护盾 -${absorbed}`, '#f2d45c', 0.6, false, { category: 'shield' });
         }
+        if (formula) formula.absorbed = formula.beforeShield - dmg;
         // 不灭余烬：每局一次，1 HP、2 秒无敌并击退周围敌人。
         if (dmg > 0 && p.hp - dmg <= 0 && blessingHas(run.blessings, 'deathPrevent')
             && !run.blessingDeathPreventUsed) {
             run.blessingDeathPreventUsed = true;
             p.hp = 1;
+            diagnostics?.incoming(sourceName, opts, element, hpBefore, p.hp, amount, dmg, 'death_prevent', formula);
             p.invuln = 2000;
             this.effect('nova', p.x, p.y, '#ffcf5c', 1.2, 180);
             this.addFloating(p.x, p.y - 34, '不灭余烬', '#ffcf5c', 1.1, true, { category: 'status' });
@@ -6973,6 +7067,7 @@ export class WorldSystem {
             p.deathSave.until = this.time + TUNING.passive.berserkerDeathSaveMs;
             p.deathSave.fadeUntil = 0;
             p.hp = 1;
+            diagnostics?.incoming(sourceName, opts, element, hpBefore, p.hp, amount, dmg, 'grayblood', formula);
             p.invuln = Math.max(p.invuln, 500);
             this.effect('grayblood', p.x, p.y, '#b03a3a', 1.0, 40);
             this.addFloating(p.x, p.y - 34, '血战不屈', '#ff6b5a', 1.1, true, { category: 'status' });
@@ -6983,6 +7078,7 @@ export class WorldSystem {
         }
         const floorHp = p.deathSave?.active ? 1 : 0;
         p.hp = Math.max(floorHp, p.hp - dmg);
+        diagnostics?.incoming(sourceName, opts, element, hpBefore, p.hp, amount, dmg, 'hit', formula);
         p.hurt = 120;
         this.quests.cancelChannels(run, 'hurt');
         run.damageTaken += dmg;
@@ -7122,13 +7218,13 @@ export class WorldSystem {
         const p = run.player;
         if (m.onDeath === 'frostNova') {
             this.effect('nova', m.x, m.y, '#7cc8ff', 0.5, 150);
-            if (dist(p, m) < 160) this.damagePlayer(run, m.damage * 1.1, 'cold', m.name);
+            if (dist(p, m) < 160) this.damagePlayer(run, m.damage * 1.1, 'cold', m.name, { action: m.onDeath });
         } else if (m.onDeath === 'fireExplosion') {
             this.effect('lava', m.x, m.y, '#ff7a3c', 0.55, 140);
-            if (dist(p, m) < 150) this.damagePlayer(run, m.damage * 1.25, 'fire', m.name);
+            if (dist(p, m) < 150) this.damagePlayer(run, m.damage * 1.25, 'fire', m.name, { action: m.onDeath });
         } else if (m.onDeath === 'chainBurst') {
             this.effect('charge', m.x, m.y, '#ffe36e', 0.4, 0, 0, { x2: p.x, y2: p.y });
-            if (dist(p, m) < 260) this.damagePlayer(run, m.damage * 0.9, 'light', m.name);
+            if (dist(p, m) < 260) this.damagePlayer(run, m.damage * 0.9, 'light', m.name, { action: m.onDeath });
         }
     }
 
@@ -7158,7 +7254,7 @@ export class WorldSystem {
         if (m.key === 'frost_banshee') {
             this.effect('nova', m.x, m.y, m.accent, 0.5, 100);
             if (dist(p, m) < 100 + p.radius) {
-                this.damagePlayer(run, m.damage * 0.8, 'cold', m.name);
+                this.damagePlayer(run, m.damage * 0.8, 'cold', m.name, { action: 'death_nova' });
                 this.applyPlayerSlow(run, 0.4, 1500);
             }
         }
@@ -7540,7 +7636,7 @@ export class WorldSystem {
             if (m.countdown <= 0) {
                 this.effect('lava', m.x, m.y, m.accent, 0.6, 110);
                 if (dist(run.player, m) < 110 + run.player.radius) {
-                    this.damagePlayer(run, m.damage * 2.0, 'fire', m.name);
+                    this.damagePlayer(run, m.damage * 2.0, 'fire', m.name, { action: 'explosion' });
                 }
                 this.sfx?.play('charge');
                 this.killMonster(run, m);
@@ -7637,7 +7733,7 @@ export class WorldSystem {
         else dash.blocked = 0;
         if (!dash.hitPlayer && dist(run.player, m) < m.radius + run.player.radius + 8) {
             dash.hitPlayer = true;
-            this.damagePlayer(run, m.damage * 1.2, m.element || 'physical', m.name);
+            this.damagePlayer(run, m.damage * 1.2, m.element || 'physical', m.name, { action: 'dash' });
             this.effect('hit', run.player.x, run.player.y, '#ff7a3c', 0.3, 20);
         }
         if (dash.remaining <= 0 || dash.blocked >= 0.12) m.dash = null;
@@ -7670,7 +7766,7 @@ export class WorldSystem {
                     m.condemnWindup = 0;
                     const p = run.player;
                     const maxHit = Math.max(1, p.hp * 0.6);
-                    this.damagePlayer(run, Math.min(m.damage * 1.2, maxHit), 'magic', m.name);
+                    this.damagePlayer(run, Math.min(m.damage * 1.2, maxHit), 'magic', m.name, { action: 'boss_magic' });
                     this.effect('nova', p.x, p.y, m.accent, 0.8, 200);
                     this.sfx?.play('enemyCast');
                     // 逆誓后施法加速 25%（冷却 ×0.75，仅一次）。
@@ -7691,7 +7787,7 @@ export class WorldSystem {
             m.y = res.y;
             if (!m.dash.hitPlayer && dist(p, m) < m.radius + p.radius + 10) {
                 m.dash.hitPlayer = true;
-                this.damagePlayer(run, m.dash.damage, 'physical', m.name);
+                this.damagePlayer(run, m.dash.damage, 'physical', m.name, { action: 'dash' });
             }
             if (m.dash.remaining <= 0) m.dash = null;
             return;
@@ -8217,7 +8313,7 @@ export class WorldSystem {
                 }
             }
         }
-        this.separateWolves(run, wolves);
+        this.separateWolves(run, run.allies.filter((ally) => ally.type === 'wolf'));
     }
 
     // 守望自动熔岩：不耗蓝，等级取熔岩技能 −1（下限 1），冷却 = 玩家熔岩冷却 ×2。
@@ -8357,7 +8453,7 @@ export class WorldSystem {
                     const areach = hitAlly.radius + proj.radius;
                     if (ax * ax + ay * ay < areach * areach) {
                         proj.hitAlly = true;
-                        this.damageAlly(run, hitAlly, part ? part.amount : 8, part ? part.element : 'physical', proj.sourceName);
+                        this.damageAlly(run, hitAlly, part ? part.amount : 8, part ? part.element : 'physical', proj.sourceName, 'projectile');
                         this.effect('hit', proj.x, proj.y, proj.color, 0.25, 18);
                         continue;
                     }
@@ -8369,7 +8465,8 @@ export class WorldSystem {
                     if (px * px + py * py < reach * reach) {
                         proj.hitPlayer = true;
                         const isTrap = proj.owner === 'trap';
-                        this.damagePlayer(run, part ? part.amount : 8, part ? part.element : 'physical', proj.sourceName, { isTrap });
+                        this.damagePlayer(run, part ? part.amount : 8, part ? part.element : 'physical', proj.sourceName,
+                            { isTrap, action: proj.sourceSkill || 'projectile' });
                         if (proj.rootMs) p.rootUntil = this.time + proj.rootMs;
                         if (proj.burnDps) this.applyPlayerBurn(run, proj.burnDps, proj.burnMs || 3000, part ? part.element : 'fire');
                         if (proj.hook) {
@@ -8417,7 +8514,7 @@ export class WorldSystem {
                     z.tick -= dt;
                     if (z.tick <= 0) {
                         z.tick = 1000;
-                        this.damagePlayer(run, z.dps, z.element, z.sourceName);
+                        this.damagePlayer(run, z.dps, z.element, z.sourceName, { action: z.type || 'zone' });
                         this.effect('nova', z.x, z.y, '#7cc8ff', 0.3, z.radius);
                     }
                     if (z.slow) this.applyPlayerSlow(run, z.slow.amount, z.slow.ms);
@@ -8447,7 +8544,7 @@ export class WorldSystem {
             const ty = p.y - t.y;
             const reach = t.radius + p.radius;
             if (tx * tx + ty * ty <= reach * reach) {
-                this.damagePlayer(run, t.damage, t.element, t.sourceName);
+                this.damagePlayer(run, t.damage, t.element, t.sourceName, { action: t.type || 'telegraph' });
                 if (t.root) p.rootUntil = this.time + t.root;
                 if (t.slow) this.applyPlayerSlow(run, t.slow.amount, t.slow.ms);
             }
@@ -8509,7 +8606,7 @@ export class WorldSystem {
                     continue;
                 }
                 const sourceName = `机关 · ${trap.label}`;
-                this.damagePlayer(run, trap.playerDamage, trap.element, sourceName, { isTrap: true });
+                this.damagePlayer(run, trap.playerDamage, trap.element, sourceName, { isTrap: true, action: `trap:${trap.kind}` });
                 // 踩发型短硬直：计入现有受控时长，不叠加超长控制。
                 if (trap.stunMs && !trap.dot) {
                     p.rootUntil = Math.max(p.rootUntil || 0, this.time + trap.stunMs);
@@ -8741,7 +8838,9 @@ export class WorldSystem {
         // 怪物附加的 DoT（火团点燃等）：直接扣血，灰血期地板锁 1。
         if (p.burn && p.burn.until > this.time) {
             const floorHp = p.deathSave?.active ? 1 : 0;
+            const before = p.hp;
             p.hp = Math.max(floorHp, p.hp - p.burn.dps * dtSec);
+            diagnostics?.direct('monster', 'burn', p.burn.element, before, p.hp, p.burn.dps * dtSec);
         } else {
             p.burn = null;
         }
@@ -8753,6 +8852,7 @@ export class WorldSystem {
                 p.deathSave.fadeUntil = this.time + 1200;
                 this.addFloating(p.x, p.y - 30, '血战稳住', '#66e07a', 0.9, true, { category: 'status' });
             } else if (this.time > p.deathSave.until) {
+                diagnostics?.direct('player', 'grayblood_expire', 'physical', p.hp, 0, p.hp);
                 p.hp = 0;
                 this.playerDeath(run);
             }
@@ -8867,6 +8967,7 @@ export class WorldSystem {
             if (item) {
                 milestones.firstMagicDrop = true;
                 const ground = this.dropGroundItem(run, item, m.x, m.y);
+                diagnostics?.item(tier, depth, item, 'first_magic');
                 run.openingFirstMagic = {
                     name: item.name, rarity: item.rarity, itemId: item.id, groundId: ground?.id || '',
                 };
@@ -8883,6 +8984,7 @@ export class WorldSystem {
             * (1 + (run.stats.goldFind || 0) / 100);
         const gold = Math.max(1, Math.round(goldBase));
         this.world.profile.gold += gold;
+        diagnostics?.gold('kill', profile.gold, gold);
         run.goldEarned += gold;
         this.addFloating(m.x, m.y - 10, `+${gold} 金币`, '#f2d45c', 0.8, false, { category: 'gold' });
         this.queueSave();
@@ -8902,8 +9004,9 @@ export class WorldSystem {
             const forcedRarity = guaranteedDropRarity(m, i, cfg);
             const item = forcedRarity
                 ? rollDropItem(rng, { ilvl, rarity: forcedRarity, mf, tier: importTier })
-                : rollDropItem(rng, { ilvl, mf, tier: importTier });
+                : rollDropItem(rng, { ilvl, mf, tier: importTier, dropDepth: depth });
             this.dropGroundItem(run, item, m.x, m.y);
+            diagnostics?.item(tier, depth, item, 'equipment', forcedRarity === 'rare');
         }
 
         // 首次击败守门者：额外保底一件稀有装备，并由 bossDeath 播放一次性演出。
@@ -8912,6 +9015,7 @@ export class WorldSystem {
             if (item) {
                 milestones.firstGuardian = true;
                 const ground = this.dropGroundItem(run, item, m.x, m.y);
+                diagnostics?.item(tier, depth, item, 'first_guardian', true);
                 run.openingGuardian = {
                     name: item.name, rarity: item.rarity, itemId: item.id, groundId: ground?.id || '',
                 };
@@ -8931,6 +9035,7 @@ export class WorldSystem {
                 item.sourceBoss = m.key;
                 item.bossExclusive = true;
                 const ground = this.dropGroundItem(run, item, m.x, m.y);
+                diagnostics?.item(tier, depth, item, first ? 'first_exclusive' : 'repeat_exclusive');
                 if (first) {
                     profile.bossExclusiveKeys = claimed.concat(m.key).slice(-16);
                     this.queueSave();
@@ -8948,28 +9053,36 @@ export class WorldSystem {
             : m.isElite ? cfg.runeEliteChance
                 : m.isChampion ? cfg.runeChampionChance : cfg.runeNormalChance;
         if (rng.chance(runeChance)) {
-            this.dropGroundItem(run, rollRune(rng, depth), m.x, m.y);
+            const item = rollRune(rng, depth);
+            this.dropGroundItem(run, item, m.x, m.y);
+            diagnostics?.item(tier, depth, item, 'rune');
         }
         const gemChance = m.isBoss ? cfg.gemBossChance
             : m.isElite ? cfg.gemEliteChance
                 : m.isChampion ? cfg.gemChampionChance : cfg.gemNormalChance;
         if (rng.chance(gemChance)) {
-            this.dropGroundItem(run, rollGem(rng, depth), m.x, m.y);
+            const item = rollGem(rng, depth);
+            this.dropGroundItem(run, item, m.x, m.y);
+            diagnostics?.item(tier, depth, item, 'gem');
         }
 
         const potionChance = m.isBoss ? cfg.potionBossChance
             : m.isElite ? cfg.potionEliteChance
                 : m.isChampion ? cfg.potionChampionChance : cfg.potionNormalChance;
+        diagnostics?.count(tier, depth,
+            m.isBoss || m.isElite ? null : m.isChampion ? cfg.championDropChance : cfg.normalDropChance,
+            itemCount, qtyBonus, runeChance, gemChance, potionChance);
         if (rng.chance(potionChance)) {
             const kind = rng.chance(cfg.potionHpChance) ? 'hp' : 'mp';
             this.addPotion(kind, 1);
+            diagnostics?.item(tier, depth, { materialKey: `potion:${kind}`, rarity: 'normal' }, 'potion');
             this.addFloating(m.x + 10, m.y - 24, kind === 'hp' ? '+治疗药水' : '+法力药水', kind === 'hp' ? '#ff6b6b' : '#6b9bff', 0.8, false, { category: 'healResource' });
         }
-        this.dropWorldstoneShard(run, m);
+        this.dropWorldstoneShard(run, m, tier);
         // SID09 保底：被标记的真实怪物死亡时额外掉一枚任务符文，仍须玩家拾取。
         if (m.questGuaranteedRune && !m.questRuneDropped) {
             m.questRuneDropped = true;
-            this.dropQuestRune(run, m.x, m.y, 'SID09');
+            this.dropQuestRune(run, m.x, m.y, 'SID09', tier);
         }
         this.refreshUI();
     }
@@ -8980,6 +9093,7 @@ export class WorldSystem {
         const gold = Math.max(0, Math.round(Number(amount) || 0));
         if (!profile || !gold) return 0;
         profile.gold += gold;
+        diagnostics?.gold('event_reward', profile.gold, gold);
         if (run) run.goldEarned = (run.goldEarned || 0) + gold;
         this.addFloating(x ?? run?.player?.x ?? 0, (y ?? run?.player?.y ?? 0) - 18, `+${gold} 金币`, '#f2d45c', 0.9, false, { category: 'gold' });
         this.sfx?.play('coin');
@@ -9007,14 +9121,18 @@ export class WorldSystem {
         return ground;
     }
 
-    dropWorldstoneShard(run, m) {
+    dropWorldstoneShard(run, m, tier = m.isBoss ? 'boss' : m.isElite ? 'elite' : m.isChampion ? 'champion' : 'normal') {
         const profile = this.world.profile;
+        const dryBefore = profile?.worldstone?.dryKills || 0;
         const result = rollWorldstoneShard(profile, m, run?.depth, run?.rng);
+        diagnostics?.shard(tier, run?.depth, result, worldstoneDropChance(run?.depth),
+            TUNING.worldstone.dropPityKills, dryBefore, profile?.worldstone?.dryKills || 0);
         if (!result.drop) return;
         const item = stackItemFromMaterialKey(WORLDSTONE_KEY, 1);
         if (!item) return;
         item.id = uid('ws');
         this.dropGroundItem(run, item, m.x, m.y);
+        diagnostics?.item(tier, run.depth, item, 'worldstone');
     }
 
     announceItem(item, x, y) {
@@ -9354,6 +9472,7 @@ export class WorldSystem {
         if (this.world.area === 'camp') return this.campTapWorld(x, y);
         const run = this.world.run;
         if (!run) return { ok: false, reason: 'no_run' };
+        if (!this.canCombatAct(run)) return { ok: false, reason: 'blocked' };
         // 世界点击先命中具体交互对象，再回落到原地面物/传送门点击。
         let best = null;
         let bestD = Infinity;
@@ -9523,6 +9642,7 @@ export class WorldSystem {
         profile.deaths++;
         const loss = Math.floor(profile.gold * TUNING.economy.deathGoldLoss);
         profile.gold = Math.max(0, profile.gold - loss);
+        diagnostics?.gold('death', profile.gold, -loss);
         this.world.view.damageFlash = 1;
         this.world.view.shake = 12;
         this.effect('death', p.x, p.y, '#8a1a1a', 1.2, 60);
@@ -9671,6 +9791,7 @@ export class WorldSystem {
             return;
         }
         profile.gold -= cost;
+        diagnostics?.gold('buy_potion', profile.gold, -cost);
         profile.potions[key]++;
         this.toast(`购买${key === 'hp' ? '治疗' : '法力'}药水（${cost} 金币）`, 'good');
         this.queueSave();
@@ -9690,6 +9811,7 @@ export class WorldSystem {
             return;
         }
         profile.gold -= cost;
+        diagnostics?.gold('buy_scroll', profile.gold, -cost);
         profile.townScrolls = (profile.townScrolls || 0) + 1;
         this.toast(`购买回程卷轴（${cost} 金币）`, 'good');
         this.queueSave();
@@ -9706,7 +9828,7 @@ export class WorldSystem {
         const run = w.run;
         const profile = w.profile;
         if (!profile) return { ok: false, reason: 'no_profile' };
-        if (!run || w.screen !== 'playing' || run.player.dead) {
+        if (!this.canCombatAct(run)) {
             this.toast('当前无法使用回程卷轴', 'warn');
             return { ok: false, reason: 'not_running' };
         }
@@ -9733,7 +9855,7 @@ export class WorldSystem {
         const run = w.run;
         const profile = w.profile;
         if (!profile) return { ok: false, reason: 'no_profile' };
-        if (!run || w.screen !== 'playing' || run.player.dead) {
+        if (!this.canCombatAct(run)) {
             this.toast('当前无法使用回程卷轴', 'warn');
             return { ok: false, reason: 'not_running' };
         }
@@ -9743,6 +9865,7 @@ export class WorldSystem {
             return { ok: false, reason: 'poor' };
         }
         profile.gold -= cost;
+        diagnostics?.gold('buy_and_use_scroll', profile.gold, -cost);
         return this.executeTownScroll();
     }
 
@@ -9782,6 +9905,7 @@ export class WorldSystem {
             return;
         }
         profile.gold -= item.price;
+        diagnostics?.gold('buy_item', profile.gold, -item.price);
         w.ui.shopStock[index] = null;
         this.toast(`购买：${item.name}`, 'good');
         this.queueSave();
@@ -9872,6 +9996,7 @@ export class WorldSystem {
             return;
         }
         profile.gold -= cost;
+        diagnostics?.gold('buy_mystery_item', profile.gold, -cost);
         this.toast(`获得神秘装备：${item.name}`, item.rarity === 'unique' || item.rarity === 'set' ? 'legend' : 'good', item.rarity === 'unique' || item.rarity === 'set');
         this.sfx?.play(item.rarity === 'unique' || item.rarity === 'set' ? 'legend' : 'pickup');
         this.queueSave();
@@ -9888,6 +10013,7 @@ export class WorldSystem {
         const price = sellPrice(item);
         removeItemById(list, itemId, item.stack || 1);
         profile.gold += price;
+        diagnostics?.gold('sell', profile.gold, price);
         this.world.ui.cube = this.world.ui.cube.filter((id) => id !== itemId);
         this.toast(`出售 ${item.name}，获得 ${price} 金币`, 'good');
         this.sfx?.play('coin');
@@ -9919,6 +10045,7 @@ export class WorldSystem {
         }
         profile.inventory = keep;
         profile.gold += total;
+        diagnostics?.gold('sell_batch', profile.gold, total);
         this.world.ui.cube = this.world.ui.cube.filter((entry) => typeof entry === 'object' || profile.inventory.some((it) => it.id === entry));
         this.toast(`批量出售 ${count} 件，获得 ${total} 金币`, 'good');
         this.sfx?.play('coin');
@@ -10131,6 +10258,7 @@ export class WorldSystem {
         next.id = item.id;
         next.bossExclusive = item.bossExclusive === true;
         profile.gold -= cost;
+        diagnostics?.gold('reroll_affixes', profile.gold, -cost);
         if (owned.source === 'inventory') profile.inventory[owned.index] = next;
         else profile.equipment[owned.slot] = next;
         if (this.world.area === 'dungeon' && this.world.run) this.refreshStats(this.world.run);
@@ -10217,6 +10345,7 @@ export class WorldSystem {
             return { ok: false, reason: '金币不足' };
         }
         profile.gold -= cost;
+        diagnostics?.gold('repair', profile.gold, -cost);
         repairItemDurability(item);
         if (this.world.area === 'dungeon' && this.world.run) this.refreshStats(this.world.run, true);
         this.toast(`修理 ${item.name}，花费 ${cost} 金币`, 'good');
@@ -10247,6 +10376,7 @@ export class WorldSystem {
             return { ok: false, reason: '金币不足' };
         }
         profile.gold -= total;
+        diagnostics?.gold('repair_all', profile.gold, -total);
         for (const item of items) repairItemDurability(item);
         if (this.world.area === 'dungeon' && this.world.run) this.refreshStats(this.world.run, true);
         this.toast(`修理 ${items.length} 件装备，花费 ${total} 金币`, 'good');
@@ -10353,7 +10483,7 @@ export class WorldSystem {
         }
         // 扣费已成功：先同步余额，再清空已分配点数并全额返还。
         paid.wallet = result.wallet || paid.wallet;
-        this.applyPaidWallet(paid.wallet);
+        this.applyPaidWallet(paid.wallet, 'respec');
         let refunded = 0;
         try {
             refunded = respecSubAttributes(profile).refunded;
@@ -10785,6 +10915,7 @@ export class WorldSystem {
             result = rollRune(this.rng, dup.ilvl);
             const recycleGold = 150 + dup.ilvl * 10;
             profile.gold = Math.max(0, Math.round(Number(profile.gold) || 0)) + recycleGold;
+            diagnostics?.gold('recycle_unique', profile.gold, recycleGold);
             this.consumeCubeItems(recipe.items);
             this.toast(`暗金重铸完成：${result.name} +${recycleGold} 金币`, 'legend', true);
         }
@@ -11136,6 +11267,10 @@ export class WorldSystem {
     }
 
     startFromClassDemo() {
+        if (this.saveBlocked) {
+            this.toast(this.saveNotice, 'warn', true);
+            return { ok: false, reason: 'save_blocked' };
+        }
         const st = this.world.demoState;
         if (!st) return { ok: false, reason: 'inactive' };
         const slot = Number.isInteger(st.slot) && st.slot >= 0 ? st.slot : this.firstEmptySlot();
@@ -11146,6 +11281,7 @@ export class WorldSystem {
         const classId = st.classId;
         this.cancelClassDemo();
         this.startNewGame(classId, false, slot, { direct: true });
+        if (!this.world.profile) return { ok: false, reason: 'write_failed' };
         this.emitTest('classdemo.start', { classId, slot, depth: 1 });
         return { ok: true, classId, slot, depth: 1, draft: !!this.world.ui.blessingDraft };
     }
@@ -11328,7 +11464,9 @@ export class WorldSystem {
         armor.durability = Math.max(1, Math.round(max * 0.4));
         const added = addToInventory(profile, armor);
         if (!added.ok) return { ok: false, reason: added.reason || 'inventory_full' };
+        const before = Number(profile.gold) || 0;
         profile.gold = Math.max(Number(profile.gold) || 0, 1200);
+        diagnostics?.gold('debug_durability', profile.gold, profile.gold - before);
         this.equip(armor.id);
         this.queueSave();
         this.refreshUI();

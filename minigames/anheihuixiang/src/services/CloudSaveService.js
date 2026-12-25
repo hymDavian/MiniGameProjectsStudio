@@ -123,7 +123,8 @@ export async function cloudLoadProfile(key) {
   try {
     const result = await bridge.load(key);
     const code = result?.code;
-    const ok = result?.ok !== false && (code === undefined || code === 200 || code === 404);
+    const ok = result?.ok !== false && (code === 200 || code === 404 || (code === undefined && result?.ok === true))
+      && (result.data == null || typeof result.data === 'string');
     return {
       ok,
       reason: ok ? '' : (result?.reason || 'cloud_load_failed'),
@@ -145,10 +146,10 @@ export async function cloudSaveProfile(key, value) {
   try {
     const result = await bridge.save(key, String(value));
     const code = result?.code;
-    const ok = result?.ok !== false && (code === undefined || code === 200 || code === 429);
+    const ok = result?.ok !== false && (code === 200 || code === 429 || (code === undefined && result?.ok === true));
     // 429 是平台上传冷却：请求没有真正落到云端，必须原样保留 reason，
     // 否则业务会把"未上传"当成"已同步"并刷新 lastUploadAt。
-    const rateLimited = ok && result?.reason === 'rate_limited';
+    const rateLimited = ok && (code === 429 || result?.reason === 'rate_limited');
     return {
       ok,
       reason: rateLimited ? 'rate_limited' : (ok ? '' : (result?.reason || 'cloud_save_failed')),

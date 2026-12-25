@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T08:16:17.880Z",
+  "generatedAt": "2026-12-24T08:50:30.399Z",
   "quickStart": {
     "readme": "README.md",
     "htmlEntry": "index.html",
@@ -168,7 +168,8 @@
         "./commerceErrors.js",
         "./platformLabels.js",
         "./payments.js",
-        "./blessings.js"
+        "./blessings.js",
+        "./stageDiagnostics.js"
       ]
     },
     {
@@ -655,6 +656,7 @@
       ],
       "imports": [
         "./rng.js",
+        "./stageDiagnostics.js",
         "./data/core.js",
         "./itemFactory.js",
         "./dungeon.js",
@@ -770,6 +772,7 @@
         "./data/items.js",
         "./data/core.js",
         "../config/tuning.js",
+        "./stageDiagnostics.js",
         "./worldstone.js"
       ]
     },
@@ -975,6 +978,7 @@
         "setAwakeMultiplier",
         "addSetAwakeProgress",
         "createMilestones",
+        "PROFILE_VERSION",
         "createProfile",
         "sanitizeProfile",
         "countSetPieces",
@@ -1070,6 +1074,7 @@
       ],
       "imports": [
         "./data/core.js",
+        "./stageDiagnostics.js",
         "./itemFactory.js",
         "../config/tuning.js",
         "./data/quests.js",
@@ -1149,6 +1154,21 @@
       ],
       "imports": [
         "../core/save.js"
+      ]
+    },
+    {
+      "path": "src/game/saveMigration.js",
+      "purpose": "旧前缀只读。迁移提交前不删除唯一副本，也不让单角色别名覆盖损坏的多槽档。",
+      "exports": [
+        "MIGRATION_BACKUP",
+        "CLOUD_BACKUP"
+      ],
+      "imports": [
+        "../../vendor/platform/index.js",
+        "../platformHost.js",
+        "../core/save.js",
+        "./worldUtils.js",
+        "./worldSaveCore.js"
       ]
     },
     {
@@ -1242,6 +1262,16 @@
       ]
     },
     {
+      "path": "src/game/stageDiagnostics.js",
+      "purpose": "",
+      "exports": [
+        "diagnostics"
+      ],
+      "imports": [
+        "./data/monsters.js"
+      ]
+    },
+    {
       "path": "src/game/styles.js",
       "purpose": "",
       "exports": [
@@ -1305,6 +1335,7 @@
         "./tutorialState.js",
         "./itemFactory.js",
         "./rng.js",
+        "./stageDiagnostics.js",
         "./data/monsters.js",
         "./data/items.js",
         "./dungeon.js",
@@ -1457,6 +1488,7 @@
         "./camp.js",
         "./itemFactory.js",
         "./dropPolicy.js",
+        "./stageDiagnostics.js",
         "./worldstone.js",
         "./stackInventory.js",
         "./player.js",
@@ -1468,6 +1500,7 @@
         "./blessings.js",
         "./runCheckpoint.js",
         "../core/save.js",
+        "./saveMigration.js",
         "../services/CloudSaveService.js",
         "./data/core.js",
         "./data/items.js",
@@ -1511,9 +1544,12 @@
       "path": "src/game/worldSaveCore.js",
       "purpose": "存档 / 云端负载 / 检查点快照的纯序列化内核。",
       "exports": [
+        "SLOTS_VERSION",
         "buildSlotsSaveSnapshot",
         "serializeCloudPayloadSnapshot",
         "parseCloudPayloadSnapshot",
+        "validSlotsPayload",
+        "needsSlotMigration",
         "normalizeCloudPayload",
         "findFirstEmptySlot",
         "buildSlotMetaEntries",
@@ -1521,6 +1557,7 @@
       ],
       "imports": [
         "./player.js",
+        "./data/classes.js",
         "./sharedStash.js",
         "./blessings.js",
         "./data/core.js",
@@ -1596,6 +1633,16 @@
         "./game/createGame.js",
         "./game/loading.js",
         "./game/artAssets.js"
+      ]
+    },
+    {
+      "path": "src/platformHost.js",
+      "purpose": "迁移需要保留原文和错误码。沿用本游戏已有的项目隔离键，不另建存储命名空间。",
+      "exports": [
+        "host"
+      ],
+      "imports": [
+        "./core/save.js"
       ]
     },
     {

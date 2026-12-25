@@ -329,7 +329,7 @@
 ### 7.2 已登记、暂未挂实体（下一轮）
 
 - **Particle 备用贴图**：E 类备用 key 均已挂 type——`fx_ring_thin`→thorns、`fx_star_spark`→aura_light/ice_shard、`fx_slash_wide`→blade_strike、`fx_muzzle_jet`→pillar/levelup；暂无未挂实体的备用 particle key。
-- **未接入的程序化位**：axe_sweep（3D/2D 推进 head 已贴现有 `slash` 图集随推进移动，`fx_slash_wide` 单帧弯月备用，未重复接入）、telegraph（预警虚线保留可读性，暂不替换）、投射物本体；冰晶/血滴/荆棘/法球本体素材缺口见 `docs/particle-fx-matching-20261223.md` 第 4 节，暂不补。
+- **未接入的程序化位**：axe_sweep（3D/2D 推进 head 已贴现有 `slash` 图集随推进移动，`fx_slash_wide` 单帧弯月备用，未重复接入）、telegraph（预警虚线保留可读性，暂不替换）、投射物本体；冰晶/血滴/荆棘/法球本体素材缺口见 `docs/archive/completed-20261223/particle-fx-matching-20261223.md` 第 4 节，暂不补。
 - **备用贴图后续挂接点**：`fx_muzzle_jet` 已用于 pillar/levelup 起手喷发；`fx_star_spark` 已用于 aura_light 绕圈火花与 ice_shard 落点；`fx_flame_puff` 已覆盖火焰环/岩浆柱/火锥/词缀火焰 bit/投射物跟随焰；剩余程序火焰位仅 `attach_fire` 身体附着（走 attach-fire 帧表）与营地火盆装饰焰。下一批评估。
 
 - **树冠 billboard**：6 张 `canopy-1..6` 已在 E1（7.1.9）挂接 tree/maple/dead_tree/bush 位。遗留：边缘洋红/粉色杂边待后处理去边；三主题专属树色、针叶/蕨丛等变体属缺口 C1/C2。

@@ -6,6 +6,7 @@
  * 由 world.emitQuestFact 发出一条 interact.committed 事实。
  */
 import { clamp } from './data/core.js';
+import { diagnostics } from './stageDiagnostics.js';
 import {
     materialKey, rollDropItem, rollGem, rollRune, sanitizeItem, stackItemFromMaterialKey,
 } from './itemFactory.js';
@@ -2046,6 +2047,7 @@ export function commitTargetReward(run, target, profile, host = null, options = 
 
     const gold = Math.max(0, Math.round(Number(spec.gold) || 0));
     profile.gold = Math.max(0, Math.round((Number(profile.gold) || 0) + gold));
+    diagnostics?.gold('quest_reward', profile.gold, gold);
     applied.gold = gold;
 
     if (spec.material) {
@@ -2372,6 +2374,7 @@ export function choosePendingReward(profile, pendingId, optionId, host = null) {
     } else if (option.kind === 'gold') {
         const amount = clamp(Math.round(Number(option.amount) || 0), 1, 999999);
         profile.gold = Math.max(0, Math.round((Number(profile.gold) || 0) + amount));
+        diagnostics?.gold('quest_choice', profile.gold, amount);
         result = { ok: true, reason: '', amount };
     }
     if (!result?.ok) {

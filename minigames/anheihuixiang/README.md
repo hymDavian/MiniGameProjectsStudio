@@ -1,10 +1,14 @@
-# 游戏模板：开始编码所需的信息
+# 《暗黑回响》
+
+现行设计与任务入口见 [`docs/README.md`](docs/README.md)。V2.0 第一批任务是阶段 A 稳定基线，见 [`docs/design/v2-task-01-stable-baseline.md`](docs/design/v2-task-01-stable-baseline.md)。
+
+## 工程模板：开始编码所需的信息
 
 新游戏先读本文件。需求和风格已明确时，下面的入口与接口已足够接通首版；工程索引 `docs/project-index.json` 仅在需要定位其它模块时查询。遇到缺失接口、现有业务代码或编译错误，再针对性读对应源码，不把通读模板当作编码前置。本文不替代用户明确要求或平台规范。
 
 ## 入口与首批修改
 
-- `index.html` 提供 `#app`，通过 `src/boot.js` 预加载配置后导入 `src/main.js`。当前只是占位页，不是可玩游戏。
+- `index.html` 提供 `#app`，通过 `src/boot.js` 预加载配置后导入 `src/main.js`。当前已是可玩的四职业地牢游戏，不是占位页。
 - `src/main.js` 保留现有 APM 最先导入、游戏标题、素材注册和预览自测注册。移除 `#app` 内占位内容，为游戏区域和 UI 创建挂载点；游戏区域必须有实际宽高。
 - 入口只组装 `GameApp`、玩法系统、渲染与 UI。先接主要操作、玩法反馈和最小 UI，保存后查看首次自动预览；结束/阶段目标、重玩与其它明确需求随后在可运行版本上补齐。
 - 业务文件按职责放入 `src/systems/`、`src/adapters/`、`src/ui/game/`；可调玩法数值放 `src/config/*.json`。无需先建通用框架或完整数值体系。

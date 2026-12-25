@@ -7,3 +7,15 @@ dist/
 
 # 总集公共平台目录联接，由根目录 node tools/pipeline.mjs link 重建
 /vendor/platform
+
+# 提审拒绝备份视频（成片以 channels/taptap/gameplay-demo.mp4 为准）
+*.rejected-backup.mp4
+
+# 未接线候选素材（manifest / 代码未引用，正式接线后再移入正式目录）
+art/icons/jy/
+
+# webp 转换前的 png 源件（运行时只引用 webp）
+public/images/icon/generated_*.png
+
+# 设计稿 Word 原件本地留存，入库可读稿为同名 .md
+docs/design/*.docx

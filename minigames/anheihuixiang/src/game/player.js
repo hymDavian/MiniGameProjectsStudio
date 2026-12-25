@@ -134,9 +134,11 @@ function sanitizeMilestoneClaims(raw, cap = 200) {
     const out = [];
     if (!Array.isArray(raw)) return out;
     for (const entry of raw) {
-        const d = Math.round(Number(entry));
-        if (!Number.isFinite(d)) continue;
-        const key = `d${clamp(d, 1, TUNING.monster.maxDepth)}`;
+        // 当前存档写入 d15，兼容旧档的数字和纯数字字符串。
+        const d = typeof entry === 'string' && /^d?\d+$/.test(entry)
+            ? Number(entry.replace(/^d/, '')) : entry;
+        if (!Number.isInteger(d) || d < 1 || d > TUNING.monster.maxDepth) continue;
+        const key = `d${d}`;
         if (!out.includes(key)) out.push(key);
         if (out.length >= cap) break;
     }
@@ -292,11 +294,13 @@ function sanitizeRunGuard(raw) {
     return guard;
 }
 
+export const PROFILE_VERSION = 7;
+
 export function createProfile(classId) {
     const cls = getClass(classId);
     const rng = createRng((Date.now() ^ (classId.length * 977)) >>> 0);
     const profile = {
-        version: 7,
+        version: PROFILE_VERSION,
         classId: cls.id,
         level: 1,
         xp: 0,
@@ -370,7 +374,7 @@ export function sanitizeProfile(raw) {
     const legacyEmber = legacyEmberXp(raw);
     const level = clamp(Math.round(Number(raw.level) || 1), 1, MAX_LEVEL);
     const profile = {
-        version: 7,
+        version: PROFILE_VERSION,
         classId,
         level,
         xp: Math.max(0, Math.round(Number(raw.xp) || 0)),

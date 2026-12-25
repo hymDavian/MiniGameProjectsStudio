@@ -81,7 +81,7 @@ export function loadJsonDetailed(key, fallback) {
     catch {
         return { ok: false, reason: 'storage_unavailable', data: fallback, raw: null };
     }
-    if (raw === null || raw === undefined || raw === '') {
+    if (raw === null || raw === undefined) {
         return { ok: true, reason: 'missing', data: fallback, raw: null };
     }
     try {

@@ -5,6 +5,7 @@
 import { BASES, BASE_BY_KEY, AFFIXES, UNIQUES, UNIQUE_BY_KEY, SETS, GEM_BY_KEY, GEM_TIER_NAMES, RUNES, RUNE_BY_KEY, RUNEWORDS, RUNEWORD_BY_KEY, RARE_PREFIX_NAMES, RARE_SUFFIX_NAMES } from './data/items.js';
 import { clamp, RARITIES, rarityOf } from './data/core.js';
 import { TUNING } from '../config/tuning.js';
+import { diagnostics } from './stageDiagnostics.js';
 import { sanitizeWorldstoneItem, WORLDSTONE_KEY, WORLDSTONE_NAME } from './worldstone.js';
 
 let itemSeq = 1;
@@ -123,7 +124,7 @@ function rollNonWhiteSockets(rng, item, baseSocketCap) {
     }
 }
 
-export function rollRarity(rng, mf = 0, tier = 'normal') {
+export function rollRarity(rng, mf = 0, tier = 'normal', dropDepth) {
     const table = Object.assign({}, TUNING.rarity[tier] || TUNING.rarity.normal);
     const f = Math.max(0, mf) / 100;
     table.magic *= 1 + f * TUNING.loot.mfMagicMult;
@@ -131,8 +132,9 @@ export function rollRarity(rng, mf = 0, tier = 'normal') {
     table.set *= 1 + f * TUNING.loot.mfSetMult;
     table.unique *= 1 + f * TUNING.loot.mfUniqueMult;
     const keys = Object.keys(table).filter((k) => table[k] > 0);
-    if (!keys.length) return 'normal';
-    return rng.weighted(keys, (k) => table[k]);
+    const rolled = keys.length ? rng.weighted(keys, (k) => table[k]) : 'normal';
+    if (dropDepth != null) diagnostics?.weights(tier, dropDepth, mf, table, rolled);
+    return rolled;
 }
 
 function eligibleBases(ilvl) {
@@ -181,7 +183,7 @@ export function rollDropItem(rng, options = {}) {
     const ilvl = clamp(Math.round(options.ilvl || 1), 1, 99);
     const mf = options.mf || 0;
     const tier = options.tier || 'normal';
-    const rarity = options.rarity || rollRarity(rng, mf, tier);
+    const rarity = options.rarity || rollRarity(rng, mf, tier, options.dropDepth);
 
     if (rarity === 'unique') {
         const unique = pickupUnique(rng, ilvl);

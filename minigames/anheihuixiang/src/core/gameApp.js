@@ -253,7 +253,7 @@ export class GameApp {
         await this.renderer.init(this.host);
         const ctx = { store: this.store, events: this.events, state: this.state };
         for (const system of this.systems)
-            system.init(ctx);
+            await system.init(ctx);
         window.addEventListener('resize', this.onResize);
         window.addEventListener('orientationchange', this.onResize);
         window.addEventListener('message', this.onRuntimeLifecycle);

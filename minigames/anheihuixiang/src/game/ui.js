@@ -573,6 +573,8 @@ export class GameUI {
       <button class="de-btn de-btn--ghost" data-action="cloudUpload" data-ui-id="menu.cloudUploadBtn" id="de-cloud-upload-btn" style="display:none">上传云端存档</button>
       <div class="de-cloud-status" id="de-cloud-status" data-ui-id="menu.cloudStatus"></div>
       <div class="de-cloud-status" id="de-save-status" data-ui-id="menu.saveStatus"></div>
+      <button class="de-btn de-btn--ghost" data-action="retrySave" style="display:none">重新读取存档</button>
+      <button class="de-btn" data-action="restoreBackup" style="display:none">恢复本地副本</button>
       <button class="de-btn de-btn--ghost de-btn--danger" data-action="resetSave" data-ui-id="menu.resetBtn">清空全部角色</button>
     </div>
     <div class="de-slot-grid" id="de-slot-grid" data-ui-id="menu.slotGrid"></div>
@@ -856,6 +858,7 @@ export class GameUI {
             anySaved,
             saveError: w.meta.saveError || '',
             saveNotice: w.meta.saveNotice || '',
+            cloud: [this.worldSystem?.cloud?.status, this.worldSystem?.cloud?.message, this.worldSystem?.cloud?.pendingUpload],
         });
         if (sig === this.local.menuSig) return;
         this.local.menuSig = sig;
@@ -900,12 +903,12 @@ export class GameUI {
         }
         const busy = cloud.status === 'logging' || cloud.status === 'loading';
         btn.style.display = 'inline-flex';
-        btn.disabled = busy;
+        btn.disabled = busy || !!this.worldSystem.saveBlocked;
         // 已登录时这个按钮是"重新登录 + 下载云端"，不是上传；上传走独立按钮，避免文案误导。
         btn.textContent = cloud.authed ? '重新登录同步云端存档' : 'TapTap 登录同步存档';
         if (uploadBtn) {
             uploadBtn.style.display = cloud.authed ? 'inline-flex' : 'none';
-            uploadBtn.disabled = busy || cloud.pendingUpload;
+            uploadBtn.disabled = busy || cloud.pendingUpload || !!cloud.uploadBlocked || !!this.worldSystem.saveBlocked;
         }
         status.className = `de-cloud-status de-cloud-status--${cloud.status}`;
         const statusText = cloud.message || (cloud.authed ? `已登录${cloud.name ? `：${cloud.name}` : ''}，进度将自动同步云端` : '登录后进度可跨设备保存');
@@ -917,6 +920,11 @@ export class GameUI {
         const el = this.el.querySelector('#de-save-status');
         if (!el) return;
         const meta = w?.meta || {};
+        this.el.querySelector('[data-action="retrySave"]').style.display = meta.saveBlocked ? 'inline-flex' : 'none';
+        this.el.querySelector('[data-action="restoreBackup"]').style.display = this.worldSystem?.recovery ? 'inline-flex' : 'none';
+        for (const name of ['continue', 'newGame']) {
+            for (const btn of this.el.querySelectorAll(`[data-action="${name}"]`)) btn.disabled = !!meta.saveBlocked;
+        }
         const error = meta.saveError || '';
         const notice = meta.saveNotice || '';
         let text = '';
@@ -926,7 +934,7 @@ export class GameUI {
             tone = 'offline';
         } else if (notice) {
             text = notice;
-            tone = 'ready';
+            tone = meta.saveBlocked ? 'offline' : 'ready';
         }
         el.textContent = text;
         el.className = tone ? `de-cloud-status de-cloud-status--${tone}` : 'de-cloud-status';
@@ -3186,6 +3194,7 @@ ${boardCards}
             character_slot: '角色槽永久 +1（最多 6 个）',
         };
         const disabled = !paid.ready || paid.busy || paid.starting;
+        const purchaseDisabled = disabled || !!paid.pendingOrder;
         const status = !paid.ready || paid.error
             ? `<div class="de-commerce-result" role="status" data-ui-id="camp.ember.status">${esc(paid.starting ? '正在连接内购服务…' : (paid.error || '内购服务尚未就绪'))}${!paid.ready ? '<br>显示的余额可能为上次记录；连接成功前不可购买。' : ''}</div>
                <div class="de-panel__row" style="margin-top:6px"><button class="de-btn de-btn--small" data-action="retryPaid" data-ui-id="camp.ember.retry" ${paid.starting || paid.busy ? 'disabled' : ''}>${paid.starting ? '连接中…' : '重试连接 / 刷新资产'}</button></div>`
@@ -3197,7 +3206,7 @@ ${boardCards}
     <div class="de-shop-row__meta">到账 ${(product.rewards || []).filter((reward) => reward.kind === 'currency' && reward.key === 'ember').reduce((sum, reward) => sum + (Number(reward.amount) || 0), 0)} 余烬币 · 服务端发货</div>
   </div>
   <span class="de-price de-price--platform">${Number(product.price) || 0} 派对币</span>
-  <button class="de-btn de-btn--small ${paid.busy ? '' : 'de-btn--primary'}" data-action="buyPaid" data-code="${esc(product.code)}" data-ui-id="camp.ember.buy.${esc(product.code)}" ${disabled ? 'disabled' : ''}>购买</button>
+  <button class="de-btn de-btn--small ${purchaseDisabled ? '' : 'de-btn--primary'}" data-action="buyPaid" data-code="${esc(product.code)}" data-ui-id="camp.ember.buy.${esc(product.code)}" ${purchaseDisabled ? 'disabled' : ''}>购买</button>
 </div>`).join('') : `<div class="de-panel__hint">${paid.ready ? '当前没有开放的购买商品。' : '商品尚未加载，请先连接内购服务。'}</div>`;
         const blessingLeft = blessing.owned ? Math.max(0, blessing.until - Date.now()) : 0;
         const exchangeHTML = coreExchanges.length ? coreExchanges.map((product) => {
@@ -4296,7 +4305,7 @@ ${boardCards}
                 this.renderCloudStatus();
                 this.renderPanel(true);
                 if (!result.ok) this.showToast({ text: result.message || '登录未完成，本地进度不受影响', tone: 'warn' });
-                else this.showToast({ text: this.worldSystem.cloud.message || '登录成功', tone: 'good' });
+                else this.showToast({ text: this.worldSystem.cloud.message || '登录成功', tone: this.worldSystem.cloud.status === 'offline' ? 'warn' : 'good' });
             });
             return;
         }
@@ -4310,6 +4319,7 @@ ${boardCards}
                 const uploaded = result.ok && result.reason === '';
                 const text = !result.ok
                     ? '云端保存失败，本地进度仍在'
+                    : result.reason === 'pending' ? '云端存档正在上传'
                     : (result.reason === 'rate_limited' ? '云端上传冷却中，稍后自动重试' : '云端存档已更新');
                 this.showToast({ text, tone: uploaded ? 'good' : 'warn' });
             });
@@ -4322,7 +4332,7 @@ ${boardCards}
             const cls = getClass(info.classId);
             this.showConfirm({
                 title: `清空角色槽 ${slot + 1}？`,
-                message: `${cls.name} Lv.${info.level} 的装备、金币、仓库与进度都会删除。该操作不可恢复。`,
+                message: `${cls.name} Lv.${info.level} 的装备、金币、仓库、进度和检查点都会删除。公共库和其他角色保留。已登录时将同步删除云端对应角色。`,
                 confirmLabel: '清空槽位',
                 danger: true,
                 onConfirm: () => this.events.emit('game:deleteSlot', { slot }),
@@ -4348,10 +4358,26 @@ ${boardCards}
             this.scrollClasses();
             return;
         }
+        if (action === 'retrySave') {
+            window.location.reload();
+            return;
+        }
+        if (action === 'restoreBackup') {
+            const copy = this.worldSystem?.recovery;
+            if (!copy) return;
+            this.showConfirm({
+                title: '从本地副本恢复？',
+                message: `副本包含 ${copy.count} 个角色、${copy.normalized.sharedStash.length} 件公共库装备。将替换损坏的槽位并清除远征检查点，副本之后的进度无法恢复。`,
+                confirmLabel: '恢复副本',
+                danger: true,
+                onConfirm: () => this.events.emit('game:restoreBackup'),
+            });
+            return;
+        }
         if (action === 'resetSave') {
             this.showConfirm({
                 title: '清空全部角色？',
-                message: '这会删除所有角色槽中的等级、装备、金币、仓库与已解锁层数。无法恢复。',
+                message: '这会清空所有角色及其装备、金币、仓库、进度、公共库、远征检查点和可恢复副本。已登录时将同步清空云档。此操作无法撤销。',
                 confirmLabel: '清空全部角色',
                 danger: true,
                 onConfirm: () => this.events.emit('game:resetSave'),
@@ -4621,6 +4647,7 @@ ${boardCards}
         if (action === 'resume') { this.events.emit('game:resume'); return; }
         if (action === 'resumeCheckpoint') { this.events.emit('game:resumeCheckpoint'); return; }
         if (action === 'buyPaid') {
+            if (w.ui.paid?.pendingOrder) return;
             const product = (w.ui.paid?.catalog || []).find((item) => item.kind === 'sku' && item.code === ds.code);
             if (!isProductAvailable(product)) return;
             this.showConfirm({

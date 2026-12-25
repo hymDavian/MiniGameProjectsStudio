@@ -2593,8 +2593,9 @@ const SKILL_UPGRADE_CSS = `
 }
 @media (max-width: 900px) and (orientation: landscape) and (max-height: 520px),
        (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
-  /* 只在出现加号时为最左侧加点按钮让出药水位置。 */
+  /* 只在出现加号时为最左侧加点按钮让出药水位置，拾取键同步左移，避免盖住蓝药。 */
   .de-mobile-skills.has-upgrades ~ .de-mobile-potions { right: 242px; }
+  .de-mobile-skills.has-upgrades ~ .de-pickup-btn { right: 292px; }
 }
 `;
 

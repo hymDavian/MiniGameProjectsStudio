@@ -11,14 +11,14 @@ $RefreshPath = Join-Path $AuthDir "refresh-token"
 $TokenMetaPath = Join-Path $AuthDir "token-meta.json"
 $Manifest = if ($env:ARK_MANIFEST) { $env:ARK_MANIFEST } else { "publish.json" }
 $ProjectFile = if ($env:ARK_PROJECT_FILE) { $env:ARK_PROJECT_FILE } else { Join-Path $ProjectStateDir "game.json" }
-$Version = "0.2.25"
+$Version = "0.2.37"
 $RuntimeVersionFile = Join-Path $SelfDir "VERSION"
 $DefaultBase = "https://developer-api.mgsapi.online"
 $Base = $DefaultBase
 $DefaultAgentBase = "https://wstatic-01-ali.233leyuan.com/common/skills/creator"
 $AgentBase = $DefaultAgentBase
-$AuthUrl = "https://portal.ark.online/#/ai-auth"
-$WorksUrl = "https://portal.ark.online/#/publish/works"
+$AuthUrl = "https://dev.233leyuan.com/ai-auth"
+$WorksUrl = "https://dev.233leyuan.com/works"
 $IapSkillUrl = "https://wstatic-01-ali.233leyuan.com/common/skills/iap/skill.md"
 $IaaSkillUrl = "https://wstatic-01-ali.233leyuan.com/common/skills/iaa/skill.md"
 $SensitiveWordSkillUrl = "https://wstatic-01-ali.233leyuan.com/common/skills/sensitive-word/skill.md"
@@ -48,22 +48,25 @@ function Show-Usage {
   Write-Host "233 preview <dir|zip> [--orientation auto|portrait|landscape] [--port 18088] [--host local-ip] Preview H5 screen fit locally."
   Write-Host "233 upload-build <zip|apk> [apk-bit] [--compatibility-reviewed] Upload an H5 ZIP or APK."
   Write-Host "233 game/create [manifest]      Create a new H5 or APK game."
+  Write-Host "233 game/arraign <gameCode> <gameVersion> Request review of the latest saved game version."
   Write-Host "233 game/create/version [manifest] Create a new version of the bound game."
   Write-Host "233 publish [zip] [manifest] [--compatibility-reviewed] Upload optional zip and create game."
   Write-Host "233 status                      Show saved receipts."
   Write-Host "233 sync-project                Re-write project-level agent registrations."
   Write-Host "233 install-project             Install/update project-local CLI and skill."
   Write-Host "233 skill list                 List optional H5 integration skills."
-  Write-Host "233 skill sync <iap|iaa|sensitive-word|localization|233-ds> Fetch the latest optional skill."
-  Write-Host "233 skill install <iap|iaa|sensitive-word|localization|233-ds> Alias of skill sync."
-  Write-Host "233 skill update <iap|iaa|sensitive-word|localization|233-ds|--all> Refresh installed skills."
+  Write-Host "233 skill sync <iap|iaa|apk-iaa|sensitive-word|localization|233-ds> Fetch the latest optional skill."
+  Write-Host "233 skill install <iap|iaa|apk-iaa|sensitive-word|localization|233-ds> Alias of skill sync."
+  Write-Host "233 skill update <iap|iaa|apk-iaa|sensitive-word|localization|233-ds|--all> Refresh installed skills."
+  Write-Host "233 game/sharing <list|create|update|enable|disable> Manage share materials for the bound game."
+  Write-Host "233 game/sdk-switches <get|set <request.json>> Configure SDK components for the bound H5 game."
   Write-Host "233 game/sdk-config           Show SDK initialization parameters for the bound H5 game (cpId = developerId)."
   Write-Host "233 game/iap-config           Show IAP identifiers after the H5 game is created and bound."
   Write-Host "233 skill status               Show installed optional skills."
   Write-Host "233 skill offer status <new|bound> Check if this game needs the capability offer."
   Write-Host "233 skill offer record <new|bound> <skip|iap|iaa|both> Save the user's choice."
-  Write-Host "233 skill sensitive status <new|bound> Check the sensitive-word suggestion."
-  Write-Host "233 skill sensitive record <new|bound> <not-needed|skip|integrate> Save the decision."
+  Write-Host "233 skill sensitive status <new|bound> Check the recorded sensitive-word assessment."
+  Write-Host "233 skill sensitive record <new|bound> <not-needed|integrate> Save the decision."
   Write-Host "233 version                     Show local CLI version."
   Write-Host ""
   Write-Host "Project-scoped toolchain: run from an H5 or Android/Unity game root."
@@ -213,6 +216,7 @@ function Get-OptionalSkillCatalog {
   return @(
     @{ key = 'iap'; name = '233 H5 内购'; skillName = '233-h5-iap-integration'; url = $IapSkillUrl }
     @{ key = 'iaa'; name = '233 H5 激励视频广告'; skillName = '233-h5-iaa-integration'; url = $IaaSkillUrl }
+    @{ key = 'apk-iaa'; name = '233 APK 激励视频广告'; skillName = '233-apk-iaa-integration'; url = 'https://wstatic-01-ali.233leyuan.com/common/skills/apk-iaa/skill.md' }
     @{ key = 'sensitive-word'; name = 'H5 敏感词检测'; skillName = 'h5-sensitive-word-integration'; url = $SensitiveWordSkillUrl }
     @{ key = 'localization'; name = 'H5 / APK 游戏本地化'; skillName = 'localization'; url = $LocalizationSkillUrl }
     @{ key = '233-ds'; name = '233 H5 SDK'; skillName = '233-h5-sdk'; url = 'https://wstatic-01-ali.233leyuan.com/common/skills/233-ds/skill.md' }
@@ -222,7 +226,7 @@ function Get-OptionalSkillCatalog {
 function Get-OptionalSkill {
   param([Parameter(Mandatory = $true)][string]$Key)
   $Skill = @(Get-OptionalSkillCatalog | Where-Object { $_.key -eq $Key.ToLowerInvariant() })
-  if ($Skill.Count -ne 1) { throw "Unknown optional skill: $Key. Expected iap, iaa, sensitive-word, localization, or 233-ds." }
+  if ($Skill.Count -ne 1) { throw "Unknown optional skill: $Key. Expected iap, iaa, apk-iaa, sensitive-word, localization, or 233-ds." }
   return $Skill[0]
 }
 
@@ -243,7 +247,9 @@ function Test-OptionalSkillDocument {
 function Install-OptionalSkill {
   param([Parameter(Mandatory = $true)][string]$Key)
   $Skill = Get-OptionalSkill $Key
-  if ($Skill.key -ne 'localization' -and (Get-GameProjectType) -ne 'h5') { throw 'Optional H5 skills are only available for H5 projects.' }
+  $ProjectType = Get-GameProjectType
+  if ($Skill.key -eq 'apk-iaa' -and $ProjectType -ne 'apk') { throw 'The apk-iaa skill requires an APK project.' }
+  if ($Skill.key -notin @('localization', 'apk-iaa') -and $ProjectType -ne 'h5') { throw 'Optional H5 skills are only available for H5 projects.' }
   if ([string]::IsNullOrWhiteSpace([string]$Skill.url)) { throw "Optional skill URL is not configured: $($Skill.key)" }
   $Destination = Get-OptionalSkillPath $Skill.key
   $Directory = Split-Path -Parent $Destination
@@ -304,11 +310,11 @@ function Invoke-OptionalSkillCommand {
     'list' { Show-OptionalSkills }
     'status' { Show-OptionalSkills -StatusOnly }
     { $_ -in @('sync', 'install') } {
-      if ($Arguments.Count -ne 2) { throw 'Usage: 233 skill sync <iap|iaa|sensitive-word|localization|233-ds>' }
+      if ($Arguments.Count -ne 2) { throw 'Usage: 233 skill sync <iap|iaa|apk-iaa|sensitive-word|localization|233-ds>' }
       Install-OptionalSkill $Arguments[1]
     }
     'update' {
-      if ($Arguments.Count -ne 2) { throw 'Usage: 233 skill update <iap|iaa|sensitive-word|localization|233-ds|--all>' }
+      if ($Arguments.Count -ne 2) { throw 'Usage: 233 skill update <iap|iaa|apk-iaa|sensitive-word|localization|233-ds|--all>' }
       if ($Arguments[1] -eq '--all') {
         $Installed = @(Get-OptionalSkillCatalog | Where-Object { Test-Path -LiteralPath (Get-OptionalSkillPath $_.key) -PathType Leaf })
         if ($Installed.Count -eq 0) { Write-Host 'skill-update=no-installed-skills'; return }
@@ -388,7 +394,7 @@ function Invoke-SkillOfferCommand {
 function Invoke-SensitiveOfferCommand {
   param([string[]]$Arguments)
   if ($Arguments.Count -lt 2 -or $Arguments[0] -notin @('status', 'record') -or ($Arguments[0] -eq 'status' -and $Arguments.Count -ne 2) -or ($Arguments[0] -eq 'record' -and $Arguments.Count -ne 3)) {
-    throw 'Usage: 233 skill sensitive status <new|bound> | record <new|bound> <not-needed|skip|integrate>'
+    throw 'Usage: 233 skill sensitive status <new|bound> | record <new|bound> <not-needed|integrate>'
   }
   if ((Get-GameProjectType) -ne 'h5') {
     if ($Arguments[0] -eq 'status') { Write-Host 'sensitive-offer=not-applicable'; return }
@@ -399,11 +405,11 @@ function Invoke-SensitiveOfferCommand {
   $State = Read-SkillOffers
   if ($Arguments[0] -eq 'record') {
     $Choice = $Arguments[2]
-    if ($Choice -notin @('not-needed', 'skip', 'integrate')) { throw 'Sensitive-word choice must be not-needed, skip, or integrate.' }
+    if ($Choice -notin @('not-needed', 'integrate')) { throw 'Sensitive-word choice must be not-needed or integrate.' }
     $State[$Key] = @{ choice = $Choice; recordedAt = [DateTimeOffset]::UtcNow.ToString('o') }
     Write-SkillOffers $State
   }
-  $Status = if ($State.ContainsKey($Key)) { 'recorded' } else { 'needed' }
+  $Status = if ($State[$Key].choice -in @('not-needed', 'integrate')) { 'recorded' } else { 'needed' }
   Write-Host "sensitive-offer=$Status"
   Write-Host "sensitive-offer-target=$Target"
   if ($State.ContainsKey($Key)) { Write-Host "sensitive-offer-choice=$($State[$Key].choice)" }
@@ -510,8 +516,8 @@ function Install-ProjectToolchain {
   @(
     'ARK_BASE=https://developer-api.mgsapi.online'
     "ARK_AGENT_BASE=$AgentBase"
-    'ARK_AUTH_URL=https://portal.ark.online/#/ai-auth'
-    'ARK_WORKS_URL=https://portal.ark.online/#/publish/works'
+    'ARK_AUTH_URL=https://dev.233leyuan.com/ai-auth'
+    'ARK_WORKS_URL=https://dev.233leyuan.com/works'
     "ARK_IAP_SKILL_URL=$IapSkillUrl"
     "ARK_IAA_SKILL_URL=$IaaSkillUrl"
     "ARK_SENSITIVE_WORD_SKILL_URL=$SensitiveWordSkillUrl"
@@ -613,7 +619,7 @@ function New-BundleZip {
 function Test-BundleZip {
   param([string]$Zip, [bool]$ShowCompatibilityReminder = $true)
   if (!$Zip -or !(Test-Path $Zip)) { throw "zip file required" }
-  $AllowedExt = @(".html", ".js", ".mjs", ".css", ".json", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".mp3", ".ogg", ".wav", ".m4a", ".mp4", ".webm", ".gif", ".bin", ".txt", ".md", ".xml", ".atlas", ".fnt")
+  $AllowedExt = @(".html", ".js", ".mjs", ".css", ".json", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".mp3", ".ogg", ".wav", ".m4a", ".mp4", ".webm", ".gif", ".bin", ".txt", ".md", ".xml", ".atlas", ".fnt", ".glb", ".wasm", ".data", ".unityweb", ".gltf", ".ktx", ".ktx2", ".avif", ".aac", ".webmanifest")
   Add-Type -AssemblyName System.IO.Compression
   Add-Type -AssemblyName System.IO.Compression.FileSystem
   $Archive = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $Zip))
@@ -664,7 +670,7 @@ function Write-DefaultManifest {
     Write-Host "$Manifest already exists"
     return
   }
-  @{ name = "Your game"; packageType = $(if ((Get-GameProjectType) -eq 'apk') { 2 } else { 1024 }); revenueTypes = $null; icon = ""; snapshots = @(); cover2 = ""; description = ""; updateDescription = ""; brief = ""; ageAppropriateInfo = $(if ((Get-GameProjectType) -eq 'apk') { @{ ageClass = ""; screenshot = "" } } else { $null }); bundleUrl = ""; isLandscape = $null } |
+  @{ name = "Your game"; packageType = $(if ((Get-GameProjectType) -eq 'apk') { 2 } else { 1024 }); revenueTypes = $null; icon = ""; snapshots = @(); cover2 = ""; description = ""; updateDescription = ""; brief = ""; video = $null; ageAppropriateInfo = $(if ((Get-GameProjectType) -eq 'apk') { @{ ageClass = ""; screenshot = "" } } else { $null }); bundleUrl = ""; isLandscape = $null } |
     ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 $Manifest
   Write-Host "Wrote $Manifest"
 }
@@ -836,7 +842,7 @@ function Resolve-ImageValue {
 
 function Get-OriginalGameCandidates {
   param([Parameter(Mandatory = $true)][string]$Keyword)
-  $Headers = @{ accept = '*/*'; 'accept-language' = 'zh-CN,zh;q=0.9'; appversioncode = '4695002'; channelid = 'guanwang'; 'content-type' = 'application/json;charset=UTF-8'; iosandroid = 'a'; origin = 'https://portal.ark.online'; referer = 'https://portal.ark.online/' }
+  $Headers = @{ accept = '*/*'; 'accept-language' = 'zh-CN,zh;q=0.9'; appversioncode = '4695002'; channelid = 'guanwang'; 'content-type' = 'application/json;charset=UTF-8'; iosandroid = 'a'; origin = 'https://dev.233leyuan.com'; referer = 'https://dev.233leyuan.com/' }
   try {
     $Response = Invoke-RestMethod -Method Post -Uri 'https://api.233lyly.com/rec/se/v2/pc_search' -Headers $Headers -Body (@{ keyword = $Keyword; page = 1; size = 20; correctQuery = $true; source = 1 } | ConvertTo-Json -Compress) -ErrorAction Stop
   } catch { throw "Unable to search the original game '$Keyword': $($_.Exception.Message)" }
@@ -948,6 +954,8 @@ function Get-GameRequest {
   param([object]$ManifestData, [string]$GameCode = "", [string]$UpgradeVersion = "", [string]$File = $Manifest, [int64]$ResolvedPackageType = 0)
   $PackageType = if ($ResolvedPackageType) { $ResolvedPackageType } elseif ($ManifestData.packageType) { [int64]$ManifestData.packageType } else { 1024 }
   if ($PackageType -notin @(2, 1024)) { throw 'manifest packageType must be 1024 (H5) or 2 (APK).' }
+  if ($ManifestData.video.video -isnot [string] -or [string]::IsNullOrWhiteSpace($ManifestData.video.video)) { throw 'manifest missing required field: video.video' }
+  if ($ManifestData.video.cover -isnot [string] -or [string]::IsNullOrWhiteSpace($ManifestData.video.cover)) { throw 'manifest missing required field: video.cover' }
   $RevenueTypes = Get-RevenueTypes $ManifestData.revenueTypes
   if ($null -eq $ManifestData.snapshots -or @($ManifestData.snapshots).Count -eq 0) {
     $ManifestData | Add-Member -NotePropertyName snapshots -NotePropertyValue (@((Read-Host 'Path(s) for game screenshots, comma-separated') -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })) -Force
@@ -972,15 +980,11 @@ function Get-GameRequest {
   if (![string]::IsNullOrWhiteSpace([string]$ManifestData.recommendation)) {
     $Material.recommendation = [string]$ManifestData.recommendation
   }
-  if ($null -ne $ManifestData.video -and ![string]::IsNullOrWhiteSpace([string]$ManifestData.video.video)) {
-    $Video = [ordered]@{ video = Resolve-ImageValue ([string]$ManifestData.video.video) 'game video' }
-    if (![string]::IsNullOrWhiteSpace([string]$ManifestData.video.cover)) {
-      $Video.cover = Resolve-ImageValue ([string]$ManifestData.video.cover) 'game video cover'
-    }
-    if ($null -ne $ManifestData.video.resourceHeight) { $Video.resourceHeight = [int]$ManifestData.video.resourceHeight }
-    if ($null -ne $ManifestData.video.resourceWidth) { $Video.resourceWidth = [int]$ManifestData.video.resourceWidth }
-    $Material.video = $Video
-  }
+  $Video = [ordered]@{ video = Resolve-ImageValue ($ManifestData.video.video.Trim()) 'game video' }
+  $Video.cover = Resolve-ImageValue ($ManifestData.video.cover.Trim()) 'game video cover'
+  if ($null -ne $ManifestData.video.resourceHeight) { $Video.resourceHeight = [int]$ManifestData.video.resourceHeight }
+  if ($null -ne $ManifestData.video.resourceWidth) { $Video.resourceWidth = [int]$ManifestData.video.resourceWidth }
+  $Material.video = $Video
   $HasAgeAppropriateInfo = $null -ne $ManifestData.ageAppropriateInfo
   if ($PackageType -eq 2 -and (!$HasAgeAppropriateInfo -or [string]::IsNullOrWhiteSpace([string]$ManifestData.ageAppropriateInfo.ageClass))) { throw 'manifest ageAppropriateInfo.ageClass is required for APK.' }
   $AgeAppropriateInfo = $null
@@ -1201,20 +1205,49 @@ function Get-AuthorizeUrl {
   return ($AuthUrl + $Separator + 'authId=' + [uri]::EscapeDataString($AuthId))
 }
 
+function Show-ReviewNotice {
+  Write-Host 'review-status=not-requested'
+  Open-WorksPage
+}
+
 function Open-WorksPage {
   if ([string]::IsNullOrWhiteSpace($WorksUrl)) { return }
   Write-Host "works-url=$WorksUrl"
-  Write-Host "Opening the developer works page in the system browser..."
-  try { Open-ExternalBrowser $WorksUrl } catch {
-    Write-Host "Open this URL in your browser:"
-    Write-Host $WorksUrl
+  try {
+    Open-ExternalBrowser $WorksUrl
+  } catch {
+    Write-Host 'Could not open the developer works page automatically. Use the works-url above.'
   }
 }
 
-function Show-ManualReviewNotice {
-  Write-Host '游戏内容已成功提交到开发者平台，但尚未提审。'
-  Write-Host '请前往开发者平台“作品”页检查本次提交内容，并由你手动发起提审。'
-  Write-Host 'review-status=not-submitted manual-review=required'
+function Find-ReviewGame {
+  param([string]$GameCode)
+  for ($Offset = 1; ; $Offset++) {
+    $Games = @((Get-GameList -Offset $Offset).dataList)
+    $Game = $Games | Where-Object { [string]$_.code -ceq $GameCode } | Select-Object -First 1
+    if ($Game -or $Games.Count -lt 100) { return $Game }
+  }
+}
+
+function Invoke-GameArraign {
+  param([string[]]$Arguments)
+  if ($Arguments.Count -ne 2 -or [string]::IsNullOrWhiteSpace($Arguments[0]) -or [string]::IsNullOrWhiteSpace($Arguments[1])) {
+    throw 'Usage: 233 game/arraign <gameCode> <gameVersion>'
+  }
+  $GameCode = $Arguments[0].Trim()
+  $GameVersion = $Arguments[1].Trim()
+  $Game = Find-ReviewGame $GameCode
+  $LatestVersion = if ($Game.version) { [string]$Game.version } else { [string]$Game.upgradeVersion }
+  if (!$Game -or $LatestVersion -cne $GameVersion) {
+    throw 'The requested game and version must match the latest saved version in your platform game list.'
+  }
+  $Body = @{ gameCode = $GameCode; gameVersion = $GameVersion } | ConvertTo-Json -Compress
+  $Response = Invoke-AiRequest "$Base/developer/open/ai/game/arraign" @{ token = Get-Token } $Body 'Game arraign'
+  if ($Response.code -ne 200) { throw "Game arraign failed: code=$($Response.code) $($Response.message)" }
+  Write-Host "game-arraign=processed gameCode=$GameCode gameVersion=$GameVersion"
+  $Latest = Find-ReviewGame $GameCode
+  if (!$Latest) { throw 'Review request processed, but the game could not be found for status verification.' }
+  $Latest | ConvertTo-Json -Depth 10
 }
 
 function Open-ExternalBrowser {
@@ -1338,6 +1371,236 @@ function Get-GameConfig {
   } | ConvertTo-Json -Compress
 }
 
+function Invoke-DeveloperGameRequest {
+  param([string]$Endpoint, [hashtable]$Body)
+  if (!(Test-AccessTokenFresh)) { Refresh-Grant }
+  $Response = Invoke-AiRequest "$Base/developer/game/$Endpoint" @{ token = Get-Token; lang = '2' } (ConvertTo-Json -InputObject $Body -Depth 32 -Compress) $Endpoint
+  if ($Response.code -ne 200) {
+    $Message = if ($Response.message) { $Response.message } else { $Response.msg }
+    throw "${Endpoint} failed: code=$($Response.code) $Message"
+  }
+  return $Response.data
+}
+
+function Read-ShareOptions {
+  param([string]$Path, [string[]]$AllowedFields)
+  $Options = @{}
+  if (!$Path) { return $Options }
+  $Json = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 -ErrorAction Stop
+  if ($Json -notmatch '^\s*\{') { throw 'Sharing request must be a JSON object.' }
+  $InputObject = ConvertFrom-Json -InputObject $Json -ErrorAction Stop
+  foreach ($Property in $InputObject.PSObject.Properties) {
+    if ($Property.Name -cnotin $AllowedFields) { throw "Unexpected sharing request field: $($Property.Name)" }
+    $Options[$Property.Name] = $Property.Value
+  }
+  return $Options
+}
+
+function Test-ShareInteger {
+  param($Value)
+  return ($Value -is [int] -or $Value -is [long])
+}
+
+function Invoke-GameSharing {
+  param([string[]]$Arguments)
+  $Usage = 'Usage: 233 game/sharing list [filters.json] | create request.json | update <materialId> request.json | enable <materialId> | disable <materialId>'
+  if (!$Arguments.Count -or $Arguments[0] -ceq '--help') { Write-Output $Usage; return }
+  $Action = $Arguments[0]
+  $Target = $Arguments[1]
+  $Lengths = @{ list = @(1, 2); create = @(2); update = @(3); enable = @(2); disable = @(2) }
+  if ($Action -cnotin $Lengths.Keys -or $Arguments.Count -notin $Lengths[$Action]) { throw $Usage }
+  $GameCode = Get-ProjectGameId
+  if (!$GameCode) { throw 'Bind the game with 233 game/bind <code> first.' }
+
+  if ($Action -eq 'list') {
+    $Options = Read-ShareOptions $Target @('offset', 'pageSize', 'materialId', 'auditStatus', 'status')
+    $Body = @{ offset = 1; pageSize = 10; condition = @{ gameCode = $GameCode } }
+    foreach ($Key in @('offset', 'pageSize')) {
+      if (!$Options.ContainsKey($Key)) { continue }
+      if (!(Test-ShareInteger $Options[$Key]) -or $Options[$Key] -lt 1) { throw "$Key must be a positive integer." }
+      $Body[$Key] = $Options[$Key]
+    }
+    if ($Options.ContainsKey('materialId')) {
+      if ($Options.materialId -isnot [string] -or !$Options.materialId.Trim()) { throw 'materialId must be a non-empty string.' }
+      $Body.condition.materialId = $Options.materialId.Trim()
+    }
+    foreach ($Key in @('auditStatus', 'status')) {
+      if (!$Options.ContainsKey($Key)) { continue }
+      $Max = if ($Key -eq 'auditStatus') { 2 } else { 1 }
+      if (!(Test-ShareInteger $Options[$Key]) -or $Options[$Key] -notin (0..$Max)) { throw "$Key must be between 0 and $Max." }
+      $Body.condition[$Key] = $Options[$Key]
+    }
+    $Page = Invoke-DeveloperGameRequest 'share/material/list' $Body
+    ConvertTo-Json -InputObject $Page -Depth 32
+    return
+  }
+
+  $Row = $null
+  if ($Action -ne 'create') {
+    $Page = Invoke-DeveloperGameRequest 'share/material/list' @{ offset = 1; pageSize = 10; condition = @{ gameCode = $GameCode; materialId = $Target } }
+    $Row = $Page.dataList | Where-Object { $_.materialId -ceq $Target } | Select-Object -First 1
+    if (!(Test-ShareInteger $Row.id) -or $Row.id -lt 1) { throw "Sharing material was not found for the bound game: $Target" }
+  }
+  if ($Action -in @('enable', 'disable')) {
+    $Status = if ($Action -eq 'enable') { 1 } else { 0 }
+    $Data = Invoke-DeveloperGameRequest 'share/material/switch' @{ id = $Row.id; status = $Status }
+    ConvertTo-Json -InputObject @{ action = $Action; materialId = $Target; data = $Data } -Depth 32
+    return
+  }
+
+  $Options = if ($Action -eq 'create') {
+    Read-ShareOptions $Target @('materialId', 'title', 'image', 'marker')
+  } else {
+    Read-ShareOptions $Arguments[2] @('title', 'image', 'marker')
+  }
+  if (!$Options.Count) { throw 'Specify sharing material fields in the request JSON.' }
+  $Body = @{ title = $Row.title; image = [string]$Row.image; marker = 0 }
+  if ($Row.marker -eq 1) { $Body.marker = 1 }
+  foreach ($Key in @('title', 'image', 'marker')) {
+    if ($Options.ContainsKey($Key)) { $Body[$Key] = $Options[$Key] }
+  }
+  if ($Body.title -isnot [string] -or !$Body.title.Trim() -or $Body.title.Trim().Length -gt 50) { throw 'title must contain 1 to 50 characters.' }
+  if (!(Test-ShareInteger $Body.marker) -or $Body.marker -notin @(0, 1)) { throw 'marker must be 0 or 1.' }
+  if ($Body.image -isnot [string]) { throw 'image must be a path, URL or empty string.' }
+  $Body.title = $Body.title.Trim()
+  $Body.image = $Body.image.Trim()
+  if ($Action -eq 'create') {
+    $Body.gameCode = $GameCode
+    if ($Options.ContainsKey('materialId')) {
+      if ($Options.materialId -isnot [string] -or $Options.materialId -notmatch '^[A-Za-z0-9]{1,30}\z') {
+        throw 'materialId must contain 1 to 30 letters or digits.'
+      }
+      $Body.materialId = $Options.materialId
+    }
+  } else {
+    $Body.id = $Row.id
+  }
+  if ($Body.image -and $Body.image -notmatch '^https?://') {
+    if ($Body.image -notmatch '\.(png|jpe?g)\z' -or !(Test-Path -LiteralPath $Body.image -PathType Leaf)) {
+      throw 'Specify an existing PNG or JPG share image.'
+    }
+    if ((Get-Item -LiteralPath $Body.image).Length -gt 2MB) { throw 'Sharing image must be at most 2 MB.' }
+    $Body.image = Get-OssAssetUrl $Body.image
+  }
+  $Data = Invoke-DeveloperGameRequest "share/material/$Action" $Body
+  ConvertTo-Json -InputObject @{ action = $Action; data = $Data } -Depth 32
+}
+function Get-SdkSwitchExtraParams {
+  param($Item)
+  $Value = $Item.extraParams
+  if ($Value -is [string]) {
+    if ($Value.Trim()) { return $Value.Trim() }
+    return '{}'
+  }
+  if ($null -eq $Value) { return '{}' }
+  return ConvertTo-Json -InputObject $Value -Depth 32 -Compress
+}
+
+function Invoke-SdkSwitches {
+  param([string[]]$Arguments)
+  $Usage = 'Usage: 233 game/sdk-switches <get|set <request.json>>'
+  if (!$Arguments.Count -or $Arguments[0] -ceq '--help') { Write-Output $Usage; return }
+  $Action = $Arguments[0]
+  if (!(($Action -ceq 'get' -and $Arguments.Count -eq 1) -or ($Action -ceq 'set' -and $Arguments.Count -eq 2))) { throw $Usage }
+  $GameCode = Get-ProjectGameId
+  if (!$GameCode) { throw 'Bind the H5 game with 233 game/bind <code> first.' }
+  $Binding = Get-Content $ProjectFile -Raw -Encoding UTF8 | ConvertFrom-Json
+  if ($Binding.packageType -eq 2 -or $Binding.provider -eq '233-apk') { throw 'SDK switches require a bound H5 game.' }
+  $Current = Invoke-DeveloperGameRequest 'properties/queryGameSdkSwitches' @{ gameCode = $GameCode }
+  if (!$Current.gameCode -or ($null -ne $Current.switches -and $Current.switches -isnot [array])) {
+    throw 'Invalid SDK switch configuration returned by the platform.'
+  }
+  if ($Action -ceq 'get') { ConvertTo-Json -InputObject $Current -Depth 32; return }
+  $Json = Get-Content -LiteralPath $Arguments[1] -Raw -Encoding UTF8 -ErrorAction Stop
+  if ($Json -notmatch '^\s*\{') { throw 'SDK switch patch must be a JSON object.' }
+  $InputPatch = ConvertFrom-Json -InputObject $Json -ErrorAction Stop
+  $Patch = @{}
+  $Fields = @('animationEnabled', 'message', 'duration', 'floatingEnabled', 'position', 'showCreator', 'showShare')
+  foreach ($Property in $InputPatch.PSObject.Properties) {
+    if ($Property.Name -cnotin $Fields) { throw "Unknown SDK switch field: $($Property.Name)" }
+    $Patch[$Property.Name] = $Property.Value
+  }
+  if (!$Patch.Count) { throw 'SDK switch patch must contain at least one field.' }
+  foreach ($Key in @('animationEnabled', 'floatingEnabled', 'showCreator', 'showShare')) {
+    if ($Patch.ContainsKey($Key) -and $Patch[$Key] -isnot [bool]) { throw "$Key must be a boolean." }
+  }
+  if ($Patch.ContainsKey('message') -and ($Patch.message -isnot [string] -or $Patch.message.Length -gt 60)) {
+    throw 'message must be a string of at most 60 characters.'
+  }
+  foreach ($Key in @('duration', 'position')) {
+    if (!$Patch.ContainsKey($Key)) { continue }
+    $Value = $Patch[$Key]
+    if (($Value -isnot [int] -and $Value -isnot [long] -and $Value -isnot [double]) -or
+        [math]::Floor($Value) -ne $Value -or $Value -lt 1 -or ($Key -eq 'position' -and $Value -gt 4)) {
+      throw "Invalid $Key. Use a positive integer for duration or a value from 1 to 4 for position."
+    }
+  }
+
+  $Old = @{}
+  foreach ($Item in $Current.switches) {
+    if (!$Old.ContainsKey([int]$Item.type)) { $Old[[int]$Item.type] = $Item }
+  }
+  $Switches = @()
+  $Animation = $null
+  if ($Patch.ContainsKey('animationEnabled') -or $Patch.ContainsKey('message') -or $Patch.ContainsKey('duration')) {
+    $Params = @{}
+    try {
+      $Parsed = ConvertFrom-Json -InputObject (Get-SdkSwitchExtraParams $Old[8]) -ErrorAction Stop
+      if ($Parsed -is [pscustomobject]) {
+        foreach ($Property in $Parsed.PSObject.Properties) { $Params[$Property.Name] = $Property.Value }
+      }
+    } catch {}
+    $Duration = 0.0
+    $HasDuration = [double]::TryParse([string]$Params.duration, [ref]$Duration)
+    $Params.duration = if ($Patch.ContainsKey('duration')) { $Patch.duration } elseif ($HasDuration -and $Duration -ge 1 -and ![double]::IsInfinity($Duration)) { [math]::Floor($Duration + 0.5) } else { 8 }
+    $WasEnabled = $Old[8].enabled -is [bool] -and $Old[8].enabled
+    $Enabled = if ($Patch.ContainsKey('animationEnabled')) { $Patch.animationEnabled } else { $WasEnabled }
+    $Animation = @{ type = 8; enabled = $Enabled; extraParams = ConvertTo-Json -InputObject $Params -Depth 32 -Compress }
+    if ($Patch.ContainsKey('message')) { $Animation.message = $Patch.message }
+    elseif ($Enabled -ne $WasEnabled) { $Animation.message = [string]$Old[8].message }
+    $Switches += $Animation
+  }
+  $WasFloating = $Old[11].enabled -is [bool] -and $Old[11].enabled
+  $Floating = if ($Patch.ContainsKey('floatingEnabled')) { $Patch.floatingEnabled } else { $WasFloating }
+  $DefaultButton = $Floating -and !$WasFloating
+  $Creator = if ($Patch.ContainsKey('showCreator')) { $Patch.showCreator } else { $DefaultButton -or ($Old[9].enabled -is [bool] -and $Old[9].enabled -and 1 -ceq $Old[9].entryMode) }
+  $Share = if ($Patch.ContainsKey('showShare')) { $Patch.showShare } else { $DefaultButton -or ($Old[10].enabled -is [bool] -and $Old[10].enabled -and 1 -ceq $Old[10].entryMode) }
+  if ($Patch.ContainsKey('floatingEnabled') -or $Patch.ContainsKey('position') -or $Patch.ContainsKey('showCreator') -or $Patch.ContainsKey('showShare')) {
+    if ($Floating -and !$Creator -and !$Share) { throw 'An enabled floating ball requires at least one button.' }
+    if (!$Floating -and ($Patch.showCreator -or $Patch.showShare)) { throw 'Enable the floating ball before enabling its buttons.' }
+    if ($Patch.ContainsKey('floatingEnabled') -or $Patch.ContainsKey('position')) {
+      $Position = if ($Patch.ContainsKey('position')) { $Patch.position } elseif ($Old[11].position -in @(1, 2, 3, 4)) { [int]$Old[11].position } else { 3 }
+      $Switches += @{ type = 11; enabled = $Floating; position = $Position; extraParams = Get-SdkSwitchExtraParams $Old[11] }
+    }
+    if ($Patch.ContainsKey('showCreator') -or $DefaultButton) {
+      $Button = @{ type = 9; enabled = $Creator; entryMode = $null; extraParams = Get-SdkSwitchExtraParams $Old[9] }
+      if ($Creator) { $Button.entryMode = 1 }
+      $Switches += $Button
+    }
+    if ($Patch.ContainsKey('showShare') -or $DefaultButton) {
+      $Button = @{ type = 10; enabled = $Share; entryMode = $null; extraParams = Get-SdkSwitchExtraParams $Old[10] }
+      if ($Share) { $Button.entryMode = 1 }
+      $Switches += $Button
+    }
+  }
+  $Task = Invoke-DeveloperGameRequest 'properties/saveGameSdkSwitches' @{ gameCode = $Current.gameCode; switches = $Switches }
+  if ($Animation.enabled -and ([string]$Animation.message).Trim() -and $Task -is [string] -and $Task.Trim()) {
+    $Timer = [Diagnostics.Stopwatch]::StartNew()
+    while ($true) {
+      $Result = Invoke-DeveloperGameRequest 'properties/queryGameSdkSwitchCheckResult' @{ taskId = $Task.Trim() }
+      $Status = ([string]$Result.status).Trim().ToUpperInvariant()
+      if ($Status -eq 'SUCCESS') { break }
+      if ($Status -eq 'FAIL') {
+        if ($Result.reason) { throw $Result.reason }
+        throw 'Creator message did not pass review.'
+      }
+      if ($Status -ne 'PROCESSING') { throw 'Unexpected creator message review status.' }
+      if ($Timer.Elapsed.TotalSeconds -ge 60) { throw 'Creator message review timed out. Query the current configuration before retrying.' }
+      Start-Sleep -Milliseconds 1500
+    }
+  }
+  Write-Output 'sdk-switches=saved'
+}
 function Get-Token { (Get-Content $TokenPath -Raw).Trim() }
 
 function Unwrap-ApiData {
@@ -1574,7 +1837,12 @@ function Confirm-GameSubmission {
     if (![string]::IsNullOrWhiteSpace([string]$ManifestData.ageAppropriateInfo.screenshot)) { Write-Host "适龄截图：$(Format-SubmissionAsset $ManifestData.ageAppropriateInfo.screenshot)" } else { Write-Host '适龄截图：未提供（可选，不上传）' }
   }
   if ($ManifestData.cover) { Write-Host "首页宣传图（16:13）：$(Format-SubmissionAsset $ManifestData.cover)" }
-  if ($ManifestData.video -and $ManifestData.video.video) { Write-Host "游戏视频：$(Format-SubmissionAsset $ManifestData.video.video)" }
+  if ($ManifestData.video -and ![string]::IsNullOrWhiteSpace([string]$ManifestData.video.video)) {
+    Write-Host "游戏视频：$(Format-SubmissionAsset $ManifestData.video.video)"
+    if (![string]::IsNullOrWhiteSpace([string]$ManifestData.video.cover)) {
+      Write-Host "视频封面：$(Format-SubmissionAsset $ManifestData.video.cover)"
+    }
+  }
   Write-Host '已输出提交预览。'
   if ($Action -eq 'publish') { $script:SubmissionConfirmed = $true }
 }
@@ -1602,8 +1870,7 @@ function Invoke-GameCreate {
   Write-ProjectGame ([string]$Data.gameCode) ([string]$ManifestData.name) ([string]$Data.upgradeVersion) $PackageType ([string]$ManifestData.updateDescription)
   Write-Host "game-create=ok gameCode=$($Data.gameCode) upgradeVersion=$($Data.upgradeVersion)"
   if ($PackageType -eq 1024) { Write-Host "Get SDK initialization parameters: 233 game/sdk-config (cpId = developerId)" }
-  Show-ManualReviewNotice
-  Open-WorksPage
+  Show-ReviewNotice
   $Resp | ConvertTo-Json -Depth 8
 }
 
@@ -1634,8 +1901,7 @@ function Invoke-GameCreateVersionRequest {
   if (!$Data.gameCode -or !$Data.upgradeVersion) { throw 'Game create version response missing gameCode or upgradeVersion.' }
   Write-ProjectGame ([string]$Data.gameCode) ([string]$ManifestData.name) ([string]$Data.upgradeVersion) $PackageType ([string]$ManifestData.updateDescription)
   Write-Host "game-create-version=ok gameCode=$($Data.gameCode) upgradeVersion=$($Data.upgradeVersion)"
-  Show-ManualReviewNotice
-  Open-WorksPage
+  Show-ReviewNotice
   $Resp | ConvertTo-Json -Depth 8
 }
 function Invoke-GameCreateVersion {
@@ -1675,9 +1941,9 @@ function Invoke-GameUpdate {
   $Data = Get-ApiData $Resp 'Game update'
   $Resp | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 (Join-Path $Root "last-game.json")
   if ($Data.upgradeVersion) { Write-ProjectGame $GameCode ([string]$ManifestData.name) ([string]$Data.upgradeVersion) $PackageType ([string]$ManifestData.updateDescription) }
-  Write-Host "game-update=ok gameCode=$GameCode"
-  Show-ManualReviewNotice
-  Open-WorksPage
+  $SubmittedVersion = if ($Data.upgradeVersion) { $Data.upgradeVersion } else { $Binding.upgradeVersion }
+  Write-Host "game-update=ok gameCode=$GameCode upgradeVersion=$SubmittedVersion"
+  Show-ReviewNotice
   $Resp | ConvertTo-Json -Depth 8
 }
 
@@ -2079,10 +2345,13 @@ switch ($Cmd) {
     Invoke-UploadBuild $ArgsWithoutReview[0] $File $Bit $Reviewed
   }
   "game/create" { Invoke-GameCreate $(if ($Rest.Count -gt 0) { $Rest[0] } else { $Manifest }) }
+  "game/arraign" { Invoke-GameArraign -Arguments $Rest }
   "game/create/version" { Invoke-GameCreateVersion $(if ($Rest.Count -gt 0) { $Rest[0] } else { $Manifest }) }
   "game/update" { Invoke-GameUpdate $(if ($Rest.Count -gt 0) { $Rest[0] } else { $Manifest }) }
   "game/submit" { Invoke-GameSubmit $(if ($Rest.Count -gt 0) { $Rest[0] } else { $Manifest }) }
   "game/iap-config" { Get-GameConfig }
+  "game/sharing" { Invoke-GameSharing -Arguments $Rest }
+  "game/sdk-switches" { Invoke-SdkSwitches -Arguments $Rest }
   "game/sdk-config" { Get-GameConfig -Sdk }
   "game/list" { (Get-GameList) | ConvertTo-Json -Depth 10 }
   "game/bind" { if ($Rest.Count -lt 1) { throw 'Usage: 233 game/bind <gameCode>' }; Bind-ExistingGame '' $Rest[0] }

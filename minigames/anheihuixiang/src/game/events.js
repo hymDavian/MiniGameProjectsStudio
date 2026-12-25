@@ -6,6 +6,7 @@
  * 直接绕开。层内状态不写角色档案，旧存档不受影响。
  */
 import { createRng, hashString } from './rng.js';
+import { diagnostics } from './stageDiagnostics.js';
 import { clamp } from './data/core.js';
 import { rollDropItem } from './itemFactory.js';
 import { isWalkable, openPointInRoom, reachableRooms } from './dungeon.js';
@@ -216,6 +217,7 @@ export function resolveEvent(world, run, target) {
 
     if (def.id === 'gamble_altar') {
         profile.gold -= cost;
+        diagnostics?.gold('gamble_altar', profile.gold, -cost);
         const win = rng.chance(0.7);
         if (win) {
             const rarity = pickRarity(rng, [['unique', 0.05], ['set', 0.1], ['rare', 0.35], ['magic', 0.5]]);
@@ -238,6 +240,7 @@ export function resolveEvent(world, run, target) {
             : `诅咒宝箱：${goldGain} 金币，诅咒只带走了贪念。`;
     } else if (def.id === 'mystery_merchant') {
         profile.gold -= cost;
+        diagnostics?.gold('mystery_merchant', profile.gold, -cost);
         const rarity = rng.chance(0.35) ? 'rare' : 'magic';
         item = rewardItem(run, rng, rarity, 'normal');
         outcome = 'win';
@@ -265,6 +268,7 @@ export function resolveEvent(world, run, target) {
 
     if (goldGain > 0) world.grantEventGold(run, goldGain, target.x, target.y);
     if (item) world.dropGroundItem(run, item, target.x, target.y);
+    if (item) diagnostics?.item('event', run.depth, item, def.id);
 
     if (event) {
         event.resolved = true;

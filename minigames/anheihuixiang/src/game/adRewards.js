@@ -13,6 +13,7 @@ import { commerceFailure } from './commerceErrors.js';
 import { isLeyuanChannel, platformOpenHint } from './platformLabels.js';
 import { isLocalCommerceChannel, awardLocalEmber } from './payments.js';
 import { blessingConfig } from './blessings.js';
+import { diagnostics } from './stageDiagnostics.js';
 
 export const AD_REWARD_AMOUNT = 30;
 export const AD_DAILY_LIMIT = 10;
@@ -217,10 +218,14 @@ async function claimSlot(slot) {
  * 必须先由玩家点击并确认，广告成功后才调用。返回值只描述本次意图。
  */
 export async function watchAdAndClaimEmber() {
-    if (state.busy) return { ok: false, error: '正在处理上一次广告' };
+    if (state.busy) {
+        diagnostics?.ad('ember', 'busy');
+        return { ok: false, error: '正在处理上一次广告' };
+    }
     state.busy = true;
     state.last = null;
     let stage = '连接广告奖励服务';
+    let timedOut = false;
     try {
         if (!state.ready || !state.supported) await startAdRewards();
         if (!state.ready || !state.supported) {
@@ -239,7 +244,8 @@ export async function watchAdAndClaimEmber() {
         stage = '播放激励广告';
         const adResult = await rewardAd.showRewardVideoAd({ timeoutMs: 120000 });
         state.mock = adResult?.mocked === true || rewardAd.isMockMode?.() === true;
-        if (!adResult?.success || adResult.status !== 4) {
+        if (adResult?.success !== true || adResult.status !== 4) {
+            timedOut = adResult?.reason === 'timeout';
             const cancelled = adResult?.reason === 'closed' || adResult?.reason === 'skipped';
             const unsupported = adResult?.reason === 'unsupported';
             const missing = adResult?.reason === 'sdk_missing';
@@ -258,6 +264,10 @@ export async function watchAdAndClaimEmber() {
         stage = '领取广告奖励';
         if (isLocalCommerceChannel()) {
             const wallet = awardLocalEmber(AD_REWARD_AMOUNT);
+            if (!wallet) {
+                state.last = { status: 'error', message: '本地钱包保存失败，未发放余烬币，未扣次数，请检查存储空间' };
+                return { ok: false, error: state.last.message };
+            }
             state.count = Math.min(AD_DAILY_LIMIT, state.count + 1);
             writeDailyCount(state.uid, state.count);
             state.last = {
@@ -303,6 +313,7 @@ export async function watchAdAndClaimEmber() {
         return { ok: false, error: state.last.message };
     } finally {
         state.busy = false;
+        diagnostics?.ad('ember', timedOut ? 'timeout' : state.last?.status || 'error', AD_REWARD_AMOUNT);
     }
 }
 
@@ -341,12 +352,17 @@ export function blessingAdState() {
  * 失败/取消/超时都不扣次数、不伪造奖励。每日次数独立于余烬广告。
  */
 export async function watchRewardAdOnly({ purpose = 'blessing_reroll' } = {}) {
-    if (blessingAd.busy) return { ok: false, error: '正在处理上一次广告' };
+    const placement = purpose === 'blessing_extra' ? 'blessing_extra' : 'blessing_reroll';
+    if (blessingAd.busy) {
+        diagnostics?.ad(placement, 'busy');
+        return { ok: false, error: '正在处理上一次广告' };
+    }
     blessingAd.busy = true;
     blessingAd.last = null;
     const cfg = blessingConfig();
     blessingAd.limit = cfg.adDailyLimit;
     let stage = '连接广告服务';
+    let timedOut = false;
     try {
         if (!state.ready || !state.supported) await startAdRewards();
         if (!state.ready || !state.supported) {
@@ -366,7 +382,8 @@ export async function watchRewardAdOnly({ purpose = 'blessing_reroll' } = {}) {
         stage = '播放激励广告';
         const adResult = await rewardAd.showRewardVideoAd({ timeoutMs: 120000 });
         blessingAd.mock = adResult?.mocked === true || rewardAd.isMockMode?.() === true;
-        if (!adResult?.success || adResult.status !== 4) {
+        if (adResult?.success !== true || adResult.status !== 4) {
+            timedOut = adResult?.reason === 'timeout';
             const cancelled = adResult?.reason === 'closed' || adResult?.reason === 'skipped';
             const unsupported = adResult?.reason === 'unsupported';
             const missing = adResult?.reason === 'sdk_missing';
@@ -399,6 +416,7 @@ export async function watchRewardAdOnly({ purpose = 'blessing_reroll' } = {}) {
         return { ok: false, error: blessingAd.last.message };
     } finally {
         blessingAd.busy = false;
+        diagnostics?.ad(placement, timedOut ? 'timeout' : blessingAd.last?.status || 'error');
     }
 }
 
