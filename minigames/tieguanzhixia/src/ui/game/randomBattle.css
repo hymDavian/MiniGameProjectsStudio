@@ -3,6 +3,22 @@
 html.rb-hall-open .ic-menu { display: none !important; }
 html.rb-result-open .ic-pause { display: none !important; }
 html.rb-result-open .cc-hud { display: none !important; }
+html.rb-result-open .rb-layer::after {
+    content: ""; position: fixed; inset: 0; z-index: 7; pointer-events: auto;
+    background: rgba(5, 12, 16, .58);
+    animation: cc-result-dim .26s cubic-bezier(.22, .61, .36, 1) both;
+}
+html.rb-result-open .rb-layer .cc-result {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    z-index: 9; width: min(520px, calc(100vw - 24px)); max-height: min(90vh, 480px); overflow-y: auto;
+}
+html.rb-result-open .rb-layer .cc-result.is-reveal {
+    animation: cc-result-reveal .28s cubic-bezier(.22, .61, .36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+    html.rb-result-open .rb-layer::after,
+    html.rb-result-open .rb-layer .cc-result.is-reveal { animation: none !important; }
+}
 /* 与战役同一套遮挡：目标卡、小地图与提示条让位给顶部资源条和右侧抽屉。 */
 html.rb-mode .ic-objective,
 html.rb-mode .ic-complete,

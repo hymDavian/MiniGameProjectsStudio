@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · 战役大厅 · 选关 / 英雄 / 圣物天赋</title>
+<link rel="stylesheet" href="../assets/v2.css">
+<style>
+  .hall-stage { padding: 14px 16px; background: linear-gradient(160deg, #142228, #0C1518); }
+  .hall-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .hall-top .title { font-size: 16px; font-weight: 800; }
+  .hall-top .summary { display: flex; gap: 12px; font-size: 10px; color: var(--text-3); margin-left: 8px; }
+  .hall-top .summary b { color: var(--gold); }
+  .hall-top .spacer { margin-left: auto; }
+  .hall-tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow: hidden; }
+  .hall-body { display: grid; grid-template-columns: 236px 1fr 224px; gap: 12px; height: 258px; }
+  .pane { height: 100%; }
+
+  /* 选关 */
+  .level-list { display: grid; gap: 6px; overflow: hidden; }
+  .level-card { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r-md); background: var(--glass-soft); border: 1px solid var(--line); }
+  .level-card.is-active { border-color: var(--line-strong); background: var(--gold-soft); }
+  .level-card.locked { opacity: .5; }
+  .level-card .no { width: 26px; height: 26px; border-radius: 50%; background: var(--glass); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; color: var(--gold); }
+  .level-card .lc-main { flex: 1; }
+  .level-card .lc-name { font-size: 11px; font-weight: 700; }
+  .level-card .lc-sub { font-size: 9px; color: var(--text-3); }
+  .stage-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .stage-map { height: 96px; border-radius: var(--r-sm); background: linear-gradient(120deg, #22383C, #16262B); position: relative; overflow: hidden; }
+  .stage-map .path { position: absolute; left: 20px; top: 50%; width: 70%; border-top: 2px dashed rgba(232,200,126,.4); }
+  .stage-map .p { position: absolute; width: 12px; height: 12px; border-radius: 50%; }
+  .stage-head { display: flex; align-items: center; gap: 8px; }
+  .stage-head .s-name { font-size: 14px; font-weight: 800; }
+  .stage-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .stage-objective { font-size: 10.5px; color: var(--text-2); line-height: 1.6; }
+  .prepare { display: grid; gap: 10px; align-content: start; }
+  .prepare .hero-mini { display: flex; gap: 10px; align-items: center; padding: 10px; }
+  .prepare .stat { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-2); padding: 7px 10px; border-radius: var(--r-sm); background: var(--glass-soft); }
+  .prepare .stat b { color: var(--text); }
+  .prepare .row-btns { display: flex; gap: 8px; }
+  .begin-bar { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .begin-bar .meta { font-size: 10px; color: var(--text-3); flex: 1; }
+  .begin-bar .btn { min-width: 150px; }
+
+  /* 英雄 */
+  .hero-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-content: start; }
+  .hero-card { padding: 10px; text-align: center; }
+  .hero-card .h-ico { width: 44px; height: 44px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #33505A, #16242A); display: flex; align-items: center; justify-content: center; font-size: 19px; }
+  .hero-card .h-name { font-size: 10.5px; font-weight: 700; margin-top: 6px; }
+  .hero-card .h-role { font-size: 8.5px; color: var(--text-3); }
+  .hero-side { display: grid; gap: 10px; align-content: start; }
+  .role-chips { display: flex; gap: 6px; }
+
+  /* 圣物 / 天赋 */
+  .relic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: start; }
+  .relic-card { padding: 12px; text-align: center; }
+  .relic-card .r-ico { font-size: 22px; }
+  .talent-line { display: grid; gap: 10px; }
+  .talent-node { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-md); background: var(--glass-soft); border: 1px solid var(--line); }
+  .talent-node.on { border-color: var(--line-strong); background: var(--gold-soft); }
+  .talent-node .t-ico { width: 30px; height: 30px; border-radius: 50%; background: var(--glass); display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <div class="sheet-kicker">V2 · CAMPAIGN HALL</div>
+      <h1 class="sheet-title">战役大厅 · 卡片化整备</h1>
+      <p class="sheet-sub">横向图标 Tab 替代竖排导航；选关用关卡卡 + 舞台简报，英雄/圣物/天赋走网格卡片；数值与条件压成卡内短行，不铺整表。</p>
+    </div>
+    <div class="sheet-meta">状态 <b>选关 / 英雄 / 圣物天赋</b><br>入口 <b>成长 · 收藏 · 军需 · 设置</b></div>
+  </div>
+
+  <div class="stage hall-stage">
+    <div class="hall-top">
+      <button class="orb" style="width:30px;height:30px">‹</button>
+      <span class="title">战役模式</span>
+      <div class="summary"><span>战勋 <b>0</b></span><span>已通关 <b>0/6</b></span><span>威胁 <b>0</b></span></div>
+      <span class="spacer"></span>
+      <button class="btn btn-sm btn-ghost">重置进度</button>
+    </div>
+
+    <div class="hall-tabs" data-tab-group="hall">
+      <button class="chip is-active" data-tab="levels">🗺 选关</button>
+      <button class="chip" data-tab="hero">🛡 英雄</button>
+      <button class="chip" data-tab="relic">💍 圣物</button>
+      <button class="chip" data-tab="talent">✦ 天赋</button>
+      <button class="chip">🌱 成长</button>
+      <button class="chip">📖 收藏</button>
+      <button class="chip">🛒 军需处</button>
+      <button class="chip">⚙ 设置</button>
+    </div>
+
+    <div class="hall-body">
+      <!-- 选关 -->
+      <div class="pane" data-tab-pane="levels" data-pane-of="hall">
+        <div class="level-list">
+          <div class="level-card is-active"><span class="no">1</span><div class="lc-main"><div class="lc-name">商路清野</div><div class="lc-sub">教学关 · 已解锁</div></div><span class="badge green">教学</span></div>
+          <div class="level-card locked"><span class="no">2</span><div class="lc-main"><div class="lc-name">矿点争夺</div><div class="lc-sub">通关 1-1 解锁</div></div>🔒</div>
+          <div class="level-card locked"><span class="no">3</span><div class="lc-main"><div class="lc-name">夜袭奇袭</div><div class="lc-sub">通关 1-2 解锁</div></div>🔒</div>
+          <div class="level-card locked"><span class="no">4</span><div class="lc-main"><div class="lc-name">坚守三刻</div><div class="lc-sub">通关 1-3 解锁</div></div>🔒</div>
+          <div class="level-card locked"><span class="no">5</span><div class="lc-main"><div class="lc-name">断桥</div><div class="lc-sub">通关 1-4 解锁</div></div>🔒</div>
+        </div>
+      </div>
+
+      <div class="pane" data-tab-pane="levels" data-pane-of="hall">
+        <div class="stage-card panel">
+          <div class="stage-map">
+            <div class="path"></div>
+            <span class="p" style="left:20px;top:44px;background:var(--green)"></span>
+            <span class="p" style="right:30px;top:30px;background:var(--red)"></span>
+            <span class="p" style="right:60px;bottom:18px;background:var(--red)"></span>
+          </div>
+          <div class="stage-head"><span class="s-name">1-1 商路清野</span><span class="badge gold">推荐 Lv.1</span><span class="badge green">教学关</span></div>
+          <div class="stage-tags"><span class="chip">首领战</span><span class="chip">战备运营</span><span class="chip">夜袭奇袭</span></div>
+          <div class="stage-objective">摧毁敌军前哨 · 抵御 2 波来袭 · 开局金币 220。先调守备/机动额度，机动队默认跟随英雄；拆完前哨再回城补兵。</div>
+        </div>
+      </div>
+
+      <div class="pane" data-tab-pane="levels" data-pane-of="hall">
+        <div class="prepare">
+          <div class="hero-mini panel-flat">
+            <div class="avatar" style="width:40px;height:40px">🛡</div>
+            <div><div class="t-head">铁卫·赫兰</div><div class="t-note">当前出战 · Lv.1</div></div>
+          </div>
+          <div class="stat"><span>副官</span><b>未指派</b></div>
+          <div class="stat"><span>战力评估</span><b>1,240</b></div>
+          <div class="stat"><span>天赋点</span><b>0</b></div>
+          <div class="stat"><span>圣物装配</span><b>1 / 3</b></div>
+          <div class="row-btns"><button class="btn btn-ghost btn-sm">换英雄 ›</button><button class="btn btn-ghost btn-sm">天赋 ›</button></div>
+        </div>
+      </div>
+
+      <!-- 英雄 -->
+      <div class="pane" data-tab-pane="hero" data-pane-of="hall" hidden>
+        <div class="hero-grid">
+          <div class="hero-card card is-active"><div class="h-ico">🛡</div><div class="h-name">铁卫·赫兰</div><div class="h-role">出战中</div></div>
+          <div class="hero-card card"><div class="h-ico">🏹</div><div class="h-name">风行者</div><div class="h-role">第 2 关解锁</div></div>
+          <div class="hero-card card"><div class="h-ico">⚔</div><div class="h-name">斩焰者</div><div class="h-role">招募获得</div></div>
+          <div class="hero-card card"><div class="h-ico">🌿</div><div class="h-name">守林人</div><div class="h-role">未解锁</div></div>
+        </div>
+      </div>
+      <div class="pane" data-tab-pane="hero" data-pane-of="hall" hidden></div>
+      <div class="pane" data-tab-pane="hero" data-pane-of="hall" hidden>
+        <div class="hero-side panel">
+          <div class="t-head">待命英雄</div>
+          <div class="t-note">无待命英雄 · 通关或招募后可在此切换出战。</div>
+          <div class="role-chips">
+            <button class="chip green is-active">守备副官</button>
+            <button class="chip">机动副官</button>
+          </div>
+          <div class="t-note">副官岗位由 AI 带队执行，你只选方向不下单兵命令。</div>
+        </div>
+      </div>
+
+      <!-- 圣物 -->
+      <div class="pane" data-tab-pane="relic" data-pane-of="hall" hidden>
+        <div class="relic-grid">
+          <div class="relic-card card is-active"><div class="r-ico">💍</div><div class="card-title">铜戒 · 坚壁</div><div class="card-sub">生命 +8%</div></div>
+          <div class="relic-card card"><div class="r-ico">🏺</div><div class="card-title">古瓶 · 回春</div><div class="card-sub">脱战回血加快</div></div>
+          <div class="relic-card card"><div class="r-ico">🗝</div><div class="card-title">锁钥 · 远征</div><div class="card-sub">移动速度 +5%</div></div>
+        </div>
+      </div>
+      <div class="pane" data-tab-pane="relic" data-pane-of="hall" hidden></div>
+      <div class="pane" data-tab-pane="relic" data-pane-of="hall" hidden></div>
+
+      <!-- 天赋 -->
+      <div class="pane" data-tab-pane="talent" data-pane-of="hall" hidden>
+        <div class="talent-line">
+          <div class="talent-node on"><span class="t-ico">◇</span><div><div class="card-title">坚固甲胄</div><div class="card-sub">近战减伤 6%</div></div></div>
+          <div class="talent-node"><span class="t-ico">◆</span><div><div class="card-title">迅疾步伐</div><div class="card-sub">闪避后短暂加速</div></div></div>
+          <div class="talent-node"><span class="t-ico">✦</span><div><div class="card-title">战吼鼓舞</div><div class="card-sub">大招命中提升友军攻防</div></div></div>
+        </div>
+      </div>
+      <div class="pane" data-tab-pane="talent" data-pane-of="hall" hidden></div>
+      <div class="pane" data-tab-pane="talent" data-pane-of="hall" hidden></div>
+    </div>
+
+    <div class="begin-bar">
+      <span class="meta">本次出征：1-1 商路清野 · 铁冠人类 · 铁卫·赫兰 · 摧毁敌方主寨</span>
+      <button class="btn btn-primary btn-lg">开始第 1 关 ›</button>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="02-main-menu.html">← 02 · 主菜单</a>
+    <a href="04-random-setup.html">下一页 · 随机遭遇战 →</a>
+  </div>
+</div>
+<script src="../assets/v2.js"></script>
+</body>
+</html>

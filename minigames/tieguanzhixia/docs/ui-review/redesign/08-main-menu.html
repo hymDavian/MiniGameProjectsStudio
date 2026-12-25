@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 · 主界面大背景版 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+<link rel="stylesheet" href="assets/clean-ui.css">
+<style>
+  /* 首屏专属：大背景图为主，入口轻浮于右侧，不用满屏面板 */
+  .menu-veil {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(7,12,20,.56) 0%, rgba(7,12,20,.14) 29%, rgba(7,12,20,.02) 50%, rgba(7,12,20,.26) 72%, rgba(7,12,20,.60) 100%),
+      linear-gradient(180deg, rgba(7,12,20,.30) 0%, transparent 28%, transparent 78%, rgba(7,12,20,.38) 100%);
+  }
+  .menu-title {
+    font-family: var(--font-display); font-size: 40px; font-weight: 800;
+    letter-spacing: .14em; color: var(--gold-100); line-height: 1.15;
+    text-shadow: 0 2px 20px rgba(0,0,0,.75), 0 0 1px rgba(244,227,184,.4);
+  }
+  .menu-kicker {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: .2em; color: var(--gold-300);
+  }
+  .menu-kicker::before { content: ""; width: 24px; height: 1px; background: var(--gold-300); }
+  .menu-entry {
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    background: rgba(11, 19, 30, .82);
+    border: 1px solid rgba(194, 154, 78, .42); border-radius: 4px;
+    color: #E5EBF0; font-family: var(--font-ui); font-size: 10.5px;
+    letter-spacing: .04em; cursor: pointer;
+    box-shadow: 0 2px 12px rgba(4,8,14,.48);
+    transition: border-color .18s, background .18s, transform .18s;
+  }
+  .menu-entry:hover { border-color: var(--gold-300); background: rgba(26, 40, 58, .92); }
+  .menu-entry.on {
+    color: #DFF3E6; border-color: rgba(124, 196, 154, .75);
+    background: rgba(30, 66, 49, .82); font-weight: 700;
+  }
+  .menu-entry.locked { opacity: .52; border-color: rgba(139,154,168,.28); }
+  .menu-cta {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; height: 46px; padding: 0 16px;
+    font-family: var(--font-display); font-size: 15px; font-weight: 800;
+    letter-spacing: .12em; color: #141B23;
+    background: linear-gradient(180deg, #E8CB8C 0%, #CFA45C 55%, #B88B44 100%);
+    border: 1px solid #F4E3B8; border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba(7,12,20,.6), 0 6px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,248,225,.65);
+    cursor: pointer;
+  }
+  .menu-cta .arrow { font-size: 17px; font-weight: 400; }
+  .menu-foot {
+    position: absolute; bottom: 12px; font-size: 8.5px; color: rgba(195,203,209,.72);
+    text-shadow: 0 1px 4px rgba(0,0,0,.8); letter-spacing: .03em;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · KEY ART SHELL · 08 / 11</div>
+      <h1 class="sheet-title">主界面 · 大背景 + 简入口</h1>
+      <p class="sheet-sub">保留整幅军团过桥主视觉：左上只放标题与一句话定位，右侧浮 6 枚紧凑入口；不铺钢轨、不做满屏表格，背景可见面积 ≥ 72%。</p>
+    </div>
+    <div class="sheet-meta">
+      画布 <b>844 × 390 横屏</b><br>
+      背景可见 <b>≥ 72%</b> · 面板遮挡 <b>≈ 10%</b><br>
+      <button class="btn sm ghost" data-annot-toggle style="margin-top:6px">切换尺寸标注</button>
+    </div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 主菜单默认态</span><b>MAIN MENU / 844×390</b></div>
+
+      <div class="game-frame clean-frame">
+        <img class="clean-bg" src="assets/menu-keyart.webp" alt="铁冠军团过桥主视觉">
+        <div class="menu-veil"></div>
+
+        <!-- 左上：仅标题区，无底板 -->
+        <div style="position:absolute;left:28px;top:28px;width:344px;z-index:12">
+          <div class="menu-kicker">铁冠人类 · 工事体系</div>
+          <div class="menu-title" style="margin-top:8px">铁冠之下</div>
+          <div style="width:64px;height:2px;background:linear-gradient(90deg,#E0BE78,transparent);margin-top:9px"></div>
+          <div style="font-size:12px;color:#F4E3B8;margin-top:10px;letter-spacing:.04em">你当英雄，AI 当城主</div>
+          <div style="font-size:9.5px;color:rgba(229,235,240,.86);margin-top:5px;line-height:1.6;text-shadow:0 1px 6px rgba(0,0,0,.8)">
+            英雄清野，城主补给；下令调兵，按本关目标取胜。
+          </div>
+        </div>
+
+        <!-- 标题右侧：独立悬浮设置图标，不铺满宽钢轨、不压入口列 -->
+        <button class="icon-btn" title="设置" style="position:absolute;left:388px;top:26px;width:26px;height:26px;font-size:12px;z-index:14">⚙</button>
+
+        <!-- 右侧：6 枚简单入口，轻浮在暗部上 -->
+        <div style="position:absolute;right:24px;top:34px;width:236px;display:flex;flex-direction:column;gap:8px;z-index:12">
+
+          <!-- 阵营：两枚 26px Chip + 一行解锁条件 -->
+          <div>
+            <div style="display:flex;gap:6px">
+              <button class="menu-entry on" style="flex:1;height:26px;font-size:9.5px">⚔ 铁冠人类 ✓</button>
+              <button class="menu-entry locked" style="flex:1;height:26px;font-size:9.5px">✦ 荒野氏族 🔒</button>
+            </div>
+            <div style="text-align:right;font-size:8px;color:rgba(195,203,209,.74);margin-top:4px">荒野氏族：通关「夜袭」解锁</div>
+          </div>
+
+          <!-- 主金 CTA + 续关提示 -->
+          <div>
+            <button class="menu-cta"><span>战役模式</span><span class="arrow">▸</span></button>
+            <div style="text-align:right;font-size:8.5px;color:#9FD4B4;margin-top:4px;text-shadow:0 1px 4px rgba(0,0,0,.9)">▸ 下一关 1-1 商路清野 · 0/6</div>
+          </div>
+
+          <!-- 三枚并排次级入口 -->
+          <div style="display:flex;gap:6px">
+            <button class="menu-entry" style="flex:1;height:34px;font-size:9.5px">随机遭遇战</button>
+            <button class="menu-entry" style="width:62px;height:34px;font-size:9.5px">练习</button>
+            <button class="menu-entry" style="width:72px;height:34px;font-size:9.5px">图鉴·常</button>
+          </div>
+
+          <!-- 功能验证：最弱一级 -->
+          <button class="menu-entry" style="height:28px;font-size:9.5px;opacity:.9">功能验证</button>
+        </div>
+
+        <!-- 底部一行状态，不设面板 -->
+        <div class="menu-foot" style="left:28px">● 本地自动存档 · 无需登录</div>
+        <div class="menu-foot" style="right:24px">v0.9 · 844×390 · 233 乐园 / TapTap</div>
+
+        <!-- 标注层 -->
+        <div class="measure annot-only" style="left:28px;top:28px;width:344px;height:110px"><span>① 标题区仅 344×110 · 无底板</span></div>
+        <div class="measure annot-only" style="left:584px;top:34px;width:236px;height:172px"><span>② 入口列 236×172 · 6 枚入口</span></div>
+        <div class="measure annot-only" style="left:584px;top:82px;width:236px;height:46px;border-color:#E0BE78"><span style="top:46px;left:2px">③ 唯一主金 CTA 236×46</span></div>
+        <div class="callout annot-only" style="left:330px;top:300px">背景可见面积 ≥ 72% · 无满屏表格</div>
+      </div>
+    </div>
+
+    <div class="board-notes">
+      <div class="note-card">
+        <h3>这轮修正：把背景还给主界面</h3>
+        <div class="callout-list">
+          <div class="callout-row copper"><b>1</b><span><b>撤销满屏双列面板</b>：上一版左 284×338 + 右 520×338 几乎盖住整张主视觉，首屏变成信息表格。现仅保留左上无底板标题与右侧 236px 入口列。</span></div>
+          <div class="callout-row copper"><b>2</b><span><b>撤销 30px 满宽钢轨</b>：改为标题右侧一枚 26×26 悬浮设置图标，战勋/军功等局内数据不进主界面，交给大厅与战斗 HUD。</span></div>
+          <div class="callout-row green"><b>3</b><span><b>新主题主视觉</b>：深蓝黑钢夜空 + 旧金天光 + 军团绿盾旗 + 赤铜火把，构图天然把左上与右侧留暗，面板无需重压暗罩。</span></div>
+        </div>
+      </div>
+      <div class="note-card">
+        <h3>关键尺寸与操作</h3>
+        <table class="kv-table">
+          <tr><th>画布 / 主视觉</th><td>844 × 390 · menu-keyart.webp 2532×1170</td></tr>
+          <tr><th>标题区</th><td>left 28 / top 28 · 344 × 110 · 无底板</td></tr>
+          <tr><th>入口列</th><td>right 24 / top 34 · 236 × 172 · 间距 8px</td></tr>
+          <tr><th>主 CTA</th><td>236 × 46px · 最小触点 ≥ 34px</td></tr>
+          <tr><th>次级入口</th><td>阵营 Chip 26px · 三并排 34px · 验证 28px</td></tr>
+          <tr><th>背景可见</th><td>≥ 72% · 局部暗罩，非全屏遮罩</td></tr>
+          <tr><th>操作路径</th><td>1 步入模式 · 2 步开局</td></tr>
+        </table>
+      </div>
+      <div class="note-card">
+        <h3>验收标准</h3>
+        <ul>
+          <li>主视觉中的军团、石桥、河谷与右侧城塞<strong>清晰可见</strong>，不被任何满屏卡片覆盖。</li>
+          <li>入口总数 <strong>≤ 7</strong>，全部集中在右侧，无横向钢轨、无局内数值表。</li>
+          <li>锁定阵营只占 <strong>1 枚 26px Chip + 1 行解锁提示</strong>，不做大块半透明条。</li>
+          <li>全屏仅 <strong>1 枚主金 CTA</strong>，点击 0.25s 内进入战役大厅；无需滚动。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》主界面大背景版 · 仅设计稿，不含运行时代码修改</span>
+    <span>对照原图：<a href="../01-main-menu.png">01-main-menu.png</a> · 返回 <a href="00-cover.html">总览</a></span>
+  </footer>
+</div>
+<script src="assets/board-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · 主菜单 · 主视觉铺底 + 模式磁贴</title>
+<link rel="stylesheet" href="../assets/v2.css">
+<style>
+  .menu-stage { background: #0B1417; }
+  .menu-stage .keyart { position: absolute; inset: 0; background: url('../assets/menu-keyart.webp') center/cover; opacity: .85; }
+  .menu-stage .scrim { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(8,14,17,.92) 0%, rgba(8,14,17,.55) 42%, rgba(8,14,17,.15) 70%); }
+  .menu-head { position: absolute; top: 22px; left: 26px; z-index: 5; }
+  .menu-head .eyebrow { font-size: 11px; letter-spacing: .22em; color: var(--gold); }
+  .menu-head h1 { font-size: 34px; font-weight: 900; letter-spacing: .04em; margin: 6px 0 4px; }
+  .menu-head .motto { font-size: 13px; color: var(--text-2); }
+  .menu-head .hint { font-size: 10px; color: var(--text-3); margin-top: 10px; }
+  .gear { position: absolute; top: 22px; right: 22px; z-index: 5; width: 38px; height: 38px; }
+  .faction-row { position: absolute; top: 152px; left: 26px; display: flex; gap: 10px; z-index: 5; }
+  .faction { width: 104px; padding: 10px; border-radius: var(--r-md); background: var(--glass-soft); border: 1px solid var(--line); text-align: center; }
+  .faction.is-active { border-color: var(--line-strong); background: var(--gold-soft); }
+  .faction .fc-ico { font-size: 20px; }
+  .faction .fc-name { font-size: 10.5px; font-weight: 700; margin-top: 4px; }
+  .faction .fc-lock { font-size: 8.5px; color: var(--text-3); }
+  .entries { position: absolute; right: 26px; bottom: 26px; width: 300px; z-index: 5; display: grid; gap: 10px; }
+  .entry-primary { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-radius: var(--r-lg); background: linear-gradient(150deg, var(--gold), var(--gold-deep)); color: #241A08; font-size: 16px; font-weight: 800; box-shadow: 0 10px 26px rgba(199,159,85,.35); }
+  .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .entry { display: flex; flex-direction: column; gap: 6px; padding: 13px 14px; border-radius: var(--r-md); background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(8px); }
+  .entry .e-ico { font-size: 18px; }
+  .entry .e-name { font-size: 12px; font-weight: 700; }
+  .entry .e-sub { font-size: 9px; color: var(--text-3); }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <div class="sheet-kicker">V2 · MAIN MENU</div>
+      <h1 class="sheet-title">主菜单 · 主视觉铺底，磁贴入口</h1>
+      <p class="sheet-sub">整幅主题背景可见，不铺满面板；阵营选择横向卡片滑排，模式入口用主磁贴 + 副磁贴分组，功能验证等低频入口收进副磁贴。</p>
+    </div>
+    <div class="sheet-meta">基准 <b>844 × 390</b><br>入口 <b>战役 / 随机 / 练习 / 图鉴 / 验证 / 设置</b></div>
+  </div>
+
+  <div class="stage menu-stage">
+    <div class="keyart"></div>
+    <div class="scrim"></div>
+
+    <div class="menu-head">
+      <div class="eyebrow">阵营大厅</div>
+      <h1>铁冠之下</h1>
+      <div class="motto">你当英雄，AI 当城主 —— 英雄清野，城主补给；下令调兵，按目标取胜。</div>
+      <div class="hint">摇杆 / WASD 移动 · 倒地 10 秒后回城复活</div>
+    </div>
+
+    <button class="orb gear" title="设置">⚙</button>
+
+    <div class="faction-row">
+      <div class="faction is-active"><div class="fc-ico">🛡</div><div class="fc-name">铁冠人类</div><div class="fc-lock">出战中</div></div>
+      <div class="faction"><div class="fc-ico">🌿</div><div class="fc-name">荒野氏族</div><div class="fc-lock">第 2 关解锁</div></div>
+      <div class="faction"><div class="fc-ico">🔥</div><div class="fc-name">熔焰帝国</div><div class="fc-lock">招募获得</div></div>
+      <div class="faction"><div class="fc-ico">💀</div><div class="fc-name">白骨军团</div><div class="fc-lock">未解锁</div></div>
+    </div>
+
+    <div class="entries">
+      <button class="entry-primary">战役模式 <span>›</span></button>
+      <div class="entry-grid">
+        <button class="entry"><span class="e-ico" style="color:var(--gold)">战</span><span class="e-name">随机遭遇战</span><span class="e-sub">种子生成 · 多变规则</span></button>
+        <button class="entry"><span class="e-ico">🎯</span><span class="e-name">练习场</span><span class="e-sub">摇杆与技能沙盒</span></button>
+        <button class="entry"><span class="e-ico">📖</span><span class="e-name">图鉴 · 周常</span><span class="e-sub">五族收集展示</span></button>
+        <button class="entry"><span class="e-ico">🧪</span><span class="e-name">功能验证</span><span class="e-sub">开发验收夹具</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="01-battle-hud.html">← 01 · 战斗 HUD</a>
+    <a href="03-hall-prepare.html">下一页 · 战役大厅 →</a>
+  </div>
+</div>
+<script src="../assets/v2.js"></script>
+</body>
+</html>

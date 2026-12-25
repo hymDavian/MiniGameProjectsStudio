@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 · 触发式浮层 · 提示与弹层</title>
+<link rel="stylesheet" href="../assets/v2.css">
+<style>
+  .ov-stage { background: linear-gradient(160deg, #17262B, #0C1518); }
+  .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .spec { padding: 14px; min-height: 150px; }
+  .spec .spec-title { font-size: 11px; font-weight: 800; margin-bottom: 4px; }
+  .spec .spec-when { font-size: 9px; color: var(--text-3); margin-bottom: 10px; }
+
+  /* 兵种板 */
+  .mix-box { display: grid; grid-template-columns: 96px 1fr; gap: 10px; height: 100%; }
+  .mix-board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; align-content: start; }
+  .mix-unit { aspect-ratio: 1; border-radius: var(--r-sm); background: var(--glass); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .mix-unit.is-active { border-color: var(--line-strong); background: var(--gold-soft); }
+  .mix-detail { display: grid; gap: 6px; align-content: start; }
+
+  /* 装备确认 */
+  .equip-box { display: grid; gap: 8px; }
+  .equip-bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .equip-bar > i { display: block; height: 100%; width: 72%; background: var(--gold); }
+  .equip-btns { display: flex; gap: 6px; }
+
+  /* 宝物抽屉 */
+  .treasure-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .treasure-chip { width: 44px; height: 44px; border-radius: var(--r-sm); background: var(--glass); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 17px; }
+
+  /* 引导 */
+  .coach { position: relative; }
+  .coach .coach-step { font-size: 9px; color: var(--gold); }
+  .coach .coach-title { font-size: 11px; font-weight: 700; margin: 3px 0; }
+  .coach .coach-text { font-size: 9.5px; color: var(--text-2); line-height: 1.5; }
+  .coach .coach-foot { display: flex; justify-content: space-between; margin-top: 8px; }
+
+  /* 提示条 / 受阻 */
+  .tip-card { display: flex; gap: 10px; align-items: flex-start; }
+  .tip-card .t-ico { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .blocker { border-color: rgba(232,116,92,.4); }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <div class="sheet-kicker">V2 · TRIGGERED OVERLAYS</div>
+      <h1 class="sheet-title">触发式浮层 · 事件出现，用完即收</h1>
+      <p class="sheet-sub">目标卡、点位条点选弹出；兵种板/装备确认/宝物抽屉从入口展开；引导、上下文提示、受阻反馈按事件触发；长按悬停只出小字 tooltip，不占常驻位。</p>
+    </div>
+    <div class="sheet-meta">层级 <b>世界 &lt; HUD &lt; 浮层 &lt; 弹窗</b><br>关闭 <b>Esc 逐层 / 点遮罩</b></div>
+  </div>
+
+  <div class="stage ov-stage">
+    <!-- 场景 + 两个现场浮层 -->
+    <div class="scene">
+      <div class="hill" style="left:280px;top:110px;width:200px;height:130px;background:#263B38"></div>
+      <div class="unit" style="left:600px;top:150px;background:var(--red)"></div>
+      <div class="unit" style="left:630px;top:175px;background:var(--red)"></div>
+    </div>
+
+    <!-- 目标卡（点选敌军） -->
+    <div class="target-card panel" style="position:absolute;right:16px;top:24px;width:220px;padding:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b class="t-head">敌军前哨</b><button class="btn btn-sm btn-ghost">✕</button></div>
+      <div class="bar bar-enemy" style="margin:6px 0"><i style="width:64%"></i></div>
+      <div class="t-body">建筑 · 重甲 ｜ 穿刺/攻城克制 ｜ 掉落木、石</div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <button class="btn btn-sm btn-red">进攻</button><button class="btn btn-sm btn-primary">集火</button><button class="btn btn-sm btn-ghost">绕开</button>
+      </div>
+    </div>
+
+    <!-- 点位条（靠近己方点） -->
+    <div class="panel" style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:10px 14px;display:flex;gap:12px;align-items:center;border-radius:var(--r-pill)">
+      <div><div class="t-head">河湾林场</div><div class="t-note">已占领 · 驻防 2/5</div></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sm btn-ghost">招兵</button><button class="btn btn-sm btn-ghost">箭塔</button><button class="btn btn-sm btn-ghost">兵营</button><button class="btn btn-sm btn-ghost">拒马</button>
+      </div>
+    </div>
+
+    <!-- 受阻提示（城主执行卡住） -->
+    <div class="panel blocker" style="position:absolute;left:16px;top:24px;width:250px;padding:12px">
+      <div class="tip-card">
+        <span class="t-ico" style="background:var(--red-soft);color:var(--red)">!</span>
+        <div>
+          <b class="t-head" style="color:var(--red)">机动队被卡住</b>
+          <div class="t-body" style="margin-top:3px">机动额度 4 &lt; 需求 6，通往矿点的路被堵。</div>
+          <button class="btn btn-sm btn-green" style="margin-top:8px">一键把机动额度调至 8</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec panel">
+      <div class="spec-title">兵种配比板</div>
+      <div class="spec-when">点左缘「兵种」钮展开 · 棋盘 + 详情 + 配额</div>
+      <div class="mix-box">
+        <div class="mix-board">
+          <div class="mix-unit is-active">🛡</div><div class="mix-unit">🏹</div>
+          <div class="mix-unit">🗡</div><div class="mix-unit" style="opacity:.4">🔒</div>
+        </div>
+        <div class="mix-detail">
+          <b class="card-title">盾卫</b>
+          <div class="t-note">高血高防 · 被穿刺克制</div>
+          <div class="t-note">实编 3 · 守备 4 / 机动 8</div>
+          <div class="slider"><input type="range" min="0" max="12" value="4"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec panel">
+      <div class="spec-title">装备确认</div>
+      <div class="spec-when">走近掉落装备自动弹出 · 是 / 否 / 卖出</div>
+      <div class="equip-box">
+        <b class="card-title">铁卫长剑 · 攻击 +14</b>
+        <div class="t-note">当前武器：木剑 · 攻击 +6</div>
+        <div class="equip-bar"><i></i></div>
+        <div class="equip-btns">
+          <button class="btn btn-sm btn-primary">装备</button>
+          <button class="btn btn-sm btn-ghost">放弃</button>
+          <button class="btn btn-sm btn-red">卖出</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec panel">
+      <div class="spec-title">本局宝物抽屉</div>
+      <div class="spec-when">点宝物钮展开 · 只读，点按看属性</div>
+      <div class="treasure-row">
+        <div class="treasure-chip">💍</div><div class="treasure-chip">🏺</div>
+        <div class="treasure-chip">🗝</div><div class="treasure-chip" style="border-style:dashed;opacity:.4">＋</div>
+      </div>
+      <div class="t-note" style="margin-top:10px">2 件生效中 · 被动加成仅本局有效。</div>
+    </div>
+
+    <div class="spec panel coach">
+      <div class="coach-step">引导 2 / 6</div>
+      <div class="coach-title">拖动左下区域移动英雄</div>
+      <div class="coach-text">靠近野怪后近战范围内会自动普攻；按住主技能预览，松开释放。</div>
+      <div class="coach-foot"><span class="t-note">按高亮处操作，完成后自动下一步</span><button class="btn btn-sm btn-ghost">跳过引导</button></div>
+    </div>
+
+    <div class="spec panel">
+      <div class="spec-title">上下文提示条</div>
+      <div class="spec-when">机关/事件触发 · 限时自动收起</div>
+      <div class="tip-card">
+        <span class="t-ico" style="background:var(--green-soft);color:var(--green)">ℹ</span>
+        <div>
+          <b class="card-title">外矿已占领</b>
+          <div class="t-body" style="margin-top:3px">工人开始把外矿金背回王城，卸货后才入库。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spec panel">
+      <div class="spec-title">长按 / 悬停 tooltip</div>
+      <div class="spec-when">资源、技能、兵种、宝物长按展开小字</div>
+      <div class="tip">
+        <b>盾击</b> ｜ 冷却 6s ｜ 造成 120% 攻击并击退<br>
+        <span style="color:var(--text-3)">按键 J · 命中后获得 3 秒减伤</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="05-drawers.html">← 05 · 局内抽屉</a>
+    <a href="07-result.html">下一页 · 结算仪式 →</a>
+  </div>
+</div>
+<script src="../assets/v2.js"></script>
+</body>
+</html>

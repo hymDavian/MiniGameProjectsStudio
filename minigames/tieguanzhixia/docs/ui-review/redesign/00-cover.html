@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《铁冠之下》UI 优化设计总览 · 战场指挥台</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · UI REDESIGN PROPOSAL · 2026-12-25</div>
+      <h1 class="sheet-title">铁冠之下 · 战场指挥台 UI 优化设计</h1>
+      <p class="sheet-sub">你当英雄，AI 当城主。让 HUD 退到战场边缘，让城主的每一次执行都有回响，让胜负像一场真正的军议。</p>
+    </div>
+    <div class="sheet-meta">
+      基准 <b>844 × 390 横屏</b><br>
+      交付 <b>11 个独立设计页 + 20 张高清 PNG + 规范文档</b><br>
+      性质 <b>设计稿 · 不含游戏代码修改</b>
+    </div>
+  </header>
+
+  <div class="note-card" style="padding:16px 18px">
+    <h3>六条设计主线</h3>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:8px">
+      <div class="steel" style="padding:9px 10px"><div style="font-size:16px;color:#E0BE78">⛨</div><b style="font-size:11px;color:#F4E3B8">战场指挥台</b><div style="font-size:9px;color:#C3CBD1;margin-top:3px">深蓝黑钢 · 旧金<br>军团绿 · 赤铜红</div></div>
+      <div class="steel" style="padding:9px 10px"><div style="font-size:16px;color:#7CC49A">⚔</div><b style="font-size:11px;color:#F4E3B8">英雄操作优先</b><div style="font-size:9px;color:#C3CBD1;margin-top:3px">遮挡 41% → 21%<br>专注态自动退让</div></div>
+      <div class="steel" style="padding:9px 10px"><div style="font-size:16px;color:#E0BE78">⚑</div><b style="font-size:11px;color:#F4E3B8">城主反馈</b><div style="font-size:9px;color:#C3CBD1;margin-top:3px">回执 · 执行链<br>世界可视化 · 日报</div></div>
+      <div class="steel" style="padding:9px 10px"><div style="font-size:16px;color:#7CC49A">✦</div><b style="font-size:11px;color:#F4E3B8">动态反馈</b><div style="font-size:9px;color:#C3CBD1;margin-top:3px">占领 · 建造 · 回运<br>战术指令分镜</div></div>
+      <div class="steel" style="padding:9px 10px"><div style="font-size:16px;color:#E8836C">♛</div><b style="font-size:11px;color:#F4E3B8">胜负仪式</b><div style="font-size:9px;color:#C3CBD1;margin-top:3px">铁冠徽章 · 奖励<br>战报与城主复盘</div></div>
+      <div class="steel" style="padding:9px 10px;border-color:rgba(124,196,154,.55)"><div style="font-size:16px;color:#7CC49A">◧</div><b style="font-size:11px;color:#F4E3B8">清爽无空白</b><div style="font-size:9px;color:#C3CBD1;margin-top:3px">一屏满信息<br>点击深度 ≤ 2</div></div>
+    </div>
+  </div>
+
+  <div class="sheet-kicker" style="margin:16px 0 10px">独立页面高清视觉设计稿 · 战场与结算 · 点击打开</div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+    <a href="01-battle-hud.html" class="steel" style="display:block;text-decoration:none;padding:10px;transition:.15s">
+      <img src="png/01-battle-hud.png" alt="战斗 HUD" style="width:100%;display:block;border:1px solid rgba(194,154,78,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="font-size:13px;color:#F4E3B8">01 · 战斗 HUD · 英雄操作优先</b><span class="tag green">2532×1170 PNG</span></div>
+      <div style="font-size:10px;color:#8B9AA8;margin-top:3px">28px 钢轨 · 112px 左列 · 专注态退让 · 操作区零遮挡</div>
+    </a>
+    <a href="02-castellan-command.html" class="steel" style="display:block;text-decoration:none;padding:10px;transition:.15s">
+      <img src="png/02-castellan-command.png" alt="AI 城主指挥" style="width:100%;display:block;border:1px solid rgba(194,154,78,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="font-size:13px;color:#F4E3B8">02 · AI 城主指挥与执行反馈</b><span class="tag gold">军令链</span></div>
+      <div style="font-size:10px;color:#8B9AA8;margin-top:3px">钤印回执 · 执行预案 · 世界调度线 · 受阻三联卡</div>
+    </a>
+    <a href="03-city-affairs.html" class="steel" style="display:block;text-decoration:none;padding:10px;transition:.15s">
+      <img src="png/03-city-affairs.png" alt="城务" style="width:100%;display:block;border:1px solid rgba(194,154,78,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="font-size:13px;color:#F4E3B8">03 · 城务 · 军务 / 情报 / 分点工事</b><span class="tag steel">抽屉</span></div>
+      <div style="font-size:10px;color:#8B9AA8;margin-top:3px">6 卡 Hub · 城主执行队列 · 分点条 · 三段采运流</div>
+    </a>
+    <a href="04-victory-ceremony.html" class="steel" style="display:block;text-decoration:none;padding:10px;transition:.15s">
+      <img src="png/04-victory.png" alt="胜负仪式" style="width:100%;display:block;border:1px solid rgba(194,154,78,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="font-size:13px;color:#F4E3B8">04 · 胜负仪式 · 徽章与复盘</b><span class="tag copper">胜利 / 失败双态</span></div>
+      <div style="font-size:10px;color:#8B9AA8;margin-top:3px">铁冠锻打 · S 级印章 · 奖励揭示 · 城主复盘三页</div>
+    </a>
+  </div>
+
+  <div class="sheet-kicker" style="margin:18px 0 10px">清爽化 · 主界面与功能界面 · 点击打开</div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+    <a href="08-main-menu.html" class="steel" style="display:block;text-decoration:none;padding:10px;border-color:rgba(124,196,154,.5)">
+      <img src="png/08-main-menu.png" alt="主界面大背景版" style="width:100%;display:block;border:1px solid rgba(194,154,78,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="font-size:13px;color:#F4E3B8">08 · 主界面 · 大背景 + 简入口</b><span class="tag green">背景可见 ≥72%</span></div>
+      <div style="font-size:10px;color:#8B9AA8;margin-top:3px">军团过桥主视觉铺满 · 右侧 6 枚简入口 · 唯一主金 CTA</div>
+    </a>
+    <a href="09-hall-and-setup.html" class="steel" style="display:block;text-decoration:none;padding:10px;border-color:rgba(124,196,154,.5)">
+      <img src="png/09-hall-levels.png" alt="战役大厅与随机配置" style="width:100%;display:block;border:1px solid rgba(194,154,78,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="font-size:13px;color:#F4E3B8">09 · 战役大厅 / 英雄 / 随机配置</b><span class="tag green">三态切换</span></div>
+      <div style="font-size:10px;color:#8B9AA8;margin-top:3px">25px 横向 Tab 轨替代 8 竖排钮 · 全选项一屏可见</div>
+    </a>
+    <a href="10-function-drawers.html" class="steel" style="display:block;text-decoration:none;padding:10px;border-color:rgba(124,196,154,.5)">
+      <img src="png/10-supply-stratagem.png" alt="局内功能抽屉" style="width:100%;display:block;border:1px solid rgba(194,154,78,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="font-size:13px;color:#F4E3B8">10 · 功能抽屉 · 补给/金库/科技/设置</b><span class="tag green">四态切换</span></div>
+      <div style="font-size:10px;color:#8B9AA8;margin-top:3px">高度自适应内容 · 双列/三列满铺 · 底空白 ≤ 16px</div>
+    </a>
+    <a href="11-clean-layout-rules.html" class="steel" style="display:block;text-decoration:none;padding:10px;border-color:rgba(124,196,154,.5)">
+      <img src="png/11-clean-rules-sheet.png" alt="清爽化规则" style="width:100%;display:block;border:1px solid rgba(194,154,78,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><b style="font-size:13px;color:#F4E3B8">11 · 清爽化规则 · 空白治理与验收</b><span class="tag green">C-01 ~ C-08</span></div>
+      <div style="font-size:10px;color:#8B9AA8;margin-top:3px">三消原则 · 8 屏前后量化对照 · 紧凑尺寸表 · QA 验收线</div>
+    </a>
+  </div>
+
+  <div class="sheet-kicker" style="margin:18px 0 10px">规范 · 分镜 · 工程交付</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+    <a href="05-design-system.html" class="steel" style="display:block;text-decoration:none;padding:12px 14px"><b style="font-size:12px;color:#F4E3B8">05 · UI 组件库与设计规范 →</b><div style="font-size:10px;color:#8B9AA8;margin-top:4px">16 色令牌 · 字阶 · 4px 栅格 · 安全区 · 按钮/面板/原子组件</div></a>
+    <a href="06-motion-storyboard.html" class="steel" style="display:block;text-decoration:none;padding:12px 14px"><b style="font-size:12px;color:#F4E3B8">06 · 动画分镜 →</b><div style="font-size:10px;color:#8B9AA8;margin-top:4px">按钮/弹窗/抽屉/转场 + 占领/建造/回运/指令，共 32 帧</div></a>
+    <a href="07-interaction-spec.html" class="steel" style="display:block;text-decoration:none;padding:12px 14px"><b style="font-size:12px;color:#F4E3B8">07 · 交互状态与验收标准 →</b><div style="font-size:10px;color:#8B9AA8;margin-top:4px">全局规则 · 12 组件行为矩阵 · 8 条量化验收线 · 8 个用例</div></a>
+    <a href="11-clean-layout-rules.html" class="steel" style="display:block;text-decoration:none;padding:12px 14px;border-color:rgba(124,196,154,.5)"><b style="font-size:12px;color:#F4E3B8">11 · 清爽化与空白治理 →</b><div style="font-size:10px;color:#8B9AA8;margin-top:4px">三消原则 · 主界面背景优先 + 7 屏空白对照 · C-01~C-08 验收</div></a>
+  </div>
+
+  <div class="note-card" style="margin-top:16px;padding:12px 16px;display:flex;align-items:center;gap:16px">
+    <div style="flex:1"><b style="font-size:12px;color:#E0BE78">Markdown 全套规范</b><div style="font-size:10px;color:#8B9AA8;margin-top:3px">给开发与 QA 的完整文字版：色彩/尺寸/组件/动效参数/状态机/验收清单，可直接进需求单。</div></div>
+    <a class="btn primary" href="spec/UI设计规范.md">打开 UI设计规范.md</a>
+    <a class="btn ghost" href="README.md">文件索引</a>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》UI 优化设计 · 战场指挥台 · 仅设计稿，不含运行时代码修改</span>
+    <span>基准参考：<a href="../narrow-844x390/index.md">现有窄屏 UI 审查（844×390 @2x）</a></span>
+  </footer>
+</div>
+</body>
+</html>

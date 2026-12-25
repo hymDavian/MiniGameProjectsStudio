@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 · 动画分镜 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · BATTLEFIELD COMMAND DESK · 06 / 07</div>
+      <h1 class="sheet-title">动画分镜 · 按钮 / 弹窗 / 抽屉 / 转场 / 战场反馈</h1>
+      <p class="sheet-sub">每一次点击都有金属回响，每一次占领都像插下一面旗。所有动效遵循「短、脆、不挡英雄、可跳过」。</p>
+    </div>
+    <div class="sheet-meta">
+      缓动令牌 <b>--ease-steel / --ease-seal / --ease-drawer</b><br>
+      帧预算 <b>≤ 1 层合成动画 · 30fps 友好</b><br>
+      降级 <b>prefers-reduced-motion → 淡入替代</b>
+    </div>
+  </header>
+
+  <div class="pill-tabs">
+    <a href="#ui-motion">A · 界面交互动效</a><a href="#world-motion">B · 战场动态反馈</a><a href="#tokens">C · 缓动与性能约束</a>
+  </div>
+
+  <section id="ui-motion">
+    <div class="sheet-kicker" style="margin-bottom:10px">A · 界面交互动效 · 4 组关键帧</div>
+
+    <!-- 01 按钮 -->
+    <div class="seq">
+      <div class="seq-head"><span class="seq-no">01</span><h3>主按钮按压 · 钤印式触感</h3><span class="ease">ease-steel</span><span class="meta">总 240ms · pointerdown 即响应</span></div>
+      <div class="frames">
+        <div class="kf"><span class="kf-t">0ms · 待命</span><div class="kf-art"><button class="btn primary" style="pointer-events:none">钤印下达</button></div><span class="kf-c">旧金实底 + 顶部高光<br>scale(1)</span></div>
+        <div class="kf"><span class="kf-t">0–60ms · 压下</span><div class="kf-art"><button class="btn primary" style="pointer-events:none;transform:scale(.965);box-shadow:inset 0 3px 8px rgba(7,12,20,.45)">钤印下达</button></div><span class="kf-c">scale(.965) + 内阴影加深<br>轻金属咔哒音</span></div>
+        <div class="kf"><span class="kf-t">60–140ms · 金波</span><div class="kf-art"><div style="position:relative"><button class="btn primary" style="pointer-events:none">钤印下达</button><i style="position:absolute;left:50%;top:50%;width:80px;height:80px;border-radius:50%;border:1px solid #F4E3B8;transform:translate(-50%,-50%) scale(.9);opacity:.5"></i></div></div><span class="kf-c">径向金环扩散<br>opacity .55 → 0</span></div>
+        <div class="kf"><span class="kf-t">140–240ms · 回弹</span><div class="kf-art"><button class="btn primary" style="pointer-events:none;box-shadow:0 0 14px rgba(224,190,120,.35)">✓ 军令已下达</button></div><span class="kf-c">scale(1) 回位 + 微光<br>触发军令回执</span></div>
+      </div>
+      <div class="seq-notes"><b>实现约束：</b>只动画 <code>transform / opacity / box-shadow</code>；禁用态无波纹，只给 <code>title</code> 原因；连续连点由冷却锁去重（<span class="cue">≤ 300ms 回执</span>）。</div>
+    </div>
+
+    <!-- 02 弹窗 -->
+    <div class="seq">
+      <div class="seq-head"><span class="seq-no">02</span><h3>弹窗揭示 · 钢门落闩 + 印章</h3><span class="ease">ease-seal</span><span class="meta">总 280ms · 结算页用 320ms</span></div>
+      <div class="frames">
+        <div class="kf"><span class="kf-t">0ms · 遮罩</span><div class="kf-art"><div style="position:absolute;inset:0;background:rgba(7,12,20,.2)"></div><div style="width:90px;height:48px;border:1px dashed rgba(194,154,78,.35);border-radius:4px"></div></div><span class="kf-c">背景 dim 0→52%<br>blur 0→2px</span></div>
+        <div class="kf"><span class="kf-t">0–100ms · 升起</span><div class="kf-art"><div style="position:absolute;inset:0;background:rgba(7,12,20,.4)"></div><div class="steel" style="width:104px;height:54px;transform:translateY(10px) scale(.94);opacity:.7;display:grid;place-items:center;font-size:9px;color:#E0BE78">军令确认</div></div><span class="kf-c">translateY(12px)→0<br>scale(.94) + opacity 0→1</span></div>
+        <div class="kf"><span class="kf-t">100–220ms · 落闩</span><div class="kf-art"><div style="position:absolute;inset:0;background:rgba(7,12,20,.52)"></div><div class="steel" style="width:108px;height:56px;transform:scale(1.02);border-color:#E0BE78;display:grid;place-items:center;font-size:9px;color:#F4E3B8">军令确认 <span style="color:#E8836C;margin-left:3px;transform:rotate(-10deg)">令</span></div></div><span class="kf-c">scale(1.02) 轻微过冲<br>旧金钤印压落</span></div>
+        <div class="kf"><span class="kf-t">220–280ms · 定格</span><div class="kf-art"><div style="position:absolute;inset:0;background:rgba(7,12,20,.52)"></div><div class="steel" style="width:108px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;color:#F4E3B8">军令确认<div style="display:flex;gap:4px"><span class="btn sm ghost" style="height:16px;font-size:7px">取消</span><span class="btn sm primary" style="height:16px;font-size:7px">下达</span></div></div></div><span class="kf-c">scale(1) 稳定<br>焦点移入主按钮</span></div>
+      </div>
+      <div class="seq-notes"><b>焦点与关闭：</b>打开时锁背景滚动与点击；<code>Esc</code> 关闭最顶层；关闭为 180ms 反向淡出，不残留遮罩。<span class="cue">结算弹窗额外叠加铁冠锻打动效，见 04 页。</span></div>
+    </div>
+
+    <!-- 03 抽屉 -->
+    <div class="seq">
+      <div class="seq-head"><span class="seq-no">03</span><h3>底部抽屉 · 指挥台抽拉</h3><span class="ease">ease-drawer</span><span class="meta">总 280ms · 关闭 220ms</span></div>
+      <div class="frames">
+        <div class="kf"><span class="kf-t">0ms · 坞态</span><div class="kf-art"><div style="display:flex;gap:4px;position:absolute;bottom:6px"><span class="btn sm ghost" style="width:28px;height:28px;padding:0">⚑</span><span class="btn sm primary" style="width:28px;height:28px;padding:0">⚙</span><span class="btn sm ghost" style="width:28px;height:28px;padding:0">▤</span></div></div><span class="kf-c">3×40 功能坞<br>战场全可见</span></div>
+        <div class="kf"><span class="kf-t">0–90ms · 起抽</span><div class="kf-art"><div style="position:absolute;inset:0;background:rgba(7,12,20,.24)"></div><div class="steel" style="position:absolute;left:14px;right:14px;bottom:-36px;height:62px;opacity:.8"></div></div><span class="kf-c">translateY(64px)→0<br>遮罩同步渐入</span></div>
+        <div class="kf"><span class="kf-t">90–220ms · 展开</span><div class="kf-art"><div style="position:absolute;inset:0;background:rgba(7,12,20,.52)"></div><div class="steel" style="position:absolute;left:14px;right:14px;bottom:4px;height:70px;padding:6px"><div style="font-size:8px;color:#E0BE78;font-weight:700;border-bottom:1px solid rgba(194,154,78,.3);padding-bottom:3px">军务 · 城主调度台</div><div style="display:flex;gap:4px;margin-top:5px"><i style="width:24px;height:18px;background:rgba(40,86,62,.6);border:1px solid #7CC49A;border-radius:2px"></i><i style="width:24px;height:18px;background:rgba(194,154,78,.2);border:1px solid #C29A4E;border-radius:2px"></i><i style="width:24px;height:18px;background:rgba(194,154,78,.2);border:1px solid #C29A4E;border-radius:2px"></i></div></div></div><span class="kf-c">卡片按 20ms 错峰淡入<br>坞变为激活态</span></div>
+        <div class="kf"><span class="kf-t">220–280ms · 稳态</span><div class="kf-art"><div style="position:absolute;inset:0;background:rgba(7,12,20,.52)"></div><div class="steel" style="position:absolute;left:14px;right:14px;bottom:4px;height:70px;border-color:#E0BE78;padding:6px"><div style="font-size:8px;color:#F4E3B8;font-weight:700">军务 · 城主调度台</div><div style="display:flex;gap:4px;margin-top:5px"><i style="width:24px;height:18px;background:rgba(40,86,62,.6);border:1px solid #7CC49A;border-radius:2px"></i><i style="width:24px;height:18px;background:rgba(194,154,78,.2);border:1px solid #C29A4E;border-radius:2px"></i><i style="width:24px;height:18px;background:rgba(194,154,78,.2);border:1px solid #C29A4E;border-radius:2px"></i></div></div></div><span class="kf-c">上限 70% 视口高<br>点遮罩 / Esc 关闭</span></div>
+      </div>
+      <div class="seq-notes"><b>层级护栏：</b>抽屉展开时点位工事条 <code>z-index</code> 低于抽屉并自动收起，避免双底栏打架；切换 Hub 子页只做内容 120ms 交叉淡入，抽屉本体不重播。</div>
+    </div>
+
+    <!-- 04 转场 -->
+    <div class="seq">
+      <div class="seq-head"><span class="seq-no">04</span><h3>页面转场 · 铁幕与 HUD 落位</h3><span class="ease">ease-steel</span><span class="meta">总 320ms · 大厅 ⇄ 战斗</span></div>
+      <div class="frames">
+        <div class="kf"><span class="kf-t">0ms · 大厅</span><div class="kf-art"><div style="font-size:10px;color:#E0BE78;letter-spacing:.2em">铁冠之下</div><div style="font-size:8px;color:#8B9AA8;margin-top:3px">战役模式 ▸</div></div><span class="kf-c">点击「开始关卡」<br>按钮压下 60ms</span></div>
+        <div class="kf"><span class="kf-t">0–100ms · 铁幕</span><div class="kf-art"><div style="position:absolute;left:0;top:0;bottom:0;width:46%;background:linear-gradient(90deg,#0C1420,rgba(12,20,32,.9) 85%,rgba(224,190,120,.7))"></div><div style="font-size:9px;color:#F4E3B8;position:relative">⚔</div></div><span class="kf-c">深钢幕自左扫过<br>旧金刃线在前</span></div>
+        <div class="kf"><span class="kf-t">100–220ms · 换场</span><div class="kf-art"><img src="assets/battlefield.svg" style="position:absolute;inset:0;width:100%;height:100%;opacity:.6"><div style="position:absolute;left:6px;top:6px;width:60px;height:8px;background:rgba(12,20,32,.9);border:1px solid #C29A4E"></div><div style="position:absolute;right:6px;top:6px;width:40px;height:8px;background:rgba(12,20,32,.9);border:1px solid #C29A4E"></div></div><span class="kf-c">战场淡入<br>顶栏 / 投影先后落位</span></div>
+        <div class="kf"><span class="kf-t">220–320ms · 开场</span><div class="kf-art"><img src="assets/battlefield.svg" style="position:absolute;inset:0;width:100%;height:100%"><div style="position:absolute;left:6px;top:6px;width:60px;height:8px;background:rgba(12,20,32,.95);border:1px solid #E0BE78"></div><div style="position:absolute;left:50%;top:42%;transform:translateX(-50%);font-size:8px;color:#F4E3B8;background:rgba(12,20,32,.85);padding:2px 6px;border:1px solid #C29A4E">第 6 关 · 双线</div></div><span class="kf-c">关卡铭牌 1.6s 淡出<br>交还操作权</span></div>
+      </div>
+      <div class="seq-notes"><b>不阻塞输入：</b>转场期间只允许「跳过」点击；回大厅走同一铁幕反向，避免闪白。<span class="cue">演出期间不触发 HUD focus 退让。</span></div>
+    </div>
+  </section>
+
+  <section id="world-motion">
+    <div class="sheet-kicker" style="margin:16px 0 10px">B · 战场动态反馈 · 4 组关键帧</div>
+
+    <!-- 05 占领 -->
+    <div class="seq">
+      <div class="seq-head"><span class="seq-no">05</span><h3>占领据点 · 插旗与军团绿冲击波</h3><span class="ease">ease-seal</span><span class="meta">总 1.2s · 不遮挡英雄</span></div>
+      <div class="frames">
+        <div class="kf"><span class="kf-t">0s · 进度满</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><circle cx="45" cy="34" r="22" fill="none" stroke="#26384E" stroke-width="4"/><circle cx="45" cy="34" r="22" fill="none" stroke="#E0BE78" stroke-width="4" stroke-dasharray="138 138" transform="rotate(-90 45 34)"/></svg></div><span class="kf-c">占领环走到 100%<br>金环转绿蓄势</span></div>
+        <div class="kf"><span class="kf-t">0–0.3s · 落旗</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><ellipse cx="45" cy="52" rx="20" ry="5" fill="#7CC49A" opacity=".2"/><path d="M45 50 V16" stroke="#F4E3B8" stroke-width="2"/><path d="M45 16 L58 20 L45 25 Z" fill="#4E9A71"/></svg></div><span class="kf-c">旗杆自地面砸入<br>尘土小环扩散</span></div>
+        <div class="kf"><span class="kf-t">0.3–0.8s · 展旗</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><circle cx="45" cy="40" r="28" fill="none" stroke="#7CC49A" stroke-width="2" opacity=".7"/><path d="M45 50 V14" stroke="#F4E3B8" stroke-width="2"/><path d="M45 14 Q58 11 68 18 Q56 24 45 23 Z" fill="#4E9A71" stroke="#C5ECD5" stroke-width=".8"/></svg></div><span class="kf-c">旗帜展开 + 绿冲击波<br>据点光圈由金转绿</span></div>
+        <div class="kf"><span class="kf-t">0.8–1.2s · 回报</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><path d="M45 50 V14" stroke="#F4E3B8" stroke-width="2"/><path d="M45 14 L64 19 L45 24 Z" fill="#4E9A71" stroke="#C5ECD5" stroke-width=".8"/><rect x="10" y="4" width="42" height="12" rx="2" fill="#0C1420" stroke="#E0BE78"/><text x="14" y="13" fill="#E0BE78" font-size="7">已占领 · 城主派工</text></svg></div><span class="kf-c">金屑粒子 6 枚消散<br>城主日报 +1 条</span></div>
+      </div>
+      <div class="seq-notes"><b>可读性：</b>旗帜颜色与己方军团绿一致；同屏最多 1 组占领冲击波，避免多个据点同时抢眼。<span class="cue">音效：短促军号 + 旗帜抖响。</span></div>
+    </div>
+
+    <!-- 06 建造 -->
+    <div class="seq">
+      <div class="seq-head"><span class="seq-no">06</span><h3>建造落成 · 蓝图 → 脚手架 → 落成钤印</h3><span class="ease">ease-steel</span><span class="meta">总 1.4s · 与城主队列同步</span></div>
+      <div class="frames">
+        <div class="kf"><span class="kf-t">0s · 蓝图</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><path d="M32 52 L32 26 L45 16 L58 26 L58 52 Z" fill="none" stroke="#E0BE78" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M26 52 H64" stroke="#C29A4E" stroke-width="1"/></svg></div><span class="kf-c">虚线蓝图描边<br>对应城主队列条目</span></div>
+        <div class="kf"><span class="kf-t">0–0.4s · 起架</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><path d="M30 52 L36 24 M60 52 L54 24 M30 36 H60" stroke="#A9845A" stroke-width="2"/><path d="M32 52 L32 34 L45 26 L58 34 L58 52 Z" fill="#4A6B8C" opacity=".45"/></svg></div><span class="kf-c">脚手架升起<br>建筑自下裁切展开</span></div>
+        <div class="kf"><span class="kf-t">0.4–0.9s · 锤击</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><path d="M32 52 L32 28 L45 19 L58 28 L58 52 Z" fill="#5D7FA2" stroke="#E0BE78" stroke-width="1"/><path d="M64 22 l5-5 M66 30 l6 0 M62 15 l2-6" stroke="#F4E3B8" stroke-width="1.5"/></svg></div><span class="kf-c">3 次锤击火花<br>进度条 100%</span></div>
+        <div class="kf"><span class="kf-t">0.9–1.4s · 落成</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><path d="M32 52 L32 28 L45 19 L58 28 L58 52 Z" fill="#5D7FA2" stroke="#E0BE78" stroke-width="1.2"/><circle cx="66" cy="18" r="9" fill="rgba(40,86,62,.8)" stroke="#7CC49A" stroke-width="1"/><text x="61" y="21" fill="#E5F3EA" font-size="9">✓</text></svg></div><span class="kf-c">绿勾印章浮现<br>「箭塔已建成」入日报</span></div>
+      </div>
+      <div class="seq-notes"><b>城主可见性：</b>施工起点与城主执行队列严格同步；被取消时蓝图 200ms 缩回并退费提示。<span class="cue">音效：三下铁锤 + 落成铜锣。</span></div>
+    </div>
+
+    <!-- 07 资源回运 -->
+    <div class="seq">
+      <div class="seq-head"><span class="seq-no">07</span><h3>资源回运 · 背料入场 → 入库跳数 → 金库分流</h3><span class="ease">ease-steel</span><span class="meta">总 1.0s · 经济真实感</span></div>
+      <div class="frames">
+        <div class="kf"><span class="kf-t">0s · 在途</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><path d="M12 48 Q40 42 72 48" stroke="#A48D68" stroke-width="2" fill="none"/><rect x="24" y="30" width="8" height="6" fill="#C29A4E"/><circle cx="28" cy="40" r="4" fill="#5C8FB5"/></svg></div><span class="kf-c">工人背货箱走向王城<br>情报·采运「在途」+1</span></div>
+        <div class="kf"><span class="kf-t">0–0.25s · 交付</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><path d="M24 38 Q45 12 66 22" fill="none" stroke="#E0BE78" stroke-width="1" stroke-dasharray="2 3"/><circle cx="42" cy="22" r="3.5" fill="#F4E3B8"/><circle cx="55" cy="18" r="2.5" fill="#E0BE78"/></svg></div><span class="kf-c">金币/木料弧线飞向顶栏<br>只走短弧，不横穿战场</span></div>
+        <div class="kf"><span class="kf-t">0.25–0.6s · 跳数</span><div class="kf-art"><div class="pill gold-edge" style="transform:scale(1.12);box-shadow:0 0 10px rgba(224,190,120,.4)"><span class="val">99,729</span><span class="delta">+45</span></div></div><span class="kf-c">资源数字滚动 +20% 微放<br>绿色增量浮起淡出</span></div>
+        <div class="kf"><span class="kf-t">0.6–1.0s · 分流</span><div class="kf-art"><div style="display:flex;align-items:center;gap:4px"><span class="pill"><span class="val">公共 9,974</span></span><span style="color:#E0BE78;font-size:10px">→</span><span class="pill gold-edge"><span class="val">金库 20%</span></span></div></div><span class="kf-c">金币按金库比例粒子分流<br>「金库 ▾」闪一下旧金边</span></div>
+      </div>
+      <div class="seq-notes"><b>口径一致：</b>动画只表现 <code>deliverCargo</code> 已发生的入库与 <code>vaultAfterDeposit</code> 分流，不预扣、不改数值；<code>ratio=0</code> 时跳过分流段。</div>
+    </div>
+
+    <!-- 08 战术指令 -->
+    <div class="seq">
+      <div class="seq-head"><span class="seq-no">08</span><h3>战术指令 · 钤印 → 调度线 → 旗徽切换</h3><span class="ease">ease-steel</span><span class="meta">总 1.1s · 下令即见反馈</span></div>
+      <div class="frames">
+        <div class="kf"><span class="kf-t">0s · 点选目标</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><rect x="32" y="22" width="26" height="22" fill="#8E4538" stroke="#E8836C" stroke-width="1"/><path d="M24 14 h8 M24 14 v8 M66 14 h-8 M66 14 v8 M24 52 h8 M24 52 v-8 M66 52 h-8 M66 52 v-8" fill="none" stroke="#E8836C" stroke-width="1.2"/></svg></div><span class="kf-c">目标铜红准星收束<br>目标信息卡弹出</span></div>
+        <div class="kf"><span class="kf-t">0–0.3s · 钤印</span><div class="kf-art"><div style="width:26px;height:26px;border:2px solid #E8836C;display:grid;place-items:center;color:#E8836C;font-weight:900;transform:rotate(-8deg)">令</div></div><span class="kf-c">「军令已下达」回执<br>城主 0.2s 接令</span></div>
+        <div class="kf"><span class="kf-t">0.3–0.7s · 画线</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><path d="M12 48 Q42 26 74 22" fill="none" stroke="#7CC49A" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="42" cy="34" r="4" fill="none" stroke="#E0BE78" stroke-width="1.2"/></svg></div><span class="kf-c">王城→集结点→目标<br>虚线路径按 0.4s 绘出</span></div>
+        <div class="kf"><span class="kf-t">0.7–1.1s · 执行</span><div class="kf-art"><svg width="90" height="66" viewBox="0 0 90 66"><path d="M12 48 Q42 26 74 22" fill="none" stroke="#7CC49A" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="30" y="32" width="6" height="8" fill="#5C8FB5"/><path d="M33 32 V24 L39 26 L33 28 Z" fill="#7CC49A"/><circle cx="74" cy="22" r="3" fill="#E8836C"/></svg></div><span class="kf-c">部队头顶旗徽切换<br>「接令 ✓ → 调度 ●」</span></div>
+      </div>
+      <div class="seq-notes"><b>改令去重：</b>同一目标 1s 内重复下令只重播钤印，不重复画线；受阻时虚线转赤铜红断线 + 「?」徽章并触发日报。</div>
+    </div>
+  </section>
+
+  <section id="tokens" class="note-card" style="padding:16px 18px">
+    <h3>C · 缓动令牌与性能约束</h3>
+    <table class="spec-table">
+      <tr><th>令牌</th><th>曲线</th><th>适用</th></tr>
+      <tr><td><code>--ease-steel</code></td><td><code>cubic-bezier(.22,.61,.36,1)</code></td><td>按钮、铁幕、进度条、通用落位</td></tr>
+      <tr><td><code>--ease-seal</code></td><td><code>cubic-bezier(.34,1.56,.64,1)</code></td><td>钤印、徽章、占领旗、评级印章</td></tr>
+      <tr><td><code>--ease-drawer</code></td><td><code>cubic-bezier(.16,.84,.44,1)</code></td><td>抽屉抽拉、卡片错峰入场</td></tr>
+      <tr><td>性能护栏</td><td>仅 <code>transform / opacity</code> 合成层动画</td><td>禁止 <code>width/height/top/left</code> 逐帧；同屏特效上限 48；世界粒子 ≤ 24</td></tr>
+      <tr><td>降级</td><td><code>prefers-reduced-motion: reduce</code></td><td>全部位移缩放改 120ms 淡入，冲击波与光柱不播</td></tr>
+      <tr><td>可跳过</td><td>结算仪式任意点击直达终态</td><td>不吞掉首次点击；暂停 / 弹窗打开时暂停世界特效计时</td></tr>
+    </table>
+  </section>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》UI 优化设计 · 动画分镜 · 仅设计稿，不含运行时代码修改</span>
+    <span><a href="00-cover.html">返回总览</a> · <a href="07-interaction-spec.html">下一页：交互与验收 →</a></span>
+  </footer>
+</div>
+</body>
+</html>

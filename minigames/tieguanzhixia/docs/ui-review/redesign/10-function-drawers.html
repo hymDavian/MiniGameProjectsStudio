@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 · 局内功能抽屉清爽版 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+<link rel="stylesheet" href="assets/clean-ui.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · CLEAN SHELL · 10 / 11</div>
+      <h1 class="sheet-title">功能界面 · 补给 / 金库 / 科技 / 设置</h1>
+      <p class="sheet-sub">所有功能抽屉改为「高度贴合内容」：单列稀疏卡改双列 / 三列满铺，底部不再留 40%–60% 纯色空底，也不再需要滚动寻找入口。</p>
+      <div class="state-tabs">
+        <button data-state-btn="supply" class="active">A · 补给与计策</button>
+        <button data-state-btn="vault">B · 金库与储备</button>
+        <button data-state-btn="tech">C · 科技树</button>
+        <button data-state-btn="system">D · 系统设置</button>
+      </div>
+    </div>
+    <div class="sheet-meta">
+      画布 <b>844 × 390 横屏</b><br>
+      抽屉底空白 <b>≤ 16px</b> · 高度 <b>自适应内容</b><br>
+      <button class="btn sm ghost" data-annot-toggle style="margin-top:6px">切换尺寸标注</button>
+    </div>
+  </header>
+
+  <!-- ══════════════ 通用局内背景片段（各态复用） ══════════════ -->
+  <!-- 态 A：补给与计策 -->
+  <div class="sheet-body" data-state-view="supply">
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 补给与计策（原两块抽屉合并为一屏）</span><b>SUPPLY / 528×282</b></div>
+      <div class="game-frame">
+        <img class="scene" src="assets/battlefield.svg" alt="战场">
+        <div class="vignette"></div><div class="screen-dim"></div>
+        <div class="rail" style="position:absolute;left:8px;top:6px;width:828px;z-index:20;height:28px;border:1px solid rgba(194,154,78,.4);border-radius:4px">
+          <span class="pill gold-edge" style="height:20px"><span class="val">99,340</span></span>
+          <span class="pill" style="height:20px"><span class="val">9,813</span></span>
+          <div class="rail-mid" style="font-size:9px;color:#C3CBD1">目标：摧毁敌方主寨 (2800/2800)</div>
+          <div class="rail-end"><button class="icon-btn" style="height:20px;width:32px;font-size:9px">补给</button><button class="icon-btn" style="height:20px">Ⅱ</button></div>
+        </div>
+
+        <div class="drawer" style="left:158px;top:36px;width:528px;height:282px">
+          <div class="d-head"><span class="t">补给与计策</span><span class="s">王令 9 / 9 共用池 · 不额外消耗资源</span><span style="margin-left:auto"></span><button class="icon-btn x">×</button></div>
+          <div class="tab-rail" style="height:25px;border-bottom:1px solid rgba(194,154,78,.2)"><div class="tab on">计策</div><div class="tab">补给站</div><div class="tab">本局宝物</div></div>
+          <div class="d-body" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,64px);gap:8px">
+            <div class="fn-card hot" style="display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:5px"><span style="color:#E0BE78">✚</span><b>增援</b><span class="tag green" style="margin-left:auto">可用</span></div><p>兵种补 2 名援兵，全体友军回满血。</p><span style="margin-top:auto;font-size:9px;color:#E0BE78;font-weight:700;align-self:flex-end">施放 ›</span></div>
+            <div class="fn-card hot" style="display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:5px"><span style="color:#E0BE78">⚑</span><b>插一票</b><span class="tag green" style="margin-left:auto">可用</span></div><p>最靠前的在建工程立刻完工。</p><span style="margin-top:auto;font-size:9px;color:#E0BE78;font-weight:700;align-self:flex-end">施放 ›</span></div>
+            <div class="fn-card hot" style="display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:5px"><span style="color:#E0BE78">⛨</span><b>修城</b><span class="tag green" style="margin-left:auto">可用</span></div><p>王城回复 15% 最大生命。</p><span style="margin-top:auto;font-size:9px;color:#E0BE78;font-weight:700;align-self:flex-end">施放 ›</span></div>
+            <div class="fn-card hot" style="display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:5px"><span style="color:#E0BE78">◎</span><b>侦察照亮</b><span class="tag green" style="margin-left:auto">可用</span></div><p>30 秒内扩大英雄视野，照亮周围战场。</p><span style="margin-top:auto;font-size:9px;color:#E0BE78;font-weight:700;align-self:flex-end">施放 ›</span></div>
+            <div class="fn-card hot" style="display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:5px"><span style="color:#E8836C">✹</span><b>火球打击</b><span class="tag copper" style="margin-left:auto">范围</span></div><p>对敌军附近最密集的敌群造成范围打击。</p><span style="margin-top:auto;font-size:9px;color:#E0BE78;font-weight:700;align-self:flex-end">施放 ›</span></div>
+            <div class="fn-card" style="display:flex;flex-direction:column;border-style:dashed"><div style="display:flex;align-items:center;gap:5px"><span style="color:#7CC49A">⚒</span><b>补给站 / 市场</b></div><p>广告补给与宝石；市场、雇佣兵见「军务 → 设施」。</p><span style="margin-top:auto;font-size:9px;color:#7CC49A;font-weight:700;align-self:flex-end">打开 ›</span></div>
+          </div>
+        </div>
+        <div class="measure annot-only" style="left:158px;top:36px;width:528px;height:282px"><span>① 自适应抽屉 528 × 282 · 2×3 满铺 · 底部余白 10px</span></div>
+      </div>
+    </div>
+    <div class="board-notes">
+      <div class="note-card"><h3>原版空白病灶</h3><div class="callout-list">
+        <div class="callout-row copper"><b>1</b><span>原「补给站」抽屉 544×350，仅 2 张卡 + 一句说明，<strong>下方约 62% 纯空</strong>；且与「计策」分成两层点击。</span></div>
+        <div class="callout-row copper"><b>2</b><span>原「计策」抽屉 5 张单列卡，下方约 <strong>55% 纯空</strong>，第 6 格空位没有用途。</span></div>
+        <div class="callout-row green"><b>3</b><span>合并为「补给与计策」单抽屉 + 3 个短 Tab；2×3 卡满铺，第 6 格指向设施，<strong>一次点击可达</strong>。</span></div>
+      </div></div>
+      <div class="note-card"><h3>尺寸</h3><table class="kv-table">
+        <tr><th>抽屉</th><td>528 × 282px（y=36，底余 72px）</td></tr>
+        <tr><th>卡网格</th><td>2 列 × 3 行 · 单卡 248 × 64 · gap 8</td></tr>
+        <tr><th>空白率</th><td>62% / 55% → 8%</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- 态 B：金库与储备 -->
+  <div class="sheet-body" data-state-view="vault" hidden>
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 金库与储备（高度贴合内容）</span><b>VAULT / 420×250</b></div>
+      <div class="game-frame">
+        <img class="scene" src="assets/battlefield.svg" alt="战场"><div class="vignette"></div><div class="screen-dim"></div>
+        <div class="drawer" style="left:212px;top:44px;width:420px;height:250px">
+          <div class="d-head"><span class="t">金库与储备</span><span class="s">工人回金比例分流</span><span style="margin-left:auto"></span><button class="icon-btn x">×</button></div>
+          <div class="tab-rail" style="height:25px"><div class="tab on">英雄金库</div><div class="tab">城主储备</div></div>
+          <div class="d-body" style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:8px">
+              <div class="fn-card" style="flex:1;height:50px"><span style="font-size:9px;color:#8B9AA8">公共金</span><div style="font-family:var(--font-num);font-size:19px;font-weight:800;color:#F4E3B8;line-height:1.1">99,348</div></div>
+              <div class="fn-card hot" style="flex:1;height:50px"><span style="font-size:9px;color:#8B9AA8">金库（城主可用）</span><div style="font-family:var(--font-num);font-size:19px;font-weight:800;color:#E0BE78;line-height:1.1">46</div></div>
+            </div>
+            <div style="font-size:9px;color:#C3CBD1;line-height:1.5">工人运回的金币按比例入金库，城主只花金库；你修箭塔、雇佣兵、市场与分点招兵也优先用金库。</div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:9.5px;color:#E0BE78;font-weight:700;margin-bottom:4px"><span>存入比例</span><span>20%</span></div>
+              <div class="slider"><i style="width:20%"></i><em style="left:20%"></em></div>
+            </div>
+            <div style="display:flex;gap:6px"><button class="btn sm" style="flex:1;height:26px">全留公共</button><button class="btn sm primary" style="flex:1;height:26px">存 20%</button><button class="btn sm" style="flex:1;height:26px">存 50%</button><button class="btn sm" style="flex:1;height:26px">全存金库</button></div>
+            <div style="font-size:8.5px;color:#7CC49A;border-top:1px solid rgba(194,154,78,.18);padding-top:6px">当前每笔工人入金约 20% 存入金库，其余进入公共金。</div>
+          </div>
+        </div>
+        <div class="measure annot-only" style="left:212px;top:44px;width:420px;height:250px"><span>① 自适应抽屉 420 × 250（原 544×354，砍掉 124×104 与底部空区）</span></div>
+      </div>
+    </div>
+    <div class="board-notes">
+      <div class="note-card"><h3>紧凑不下沉</h3><ul>
+        <li>两笔余额并列为 <strong>50px 高数字卡</strong>，替代原上下两块 54px 空卡。</li>
+        <li>滑块与 4 档快捷键直接贴在说明下方，无额外分组留白。</li>
+        <li>抽屉高度 <strong>250px</strong>，遮罩面积比原版减少约 60%，战场仍可见。</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <!-- 态 C：科技树 -->
+  <div class="sheet-body" data-state-view="tech" hidden>
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 科技树（3×3 满铺）</span><b>TECH / 540×266</b></div>
+      <div class="game-frame">
+        <img class="scene" src="assets/battlefield.svg" alt="战场"><div class="vignette"></div><div class="screen-dim"></div>
+        <div class="drawer" style="left:152px;top:34px;width:540px;height:266px">
+          <div class="d-head"><span class="t">发展 · 科技树</span><span class="s">9 / 9 已完成 · 城主按纲领自动研究</span><span style="margin-left:auto"></span><button class="icon-btn x">×</button></div>
+          <div class="tab-rail" style="height:25px"><div class="tab on">科技</div><div class="tab">纲领</div><div class="tab">排程</div><div class="tab">台账</div></div>
+          <div class="d-body" style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,58px);gap:8px">
+            <div class="fn-card ok" style="padding:5px 8px"><div style="display:flex;align-items:center"><b>兵营</b><span class="dot green" style="margin-left:auto"></span></div><p style="margin:1px 0 0">金30 木100 石15</p><div style="font-size:8px;color:#7CC49A;margin-top:2px">提升步兵训练速度与上限</div></div>
+            <div class="fn-card ok" style="padding:5px 8px"><div style="display:flex;align-items:center"><b>船坞</b><span class="dot green" style="margin-left:auto"></span></div><p style="margin:1px 0 0">金40 木120 石20</p><div style="font-size:8px;color:#7CC49A;margin-top:2px">解锁渡河运输与水上工事</div></div>
+            <div class="fn-card ok" style="padding:5px 8px"><div style="display:flex;align-items:center"><b>马厩</b><span class="dot green" style="margin-left:auto"></span></div><p style="margin:1px 0 0">金45 木145 石30</p><div style="font-size:8px;color:#7CC49A;margin-top:2px">提升骑兵机动与冲锋伤害</div></div>
+            <div class="fn-card ok" style="padding:5px 8px"><div style="display:flex;align-items:center"><b>淬火</b><span class="dot green" style="margin-left:auto"></span></div><p style="margin:1px 0 0">金40 木130 石20</p><div style="font-size:8px;color:#7CC49A;margin-top:2px">提高全兵种攻击与攻城效率</div></div>
+            <div class="fn-card ok" style="padding:5px 8px"><div style="display:flex;align-items:center"><b>军旗</b><span class="dot green" style="margin-left:auto"></span></div><p style="margin:1px 0 0">金50 木160 石40</p><div style="font-size:8px;color:#7CC49A;margin-top:2px">提高友军士气与集结速度</div></div>
+            <div class="fn-card ok" style="padding:5px 8px"><div style="display:flex;align-items:center"><b>寨墙</b><span class="dot green" style="margin-left:auto"></span></div><p style="margin:1px 0 0">金35 木160 石35</p><div style="font-size:8px;color:#7CC49A;margin-top:2px">提升王城与分点耐久</div></div>
+            <div class="fn-card ok" style="padding:5px 8px"><div style="display:flex;align-items:center"><b>箭塔</b><span class="dot green" style="margin-left:auto"></span></div><p style="margin:1px 0 0">金40 木140 石30</p><div style="font-size:8px;color:#7CC49A;margin-top:2px">增强分点自动防御火力</div></div>
+            <div class="fn-card ok" style="padding:5px 8px"><div style="display:flex;align-items:center"><b>工兵队</b><span class="dot green" style="margin-left:auto"></span></div><p style="margin:1px 0 0">金45 木120 石35</p><div style="font-size:8px;color:#7CC49A;margin-top:2px">加快建造与修复进度</div></div>
+            <div class="fn-card ok" style="padding:5px 8px"><div style="display:flex;align-items:center"><b>税所</b><span class="dot green" style="margin-left:auto"></span></div><p style="margin:1px 0 0">金30 木90 石20</p><div style="font-size:8px;color:#7CC49A;margin-top:2px">提高金库回金分成</div></div>
+          </div>
+        </div>
+        <div class="measure annot-only" style="left:152px;top:34px;width:540px;height:266px"><span>① 3×3 节点 · 单卡 168×58 · 去原 120px 底部空区</span></div>
+      </div>
+    </div>
+    <div class="board-notes">
+      <div class="note-card"><h3>科技树改版</h3><ul>
+        <li>原版节点按军备 / 城防 / 民生分组排在上方，下方约 <strong>49% 空底</strong>。</li>
+        <li>改为 <strong>3 列 × 3 行等高网格</strong>，分类用左侧分组色条与 Tab 表达，不再靠大段垂直留白分隔。</li>
+        <li>状态点、费用与研发结果同卡可读，无需点进节点看详情。</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <!-- 态 D：系统设置 -->
+  <div class="sheet-body" data-state-view="system" hidden>
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 系统设置（左右双栏满铺）</span><b>SYSTEM / 512×258</b></div>
+      <div class="game-frame">
+        <img class="scene" src="assets/battlefield.svg" alt="战场"><div class="vignette"></div><div class="screen-dim"></div>
+        <div class="drawer" style="left:166px;top:40px;width:512px;height:258px">
+          <div class="d-head"><span class="t">系统设置</span><span class="s">音量 · 画面 · 存档 · 操作</span><span style="margin-left:auto"></span><button class="icon-btn x">×</button></div>
+          <div class="d-body" style="display:flex;gap:10px">
+            <div style="width:236px;display:flex;flex-direction:column;gap:8px">
+              <div class="sec-title">声音与画面</div>
+              <div class="kv-row" style="height:24px"><span>静音</span><span class="chip on" style="height:18px">关</span></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:9px;color:#C3CBD1"><span>配乐音量</span><span style="font-family:var(--font-num);color:#E0BE78">60%</span></div><div class="slider"><i style="width:60%"></i><em style="left:60%"></em></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:9px;color:#C3CBD1"><span>音效音量</span><span style="font-family:var(--font-num);color:#E0BE78">45%</span></div><div class="slider"><i style="width:45%"></i><em style="left:45%"></em></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:9px;color:#C3CBD1"><span>迷雾过渡速度</span><span style="font-family:var(--font-num);color:#E0BE78">50%</span></div><div class="slider"><i style="width:50%"></i><em style="left:50%"></em></div></div>
+              <div class="kv-row" style="height:24px"><span>迷雾过渡效果</span><span class="chip green-on" style="height:18px">✓ 开启</span></div>
+              <div class="kv-row" style="height:24px"><span>战斗飘字 / 镜头提示</span><span class="chip green-on" style="height:18px">✓ 开启</span></div>
+            </div>
+            <div style="width:236px;display:flex;flex-direction:column;gap:6px;border-left:1px solid rgba(194,154,78,.18);padding-left:10px">
+              <div class="sec-title">存档与操作</div>
+              <button class="btn sm" style="height:24px">重试保存当前进度</button>
+              <button class="btn sm" style="height:24px">导出免费进度备份</button>
+              <button class="btn sm" style="height:24px">导入此前导出的备份</button>
+              <div style="font-size:8.5px;color:#8B9AA8;line-height:1.5">本地存档按项目隔离，自动保留上一份健康备份。</div>
+              <div class="fn-card" style="padding:6px 7px"><b>操作速查</b><p>左下摇杆移动 · WASD · 拖动镜头 · 右键/技能施放</p></div>
+              <button class="btn sm primary" style="height:24px;margin-top:auto">完成 ▸</button>
+            </div>
+          </div>
+        </div>
+        <div class="measure annot-only" style="left:166px;top:40px;width:512px;height:258px"><span>① 双栏自适应 512 × 258 · 原横向长滑轨 + 大片空底</span></div>
+      </div>
+    </div>
+    <div class="board-notes">
+      <div class="note-card"><h3>设置页归并</h3><ul>
+        <li>原版 3 条超长横向滑轨 + 两行说明 + 文件选择，右侧约 <strong>45% 空白</strong>。</li>
+        <li>改为 <strong>236 + 236 双栏</strong>：左声音画面、右存档与按键速查，栏间 1px 分隔，不留空列。</li>
+        <li>「Choose File / No file chosen」原生控件收进一个「导入备份」按钮，减少粗糙感。</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》清爽化设计 · 局内功能抽屉 · 仅设计稿，不含运行时代码修改</span>
+    <span>对照原图：<a href="../19-supply-rail.png">19</a> / <a href="../20-stratagem.png">20</a> / <a href="../22-vault-gold.png">22</a> / <a href="../24-tech-tree.png">24</a> / <a href="../05-hall-system.png">05-system</a></span>
+  </footer>
+</div>
+<script src="assets/board-tools.js"></script>
+</body>
+</html>

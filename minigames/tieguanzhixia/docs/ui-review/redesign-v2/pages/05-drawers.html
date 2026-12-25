@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 · 局内抽屉 · 底部浮起面板</title>
+<link rel="stylesheet" href="../assets/v2.css">
+<style>
+  .dr-stage { background: linear-gradient(160deg, #17262B, #0C1518); }
+  .drawer { position: absolute; left: 16px; right: 16px; bottom: 14px; border-radius: var(--r-lg); overflow: hidden; }
+  .drawer-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px 0; }
+  .drawer-head .d-title { font-size: 13px; font-weight: 800; }
+  .drawer-head .spacer { margin-left: auto; }
+  .drawer-tabs { display: flex; gap: 6px; padding: 8px 14px 0; }
+  .drawer-body { padding: 12px 14px 14px; height: 224px; }
+  .hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; height: 100%; }
+  .hub-card { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .hub-card .h-art { width: 40px; height: 40px; border-radius: var(--r-sm); background: var(--glass); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .hub-card .h-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .hub-card .h-sub { font-size: 9.5px; color: var(--text-3); }
+  .order-row { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+  .target-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .order-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .order-actions .orb { height: 64px; border-radius: var(--r-md); }
+  .order-actions .orb .cap { font-size: 9px; }
+  .cmd-line { padding: 10px 12px; border-radius: var(--r-sm); background: var(--glass-soft); font-size: 10.5px; color: var(--text-2); display: flex; justify-content: space-between; }
+  .vault-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 100%; }
+  .balance-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .balance { padding: 12px; border-radius: var(--r-md); background: var(--glass-soft); }
+  .balance b { font-size: 18px; }
+  .reserve-rows { display: grid; gap: 8px; }
+  .reserve-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: var(--r-sm); background: var(--glass-soft); font-size: 10.5px; }
+  .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tech-node { padding: 12px; }
+  .tech-node .t-state { margin-top: 6px; }
+  .intel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; height: 100%; }
+  .feed-lines { display: grid; gap: 6px; }
+  .feed-line { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-2); padding: 7px 10px; border-radius: var(--r-sm); background: var(--glass-soft); }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <div class="sheet-kicker">V2 · IN-BATTLE DRAWERS</div>
+      <h1 class="sheet-title">局内抽屉 · 底部浮起，卡片导航</h1>
+      <p class="sheet-sub">抽屉从底部弹簧浮起，顶部胶囊 Tab 切换指挥/军务/情报/金库/科技；子功能以 Hub 卡片进入，信息用短行与图标表达，长台账收成可滚动列表。</p>
+    </div>
+    <div class="sheet-meta">面板 <b>≤70% 视口高</b><br>可见战场 <b>顶部 ≥110px</b></div>
+  </div>
+
+  <div class="stage dr-stage">
+    <div class="drawer panel" data-tab-group="drawer">
+      <div class="drawer-head">
+        <b class="d-title">军务 · 建设招兵</b>
+        <span class="badge green"><span class="dot green"></span> 城主执行中</span>
+        <span class="spacer"></span>
+        <button class="orb" style="width:30px;height:30px">✕</button>
+      </div>
+      <div class="drawer-tabs">
+        <button class="chip" data-tab="order">📜 指挥</button>
+        <button class="chip is-active" data-tab="military">🛡 军务</button>
+        <button class="chip" data-tab="intel">📖 情报</button>
+        <button class="chip" data-tab="vault">🏦 金库</button>
+        <button class="chip" data-tab="tech">✦ 科技</button>
+      </div>
+      <div class="drawer-body">
+
+        <!-- 指挥 -->
+        <div class="order-row" data-tab-pane="order" data-pane-of="drawer" hidden>
+          <div>
+            <div class="t-note" style="margin-bottom:6px">指挥目标</div>
+            <div class="target-pills">
+              <button class="chip">王城</button><button class="chip is-active">银脉矿点</button>
+              <button class="chip">敌军前哨</button><button class="chip">敌方主寨</button>
+            </div>
+          </div>
+          <div class="order-actions">
+            <button class="orb orb-primary"><span class="ico">🤝</span><span class="cap">跟随英雄</span></button>
+            <button class="orb"><span class="ico">⚔</span><span class="cap">进攻占领</span></button>
+            <button class="orb"><span class="ico">🛡</span><span class="cap">驻守目标</span></button>
+            <button class="orb"><span class="ico">🚩</span><span class="cap">集合回城</span></button>
+          </div>
+          <div class="cmd-line"><span>当前命令：进攻敌军前哨 · 机动队 6/8 集结中</span><span class="t-note">选择目标本身不会发令</span></div>
+        </div>
+
+        <!-- 军务 Hub -->
+        <div class="hub-grid" data-tab-pane="military" data-pane-of="drawer">
+          <div class="hub-card card"><div class="h-art">🗼</div><div class="h-row"><b class="card-title">修箭塔</b><span class="h-sub">金 60 · 木 100</span></div><button class="btn btn-sm btn-ghost">建造</button></div>
+          <div class="hub-card card"><div class="h-art">⚔</div><div class="h-row"><b class="card-title">部队</b><span class="h-sub">招兵 · 配比 · 装备</span></div></div>
+          <div class="hub-card card"><div class="h-art">✦</div><div class="h-row"><b class="card-title">发展</b><span class="h-sub">科技 · 纲领 · 排程</span></div></div>
+          <div class="hub-card card"><div class="h-art">⛏</div><div class="h-row"><b class="card-title">分点</b><span class="h-sub">守备 · 招兵 · 工事</span></div></div>
+          <div class="hub-card card"><div class="h-art">🏪</div><div class="h-row"><b class="card-title">设施</b><span class="h-sub">市场 · 雇佣兵</span></div></div>
+          <div class="hub-card card"><div class="h-art">🛡</div><div class="h-row"><b class="card-title">英雄</b><span class="h-sub">装备 · 队伍 · 营地</span></div></div>
+        </div>
+
+        <!-- 情报 Hub -->
+        <div class="intel-grid" data-tab-pane="intel" data-pane-of="drawer" hidden>
+          <div class="hub-card card"><div class="h-art">📦</div><b class="card-title">采运</b><span class="h-sub">派工 · 在途 · 入库</span></div>
+          <div class="hub-card card"><div class="h-art">🔭</div><b class="card-title">战况</b><span class="h-sub">目标 · 侦察 · 波次</span></div>
+          <div class="hub-card card"><div class="h-art">📋</div><b class="card-title">台账</b><span class="h-sub">在做 · 卡点 · 预计</span></div>
+        </div>
+
+        <!-- 金库 -->
+        <div class="vault-layout" data-tab-pane="vault" data-pane-of="drawer" hidden>
+          <div>
+            <div class="balance-cards" style="margin-bottom:10px">
+              <div class="balance"><div class="t-note">公共金</div><b>9,729</b></div>
+              <div class="balance"><div class="t-note">英雄金库</div><b style="color:var(--gold)">1,204</b></div>
+            </div>
+            <div class="slider"><span>存入比例</span><input type="range" min="0" max="100" step="10" value="20"><b>20%</b></div>
+            <div class="kicker-row" style="margin-top:8px">
+              <button class="chip">全留公共</button><button class="chip is-active">存 20%</button><button class="chip">存 50%</button><button class="chip">全存金库</button>
+            </div>
+          </div>
+          <div class="reserve-rows">
+            <div class="reserve-row"><span>🪙 金 储备线</span><b>0</b><span>− ＋</span></div>
+            <div class="reserve-row"><span>🪵 木 储备线</span><b>0</b><span>− ＋</span></div>
+            <div class="reserve-row"><span>🪨 石 储备线</span><b>0</b><span>− ＋</span></div>
+            <div class="reserve-row"><span>🌾 粮 储备线</span><b>0</b><span>− ＋</span></div>
+            <label class="reserve-row" style="border:1px solid var(--line)"><span>⏸ 暂停城主自动花费</span><input type="checkbox"></label>
+          </div>
+        </div>
+
+        <!-- 科技 -->
+        <div class="tech-grid" data-tab-pane="tech" data-pane-of="drawer" hidden>
+          <div class="tech-node card"><div class="card-title">锻甲强化</div><div class="card-sub">近战护甲 +12%</div><div class="t-state"><span class="badge green">已落成</span></div></div>
+          <div class="tech-node card is-active"><div class="card-title">弓弩编制</div><div class="card-sub">弓手射程 +8%</div><div class="t-state"><span class="badge gold">研究中</span></div></div>
+          <div class="tech-node card" style="opacity:.5"><div class="card-title">攻城槌</div><div class="card-sub">拆建筑速度 +20%</div><div class="t-state"><span class="badge">前置未满足</span></div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="04-random-setup.html">← 04 · 随机配置</a>
+    <a href="06-overlays.html">下一页 · 触发式浮层 →</a>
+  </div>
+</div>
+<script src="../assets/v2.js"></script>
+</body>
+</html>

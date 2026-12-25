@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · 随机遭遇战 · 配置磁贴</title>
+<link rel="stylesheet" href="../assets/v2.css">
+<style>
+  .rs-stage { padding: 14px 16px; background: linear-gradient(160deg, #142228, #0C1518); }
+  .rs-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .rs-top .title { font-size: 16px; font-weight: 800; }
+  .rs-body { display: grid; grid-template-columns: 1fr 236px; gap: 12px; height: 270px; }
+  .rs-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-content: start; overflow: hidden; }
+  .group-card { padding: 7px 12px; }
+  .group-card .g-label { font-size: 10px; color: var(--text-3); margin-bottom: 4px; letter-spacing: .06em; }
+  .group-card .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .group-card .chip { height: 21px; }
+  .rs-summary { display: grid; gap: 10px; align-content: start; }
+  .summary-card { padding: 12px; }
+  .summary-card .s-line { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--text-2); padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,.08); }
+  .summary-card .s-line:last-child { border-bottom: 0; }
+  .summary-card .s-line b { color: var(--text); }
+  .seed-box { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: var(--r-sm); background: var(--glass-soft); font-size: 10px; color: var(--text-3); }
+  .begin-bar { display: flex; gap: 10px; margin-top: 8px; }
+  .begin-bar .btn { flex: 1; padding: 10px 14px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <div class="sheet-kicker">V2 · RANDOM SETUP</div>
+      <h1 class="sheet-title">随机遭遇战 · 选项成组，摘要靠右</h1>
+      <p class="sheet-sub">八组配置按主题收成磁贴卡片，每组 chips 横向换行；右侧摘要卡复读当前组合与种子，开局主钮唯一，不做长表单。</p>
+    </div>
+    <div class="sheet-meta">基准 <b>844 × 390</b><br>配置 <b>营数 / 地图 / 地貌 / 节奏 / 资源 / 规则 / AI</b></div>
+  </div>
+
+  <div class="stage rs-stage">
+    <div class="rs-top">
+      <button class="orb" style="width:30px;height:30px">‹</button>
+      <span class="title">随机遭遇战</span>
+      <span class="chip green is-active">出战阵营 · 铁冠人类</span>
+    </div>
+
+    <div class="rs-body">
+      <div class="rs-groups">
+        <div class="group-card panel">
+          <div class="g-label">敌方营数</div>
+          <div class="chips"><button class="chip">1 个</button><button class="chip is-active">2 个</button><button class="chip">3 个</button></div>
+        </div>
+        <div class="group-card panel">
+          <div class="g-label">友军营数</div>
+          <div class="chips"><button class="chip">1 个</button><button class="chip is-active">2 个</button><button class="chip">3 个</button></div>
+        </div>
+        <div class="group-card panel">
+          <div class="g-label">地图类型</div>
+          <div class="chips"><button class="chip is-active">峡谷要道</button><button class="chip">开阔平原</button><button class="chip">密林环绕</button><button class="chip">渡口争渡</button></div>
+        </div>
+        <div class="group-card panel">
+          <div class="g-label">地貌主题</div>
+          <div class="chips"><button class="chip is-active">苍林</button><button class="chip">荒原</button><button class="chip">熔岩</button><button class="chip">霜境</button></div>
+        </div>
+        <div class="group-card panel">
+          <div class="g-label">节奏</div>
+          <div class="chips"><button class="chip">慢速发育</button><button class="chip is-active">标准</button><button class="chip">快节奏冲突</button></div>
+        </div>
+        <div class="group-card panel">
+          <div class="g-label">起手资源</div>
+          <div class="chips"><button class="chip">拮据</button><button class="chip is-active">标准</button><button class="chip">充裕</button></div>
+        </div>
+        <div class="group-card panel">
+          <div class="g-label">胜负规则</div>
+          <div class="chips"><button class="chip is-active">拆光建筑</button><button class="chip">坚守波次</button><button class="chip">资源领先</button><button class="chip">护送撤离</button></div>
+        </div>
+        <div class="group-card panel">
+          <div class="g-label">敌方 AI 性格</div>
+          <div class="chips"><button class="chip is-active">龟守</button><button class="chip">扩张</button><button class="chip">突袭</button><button class="chip">周旋</button></div>
+        </div>
+      </div>
+
+      <div class="rs-summary">
+        <div class="summary-card panel">
+          <div class="t-head" style="margin-bottom:8px">本局组合</div>
+          <div class="s-line"><span>敌方 / 友军</span><b>2 / 2 营</b></div>
+          <div class="s-line"><span>地图</span><b>峡谷要道 · 苍林</b></div>
+          <div class="s-line"><span>节奏 / 资源</span><b>标准 · 标准</b></div>
+          <div class="s-line"><span>规则</span><b>拆光建筑</b></div>
+          <div class="s-line"><span>AI</span><b>龟守性格</b></div>
+        </div>
+        <div class="seed-box"><span>种子</span><b class="t-num">#7F3A·2061</b></div>
+      </div>
+    </div>
+
+    <div class="begin-bar">
+      <button class="btn btn-ghost">返回主菜单</button>
+      <button class="btn btn-primary btn-lg">开始随机对战 ›</button>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="03-hall-prepare.html">← 03 · 战役大厅</a>
+    <a href="05-drawers.html">下一页 · 局内抽屉 →</a>
+  </div>
+</div>
+<script src="../assets/v2.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · AI 城主指挥与反馈 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · BATTLEFIELD COMMAND DESK · 02 / 07</div>
+      <h1 class="sheet-title">AI 城主 · 指挥与执行反馈</h1>
+      <p class="sheet-sub">玩家只下「方向与指标」，但必须看得到城主如何接令、拆任务、派兵、回报——把黑箱变成一条看得见的军令链。</p>
+    </div>
+    <div class="sheet-meta">
+      核心机制 <b>军令回执 + 执行链 + 世界可视化 + 日报</b><br>
+      下令到回执 <b>≤ 300ms</b> · 执行状态刷新 <b>≤ 1s</b><br>
+      <button class="btn sm ghost" data-annot-toggle style="margin-top:6px">切换尺寸标注</button>
+    </div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 下达「进攻敌军前哨」后的指挥台与执行链</span><b>ORDER → EXECUTION</b></div>
+
+      <div class="game-frame">
+        <img class="scene" src="assets/battlefield.svg" alt="战场场景">
+        <div class="vignette"></div>
+        <div class="screen-dim" style="background:rgba(7,12,20,.38)"></div>
+
+        <!-- 世界内调度可视化 -->
+        <svg style="position:absolute;inset:0;width:844px;height:390px;pointer-events:none" viewBox="0 0 844 390">
+          <defs>
+            <marker id="arr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0 0 L7 3.5 L0 7 Z" fill="#7CC49A"/>
+            </marker>
+          </defs>
+          <!-- 主调度路径 -->
+          <path d="M178 164 Q280 152 350 168 Q440 192 500 152 Q560 120 594 112" fill="none" stroke="#0C1420" stroke-width="4" opacity=".55"/>
+          <path d="M178 164 Q280 152 350 168 Q440 192 500 152 Q560 120 594 112" fill="none" stroke="#7CC49A" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#arr)"/>
+          <!-- 集结点 -->
+          <circle cx="430" cy="176" r="9" fill="none" stroke="#E0BE78" stroke-width="1.5"/>
+          <circle cx="430" cy="176" r="3" fill="#E0BE78"/>
+          <!-- 目标印章环 -->
+          <circle cx="622" cy="104" r="48" fill="none" stroke="#E8836C" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="622" cy="104" r="56" fill="none" stroke="#E8836C" stroke-width=".7" opacity=".5"/>
+        </svg>
+
+        <!-- 顶栏复用压缩态 -->
+        <div class="steel" style="position:absolute;left:8px;top:6px;width:828px;height:28px;display:flex;align-items:center;gap:6px;padding:0 6px;z-index:20;border-radius:4px">
+          <div style="display:flex;align-items:center;gap:5px;width:154px">
+            <div style="width:20px;height:20px;border:1px solid #E0BE78;border-radius:3px;background:#2A3F56;display:grid;place-items:center;color:#F4E3B8;font-size:10px">⚔</div>
+            <div style="flex:1"><div style="font-size:8px;color:#C3CBD1">铁卫·赫兰</div><div class="bar hp" style="height:4px;margin-top:2px"><i style="width:100%"></i></div></div>
+            <span class="tag gold">Lv10</span>
+          </div>
+          <div style="width:1px;height:16px;background:rgba(194,154,78,.28)"></div>
+          <div style="display:flex;gap:4px">
+            <span class="pill gold-edge"><span class="val">99,729</span></span>
+            <span class="pill"><span class="val">9,974</span></span>
+            <span class="pill"><span class="val">300</span></span>
+            <span class="pill"><span class="val">183</span></span>
+          </div>
+          <div style="flex:1;display:flex;align-items:center;gap:5px;padding-left:6px">
+            <span class="dot green pulse"></span><span style="font-size:10px;color:#E0BE78;font-weight:700">城主接令</span>
+          </div>
+          <div style="display:flex;gap:3px">
+            <button class="btn sm ghost" style="width:48px;height:22px;font-size:9px;padding:0">回英雄</button>
+            <button class="btn sm ghost" style="width:46px;height:22px;font-size:9px;padding:0">视野 1.0</button>
+            <button class="btn sm ghost" style="width:38px;height:22px;font-size:9px;padding:0">补给</button>
+            <button class="btn sm ghost" style="width:24px;height:22px;font-size:10px;padding:0">Ⅱ</button>
+          </div>
+        </div>
+
+        <!-- ① 军令回执 Toast（旧金钤印） -->
+        <div class="steel rivets" style="position:absolute;left:176px;top:38px;width:480px;z-index:25;padding:5px 9px;border-color:#E0BE78;box-shadow:0 0 0 1px rgba(224,190,120,.2),0 12px 30px rgba(0,0,0,.6)">
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="width:26px;height:26px;flex:0 0 26px;border:1.5px solid #E8836C;border-radius:3px;display:grid;place-items:center;color:#E8836C;font-size:13px;font-weight:900;transform:rotate(-8deg)">令</div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:6px">
+                <span style="font-size:12px;font-weight:800;color:#F4E3B8">军令已下达</span>
+                <span style="font-size:11px;color:#F2ECE0">· 进攻敌军前哨</span>
+                <span class="tag green" style="margin-left:auto">城主已接令 · 0.2s</span>
+              </div>
+              <div style="font-size:9px;color:#8B9AA8;margin-top:2px">你负责英雄走位与技能；以下调度由城主自动执行，可随时改令。</div>
+            </div>
+          </div>
+          <!-- 三段执行链 -->
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:5px">
+            <div style="padding:3px 6px;background:rgba(40,86,62,.55);border:1px solid rgba(124,196,154,.65);border-radius:3px">
+              <div style="font-size:9px;color:#7CC49A;font-weight:700">① 接令 ✓</div>
+              <div style="font-size:8px;color:#C3CBD1;margin-top:1px">锁定目标 · 校验兵力</div>
+            </div>
+            <div style="padding:3px 6px;background:rgba(125,95,44,.35);border:1px solid rgba(224,190,120,.7);border-radius:3px">
+              <div style="font-size:9px;color:#E0BE78;font-weight:700">② 调度 ● 进行中</div>
+              <div style="font-size:8px;color:#C3CBD1;margin-top:1px">机动队 6/8 集结 · 18s</div>
+            </div>
+            <div style="padding:3px 6px;background:rgba(24,38,58,.7);border:1px solid rgba(139,154,168,.3);border-radius:3px">
+              <div style="font-size:9px;color:#8B9AA8;font-weight:700">③ 回报 ○ 待完成</div>
+              <div style="font-size:8px;color:#8B9AA8;margin-top:1px">清剿后插旗并写入日报</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px;font-size:9px;color:#C3CBD1">
+            <span>预计执行 <b style="font-family:var(--font-num);color:#F4E3B8">42s</b> · 调动 <b style="color:#7CC49A">盾兵×4 弓手×2</b></span>
+            <button class="btn sm ghost" style="height:20px;font-size:9px">查看调度 ▸</button>
+          </div>
+        </div>
+
+        <!-- 世界内执行气泡 -->
+        <div style="position:absolute;left:392px;top:140px;font-size:9px;color:#0C1420;background:#E0BE78;border:1px solid #F4E3B8;padding:1px 6px;border-radius:2px;font-weight:700">城主·集结点 6/8</div>
+        <div style="position:absolute;left:588px;top:66px;font-size:9px;color:#FBE0D8;background:rgba(94,36,28,.92);border:1px solid #E8836C;padding:1px 6px;border-radius:2px;font-weight:700">军令目标 · 敌军前哨</div>
+
+        <!-- 右上日报 pulses -->
+        <div class="steel" style="position:absolute;right:8px;top:42px;width:122px;padding:5px 6px;z-index:20">
+          <div style="display:flex;align-items:center;gap:5px">
+            <span class="dot gold pulse"></span>
+            <span style="font-size:9px;color:#E0BE78;font-weight:700">城主日报</span>
+            <span class="tag copper" style="margin-left:auto">1 新</span>
+          </div>
+          <div style="font-size:8px;color:#C3CBD1;margin-top:4px;line-height:1.4">「机动兵力不足，已先补兵 2 名」<br><span style="color:#8B9AA8">96s 前 · 点此处理</span></div>
+        </div>
+
+        <!-- ② 指挥抽屉 · 军令台 -->
+        <div class="steel rivets" style="position:absolute;left:196px;top:136px;width:452px;height:246px;z-index:24;display:flex;flex-direction:column;box-shadow:0 14px 36px rgba(0,0,0,.65)">
+          <div class="steel-head">
+            <span class="t">⚑ 指挥 · 军令台</span>
+            <span class="s">下达方向，不微操单兵 · Esc 关闭</span>
+            <span style="font-size:14px;color:#8B9AA8">✕</span>
+          </div>
+          <div style="padding:7px 10px;flex:1;display:flex;flex-direction:column;gap:5px;min-height:0">
+            <!-- 目标 -->
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:10px;color:#C3CBD1;width:48px">指挥目标</span>
+              <div style="flex:1;height:26px;border:1px solid rgba(194,154,78,.55);border-radius:3px;background:#111C2B;display:flex;align-items:center;padding:0 8px;justify-content:space-between">
+                <span style="font-size:11px;color:#F4E3B8;font-weight:700">敌军前哨</span>
+                <span style="font-size:9px;color:#E8836C">敌方 · 血量 1400/1400</span>
+                <span style="font-size:9px;color:#8B9AA8">▾</span>
+              </div>
+            </div>
+            <!-- 四个机动指令 -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+              <button class="btn sm ghost" style="height:30px">跟随英雄</button>
+              <button class="btn sm primary" style="height:30px">⚔ 进攻目标</button>
+              <button class="btn sm ghost" style="height:30px">驻守我方</button>
+              <button class="btn sm ghost" style="height:30px">集合回城</button>
+            </div>
+            <!-- AI 执行预案（核心创新） -->
+            <div style="flex:1;min-height:0;border:1px solid rgba(124,196,154,.45);background:linear-gradient(160deg,rgba(40,86,62,.24),rgba(12,20,32,.6));border-radius:4px;padding:5px 8px">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+                <span class="tag green">城主执行预案</span>
+                <span style="font-size:9px;color:#8B9AA8">钤印前可预览 AI 会做什么</span>
+              </div>
+              <div style="font-size:9.5px;color:#E5F3EA;line-height:1.5">
+                <div><b style="color:#7CC49A">①</b> 从机动额度抽调 <b>盾兵×4、弓手×2</b>，守备额度不变</div>
+                <div><b style="color:#7CC49A">②</b> 经河湾林场集结后推进，预计 <b>18s</b> 接敌</div>
+                <div><b style="color:#7CC49A">③</b> 目标拆除后插旗并回报战果至城主日报</div>
+              </div>
+              <div style="margin-top:3px;padding:2px 6px;border-left:2px solid #E0BE78;background:rgba(194,154,78,.1);font-size:9px;color:#E0BE78">⚠ 当前机动兵力 6/8，城主将先补兵 2 名（约 +12s）；可先提高机动额度缩短等待。</div>
+            </div>
+            <!-- 底部动作 -->
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="font-size:9px;color:#8B9AA8">当前军令：跟随英雄 · 改令不消耗资源</span>
+              <div style="display:flex;gap:6px">
+                <button class="btn sm ghost" style="height:28px">取消</button>
+                <button class="btn sm primary" style="height:28px;padding:0 16px">钤印下达</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 标注 -->
+        <div class="measure annot-only" style="left:176px;top:38px;width:480px;height:92px"><span style="top:92px;left:2px">① 军令回执 · 0.3s 出现，6s 后收为顶栏灯</span></div>
+        <div class="measure annot-only" style="left:196px;top:136px;width:452px;height:246px"><span style="top:246px;left:2px">② 指挥抽屉 452×246（≤ 63% 视口高）</span></div>
+      </div>
+    </div>
+
+    <aside class="board-notes">
+      <div class="note-card">
+        <h3>城主执行链 · 五段状态机</h3>
+        <div style="display:grid;gap:5px;font-size:10px">
+          <div style="display:flex;align-items:center;gap:6px"><span class="tag gold">1 接令</span><span style="color:#C3CBD1">0.3s 内旧金钤印回执，复述玩家指令</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="tag green">2 预案</span><span style="color:#C3CBD1">下达前告知抽调兵力、路径、预计耗时、风险</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="tag green">3 拆解</span><span style="color:#C3CBD1">AI 生成补兵 / 集结 / 行军 / 交战子任务</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="tag steel">4 世界可视化</span><span style="color:#C3CBD1">虚线路径、集结点、部队旗徽、任务气泡</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="tag copper">5 回报 / 受阻</span><span style="color:#C3CBD1">写入日报；受阻时给原因与一键修复</span></div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <h3>五个统一状态徽章</h3>
+        <table class="kv-table">
+          <tr><th>行军 →</th><td>箭头 · 军团绿</td></tr>
+          <tr><th>交战 ⚔</th><td>双剑 · 赤铜红</td></tr>
+          <tr><th>补给 ▣</th><td>货箱 · 旧金</td></tr>
+          <tr><th>待转编 ⟳</th><td>循环箭头 · 钢蓝</td></tr>
+          <tr><th>卡住了 ?</th><td>问号 · 赤铜红闪烁</td></tr>
+        </table>
+        <p style="margin-top:8px;font-size:10px;color:#8B9AA8">沿用美术规范《04 可读性编码系统》第 7 条，形状先于颜色，色弱与强光下仍可辨。</p>
+      </div>
+
+      <div class="note-card">
+        <h3>受阻三联卡 · 让玩家知道「为什么没做」</h3>
+        <div style="border:1px solid rgba(232,131,108,.5);border-radius:4px;padding:8px;background:rgba(94,36,28,.22);font-size:10px;line-height:1.6">
+          <div><span class="tag copper">命令</span> 进攻敌军前哨 · 96s 前</div>
+          <div><span class="tag copper">执行</span> 中断于「集结」阶段：机动额度 4 &lt; 需求 6</div>
+          <div><span class="tag copper">结果</span> 部队留守王城，未接敌</div>
+          <div style="margin-top:5px"><button class="btn sm danger" style="height:24px">一键把机动额度调至 8</button></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》UI 优化设计 · AI 城主反馈 · 仅设计稿，不含运行时代码修改</span>
+    <span><a href="00-cover.html">返回总览</a> · <a href="03-city-affairs.html">下一页：城务 →</a></span>
+  </footer>
+</div>
+<script src="assets/board-tools.js"></script>
+</body>
+</html>

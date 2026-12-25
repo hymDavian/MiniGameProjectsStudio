@@ -1,0 +1,48 @@
+/* 《铁冠之下》UI V2 设计令牌（运行时分发）
+ * 来源：docs/ui-review/redesign-v2/assets/v2.css · spec/02
+ * 仅变量与无类名的全局偏好；组件样式仍写在 drill.css / campaign.css。 */
+
+:root {
+  --v2-ink-950: #0a1014;
+  --v2-ink-900: #101a20;
+  --v2-ink-800: #18262e;
+  --v2-glass: rgba(18, 28, 34, 0.72);
+  --v2-glass-soft: rgba(26, 38, 44, 0.58);
+  --v2-line: rgba(232, 200, 126, 0.22);
+  --v2-line-strong: rgba(232, 200, 126, 0.45);
+  --v2-gold: #e8c87e;
+  --v2-gold-deep: #c79f55;
+  --v2-gold-soft: rgba(232, 200, 126, 0.14);
+  --v2-green: #6fcf97;
+  --v2-green-deep: #3e9e6e;
+  --v2-green-soft: rgba(111, 207, 151, 0.16);
+  --v2-red: #e8745c;
+  --v2-red-soft: rgba(232, 116, 92, 0.16);
+  --v2-blue: #7fb6e8;
+  --v2-text: #f3ede0;
+  --v2-text-2: #c4cfd3;
+  --v2-text-3: #8294a0;
+  --v2-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --v2-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --v2-r-lg: 18px;
+  --v2-r-md: 14px;
+  --v2-r-sm: 10px;
+  --v2-r-pill: 999px;
+  --v2-ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --v2-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  /* 与既有 --ic-* 对齐，便于主菜单/演练层渐进迁移 */
+  --ic-ink: var(--v2-ink-900);
+  --ic-text: var(--v2-text);
+  --ic-muted: var(--v2-text-2);
+  --ic-gold: var(--v2-gold);
+  --ic-panel: var(--v2-glass);
+  --ic-line: var(--v2-line-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --v2-ease-out: ease;
+    --v2-ease-spring: ease;
+  }
+}

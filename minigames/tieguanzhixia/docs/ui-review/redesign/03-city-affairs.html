@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · 城务与情报 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · BATTLEFIELD COMMAND DESK · 03 / 07</div>
+      <h1 class="sheet-title">城务 · 军务 / 情报 / 分点工事</h1>
+      <p class="sheet-sub">所有经营信息收进一座「城务指挥台」：卡片自带城主实时状态，打开抽屉就能看懂钱从哪来、兵在练什么、下一个要建什么。</p>
+    </div>
+    <div class="sheet-meta">
+      抽屉尺寸 <b>472 × 272（≤ 70% 高）</b><br>
+      背景遮罩 <b>rgba(7,12,20,.52) + blur 2px</b><br>
+      <button class="btn sm ghost" data-annot-toggle style="margin-top:6px">切换尺寸标注</button>
+    </div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 军务总览（城主调度台）</span><b>MILITARY HUB / 472×272</b></div>
+
+      <div class="game-frame">
+        <img class="scene" src="assets/battlefield.svg" alt="战场场景">
+        <div class="vignette"></div>
+        <div class="screen-dim"></div>
+
+        <!-- 顶栏 -->
+        <div class="steel" style="position:absolute;left:8px;top:6px;width:828px;height:28px;display:flex;align-items:center;gap:6px;padding:0 6px;z-index:20;border-radius:4px;opacity:.85">
+          <div style="display:flex;align-items:center;gap:5px;width:154px">
+            <div style="width:20px;height:20px;border:1px solid #E0BE78;border-radius:3px;background:#2A3F56;display:grid;place-items:center;color:#F4E3B8;font-size:10px">⚔</div>
+            <div style="flex:1"><div style="font-size:8px;color:#C3CBD1">铁卫·赫兰</div><div class="bar hp" style="height:4px;margin-top:2px"><i style="width:100%"></i></div></div>
+          </div>
+          <div style="display:flex;gap:4px">
+            <span class="pill gold-edge"><span class="val">99,729</span><span class="delta">+45</span></span>
+            <span class="pill"><span class="val">9,974</span><span class="delta">+28</span></span>
+            <span class="pill"><span class="val">300</span></span>
+            <span class="pill"><span class="val">183</span></span>
+          </div>
+          <div style="flex:1;display:flex;align-items:center;gap:5px"><span class="dot green pulse"></span><span style="font-size:10px;color:#E0BE78;font-weight:700">城主执行 2 项</span></div>
+          <div style="display:flex;gap:3px"><button class="btn sm ghost" style="width:48px;height:22px;font-size:9px;padding:0">回英雄</button><button class="btn sm ghost" style="width:46px;height:22px;font-size:9px;padding:0">视野 1.0</button><button class="btn sm ghost" style="width:38px;height:22px;font-size:9px;padding:0">补给</button><button class="btn sm ghost" style="width:24px;height:22px;font-size:10px;padding:0">Ⅱ</button></div>
+        </div>
+
+        <!-- ① 城务抽屉 -->
+        <div class="steel rivets" style="position:absolute;left:186px;top:54px;width:472px;height:274px;z-index:24;display:flex;flex-direction:column;box-shadow:0 18px 46px rgba(0,0,0,.72)">
+          <div class="steel-head" style="height:30px">
+            <span class="t" style="font-size:13px">⚙ 军务 · 城主调度台</span>
+            <span class="s">公共金 <b style="color:#F4E3B8;font-family:var(--font-num)">9,974</b> · 金库 20% <b style="color:#E0BE78;font-family:var(--font-num)">1,992</b></span>
+            <span style="font-size:14px;color:#8B9AA8">✕</span>
+          </div>
+
+          <!-- 页签轨 -->
+          <div style="display:flex;gap:4px;padding:5px 10px 0;border-bottom:1px solid rgba(194,154,78,.22)">
+            <button class="btn sm primary" style="height:24px;border-radius:3px 3px 0 0">总览</button>
+            <button class="btn sm ghost" style="height:24px;border-radius:3px 3px 0 0">部队</button>
+            <button class="btn sm ghost" style="height:24px;border-radius:3px 3px 0 0">发展</button>
+            <button class="btn sm ghost" style="height:24px;border-radius:3px 3px 0 0">分点</button>
+            <button class="btn sm ghost" style="height:24px;border-radius:3px 3px 0 0">设施</button>
+            <button class="btn sm ghost" style="height:24px;border-radius:3px 3px 0 0">英雄</button>
+            <span style="margin-left:auto;font-size:9px;color:#8B9AA8;align-self:center">指标由城主自动执行</span>
+          </div>
+
+          <!-- 6 张 hub 卡（3×2） -->
+          <div style="padding:6px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1;align-content:start">
+            <div class="steel" style="padding:5px 7px;background:linear-gradient(160deg,rgba(40,86,62,.3),rgba(12,20,32,.85));border-color:rgba(124,196,154,.55)">
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:16px;color:#7CC49A">♜</span><b style="font-size:11px;color:#F4E3B8">修箭塔</b><span class="tag green" style="margin-left:auto">执行中</span></div>
+              <div style="font-size:9px;color:#C3CBD1;margin:3px 0 2px">北路口箭塔 · 剩 12s</div>
+              <div class="bar gold" style="height:4px"><i style="width:68%"></i></div>
+            </div>
+            <div class="steel" style="padding:7px 8px">
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:16px;color:#E0BE78">⚔</span><b style="font-size:11px;color:#F4E3B8">部队</b><span class="tag gold" style="margin-left:auto">可调</span></div>
+              <div style="font-size:9px;color:#C3CBD1;margin:3px 0 2px">守备 4 / 机动 16</div>
+              <div style="font-size:8px;color:#7CC49A">下一批：弓手 ×2 · 4s</div>
+            </div>
+            <div class="steel" style="padding:7px 8px">
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:16px;color:#C3CBD1">⚒</span><b style="font-size:11px;color:#F4E3B8">发展</b><span class="tag steel" style="margin-left:auto">纲领</span></div>
+              <div style="font-size:9px;color:#C3CBD1;margin:3px 0 2px">兵营已完成</div>
+              <div style="font-size:8px;color:#8B9AA8">城主拟建「马厩」· 金 45</div>
+            </div>
+            <div class="steel" style="padding:7px 8px">
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:16px;color:#7CC49A">⚑</span><b style="font-size:11px;color:#F4E3B8">分点</b><span class="tag green" style="margin-left:auto">2 占领</span></div>
+              <div style="font-size:9px;color:#C3CBD1;margin:3px 0 2px">河湾林场 / 北矿</div>
+              <div style="font-size:8px;color:#8B9AA8">中立 1 处 · 可派工占领</div>
+            </div>
+            <div class="steel" style="padding:7px 8px">
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:16px;color:#E0BE78">▣</span><b style="font-size:11px;color:#F4E3B8">设施</b><span class="tag gold" style="margin-left:auto">可用</span></div>
+              <div style="font-size:9px;color:#C3CBD1;margin:3px 0 2px">市场 / 雇佣兵营</div>
+              <div style="font-size:8px;color:#8B9AA8">雇佣兵 2 席空缺</div>
+            </div>
+            <div class="steel" style="padding:7px 8px">
+              <div style="display:flex;align-items:center;gap:6px"><span style="font-size:16px;color:#E8836C">🛡</span><b style="font-size:11px;color:#F4E3B8">英雄</b><span class="tag copper" style="margin-left:auto">出战 1</span></div>
+              <div style="font-size:9px;color:#C3CBD1;margin:3px 0 2px">铁卫·赫兰 Lv10</div>
+              <div style="font-size:8px;color:#8B9AA8">3 名带队官待命</div>
+            </div>
+          </div>
+
+          <!-- 城主执行队列 -->
+          <div style="margin:0 10px 8px;padding:5px 8px;border:1px solid rgba(194,154,78,.28);border-radius:4px;background:rgba(7,12,20,.5)">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+              <span style="font-size:10px;font-weight:700;color:#E0BE78">城主当前执行队列 <span style="font-family:var(--font-num);color:#7CC49A">2</span></span>
+              <button class="btn sm ghost" style="height:20px;font-size:9px">改发展纲领 ▸</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:9px;color:#C3CBD1;margin-bottom:3px">
+              <span class="dot green"></span><span style="width:132px">北路口箭塔 · 建造</span>
+              <div class="bar gold" style="flex:1;height:4px"><i style="width:68%"></i></div><span style="font-family:var(--font-num);color:#F4E3B8">68% · 12s</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:9px;color:#C3CBD1">
+              <span class="dot gold"></span><span style="width:132px">弓手 ×2 · 训练</span>
+              <div class="bar gold" style="flex:1;height:4px"><i style="width:40%"></i></div><span style="font-family:var(--font-num);color:#F4E3B8">40% · 4s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部坞（军务高亮） -->
+        <div style="position:absolute;left:362px;bottom:6px;display:flex;gap:6px;z-index:25">
+          <div style="width:40px;height:40px;border:1px solid rgba(194,154,78,.4);border-radius:4px;background:rgba(12,20,32,.94);display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:15px;color:#C3CBD1">⚑</span><span style="font-size:8px;color:#C3CBD1">指挥</span></div>
+          <div style="width:40px;height:40px;border:1px solid #E0BE78;border-radius:4px;background:linear-gradient(180deg,#E5C887,#C29A4E);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(224,190,120,.25)"><span style="font-size:15px;color:#111C2B">⚙</span><span style="font-size:8px;color:#111C2B;font-weight:800">军务</span></div>
+          <div style="width:40px;height:40px;border:1px solid rgba(194,154,78,.4);border-radius:4px;background:rgba(12,20,32,.94);display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:15px;color:#C3CBD1">▤</span><span style="font-size:8px;color:#C3CBD1">情报</span></div>
+        </div>
+
+        <div class="measure annot-only" style="left:186px;top:54px;width:472px;height:274px"><span style="top:274px;left:2px">① 城务抽屉 472 × 274（70% 视口高）· Tab 轨 + 卡片 3×2 + 执行队列</span></div>
+      </div>
+    </div>
+
+    <aside class="board-notes">
+      <div class="note-card">
+        <h3>布局标注 · 抽屉与叠层</h3>
+        <table class="kv-table">
+          <tr><th>抽屉尺寸 / 位置</th><td>472 × 274px，居中 y=54（底部为 40px 坞留出 16px 空隙）</td></tr>
+          <tr><th>卡片网格</th><td>3 列 × 2 行，gap 6px，单卡 146 × 62</td></tr>
+          <tr><th>标题栏 / Tab 轨</th><td>32px / 24px</td></tr>
+          <tr><th>遮罩</th><td>rgba(7,12,20,.52) + blur 2px</td></tr>
+          <tr><th>层叠顺序</th><td>世界 &lt; HUD(20) &lt; 抽屉(24) &lt; 弹窗(30) &lt; 确认(40) &lt; 结算(60)</td></tr>
+          <tr><th>关闭方式</th><td>✕ / Esc / 点击遮罩 / 点同一 Dock 键</td></tr>
+        </table>
+      </div>
+
+      <div class="note-card">
+        <h3>副状态 A · 分点工事条</h3>
+        <div style="width:287px;height:133px;overflow:hidden;border:1px solid rgba(194,154,78,.45);position:relative;background:#4A5B47">
+          <div style="width:844px;height:390px;transform:scale(.34);transform-origin:top left;position:relative">
+            <img src="assets/battlefield.svg" style="position:absolute;inset:0;width:844px;height:390px">
+            <div style="position:absolute;inset:0;background:rgba(7,12,20,.28)"></div>
+            <div class="steel rivets" style="position:absolute;left:196px;top:242px;width:452px;height:132px;padding:8px 10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(194,154,78,.22);padding-bottom:5px">
+                <div style="display:flex;align-items:center;gap:8px"><span style="font-size:18px">🌲</span><b style="font-size:13px;color:#F4E3B8">河湾林场 · 已占领</b><span class="tag green">城主派工中</span></div>
+                <span style="font-size:16px;color:#8B9AA8">✕</span>
+              </div>
+              <div style="display:flex;gap:10px;align-items:stretch;margin-top:8px">
+                <div style="width:135px;border-right:1px solid rgba(194,154,78,.2);padding-right:8px">
+                  <div style="font-size:10px;color:#C3CBD1;margin-bottom:4px">分点驻守 <b style="color:#F4E3B8">0/5</b></div>
+                  <div style="display:flex;gap:4px"><button class="btn sm ghost" style="flex:1;height:26px">−</button><button class="btn sm legion" style="flex:1;height:26px">+</button></div>
+                  <button class="btn sm ghost" style="width:100%;height:24px;margin-top:5px">本地招兵（盾兵）</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;flex:1">
+                  <div class="steel" style="padding:5px;text-align:center"><div style="font-size:20px;color:#7CC49A">♜</div><div style="font-size:11px;color:#F4E3B8">箭塔</div><div style="font-size:9px;color:#E0BE78">金40 木100</div></div>
+                  <div class="steel" style="padding:5px;text-align:center"><div style="font-size:20px;color:#E0BE78">⛺</div><div style="font-size:11px;color:#F4E3B8">兵营</div><div style="font-size:9px;color:#E0BE78">金30 木80</div></div>
+                  <div class="steel" style="padding:5px;text-align:center;opacity:.5"><div style="font-size:20px;color:#8B9AA8">╳</div><div style="font-size:11px;color:#C3CBD1">拒马</div><div style="font-size:9px;color:#8B9AA8">需科技</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="margin:6px 0 0;font-size:10px;color:#8B9AA8">工事条固定底部 y=242、宽 452px，与功能坞错开；每张卡直接标成本与「由城主施工」。</p>
+      </div>
+
+      <div class="note-card">
+        <h3>副状态 B · 情报·采运三段流</h3>
+        <div class="steel" style="padding:8px 10px;font-size:10px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center">
+            <div style="padding:5px;border:1px solid rgba(194,154,78,.28);border-radius:3px"><div style="color:#E0BE78;font-weight:700">派工</div><div style="color:#C3CBD1;margin-top:2px">伐木 3<br>采金 4 / 2</div></div>
+            <div style="padding:5px;border:1px solid rgba(124,196,154,.45);border-radius:3px"><div style="color:#7CC49A;font-weight:700">在途 ▸</div><div style="color:#C3CBD1;margin-top:2px">金 30 木 14<br>工人背回中</div></div>
+            <div style="padding:5px;border:1px solid rgba(224,190,120,.6);border-radius:3px;background:rgba(194,154,78,.1)"><div style="color:#F4E3B8;font-weight:700">已入库 ✓</div><div style="color:#C3CBD1;margin-top:2px">金 200 · 木 126<br>金库自动留存 20%</div></div>
+          </div>
+          <p style="margin:6px 0 0;font-size:9px;color:#8B9AA8">「工人在途 → 入库跳数 → 金库分流」三段可视化，验证经济是真采集而非凭空增长。</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》UI 优化设计 · 城务与情报 · 仅设计稿，不含运行时代码修改</span>
+    <span><a href="00-cover.html">返回总览</a> · <a href="04-victory-ceremony.html">下一页：胜负仪式 →</a></span>
+  </footer>
+</div>
+<script src="assets/board-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · 战役大厅与随机配置 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+<link rel="stylesheet" href="assets/clean-ui.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · CLEAN SHELL · 09 / 11</div>
+      <h1 class="sheet-title">功能界面 · 战役大厅 / 英雄整备 / 随机配置</h1>
+      <p class="sheet-sub">把右侧 8 个等高巨型按钮压成一行 25px Tab 轨，腾出的空间给关卡、英雄与选项；所有配置项一屏可见，不再被底部开始按钮截断。</p>
+      <div class="state-tabs">
+        <button data-state-btn="hall" class="active">A · 战役大厅 · 选关</button>
+        <button data-state-btn="hero">B · 战役大厅 · 英雄整备</button>
+        <button data-state-btn="random">C · 随机对战配置</button>
+      </div>
+    </div>
+    <div class="sheet-meta">
+      画布 <b>844 × 390 横屏</b><br>
+      空白率 <b>44% → 9%</b>（大厅）/ <b>31% → 6%</b>（随机）<br>
+      <button class="btn sm ghost" data-annot-toggle style="margin-top:6px">切换尺寸标注</button>
+    </div>
+  </header>
+
+  <!-- ══════════════ 态 A：战役大厅 · 选关 ══════════════ -->
+  <div class="sheet-body" data-state-view="hall">
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 战役大厅 · 选关</span><b>CAMPAIGN HALL / 844×390</b></div>
+
+      <div class="game-frame clean-frame" data-frame="hall">
+        <img class="clean-bg" src="assets/menu-backdrop.svg" alt="背景">
+        <div class="clean-veil"></div>
+
+        <div class="rail" style="position:absolute;left:0;top:0;width:844px;z-index:20">
+          <div class="brand"><div class="crest">♛</div><b>战役模式</b></div>
+          <div class="rail-mid" style="font-size:9px;color:#C3CBD1">
+            <span>战勋 <b style="color:#E0BE78">0</b></span><span>·</span>
+            <span>军功 <b style="color:#E0BE78">0 阶</b></span><span>·</span>
+            <span>已通关 <b style="color:#7CC49A">0</b> / 6 关</span>
+          </div>
+          <div class="rail-end"><button class="icon-btn x">×</button></div>
+        </div>
+
+        <div class="tab-rail" style="position:absolute;left:0;top:30px;width:844px;z-index:20">
+          <div class="tab on">选关</div><div class="tab">英雄</div><div class="tab">圣物</div>
+          <div class="tab">天赋</div><div class="tab">成长</div><div class="tab">档案</div>
+          <div class="tab">商店</div><div class="tab">设置</div>
+          <div class="hint">Tab 一行扫读 · 不再占右侧 8 行</div>
+        </div>
+
+        <!-- 主区 277 -->
+        <div style="position:absolute;left:14px;top:61px;width:816px;height:277px;display:flex;gap:10px;z-index:10">
+
+          <!-- 左：关卡列表 220 -->
+          <div style="width:220px;display:flex;flex-direction:column;gap:5px">
+            <div class="light-steel accent" style="height:42px;display:flex;align-items:center;gap:8px;padding:0 9px">
+              <span style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#E0BE78;color:#111C2B;font-family:var(--font-num);font-weight:900;font-size:10px">1</span>
+              <div style="flex:1"><b style="font-size:11px;color:#F4E3B8">商路清野</b><div style="font-size:8px;color:#C3CBD1;margin-top:1px">已解锁 · 当前选中</div></div>
+              <span style="color:#E0BE78;font-size:11px">›</span>
+            </div>
+            <div class="light-steel" style="height:42px;display:flex;align-items:center;gap:8px;padding:0 9px;opacity:.56">
+              <span style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(38,56,78,.9);color:#8B9AA8;font-family:var(--font-num);font-weight:800;font-size:10px">2</span>
+              <div style="flex:1"><b style="font-size:10.5px;color:#C3CBD1">矿点争夺</b><div style="font-size:8px;color:#8B9AA8;margin-top:1px">通关 1-1 解锁</div></div><span style="font-size:9px;color:#8B9AA8">🔒</span>
+            </div>
+            <div class="light-steel" style="height:42px;display:flex;align-items:center;gap:8px;padding:0 9px;opacity:.56">
+              <span style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(38,56,78,.9);color:#8B9AA8;font-family:var(--font-num);font-weight:800;font-size:10px">3</span>
+              <div style="flex:1"><b style="font-size:10.5px;color:#C3CBD1">夜袭</b><div style="font-size:8px;color:#8B9AA8;margin-top:1px">通关 1-2 解锁</div></div><span style="font-size:9px;color:#8B9AA8">🔒</span>
+            </div>
+            <div class="light-steel" style="height:42px;display:flex;align-items:center;gap:8px;padding:0 9px;opacity:.56">
+              <span style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(38,56,78,.9);color:#8B9AA8;font-family:var(--font-num);font-weight:800;font-size:10px">4</span>
+              <div style="flex:1"><b style="font-size:10.5px;color:#C3CBD1">坚守三刻</b><div style="font-size:8px;color:#8B9AA8;margin-top:1px">通关 1-3 解锁</div></div><span style="font-size:9px;color:#8B9AA8">🔒</span>
+            </div>
+            <div class="light-steel" style="height:42px;display:flex;align-items:center;gap:8px;padding:0 9px;opacity:.56">
+              <span style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(38,56,78,.9);color:#8B9AA8;font-family:var(--font-num);font-weight:800;font-size:10px">5</span>
+              <div style="flex:1"><b style="font-size:10.5px;color:#C3CBD1">断桥</b><div style="font-size:8px;color:#8B9AA8;margin-top:1px">通关 1-4 解锁</div></div><span style="font-size:9px;color:#8B9AA8">🔒</span>
+            </div>
+            <div class="light-steel" style="height:42px;display:flex;align-items:center;gap:8px;padding:0 9px;opacity:.56">
+              <span style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(38,56,78,.9);color:#8B9AA8;font-family:var(--font-num);font-weight:800;font-size:10px">6</span>
+              <div style="flex:1"><b style="font-size:10.5px;color:#C3CBD1">双线</b><div style="font-size:8px;color:#8B9AA8;margin-top:1px">通关 1-5 解锁</div></div><span style="font-size:9px;color:#8B9AA8">🔒</span>
+            </div>
+          </div>
+
+          <!-- 中：关卡简报 350 -->
+          <div class="light-steel" style="width:350px;height:277px;padding:10px 12px;display:flex;flex-direction:column">
+            <div style="position:relative;flex:0 0 58px;height:58px;border:1px solid rgba(194,154,78,.22);border-radius:4px;background:radial-gradient(circle at 75% 45%,rgba(179,76,58,.18),transparent 45%),linear-gradient(135deg,rgba(40,86,62,.22),rgba(7,12,20,.8));overflow:hidden">
+              <svg viewBox="0 0 326 58" width="326" height="58">
+                <path d="M18 44 Q110 8 236 30" fill="none" stroke="#E0BE78" stroke-width="1.2" stroke-dasharray="4 4" opacity=".75"/>
+                <circle cx="18" cy="44" r="5" fill="#7CC49A" stroke="#DDF4E5" stroke-width="1"/>
+                <rect x="230" y="22" width="14" height="14" rx="2" fill="#B34C3A" stroke="#E8836C" stroke-width="1"/>
+                <rect x="268" y="14" width="12" height="12" rx="2" fill="#B34C3A" opacity=".7"/>
+                <circle cx="128" cy="22" r="3" fill="#E0BE78"/>
+                <text x="30" y="36" fill="#7CC49A" font-size="8">我方王城</text>
+                <text x="216" y="50" fill="#E8836C" font-size="8">敌军前哨</text>
+                <text x="282" y="22" fill="#8B9AA8" font-size="8">01</text>
+              </svg>
+            </div>
+            <div style="display:flex;align-items:center;gap:7px;margin-top:6px"><b style="font-size:14px;color:#F4E3B8">1-1 商路清野</b><span class="tag gold">推荐 Lv.1</span><span class="tag green">教学关</span></div>
+            <div class="sec-title" style="margin-top:6px">胜利目标</div>
+            <div style="font-size:9.5px;color:#E5F3EA;margin-top:3px">摧毁敌军前哨 · 抵御 2 波来袭 · 开局金币 220</div>
+            <div class="sec-title" style="margin-top:6px">战术要点<span class="tail">3 条速读，不堆长段</span></div>
+            <div style="font-size:9px;color:#C3CBD1;line-height:1.5;margin-top:3px">
+              <div>① 先调整守备/机动额度，机动队默认跟随英雄。</div>
+              <div>② 先拆敌前哨再回城补兵，城主自动派工入库。</div>
+              <div>③ 北侧木桥可绕开正面，注意弓兵射程与浅滩路线。</div>
+            </div>
+            <div style="display:grid;gap:3px;margin-top:6px">
+              <div class="kv-row" style="height:20px"><span>敌军编制 / 推荐兵力</span><b style="font-size:9.5px">2 营 · 守备 4 / 机动 8</b></div>
+              <div class="kv-row" style="height:20px"><span>城主提示</span><b style="font-size:9.5px">工人自动采运 · 入库后补兵</b></div>
+            </div>
+            <div class="kv-row" style="margin-top:auto;height:26px"><span>预计通关战勋</span><b>+120 · 解锁 1-2 矿点争夺</b></div>
+          </div>
+
+          <!-- 右：出战整备 226 -->
+          <div class="light-steel" style="width:226px;height:277px;padding:10px;display:flex;flex-direction:column;gap:7px">
+            <div class="sec-title">出战整备<span class="tail">局外成长</span></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <div class="avatar" style="width:42px;height:42px;font-size:21px">🛡</div>
+              <div><b style="font-size:11px;color:#F4E3B8">铁卫·赫兰</b><div style="font-size:8.5px;color:#7CC49A;margin-top:2px">当前出战 · Lv.1</div></div>
+            </div>
+            <div class="kv-row" style="height:22px"><span>副官</span><span style="font-size:8.5px;color:#8B9AA8">未指派</span></div>
+            <div class="kv-row" style="height:22px"><span>战力评估</span><b>1,240</b></div>
+            <div class="kv-row" style="height:22px"><span>天赋点</span><b>0</b></div>
+            <div class="kv-row" style="height:22px"><span>圣物装配</span><b>1 / 3</b></div>
+            <div style="display:flex;gap:6px;margin-top:2px"><button class="btn sm" style="flex:1;height:24px">换英雄 ›</button><button class="btn sm" style="flex:1;height:24px">天赋 ›</button></div>
+            <div style="margin-top:auto;font-size:8.5px;color:#8B9AA8;border-top:1px solid rgba(194,154,78,.18);padding-top:6px;line-height:1.5">开局后可随时调编制额度，<br>城主 AI 自动补兵与建造。</div>
+          </div>
+        </div>
+
+        <!-- 出征条 40 -->
+        <div class="launch-bar" style="position:absolute;left:14px;top:344px;width:816px;z-index:15">
+          <div class="desc">本次出征：<b>1-1 商路清野</b> · 铁冠人类 · 铁卫·赫兰 · 目标 摧毁敌军前哨</div>
+          <div class="grow"></div>
+          <span style="font-size:9px;color:#8B9AA8">重置进度</span>
+          <button class="btn primary" style="height:30px;padding:0 18px">开始第 1 关 ▸</button>
+        </div>
+
+        <div class="measure annot-only" style="left:0;top:30px;width:844px;height:25px"><span>① 25px 横向 Tab 轨（替代原 8×40px 竖排按钮）</span></div>
+        <div class="measure annot-only" style="left:14px;top:61px;width:220px;height:277px"><span>② 关卡列 220 × 277（6×42 行）</span></div>
+        <div class="measure annot-only" style="left:244px;top:61px;width:350px;height:277px"><span>③ 简报 350 × 277 · 示意 + 3 条要点</span></div>
+      </div>
+    </div>
+
+    <div class="board-notes">
+      <div class="note-card"><h3>为什么更清爽</h3><div class="callout-list">
+        <div class="callout-row copper"><b>1</b><span>原版右侧 8 个 40px 按钮纵向堆满，占 <b>200×390</b> 且每条只有一个图标 + 文字，视觉重复度高。</span></div>
+        <div class="callout-row green"><b>2</b><span>改为顶部 25px Tab 轨后，右侧 226px 用来放「出战整备」真实数据，<strong>少一层跳转</strong>就能确认英雄/天赋/圣物。</span></div>
+        <div class="callout-row green"><b>3</b><span>原中间长段说明改为「示意条 + 3 条战术要点 + 奖励行」，避免下半屏文字稀疏留白。</span></div>
+      </div></div>
+      <div class="note-card"><h3>布局标注</h3><table class="kv-table">
+        <tr><th>顶轨 / Tab</th><td>30px / 25px（8 标签一行）</td></tr>
+        <tr><th>三栏宽</th><td>220 + 350 + 226，gap 10px</td></tr>
+        <tr><th>关卡行</th><td>220 × 42px，gap 5px</td></tr>
+        <tr><th>底部出征条</th><td>816 × 40px，y=344</td></tr>
+        <tr><th>空白率</th><td>44% → 9%</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 态 B：英雄整备 ══════════════ -->
+  <div class="sheet-body" data-state-view="hero" hidden>
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 战役大厅 · 英雄整备</span><b>HERO ROSTER / 844×390</b></div>
+
+      <div class="game-frame clean-frame" data-frame="hero">
+        <img class="clean-bg" src="assets/menu-backdrop.svg" alt="背景">
+        <div class="clean-veil"></div>
+        <div class="rail" style="position:absolute;left:0;top:0;width:844px;z-index:20">
+          <div class="brand"><div class="crest">♛</div><b>战役模式</b></div>
+          <div class="rail-mid" style="font-size:9px;color:#C3CBD1">战勋 <b style="color:#E0BE78">0</b> · 军功 <b style="color:#E0BE78">0 阶</b></div>
+          <div class="rail-end"><button class="icon-btn x">×</button></div>
+        </div>
+        <div class="tab-rail" style="position:absolute;left:0;top:30px;width:844px;z-index:20">
+          <div class="tab">选关</div><div class="tab on">英雄</div><div class="tab">圣物</div>
+          <div class="tab">天赋</div><div class="tab">成长</div><div class="tab">档案</div>
+          <div class="tab">商店</div><div class="tab">设置</div>
+          <div class="hint">6 名英雄 2×3 满铺 · 右侧直读详情</div>
+        </div>
+
+        <div style="position:absolute;left:14px;top:61px;width:816px;height:277px;display:flex;gap:10px;z-index:10">
+          <div style="width:528px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:8px">
+            <div class="light-steel accent" style="padding:8px;display:flex;gap:8px;align-items:center">
+              <div class="avatar" style="width:40px;height:40px;font-size:20px">🛡</div>
+              <div style="flex:1;min-width:0"><div style="display:flex;gap:5px;align-items:center"><b style="font-size:10.5px;color:#F4E3B8">铁卫·赫兰</b><span class="tag gold" style="font-size:7.5px">出战中</span></div><div style="font-size:8px;color:#C3CBD1;margin-top:3px">生命 · 抗打 · 近身扇形击鼓</div><div style="margin-top:5px"><button class="btn sm" style="height:18px;font-size:8px;padding:0 7px">Lv.1 · 详情</button></div></div>
+            </div>
+            <div class="light-steel" style="padding:8px;display:flex;gap:8px;align-items:center;opacity:.72">
+              <div class="avatar" style="width:40px;height:40px;font-size:20px">🏹</div>
+              <div style="flex:1;min-width:0"><div style="display:flex;gap:5px;align-items:center"><b style="font-size:10.5px;color:#C3CBD1">游侠·艾琳</b><span class="tag steel" style="font-size:7.5px">第 2 关解锁</span></div><div style="font-size:8px;color:#8B9AA8;margin-top:3px">远程 · 风筝 · 精准射击</div><div style="margin-top:5px"><button class="btn sm is-disabled" style="height:18px;font-size:8px;padding:0 7px">未解锁</button></div></div>
+            </div>
+            <div class="light-steel" style="padding:8px;display:flex;gap:8px;align-items:center;opacity:.62">
+              <div class="avatar locked" style="width:40px;height:40px;font-size:20px">✦</div>
+              <div style="flex:1;min-width:0"><b style="font-size:10.5px;color:#C3CBD1">术士·岚</b><div style="font-size:8px;color:#8B9AA8;margin-top:3px">第 7 关解锁 · 法术爆发</div><div style="margin-top:5px"><span class="chip off" style="height:18px;font-size:8px">第 7 关解锁</span></div></div>
+            </div>
+            <div class="light-steel" style="padding:8px;display:flex;gap:8px;align-items:center;opacity:.62">
+              <div class="avatar locked" style="width:40px;height:40px;font-size:20px">✚</div>
+              <div style="flex:1;min-width:0"><b style="font-size:10.5px;color:#C3CBD1">教士·薇拉</b><div style="font-size:8px;color:#8B9AA8;margin-top:3px">第 9 关解锁 · 治疗辅助</div><div style="margin-top:5px"><span class="chip off" style="height:18px;font-size:8px">第 9 关解锁</span></div></div>
+            </div>
+            <div class="light-steel" style="padding:8px;display:flex;gap:8px;align-items:center;opacity:.62">
+              <div class="avatar locked" style="width:40px;height:40px;font-size:20px">🐎</div>
+              <div style="flex:1;min-width:0"><b style="font-size:10.5px;color:#C3CBD1">枪骑·赛琳</b><div style="font-size:8px;color:#8B9AA8;margin-top:3px">卡池招募获得 · 冲锋</div><div style="margin-top:5px"><span class="chip off" style="height:18px;font-size:8px">未获得</span></div></div>
+            </div>
+            <div class="light-steel" style="padding:8px;display:flex;gap:8px;align-items:center;opacity:.62">
+              <div class="avatar locked" style="width:40px;height:40px;font-size:20px">💣</div>
+              <div style="flex:1;min-width:0"><b style="font-size:10.5px;color:#C3CBD1">火炮手·布兰</b><div style="font-size:8px;color:#8B9AA8;margin-top:3px">卡池招募获得 · 攻城</div><div style="margin-top:5px"><span class="chip off" style="height:18px;font-size:8px">未获得</span></div></div>
+            </div>
+          </div>
+
+          <div class="light-steel" style="width:278px;height:277px;padding:10px;display:flex;flex-direction:column;gap:7px">
+            <div class="sec-title">当前出战</div>
+            <div style="display:flex;gap:9px;align-items:center"><div class="avatar" style="width:48px;height:48px;font-size:24px">🛡</div><div><b style="font-size:12px;color:#F4E3B8">铁卫·赫兰</b><div style="font-size:8.5px;color:#C3CBD1;margin-top:2px">生命 / 抗打 / 近身扇形击鼓</div><span class="tag gold" style="margin-top:4px">Lv.1</span></div></div>
+            <div class="kv-row" style="height:22px"><span>生命 / 攻击</span><b>812 / 64</b></div>
+            <div class="kv-row" style="height:22px"><span>护甲 / 移速</span><b>18 / 5.2</b></div>
+            <div style="display:grid;gap:4px">
+              <div class="fn-card"><b>铁壁号令</b><p>短时提升周围友军减伤，城主机动队同步响应。</p></div>
+              <div class="fn-card"><b>裂阵重击</b><p>扇形击退并打断前哨工事，适合拆点起手。</p></div>
+            </div>
+            <div style="margin-top:auto;display:flex;gap:6px"><button class="btn sm" style="flex:1;height:24px">天赋加点</button><button class="btn sm" style="flex:1;height:24px">圣物装配</button></div>
+          </div>
+        </div>
+        <div class="launch-bar" style="position:absolute;left:14px;top:344px;width:816px;z-index:15">
+          <div class="desc">出战整备：<b>铁卫·赫兰</b> · 副官未指派 · 当前战力 <b>1,240</b></div><div class="grow"></div>
+          <button class="btn primary" style="height:30px;padding:0 18px">返回选关并出征 ▸</button>
+        </div>
+      </div>
+    </div>
+    <div class="board-notes">
+      <div class="note-card"><h3>英雄页去空白</h3><ul>
+        <li>原 2×3 卡片下半部分大面积空白、按钮悬空；现每卡固定 <strong>头像 + 定位 + 状态 + 操作</strong> 四段，满高 87px。</li>
+        <li>未解锁英雄用 <b>62–72% 不透明度 + 单行解锁条件</b>，不再铺满整张半透明空卡。</li>
+        <li>右侧详情直读属性与 2 个技能，不必再打开第三层。</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 态 C：随机对战配置 ══════════════ -->
+  <div class="sheet-body" data-state-view="random" hidden>
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 随机对战配置（全选项一屏可见）</span><b>RANDOM SETUP / 844×390</b></div>
+
+      <div class="game-frame clean-frame" data-frame="random">
+        <img class="clean-bg" src="assets/menu-backdrop.svg" alt="背景">
+        <div class="clean-veil"></div>
+        <div class="rail" style="position:absolute;left:0;top:0;width:844px;z-index:20">
+          <div class="brand"><div class="crest">⚑</div><b>随机对战</b><span>出战阵营：铁冠人类</span></div>
+          <div class="rail-mid" style="font-size:9px;color:#8B9AA8">配置实时生效 · 种子可复现</div>
+          <div class="rail-end"><button class="icon-btn x">×</button></div>
+        </div>
+        <div class="tab-rail" style="position:absolute;left:0;top:30px;width:844px;z-index:20">
+          <div class="tab on">对局配置</div><div class="tab">最近对局</div><div class="tab">种子说明</div>
+          <div class="spacer"></div>
+          <div class="hint">8 行 × 30px · 一屏全部选项</div>
+        </div>
+
+        <div style="position:absolute;left:14px;top:61px;width:816px;height:277px;display:flex;gap:10px;z-index:10">
+          <div class="light-steel" style="width:556px;height:277px;padding:8px 10px;display:flex;flex-direction:column;gap:3px">
+            <div style="display:flex;align-items:center;gap:8px;height:30px"><span style="width:68px;font-size:9.5px;color:#E0BE78;font-weight:700">敌方营寨</span><span class="chip">1 个</span><span class="chip on">2 个</span><span class="chip">3 个</span></div>
+            <div style="display:flex;align-items:center;gap:8px;height:30px"><span style="width:68px;font-size:9.5px;color:#E0BE78;font-weight:700">盟友营寨</span><span class="chip">0 个</span><span class="chip on">1 个</span><span class="chip">2 个</span></div>
+            <div style="display:flex;align-items:center;gap:8px;height:30px"><span style="width:68px;font-size:9.5px;color:#E0BE78;font-weight:700">地图类型</span><span class="chip on">标准 1v1</span><span class="chip">三方混战</span><span class="chip">2v2</span><span class="chip">资源争夺</span><span class="chip">岛屿渡口</span><span class="chip">高地要塞</span><span class="chip">隘口长廊</span></div>
+            <div style="display:flex;align-items:center;gap:8px;height:30px"><span style="width:68px;font-size:9.5px;color:#E0BE78;font-weight:700">地貌主题</span><span class="chip on">草原</span><span class="chip">林地</span><span class="chip">沼泽</span><span class="chip">荒漠</span><span class="chip">火山雪岭</span><span class="chip">夜雾密林</span><span class="chip">随机</span></div>
+            <div style="display:flex;align-items:center;gap:8px;height:30px"><span style="width:68px;font-size:9.5px;color:#E0BE78;font-weight:700">节奏档</span><span class="chip">快节奏</span><span class="chip on">标准</span><span class="chip">大图运营</span></div>
+            <div style="display:flex;align-items:center;gap:8px;height:30px"><span style="width:68px;font-size:9.5px;color:#E0BE78;font-weight:700">起手资源</span><span class="chip">贫瘠</span><span class="chip on">标准</span><span class="chip">富庶</span></div>
+            <div style="display:flex;align-items:center;gap:8px;height:30px"><span style="width:68px;font-size:9.5px;color:#E0BE78;font-weight:700">胜负规则</span><span class="chip on">拆光建筑</span><span class="chip">守城</span><span class="chip">波次</span><span class="chip">资源领先</span></div>
+            <div style="display:flex;align-items:center;gap:8px;height:30px"><span style="width:68px;font-size:9.5px;color:#E0BE78;font-weight:700">AI 性格</span><span class="chip">均衡</span><span class="chip on">扩张</span><span class="chip">侵略</span><span class="chip">龟缩</span></div>
+          </div>
+
+          <div class="light-steel" style="width:250px;height:277px;padding:10px;display:flex;flex-direction:column;gap:7px">
+            <div class="sec-title">本局摘要<span class="tail">实时更新</span></div>
+            <div class="kv-row"><span>地图 / 地貌</span><b style="font-size:10px">标准 1v1 · 草原</b></div>
+            <div class="kv-row"><span>敌方 / 盟友</span><b>2 营 / 1 营</b></div>
+            <div class="kv-row"><span>节奏 / 起手</span><b style="font-size:10px">标准 / 标准</b></div>
+            <div class="kv-row"><span>胜负规则</span><b style="font-size:10px">拆光建筑</b></div>
+            <div class="kv-row"><span>AI 性格</span><b style="font-size:10px">扩张型</b></div>
+            <div style="font-size:8.5px;color:#8B9AA8;line-height:1.5">敌方 1–3 个营寨（主寨 + 前哨 + 箭塔），盟友 0–2 个营寨自行出兵；扩张型 AI 会优先占外矿。</div>
+            <div style="margin-top:auto;display:flex;gap:6px;align-items:center">
+              <span style="font-size:9px;color:#C3CBD1">种子 <b style="font-family:var(--font-num);color:#E0BE78">8452-11</b></span>
+              <button class="btn sm" style="margin-left:auto;height:24px">换种子 ↻</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="launch-bar" style="position:absolute;left:14px;top:344px;width:816px;z-index:15">
+          <div class="desc">已选组合：<b>标准 1v1 · 草原 · 敌方 2 营 / 盟友 1 营 · 标准节奏 · 扩张 AI</b></div><div class="grow"></div>
+          <button class="btn primary" style="height:30px;padding:0 18px">开始随机对战 ▸</button>
+        </div>
+
+        <div class="measure annot-only" style="left:14px;top:61px;width:556px;height:277px"><span>① 配置矩阵 556 × 277 · 8 行 × 30px 全部可见</span></div>
+      </div>
+    </div>
+    <div class="board-notes">
+      <div class="note-card"><h3>截断问题修掉了</h3><div class="callout-list">
+        <div class="callout-row copper"><b>1</b><span>原 06-random-hall 中「起手资源 / 胜负规则 / AI 性格」被底部开始条直接盖住，需要滚动才能选。</span></div>
+        <div class="callout-row green"><b>2</b><span>每行压到 <strong>30px</strong>、Chips 高 <strong>21px</strong>，8 行 277px 内排完，开始条另占 40px，互不遮挡。</span></div>
+        <div class="callout-row green"><b>3</b><span>右侧「本局摘要」随选随变，开局前可核对营力、规则与种子。</span></div>
+      </div></div>
+      <div class="note-card"><h3>验收线</h3><ul><li>全部配置项 <strong>0 滚动</strong>可见。</li><li>开始按钮与主配置区间距 <strong>≥ 6px</strong>，无重叠。</li><li>选中态用旧金实底，未选态用轻量细边，<strong>不靠半透明大块</strong>区分。</li></ul></div>
+    </div>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》清爽化设计 · 大厅与配置 · 仅设计稿，不含运行时代码修改</span>
+    <span>对照原图：<a href="../04-hall-levels.png">04-hall-levels</a> / <a href="../05-hall-hero.png">05-hall-hero</a> / <a href="../06-random-hall.png">06-random-hall</a></span>
+  </footer>
+</div>
+<script src="assets/board-tools.js"></script>
+</body>
+</html>
