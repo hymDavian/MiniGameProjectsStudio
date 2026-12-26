@@ -27,6 +27,8 @@ import { RESERVE_KINDS, reserveOf, setReserve, setReservePaused, citySpendPaused
 import { pickContextTip, markContextTipSeen, contextTipStillValid } from '../../systems/contextTips.js';
 import { installV2Tooltips } from './v2Tooltip.js';
 
+const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 // 强引导：只教六个真实动作；目标都是当前可见的具体控件。采运/台账/建造等改为情境提示，不再占强制主线。
 const GUIDE_VIEW = {
     move: { target: '#drill-stick', title: '移动英雄', tip: '拖住左下触区，或按 WASD／方向键' },
@@ -52,8 +54,14 @@ const POINT_ART = {
     market: 'icons/sy-ui-bag.svg',
     mercenaryCamp: 'characters/tgx/buildings/barracks.webp',
 };
-// 兵种面板左侧图标：优先用项目内完整兵种立绘（public/images/units），新阵营没有对应图时退回通用队伍图标。
-const UNIT_ART_IDS = ['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow'];
+// 兵种面板左侧图标：优先用项目内完整兵种立绘（public/images/units），缺图时退回通用队伍图标。
+const UNIT_ART_IDS = ['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow', 'spearman', 'priest', 'catapult', 'knight', 'militia', 'scout', 'ram', 'engineer', 'pyromancer', 'warlock'];
+const FACTION_UNIT_ART = {
+    'wild-clan': ['worker', 'axeman', 'thrower', 'wolf-rider', 'headhunter', 'shaman', 'beast'],
+    'bone-legion': ['worker', 'skeleton', 'bone-archer', 'ghoul', 'death-knight', 'crypt-witch', 'bone-golem'],
+    wildwood: ['worker', 'thorn-guard', 'stalker', 'treant', 'hawk-rider', 'druid', 'ancient-guardian'],
+    'magma-empire': ['worker', 'hammer-infantry', 'musketeer', 'mortar', 'siege-tank', 'sapper', 'fire-bomber', 'magma-beast'],
+};
 // 分点工事三选一：右侧图像按钮。箭塔/兵营/拒马都用项目已复制的 tgx 建筑图。
 const POINT_BUILD_ART = {
     tower: 'characters/tgx/buildings/point-tower.webp',
@@ -68,6 +76,34 @@ const HERO_PORTRAIT = {
         guard: 'images/heroes/hero_guard.webp',
         ranger: 'images/heroes/hero_ranger.webp',
         mage: 'images/heroes/hero_mage.webp',
+        cleric: 'images/heroes/hero_iron-crown_cleric.webp',
+        lancer: 'images/heroes/hero_iron-crown_lancer.webp',
+        gunner: 'images/heroes/hero_iron-crown_gunner.webp',
+        commander: 'images/heroes/hero_iron-crown_commander.webp',
+    },
+    'wild-clan': {
+        'blood-chief': 'images/heroes/hero_wild-clan_blood-chief.webp',
+        'wolf-mother': 'images/heroes/hero_wild-clan_wolf-mother.webp',
+        'prophet-shaman': 'images/heroes/hero_wild-clan_prophet-shaman.webp',
+        beastlord: 'images/heroes/hero_wild-clan_beastlord.webp',
+    },
+    'bone-legion': {
+        'bone-lord': 'images/heroes/hero_bone-legion_bone-lord.webp',
+        lich: 'images/heroes/hero_bone-legion_lich.webp',
+        'banshee-queen': 'images/heroes/hero_bone-legion_banshee-queen.webp',
+        'death-prince': 'images/heroes/hero_bone-legion_death-prince.webp',
+    },
+    wildwood: {
+        'wood-warden': 'images/heroes/hero_wildwood_wood-warden.webp',
+        'wind-runner': 'images/heroes/hero_wildwood_wind-runner.webp',
+        'arch-druid': 'images/heroes/hero_wildwood_arch-druid.webp',
+        'ancient-one': 'images/heroes/hero_wildwood_ancient-one.webp',
+    },
+    'magma-empire': {
+        'forge-prince': 'images/heroes/hero_magma-empire_forge-prince.webp',
+        'musket-captain': 'images/heroes/hero_magma-empire_musket-captain.webp',
+        'flame-priest': 'images/heroes/hero_magma-empire_flame-priest.webp',
+        'siege-lord': 'images/heroes/hero_magma-empire_siege-lord.webp',
     },
 };
 const HERO_FALLBACK_ICON = 'images/icon/generated_20261215_171841_ab0253.webp';
@@ -263,6 +299,7 @@ export class CampaignUi extends UiComponent {
         this.buildTechTree();
         this.buildPlans();
         this.buildRecruitButtons();
+        this.refreshFactionHubArt();
         const relicPager = createPager(this.els.relics, { size: 12, label: '圣物' });
         if (this.els.relicPager && relicPager.nav) this.els.relicPager.appendChild(relicPager.nav);
         this.pagers = {
@@ -313,7 +350,16 @@ export class CampaignUi extends UiComponent {
             this.els.dock.addEventListener('click', onDockClick, true);
             this.disposers.push(() => this.els.dock.removeEventListener('click', onDockClick, true));
         }
-        if (this.els.more) this.on(this.els.more, 'click', () => { if (this.app.state.state === 'playing') this.openDrawer('more'); });
+        if (this.els.more) {
+            // 捕获阶段拦住冒泡：抽屉打开时点「补给」会先 openDrawer，若再冒泡到遮罩关闭逻辑，刚打开的补给页会被同一轮点击关掉。
+            const onMoreClick = event => {
+                if (this.app.state.state !== 'playing') return;
+                event.stopPropagation();
+                this.openDrawer('more');
+            };
+            this.els.more.addEventListener('click', onMoreClick, true);
+            this.disposers.push(() => this.els.more.removeEventListener('click', onMoreClick, true));
+        }
         if (this.els.drawerBack) this.on(this.els.drawerBack, 'click', () => {
             if (this.drawerParent) this.openDrawer(this.drawerParent);
             else this.closeDrawer();
@@ -388,7 +434,8 @@ export class CampaignUi extends UiComponent {
                 this.el.classList.remove('cc-drawer-open');
                 return;
             }
-            if (event.target.closest('.cc-drawer, .cc-sketch-foot, #campaign-vault-pop, #cc-point-menu')) return;
+            // 点 HUD 控件是操作该控件：补给/金库/左列/小地图/资源条等不走遮罩关闭，避免刚打开的面板被同一轮点击收起。
+            if (event.target.closest('.cc-drawer, .cc-sketch-foot, #campaign-vault-pop, #cc-point-menu, #campaign-more, #campaign-vault, .cc-left-stack, .cc-minimap-rail, .cc-res, .cc-target-card, .cc-mix-modal, .cc-more-btn')) return;
             this.closeDrawer();
         });
         this.on(window, 'keydown', event => this.onHudEscape(event));
@@ -490,8 +537,8 @@ export class CampaignUi extends UiComponent {
                 const value = option.value;
                 const disabled = !playing || !value;
                 const active = value && value === select.value;
-                return '<button type="button" class="cc-chip cc-command-chip' + (active ? ' is-active' : '') + '" data-command-target="' + value + '"'
-                    + (disabled ? ' disabled' : '') + '>' + option.textContent + '</button>';
+                return '<button type="button" class="cc-chip cc-command-chip' + (active ? ' is-active' : '') + '" data-command-target="' + esc(value) + '"'
+                    + (disabled ? ' disabled' : '') + '>' + esc(option.textContent) + '</button>';
             }).join('');
             return;
         }
@@ -881,7 +928,31 @@ export class CampaignUi extends UiComponent {
         this.buildTechTree();
         this.buildPlans();
         this.buildRecruitButtons();
+        this.refreshFactionHubArt();
         if (this.pagers && this.pagers.relics && this.pagers.relics.first) this.pagers.relics.first();
+    }
+    refreshFactionHubArt() {
+        if (!this.el) return;
+        const faction = this.contentFactionId || activeFactionId(this.progress);
+        const fallback = {
+            tower: 'characters/tgx/buildings/tower.webp',
+            barracks: 'characters/tgx/buildings/barracks.webp',
+            keep: 'characters/tgx/buildings/keep.webp',
+        };
+        this.el.querySelectorAll('[data-hub-building]').forEach(img => {
+            const kind = img.getAttribute('data-hub-building');
+            let url = '';
+            if (faction && faction !== 'iron-crown') {
+                url = uiArtUrl('characters/tgx/buildings/' + faction + '-' + kind + '.webp');
+            }
+            if (!url) url = uiArtUrl(fallback[kind] || '');
+            if (url) img.src = url;
+        });
+        const heroImg = this.el.querySelector('img[data-hub-hero]');
+        if (heroImg) {
+            const heroId = (this.progress && this.progress.hero) || '';
+            heroImg.src = heroPortrait(faction, heroId);
+        }
     }
     buildLevels() {
         this.els.levels.innerHTML = this.content.levels.map(level => `
@@ -983,7 +1054,6 @@ export class CampaignUi extends UiComponent {
         if (!box) return;
         const factionId = activeFactionId(this.progress);
         const kinds = randomBattleUnitsOf(factionId);
-        const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         box.innerHTML = kinds.map(kind => `<button class="cc-order" id="campaign-recruit-${esc(kind)}" data-recruit-kind="${esc(kind)}" type="button" hidden></button>`).join('');
         this.recruitRefs = kinds.map(kind => ({ kind, button: box.querySelector('[data-recruit-kind="' + esc(kind) + '"]') }));
     }
@@ -1005,9 +1075,18 @@ export class CampaignUi extends UiComponent {
         const pool = unitsOf(activeFactionId(this.progress));
         const kindsAll = this.content.mixKinds.map(kind => Object.assign({}, kind, { type: pool[kind.id] || {} }));
         const worker = { id: 'worker', name: '工人', type: pool.worker || {}, workerOnly: true };
-        const unitArt = id => (activeFactionId(this.progress) === 'iron-crown' && UNIT_ART_IDS.indexOf(id) !== -1)
-            ? publicAsset('images/units/unit_ally_' + id + '.webp')
-            : uiArtUrl('icons/sy-ui-party.svg');
+        const unitArt = id => {
+            const faction = activeFactionId(this.progress);
+            if (faction === 'iron-crown') {
+                return UNIT_ART_IDS.indexOf(id) !== -1
+                    ? publicAsset('images/units/unit_ally_' + id + '.webp')
+                    : uiArtUrl('icons/sy-ui-party.svg');
+            }
+            const known = FACTION_UNIT_ART[faction] || [];
+            return known.indexOf(id) !== -1
+                ? publicAsset('images/units/unit_ally_' + faction + '_' + id + '.webp')
+                : uiArtUrl('icons/sy-ui-party.svg');
+        };
         const card = (kind, locked) => `<button class="cc-unit-card${kind.workerOnly ? ' is-worker' : ''}" type="button" data-unit-card="${kind.id}" id="cc-unit-card-${kind.id}"${locked ? ' disabled' : ''} title="${kind.name}">`
             + `<img class="cc-unit-art" src="${unitArt(kind.id)}" alt="" loading="lazy" draggable="false">`
             + `<b>${kind.name}</b><small class="cc-unit-level" id="cc-unit-level-${kind.id}">${kind.workerOnly ? '工' : '停'}</small>`
@@ -1510,7 +1589,7 @@ export class CampaignUi extends UiComponent {
             if (this.els.contextArt) this.els.contextArt.innerHTML = images.map(src => '<img class="cc-context-img" src="' + src + '" alt="">').join('');
         }
         el.dataset.tip = tip.id || '';
-        el.classList.toggle('is-alert', tip.tone === 'alert' || tip.tone === 'blocker');
+        el.classList.remove('is-alert');
         el.hidden = false;
     }
     renderContextTip(world, state) {

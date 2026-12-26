@@ -1,0 +1,46 @@
+export const WILDWOOD_FACTION = 'wildwood';
+
+export const WILDWOOD_HEROES = {
+    'wood-warden': {
+        id: 'wood-warden', factionId: WILDWOOD_FACTION, name: '林卫·瑟兰', title: '荆棘光环',
+        brief: '前排光环与树人般扎根守点，吸引火力。',
+        hpMul: 1.1, speedMul: 0.94, attackMul: 1.02, rangeMul: 0.95,
+        attackType: 'normal', armorType: 'heavy',
+        aura: { taken: 0.11, regen: 0.01 },
+        skillName: '盾击', skill: { kind: 'shield', rangeMul: 1.02 }, skillMul: 1, unlockLevel: 1,
+        rootCapable: true,
+        skill2Name: '荆棘壳', skill2: { kind: 'guarding-stance', name: '荆棘壳', cooldown: 17, seconds: 3.2, reduce: 0.42, allyReduce: 0.16, radius: 175 },
+        skill3Name: '树人唤援', skill3: { kind: 'iron-quake', name: '树人唤援', cooldown: 24, radius: 195, damageMul: 1.15, stun: 1.3, knockback: 38 },
+    },
+    'wind-runner': {
+        id: 'wind-runner', factionId: WILDWOOD_FACTION, name: '风行·莉娅', title: '穿林',
+        brief: '高机动穿透箭；静止片刻进入林间隐身。',
+        hpMul: 0.78, speedMul: 1.18, attackMul: 0.95, rangeMul: 1.7,
+        attackType: 'pierce', armorType: 'light',
+        aura: { move: 0.12 },
+        skillName: '穿林箭', skill: { kind: 'piercing-arrow', rangeMul: 2.7, halfWidthMul: 0.14 }, skillMul: 1.08, unlockLevel: 2,
+        stealthCapable: true,
+        skill2Name: '疾风连射', skill2: { kind: 'rapid-volley', name: '疾风连射', cooldown: 14, shots: 5, interval: 0.13, damageMul: 0.7, range: 255 },
+        skill3Name: '缚根陷阱', skill3: { kind: 'thorn-trap', name: '缚根陷阱', cooldown: 21, range: 310, radius: 120, seconds: 4, interval: 0.7, damageMul: 0.5, rootSeconds: 1.1 },
+    },
+    'arch-druid': {
+        id: 'arch-druid', factionId: WILDWOOD_FACTION, name: '大德鲁伊·伊林', title: '变形',
+        brief: '群疗与扎根弓射；可扎根化为林哨。',
+        hpMul: 0.86, speedMul: 0.96, attackMul: 1.15, rangeMul: 1.28,
+        attackType: 'magic', armorType: 'light',
+        aura: { regen: 0.016, taken: 0.06 },
+        skillName: '自然之触', skill: { kind: 'ash-curse', rangeMul: 1.7, radiusMul: 0.55 }, skillMul: 1.22, unlockLevel: 3,
+        rootCapable: true,
+        skill2Name: '回春阵', skill2: { kind: 'rejuvenation', name: '回春阵', cooldown: 16, amount: 0.28, radius: 210 },
+        skill3Name: '缠绕根须', skill3: { kind: 'thorn-trap', name: '缠绕根须', cooldown: 24, range: 300, radius: 135, seconds: 3.8, interval: 0.65, damageMul: 0.48, rootSeconds: 1.2 },
+    },
+    'ancient-one': {
+        id: 'ancient-one', factionId: WILDWOOD_FACTION, name: '古树之心·沃尼', title: '古树', gacha: true,
+        brief: '卡池英雄：沉重扎根火力压制。',
+        hpMul: 1.15, speedMul: 0.88, attackMul: 1.05, rangeMul: 1.1, unlockLevel: 99,
+        attackType: 'magic', armorType: 'heavy', aura: { taken: 0.14 },
+        skill: { kind: 'shield', rangeMul: 1.05 }, rootCapable: true,
+        skill2: { kind: 'guarding-stance', name: '树皮甲', cooldown: 18, seconds: 3.5, reduce: 0.45, allyReduce: 0.14, radius: 170 },
+        skill3: { kind: 'flame-storm', name: '孢子风暴', cooldown: 26, range: 290, radius: 128, seconds: 3.6, interval: 0.52, damageMul: 0.55 },
+    },
+};

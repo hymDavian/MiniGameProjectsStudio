@@ -7,7 +7,7 @@ export const INVENTORY_LIMIT = ROSTER_RULES.inventoryLimit;
 export const SLOT_UPGRADE_RULES = { max: Infinity, step: 0.12, costBase: 2 };
 export function slotUpgradeCost(level) { const cur = Math.max(0, Math.floor(Number(level) || 0)); return SLOT_UPGRADE_RULES.costBase * (cur + 1); }
 export function slotUpgradeMul(level) { return 1 + Math.max(0, Math.floor(Number(level) || 0)) * SLOT_UPGRADE_RULES.step; }
-// 军功阶：战勋的无限去向。天赋只有 21 项，点满后战勋继续升阶：每阶全体部队与英雄攻击、生命 +0.5%，
+// 军功阶：战勋的无限去向。天赋只有 18 项，点满后战勋继续升阶：每阶全体部队与英雄攻击、生命 +0.5%，
 // 消耗逐阶递增且不封顶（第 n 阶 = base + step × n），后期一直有得花、也一直有小幅收益。
 export const RANK_RULES = {
     base: 10, step: 5, perRank: 0.005,

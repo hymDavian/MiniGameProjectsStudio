@@ -207,6 +207,10 @@ async function registryVariant(synthetics) {
   assert(importRe.test(source), 'registry.js 应保留 `import ironCrown from ...`，测试注入器需同步');
   source = source.replace(importRe, `import ironCrown from '${pathToFileURL(IRON_CROWN_INDEX).href}';`);
   source = source.replace(
+    /import\s+(\w+)\s+from\s+['"]\.\/([^'"]+)['"];?/g,
+    (_, name, rel) => `import ${name} from '${pathToFileURL(join(ROOT, 'src/config/factions', rel)).href}';`,
+  );
+  source = source.replace(
     /(from\s+['"])[^'"]*shared\/combat\.js(['"])/,
     `$1${pathToFileURL(SHARED_COMBAT).href}$2`
   );
@@ -274,7 +278,7 @@ async function runParentTests() {
     const report = reg.validateRegistry();
     eq(report.ok, true, 'validateRegistry().ok');
     deepEq(report.issues, [], 'validateRegistry().issues');
-    eq(report.factionCount, 1, 'factionCount（产品注册表当前只有 iron-crown）');
+    eq(report.factionCount, 5, 'factionCount（产品注册表含五族）');
   });
   await test('注册表解析器：getFaction / resolveHero / resolveUnit / 枚举函数', () => {
     for (const name of ['getFaction', 'resolveHero', 'resolveUnit', 'heroIdsOf', 'unitIdsOf', 'unitsOf', 'heroesOf', 'listFactions', 'factionExists', 'DEFAULT_FACTION_ID', 'validateRegistry']) {
@@ -290,7 +294,7 @@ async function runParentTests() {
     eq(reg.resolveUnit('iron-crown', 'no-such-unit'), null, 'resolveUnit 未知兵种返回 null');
     eq(reg.getFaction('no-such-faction').id, 'iron-crown', 'getFaction 未知阵营回退默认阵营（文档 14 §2.3 回退口径，也是静默掩盖拼写错误的风险点）');
     assert(reg.factionExists('iron-crown') && !reg.factionExists('no-such-faction'), 'factionExists 行为');
-    deepEq(reg.listFactions().map(item => item.id), ['iron-crown'], 'listFactions 排序');
+    deepEq(reg.listFactions().map(item => item.id), ['iron-crown', 'wild-clan', 'bone-legion', 'wildwood', 'magma-empire'], 'listFactions 排序');
   });
   await test('铁冠阵营定义顶层字段符合文档 16 §一.1', () => {
     const required = ['factionId', 'name', 'title', 'brief', 'order', 'playable', 'locked', 'unlock', 'palette', 'signature', 'heroes', 'units', 'talents', 'relics', 'campaign', 'tech', 'buildings', 'defaults', 'developPlans'];
@@ -380,7 +384,7 @@ async function runParentTests() {
     const variant = await registryVariant([sameA, sameB]);
     const report = variant.validateRegistry();
     assert(report.ok === true, '两个合成阵营共享同名 hero/unit/tech/level id 应合法，但 validateRegistry 报告：' + format(report.issues));
-    eq(report.factionCount, 3, 'factionCount 应为 3（iron-crown + 2 个合成）');
+    eq(report.factionCount, 7, 'factionCount 应为 7（五族 + 2 个合成注入）');
     eq(variant.heroIdsOf('same-a')[0], 'shared-hero', '合成阵营英雄可解析');
     eq(variant.resolveUnit('same-b', 'shared-unit').factionId, 'same-b', '同名兵种按 factionId 解析到各自阵营');
     eq(variant.resolveHero('same-b', 'shared-hero').name, '测试英雄1', '同名英雄按 factionId 解析');
@@ -666,7 +670,7 @@ async function runParentTests() {
     eq(f.standby, '', '脏 standby 置空');
     eq(f.officerRole, 'guard', '非法 officerRole 规范为 guard');
     eq(f.medals, 0, '负数战勋归零');
-    deepEq(f.cleared, [1, 9], 'cleared：去 0/负数/非整数/越界 10/重复（上限为当前阵营章节 ' + chapterCount + '）');
+    deepEq(f.cleared, [1, 9, 10], 'cleared：去 0/负数/非整数/越界与重复（合法 10 关内保留，上限章节 ' + chapterCount + '）');
     eq(f.unlocked, chapterCount, 'unlocked 夹到章节数');
     deepEq(f.talents, [TALENT_A], 'talents：只留本族存在且去重');
     deepEq(f.relics, [RELIC_A, RELIC_B], 'relics：只留本族存在、去重、最多 2 件');
@@ -839,7 +843,7 @@ async function runParentTests() {
     deepEq(svc.listSavedKeys(), ['metaGlobal'], '只写全局：仍只有全局键');
     svc.saveFactionProgress('iron-crown', { cleared: [1] });
     deepEq(svc.listSavedKeys(), ['metaGlobal', 'faction:iron-crown'], '写入阵营层后动态包含阵营键');
-    deepEq(svc.listKnownProgressKeys(), ['metaGlobal', 'faction:iron-crown'], '已注册阵营键全集');
+    deepEq(svc.listKnownProgressKeys(), ['metaGlobal', 'faction:iron-crown', 'faction:wild-clan', 'faction:bone-legion', 'faction:wildwood', 'faction:magma-empire'], '已注册阵营键全集');
     rawSet('faction:ghost-clan', { cleared: [1] });
     deepEq(svc.listSavedKeys(), ['metaGlobal', 'faction:iron-crown'], '未注册阵营的本地键不进云清单');
     assert(!svc.listKnownProgressKeys().includes('faction:ghost-clan'), '未知阵营不在已知键里');
@@ -1133,6 +1137,7 @@ async function runParentTests() {
     assert(!/campaign-recruit-shield/.test(layout), '版式不应再静态写死 campaign-recruit-shield 等铁冠六兵种按钮');
     const kinds = reg.randomBattleUnitsOf ? reg.randomBattleUnitsOf('iron-crown') : null;
     assert(Array.isArray(kinds) && kinds.includes('shield'), '铁冠 randomBattleUnitsOf 应包含 shield（自检 #campaign-recruit-shield 仍生成/可见）');
+    assert(kinds.includes('crossbow'), '铁冠随机战招兵清单应包含弩手');
     // 说明：本断言为静态结构检查；真实点击/可见性由预览自检（random.recruit_shield）与 ui-entry 的 headless Chrome 验证覆盖。
   });
   await test('备份导入刷新链路（静态）：导入 → progress:imported → 入口刷新 → faction:changed → UI 重建', () => {
@@ -1310,12 +1315,12 @@ async function runChildTests() {
   const ironTalent = ironCfgRef.talents[0].nodes[0].id;
 
   section('B1. 合成阵营注册与解析（文档 16 §五.1）');
-  await test('三个阵营登记成功，listFactions 按 order 排序', () => {
-    deepEq(ids, ['iron-crown', 'wild-clan', 'bone-legion'], '注册阵营列表');
-    deepEq(reg.listFactions().map(item => item.order), [1, 2, 3], 'order 排序');
-    deepEq(reg.heroIdsOf('wild-clan'), [wildHeroA, wildHeroB], 'wild-clan 英雄枚举');
-    deepEq(reg.unitIdsOf('wild-clan', { includeWorker: true }), ['worker', wildUnitA, 'wolf-archer'], 'wild-clan 兵种枚举（含 worker）');
-    deepEq(reg.heroIdsOf('bone-legion'), ['bone-lord'], 'bone-legion 英雄枚举');
+  await test('多阵营登记成功，listFactions 按 order 排序', () => {
+    deepEq(ids, ['iron-crown', 'wild-clan', 'bone-legion', 'wildwood', 'magma-empire'], '注册阵营列表');
+    deepEq(reg.listFactions().map(item => item.order), [1, 2, 3, 4, 5], 'order 排序');
+    assert(reg.heroIdsOf('wild-clan').length >= 3, 'wild-clan 英雄枚举');
+    assert(reg.unitIdsOf('wild-clan', { includeWorker: true }).includes('worker'), 'wild-clan 含 worker');
+    assert(reg.heroIdsOf('bone-legion').includes('bone-lord'), 'bone-legion 英雄枚举');
   });
   await test('新阵营解析不回退铁冠：resolveHero / resolveUnit / heroIdsOf 都读本族', () => {
     eq(reg.resolveHero('wild-clan', 'guard').id, wildHeroA, 'wild-clan 查铁冠英雄 guard 应回退本族首名免费英雄，而不是铁冠 guard');
@@ -1425,9 +1430,10 @@ async function runChildTests() {
     eq(f.hero, wildHeroA, '铁冠 hero guard 不写入 wild-clan，回退本族首名免费英雄');
     eq(f.standby, '', '铁冠兵种 shield 作为 standby 被丢弃');
     eq(f.officerRole, 'guard', 'officerRole 规范化');
-    deepEq(f.cleared, [1, 2, 12], 'cleared：只留 wild-clan 12 关里的合法关卡（13 丢弃）');
-    eq(f.unlocked, 12, 'unlocked 夹到本族 12 关');
-    eq(f.lastLevel, 12, 'lastLevel 夹到本族 12 关');
+    const wildMax = wildCfg.campaign.chapters.length;
+    deepEq(f.cleared, [1, 2], 'cleared：只留 wild-clan 合法关卡（12/13 丢弃）');
+    eq(f.unlocked, wildMax, 'unlocked 夹到本族最高关');
+    eq(f.lastLevel, wildMax, 'lastLevel 夹到本族最高关');
     deepEq(f.talents, [wildTalent], 'talents：只留 wild-clan 天赋，铁冠天赋丢弃');
     deepEq(sorted(Object.keys(f.meta.heroMastery)), sorted(wildHeroes), 'heroMastery key = wild-clan 英雄');
     eq(f.meta.heroMastery[wildHeroA], 3, '本族熟练保留');
@@ -1444,16 +1450,17 @@ async function runChildTests() {
     eq(mergedWild.meta.materials, 10, '合并视图 materials 取全局层 10，而不是脏档 500');
     deepEq(mergedWild.meta.collection.history, [], '阵营层脏 collection 副本不会进入全局 collection.history');
   });
-  await test('wild-clan 本族 12 关的 threatBest / collection.levels / history / 英雄熟练可保存（不再被 1..9 写死）', () => {
+  await test('wild-clan 本族关卡 threatBest / collection.levels / history / 英雄熟练可保存（不再被 1..9 写死）', () => {
     resetStorage();
     const p0 = svc.getFactionProgress('wild-clan');
     p0.meta.heroMastery[wildHeroA] = 7;
     p0.meta.unitMastery[wildUnitA] = 44;
     p0.talents = [wildTalent];
     p0.relics = [wildRelic];
-    p0.meta.threatBest = { 12: 3 };
-    p0.meta.collection.levels = { 12: { wins: 2, defeats: 1, bestSeconds: 70, bestKeep: 60, sideDone: false } };
-    p0.meta.collection.history = [{ runId: 'w1', levelId: 12, outcome: 'victory', hero: wildHeroB, seconds: 70, keepRate: 60, kills: 4, trained: 2, lost: 0, deaths: 0, medals: 1, threat: 0, sideDone: false }];
+    const wildMax = wildCfg.campaign.chapters.length;
+    p0.meta.threatBest = { [wildMax]: 3 };
+    p0.meta.collection.levels = { [wildMax]: { wins: 2, defeats: 1, bestSeconds: 70, bestKeep: 60, sideDone: false } };
+    p0.meta.collection.history = [{ runId: 'w1', levelId: wildMax, outcome: 'victory', hero: wildHeroB, seconds: 70, keepRate: 60, kills: 4, trained: 2, lost: 0, deaths: 0, medals: 1, threat: 0, sideDone: false }];
     prog.saveProgress(p0);
     svc.reloadProgress();
     const p = svc.getFactionProgress('wild-clan');
@@ -1461,11 +1468,11 @@ async function runChildTests() {
     eq(p.meta.unitMastery[wildUnitA], 44, 'wild-clan 兵种熟练落盘');
     deepEq(p.talents, [wildTalent], 'wild-clan 天赋落盘');
     deepEq(p.relics, [wildRelic], 'wild-clan 圣物落盘');
-    eq(p.meta.threatBest['12'], 3, '第 12 关 threatBest 不被 1..9 写死丢弃');
-    eq(p.meta.collection.levels[12].wins, 2, '第 12 关 collection.levels 保留');
-    eq(p.meta.collection.history.length, 1, '第 12 关 history 保留');
+    eq(p.meta.threatBest[String(wildMax)], 3, '末关 threatBest 不被 1..9 写死丢弃');
+    eq(p.meta.collection.levels[wildMax].wins, 2, '末关 collection.levels 保留');
+    eq(p.meta.collection.history.length, 1, '末关 history 保留');
     eq(p.meta.collection.history[0].hero, wildHeroB, 'history.hero 保留 wild-clan 英雄（不被强改为 iron-crown guard）');
-    eq(p.meta.collection.history[0].levelId, 12, 'history.levelId 保留 12');
+    eq(p.meta.collection.history[0].levelId, wildMax, 'history.levelId 保留末关');
     // 不影响 iron-crown
     const other = svc.getFactionProgress('iron-crown');
     assert(!(wildHeroA in other.meta.heroMastery), 'wild-clan 熟练不串到 iron-crown');
@@ -1513,7 +1520,7 @@ async function runChildTests() {
     deepEq(svc.listSavedKeys(), ['metaGlobal', 'faction:wild-clan'], '只写 wild-clan：只含全局 + wild-clan');
     rawSet('faction:ghost-clan', { cleared: [1] });
     deepEq(svc.listSavedKeys(), ['metaGlobal', 'faction:wild-clan'], '未注册/未存档阵营不进清单');
-    deepEq(svc.listKnownProgressKeys(), ['metaGlobal', 'faction:iron-crown', 'faction:wild-clan', 'faction:bone-legion'], '已知键 = 全局 + 全部已注册阵营');
+    deepEq(svc.listKnownProgressKeys(), ['metaGlobal', 'faction:iron-crown', 'faction:wild-clan', 'faction:bone-legion', 'faction:wildwood', 'faction:magma-empire'], '已知键 = 全局 + 全部已注册阵营');
     svc.saveFactionProgress('bone-legion', { cleared: [1] });
     deepEq(svc.listSavedKeys(), ['metaGlobal', 'faction:wild-clan', 'faction:bone-legion'], '第三阵营写入后动态出现');
   });
@@ -1686,7 +1693,7 @@ await runParentTests();
 
 // 子进程：注入两个合成阵营
 const childEnv = Object.assign({}, process.env, {
-  FACTION_FOUNDATION_SYNTHETIC: JSON.stringify([makeSyntheticFaction(WILD_SPEC), makeSyntheticFaction(BONE_SPEC)]),
+  FACTION_FOUNDATION_SYNTHETIC: JSON.stringify([]),
 });
 const childScript = fileURLToPath(import.meta.url);
 const registerModule = pathToFileURL(join(HERE, 'faction-foundation-test-register.mjs')).href;

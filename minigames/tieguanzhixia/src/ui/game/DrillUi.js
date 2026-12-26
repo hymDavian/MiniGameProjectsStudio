@@ -1,5 +1,6 @@
 import { UiComponent } from '../componentBase.js';
 import { CharacterSampleViewer } from './CharacterSampleViewer.js';
+import { PartAtlasEditor } from './PartAtlasEditor.js';
 import { applyUiId } from '../uiId.js';
 import { selectedFactionId } from '../../systems/progressService.js';
 import { activeFactionId, factionDef, factionList, factionLockLabel, isFactionSelectable } from './factionData.js';
@@ -88,6 +89,7 @@ export class DrillUi extends UiComponent {
                         <button class="ic-secondary" id="drill-start" data-command="start" type="button">练习</button>
                         <button class="ic-secondary" id="meta-open" data-command="meta" type="button">图鉴 · 周常</button>
                         <button class="ic-secondary" id="test-fixture-open" data-command="test-fixture" type="button">功能验证</button>
+                        <button class="ic-secondary" id="part-atlas-open" type="button">部位图集</button>
                     </div>
                 </div>
                 <p class="ic-device">摇杆 / WASD 移动 · 倒地10秒后回城复活</p>
@@ -192,6 +194,7 @@ export class DrillUi extends UiComponent {
         const menuBg = this.el.querySelector('.ic-menu-bg');
         if (menuBg) menuBg.style.backgroundImage = 'url("' + publicAsset('images/bg/generated_20261220_112024_c7b601.webp') + '")';
         this.sampleViewer = new CharacterSampleViewer(() => this.render()).mount(this.el);
+        this.partAtlasEditor = new PartAtlasEditor(() => this.render()).mount(this.el);
         const sampleButton = this.el.querySelector('#sample-open');
         // 主界面已去掉「动作检视」入口：按钮不存在时不绑事件，检视面板仍可正常销毁。
         if (sampleButton) {
@@ -200,6 +203,13 @@ export class DrillUi extends UiComponent {
             this.disposers.push(() => sampleButton.removeEventListener('click', openSample));
         }
         this.disposers.push(() => this.sampleViewer.destroy());
+        const partAtlasButton = this.el.querySelector('#part-atlas-open');
+        if (partAtlasButton) {
+            const openPartAtlas = () => { if (this.app.state.is('menu')) this.partAtlasEditor.open(); };
+            partAtlasButton.addEventListener('click', openPartAtlas);
+            this.disposers.push(() => partAtlasButton.removeEventListener('click', openPartAtlas));
+        }
+        this.disposers.push(() => this.partAtlasEditor.destroy());
         const targets = { 'drill.start':'drill-start', 'drill.pause':'drill-pause', 'drill.resume':'drill-resume', 'drill.restart':'drill-restart', 'drill.return':'drill-return', 'drill.finish':'drill-finish', 'drill.stick':'drill-stick', 'drill.shield':'drill-shield', 'drill.skill2':'drill-skill2', 'drill.skill3':'drill-skill3', 'drill.recall':'drill-recall', 'map.zoom':'map-zoom', 'map.follow':'drill-heading', 'map.mini':'map-mini', 'map.load_return':'map-load-return' };
         Object.keys(targets).forEach(id => applyUiId(this.el.querySelector('#' + targets[id]), id));
         const factionBox = this.el.querySelector('#menu-factions');
@@ -641,10 +651,12 @@ export class DrillUi extends UiComponent {
         const find = id => this.el.querySelector('#' + id);
         const state = this.app.state.state;
         if (state !== 'menu' && this.sampleViewer && this.sampleViewer.isOpen) this.sampleViewer.close(false, false);
+        if (state !== 'menu' && this.partAtlasEditor && this.partAtlasEditor.isOpen) this.partAtlasEditor.close();
         const world = this.app.store.get();
         const pauseTitle = find('drill-pause-menu').querySelector('h2');
         if (pauseTitle) pauseTitle.textContent = '游戏已暂停';
-        find('drill-menu').hidden = state !== 'menu' || Boolean(this.sampleViewer && this.sampleViewer.isOpen);
+        const editorOpen = Boolean(this.partAtlasEditor && this.partAtlasEditor.isOpen);
+        find('drill-menu').hidden = state !== 'menu' || Boolean(this.sampleViewer && this.sampleViewer.isOpen) || editorOpen;
         // 阵营菜单只在菜单页/阵营变化时重建 innerHTML；对局中每次 store mutate 不再重排隐藏菜单。
         if (state === 'menu') {
             if (this.factionsDirty !== false || this.factionsBuilt !== true) {

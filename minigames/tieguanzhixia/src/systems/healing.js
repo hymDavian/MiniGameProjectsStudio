@@ -3,6 +3,15 @@
 // 敌方只扫 world.enemies。数值/阈值/计时/统计键与两模式旧实现一致；特效表现由 onEffect 回调保持模式原样。
 import { healableUnits } from './battleRules.js';
 import { fireShot } from './projectiles.js';
+import { areHostile } from './randomBattleDiplomacy.js';
+
+function enemyMedicMayHeal(world, healer, other) {
+    if (!world || !world.diplomacy || !world.diplomacy.enabled) return true;
+    const healerFaction = healer && healer.faction;
+    const otherFaction = other && other.faction;
+    if (!healerFaction || !otherFaction || healerFaction === otherFaction) return true;
+    return !areHostile(world, healerFaction, otherFaction);
+}
 
 /**
  * 推进一个医疗单位的一次治疗判定。
@@ -25,6 +34,7 @@ export function healNearby(world, healer, dt, { side = 'ally', onEffect } = {}) 
     if (enemySide) {
         for (const other of world.enemies || []) {
             if (!other || !other.alive || other === healer) continue;
+            if (!enemyMedicMayHeal(world, healer, other)) continue;
             consider(other, other.health, other.maxHealth);
         }
     } else {

@@ -102,7 +102,8 @@ async function runLayoutTests() {
     section('B. POINT_MENU 左右列结构');
     await test('B1 POINT_MENU：.cc-point-left 包 head+actions；#cc-point-builds 在右列且初始 hidden；三点位菜单仍 fixed 底栏', () => {
         const block = pointMenuBlock();
-        assert(/<div class="cc-point-left">/.test(block), '.cc-point-left 左列');
+        assert(/<div class="cc-point-left">/.test(block) && /cc-point-row/.test(block), '.cc-point-row + 左列');
+        assert(/id="cc-point-close"/.test(block), '关闭钮');
         assert(/id="cc-point-actions"/.test(block) && /id="cc-point-builds"/.test(block), 'actions + builds 容器');
         assert(block.indexOf('cc-point-left') < block.indexOf('cc-point-builds'), 'left 在 builds 前');
         assert(/<div class="cc-point-builds" id="cc-point-builds" hidden><\/div>/.test(block), 'builds 初始 hidden');
@@ -208,12 +209,14 @@ async function runRenderTests() {
 async function runCssTests() {
     section('E. 尺寸/布局 CSS');
     await test('E1 CSS：菜单 480/右列 232/三列卡/art 48/卡 92；窄屏≤520 纵排、卡 78/art 38；无旧 206/208/190/186 覆盖；无横向滚动依据', () => {
-        assert(/\.cc-point-menu \{ width: min\(480px, calc\(100vw - 28px\)\); flex-direction: row; align-items: stretch; gap: 10px; \}/.test(css), '菜单 480 横向');
+        assert(/\.cc-point-menu \{ width: min\(480px, calc\(100vw - 28px\)\);/.test(css), '菜单 480 宽');
+        assert(/\.cc-point-row \{ display: flex; flex-direction: row; align-items: stretch; gap: 10px;/.test(css), '内容区横向');
+        assert(/\.cc-point-close \{[\s\S]{0,120}position: absolute;[\s\S]{0,80}right: 6px/.test(css), '关闭钮固定右上角');
         assert(/\.cc-point-builds \{ flex: 0 0 232px; min-width: 0; display: flex; flex-direction: column; gap: 4px; \}/.test(css), '右列 232');
         assert(/\.cc-point-build-grid \{ flex: 1 1 auto; display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 4px; align-items: stretch; \}/.test(css), '三卡三列');
         assert(/\.cc-point-build-card \{[\s\S]{0,260}min-height: 92px;/.test(css), '卡 min-height 92');
         assert(/\.cc-point-build-art \{ display: block; width: 48px; height: 48px;/.test(css), 'art 48');
-        assert(/@media \(max-width: 520px\) \{[\s\S]{0,240}\.cc-point-menu \{ flex-direction: column;/.test(css), '≤520 纵排');
+        assert(/@media \(max-width: 520px\) \{[\s\S]{0,320}\.cc-point-row \{ flex-direction: column;/.test(css), '≤520 纵排');
         assert(/\.cc-point-build-card \{ min-height: 78px; padding: 4px 3px; \}/.test(css) && /\.cc-point-build-art \{ width: 38px; height: 38px; \}/.test(css), '窄屏卡 78/art 38');
         assert(/\.cc-point-builds\[hidden\] \{ display: none !important; \}/.test(css), 'hidden 右列不占位');
         // 旧窄条规则必须删除（206 在 campaign，208/190/186 在 randomBattle），否则随机战左列会被压成 0。

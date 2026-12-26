@@ -213,12 +213,13 @@ await test('D1 战役信息卡大招行挂载到 HUD 并读取信息卡字段', 
     assert(layout.includes('cc-target-ultimate'), '信息卡模板含大招行');
     const ui = readSource('src/ui/game/CampaignUi.js');
     assert(ui.includes('targetUltimate'), 'UI 注册大招行读数');
-    assert(ui.includes('view.skill3Name') && ui.includes('view.ultimateLabel'), '渲染读取大招名与标识');
+    assert(ui.includes('view.skill3Name') && ui.includes('大招'), '渲染读取大招名');
 });
 await test('D2 演练按钮带大招角标与无障碍标识', () => {
     const drill = readSource('src/ui/game/DrillUi.js');
     assert(drill.includes('ic-ultimate-tag'), '演练第三技能按钮含大招角标');
-    assert(drill.includes("'大招 · '"), '按钮 aria/标题带「大招」前缀');
+    assert(drill.includes("'专属技能 · '"), '按钮 aria/标题带「专属技能」前缀');
+    assert(drill.includes('ic-ultimate-tag') && drill.includes('>大招<'), '大招只作角标');
     const css = readSource('src/ui/game/drill.css');
     assert(css.includes('.ic-ultimate-tag'), '大招角标样式就位');
 });

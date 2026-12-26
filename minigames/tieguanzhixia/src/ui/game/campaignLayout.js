@@ -63,11 +63,11 @@ const HUD_MORE = [
 ];
 
 // 战斗 UI 图像：图标来自已复制的 shared/art（sy-ui、tgx buildings），不改变任何玩法资源。
-const artImg = (path, alt = '') => '<img class="cc-art" src="' + uiArtUrl(path) + '" alt="' + alt + '" loading="lazy" draggable="false">';
+const artImg = (path, alt = '', extra = '') => '<img class="cc-art" src="' + uiArtUrl(path) + '" alt="' + alt + '" loading="lazy" draggable="false"' + extra + '>';
 const hubBanner = (title, sub) => '<div class="cc-hub-banner" style="background-image:url(\'' + uiArtUrl('ui/tgx/bg/night-battlefield.webp') + '\')">'
     + '<span class="cc-hub-banner-title">' + title + '</span><span class="cc-hub-banner-sub">' + sub + '</span></div>';
-const hubCard = (key, target, image, title, sub, attrs = '') => '<button class="cc-hub-card" type="button" data-hub-card="' + key + '" data-hud-more="' + target + '" data-hud-parent="' + (key === 'work' || key === 'field' || key === 'ledger' ? 'intel' : 'military') + '" ' + attrs + ' aria-label="' + title + '">'
-    + '<span class="cc-hub-art">' + artImg(image, title) + '</span><b>' + title + '</b><small>' + sub + '</small></button>';
+const hubCard = (key, target, image, title, sub, attrs = '', building = '') => '<button class="cc-hub-card" type="button" data-hub-card="' + key + '" data-hud-more="' + target + '" data-hud-parent="' + (key === 'work' || key === 'field' || key === 'ledger' ? 'intel' : 'military') + '" ' + attrs + ' aria-label="' + title + '">'
+    + '<span class="cc-hub-art">' + artImg(image, title, building ? ' data-hub-building="' + building + '"' : '') + '</span><b>' + title + '</b><small>' + sub + '</small></button>';
 
 const RES = [
     ['gold', '金币', ICON.coin],
@@ -323,15 +323,15 @@ export function hudMarkup() {
         + hubBanner('军务', '建设 · 招兵 · 设施')
         + '<div class="cc-hub-grid">'
         + '<div class="cc-hub-card cc-hub-card-build" data-hub-card="build">'
-        + '<span class="cc-hub-art">' + artImg('characters/tgx/buildings/tower.webp', '箭塔') + '</span>'
+        + '<span class="cc-hub-art">' + artImg('characters/tgx/buildings/tower.webp', '箭塔', ' data-hub-building="tower"') + '</span>'
         + '<b>修箭塔</b><small id="campaign-hub-build-note">金 60 · 木 100</small>'
         + '<button class="cc-hub-action" id="campaign-hub-build" type="button" data-hub-action="build-tower">建造</button></div>'
-        + hubCard('army', 'army', 'characters/tgx/buildings/barracks.webp', '部队', '招兵 · 配比 · 装备')
-        + hubCard('dev', 'dev', 'characters/tgx/buildings/keep.webp', '发展', '科技 · 纲领 · 排程')
+        + hubCard('army', 'army', 'characters/tgx/buildings/barracks.webp', '部队', '招兵 · 配比 · 装备', '', 'barracks')
+        + hubCard('dev', 'dev', 'characters/tgx/buildings/keep.webp', '发展', '科技 · 纲领 · 排程', '', 'keep')
         + hubCard('posts', 'posts', 'characters/tgx/buildings/mine.webp', '分点', '守备 · 本地招兵 · 工事')
         + hubCard('facilities', 'facilities', 'icons/sy-ui-camp.svg', '设施', '市场 · 雇佣兵')
         + '<button class="cc-hub-card" type="button" data-hub-card="hero" data-hud-more="hero" data-hud-parent="military" aria-label="英雄">'
-        + '<span class="cc-hub-art"><img class="cc-art" src="' + publicAsset('images/heroes/hero_guard.webp') + '" alt="英雄" loading="lazy" draggable="false"></span>'
+        + '<span class="cc-hub-art"><img class="cc-art" data-hub-hero src="' + publicAsset('images/heroes/hero_guard.webp') + '" alt="英雄" loading="lazy" draggable="false"></span>'
         + '<b>英雄</b><small>装备 · 队伍 · 营地</small></button>'
         + '</div></section>'
         + '<section class="cc-panel cc-hub-page" data-hud-page="intel">'

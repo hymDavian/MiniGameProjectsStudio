@@ -20,7 +20,7 @@ html.ic-campaign-mode #drill-pause { position: absolute; top: 2px; right: 0; wid
 html.ic-campaign-mode .ic-equip { left: 50%; right: auto; bottom: 200px; transform: translateX(-50%); z-index: 60; }
 /* 战役里不需要演练场的横屏提示。 */
 html.ic-campaign-mode .ic-portrait { display: none !important; }
-/* 战役模式回城按钮在左上兵力条（功能按钮区），演练场的单独回城按钮藏起来。 */
+/* 战役模式回城按钮在小地图左侧横排，演练场的单独回城按钮藏起来。 */
 html.ic-campaign-mode .ic-funcs { display: none !important; }
 /* 竖屏：指挥坞仍贴右下，与横屏草图一致，仅抬高避开技能区。 */
 @media (orientation: portrait) {
@@ -671,7 +671,7 @@ html.ic-campaign-mode .ic-funcs { display: none !important; }
 
 /* ── 主界面常驻块：左上兵力条、兵种配比弹窗、底部装备栏、点位浮动菜单 ── */
 .cc-left-stack {
-    pointer-events: none; position: absolute; left: 0; top: 58px;
+    pointer-events: none; position: absolute; left: 0; top: 58px; z-index: 8;
     display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
 }
 .cc-vitals {
@@ -1192,7 +1192,7 @@ html.ic-campaign-mode #campaign-gear-actions { display: none !important; }
 .cc-guide-mask { pointer-events: none !important; background: rgba(6, 14, 18, .42); }
 .cc-guide-ring { box-shadow: 0 0 0 2px rgba(232, 200, 123, .22), 0 0 18px rgba(232, 200, 123, .48); }
 .cc-coach { border-color: rgba(240, 212, 138, .7); }
-html.ic-campaign-mode .cc-more-btn { top: 2px; }
+html.ic-campaign-mode .cc-more-btn { top: 2px; z-index: 8; }
 
 @media (max-width: 720px) {
     .cc-drawer { width: min(88vw, 360px); max-width: 88vw; }
@@ -1308,7 +1308,7 @@ html.ic-campaign-mode {
     html.ic-campaign-mode { --cc-minimap-col-w: 122px; --cc-foot-pad-x: 118px; }
 }
 html.ic-campaign-mode .cc-minimap-rail {
-    pointer-events: none; position: absolute; right: 0; top: 32px;
+    pointer-events: none; position: absolute; right: 0; top: 32px; z-index: 8;
     display: flex; flex-direction: row; align-items: flex-start; gap: 4px;
 }
 html.ic-campaign-mode .cc-minimap-rail .cc-minimap {
@@ -1498,11 +1498,15 @@ html.ic-campaign-mode .cc-sketch-foot .cc-dock.cc-sketch-dock { padding: 0; gap:
     .cc-mix-modal { left: 8px; right: 8px; width: auto; max-width: none; }
 }
 
-/* 手机/窄平板：资源改到英雄条下方，避免和右上「回英雄/视野/补给」挤在同一行；
-   左列同步压窄到 166（≤900 生效），资源块 2×2 自身高度约 46–50px，左列从 92 开始不重叠。 */
-@media (max-width: 800px) {
+/* 手机/窄平板与 844 横屏：资源改到英雄条下方，避免金币/木材压住英雄名与血条；
+   左列同步压窄到 166（≤900 生效），资源块自身高度约 46–50px，左列从 108 开始不重叠。 */
+@media (max-width: 900px) {
     .cc-res { left: 0; top: 56px; right: auto; }
     .cc-left-stack { top: 108px; }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+    html.ic-campaign-mode .cc-res { left: 0; top: 54px; right: auto; }
+    html.ic-campaign-mode .cc-left-stack { top: 108px; }
 }
 
 /* 很窄时背包左右排布改为上下，详情不再挤压棋盘。 */
@@ -1602,9 +1606,13 @@ html.ic-campaign-mode .cc-target-actions button[data-target-action="focus"] {
 html.ic-campaign-mode .cc-point-menu {
     bottom: calc(var(--cc-foot-rise, 10px) + 62px + env(safe-area-inset-bottom, 0px));
     border-radius: var(--v2-r-lg, 18px);
-    padding: 10px 12px 11px;
+    /* 右侧留出关闭钮宽度，避免压住「未指定」和工事卡。 */
+    padding: 10px 42px 11px 12px;
     overflow: visible;
     background: linear-gradient(165deg, rgba(28, 44, 48, .97), rgba(8, 18, 24, .98));
+}
+html.ic-campaign-mode #cc-point-close {
+    top: 8px; right: 8px; z-index: 3;
 }
 html.ic-campaign-mode .cc-layer.cc-drawer-open .cc-drawer-head .cc-close {
     flex: 0 0 auto; min-width: 32px; min-height: 32px;
@@ -1775,6 +1783,7 @@ html.ic-campaign-mode .cc-context-tip.is-alert {
 html.ic-campaign-mode .cc-context-tip.is-alert .cc-context-copy b { color: #ffc9bd; }
 
 /* 专注退让：技能按住瞄准时弱化次要 HUD，不挡右下角技能与摇杆。 */
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .ic-heading,
 html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-left-stack,
 html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-top .cc-mission,
 html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-minimap-rail,
@@ -1786,6 +1795,22 @@ html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-res {
     pointer-events: none;
     transition: opacity .16s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1));
 }
+/* 子节点原先各自 pointer-events:auto，只关父节点挡不住指挥坞、胶囊和小地图画布。 */
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .ic-heading *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-left-stack *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-top .cc-mission *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-minimap-rail *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-more-btn *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-target-card *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-sketch-foot *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-res *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-sketch-panel,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-dock,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-pill,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-minimap canvas {
+    pointer-events: none;
+}
+html.ic-campaign-mode .ic-heading,
 html.ic-campaign-mode .cc-hud .cc-left-stack,
 html.ic-campaign-mode .cc-hud .cc-top .cc-mission,
 html.ic-campaign-mode .cc-hud .cc-minimap-rail,
@@ -1796,6 +1821,7 @@ html.ic-campaign-mode .cc-hud .cc-res {
     transition: opacity .16s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1));
 }
 @media (prefers-reduced-motion: reduce) {
+    html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .ic-heading,
     html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-left-stack,
     html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-sketch-foot,
     html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-res { transition: none; }

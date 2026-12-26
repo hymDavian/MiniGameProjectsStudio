@@ -3,6 +3,7 @@
 // 需要包含 officer 的循环必须显式调用这里；需要排除 officer 的编制/占点也由这里统一。
 // 本模块只依赖 officerUnit（不 import campaign/random），避免循环依赖。
 import { officerOf, isOfficer, isSquadCombatant } from './officerUnit.js';
+import { allyTargetableByEnemy } from './factionStealth.js';
 
 export { isOfficer, isSquadCombatant };
 
@@ -65,7 +66,10 @@ export function friendlyUnits(world, options = {}) {
 
 /** 可被普通敌方/中立怪索敌的候选：英雄 + 非工人友军（含雇佣兵）+ 带队官。各模式再按视野/飞行/地形过滤。 */
 export function enemyTargetUnits(world) {
-    return friendlyUnits(world, { hero: true, officer: true, workers: false, mercs: true });
+    const list = friendlyUnits(world, { hero: true, officer: true, workers: false, mercs: true });
+    const escort = world && world.escort;
+    if (escort && escort.alive && escort.hp > 0) list.push(escort);
+    return list.filter(unit => allyTargetableByEnemy(world, unit));
 }
 
 /** 医疗兵/泉水/回春术/国王令的候选（默认含英雄、officer、工人、雇佣兵、AI 盟友）；opts 透传 friendlyUnits。 */

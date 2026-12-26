@@ -103,11 +103,19 @@ export function installV2Tooltips(root) {
         if (!finePointer) return;
         const target = matchTarget(event.target);
         if (!target) return;
+        // 同一匹配目标内部子节点之间移动时保持当前释义，不要先藏再重新计时。
+        if (activeTarget === target) return;
         hideTip();
         activeTarget = target;
         scheduleShow(target, HOVER_MS);
     };
-    const onLeave = () => hideTip();
+    const onLeave = event => {
+        const from = matchTarget(event.target);
+        const to = matchTarget(event.relatedTarget);
+        if (from && to && from === to) return;
+        if (activeTarget && event.relatedTarget && activeTarget.contains(event.relatedTarget)) return;
+        hideTip();
+    };
 
     host.addEventListener('pointerdown', onDown, { passive: true });
     host.addEventListener('pointerup', onUp, { passive: true });

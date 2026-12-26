@@ -435,7 +435,7 @@ export class CampaignExpansionUi {
             + chipBody('slot', `<p class="cc-hint">在大厅用材料强化武器/护甲/饰品三个槽位：已装备的该槽位装备自动套用该等级，每档攻击/生命 +${Math.round(SLOT_UPGRADE_RULES.step * 100)}%（移速不吃加成）；它只提升槽位倍率，不替代「装备」页的穿脱与合成。材料足够即可一直强化。</p>
                 <div class="cc-list" id="campaign-slot-list"></div>`)
             + chipBody('rank', `<p class="cc-line" id="campaign-rank-state"></p>
-                <p class="cc-hint">天赋共 18 项，点满以后战勋继续用在这里：升一阶全体部队与英雄攻击、生命各 +0.5%，消耗逐阶递增、没有封顶。</p>
+                <p class="cc-hint">天赋共 24 项，点满以后战勋继续用在这里：升一阶全体部队与英雄攻击、生命各 +0.5%，消耗逐阶递增、没有封顶。</p>
                 <div class="cc-actions" id="campaign-rank-actions"></div>
                 <p class="cc-line" id="campaign-smelt-state"></p>
                 <div class="cc-actions" id="campaign-smelt-actions"></div>

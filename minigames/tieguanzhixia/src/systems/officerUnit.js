@@ -41,6 +41,8 @@ export function createOfficer({ heroId, factionId, role, mode, team, x, y, base 
         id, heroId: id, name: (hero && hero.name) || id || '带队官', kind: 'officer',
         role: role || 'officer', mode: mode || role || 'officer',
         faction: source.faction || fId, team: team || 'player',
+        attackType: (hero && hero.attackType) || source.attackType || 'normal',
+        armorType: (hero && hero.armorType) || source.armorType || 'light',
         // 位置/移动
         x: px, y: py, spawnX: px, spawnY: py,
         facing: { x: 1, y: 0 }, moving: false, hurtTime: 0, state: 'march',

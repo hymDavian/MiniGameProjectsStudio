@@ -153,12 +153,12 @@ await test('B2 前排挡线兵不触发风筝（谓词 false，不向后退）',
 });
 
 section('C. 静态接线');
-await test('C1 战役链路接入共享风筝谓词与比例；随机战本轮暂不接（基线种子保护）', () => {
+await test('C1 战役/随机均接入共享风筝谓词与 formationAi 退避', () => {
     const campaignSrc = readSource('src/systems/campaign.js');
     assert(campaignSrc.includes('isKitingRanged'), '战役 updateSoldier 读共享谓词');
-    assert(campaignSrc.includes('KITING_GAP_RATIO') && campaignSrc.includes('KITING_STEP_RATIO'), '战役读共享内圈/步长比例');
+    assert(campaignSrc.includes('KITING_GAP_RATIO'), '战役读共享内圈比例');
     const randomSrc = readSource('src/systems/randomBattle.js');
-    assert(!randomSrc.includes('isKitingRanged'), '随机战本轮未接风筝，保持固定种子基线');
+    assert(randomSrc.includes('isKitingRanged') && randomSrc.includes('kiteRetreatPoint'), '随机战游走射击接共享退避');
 });
 await test('C2 自测脚本落盘', () => {
     assert(existsSync(join(ROOT, 'tests/self-test-label-ai-kiting.mjs')), '本脚本就位');

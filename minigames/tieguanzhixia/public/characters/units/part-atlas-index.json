@@ -1,0 +1,240 @@
+{
+ "version": 1,
+ "space": 256,
+ "entries": [
+  {
+   "key": "hero_bone-legion_banshee-queen",
+   "stem": "hero_bone-legion_banshee-queen_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_bone-legion_banshee-queen_atlas.webp",
+   "reference": "public/images/heroes/hero_bone-legion_banshee-queen.webp"
+  },
+  {
+   "key": "hero_bone-legion_bone-lord",
+   "stem": "hero_bone-legion_bone-lord_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_bone-legion_bone-lord_atlas.webp",
+   "reference": "public/images/heroes/hero_bone-legion_bone-lord.webp"
+  },
+  {
+   "key": "hero_bone-legion_death-prince",
+   "stem": "hero_bone-legion_death-prince_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_bone-legion_death-prince_atlas.webp",
+   "reference": "public/images/heroes/hero_bone-legion_death-prince.webp"
+  },
+  {
+   "key": "hero_bone-legion_lich",
+   "stem": "hero_bone-legion_lich_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_bone-legion_lich_atlas.webp",
+   "reference": "public/images/heroes/hero_bone-legion_lich.webp"
+  },
+  {
+   "key": "hero_iron-crown_cleric",
+   "stem": "hero_iron-crown_cleric_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_iron-crown_cleric_atlas.webp",
+   "reference": "public/images/heroes/hero_iron-crown_cleric.webp"
+  },
+  {
+   "key": "hero_iron-crown_commander",
+   "stem": "hero_iron-crown_commander_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_iron-crown_commander_atlas.webp",
+   "reference": "public/images/heroes/hero_iron-crown_commander.webp"
+  },
+  {
+   "key": "hero_iron-crown_gunner",
+   "stem": "hero_iron-crown_gunner_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_iron-crown_gunner_atlas.webp",
+   "reference": "public/images/heroes/hero_iron-crown_gunner.webp"
+  },
+  {
+   "key": "hero_iron-crown_lancer",
+   "stem": "hero_iron-crown_lancer_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_iron-crown_lancer_atlas.webp",
+   "reference": "public/images/heroes/hero_iron-crown_lancer.webp"
+  },
+  {
+   "key": "hero_magma-empire_flame-priest",
+   "stem": "hero_magma-empire_flame-priest_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_magma-empire_flame-priest_atlas.webp",
+   "reference": "public/images/heroes/hero_magma-empire_flame-priest.webp"
+  },
+  {
+   "key": "hero_magma-empire_forge-prince",
+   "stem": "hero_magma-empire_forge-prince_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_magma-empire_forge-prince_atlas.webp",
+   "reference": "public/images/heroes/hero_magma-empire_forge-prince.webp"
+  },
+  {
+   "key": "hero_magma-empire_musket-captain",
+   "stem": "hero_magma-empire_musket-captain_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_magma-empire_musket-captain_atlas.webp",
+   "reference": "public/images/heroes/hero_magma-empire_musket-captain.webp"
+  },
+  {
+   "key": "hero_magma-empire_siege-lord",
+   "stem": "hero_magma-empire_siege-lord_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_magma-empire_siege-lord_atlas.webp",
+   "reference": "public/images/heroes/hero_magma-empire_siege-lord.webp"
+  },
+  {
+   "key": "hero_wild-clan_beastlord",
+   "stem": "hero_wild-clan_beastlord_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_wild-clan_beastlord_atlas.webp",
+   "reference": "public/images/heroes/hero_wild-clan_beastlord.webp"
+  },
+  {
+   "key": "hero_wild-clan_blood-chief",
+   "stem": "hero_wild-clan_blood-chief_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_wild-clan_blood-chief_atlas.webp",
+   "reference": "public/images/heroes/hero_wild-clan_blood-chief.webp"
+  },
+  {
+   "key": "hero_wild-clan_prophet-shaman",
+   "stem": "hero_wild-clan_prophet-shaman_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_wild-clan_prophet-shaman_atlas.webp",
+   "reference": "public/images/heroes/hero_wild-clan_prophet-shaman.webp"
+  },
+  {
+   "key": "hero_wild-clan_wolf-mother",
+   "stem": "hero_wild-clan_wolf-mother_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_wild-clan_wolf-mother_atlas.webp",
+   "reference": "public/images/heroes/hero_wild-clan_wolf-mother.webp"
+  },
+  {
+   "key": "hero_wildwood_ancient-one",
+   "stem": "hero_wildwood_ancient-one_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_wildwood_ancient-one_atlas.webp",
+   "reference": "public/images/heroes/hero_wildwood_ancient-one.webp"
+  },
+  {
+   "key": "hero_wildwood_arch-druid",
+   "stem": "hero_wildwood_arch-druid_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_wildwood_arch-druid_atlas.webp",
+   "reference": "public/images/heroes/hero_wildwood_arch-druid.webp"
+  },
+  {
+   "key": "hero_wildwood_wind-runner",
+   "stem": "hero_wildwood_wind-runner_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_wildwood_wind-runner_atlas.webp",
+   "reference": "public/images/heroes/hero_wildwood_wind-runner.webp"
+  },
+  {
+   "key": "hero_wildwood_wood-warden",
+   "stem": "hero_wildwood_wood-warden_atlas",
+   "atlas": "public/characters/units/part-atlases/hero_wildwood_wood-warden_atlas.webp",
+   "reference": "public/images/heroes/hero_wildwood_wood-warden.webp"
+  },
+  {
+   "key": "ally_bone-legion_bone-archer",
+   "stem": "unit_ally_bone-legion_bone-archer_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_bone-legion_bone-archer_atlas.webp",
+   "reference": "public/images/units/unit_ally_bone-legion_bone-archer.webp"
+  },
+  {
+   "key": "ally_bone-legion_bone-golem",
+   "stem": "unit_ally_bone-legion_bone-golem_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_bone-legion_bone-golem_atlas.webp",
+   "reference": "public/images/units/unit_ally_bone-legion_bone-golem.webp"
+  },
+  {
+   "key": "ally_catapult",
+   "stem": "unit_ally_catapult_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_catapult_atlas.webp",
+   "reference": "public/images/units/unit_ally_catapult.webp"
+  },
+  {
+   "key": "ally_engineer",
+   "stem": "unit_ally_engineer_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_engineer_atlas.webp",
+   "reference": "public/images/units/unit_ally_engineer.webp"
+  },
+  {
+   "key": "ally_knight",
+   "stem": "unit_ally_knight_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_knight_atlas.webp",
+   "reference": "public/images/units/unit_ally_knight.webp"
+  },
+  {
+   "key": "ally_magma-empire_fire-bomber",
+   "stem": "unit_ally_magma-empire_fire-bomber_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_magma-empire_fire-bomber_atlas.webp",
+   "reference": "public/images/units/unit_ally_magma-empire_fire-bomber.webp"
+  },
+  {
+   "key": "ally_magma-empire_hammer-infantry",
+   "stem": "unit_ally_magma-empire_hammer-infantry_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_magma-empire_hammer-infantry_atlas.webp",
+   "reference": "public/images/units/unit_ally_magma-empire_hammer-infantry.webp"
+  },
+  {
+   "key": "ally_magma-empire_magma-beast",
+   "stem": "unit_ally_magma-empire_magma-beast_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_magma-empire_magma-beast_atlas.webp",
+   "reference": "public/images/units/unit_ally_magma-empire_magma-beast.webp"
+  },
+  {
+   "key": "ally_magma-empire_mortar",
+   "stem": "unit_ally_magma-empire_mortar_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_magma-empire_mortar_atlas.webp",
+   "reference": "public/images/units/unit_ally_magma-empire_mortar.webp"
+  },
+  {
+   "key": "ally_magma-empire_musketeer",
+   "stem": "unit_ally_magma-empire_musketeer_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_magma-empire_musketeer_atlas.webp",
+   "reference": "public/images/units/unit_ally_magma-empire_musketeer.webp"
+  },
+  {
+   "key": "ally_magma-empire_sapper",
+   "stem": "unit_ally_magma-empire_sapper_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_magma-empire_sapper_atlas.webp",
+   "reference": "public/images/units/unit_ally_magma-empire_sapper.webp"
+  },
+  {
+   "key": "ally_magma-empire_siege-tank",
+   "stem": "unit_ally_magma-empire_siege-tank_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_magma-empire_siege-tank_atlas.webp",
+   "reference": "public/images/units/unit_ally_magma-empire_siege-tank.webp"
+  },
+  {
+   "key": "ally_militia",
+   "stem": "unit_ally_militia_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_militia_atlas.webp",
+   "reference": "public/images/units/unit_ally_militia.webp"
+  },
+  {
+   "key": "ally_ram",
+   "stem": "unit_ally_ram_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_ram_atlas.webp",
+   "reference": "public/images/units/unit_ally_ram.webp"
+  },
+  {
+   "key": "ally_scout",
+   "stem": "unit_ally_scout_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_scout_atlas.webp",
+   "reference": "public/images/units/unit_ally_scout.webp"
+  },
+  {
+   "key": "ally_warlock",
+   "stem": "unit_ally_warlock_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_warlock_atlas.webp",
+   "reference": "public/images/units/unit_ally_warlock.webp"
+  },
+  {
+   "key": "ally_wild-clan_wolf-rider",
+   "stem": "unit_ally_wild-clan_wolf-rider_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_wild-clan_wolf-rider_atlas.webp",
+   "reference": "public/images/units/unit_ally_wild-clan_wolf-rider.webp"
+  },
+  {
+   "key": "ally_wildwood_ancient-guardian",
+   "stem": "unit_ally_wildwood_ancient-guardian_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_wildwood_ancient-guardian_atlas.webp",
+   "reference": "public/images/units/unit_ally_wildwood_ancient-guardian.webp"
+  },
+  {
+   "key": "ally_wildwood_druid",
+   "stem": "unit_ally_wildwood_druid_atlas",
+   "atlas": "public/characters/units/part-atlases/unit_ally_wildwood_druid_atlas.webp",
+   "reference": "public/images/units/unit_ally_wildwood_druid.webp"
+  }
+ ]
+}

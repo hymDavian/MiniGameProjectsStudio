@@ -6,6 +6,8 @@ import { campaignEnemyVisible } from './campaignOrders.js';
 import { campaignLineOfSight } from '../world/campaignSight.js';
 import { moveCampaignUnit, campaignCanWalk } from '../world/campaignNavigation.js';
 import { saveProgress, heroUnlocked } from './progress.js';
+import { loadGlobalMeta, saveGlobalMeta } from './progressService.js';
+import { recordCodexClear, recordCodexUnit } from './metaContainers.js';
 import { recordSupplementIncome } from './workerEconomy.js';
 import { playerGoldAvailable, payPlayerResources } from './vaultCore.js';
 import { recordCampaignCollection, CAMPAIGN_TITLES } from './campaignCollection.js';
@@ -268,6 +270,13 @@ export function settleRoster(w,p,report){
   m.nextItemId=nextPersistentSerial(r);
   m.debrief={runId:r.runId,studyDone:false};
   report.mastery=(resolveHero(fId,r.active)||{}).name+'熟练 +1';report.growth='等级/技能点每局重置；装备与背包已跨局保留，可在大厅「成长 → 装备」调整/合成；进修在大厅完成。'+(overflow?('已满级的熟练溢出折算战勋 +'+overflow+'，可去「成长 → 军功」升阶。'):'');
+  const globalMeta=loadGlobalMeta();
+  recordCodexClear(globalMeta,{factionId:fId,levelId:w.levelId,heroId:r.active});
+  r.usedHeroes.forEach(id=>recordCodexClear(globalMeta,{factionId:fId,heroId:id}));
+  kinds.forEach(kind=>{
+   if((r.unitKills[kind]||0)>0||w.allies.some(u=>u.alive&&u.kind===kind))recordCodexUnit(globalMeta,fId,kind);
+  });
+  saveGlobalMeta(globalMeta);
  }
  recordCampaignCollection(w,p,report);
  saveProgress(p);

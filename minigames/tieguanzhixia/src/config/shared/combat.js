@@ -69,7 +69,8 @@ export function unitUpgradeTier(world) {
 export function isKitingRanged(unit) {
     if (!unit) return false;
     const role = unit.unitRole || unit.role;
-    return role === 'ranged' && (unit.behavior || '') === 'skirmish';
+    const behavior = unit.behavior || behaviorOf({ role, behavior: unit.behavior });
+    return role === 'ranged' && behavior === 'skirmish';
 }
 // 内圈触发比：敌兵贴进射程 × 该比例即后退；退步步长比：退后距离 = 射程 × 该比例。
 export const KITING_GAP_RATIO = 0.55;

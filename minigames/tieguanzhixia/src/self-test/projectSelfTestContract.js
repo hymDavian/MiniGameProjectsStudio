@@ -121,7 +121,7 @@ export function createProjectSelfTestContract() {
             'campaign.vault_slider': '#campaign-vault-slider',
             'campaign.vault_ratio_20': 'button[data-vault-ratio="20"]',
             'campaign.vault_ratio_0': 'button[data-vault-ratio="0"]',
-            'campaign.vault_reserve_tab': 'button[data-vault-tab="reserve"]',
+            'campaign.vault_reserve_tab': '[data-vault-pane="reserve"]',
             'campaign.reserve_gold': '#campaign-reserve-value-gold',
             'campaign.reserve_wood': '#campaign-reserve-value-wood',
             'campaign.reserve_pause': '#campaign-reserve-pause',

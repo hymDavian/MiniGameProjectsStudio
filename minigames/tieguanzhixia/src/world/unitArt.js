@@ -17,6 +17,45 @@ const UNIT_ART = {
     foe_medic: { path: 'public/images/units/unit_foe_medic.webp', height: 40, foot: 5 },
     foe_flyer: { path: 'public/images/units/unit_foe_flyer.webp', height: 44, foot: 6 },
     ally_crossbow: { path: 'public/images/units/unit_ally_crossbow.webp', height: 36, foot: 3 },
+    ally_spearman: { path: 'public/images/units/unit_ally_spearman.webp', height: 36, foot: 3 },
+    ally_priest: { path: 'public/images/units/unit_ally_priest.webp', height: 36, foot: 3 },
+    ally_catapult: { path: 'public/images/units/unit_ally_catapult.webp', height: 42, foot: 4 },
+    ally_knight: { path: 'public/images/units/unit_ally_knight.webp', height: 46, foot: 4 },
+    ally_militia: { path: 'public/images/units/unit_ally_militia.webp', height: 36, foot: 3 },
+    ally_scout: { path: 'public/images/units/unit_ally_scout.webp', height: 36, foot: 3 },
+    ally_ram: { path: 'public/images/units/unit_ally_ram.webp', height: 42, foot: 4 },
+    ally_engineer: { path: 'public/images/units/unit_ally_engineer.webp', height: 36, foot: 3 },
+    ally_pyromancer: { path: 'public/images/units/unit_ally_pyromancer.webp', height: 36, foot: 3 },
+    ally_warlock: { path: 'public/images/units/unit_ally_warlock.webp', height: 36, foot: 3 },
+    'ally_wild-clan_worker': { path: 'public/images/units/unit_ally_wild-clan_worker.webp', height: 32, foot: 3 },
+    'ally_wild-clan_axeman': { path: 'public/images/units/unit_ally_wild-clan_axeman.webp', height: 36, foot: 3 },
+    'ally_wild-clan_thrower': { path: 'public/images/units/unit_ally_wild-clan_thrower.webp', height: 36, foot: 3 },
+    'ally_wild-clan_wolf-rider': { path: 'public/images/units/unit_ally_wild-clan_wolf-rider.webp', height: 46, foot: 4 },
+    'ally_wild-clan_headhunter': { path: 'public/images/units/unit_ally_wild-clan_headhunter.webp', height: 36, foot: 3 },
+    'ally_wild-clan_shaman': { path: 'public/images/units/unit_ally_wild-clan_shaman.webp', height: 36, foot: 3 },
+    'ally_wild-clan_beast': { path: 'public/images/units/unit_ally_wild-clan_beast.webp', height: 50, foot: 6 },
+    'ally_bone-legion_worker': { path: 'public/images/units/unit_ally_bone-legion_worker.webp', height: 32, foot: 3 },
+    'ally_bone-legion_skeleton': { path: 'public/images/units/unit_ally_bone-legion_skeleton.webp', height: 36, foot: 3 },
+    'ally_bone-legion_bone-archer': { path: 'public/images/units/unit_ally_bone-legion_bone-archer.webp', height: 36, foot: 3 },
+    'ally_bone-legion_ghoul': { path: 'public/images/units/unit_ally_bone-legion_ghoul.webp', height: 36, foot: 3 },
+    'ally_bone-legion_death-knight': { path: 'public/images/units/unit_ally_bone-legion_death-knight.webp', height: 46, foot: 4 },
+    'ally_bone-legion_crypt-witch': { path: 'public/images/units/unit_ally_bone-legion_crypt-witch.webp', height: 36, foot: 3 },
+    'ally_bone-legion_bone-golem': { path: 'public/images/units/unit_ally_bone-legion_bone-golem.webp', height: 50, foot: 6 },
+    'ally_wildwood_worker': { path: 'public/images/units/unit_ally_wildwood_worker.webp', height: 32, foot: 3 },
+    'ally_wildwood_thorn-guard': { path: 'public/images/units/unit_ally_wildwood_thorn-guard.webp', height: 36, foot: 3 },
+    'ally_wildwood_stalker': { path: 'public/images/units/unit_ally_wildwood_stalker.webp', height: 36, foot: 3 },
+    'ally_wildwood_treant': { path: 'public/images/units/unit_ally_wildwood_treant.webp', height: 48, foot: 5 },
+    'ally_wildwood_hawk-rider': { path: 'public/images/units/unit_ally_wildwood_hawk-rider.webp', height: 46, foot: 7 },
+    'ally_wildwood_druid': { path: 'public/images/units/unit_ally_wildwood_druid.webp', height: 36, foot: 3 },
+    'ally_wildwood_ancient-guardian': { path: 'public/images/units/unit_ally_wildwood_ancient-guardian.webp', height: 52, foot: 6 },
+    'ally_magma-empire_worker': { path: 'public/images/units/unit_ally_magma-empire_worker.webp', height: 32, foot: 3 },
+    'ally_magma-empire_hammer-infantry': { path: 'public/images/units/unit_ally_magma-empire_hammer-infantry.webp', height: 36, foot: 3 },
+    'ally_magma-empire_musketeer': { path: 'public/images/units/unit_ally_magma-empire_musketeer.webp', height: 36, foot: 3 },
+    'ally_magma-empire_mortar': { path: 'public/images/units/unit_ally_magma-empire_mortar.webp', height: 42, foot: 4 },
+    'ally_magma-empire_siege-tank': { path: 'public/images/units/unit_ally_magma-empire_siege-tank.webp', height: 46, foot: 4 },
+    'ally_magma-empire_sapper': { path: 'public/images/units/unit_ally_magma-empire_sapper.webp', height: 36, foot: 3 },
+    'ally_magma-empire_fire-bomber': { path: 'public/images/units/unit_ally_magma-empire_fire-bomber.webp', height: 36, foot: 3 },
+    'ally_magma-empire_magma-beast': { path: 'public/images/units/unit_ally_magma-empire_magma-beast.webp', height: 50, foot: 6 },
     neutral_fang_scout: { path: 'public/images/units/unit_neutral_fang_scout.webp', height: 36, foot: 4 },
     neutral_fang_slinger: { path: 'public/images/units/unit_neutral_fang_slinger.webp', height: 34, foot: 4 },
     neutral_fang_alpha: { path: 'public/images/units/unit_neutral_fang_alpha.webp', height: 40, foot: 5 },
@@ -62,8 +101,7 @@ export function ensureUnitArt() {
 // 雇佣兵复用现成兵种图（暂无独立贴图，缺口登记在更新计划第 4 节）。
 export const UNIT_ART_ALIAS = { bandit: 'shield', boar: 'rider' };
 
-// 现有我方小兵贴图/骨骼属于铁冠人类。新族兵种 id 可与人族重名，所以带 factionId 调用时
-// 只有铁冠才映射到现有资源；其他族返回不存在的美术键，绘制端自然回退程序化造型，不静默贴人族图。
+// 铁冠兵种走 ally_<kind>；其他族走 ally_<faction>_<kind>。缺图或未加载时绘制端回退程序化造型，不静默贴人族图。
 const ALLY_ART_OWNER = 'iron-crown';
 export function allyArtKey(unit, factionId) {
     const raw = unit && unit.kind ? unit.kind : 'archer';

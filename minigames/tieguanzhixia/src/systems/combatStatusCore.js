@@ -4,6 +4,10 @@ import { officerOf } from './officerUnit.js';
 import { friendlyUnits } from './battleRules.js';
 import { applyDamageToHero, heroStanceAllyMul } from './heroCombat.js';
 import { tickBlessTimers } from './unitAbilities.js';
+import { revealWoodlandUnit } from './factionStealth.js';
+import { STEALTH_RULES } from '../config/factions/wildwood/mechanics.js';
+import { allyHeavyDamageTakenMul } from './factionSpecialization.js';
+import { unitFormationBehavior } from './formationAi.js';
 
 /** 给单位补齐慢速/持续伤害/治疗减免字段（老存档、lead 生成 officer 等缺字段时也能安全读写）。 */
 export function ensureCombatStatusFields(unit) {
@@ -25,10 +29,19 @@ export function damageCampaignAlly(world, unit, amount, highGround) {
     const officer = officerOf(world);
     const officerStance = officer && unit === officer && officer.stanceRemaining > 0 ? Math.max(0.1, 1 - (officer.stanceReduce || 0)) : 1;
     const highBonus = highGround && world.bonus.cliffRelic && !highGround(world, unit.x, unit.y) ? 1.1 : 1;
-    const damage = amount * (unit.auraTaken || 1) * heroStanceAllyMul(world, unit) * officerStance * highBonus;
+    const holdCut = unitFormationBehavior(unit).behavior === 'hold-line'
+        ? Math.max(0.4, 1 - (Number(world.bonus && world.bonus.holdLineTakenCut) || 0))
+        : 1;
+    const damage = amount * (unit.auraTaken || 1) * heroStanceAllyMul(world, unit) * officerStance * highBonus
+        * allyHeavyDamageTakenMul(world, unit) * holdCut;
     unit.hp -= damage;
+    revealWoodlandUnit(world, unit, STEALTH_RULES.revealOnHitSeconds);
     unit.hurtTime = 0.3;
     return damage;
+}
+
+function usesEnemyHealth(target) {
+    return Boolean(target && Number.isFinite(target.health) && !Number.isFinite(target.hp));
 }
 
 /** 地面区/DoT 的统一伤害入口：英雄走 damageHero（修 0HP 不倒地），友军/带队官走模式各自的 damageAlly。 */
@@ -40,6 +53,16 @@ export function damageCombatTarget(world, target, amount) {
         return;
     }
     if (target.kind === 'worker' || target.alive === false) return;
+    // 敌兵/中立用 health，不能走 damageAlly 去写 hp。
+    if (usesEnemyHealth(target)) {
+        if (world.hooks && typeof world.hooks.damageEnemy === 'function') {
+            world.hooks.damageEnemy(target, amount, 'status-hit');
+            return;
+        }
+        target.health = Math.max(0, target.health - amount);
+        if (target.health <= 0) target.alive = false;
+        return;
+    }
     if (world.hooks && typeof world.hooks.damageAlly === 'function') {
         world.hooks.damageAlly(target, amount);
         return;
@@ -56,7 +79,8 @@ export function applyEnemySkillStatus(world, target, skill, source) {
     if (!target || !skill) return;
     const isHero = target === world.hero;
     if (!isHero) {
-        if (target.kind === 'worker' || target.alive === false || target.down || !(target.hp > 0)) return;
+        const vitals = usesEnemyHealth(target) ? target.health : target.hp;
+        if (target.kind === 'worker' || target.alive === false || target.down || !(vitals > 0)) return;
         ensureCombatStatusFields(target);
     }
     // 减益来源只用于 HUD 说明（“中毒 · 沼泽喷吐者”），不参与数值；缺失时回退为敌方技能。
@@ -108,12 +132,22 @@ export function tickCombatStatusEffects(world, step) {
     for (const unit of friendlyUnits(world, { workers: false })) {
         tickUnitStatus(world, unit, step);
     }
+    // 随机战三方互殴时，敌兵也可能吃到敌方技能 DoT/减速；战役仍只结算己方，避免改基线。
+    if (world.mode === 'random') {
+        for (const enemy of world.enemies || []) {
+            if (!enemy) continue;
+            if ((Number(enemy.dotTimer) || 0) > 0 || (Number(enemy.slowTimer) || 0) > 0) {
+                tickUnitStatus(world, enemy, step);
+            }
+        }
+    }
     tickBlessTimers(world, step);
 }
 
 function tickUnitStatus(world, unit, step) {
     if (!unit || unit === world.hero || unit.kind === 'worker') return;
-    if (unit.alive === false || unit.down || !(Number(unit.hp) > 0)) return;
+    const vitals = usesEnemyHealth(unit) ? Number(unit.health) : Number(unit.hp);
+    if (unit.alive === false || unit.down || !(vitals > 0)) return;
     ensureCombatStatusFields(unit);
     if ((Number(unit.slowTimer) || 0) > 0) {
         unit.slowTimer = Math.max(0, unit.slowTimer - step);

@@ -189,7 +189,7 @@ async function runLevelTests() {
         const layout = readSource('src/ui/game/campaignLayout.js');
         const ui = readSource('src/ui/game/CampaignUi.js');
         assert(layout.includes('id="campaign-level-xp"'), 'HUD 缺少 #campaign-level-xp');
-        assert(/LEVEL_HUD \+ HERO_STATUS \+ VITALS \+ CONSUMABLES/.test(layout), '等级/经验挂载后并入英雄状态卡；左列顺序：英雄减益 → 守备/指挥 → 消耗品');
+        assert(/cc-left-stack.*HERO_STATUS/s.test(layout) && /cc-sketch-panel/.test(layout) && /VITALS/.test(layout), '等级/经验进英雄卡；减益左列；守备在草图面板');
         assert(/id="hero-level-slot"/.test(readSource('src/ui/game/DrillUi.js')) && /heroLevelSlot[\s\S]{0,160}appendChild\(levelXpEl\)/.test(ui), '等级/经验节点应搬进英雄状态卡 #hero-level-slot');
         assert(/data-level-pill/.test(layout) && /data-level-bar/.test(layout), 'HUD 应有等级徽章与经验进度条');
         // 可见文本：初始静态只“ · 经验 0/40”；动态 mainText 只“ · 经验 A/B”/“ · 已满级”，不含距下一级/技能点

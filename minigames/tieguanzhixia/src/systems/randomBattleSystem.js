@@ -8,6 +8,8 @@ import { setPointQuota, recallPointQuota, setPointGuardMode, marketBuy, useConsu
 import { setBattlePlan, rushBattleDevelop, cancelBattleDevelop, accelerateBattleDevelop } from './randomBattleDevelop.js';
 import { setOfficerMode, equipGear, scrapGear } from './randomBattleHeroes.js';
 import { getSharedProgress, selectedFactionId } from './progress.js';
+import { placeTotemAtHero } from './factionTotems.js';
+import { toggleWoodlandRoot } from './factionRoot.js';
 
 export class RandomBattleSystem {
     constructor(config, controls, progress) {
@@ -15,7 +17,15 @@ export class RandomBattleSystem {
         this.config = config;
         this.controls = controls;
         this.progress = progress;
-        this.options = { enemies: RANDOM_BATTLE.enemyRange.default, allies: RANDOM_BATTLE.allyRange.default };
+        this.options = {
+            enemies: RANDOM_BATTLE.enemyRange.default,
+            allies: RANDOM_BATTLE.allyRange.default,
+            mapArchetype: 'standard',
+            biome: 'grassland',
+            enemyPersonality: 'random',
+            pace: 'medium',
+            victoryRule: 'map-default',
+        };
         this.generation = 0;
         this.destroyed = false;
         this.disposers = [];
@@ -87,6 +97,16 @@ export class RandomBattleSystem {
             if (world.mode !== 'random' || !ctx.state.is('playing')) return;
             ctx.store.mutate(item => { const message = startHeroRecall(item, item.combatConfig || this.config); if (message) item.feedback = message; });
         }));
+        this.disposers.push(ctx.events.on('hero:place-totem', () => {
+            const world = ctx.store.get();
+            if (world.mode !== 'random' || !ctx.state.is('playing') || world.outcome) return;
+            ctx.store.mutate(item => { const message = placeTotemAtHero(item); if (message) item.feedback = message; });
+        }));
+        this.disposers.push(ctx.events.on('hero:toggle-root', () => {
+            const world = ctx.store.get();
+            if (world.mode !== 'random' || !ctx.state.is('playing') || world.outcome) return;
+            ctx.store.mutate(item => { const message = toggleWoodlandRoot(item); if (message) item.feedback = message; });
+        }));
         // 交互攻击落石路障：同样由 UI 发 {id}，系统校验并写 feedback（随机战敌方建筑仍由英雄自动攻击）。
         this.disposers.push(ctx.events.on('hero:attack-obstacle', payload => {
             const world = ctx.store.get();
@@ -123,6 +143,12 @@ export class RandomBattleSystem {
         this.options = {
             enemies: clampBattleOption(payload.enemies, RANDOM_BATTLE.enemyRange),
             allies: clampBattleOption(payload.allies, RANDOM_BATTLE.allyRange),
+            mapArchetype: payload.mapArchetype || 'standard',
+            biome: payload.biome || 'grassland',
+            enemyPersonality: payload.enemyPersonality || 'random',
+            pace: payload.pace || 'medium',
+            resourceStart: payload.resourceStart || 'standard',
+            victoryRule: payload.victoryRule || 'map-default',
         };
         const seed = Number.isFinite(payload.seed) ? Math.floor(payload.seed) : (Date.now() % 1000000007);
         try {

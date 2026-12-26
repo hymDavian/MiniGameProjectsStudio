@@ -40,6 +40,61 @@ export const IRON_CROWN_UNITS = {
         antiAir: false, splash: { radius: 95, unitMul: 0.6, structureMul: 0.4 },
         hitFx: 'splash-hit', projectile: 'boulder',
     },
+    // V1.1 第二批：骑士 / 民兵 / 斥候 / 破城锤 / 工程师；默认配比 0。
+    knight: {
+        id: 'knight', factionId: IRON_CROWN_FACTION, name: '骑士', role: 'mobile',
+        attackType: 'normal', armorType: 'heavy', hp: 210, attack: 28, speed: 118, range: 48,
+        interval: 1.05, radius: 13, cost: { gold: 85, wood: 45, food: 14 }, train: 16,
+        unlock: 'arms-knight', mixPreference: { guard: 1.05, mobile: 1.25 }, trainOrder: 11,
+        mounted: true, behavior: 'flank',
+    },
+    militia: {
+        id: 'militia', factionId: IRON_CROWN_FACTION, name: '民兵', role: 'frontline',
+        attackType: 'normal', armorType: 'light', hp: 100, attack: 11, speed: 90, range: 36,
+        interval: 1.2, radius: 10, mobilizeFromWorker: true, train: 0,
+        cost: { gold: 12, wood: 8 }, mobilizeCost: { gold: 12, wood: 8 }, maxMobilized: 10,
+        unlock: 'defense-militia', mixPreference: { guard: 1.5, mobile: 0.6 }, trainOrder: 12,
+    },
+    scout: {
+        id: 'scout', factionId: IRON_CROWN_FACTION, name: '斥候', role: 'scout',
+        attackType: 'pierce', armorType: 'light', hp: 88, attack: 9, speed: 138, range: 42,
+        interval: 1.35, radius: 9, cost: { gold: 48, wood: 20, food: 7 }, train: 8,
+        unlock: 'arms-scout', mixPreference: { guard: 0.85, mobile: 1.3 }, trainOrder: 13,
+        visionBonus: 5, detectStealth: true, behavior: 'scout',
+    },
+    ram: {
+        id: 'ram', factionId: IRON_CROWN_FACTION, name: '破城锤', role: 'siege',
+        attackType: 'siege', armorType: 'heavy', hp: 290, attack: 58, speed: 56, range: 42,
+        interval: 2.2, radius: 15, cost: { gold: 95, wood: 85, stone: 35, food: 5 }, train: 16,
+        unlock: 'arms-ram', mixPreference: { guard: 1.1, mobile: 0.55 }, trainOrder: 14,
+        antiAir: false, preferStructures: true, behavior: 'siege',
+    },
+    engineer: {
+        id: 'engineer', factionId: IRON_CROWN_FACTION, name: '工程师', role: 'support',
+        attackType: 'normal', armorType: 'light', hp: 115, attack: 7, speed: 96, range: 40,
+        interval: 1.5, radius: 10, cost: { gold: 55, wood: 35, food: 7 }, train: 10,
+        unlock: 'defense-engineer', mixPreference: { guard: 1.05, mobile: 0.85 }, trainOrder: 15,
+        repair: { radius: 200, hpMulPerSecond: 0.018 },
+        mineLayer: { maxActive: 3, laySeconds: 2.6, interval: 9, cost: { gold: 10, wood: 6 }, damageMul: 1 },
+        trapDisarm: { radius: 100, seconds: 2.2 },
+    },
+    // V1.1 法系进阶：火法（落地火区）、术士（腐咒 DoT + 治疗减免）；默认配比 0。
+    pyromancer: {
+        id: 'pyromancer', factionId: IRON_CROWN_FACTION, name: '火法', role: 'ranged',
+        attackType: 'magic', armorType: 'light', hp: 98, attack: 18, speed: 98, range: 132,
+        interval: 1.55, radius: 10, cost: { gold: 68, wood: 25, food: 8 }, train: 11,
+        unlock: 'arms-pyromancer', mixPreference: { guard: 0.95, mobile: 1.15 }, trainOrder: 16,
+        behavior: 'skirmish', antiAir: false, hitFx: 'splash-hit', projectile: 'mote',
+        blaze: { radius: 72, seconds: 2.8, interval: 0.55, damageMul: 0.35, cooldown: 2.4 },
+    },
+    warlock: {
+        id: 'warlock', factionId: IRON_CROWN_FACTION, name: '术士', role: 'ranged',
+        attackType: 'magic', armorType: 'light', hp: 104, attack: 16, speed: 96, range: 142,
+        interval: 1.65, radius: 10, cost: { gold: 72, wood: 30, stone: 10, food: 8 }, train: 12,
+        unlock: 'arms-warlock', mixPreference: { guard: 0.9, mobile: 1.1 }, trainOrder: 17,
+        behavior: 'skirmish', antiAir: false, hitFx: 'unit-hit', projectile: 'mote',
+        curse: { dotSeconds: 3.5, dotRateMul: 0.22, healReduce: 0.55, splashRadius: 56, splashMul: 0.45 },
+    },
 };
 
 export const IRON_CROWN_MIX_LEVELS = [
@@ -60,6 +115,13 @@ export const IRON_CROWN_MIX_KINDS = [
     { id: 'spearman', name: '长枪兵', unlock: 'arms-spear', unlockLabel: '长枪架' },
     { id: 'priest', name: '教士', unlock: 'arms-abbey', unlockLabel: '修道院' },
     { id: 'catapult', name: '投石车', unlock: 'arms-siege', unlockLabel: '攻城坊' },
+    { id: 'knight', name: '骑士', unlock: 'arms-knight', unlockLabel: '重装马场' },
+    { id: 'militia', name: '民兵', unlock: 'defense-militia', unlockLabel: '义勇所' },
+    { id: 'scout', name: '斥候', unlock: 'arms-scout', unlockLabel: '斥候哨' },
+    { id: 'ram', name: '破城锤', unlock: 'arms-ram', unlockLabel: '破城槌坊' },
+    { id: 'engineer', name: '工程师', unlock: 'defense-engineer', unlockLabel: '工兵队' },
+    { id: 'pyromancer', name: '火法', unlock: 'arms-pyromancer', unlockLabel: '烈焰学院' },
+    { id: 'warlock', name: '术士', unlock: 'arms-warlock', unlockLabel: '咒术尖塔' },
 ];
 
 // 旧预设只描述盾/弓相对比例，换算成每兵种四档，供兼容旧取值。
@@ -70,5 +132,9 @@ export function ironCrownMixFromPreset(index) {
         'balanced': { shield: 2, archer: 2 },
         'archer-lean': { shield: 1, archer: 3 },
     };
-    return Object.assign({ shield: 2, archer: 2, rider: 0, wader: 0, medic: 0, flyer: 0, crossbow: 0, spearman: 0, priest: 0, catapult: 0 }, table[index] || table.balanced);
+    return Object.assign({
+        shield: 2, archer: 2, rider: 0, wader: 0, medic: 0, flyer: 0, crossbow: 0,
+        spearman: 0, priest: 0, catapult: 0, knight: 0, militia: 0, scout: 0, ram: 0, engineer: 0,
+        pyromancer: 0, warlock: 0,
+    }, table[index] || table.balanced);
 }

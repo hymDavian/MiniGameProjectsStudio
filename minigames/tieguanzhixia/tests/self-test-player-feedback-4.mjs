@@ -109,6 +109,7 @@ const { readBattleConfig } = await import('../src/config/ironCrown.js');
 const { generateRandomBattleMap } = await import('../src/world/randomBattleMap.js');
 const { deriveSceneMap } = await import('../src/world/sceneMap.js');
 const { RANDOM_BATTLE } = await import('../src/config/randomBattle.js');
+const { scaledTowerCost } = await import('../src/systems/factionSpecialization.js');
 const { InputState } = await import('../src/components/controls/GameControls.js');
 
 const BATTLE_CONFIG = readBattleConfig();
@@ -526,12 +527,13 @@ async function runVaultIntegrationTests() {
         const r = quietRandom(newRandomWorld(makeP()));
         r.resources.gold = 0; r.resources.wood = 200; r.resources.stone = 200; r.resources.food = 200;
         r.vault.gold = 60; r.builds = []; r.economy.spentGold = 0; r.economy.vaultSpentGold = 0;
+        const towerCost = scaledTowerCost(r, RANDOM_BATTLE.tower.cost);
         const m = randomOrders.buildRandomTower(r);
         assert(m === '', '随机修塔应成功：' + m);
-        eq(r.vault.gold, 0, '随机修塔：金库 60 扣完');
+        eq(r.vault.gold, 60 - towerCost.gold, '随机修塔：金库扣阵营实际箭塔造价');
         eq(r.resources.gold, 0, '随机修塔：公共金 0');
-        eq(r.economy.spentGold, RANDOM_BATTLE.tower.cost.gold, '随机修塔：spentGold=成本');
-        eq(r.economy.vaultSpentGold, RANDOM_BATTLE.tower.cost.gold, '随机修塔：vaultSpentGold');
+        eq(r.economy.spentGold, towerCost.gold, '随机修塔：spentGold=实际成本');
+        eq(r.economy.vaultSpentGold, towerCost.gold, '随机修塔：vaultSpentGold');
         // 随机加速发展
         const d = quietRandom(newRandomWorld(makeP()));
         d.resources.gold = 0; d.resources.wood = 200; d.vault.gold = 100;
@@ -1087,9 +1089,9 @@ async function runUiStaticTests() {
         assert(/id="campaign-build"/.test(layout), '旧 #campaign-build 保留（部队子页）');
         assert(/data-facility-action="market-buy"/.test(ui) && /data-facility-action="merc-hire"/.test(ui), '设施页市场/雇佣兵动作');
         assert(/campaign-facilities/.test(ui) && /renderFacilities\(world\)/.test(ui), '设施渲染');
-        assert(/id="campaign-more"[^>]*aria-label="补给站"/.test(layout) || /aria-label="补给站"/.test(layout), '顶部入口标补给站');
-        assert(/id="campaign-more"[\s\S]{0,200}<span>补给<\/span>/.test(layout), '顶部补给标签');
-        assert(/random.*?campaign-more|\.rb-mode.*?cc-more-btn|data-mode="random".*?cc-more-btn/s.test(rbCss) || /rb-mode/.test(rbCss), '随机模式隐藏补给入口规则存在');
+        assert(/id="campaign-more"[^>]*aria-label="补给站"/.test(layout), 'Dock「更多」标补给站');
+        assert(/id="campaign-more"[\s\S]{0,200}<span>补给<\/span>/.test(layout), 'Dock 补给标签');
+        assert(/html\.rb-mode #campaign-more/.test(rbCss) || /rb-mode/.test(rbCss), '随机模式隐藏补给/更多入口规则存在');
     });
     await test('F3 金库：顶部 #campaign-vault + 弹窗/滑条/预设/20% 标签；默认 20% 与 UI 写入；无“军需”混用', () => {
         assert(/id="campaign-vault"/.test(layout) && /id="campaign-vault-pop"/.test(layout), '金库 chip + 弹窗');
@@ -1235,10 +1237,11 @@ async function runPhase5FixTests() {
         const ui = readSource('src/ui/game/CampaignUi.js');
         const drill = readSource('src/ui/game/DrillUi.js');
         const css = readSource('src/ui/game/campaign.css');
-        assert(/const UNIT_ART_IDS = \['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow'\]/.test(ui), 'UNIT_ART_IDS 8 个兵种');
-        assert(/const unitArt = id => \(activeFactionId\(this\.progress\) === 'iron-crown' && UNIT_ART_IDS\.indexOf\(id\) !== -1\)[\s\S]{0,180}publicAsset\('images\/units\/unit_ally_' \+ id \+ '\.webp'\)[\s\S]{0,120}uiArtUrl\('icons\/sy-ui-party\.svg'\)/.test(ui), 'unitArt：人族用 unit_ally_*.webp、新族回退 sy-ui-party');
+        assert(/const UNIT_ART_IDS = \['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow', 'spearman', 'priest', 'catapult', 'knight', 'militia', 'scout', 'ram', 'engineer', 'pyromancer', 'warlock'\]/.test(ui), 'UNIT_ART_IDS 含铁冠扩编兵种');
+        assert(/images\/units\/unit_ally_' \+ id \+ '\.webp/.test(ui) && /images\/units\/unit_ally_' \+ faction \+ '_' \+ id \+ '\.webp/.test(ui), 'unitArt：铁冠与新族都走本族立绘');
+        assert(/uiArtUrl\('icons\/sy-ui-party\.svg'\)/.test(ui), '缺图时回退通用队伍图标');
         assert(/<img class="cc-unit-art" src="\$\{unitArt\(kind\.id\)\}"/.test(ui), 'buildMix 每张卡带 cc-unit-art');
-        for (const id of ['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow']) {
+        for (const id of ['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow', 'spearman', 'priest', 'catapult', 'knight', 'militia', 'scout', 'ram', 'engineer', 'pyromancer', 'warlock']) {
             assert(existsSync(join(ROOT, 'public/images/units/unit_ally_' + id + '.webp')), '缺素材 unit_ally_' + id + '.webp');
         }
         assert(/\.ic-safe \.ic-equip \{ z-index: 60; \}/.test(css), '装备确认框 z-index 60 兜底');

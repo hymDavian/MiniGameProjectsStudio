@@ -28,7 +28,7 @@
 - 金库是网格内的按钮：显示金币图标、数值与 `#campaign-vault-ratio` 百分比（默认 20%）；点击打开 `#campaign-vault-pop`。**V2 无顶栏页签**：`cc-vault-bodies` 内 **英雄金库** 与 **城主储备** 同屏常显（窄屏竖排，弹层宽 ≥560px 双列），规则仍见 `26`。
 - 资源块 `.cc-pill` 为紧凑胶囊：内边距 `2px 6px`，圆角 8px，数值 `12px`。
 - `≤720px` 隐藏金库名称（`.cc-pill-vault .cc-pill-name`），只留图标/数值/比例。
-- `≤800px` 资源块改到合并后的英雄卡下方：`.cc-res { left: 0; top: 56px; right: auto; }`；左列同步从 `top: 108px` 开始，不与资源块重叠。
+- `≤900px` 以及矮横屏（含 844×390）资源块改到合并后的英雄卡下方：`.cc-res { left: 0; top: 56px; right: auto; }`；左列同步从 `top: 108px` 开始，不与资源块或英雄卡重叠。
 
 ### 2.2 右上与右侧常驻入口
 
@@ -66,7 +66,7 @@
 3. 守备/出战/指挥面板 `#cc-vitals`
 4. 消耗品 `#cc-consumables`（最下方）
 
-- `.cc-left-stack`：绝对定位，`left: 0; top: 58px`（给合并后变高的英雄卡让位），纵向排列，`gap: 3px`；`≤800px` 时 `top: 108px`。
+- `.cc-left-stack`：绝对定位，`left: 0; top: 58px`（给合并后变高的英雄卡让位），纵向排列，`gap: 3px`；`≤900px` 或矮横屏时 `top: 108px`。
 - 英雄减益：`max-width: var(--cc-left-w)`，`padding: 3px 8px`，圆角 8px；只在中毒/减速等异常时显示，不占常驻高度。
 - 守备/指挥面板 `.cc-vitals`：宽度 `var(--cc-left-w)`，`padding: 3px 6px`，圆角 9px；含守备/出战滑条（高 16px）与 2×2 按钮网格（`#cc-mix-open` 兵种、`#cc-follow-btn` 跟随英雄、`#cc-regroup-btn` 集合回城、`#cc-recall-btn` 回城）；按钮最小高 24px、字号 9.5px。**回城在兵力条功能按钮区，不占英雄技能槽。**
 
@@ -154,8 +154,8 @@
 
 - 王城遇袭：`#campaign-home-alarm`（`.cc-alarm-banner` 胶囊）+ `#campaign-alarm-edge` 边缘暗红。
 - 首局引导：`#campaign-guide` 内 `.cc-coach`、`.cc-guide-ring`（V2 玻璃金边材质）。
-- 情境提示 `#campaign-context-tip`：玻璃底板，`bottom` 抬升避让底栏；`tip.tone === 'alert' | 'blocker'` → `.is-alert`。
-- **专注退让**：当 `ic-safe` 内技能 `.is-aiming` 时，弱化并 `pointer-events: none` 左列、资源、小地图轨、目标卡、补给钮、指挥坞等；**不**弱化摇杆与技能团，便于瞄准施法。
+- 情境提示 `#campaign-context-tip`：玻璃底板，`bottom` 抬升避让底栏。现行 `contextTips.js` 只产出引导说明，不带 `tone` 字段。
+- **专注退让**：当 `ic-safe` 内技能 `.is-aiming` 时，弱化并停用左上英雄卡、左列、资源、小地图轨、目标卡、补给钮、指挥坞及其可点子节点；**不**弱化摇杆与技能团，便于瞄准施法。
 
 ### 8.7 结算壳（与 HUD 同文档索引）
 

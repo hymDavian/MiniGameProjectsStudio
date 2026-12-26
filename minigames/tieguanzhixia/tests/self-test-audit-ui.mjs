@@ -72,13 +72,14 @@ function campaignCommandsBlock() {
 async function runLayoutTests() {
     section('A. 点位操作条 CSS（480 / 232 / 440 / 36 / 80 / 44 + 旧规则清除）');
     await test('A1 新版式：菜单 480、右列 232、is-plain 440、驻守步进 36、回归 80、驻守文字 44；≤520 竖排与三列卡保留', () => {
-        assert(/\.cc-point-menu \{ width: min\(480px, calc\(100vw - 28px\)\); flex-direction: row; align-items: stretch; gap: 10px; \}/.test(css), '菜单 480 横向');
+        assert(/\.cc-point-menu \{ width: min\(480px, calc\(100vw - 28px\)\);/.test(css), '菜单 480 宽');
+        assert(/\.cc-point-row \{ display: flex; flex-direction: row;/.test(css), '内容区横向');
         assert(/\.cc-point-menu\.is-plain \{ width: min\(440px, calc\(100vw - 28px\)\); \}/.test(css), 'is-plain 440');
         assert(/\.cc-point-builds \{ flex: 0 0 232px; min-width: 0; display: flex; flex-direction: column; gap: 4px; \}/.test(css), '右列 232');
         assert(/\.cc-point-step \{ flex: 0 0 36px; width: 36px; min-width: 36px; height: 36px; min-height: 36px; font-size: 17px; \}/.test(css), '驻守步进 36');
         assert(/\.cc-point-recall \{ flex: 0 0 auto; min-width: 80px; width: auto; height: 36px; min-height: 36px; padding: 0 6px; font-size: 10px; \}/.test(css), '回归按钮 80');
         assert(/\.cc-point-garrison-text \{ flex: 0 0 44px; width: 44px; min-width: 44px; font-size: 11px; line-height: 1\.15; white-space: normal; \}/.test(css), '驻守文字固定 44 且允许 (+N) 折行');
-        assert(/@media \(max-width: 520px\) \{[\s\S]{0,240}\.cc-point-menu \{ flex-direction: column;/.test(css), '≤520 竖排');
+        assert(/@media \(max-width: 520px\) \{[\s\S]{0,320}\.cc-point-row \{ flex-direction: column;/.test(css), '≤520 竖排');
         assert(/\.cc-point-builds \{ flex: 0 0 auto; width: 100%; \}/.test(css), '竖排右列铺满');
         assert(/\.cc-point-build-grid \{ flex: 1 1 auto; display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 4px; align-items: stretch; \}/.test(css), '三卡三列');
     });
@@ -215,16 +216,43 @@ async function runOptionalTests() {
     await test('F1 暂停/非 playing：CampaignUi.render 切 cc-paused；dock/更多/抽屉/金库入口有 state 守卫；CSS 暂停时 HUD 全部 pointer-events:none', () => {
         assert(/this\.el\.classList\.toggle\('cc-paused', state !== 'playing'\);/.test(ui), 'render 切换 cc-paused');
         const shell = ui.slice(ui.indexOf('bindShell() {'), ui.indexOf('toggleVault() {'));
-        assert(/this\.on\(this\.els\.dock, 'click', event => \{\s*if \(this\.app\.state\.state !== 'playing'\) return;/.test(shell), 'dock 入口 state 守卫');
-        assert(/this\.els\.more, 'click', \(\) => \{ if \(this\.app\.state\.state === 'playing'\) this\.openDrawer\('more'\); \}/.test(shell), '更多入口 state 守卫');
+        assert(/this\.els\.dock\.addEventListener\('click', onDockClick, true\);/.test(shell) && /if \(this\.app\.state\.state !== 'playing'\) return;/.test(shell), 'dock 入口 state 守卫');
+        assert(/this\.els\.more\.addEventListener\('click', onMoreClick, true\);/.test(shell) && /if \(this\.app\.state\.state !== 'playing'\) return;/.test(shell), '底栏（含更多）state 守卫');
         assert(/this\.on\(this\.els\.drawer, 'click', event => \{\s*if \(this\.app\.state\.state !== 'playing'\) return;/.test(shell), '抽屉内动作 state 守卫');
         assert(/this\.els\.vaultChip, 'click', \(\) => \{ if \(this\.app\.state\.state === 'playing'\) this\.toggleVault\(\); \}/.test(shell), '金库入口 state 守卫');
         assert(/\.cc-layer\.cc-paused \.cc-hud,\s*\n\.cc-layer\.cc-paused \.cc-hud \* \{ pointer-events: none !important; \}/.test(css), '暂停时 HUD 全部不接收指针');
     });
     await test('F2 竖屏≤720：混编面板贴安全区收口（不再沿用 left:174/width:360）；横屏规则不变', () => {
         assert(/@media \(orientation: portrait\) and \(max-width: 720px\) \{\s*\n\s*\.cc-mix-modal \{ left: 8px; right: 8px; width: auto; max-width: none; \}/.test(css), '竖屏混编面板收口规则');
-        assert(/@media \(max-width: 720px\) \{\s*\n\s*\.cc-left-stack \{ top: 108px; gap: 3px; \}/.test(css), '横向窄屏规则保留（合并英雄卡下方从 108px 起，左列 gap 3）');
+        assert(/@media \(max-width: 900px\) \{\s*\n\s*\.cc-res \{ left: 0; top: 56px; right: auto; \}\s*\n\s*\.cc-left-stack \{ top: 108px; \}/.test(css), '横向窄屏左列贴资源条下方（英雄卡 V3）');
         assert(/@media \(orientation: portrait\) and \(max-width: 720px\)[\s\S]{0,200}\.cc-mix-modal/.test(css), '收口规则限定竖屏');
+    });
+}
+
+// =========================================================================
+// G. 主菜单窄屏可达（阵营选择与战役/随机入口）
+// =========================================================================
+async function runMainMenuResponsiveTests() {
+    section('G. 主菜单窄屏：可滚动、竖屏全宽入口');
+    await test('G1 主菜单不再 overflow:hidden 单点裁切；竖屏下操作区拉伸全宽', () => {
+        const menuBlock = drillCss.slice(drillCss.indexOf('.ic-menu {'), drillCss.indexOf('.ic-menu-bg'));
+        assert(/overflow-y:\s*auto/.test(menuBlock), '菜单纵向可滚动');
+        assert(!/overflow:\s*hidden/.test(menuBlock.replace(/overflow-x:\s*hidden/g, '')), '菜单整体不再 hidden 裁切');
+        const portraitMenu = drillCss.match(/@media \(orientation:portrait\) \{([\s\S]*?)\n\}/);
+        assert(portraitMenu && /align-items:\s*stretch/.test(portraitMenu[1]), '竖屏操作区 stretch');
+        assert(portraitMenu && /width:\s*100%/.test(portraitMenu[1]) && /max-width:\s*none/.test(portraitMenu[1]), '竖屏入口控件满宽');
+    });
+    await test('G2 战役大厅≤520：导航与详情竖排，底部主按钮满宽', () => {
+        assert(/@media \(max-width: 720px\) \{[\s\S]{0,400}\.cc-hall-nav \{ flex-basis: 132px;/.test(css), '窄屏大厅导航收窄');
+        assert(/\.cc-primary \{[\s\S]{0,80}min-height: 36px;/.test(css), '底部开战按钮保持可点高度');
+    });
+    await test('G3 随机对战大厅：配置区可纵向滚动，底栏开始按钮常显', () => {
+        const rbCss = readSource('src/ui/game/randomBattle.css');
+        const hallUi = readSource('src/ui/game/RandomBattleUi.js');
+        assert(/class="rb-hall-groups"/.test(hallUi) && /class="rb-group-card"/.test(hallUi), '随机大厅配置区分组磁贴');
+        assert(/id="random-begin"/.test(hallUi) && /class="cc-hall-foot"/.test(hallUi), '开始按钮在底栏');
+        assert(/\.rb-hall-body \{[^}]*overflow:\s*hidden/.test(rbCss) || /\.rb-hall-body \{/.test(rbCss), '随机大厅配置区有独立排布');
+        assert(/class="rb-hall-grid"/.test(hallUi) && /rb-hall-summary/.test(hallUi), '磁贴区网格 + 摘要栏');
     });
 }
 
@@ -233,5 +261,6 @@ await runPointKeyTests();
 await runTargetCacheTests();
 await runLoadErrorTests();
 await runOptionalTests();
+await runMainMenuResponsiveTests();
 summary();
 process.exit(state.fail ? 1 : 0);

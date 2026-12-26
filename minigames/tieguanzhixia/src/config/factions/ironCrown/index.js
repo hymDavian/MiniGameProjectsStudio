@@ -20,6 +20,10 @@ export default {
     unlock: { type: 'default' },
     palette: { primary: '#3d6ea5', banner: '#c9d6e8' },
     signature: { id: 'fortification', name: '工事体系' },
+    specialization: {
+        defense: { towerDamageMul: 1.1, towerHpMul: 1.12, structureHpMul: 1.06, repairMul: 1.22 },
+        economy: { towerCostMul: 0.9 },
+    },
     heroes: IRON_CROWN_HEROES,
     units: IRON_CROWN_UNITS,
     mixLevels: IRON_CROWN_MIX_LEVELS,
@@ -38,14 +42,14 @@ export default {
     priorityOptions: PRIORITY_OPTIONS.map((option, index) => ({ id: option.id, label: option.label, mix: mixFromPreset(index) })),
     // 随机对战可用兵种与默认配比：V1.1 加入长枪/教士/投石车（默认配比 0，不影响 V0.5 基线）。
     randomBattle: {
-        units: ['shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'spearman', 'priest', 'catapult'],
-        mix: { shield: 2, archer: 2, rider: 0, wader: 0, medic: 0, flyer: 0, spearman: 0, priest: 0, catapult: 0 },
+        units: ['shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow', 'spearman', 'priest', 'catapult', 'knight', 'militia', 'scout', 'ram', 'engineer', 'pyromancer', 'warlock'],
+        mix: { shield: 2, archer: 2, rider: 0, wader: 0, medic: 0, flyer: 0, crossbow: 0, spearman: 0, priest: 0, catapult: 0, knight: 0, militia: 0, scout: 0, ram: 0, engineer: 0, pyromancer: 0, warlock: 0 },
         initial: { player: { shield: 3, archer: 2 }, ally: { shield: 2, archer: 2 } },
     },
     defaults: {
         start: { gold: 220, wood: 100, workers: 2 },
         plan: 'balanced',
-        mix: { shield: 2, archer: 2, rider: 0, wader: 0, medic: 0, flyer: 0, crossbow: 0, spearman: 0, priest: 0, catapult: 0 },
+        mix: { shield: 2, archer: 2, rider: 0, wader: 0, medic: 0, flyer: 0, crossbow: 0, spearman: 0, priest: 0, catapult: 0, knight: 0, militia: 0, scout: 0, ram: 0, engineer: 0, pyromancer: 0, warlock: 0 },
         openingUnits: ['shield', 'archer'],
     },
     developPlans: DEVELOP_PLANS,

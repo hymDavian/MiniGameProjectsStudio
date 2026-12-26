@@ -4,9 +4,26 @@
 import { manifestPathToUrl } from '../ui/publicAsset.js';
 
 const MANIFEST_PATH = 'public/characters/units/unit-rigs.json';
+const BINDINGS_PATH = 'public/characters/units/rig-bindings.json';
 const EMPTY_POSE = { angle: 0, x: 0, y: 0 };
 const rigs = {};
 let started = false;
+let loadPromise = null;
+
+function mergeBindingLayers(base, bindings, drafts) {
+    if (!base || base.version !== 1 || !base.units) return base;
+    const units = Object.assign({}, base.units);
+    const apply = (layer) => {
+        if (!layer || layer.version !== 1 || !layer.units) return;
+        Object.keys(layer.units).forEach(key => {
+            const def = layer.units[key];
+            if (def && def.atlas && Array.isArray(def.parts) && def.parts.length) units[key] = def;
+        });
+    };
+    apply(bindings);
+    apply(drafts);
+    return { version: 1, units };
+}
 
 function multiply(a, b) {
     return [
@@ -52,27 +69,49 @@ function indexBones(bones) {
     return map;
 }
 
+function loadRigImages(data) {
+    if (!data || data.version !== 1 || !data.units) return;
+    Object.keys(data.units).forEach(key => {
+        const def = data.units[key];
+        if (!def || def.animationMode === 'sprite') return;
+        if (!def.atlas || !Array.isArray(def.bones) || !Array.isArray(def.parts) || !def.parts.length) return;
+        const image = new Image();
+        image.onload = () => {
+            try {
+                if (image.naturalWidth > 0 && image.naturalHeight > 0) rigs[key] = { def, image, bones: indexBones(def.bones) };
+            } catch (_) { /* 图集不可用时保留单图绘制 */ }
+        };
+        image.onerror = () => { };
+        image.src = manifestPathToUrl(def.atlas, { cacheBust: true });
+    });
+}
+
 export function ensureUnitRigs() {
-    if (started || typeof document === 'undefined' || typeof fetch !== 'function' || typeof Image === 'undefined') return;
+    if (started || typeof document === 'undefined' || typeof fetch !== 'function' || typeof Image === 'undefined') return loadPromise;
     started = true;
-    fetch(manifestPathToUrl(MANIFEST_PATH, { cacheBust: true }), { cache: 'no-store' })
-        .then(res => (res && res.ok ? res.json() : null))
-        .then(data => {
-            if (!data || data.version !== 1 || !data.units) return;
-            Object.keys(data.units).forEach(key => {
-                const def = data.units[key];
-                if (!def || !def.atlas || !Array.isArray(def.bones) || !Array.isArray(def.parts) || !def.parts.length) return;
-                const image = new Image();
-                image.onload = () => {
-                    try {
-                        if (image.naturalWidth > 0 && image.naturalHeight > 0) rigs[key] = { def, image, bones: indexBones(def.bones) };
-                    } catch (_) { /* 图集不可用时保留单图绘制 */ }
-                };
-                image.onerror = () => { };
-                image.src = manifestPathToUrl(def.atlas, { cacheBust: true });
-            });
-        })
-        .catch(() => { /* 清单不可用时保留单图绘制 */ });
+    loadPromise = Promise.all([
+        fetch(manifestPathToUrl(MANIFEST_PATH, { cacheBust: true }), { cache: 'no-store' }).then(r => (r && r.ok ? r.json() : null)),
+        fetch(manifestPathToUrl(BINDINGS_PATH, { cacheBust: true }), { cache: 'no-store' }).then(r => (r && r.ok ? r.json() : null)).catch(() => null),
+    ]).then(([base, bindings]) => {
+        let drafts = null;
+        try {
+            const raw = localStorage.getItem('tgx-part-atlas-bindings');
+            if (raw) drafts = JSON.parse(raw);
+        } catch (_) { /* 草稿坏包时忽略 */ }
+        const merged = mergeBindingLayers(base, bindings, drafts);
+        loadRigImages(merged);
+        return merged;
+    }).catch(() => { /* 清单不可用时保留单图绘制 */ });
+    return loadPromise;
+}
+
+/** 部位图集工具保存后调用：合并草稿并刷新已加载骨骼 */
+export function reloadUnitRigsFromBindings() {
+    Object.keys(rigs).forEach(k => { delete rigs[k]; });
+    started = false;
+    loadPromise = null;
+    ensureUnitRigs();
+    return loadPromise;
 }
 
 export function unitRigReady(key) { return Boolean(key && rigs[key]); }
@@ -170,9 +209,8 @@ function poseFor(def, state) {
 
 // 按当前状态画出整只小兵：调用方已把原点移到单位脚下，并画好影子。
 // state: { elapsed, action, progress, dir, foot, hurt }
-export function drawUnitRig(ctx, key, state) {
-    const rig = key ? rigs[key] : null;
-    if (!rig) return false;
+export function drawUnitRigEntry(ctx, rig, state) {
+    if (!rig || !rig.def || !rig.image) return false;
     const def = rig.def;
     const size = def.size || [256, 256];
     const contentHeight = Math.max(1, def.contentHeight || size[1]);
@@ -208,10 +246,18 @@ export function drawUnitRig(ctx, key, state) {
             const box = part.box, at = part.at;
             ctx.save();
             ctx.transform(matrix[0], matrix[1], matrix[2], matrix[3], matrix[4], matrix[5]);
-            ctx.drawImage(rig.image, box[0], box[1], box[2], box[3], at[0] - bone.x, at[1] - bone.y, box[2], box[3]);
+            const partScale = def.atlasPartScale > 0 ? def.atlasPartScale : 1;
+            const dw = box[2] * partScale;
+            const dh = box[3] * partScale;
+            ctx.drawImage(rig.image, box[0], box[1], box[2], box[3], at[0] - bone.x, at[1] - bone.y, dw, dh);
             ctx.restore();
         }
     }
     ctx.restore();
     return true;
+}
+
+export function drawUnitRig(ctx, key, state) {
+    const rig = key ? rigs[key] : null;
+    return drawUnitRigEntry(ctx, rig, state);
 }

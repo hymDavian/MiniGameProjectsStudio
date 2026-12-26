@@ -7552,6 +7552,5636 @@
      ]
     }
    ]
+  },
+  "hero_bone-legion_bone-lord": {
+   "atlas": "public/characters/units/rigs/hero_bone-legion_bone-lord.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    246
+   ],
+   "height": 69,
+   "contentHeight": 236,
+   "attackStyle": "swing",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 246
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 141,
+     "y": 201
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 141,
+     "y": 201
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 134,
+     "y": 57
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 88,
+     "y": 130
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 168,
+     "y": 137
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 154,
+     "y": 171
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 140,
+     "y": 158
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 88,
+     "y": 196
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 178,
+     "y": 174
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      235,
+      44,
+      40
+     ],
+     "at": [
+      116,
+      48
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      62,
+      120
+     ],
+     "at": [
+      110,
+      81
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      66,
+      2,
+      177,
+      111
+     ],
+     "at": [
+      39,
+      117
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      50,
+      124,
+      42,
+      99
+     ],
+     "at": [
+      138,
+      138
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      94,
+      124,
+      38,
+      66
+     ],
+     "at": [
+      69,
+      130
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      48,
+      235,
+      50,
+      38
+     ],
+     "at": [
+      83,
+      67
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      134,
+      124,
+      32,
+      57
+     ],
+     "at": [
+      162,
+      117
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      100,
+      235,
+      39,
+      31
+     ],
+     "at": [
+      70,
+      99
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      141,
+      235,
+      12,
+      17
+     ],
+     "at": [
+      119,
+      171
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      168,
+      124,
+      52,
+      47
+     ],
+     "at": [
+      108,
+      10
+     ]
+    },
+    {
+     "id": "weapon",
+     "bone": "armFront",
+     "box": [
+      2,
+      124,
+      46,
+      109
+     ],
+     "at": [
+      95,
+      137
+     ]
+    }
+   ]
+  },
+  "hero_bone-legion_death-prince": {
+   "atlas": "public/characters/units/rigs/hero_bone-legion_death-prince.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    246
+   ],
+   "height": 73,
+   "contentHeight": 238,
+   "attackStyle": "swing",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 246
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 136,
+     "y": 189
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 136,
+     "y": 189
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 128,
+     "y": 118
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 85,
+     "y": 126
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 167,
+     "y": 127
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 136,
+     "y": 189
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 136,
+     "y": 183
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 66,
+     "y": 145
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 177,
+     "y": 141
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      79,
+      92
+     ],
+     "at": [
+      154,
+      62
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      83,
+      2,
+      49,
+      77
+     ],
+     "at": [
+      109,
+      8
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      84,
+      374,
+      7,
+      6
+     ],
+     "at": [
+      112,
+      64
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      247,
+      140,
+      70
+     ],
+     "at": [
+      66,
+      119
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      96,
+      155,
+      76
+     ],
+     "at": [
+      59,
+      170
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      2,
+      319,
+      88,
+      53
+     ],
+     "at": [
+      22,
+      92
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      92,
+      319,
+      46,
+      50
+     ],
+     "at": [
+      39,
+      141
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      180,
+      247,
+      40,
+      57
+     ],
+     "at": [
+      157,
+      84
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      144,
+      247,
+      34,
+      67
+     ],
+     "at": [
+      109,
+      137
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      2,
+      374,
+      59,
+      27
+     ],
+     "at": [
+      90,
+      100
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      140,
+      319,
+      42,
+      34
+     ],
+     "at": [
+      31,
+      80
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      184,
+      319,
+      19,
+      33
+     ],
+     "at": [
+      137,
+      155
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      63,
+      374,
+      12,
+      25
+     ],
+     "at": [
+      78,
+      101
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      77,
+      374,
+      5,
+      10
+     ],
+     "at": [
+      148,
+      166
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      174,
+      114,
+      71
+     ],
+     "at": [
+      71,
+      47
+     ]
+    }
+   ]
+  },
+  "hero_bone-legion_lich": {
+   "atlas": "public/characters/units/rigs/hero_bone-legion_lich.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    130,
+    245
+   ],
+   "height": 67,
+   "contentHeight": 237,
+   "attackStyle": "cast",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 130,
+     "y": 245
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 105,
+     "y": 162
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 105,
+     "y": 162
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 175,
+     "y": 100
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 101,
+     "y": 76
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 141,
+     "y": 107
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 124,
+     "y": 208
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 81,
+     "y": 219
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 101,
+     "y": 83
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 141,
+     "y": 150
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      105,
+      129
+     ],
+     "at": [
+      50,
+      89
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      155,
+      2,
+      60,
+      58
+     ],
+     "at": [
+      64,
+      8
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      109,
+      2,
+      44,
+      60
+     ],
+     "at": [
+      84,
+      48
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      105,
+      133,
+      45,
+      30
+     ],
+     "at": [
+      145,
+      99
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      78,
+      133,
+      25,
+      34
+     ],
+     "at": [
+      48,
+      159
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      238,
+      133,
+      8,
+      8
+     ],
+     "at": [
+      129,
+      201
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      152,
+      133,
+      42,
+      27
+     ],
+     "at": [
+      84,
+      135
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      196,
+      133,
+      18,
+      26
+     ],
+     "at": [
+      72,
+      219
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      216,
+      133,
+      20,
+      15
+     ],
+     "at": [
+      114,
+      208
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      2,
+      189,
+      10,
+      7
+     ],
+     "at": [
+      96,
+      76
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      133,
+      74,
+      54
+     ],
+     "at": [
+      138,
+      46
+     ]
+    }
+   ]
+  },
+  "hero_iron-crown_cleric": {
+   "atlas": "public/characters/units/rigs/hero_iron-crown_cleric.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    129,
+    241
+   ],
+   "height": 67,
+   "contentHeight": 226,
+   "attackStyle": "cast",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 129,
+     "y": 241
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 111,
+     "y": 154
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 111,
+     "y": 154
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 87,
+     "y": 72
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 176,
+     "y": 145
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 144,
+     "y": 109
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 116,
+     "y": 143
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 132,
+     "y": 191
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 176,
+     "y": 174
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 144,
+     "y": 150
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      71,
+      2,
+      118,
+      113
+     ],
+     "at": [
+      66,
+      47
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      145,
+      208,
+      51,
+      82
+     ],
+     "at": [
+      123,
+      114
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      20,
+      303,
+      34,
+      24
+     ],
+     "at": [
+      94,
+      130
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      2,
+      208,
+      141,
+      93
+     ],
+     "at": [
+      63,
+      126
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      198,
+      208,
+      25,
+      50
+     ],
+     "at": [
+      120,
+      191
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      225,
+      208,
+      18,
+      29
+     ],
+     "at": [
+      167,
+      145
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      303,
+      16,
+      24
+     ],
+     "at": [
+      79,
+      48
+     ]
+    },
+    {
+     "id": "weapon",
+     "bone": "armFront",
+     "box": [
+      2,
+      2,
+      67,
+      204
+     ],
+     "at": [
+      54,
+      15
+     ]
+    }
+   ]
+  },
+  "hero_iron-crown_commander": {
+   "atlas": "public/characters/units/rigs/hero_iron-crown_commander.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    245
+   ],
+   "height": 69,
+   "contentHeight": 235,
+   "attackStyle": "swing",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 245
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 132,
+     "y": 207
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 132,
+     "y": 207
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 143,
+     "y": 94
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 110,
+     "y": 123
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 175,
+     "y": 146
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 132,
+     "y": 207
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 132,
+     "y": 207
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 104,
+     "y": 155
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 175,
+     "y": 167
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      153,
+      225
+     ],
+     "at": [
+      52,
+      10
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      229,
+      101,
+      122
+     ],
+     "at": [
+      82,
+      85
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      144,
+      229,
+      70,
+      63
+     ],
+     "at": [
+      69,
+      92
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      73,
+      353,
+      21,
+      39
+     ],
+     "at": [
+      165,
+      128
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      52,
+      353,
+      19,
+      43
+     ],
+     "at": [
+      167,
+      115
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      353,
+      48,
+      61
+     ],
+     "at": [
+      114,
+      47
+     ]
+    },
+    {
+     "id": "weapon",
+     "bone": "armFront",
+     "box": [
+      105,
+      229,
+      37,
+      94
+     ],
+     "at": [
+      109,
+      151
+     ]
+    }
+   ]
+  },
+  "hero_iron-crown_lancer": {
+   "atlas": "public/characters/units/rigs/hero_iron-crown_lancer.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    131,
+    244
+   ],
+   "height": 71,
+   "contentHeight": 232,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 131,
+     "y": 244
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 108,
+     "y": 184
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 108,
+     "y": 184
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 114,
+     "y": 93
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 109,
+     "y": 103
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 190,
+     "y": 88
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 180,
+     "y": 172
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 98,
+     "y": 181
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 111,
+     "y": 113
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 190,
+     "y": 139
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      160,
+      151,
+      55
+     ],
+     "at": [
+      38,
+      136
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      66,
+      2,
+      93,
+      95
+     ],
+     "at": [
+      61,
+      89
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      161,
+      2,
+      53,
+      72
+     ],
+     "at": [
+      154,
+      172
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      155,
+      160,
+      69,
+      55
+     ],
+     "at": [
+      56,
+      176
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      2,
+      217,
+      67,
+      51
+     ],
+     "at": [
+      157,
+      88
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      140,
+      217,
+      20,
+      21
+     ],
+     "at": [
+      101,
+      92
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      162,
+      217,
+      20,
+      17
+     ],
+     "at": [
+      143,
+      107
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      71,
+      217,
+      67,
+      37
+     ],
+     "at": [
+      80,
+      63
+     ]
+    },
+    {
+     "id": "weapon",
+     "bone": "armFront",
+     "box": [
+      2,
+      2,
+      62,
+      156
+     ],
+     "at": [
+      60,
+      12
+     ]
+    }
+   ]
+  },
+  "hero_magma-empire_flame-priest": {
+   "atlas": "public/characters/units/rigs/hero_magma-empire_flame-priest.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    135,
+    244
+   ],
+   "height": 67,
+   "contentHeight": 181,
+   "attackStyle": "cast",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 135,
+     "y": 244
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 139,
+     "y": 158
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 139,
+     "y": 158
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 121,
+     "y": 129
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 81,
+     "y": 152
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 127,
+     "y": 135
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 132,
+     "y": 220
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 39,
+     "y": 216
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 81,
+     "y": 171
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 126,
+     "y": 144
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      122,
+      116
+     ],
+     "at": [
+      27,
+      121
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      120,
+      48,
+      56
+     ],
+     "at": [
+      198,
+      105
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      52,
+      120,
+      44,
+      50
+     ],
+     "at": [
+      187,
+      142
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      98,
+      120,
+      41,
+      43
+     ],
+     "at": [
+      94,
+      88
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      141,
+      120,
+      41,
+      35
+     ],
+     "at": [
+      42,
+      112
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      108,
+      178,
+      22,
+      17
+     ],
+     "at": [
+      50,
+      199
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      156,
+      178,
+      30,
+      10
+     ],
+     "at": [
+      91,
+      105
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      184,
+      120,
+      46,
+      32
+     ],
+     "at": [
+      116,
+      126
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      178,
+      31,
+      28
+     ],
+     "at": [
+      24,
+      216
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      35,
+      178,
+      30,
+      22
+     ],
+     "at": [
+      117,
+      220
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      67,
+      178,
+      39,
+      19
+     ],
+     "at": [
+      62,
+      152
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      132,
+      178,
+      22,
+      17
+     ],
+     "at": [
+      115,
+      127
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      188,
+      178,
+      8,
+      10
+     ],
+     "at": [
+      112,
+      188
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      126,
+      2,
+      81,
+      76
+     ],
+     "at": [
+      61,
+      63
+     ]
+    }
+   ]
+  },
+  "hero_magma-empire_forge-prince": {
+   "atlas": "public/characters/units/rigs/hero_magma-empire_forge-prince.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    247
+   ],
+   "height": 69,
+   "contentHeight": 238,
+   "attackStyle": "swing",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 247
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 144,
+     "y": 174
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 144,
+     "y": 174
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 142,
+     "y": 52
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 190,
+     "y": 141
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 177,
+     "y": 108
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 144,
+     "y": 174
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 124,
+     "y": 171
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 190,
+     "y": 167
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 177,
+     "y": 151
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      114,
+      171
+     ],
+     "at": [
+      84,
+      60
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      118,
+      2,
+      76,
+      135
+     ],
+     "at": [
+      52,
+      89
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      117,
+      175,
+      40,
+      30
+     ],
+     "at": [
+      122,
+      44
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      52,
+      175,
+      63,
+      36
+     ],
+     "at": [
+      112,
+      138
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      196,
+      2,
+      45,
+      80
+     ],
+     "at": [
+      94,
+      167
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      159,
+      175,
+      28,
+      26
+     ],
+     "at": [
+      176,
+      141
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      175,
+      48,
+      43
+     ],
+     "at": [
+      118,
+      9
+     ]
+    }
+   ]
+  },
+  "hero_magma-empire_siege-lord": {
+   "atlas": "public/characters/units/rigs/hero_magma-empire_siege-lord.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    241
+   ],
+   "height": 75,
+   "contentHeight": 228,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 241
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 129,
+     "y": 169
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 129,
+     "y": 169
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 193,
+     "y": 140
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 156,
+     "y": 87
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 173,
+     "y": 108
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 129,
+     "y": 169
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 55,
+     "y": 133
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 156,
+     "y": 108
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 173,
+     "y": 149
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      79,
+      2,
+      71,
+      134
+     ],
+     "at": [
+      76,
+      74
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      284,
+      132,
+      61
+     ],
+     "at": [
+      62,
+      127
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      208,
+      52,
+      74
+     ],
+     "at": [
+      95,
+      68
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      136,
+      284,
+      42,
+      53
+     ],
+     "at": [
+      100,
+      27
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      347,
+      40,
+      42
+     ],
+     "at": [
+      95,
+      68
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      180,
+      284,
+      27,
+      51
+     ],
+     "at": [
+      113,
+      136
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      66,
+      347,
+      42,
+      27
+     ],
+     "at": [
+      124,
+      88
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      209,
+      284,
+      16,
+      42
+     ],
+     "at": [
+      176,
+      124
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      44,
+      347,
+      20,
+      29
+     ],
+     "at": [
+      119,
+      140
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      152,
+      2,
+      58,
+      108
+     ],
+     "at": [
+      26,
+      133
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      110,
+      347,
+      19,
+      21
+     ],
+     "at": [
+      147,
+      87
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      56,
+      208,
+      74,
+      68
+     ],
+     "at": [
+      156,
+      72
+     ]
+    },
+    {
+     "id": "weapon",
+     "bone": "armFront",
+     "box": [
+      2,
+      2,
+      75,
+      204
+     ],
+     "at": [
+      126,
+      13
+     ]
+    }
+   ]
+  },
+  "hero_wild-clan_beastlord": {
+   "atlas": "public/characters/units/rigs/hero_wild-clan_beastlord.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    127,
+    251
+   ],
+   "height": 75,
+   "contentHeight": 238,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 127,
+     "y": 251
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 109,
+     "y": 168
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 109,
+     "y": 168
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 112,
+     "y": 133
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 94,
+     "y": 127
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 112,
+     "y": 137
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 109,
+     "y": 168
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 136,
+     "y": 168
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 79,
+     "y": 139
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 112,
+     "y": 150
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      133,
+      127
+     ],
+     "at": [
+      15,
+      32
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      131,
+      124,
+      88
+     ],
+     "at": [
+      54,
+      115
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      176,
+      221,
+      67,
+      82
+     ],
+     "at": [
+      172,
+      117
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      306,
+      52,
+      66
+     ],
+     "at": [
+      119,
+      13
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      56,
+      306,
+      48,
+      49
+     ],
+     "at": [
+      60,
+      78
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      140,
+      306,
+      35,
+      41
+     ],
+     "at": [
+      150,
+      80
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      28,
+      374,
+      26,
+      25
+     ],
+     "at": [
+      140,
+      49
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      56,
+      374,
+      8,
+      8
+     ],
+     "at": [
+      133,
+      205
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      106,
+      306,
+      32,
+      46
+     ],
+     "at": [
+      93,
+      122
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      221,
+      172,
+      83
+     ],
+     "at": [
+      50,
+      168
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      207,
+      306,
+      34,
+      27
+     ],
+     "at": [
+      62,
+      112
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      177,
+      306,
+      28,
+      29
+     ],
+     "at": [
+      96,
+      95
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      2,
+      374,
+      24,
+      27
+     ],
+     "at": [
+      100,
+      123
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      137,
+      2,
+      74,
+      106
+     ],
+     "at": [
+      77,
+      41
+     ]
+    }
+   ]
+  },
+  "hero_wild-clan_blood-chief": {
+   "atlas": "public/characters/units/rigs/hero_wild-clan_blood-chief.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    234
+   ],
+   "height": 69,
+   "contentHeight": 203,
+   "attackStyle": "swing",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 234
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 103,
+     "y": 177
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 103,
+     "y": 177
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 145,
+     "y": 92
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 82,
+     "y": 112
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 184,
+     "y": 95
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 103,
+     "y": 177
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 96,
+     "y": 170
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 84,
+     "y": 116
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 184,
+     "y": 143
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      160,
+      189
+     ],
+     "at": [
+      37,
+      45
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      155,
+      193,
+      58,
+      73
+     ],
+     "at": [
+      113,
+      82
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      100,
+      292,
+      35,
+      50
+     ],
+     "at": [
+      114,
+      44
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      229,
+      292,
+      20,
+      35
+     ],
+     "at": [
+      172,
+      53
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      35,
+      360,
+      17,
+      27
+     ],
+     "at": [
+      124,
+      57
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      105,
+      360,
+      9,
+      7
+     ],
+     "at": [
+      125,
+      31
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      292,
+      50,
+      66
+     ],
+     "at": [
+      78,
+      111
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      193,
+      151,
+      97
+     ],
+     "at": [
+      67,
+      127
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      176,
+      292,
+      51,
+      42
+     ],
+     "at": [
+      59,
+      74
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      137,
+      292,
+      37,
+      48
+     ],
+     "at": [
+      166,
+      95
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      2,
+      360,
+      31,
+      28
+     ],
+     "at": [
+      109,
+      161
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      54,
+      360,
+      29,
+      26
+     ],
+     "at": [
+      173,
+      133
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      85,
+      360,
+      18,
+      24
+     ],
+     "at": [
+      46,
+      168
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      54,
+      292,
+      44,
+      55
+     ],
+     "at": [
+      123,
+      37
+     ]
+    }
+   ]
+  },
+  "hero_wild-clan_prophet-shaman": {
+   "atlas": "public/characters/units/rigs/hero_wild-clan_prophet-shaman.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    129,
+    245
+   ],
+   "height": 67,
+   "contentHeight": 232,
+   "attackStyle": "cast",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 129,
+     "y": 245
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 140,
+     "y": 219
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 140,
+     "y": 219
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 127,
+     "y": 80
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 98,
+     "y": 129
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 137,
+     "y": 95
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 140,
+     "y": 219
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 157,
+     "y": 205
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 98,
+     "y": 140
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 136,
+     "y": 106
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      196,
+      208,
+      11,
+      20
+     ],
+     "at": [
+      67,
+      52
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      62,
+      2,
+      102,
+      131
+     ],
+     "at": [
+      89,
+      88
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      208,
+      32,
+      57
+     ],
+     "at": [
+      144,
+      188
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      77,
+      208,
+      45,
+      34
+     ],
+     "at": [
+      114,
+      72
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      36,
+      208,
+      39,
+      35
+     ],
+     "at": [
+      181,
+      69
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      124,
+      208,
+      38,
+      28
+     ],
+     "at": [
+      159,
+      96
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      164,
+      208,
+      30,
+      21
+     ],
+     "at": [
+      83,
+      119
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      209,
+      208,
+      19,
+      20
+     ],
+     "at": [
+      68,
+      118
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      166,
+      2,
+      68,
+      66
+     ],
+     "at": [
+      93,
+      14
+     ]
+    },
+    {
+     "id": "weapon",
+     "bone": "armFront",
+     "box": [
+      2,
+      2,
+      58,
+      204
+     ],
+     "at": [
+      38,
+      13
+     ]
+    }
+   ]
+  },
+  "hero_wildwood_ancient-one": {
+   "atlas": "public/characters/units/rigs/hero_wildwood_ancient-one.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    248
+   ],
+   "height": 76,
+   "contentHeight": 239,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 248
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 122,
+     "y": 141
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 122,
+     "y": 141
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 113,
+     "y": 120
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 52,
+     "y": 88
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 136,
+     "y": 77
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 122,
+     "y": 141
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 122,
+     "y": 165
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 52,
+     "y": 95
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 136,
+     "y": 84
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      69,
+      147
+     ],
+     "at": [
+      94,
+      75
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      135,
+      264,
+      95,
+      80
+     ],
+     "at": [
+      148,
+      109
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      349,
+      95,
+      54
+     ],
+     "at": [
+      19,
+      108
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      114,
+      349,
+      33,
+      31
+     ],
+     "at": [
+      120,
+      127
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      99,
+      349,
+      13,
+      33
+     ],
+     "at": [
+      151,
+      127
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      149,
+      349,
+      21,
+      16
+     ],
+     "at": [
+      175,
+      141
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      172,
+      349,
+      19,
+      14
+     ],
+     "at": [
+      108,
+      28
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      203,
+      349,
+      11,
+      10
+     ],
+     "at": [
+      100,
+      128
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      193,
+      349,
+      8,
+      10
+     ],
+     "at": [
+      154,
+      212
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      216,
+      349,
+      8,
+      9
+     ],
+     "at": [
+      152,
+      211
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      40,
+      405,
+      12,
+      6
+     ],
+     "at": [
+      86,
+      101
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      245,
+      349,
+      9,
+      8
+     ],
+     "at": [
+      136,
+      149
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      235,
+      349,
+      8,
+      8
+     ],
+     "at": [
+      151,
+      211
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      226,
+      349,
+      7,
+      9
+     ],
+     "at": [
+      184,
+      80
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      100,
+      405,
+      10,
+      5
+     ],
+     "at": [
+      118,
+      198
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      63,
+      405,
+      8,
+      6
+     ],
+     "at": [
+      145,
+      60
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      82,
+      405,
+      7,
+      6
+     ],
+     "at": [
+      93,
+      52
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      91,
+      405,
+      7,
+      6
+     ],
+     "at": [
+      147,
+      201
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      112,
+      405,
+      8,
+      4
+     ],
+     "at": [
+      176,
+      209
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      405,
+      10,
+      7
+     ],
+     "at": [
+      117,
+      134
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      264,
+      131,
+      83
+     ],
+     "at": [
+      57,
+      165
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      22,
+      405,
+      7,
+      7
+     ],
+     "at": [
+      133,
+      77
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      31,
+      405,
+      7,
+      7
+     ],
+     "at": [
+      49,
+      88
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      54,
+      405,
+      7,
+      6
+     ],
+     "at": [
+      104,
+      188
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      14,
+      405,
+      6,
+      7
+     ],
+     "at": [
+      126,
+      180
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      73,
+      405,
+      7,
+      6
+     ],
+     "at": [
+      164,
+      93
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      122,
+      405,
+      7,
+      4
+     ],
+     "at": [
+      200,
+      144
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      131,
+      405,
+      7,
+      4
+     ],
+     "at": [
+      144,
+      132
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      140,
+      405,
+      7,
+      4
+     ],
+     "at": [
+      163,
+      75
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      151,
+      202,
+      111
+     ],
+     "at": [
+      12,
+      9
+     ]
+    }
+   ]
+  },
+  "hero_wildwood_arch-druid": {
+   "atlas": "public/characters/units/rigs/hero_wildwood_arch-druid.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    129,
+    246
+   ],
+   "height": 67,
+   "contentHeight": 235,
+   "attackStyle": "cast",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 129,
+     "y": 246
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 118,
+     "y": 162
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 118,
+     "y": 162
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 101,
+     "y": 120
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 96,
+     "y": 168
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 194,
+     "y": 117
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 118,
+     "y": 162
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 135,
+     "y": 215
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 96,
+     "y": 191
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 194,
+     "y": 155
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      88,
+      197
+     ],
+     "at": [
+      33,
+      33
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      92,
+      2,
+      80,
+      128
+     ],
+     "at": [
+      115,
+      92
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      186,
+      201,
+      51,
+      36
+     ],
+     "at": [
+      128,
+      65
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      35,
+      316,
+      23,
+      31
+     ],
+     "at": [
+      48,
+      52
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      134,
+      316,
+      12,
+      9
+     ],
+     "at": [
+      122,
+      207
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      148,
+      316,
+      8,
+      9
+     ],
+     "at": [
+      144,
+      208
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      111,
+      201,
+      41,
+      45
+     ],
+     "at": [
+      98,
+      117
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      60,
+      316,
+      24,
+      31
+     ],
+     "at": [
+      123,
+      215
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      154,
+      201,
+      30,
+      38
+     ],
+     "at": [
+      179,
+      117
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      2,
+      316,
+      31,
+      36
+     ],
+     "at": [
+      174,
+      71
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      86,
+      316,
+      26,
+      24
+     ],
+     "at": [
+      199,
+      140
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      114,
+      316,
+      18,
+      23
+     ],
+     "at": [
+      87,
+      168
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      201,
+      107,
+      113
+     ],
+     "at": [
+      92,
+      11
+     ]
+    }
+   ]
+  },
+  "ally_bone-legion_bone-golem": {
+   "atlas": "public/characters/units/rigs/ally_bone-legion_bone-golem.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    126,
+    243
+   ],
+   "height": 50,
+   "contentHeight": 230,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 126,
+     "y": 243
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 156,
+     "y": 109
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 156,
+     "y": 109
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 156,
+     "y": 98
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 208,
+     "y": 100
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 207,
+     "y": 109
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 166,
+     "y": 129
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 45,
+     "y": 162
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 208,
+     "y": 108
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 207,
+     "y": 151
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      97,
+      167
+     ],
+     "at": [
+      10,
+      34
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      101,
+      2,
+      80,
+      123
+     ],
+     "at": [
+      158,
+      22
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      160,
+      291,
+      52,
+      41
+     ],
+     "at": [
+      192,
+      134
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      79,
+      291,
+      40,
+      42
+     ],
+     "at": [
+      121,
+      34
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      121,
+      291,
+      37,
+      42
+     ],
+     "at": [
+      42,
+      44
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      214,
+      291,
+      28,
+      24
+     ],
+     "at": [
+      175,
+      16
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      355,
+      24,
+      21
+     ],
+     "at": [
+      87,
+      178
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      28,
+      355,
+      23,
+      20
+     ],
+     "at": [
+      145,
+      89
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      167,
+      171,
+      58,
+      94
+     ],
+     "at": [
+      137,
+      129
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      115,
+      171,
+      50,
+      103
+     ],
+     "at": [
+      70,
+      140
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      291,
+      75,
+      62
+     ],
+     "at": [
+      8,
+      162
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      53,
+      355,
+      8,
+      8
+     ],
+     "at": [
+      204,
+      100
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      171,
+      111,
+      118
+     ],
+     "at": [
+      75,
+      13
+     ]
+    }
+   ]
+  },
+  "ally_catapult": {
+   "atlas": "public/characters/units/rigs/ally_catapult.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    130,
+    240
+   ],
+   "height": 42,
+   "contentHeight": 224,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 130,
+     "y": 240
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 126,
+     "y": 101
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 126,
+     "y": 101
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 200,
+     "y": 96
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 33,
+     "y": 53
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 176,
+     "y": 110
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 126,
+     "y": 101
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 126,
+     "y": 101
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 33,
+     "y": 120
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 176,
+     "y": 150
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      195,
+      197
+     ],
+     "at": [
+      15,
+      43
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      45,
+      201,
+      62,
+      83
+     ],
+     "at": [
+      183,
+      133
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      199,
+      2,
+      48,
+      87
+     ],
+     "at": [
+      29,
+      126
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      109,
+      201,
+      40,
+      81
+     ],
+     "at": [
+      14,
+      46
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      38,
+      288,
+      37,
+      35
+     ],
+     "at": [
+      199,
+      24
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      201,
+      41,
+      85
+     ],
+     "at": [
+      106,
+      16
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      2,
+      288,
+      34,
+      67
+     ],
+     "at": [
+      16,
+      53
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      151,
+      201,
+      86,
+      72
+     ],
+     "at": [
+      157,
+      24
+     ]
+    }
+   ]
+  },
+  "ally_knight": {
+   "atlas": "public/characters/units/rigs/ally_knight.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    136,
+    246
+   ],
+   "height": 46,
+   "contentHeight": 235,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 136,
+     "y": 246
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 118,
+     "y": 149
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 118,
+     "y": 149
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 116,
+     "y": 121
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 89,
+     "y": 109
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 147,
+     "y": 109
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 177,
+     "y": 177
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 147,
+     "y": 201
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 89,
+     "y": 152
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 147,
+     "y": 152
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      27,
+      2,
+      119,
+      93
+     ],
+     "at": [
+      69,
+      110
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      148,
+      2,
+      64,
+      73
+     ],
+     "at": [
+      139,
+      86
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      88,
+      154,
+      28,
+      50
+     ],
+     "at": [
+      140,
+      66
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      156,
+      154,
+      22,
+      18
+     ],
+     "at": [
+      88,
+      93
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      193,
+      154,
+      10,
+      10
+     ],
+     "at": [
+      77,
+      208
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      180,
+      154,
+      11,
+      14
+     ],
+     "at": [
+      113,
+      135
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      58,
+      154,
+      28,
+      52
+     ],
+     "at": [
+      163,
+      177
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      118,
+      154,
+      18,
+      48
+     ],
+     "at": [
+      138,
+      198
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      138,
+      154,
+      16,
+      44
+     ],
+     "at": [
+      139,
+      201
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      154,
+      54,
+      55
+     ],
+     "at": [
+      89,
+      66
+     ]
+    },
+    {
+     "id": "weapon",
+     "bone": "armFront",
+     "box": [
+      2,
+      2,
+      23,
+      150
+     ],
+     "at": [
+      91,
+      11
+     ]
+    }
+   ]
+  },
+  "ally_magma-empire_hammer-infantry": {
+   "atlas": "public/characters/units/rigs/ally_magma-empire_hammer-infantry.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    246
+   ],
+   "height": 36,
+   "contentHeight": 237,
+   "attackStyle": "swing",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 246
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 124,
+     "y": 195
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 124,
+     "y": 195
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 207,
+     "y": 154
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 101,
+     "y": 93
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 154,
+     "y": 105
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 148,
+     "y": 184
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 49,
+     "y": 76
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 70,
+     "y": 112
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 178,
+     "y": 141
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      87,
+      164,
+      54,
+      58
+     ],
+     "at": [
+      96,
+      11
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      182,
+      235,
+      28,
+      27
+     ],
+     "at": [
+      118,
+      43
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      212,
+      235,
+      15,
+      23
+     ],
+     "at": [
+      88,
+      9
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      52,
+      287,
+      19,
+      17
+     ],
+     "at": [
+      77,
+      38
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      83,
+      287,
+      6,
+      7
+     ],
+     "at": [
+      119,
+      60
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      80,
+      2,
+      65,
+      119
+     ],
+     "at": [
+      91,
+      76
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      2,
+      76,
+      160
+     ],
+     "at": [
+      11,
+      76
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      43,
+      164,
+      42,
+      66
+     ],
+     "at": [
+      136,
+      162
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      2,
+      164,
+      39,
+      69
+     ],
+     "at": [
+      76,
+      177
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      143,
+      164,
+      85,
+      57
+     ],
+     "at": [
+      28,
+      55
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      59,
+      235,
+      96,
+      48
+     ],
+     "at": [
+      18,
+      165
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      2,
+      235,
+      55,
+      50
+     ],
+     "at": [
+      151,
+      91
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      157,
+      235,
+      23,
+      41
+     ],
+     "at": [
+      34,
+      161
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      2,
+      287,
+      48,
+      17
+     ],
+     "at": [
+      103,
+      72
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      73,
+      287,
+      8,
+      7
+     ],
+     "at": [
+      216,
+      73
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      147,
+      2,
+      75,
+      96
+     ],
+     "at": [
+      170,
+      58
+     ]
+    }
+   ]
+  },
+  "ally_magma-empire_magma-beast": {
+   "atlas": "public/characters/units/rigs/ally_magma-empire_magma-beast.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    127,
+    247
+   ],
+   "height": 50,
+   "contentHeight": 238,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 127,
+     "y": 247
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 130,
+     "y": 177
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 130,
+     "y": 177
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 90,
+     "y": 100
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 180,
+     "y": 133
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 181,
+     "y": 108
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 171,
+     "y": 168
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 99,
+     "y": 170
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 209,
+     "y": 185
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 181,
+     "y": 151
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      81,
+      114
+     ],
+     "at": [
+      9,
+      95
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      76,
+      118,
+      101,
+      88
+     ],
+     "at": [
+      103,
+      31
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      212,
+      111,
+      86
+     ],
+     "at": [
+      75,
+      91
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      115,
+      212,
+      68,
+      85
+     ],
+     "at": [
+      58,
+      162
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      185,
+      212,
+      68,
+      74
+     ],
+     "at": [
+      142,
+      155
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      2,
+      118,
+      72,
+      92
+     ],
+     "at": [
+      173,
+      93
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      85,
+      2,
+      147,
+      102
+     ],
+     "at": [
+      29,
+      9
+     ]
+    }
+   ]
+  },
+  "ally_militia": {
+   "atlas": "public/characters/units/rigs/ally_militia.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    126,
+    246
+   ],
+   "height": 36,
+   "contentHeight": 234,
+   "attackStyle": "swing",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 126,
+     "y": 246
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 107,
+     "y": 151
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 107,
+     "y": 151
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 155,
+     "y": 96
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 187,
+     "y": 138
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 140,
+     "y": 110
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 171,
+     "y": 178
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 138,
+     "y": 180
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 187,
+     "y": 164
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 140,
+     "y": 152
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      73,
+      2,
+      124,
+      124
+     ],
+     "at": [
+      79,
+      81
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      168,
+      220,
+      48,
+      31
+     ],
+     "at": [
+      83,
+      120
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      92,
+      220,
+      36,
+      66
+     ],
+     "at": [
+      120,
+      180
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      130,
+      220,
+      36,
+      48
+     ],
+     "at": [
+      153,
+      178
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      218,
+      220,
+      15,
+      26
+     ],
+     "at": [
+      180,
+      138
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      220,
+      88,
+      84
+     ],
+     "at": [
+      111,
+      12
+     ]
+    },
+    {
+     "id": "weapon",
+     "bone": "armFront",
+     "box": [
+      2,
+      2,
+      69,
+      216
+     ],
+     "at": [
+      50,
+      29
+     ]
+    }
+   ]
+  },
+  "ally_ram": {
+   "atlas": "public/characters/units/rigs/ally_ram.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    246
+   ],
+   "height": 42,
+   "contentHeight": 177,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 246
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 143,
+     "y": 234
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 143,
+     "y": 234
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 143,
+     "y": 118
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 35,
+     "y": 122
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 86,
+     "y": 196
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 205,
+     "y": 187
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 136,
+     "y": 220
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 35,
+     "y": 203
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 86,
+     "y": 217
+    }
+   ],
+   "parts": [
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      148,
+      165
+     ],
+     "at": [
+      69,
+      69
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      152,
+      2,
+      55,
+      91
+     ],
+     "at": [
+      191,
+      139
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      97,
+      169,
+      36,
+      43
+     ],
+     "at": [
+      119,
+      203
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      2,
+      169,
+      51,
+      81
+     ],
+     "at": [
+      10,
+      122
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      55,
+      169,
+      40,
+      74
+     ],
+     "at": [
+      42,
+      143
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      135,
+      169,
+      35,
+      41
+     ],
+     "at": [
+      69,
+      176
+     ]
+    }
+   ]
+  },
+  "ally_wild-clan_wolf-rider": {
+   "atlas": "public/characters/units/rigs/ally_wild-clan_wolf-rider.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    126,
+    248
+   ],
+   "height": 46,
+   "contentHeight": 239,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 126,
+     "y": 248
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 108,
+     "y": 203
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 108,
+     "y": 203
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 133,
+     "y": 81
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 79,
+     "y": 185
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 179,
+     "y": 144
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 189,
+     "y": 193
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 151,
+     "y": 197
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 76,
+     "y": 216
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 192,
+     "y": 189
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      35,
+      2,
+      135,
+      142
+     ],
+     "at": [
+      40,
+      51
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      253,
+      194,
+      90
+     ],
+     "at": [
+      11,
+      113
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      115,
+      345,
+      68,
+      59
+     ],
+     "at": [
+      172,
+      177
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      345,
+      62,
+      64
+     ],
+     "at": [
+      122,
+      184
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      2,
+      156,
+      84,
+      95
+     ],
+     "at": [
+      150,
+      94
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      2,
+      411,
+      90,
+      46
+     ],
+     "at": [
+      31,
+      170
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      94,
+      411,
+      42,
+      32
+     ],
+     "at": [
+      79,
+      81
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      138,
+      411,
+      12,
+      11
+     ],
+     "at": [
+      133,
+      169
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      66,
+      345,
+      47,
+      61
+     ],
+     "at": [
+      110,
+      20
+     ]
+    },
+    {
+     "id": "weapon",
+     "bone": "armFront",
+     "box": [
+      2,
+      2,
+      31,
+      152
+     ],
+     "at": [
+      63,
+      9
+     ]
+    }
+   ]
+  },
+  "ally_wildwood_ancient-guardian": {
+   "atlas": "public/characters/units/rigs/ally_wildwood_ancient-guardian.webp",
+   "size": [
+    256,
+    256
+   ],
+   "foot": [
+    128,
+    248
+   ],
+   "height": 52,
+   "contentHeight": 238,
+   "attackStyle": "melee",
+   "bones": [
+    {
+     "id": "root",
+     "parent": null,
+     "x": 128,
+     "y": 248
+    },
+    {
+     "id": "hip",
+     "parent": "root",
+     "x": 128,
+     "y": 205
+    },
+    {
+     "id": "torso",
+     "parent": "hip",
+     "x": 128,
+     "y": 205
+    },
+    {
+     "id": "head",
+     "parent": "torso",
+     "x": 136,
+     "y": 107
+    },
+    {
+     "id": "armFront",
+     "parent": "torso",
+     "x": 107,
+     "y": 106
+    },
+    {
+     "id": "armBack",
+     "parent": "torso",
+     "x": 146,
+     "y": 180
+    },
+    {
+     "id": "legFront",
+     "parent": "root",
+     "x": 144,
+     "y": 236
+    },
+    {
+     "id": "legBack",
+     "parent": "root",
+     "x": 128,
+     "y": 179
+    },
+    {
+     "id": "weapon",
+     "parent": "armFront",
+     "x": 107,
+     "y": 111
+    },
+    {
+     "id": "shield",
+     "parent": "armBack",
+     "x": 146,
+     "y": 194
+    }
+   ],
+   "parts": [
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      304,
+      109,
+      71
+     ],
+     "at": [
+      75,
+      27
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      113,
+      304,
+      48,
+      60
+     ],
+     "at": [
+      104,
+      10
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      174,
+      304,
+      4,
+      20
+     ],
+     "at": [
+      129,
+      65
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      246,
+      304,
+      6,
+      7
+     ],
+     "at": [
+      92,
+      32
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      2,
+      377,
+      6,
+      7
+     ],
+     "at": [
+      104,
+      205
+     ]
+    },
+    {
+     "id": "cloth",
+     "bone": "torso",
+     "box": [
+      28,
+      377,
+      6,
+      7
+     ],
+     "at": [
+      92,
+      52
+     ]
+    },
+    {
+     "id": "torso",
+     "bone": "torso",
+     "box": [
+      2,
+      2,
+      95,
+      102
+     ],
+     "at": [
+      81,
+      103
+     ]
+    },
+    {
+     "id": "legBack",
+     "bone": "legBack",
+     "box": [
+      2,
+      207,
+      159,
+      95
+     ],
+     "at": [
+      48,
+      153
+     ]
+    },
+    {
+     "id": "legFront",
+     "bone": "legFront",
+     "box": [
+      237,
+      304,
+      7,
+      7
+     ],
+     "at": [
+      141,
+      236
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      163,
+      304,
+      9,
+      30
+     ],
+     "at": [
+      142,
+      164
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      180,
+      304,
+      13,
+      15
+     ],
+     "at": [
+      101,
+      96
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      195,
+      304,
+      8,
+      14
+     ],
+     "at": [
+      163,
+      181
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      211,
+      304,
+      8,
+      10
+     ],
+     "at": [
+      120,
+      148
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      221,
+      304,
+      8,
+      9
+     ],
+     "at": [
+      151,
+      166
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      17,
+      377,
+      9,
+      7
+     ],
+     "at": [
+      112,
+      92
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      36,
+      377,
+      9,
+      6
+     ],
+     "at": [
+      168,
+      167
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      205,
+      304,
+      4,
+      11
+     ],
+     "at": [
+      166,
+      101
+     ]
+    },
+    {
+     "id": "armFront",
+     "bone": "armFront",
+     "box": [
+      10,
+      377,
+      5,
+      7
+     ],
+     "at": [
+      113,
+      164
+     ]
+    },
+    {
+     "id": "armBack",
+     "bone": "armBack",
+     "box": [
+      231,
+      304,
+      4,
+      8
+     ],
+     "at": [
+      129,
+      169
+     ]
+    },
+    {
+     "id": "head",
+     "bone": "head",
+     "box": [
+      2,
+      106,
+      157,
+      99
+     ],
+     "at": [
+      48,
+      18
+     ]
+    }
+   ]
   }
  }
 }

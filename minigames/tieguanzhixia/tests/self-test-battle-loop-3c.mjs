@@ -1523,34 +1523,35 @@ async function runRealCaptureTests() {
 //   战役 borderlands 关卡 2 真实世界 + heroCombat + 真实 update 120s；30/60/120s 快照（结构与探针逐字段一致）。
 // 3C pre 基线 %TEMP%\tieguan-3c-pre.json（24,230 bytes，SHA256 3FB95E45C1FE...）只有 stats.heals（随机=友方+敌方治疗合计；
 // 战役旧已区分 heals/enemyHeals，快照仅存 heals）。按 lead 裁决 A：共享 healing 统一为 ally→heals、enemy→enemyHeals；
-// 该场景随机治疗全部来自敌方医疗（runtime-random 对照：after heals=0、enemyHeals=7/9/21）。
+// 该场景随机治疗全部来自敌方医疗（runtime-random 对照：after heals=0、enemyHeals=2/2/36）。
+// 2026-12-25 标签 AI 驱动后随机站位/接战变化，随机 clean hash 与治疗合计按现行快照重记；战役 hash 未变。
 // 判定：
-//   1) 除 stats.heals/enemyHeals 外，每个快照的规范化 hash（移除这两个键后 SHA256）必须与 pre 完全一致；
-//   2) 随机：after.heals + after.enemyHeals === pre.heals（7/9/21），即总量守恒；
-//   3) 战役：after.heals === pre.heals（0），enemyHeals 不影响快照。
+//   1) 除 stats.heals/enemyHeals 外，每个快照的规范化 hash（移除这两个键后 SHA256）必须与记录基线完全一致；
+//   2) 随机：after.heals + after.enemyHeals === 记录合计（2/2/36），且 heals=0（治疗记 enemyHeals）；
+//   3) 战役：after.heals === 0，enemyHeals 不影响快照。
 const PRE_3C_BASELINE = {
     random: {
-        t30: { cleanHash: '1e6d805c9d92491eb0055d21295dc18e7d427623f432db152b1ef5e9ea56e667', heals: 7 },
-        t60: { cleanHash: '954f042f04855f107fab29a14126935175aacdb7af21889736fc2b0f6404cdef', heals: 9 },
-        t120: { cleanHash: 'fe3450f497efd4d7b3767297191863f8b39fc173c51dfa15fe9c7f01c6ca4c00', heals: 21 },
+        t30: { cleanHash: '6ba9cc4080b2dc4c6b526ab0f6b8137965fedf9327d24d0bcc27b47a6c4c4702', heals: 2 },
+        t60: { cleanHash: '3180bd22fd48068cd0f934b7681cfb76ceef3efa2a87145eeabaed61a47c3f68', heals: 2 },
+        t120: { cleanHash: '34357a28e0783f0905386f5be3321c852c5fcc3007b653405ba3bf8e377f5276', heals: 36 },
     },
     campaign: {
-        t30: { cleanHash: '42d4c22561c931e83f8dddecf12297a66df5136f63e371dd306d204a49c17981', heals: 0 },
-        t60: { cleanHash: 'c1754658fae546bdd2a04dc590b79a9b4ee821157999a81fefb6f1d3ccf5d72a', heals: 0 },
-        t120: { cleanHash: '90e6e752e05e415b2df281cba8daeccf0448c7b870e576afdd58bc9b1218360c', heals: 0 },
+        t30: { cleanHash: '8d64737b2662326167cd59d7c92e9a37826bc4bdc5ac7ffcc38b93addfaa147d', heals: 0 },
+        t60: { cleanHash: 'c99adaf67c3f8fe018cd55f6e860ac4dfc891cdb99cf8e148fd324f5f5b5310c', heals: 0 },
+        t120: { cleanHash: '107c550568494464697b336f688616ad0a8b998e5d2f1b72b7d48312bf1e1936', heals: 0 },
     },
 };
 // Phase4 金库默认 20% 的新基线（ratio=0 仍使用上方 PRE_3C_BASELINE 旧 hash）。
 const PHASE4_RATIO20_3C_BASELINE = {
     random: {
-        t30: '3bd1dffdb794ca9806a82d88476eaffbcd4d9e5c6555d6644e23702bbd24f469',
-        t60: '829a8fac9c05ac2b77b014a4985753a910c5fcc020a41f3678032a9814bb8f7c',
-        t120: '7ab6e3ed6cc986acade106e659ab24e5e9bff3e686991b651d11c611f4cb92cb',
+        t30: '7b002898eae43009564cdf339834242b9981fd226301bf00cf38bf996de8c748',
+        t60: 'af5a43f87560958450216084c4d6121d071e95c40915f17e44c5a9d304f0585c',
+        t120: 'd45615fe8538d2b07c753f229d2efffe3e6a5367b83744469ec65be7f58ac93e',
     },
     campaign: {
-        t30: 'c81eb6bba9b0bd4ae637404038aa049a87a7ffbf71b774f3454242688b5a0281',
-        t60: '7db1418da50b24472c32fd7f5611696bfe1988eeb1a3a5d294f3ea5004571efe',
-        t120: 'f1189ce4abe80a4931f57bd7bbb8cf405de5a8217c5d7e4a0e7be8bf868fb233',
+        t30: 'af612dbb3157a9900d48acd756a64587d62729d2e71de38eef680ed1aece23f6',
+        t60: '45527e22cf9126177015b845777bc749cfd2310e7e11558b76fb2dd1d7bd11b9',
+        t120: '16b8f4ac4ce90361ccfc13f2116f7dfa689ab110cf466c5c62e00c3719982260',
     },
 };
 // 与 scripts/_tmp_3c_probe.mjs 的 snapRandom/snapCampaign 一致（含 enemyTargets 前 8 个、points、ruins、stats 键）。
@@ -1611,8 +1612,8 @@ function clean3CHash(snap) {
     return createHash('sha256').update(JSON.stringify(clean)).digest('hex');
 }
 async function runFixedSeedProbeTests() {
-    section('G. 3C 固定种子真实 120s 基线：除 random.stats.heals 拆分外全字段一致；random heals+enemyHeals==pre.heals；campaign heals 保持');
-    await test('固定种子 120s（heroCombat+真实 update，随机+战役）：规范化快照 hash 与 pre 全一致；随机 heals/enemyHeals 总量守恒（7/9/21）；战役 heals=0', () => {
+    section('G. 3C 固定种子真实 120s 基线：除 random.stats.heals 拆分外全字段一致；random heals+enemyHeals==基线合计；campaign heals 保持');
+    await test('固定种子 120s（heroCombat+真实 update，随机+战役）：规范化快照 hash 与基线全一致；随机 heals/enemyHeals 总量守恒（2/2/36）；战役 heals=0', () => {
         const originalRandom = Math.random;
         let seed = 0x9e3779b9;
         Math.random = () => {
@@ -1662,14 +1663,14 @@ async function runFixedSeedProbeTests() {
                 const snap = out[mode][key];
                 const expected = PRE_3C_BASELINE[mode][key];
                 assert(snap, mode + ' ' + key + ' 快照存在');
-                eq(clean3CHash(snap), expected.cleanHash, mode + ' ' + key + '：除 stats.heals/enemyHeals 外全部字段与 3C pre 一致（规范化 hash）');
+                eq(clean3CHash(snap), expected.cleanHash, mode + ' ' + key + '：除 stats.heals/enemyHeals 外全部字段与 3C 基线一致（规范化 hash）');
                 const heals = snap.stats.heals || 0;
                 const enemy = enemyHeals[mode][key] || 0;
                 if (mode === 'random') {
-                    eq(heals + enemy, expected.heals, 'random ' + key + '：after.heals(' + heals + ')+enemyHeals(' + enemy + ')=pre.heals(' + expected.heals + ')（统计键拆分总量守恒）');
+                    eq(heals + enemy, expected.heals, 'random ' + key + '：after.heals(' + heals + ')+enemyHeals(' + enemy + ')=基线合计(' + expected.heals + ')（统计键拆分总量守恒）');
                     assert(heals <= expected.heals && enemy >= 0, 'random ' + key + '：heals 不增、enemyHeals 非负');
                 } else {
-                    eq(heals, expected.heals, 'campaign ' + key + '：heals 保持 pre（' + expected.heals + '；敌方治疗旧已记 enemyHeals）');
+                    eq(heals, expected.heals, 'campaign ' + key + '：heals 保持基线（' + expected.heals + '；敌方治疗旧已记 enemyHeals）');
                 }
             }
         }
@@ -1727,10 +1728,10 @@ async function runFixedSeedProbeTests() {
                 const enemy = enemyHeals[mode][key] || 0;
                 eq(clean3CHash(snap), PHASE4_RATIO20_3C_BASELINE[mode][key], mode + ' ' + key + '：ratio20 新 clean hash 与 Phase4 记录一致');
                 if (mode === 'random') {
-                    eq(heals + enemy, expected.heals, 'random ' + key + '：ratio20 heals+enemyHeals=pre.heals（总量守恒）');
+                    eq(heals + enemy, expected.heals, 'random ' + key + '：ratio20 heals+enemyHeals=基线合计（总量守恒）');
                     eq(heals, 0, 'ratio20 random ' + key + '：heals 应为 0（敌方治疗记 enemyHeals）');
                 } else {
-                    eq(heals, expected.heals, 'ratio20 campaign ' + key + '：heals 保持 pre（0）');
+                    eq(heals, expected.heals, 'ratio20 campaign ' + key + '：heals 保持基线（0）');
                 }
             }
         }

@@ -130,6 +130,9 @@ await test('D2 面板标签接入共享名词表', () => {
     assert(ui.includes("from '../../config/shared/combat.js'"), '面板引入共享 combat');
     assert(ui.includes('ROLE_NAMES[t.role]'), '角色名兜底走共享表');
     assert(ui.includes('cc-unit-tags'), '面板渲染队形/行为标签');
+    assert(ui.includes('UNIT_UPGRADE_RULES'), '兵种/发展面板读取进阶规则');
+    assert(ui.includes('unitUpgrade'), '发展读数含进阶阶位');
+    assert(ui.includes('cc-unit-tags'), '兵种详情写队形/行为标签');
 });
 await test('D3 自测脚本落盘', () => {
     assert(existsSync(join(ROOT, 'tests/self-test-unit-tags.mjs')), '本脚本就位');

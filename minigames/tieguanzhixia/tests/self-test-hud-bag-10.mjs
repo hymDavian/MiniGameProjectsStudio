@@ -37,11 +37,18 @@ assert(/\.cc-res > \.cc-pill-pop \{ grid-area: 1 \/ 3; \}/.test(css) && /\.cc-re
     '编制/工人、王城/金库组成右侧 2×2，金库不再压右上按钮');
 assert(!/\.cc-res \{ position: absolute; left: 166px;/.test(css), '旧的固定 left:166px 长条布局已移除');
 assert(/@media \(max-width: 900px\) \{\s*html\.ic-campaign-mode \{ --cc-left-w: 166px; \}/.test(css), '≤900（含 844 手机横屏）左列收窄到 166px');
-assert(/@media \(max-width: 800px\) \{\s*\.cc-res \{ left: 0; top: 56px; right: auto; \}\s*\.cc-left-stack \{ top: 108px; \}\s*\}/.test(css), '≤800 资源移到更高的合并英雄卡下方，左列从 108px 开始且不与资源重叠');
+assert(/@media \(max-width: 900px\) \{\s*\.cc-res \{ left: 0; top: 56px; right: auto; \}\s*\.cc-left-stack \{ top: 108px; \}\s*\}/.test(css), '≤900 资源移到合并英雄卡下方，左列从 108px 开始且不与资源重叠');
 assert(/\.cc-pill-vault \.cc-pill-name \{ display: none; \}/.test(css), '≤720 继续隐藏金库文字，仅留图标/数值/比例');
 
 // ---- A2. 英雄状态卡合并等级/经验；左列：守备/指挥 → 单竖列 44px 消耗品 ----
-assert(/LEVEL_HUD \+ HERO_STATUS \+ VITALS \+ CONSUMABLES/.test(layout), '左列顺序：英雄减益 → 守备/指挥 → 消耗品（等级节点挂载后搬入英雄卡）');
+assert(/cc-sketch-column.*LEVEL_HUD \+ HERO_STATUS[\s\S]{0,120}cc-sketch-panel[\s\S]{0,80}VITALS[\s\S]{0,120}消耗品[\s\S]{0,40}CONSUMABLES/.test(layout), '草图左列：英雄减益 → 守备面板 → 消耗品（等级节点挂载后搬入英雄卡）');
+assert(/cc-sketch-foot/.test(layout) && /cc-sketch-gear-inline/.test(layout) && /cc-sketch-dock/.test(layout), '底中 foot：装备与指挥坞同一横排');
+assert(/cc-recall-top/.test(layout) && /cc-quick-row/.test(layout), '回城在右上列；守备三键横排（兵种/回防/跟随）');
+assert(!/cc-sketch-shortcut/.test(layout) && !/荣誉/.test(layout), '左列不再额外挂图鉴/荣誉快捷钮（走右下指挥坞抽屉）');
+assert(/html\.ic-campaign-mode \.cc-sketch-foot \{[^}]*left:\s*50%[^}]*transform:\s*translateX\(-50%\)/s.test(css), '底中 foot 水平居中');
+assert(/cc-minimap-rail[\s\S]{0,120}RECALL_TOP[\s\S]{0,120}campaign-minimap-wrap/.test(layout), '回城在小地图左侧横排，不在顶上叠压');
+assert(/html\.ic-campaign-mode \.cc-minimap-rail \{[^}]*flex-direction:\s*row/s.test(css), '小地图列与回城横向排列');
+assert(/\.cc-dock:not\(\.cc-sketch-dock\)/.test(css), '窄屏 104px 抬升不作用于草图指挥坞');
 assert(/const LEVEL_HUD = '<div class="cc-level-hud"/.test(layout) && /id="campaign-level-xp"/.test(layout), '等级/经验仍由 campaignLayout 提供且保留 #campaign-level-xp');
 assert(/id="hero-level-slot"/.test(drill), '英雄状态卡（DrillUi #drill-heading）预留 #hero-level-slot');
 assert(/heroLevelSlot[\s\S]{0,160}appendChild\(levelXpEl\)/.test(ui), 'CampaignUi 挂载时把 #campaign-level-xp 搬进英雄卡的 #hero-level-slot');

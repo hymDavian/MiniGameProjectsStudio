@@ -7,14 +7,32 @@
 // - 当前阵营以 progress.factionId 为准；无效值回退注册表默认阵营，不把脏 id 带到界面。
 // - 本族缺少某张表时返回空表（界面显示空态），绝不静默回退成人族数据。
 // - 新族接入只需按 16 号清单在 faction.config 里填好这些字段，无需改界面。
-import { DEFAULT_FACTION_ID, getFaction, listFactions } from '../../config/factions/registry.js';
+import { DEFAULT_FACTION_ID, getFaction, listFactions, factionExists } from '../../config/factions/registry.js';
+import { loadFactionProgress } from '../../systems/progressService.js';
 
 /** 注册表默认阵营 id；若默认族不可用则取第一个可玩未锁定阵营。 */
 export function defaultFactionId() {
-    const playable = listFactions('playable')[0];
-    if (playable) return playable.id;
+    const selectable = listFactions().find(f => isFactionUnlockMet(f));
+    if (selectable) return selectable.id;
     const fallback = getFaction(DEFAULT_FACTION_ID);
     return fallback ? fallback.id : DEFAULT_FACTION_ID;
+}
+
+/** 阵营注册表 unlock 条件是否满足（读前置阵营的阵营层 cleared，不依赖静态 locked）。 */
+export function isFactionUnlockMet(faction) {
+    if (!faction || faction.playable === false) return false;
+    if (!faction.locked) return true;
+    const unlock = faction.unlock && typeof faction.unlock === 'object' ? faction.unlock : {};
+    if (unlock.type === 'default') return true;
+    if (unlock.type === 'campaign-clear') {
+        const prereqId = unlock.faction;
+        if (!factionExists(prereqId)) return false;
+        const need = Math.floor(Number(unlock.level) || 0);
+        if (need < 1) return false;
+        const prereq = loadFactionProgress(prereqId);
+        return Array.isArray(prereq.cleared) && prereq.cleared.indexOf(need) !== -1;
+    }
+    return false;
 }
 
 /**
@@ -36,11 +54,11 @@ export function activeFactionId(source) {
     return def ? def.id : DEFAULT_FACTION_ID;
 }
 
-/** 该阵营当前是否可选择/进入：存在、可玩、未锁定。 */
+/** 该阵营当前是否可选择/进入：存在、可玩、解锁条件已满足。 */
 export function isFactionSelectable(factionId) {
     if (typeof factionId !== 'string' || !factionId) return false;
     const def = getFaction(factionId);
-    return Boolean(def && def.id === factionId && def.playable !== false && !def.locked);
+    return Boolean(def && def.id === factionId && isFactionUnlockMet(def));
 }
 
 /** 主菜单阵营条数据（按 order 排序的完整注册表，包含未解锁项）。 */
@@ -50,7 +68,8 @@ export function factionList() {
 
 /** 锁定阵营的解锁条件文案，供阵营卡片显示；未锁定返回空串。 */
 export function factionLockLabel(faction) {
-    if (!faction || !(faction.locked || faction.playable === false)) return '';
+    if (!faction || faction.playable === false) return '暂未开放';
+    if (!faction.locked || isFactionUnlockMet(faction)) return '';
     const unlock = faction.unlock && typeof faction.unlock === 'object' ? faction.unlock : {};
     if (unlock.type === 'campaign-clear') {
         const target = getFaction(unlock.faction);
@@ -97,11 +116,18 @@ export function factionContent(source) {
         return (building && building.name) || unlockId;
     };
     const declaredMixKinds = asArray(config.mixKinds);
-    const mixKinds = declaredMixKinds.length ? declaredMixKinds : Object.keys(units).filter(id => id !== 'worker').map(id => {
-        const unit = units[id] || {};
-        const kind = { id, name: unit.name || id };
-        if (unit.unlock) { kind.unlock = unit.unlock; kind.unlockLabel = unlockName(unit.unlock); }
-        return kind;
+    const mixSource = declaredMixKinds.length ? declaredMixKinds : Object.keys(units).filter(id => id !== 'worker').map(id => ({
+        id, name: (units[id] && units[id].name) || id,
+    }));
+    const mixKinds = mixSource.map(kind => {
+        const unit = units[kind.id] || {};
+        const out = Object.assign({}, kind, { name: kind.name || unit.name || kind.id });
+        const unlock = out.unlock || unit.unlock;
+        if (unlock) {
+            out.unlock = unlock;
+            out.unlockLabel = out.unlockLabel || unlockName(unlock);
+        }
+        return out;
     });
     const declaredMixLevels = asArray(config.mixLevels);
     const mixLevels = declaredMixLevels.length ? declaredMixLevels : DEFAULT_MIX_LEVELS.map(item => Object.assign({}, item));
