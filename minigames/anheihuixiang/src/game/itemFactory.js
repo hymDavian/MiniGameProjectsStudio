@@ -405,6 +405,7 @@ export function createUniqueItem(rng, unique, ilvl) {
         baseDamage: base.damage ? [base.damage[0], base.damage[1]] : null,
         baseDefense: base.defense || 0,
         uniqueKey: unique.key,
+        uniqueEffectId: unique.uniqueEffectId || null,
         flavor: unique.flavor,
     };
     maybeAddHelmetReveal(rng, item);
@@ -441,6 +442,7 @@ export function createSetItem(rng, set, piece, ilvl) {
         setName: set.name,
         setPieceKey: piece.key,
         setTotal: set.pieces.length,
+        uniqueEffectId: piece.uniqueEffectId || null,
     };
     maybeAddHelmetReveal(rng, item);
     ensureDurability(item);
@@ -692,6 +694,29 @@ export function itemStats(item) {
     return stats;
 }
 
+/**
+ * 装备对比用纯派生：枚举候选与已装备词条的并集，返回逐项净增减。
+ * 只读派生，不修改两件装备；reqReduction 沿用 itemStats 口径不计入面板。
+ * 返回 [{ stat, value: 候选 - 已有, base: 候选值, other: 已有值 }]。
+ */
+export function diffItemStats(candidate, current) {
+    const a = itemStats(candidate);
+    const b = itemStats(current);
+    const order = [];
+    const seen = new Set();
+    for (const k of Object.keys(a)) { order.push(k); seen.add(k); }
+    for (const k of Object.keys(b)) if (!seen.has(k)) { order.push(k); seen.add(k); }
+    const out = [];
+    for (const stat of order) {
+        if (stat === 'reqReduction') continue;
+        const va = a[stat] || 0;
+        const vb = b[stat] || 0;
+        const value = Math.round((va - vb) * 10) / 10;
+        out.push({ stat, value, base: va, other: vb, flat: Math.abs(value) < 0.1 });
+    }
+    return out;
+}
+
 export function computeValue(item) {
     const base = BASE_BY_KEY[item.baseKey];
     const cfg = TUNING.item;
@@ -803,6 +828,8 @@ export function sanitizeItem(raw) {
     item.speed = base.speed || 1;
     item.weaponType = base.weaponType || null;
     item.slot = base.kind === 'weapon' ? 'weapon' : base.slot;
+    // 机制效果 ID 为稳定字符串；旧档携带空值或未知 ID 一律归一为 null，注册表查不到即忽略。
+    item.uniqueEffectId = typeof item.uniqueEffectId === 'string' && item.uniqueEffectId.trim() ? item.uniqueEffectId.trim() : null;
 
     // 旧存档名称迁移：统一刷新符文、暗金与符文之语显示名，避免继续展示旧专有名称。
     item.sockets = item.sockets.map((socket) => {

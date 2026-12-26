@@ -9,6 +9,7 @@
 | [design/v2-complete-game-design.md](design/v2-complete-game-design.md) | V2.0 完整游戏设计可读稿（Word 原件本地留存，未入库） |
 | [design/v2-current-baseline.md](design/v2-current-baseline.md) | 2026-12-24 开工前现行实现对照 |
 | [design/v2-task-01-stable-baseline.md](design/v2-task-01-stable-baseline.md) | 第一批任务：阶段 A 稳定基线的目标与验收检查项 |
+| [design/v2-task-02-build-mvp.md](design/v2-task-02-build-mvp.md) | 第二批任务（草案）：阶段 B 构筑 MVP，待拍板 |
 | [design/stage-a-report.md](design/stage-a-report.md) | 阶段 A 验收记录、缺陷与回滚 |
 | [design/stage-a-browser.md](design/stage-a-browser.md) | 四职业与横屏浏览器抽检 |
 | [design/stage-a-data.md](design/stage-a-data.md) | 技能、装备与稳定 ID 清单 |

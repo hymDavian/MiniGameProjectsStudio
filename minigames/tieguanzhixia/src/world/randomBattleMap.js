@@ -2,8 +2,10 @@
 // 输出的运行期地图与 Scene 派生地图同形，渲染、寻路和碰撞继续复用同一套入口。
 import { RANDOM_BATTLE } from '../config/randomBattle.js';
 import { ROCK_OBSTACLE_RULES } from '../config/campaign.js';
+import { resolveMapGeneration } from '../config/randomBattleMapPool.js';
 
 const CHECK_CELL = 32;
+export { createRng };
 const ENEMY_NAMES = ['赤旗营', '铁牙营', '黑鸦营'];
 const ALLY_NAMES = ['西营盟军', '南营盟军'];
 const EXTRA_OFFSETS = {
@@ -49,8 +51,9 @@ function emptyTerrain() {
     return { water: [], ford: [], high: [], cliff: [], ramp: [], rush: [], mud: [], bridge: null, rockRevision: 0, treeRevision: 0, structureRevision: 0 };
 }
 
-function generateTerrain(rng, width, height, flat) {
+function generateTerrain(rng, width, height, flat, terrainOverrides) {
     const cfg = RANDOM_BATTLE;
+    const terrainCfg = Object.assign({}, cfg.terrain, terrainOverrides || {});
     const margin = cfg.map.margin;
     const terrain = emptyTerrain();
     if (flat) return terrain;
@@ -70,12 +73,12 @@ function generateTerrain(rng, width, height, flat) {
         Math.min(Math.max(y, margin + h / 2), height - margin - h / 2), w, h);
 
     // 急流：一条窄带，中间留出可通行缺口。
-    for (let i = 0, count = intBetween(rng, cfg.terrain.rushes[0], cfg.terrain.rushes[1]); i < count; i++) {
+    for (let i = 0, count = intBetween(rng, terrainCfg.rushes[0], terrainCfg.rushes[1]); i < count; i++) {
         const vertical = rng() < 0.5;
-        const thickness = cfg.terrain.rushWidth;
+        const thickness = terrainCfg.rushWidth;
         const length = (vertical ? height : width) - margin * 2;
         const center = vertical ? between(rng, width * 0.34, width * 0.66) : between(rng, height * 0.34, height * 0.66);
-        const gap = cfg.terrain.rushGap;
+        const gap = terrainCfg.rushGap;
         const gapStart = between(rng, 0.18, 0.82 - gap / length) * length;
         const box = vertical ? rect(center, margin + length / 2, thickness, length) : rect(margin + length / 2, center, length, thickness);
         if (!fits(box, 140)) continue;
@@ -87,15 +90,15 @@ function generateTerrain(rng, width, height, flat) {
         });
     }
     // 湖泊与浅滩：湖面不可通行，浅滩横穿湖面成为渡口。
-    for (let i = 0, count = intBetween(rng, cfg.terrain.lakes[0], cfg.terrain.lakes[1]); i < count; i++) {
+    for (let i = 0, count = intBetween(rng, terrainCfg.lakes[0], terrainCfg.lakes[1]); i < count; i++) {
         for (let attempt = 0; attempt < 40; attempt++) {
-            const w = between(rng, cfg.terrain.lakeSize[0], cfg.terrain.lakeSize[1]);
-            const h = between(rng, cfg.terrain.lakeSize[0] * 0.8, cfg.terrain.lakeSize[1] * 0.9);
+            const w = between(rng, terrainCfg.lakeSize[0], terrainCfg.lakeSize[1]);
+            const h = between(rng, terrainCfg.lakeSize[0] * 0.8, terrainCfg.lakeSize[1] * 0.9);
             const zone = clampRect(between(rng, margin, width - margin), between(rng, margin, height - margin), w, h);
             if (!fits(zone, 180)) continue;
             add('water', zone);
             const wide = zone.w >= zone.h;
-            const fordWidth = between(rng, cfg.terrain.fordWidth[0], cfg.terrain.fordWidth[1]);
+            const fordWidth = between(rng, terrainCfg.fordWidth[0], terrainCfg.fordWidth[1]);
             const fords = rng() < 0.5 ? 2 : 1;
             for (let f = 0; f < fords; f++) {
                 let ford;
@@ -114,12 +117,12 @@ function generateTerrain(rng, width, height, flat) {
         }
     }
     // 崖壁与斜坡：两段崖中间留一个斜坡口，只能从坡口穿过。
-    for (let i = 0, count = intBetween(rng, cfg.terrain.cliffs[0], cfg.terrain.cliffs[1]); i < count; i++) {
+    for (let i = 0, count = intBetween(rng, terrainCfg.cliffs[0], terrainCfg.cliffs[1]); i < count; i++) {
         for (let attempt = 0; attempt < 40; attempt++) {
             const horizontal = rng() < 0.5;
-            const span = between(rng, cfg.terrain.cliffBand[0], cfg.terrain.cliffBand[1]);
-            const thickness = cfg.terrain.cliffWidth;
-            const gap = cfg.terrain.cliffGap;
+            const span = between(rng, terrainCfg.cliffBand[0], terrainCfg.cliffBand[1]);
+            const thickness = terrainCfg.cliffWidth;
+            const gap = terrainCfg.cliffGap;
             const x = between(rng, margin + span / 2 + 60, width - margin - span / 2 - 60);
             const y = between(rng, margin + span / 2 + 60, height - margin - span / 2 - 60);
             const box = horizontal ? rect(x, y, span + 60, thickness + 150) : rect(x, y, thickness + 150, span + 60);
@@ -140,10 +143,10 @@ function generateTerrain(rng, width, height, flat) {
         }
     }
     // 高地：站上去出手更疼，不阻挡通行。
-    for (let i = 0, count = intBetween(rng, cfg.terrain.highs[0], cfg.terrain.highs[1]); i < count; i++) {
+    for (let i = 0, count = intBetween(rng, terrainCfg.highs[0], terrainCfg.highs[1]); i < count; i++) {
         for (let attempt = 0; attempt < 40; attempt++) {
-            const w = between(rng, cfg.terrain.highSize[0], cfg.terrain.highSize[1]);
-            const h = between(rng, cfg.terrain.highSize[0] * 0.8, cfg.terrain.highSize[1]);
+            const w = between(rng, terrainCfg.highSize[0], terrainCfg.highSize[1]);
+            const h = between(rng, terrainCfg.highSize[0] * 0.8, terrainCfg.highSize[1]);
             const zone = clampRect(between(rng, margin, width - margin), between(rng, margin, height - margin), w, h);
             if (!fits(zone, 140)) continue;
             add('high', zone);
@@ -151,10 +154,10 @@ function generateTerrain(rng, width, height, flat) {
         }
     }
     // 泥沼：拖慢行军，不阻挡。
-    for (let i = 0, count = intBetween(rng, cfg.terrain.muds[0], cfg.terrain.muds[1]); i < count; i++) {
+    for (let i = 0, count = intBetween(rng, terrainCfg.muds[0], terrainCfg.muds[1]); i < count; i++) {
         for (let attempt = 0; attempt < 40; attempt++) {
-            const w = between(rng, cfg.terrain.mudSize[0], cfg.terrain.mudSize[1]);
-            const h = between(rng, cfg.terrain.mudSize[0] * 0.75, cfg.terrain.mudSize[1]);
+            const w = between(rng, terrainCfg.mudSize[0], terrainCfg.mudSize[1]);
+            const h = between(rng, terrainCfg.mudSize[0] * 0.75, terrainCfg.mudSize[1]);
             const zone = clampRect(between(rng, margin, width - margin), between(rng, margin, height - margin), w, h);
             if (!fits(zone, 130)) continue;
             add('mud', zone);
@@ -237,9 +240,10 @@ function placeStructures(rng, bases, terrain, width, height) {
 
 // 野外可争夺点位：矿点、林场、关隘。结构与战役 structureFrom 同形（kind/team/hp/maxHp/radius/alive/capture/cooldown/nodeId），
 // 落在可走地面，并与双方王城、营寨和已有建筑拉开距离，不堵路、不贴着别人家门口。
-function placePoints(rng, bases, structures, terrain, width, height) {
+function placePoints(rng, bases, structures, terrain, width, height, pointCountRange) {
     const cfg = RANDOM_BATTLE.points;
-    const count = intBetween(rng, cfg.count[0], cfg.count[1]);
+    const range = pointCountRange && pointCountRange.length === 2 ? pointCountRange : cfg.count;
+    const count = intBetween(rng, range[0], range[1]);
     const kinds = cfg.kinds;
     const start = Math.floor(rng() * kinds.length);
     const list = [];
@@ -328,13 +332,14 @@ function placeRuins(rng, bases, structures, terrain, width, height) {
 
 // 商路路障：拦在进军道路上的落石。真挡路（走地图同一份碰撞与寻路）、能砸开，
 // 耐久沿用战役 ROCK_OBSTACLE_RULES.breakHp，砸破时顺手得一份石料。
-function placeBarricades(rng, bases, existing, terrain, width, height) {
+function placeBarricades(rng, bases, existing, terrain, width, height, barricadeCountRange) {
     const cfg = RANDOM_BATTLE.barricade;
     const player = bases[0];
     const homes = bases.filter(base => base.team === 'enemy');
     const list = [];
     if (!player || !homes.length) return list;
-    const want = intBetween(rng, cfg.count[0], cfg.count[1]);
+    const range = barricadeCountRange && barricadeCountRange.length === 2 ? barricadeCountRange : cfg.count;
+    const want = intBetween(rng, range[0], range[1]);
     for (const home of homes) {
         if (list.length >= want) break;
         for (let attempt = 0; attempt < 80; attempt++) {
@@ -367,10 +372,12 @@ function placeBarricades(rng, bases, existing, terrain, width, height) {
     return list;
 }
 
-function placeDecor(rng, terrain, bases, structures, width, height) {
+function placeDecor(rng, terrain, bases, structures, width, height, decorScale) {
     const cfg = RANDOM_BATTLE.decor;
-    const trees = intBetween(rng, cfg.trees[0], cfg.trees[1]);
-    const rocks = intBetween(rng, cfg.rocks[0], cfg.rocks[1]);
+    const treeMul = decorScale && decorScale.treeMul ? decorScale.treeMul : 1;
+    const rockMul = decorScale && decorScale.rockMul ? decorScale.rockMul : 1;
+    const trees = intBetween(rng, Math.round(cfg.trees[0] * treeMul), Math.round(cfg.trees[1] * treeMul));
+    const rocks = intBetween(rng, Math.round(cfg.rocks[0] * rockMul), Math.round(cfg.rocks[1] * rockMul));
     const list = [];
     const clearOfBase = (x, y) => bases.every(base => Math.hypot(base.x - x, base.y - y) > cfg.clearRadius)
         && structures.every(item => Math.hypot(item.x - x, item.y - y) > cfg.clearRadius);
@@ -444,7 +451,7 @@ function spawnSpotFor(terrain, structures, base, width, height) {
 function buildMap(built) {
     const width = built.width, height = built.height;
     const terrain = built.terrain, bases = built.bases, structures = built.structures, decor = built.decor;
-    const background = '#7fa27c';
+    const background = built.background || '#7fa27c';
     const nodes = [];
     const push = node => { nodes.push(node); return node; };
     push({
@@ -543,17 +550,20 @@ export function generateRandomBattleMap(seed, options) {
     const enemies = pick(options && options.enemies, cfg.enemyRange);
     const allies = pick(options && options.allies, cfg.allyRange);
     const baseSeed = ((Number.isFinite(seed) ? Math.floor(seed) : 1) >>> 0) || 1;
+    const gen = resolveMapGeneration(baseSeed, Object.assign({}, options || {}, { enemies, allies }));
     for (let attempt = 0; attempt < 12; attempt++) {
         const rng = createRng(baseSeed + attempt * 7919);
         const flat = attempt >= 9;
-        const width = Math.round(between(rng, cfg.map.minWidth, cfg.map.maxWidth) / 48) * 48;
-        const height = Math.round(between(rng, cfg.map.minHeight, cfg.map.maxHeight) / 48) * 48;
-        const terrain = generateTerrain(rng, width, height, flat);
+        let width = Math.round(between(rng, cfg.map.minWidth, cfg.map.maxWidth) / 48) * 48;
+        let height = Math.round(between(rng, cfg.map.minHeight, cfg.map.maxHeight) / 48) * 48;
+        width = Math.max(2016, Math.round(width * gen.widthMul / 48) * 48);
+        height = Math.max(1536, Math.round(height * gen.heightMul / 48) * 48);
+        const terrain = generateTerrain(rng, width, height, flat, gen.terrain);
         const bases = placeBases(rng, width, height, enemies, allies, terrain);
         if (!bases) continue;
         const structures = placeStructures(rng, bases, terrain, width, height);
         if (!validateLayout(terrain, bases, structures, width, height)) continue;
-        const points = placePoints(rng, bases, structures, terrain, width, height);
+        const points = placePoints(rng, bases, structures, terrain, width, height, gen.pointCount);
         const allStructures = structures.concat(points);
         if (!validateLayout(terrain, bases, allStructures, width, height)) continue;
         // 阶段 4：商路遗迹（一次性探索点）与拦在商路上的落石路障，一起进建筑表与通行校验。
@@ -561,11 +571,14 @@ export function generateRandomBattleMap(seed, options) {
         const withFacilities = allStructures.concat(facilities);
         const ruins = placeRuins(rng, bases, withFacilities, terrain, width, height);
         const withRuins = ruins ? withFacilities.concat([ruins]) : withFacilities;
-        const barricades = placeBarricades(rng, bases, withRuins, terrain, width, height);
+        const barricades = placeBarricades(rng, bases, withRuins, terrain, width, height, gen.barricadeCount);
         const placed = withRuins.concat(barricades);
         if (!validateLayout(terrain, bases, placed, width, height)) continue;
-        const decor = placeDecor(rng, terrain, bases, placed, width, height);
-        const built = { seed: baseSeed, enemies, allies, width, height, terrain, bases, structures: placed, decor, attempts: attempt + 1 };
+        const decor = placeDecor(rng, terrain, bases, placed, width, height, gen.decorScale);
+        const built = {
+            seed: baseSeed, enemies, allies, width, height, terrain, bases, structures: placed, decor,
+            attempts: attempt + 1, background: gen.background, mapMeta: gen.meta,
+        };
         const map = buildMap(built);
         // 运行期地图同时带上营寨与地形定义，玩法直接读同一份生成结果。
         map.structures = placed;
@@ -580,7 +593,8 @@ export function generateRandomBattleMap(seed, options) {
         map.seed = baseSeed;
         map.enemies = enemies;
         map.allies = allies;
-        return Object.assign(built, { map });
+        map.mapMeta = gen.meta;
+        return Object.assign(built, { map, mapMeta: gen.meta });
     }
     return null;
 }

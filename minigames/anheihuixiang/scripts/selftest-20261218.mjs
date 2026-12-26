@@ -11,9 +11,11 @@ const { totalSkillPointsForLevel, getClass } = await import('../src/game/data/cl
 const { sanitizeSharedStash, sharedStashCapacity, moveToSharedStash, takeFromSharedStash } = await import('../src/game/sharedStash.js');
 const { LANDSCAPE_PACKS, landscapePackForDepth, decorKindForTile } = await import('../src/game/dungeonLandscape.js');
 const { themeForDepth, createDungeonMap } = await import('../src/game/dungeon.js');
-const { sanitizeItem } = await import('../src/game/itemFactory.js');
+const { sanitizeItem, diffItemStats } = await import('../src/game/itemFactory.js');
+const { formatDeathDuration, describeDeathCause } = await import('../src/game/worldUtils.js');
 const { SELL_RARITY_GROUPS, sanitizeSellSettings, matchesSellFilter, rarityToGroup } = await import('../src/game/sellFilter.js');
-const { resolveBranch, skillAimable } = await import('../src/game/skillBranches.js');
+const { resolveBranch, skillAimable, getBranchDef, skillBranches, sanitizeSkillBranches } = await import('../src/game/skillBranches.js');
+const { describeSkillDetail } = await import('../src/game/skillDetail.js');
 const { ELITE_MODS } = await import('../src/game/data/monsters.js');
 const {
     OCCLUSION_FADE_OPACITY, applyCrownOpacity, crownsOccludePlayer, hasTallDecorNear, isTallDecorKind,
@@ -299,10 +301,12 @@ check('decor kinds per theme', () => {
 
 // --- 未学习技能不生效分支被动（回归：0 技能点狂战也触发会心爆/狂战斧） ---
 check('unlearned skill ignores selected branch passthrough', () => {
-    const base = createProfile('berserker');
+    // 夹具确定性：createProfile 的初始武器/护甲走随机种子，先脱装备，保证两份基线只受技能/分支差异影响。
+    const stripGear = (p) => { p.equipment = {}; p.inventory = []; p.stash = []; return p; };
+    const base = stripGear(createProfile('berserker'));
     base.level = 20;
     const baseStats = deriveStats(base, { buffs: [] });
-    const unlearned = createProfile('berserker');
+    const unlearned = stripGear(createProfile('berserker'));
     unlearned.level = 20;
     unlearned.skills = { frenzy: 0, whirlwind: 0, battle_cry: 0, bloodlust: 0 };
     unlearned.skillBranches = { bloodlust: 'weapon_mastery', whirlwind: 'battle_axe_split', frenzy: 'double_edge', battle_cry: 'damage_convert' };
@@ -314,7 +318,7 @@ check('unlearned skill ignores selected branch passthrough', () => {
     assert.equal(unlearnedStats.weaponMax, baseStats.weaponMax);
 
     // 投 1 点后分支恢复生效：武器掌握带来武器攻击收益，狂战斧分支被解析。
-    const learned = createProfile('berserker');
+    const learned = stripGear(createProfile('berserker'));
     learned.level = 20;
     learned.skills.bloodlust = 1;
     learned.skills.whirlwind = 1;
@@ -382,6 +386,8 @@ check('lightning disarm has 1.5s reapply lock', () => {
         vulnResist: () => 0,
     };
     world.berserkerLowHp = WorldSystem.prototype.berserkerLowHp;
+    world.rageDamageBonus = WorldSystem.prototype.rageDamageBonus;
+    world.addRage = WorldSystem.prototype.addRage;
     world.controlFactor = WorldSystem.prototype.controlFactor;
     const run = {
         depth: 0,
@@ -429,6 +435,8 @@ check('hitStop tiers and knockback: normal/crit/heavy/quiet', () => {
         activeBranchForSkill: () => ({ id: 'original' }),
         vulnResist: () => 0,
         berserkerLowHp: WorldSystem.prototype.berserkerLowHp,
+        rageDamageBonus: WorldSystem.prototype.rageDamageBonus,
+        addRage: WorldSystem.prototype.addRage,
         controlFactor: WorldSystem.prototype.controlFactor,
     });
     const makeRun = (critChance) => ({
@@ -452,9 +460,15 @@ check('hitStop tiers and knockback: normal/crit/heavy/quiet', () => {
         WorldSystem.prototype.damageMonster.call(w, r, m, [{ amount: 10, element: 'light' }], { source: 'basic' });
         assert.equal(w.hitStopUntil, 1030);
         assert.ok(m.kbX > 2, 'normal knockback applied');
-        // 暴击：停顿 70ms。
-        w = makeWorld(); r = makeRun(100); m = makeMonster();
-        WorldSystem.prototype.damageMonster.call(w, r, m, [{ amount: 10, element: 'light' }], { source: 'basic' });
+        // 暴击：停顿 70ms。生产把暴击率钳制到 90，夹具固定随机数确保必暴，避免偶发不暴击。
+        w = makeWorld(); r = makeRun(90); m = makeMonster();
+        const origRandCrit = Math.random;
+        Math.random = () => 0;
+        try {
+            WorldSystem.prototype.damageMonster.call(w, r, m, [{ amount: 10, element: 'light' }], { source: 'basic' });
+        } finally {
+            Math.random = origRandCrit;
+        }
         assert.equal(w.hitStopUntil, 1070);
         // 重击 source：停顿 100ms。
         w = makeWorld(); r = makeRun(0); m = makeMonster();
@@ -1253,6 +1267,860 @@ check('sell filter: rarity groups and class-only', () => {
         assert.equal(profile2.remains, econ.remainsPerShard - 1);
         assert.equal(profile2.stackInventory[WORLDSTONE_KEY], before2);
         assert.ok(w2.toasts.some((t) => t.tone === 'warn'));
+    });
+}
+
+// --- B0 装备机制效果骨架（2026-12-25） ---
+{
+    const effects = await import('../src/game/itemEffects.js');
+    const mkDemo = (id, uniqueEffectId, baseKey = 'axe0', kind = 'weapon') => sanitizeItem({
+        id, kind, baseKey, rarity: 'unique', ilvl: 10, req: 1,
+        name: '测试', affixes: [], mods: [], sockets: [], durability: 40, uniqueEffectId,
+    });
+
+    check('item effect: sanitize preserves/normalizes uniqueEffectId', () => {
+        const demo = mkDemo('b0_demo', 'b0.demo_onkill');
+        assert.equal(demo.uniqueEffectId, 'b0.demo_onkill');
+        const noId = mkDemo('b0_x', '  ', 'armor0', 'armor');
+        assert.equal(noId.uniqueEffectId, null);
+    });
+
+    check('item effect: empty registry collects nothing and dispatch is no-op', () => {
+        const profile = createProfile('sorceress');
+        const run = {};
+        for (const ev of effects.ITEM_EVENTS) assert.deepEqual(effects.collectItemEffects(run, profile, ev, 0), []);
+        effects.dispatchItemEffects({}, run, profile, 'onKill', {}, 0);
+        assert.equal(run.itemEffectTimers, undefined);
+    });
+
+    check('item effect: matches bucket, runs handler, respects cooldown', () => {
+        effects.registerItemEffect({ id: 'b0.demo_onkill', bucket: 'onKill', cooldownMs: 500, label: '测试' });
+        const calls = [];
+        effects.registerItemEffectHandler('b0.demo_onkill', (world, run, ctx, entry) => calls.push(entry.effectId));
+        const profile = createProfile('berserker');
+        profile.equipment.weapon = mkDemo('b0_demo', 'b0.demo_onkill');
+        const run = { itemEffectTimers: {} };
+        // 非匹配事件不收录。
+        assert.deepEqual(effects.collectItemEffects(run, profile, 'onHurt', 10), []);
+        assert.equal(effects.collectItemEffects(run, profile, 'onKill', 10).length, 1);
+        effects.dispatchItemEffects({}, run, profile, 'onKill', {}, 10);
+        assert.deepEqual(calls, ['b0.demo_onkill']);
+        // 冷却内再次收集为空；冷却结束后可再次触发。
+        assert.deepEqual(effects.collectItemEffects(run, profile, 'onKill', 200), []);
+        assert.equal(effects.collectItemEffects(run, profile, 'onKill', 600).length, 1);
+    });
+
+    check('item effect: unknown effect id ignored without throw', () => {
+        const profile = createProfile('sorceress');
+        profile.equipment.armor = mkDemo('b0_unk', 'does.not.exist', 'armor0', 'armor');
+        const run = {};
+        assert.deepEqual(effects.collectItemEffects(run, profile, 'onKill', 0), []);
+    });
+}
+
+// --- B1a 燃烧引爆 / 审判标记（2026-12-25） ---
+{
+    const makeWorld = () => ({
+        time: 1000,
+        world: { profile: { level: 1, skills: {} }, view: { shake: 0 } },
+        tutorial: { active: false },
+        sfx: null,
+        addFloating() {}, effect() {},
+        activeBranchForSkill: () => ({ id: 'original' }),
+        vulnResist: () => 0,
+        berserkerLowHp: WorldSystem.prototype.berserkerLowHp,
+        rageDamageBonus: WorldSystem.prototype.rageDamageBonus,
+        addRage: WorldSystem.prototype.addRage,
+        controlFactor: WorldSystem.prototype.controlFactor,
+        damageMonster: WorldSystem.prototype.damageMonster,
+        applyAoE: WorldSystem.prototype.applyAoE,
+        applyBurnStack: WorldSystem.prototype.applyBurnStack,
+        detonateBurn: WorldSystem.prototype.detonateBurn,
+        applyHolyMark: WorldSystem.prototype.applyHolyMark,
+        holyMarkBurst: WorldSystem.prototype.holyMarkBurst,
+    });
+    const makeRun = () => ({
+        depth: 0,
+        player: { hp: 100, level: 1, buffs: [], x: 0, y: 0 },
+        stats: { maxLife: 100, maxMana: 30, critChance: 0, critDamage: 0, bossDamage: 0, elemPen: 0, lifesteal: 0, damageVsUndead: 0, damagePercent: 0 },
+        blessings: null,
+        damageDealt: 0,
+        monsters: [],
+    });
+    const makeMonster = (over = {}) => ({
+        id: 'm1', x: 0, y: 0, radius: 10, level: 1, hp: 1000, maxHp: 1000,
+        defense: 0, resist: { fire: 0, holy: 0, physical: 0 }, tags: [], damage: 1, dead: false,
+        burn: null, burnStacks: 0, holyMark: null, ...over,
+    });
+    const hit = (w, r, m, parts, opts) => WorldSystem.prototype.damageMonster.call(w, r, m, parts, opts);
+    const origLog = console.log;
+    console.log = () => {};
+    try {
+        check('B1a tuning defaults: fire detonate and holy mark constants', () => {
+            assert.equal(TUNING.status.fire.maxStacks, 3);
+            assert.equal(TUNING.status.fire.detonateStacks, 2);
+            assert.equal(TUNING.status.fire.bossDetonateStacks, 2);
+            assert.equal(TUNING.status.fire.detonateRadius, 90);
+            assert.equal(TUNING.status.fire.detonateRatio, 0.6);
+            assert.equal(TUNING.status.fire.bossStackFactor, 0.5);
+            assert.equal(TUNING.status.fire.detonateCooldownMs, 1500);
+            assert.equal(TUNING.status.holyMark.maxStacks, 3);
+            assert.equal(TUNING.status.holyMark.duration, 4000);
+            assert.equal(TUNING.status.holyMark.burstStacks, 3);
+            assert.equal(TUNING.status.holyMark.vulnPerStack, 6);
+            assert.equal(TUNING.status.holyMark.maxVuln, 18);
+            assert.equal(TUNING.status.holyMark.burstRatio, 1.2);
+        });
+
+        check('B1a fire stacks detonate at threshold, cooldown blocks repeat, refreshes after cooldown', () => {
+            const w = makeWorld(); const r = makeRun();
+            const m = makeMonster();
+            let bursts = 0;
+            w.effect = (kind) => { if (kind === 'fireball_burst') bursts++; };
+            const fire = [{ amount: 20, element: 'fire' }];
+            const fireHit = () => hit(w, r, m, fire, { source: 'fireball', quiet: true });
+            // time=1000：前两次命中叠满阈值 2，引爆一次并清层，进入引爆冷却。
+            fireHit(); fireHit();
+            assert.equal(bursts, 1);
+            assert.equal(m.burnStacks, 0);
+            // 冷却内再命中两次：叠到第 2 层封层，不再引爆。
+            fireHit(); fireHit();
+            assert.equal(bursts, 1);
+            assert.equal(m.burnStacks, 2);
+            // 推进时间越过冷却：残留层数已达阈值，下一次命中即引爆第二次并清层。
+            w.time = 2600;
+            fireHit();
+            assert.equal(bursts, 2);
+            assert.equal(m.burnStacks, 0);
+        });
+
+        check('B1a boss detonate at reduced threshold but no proc inside cooldown', () => {
+            const w = makeWorld(); const r = makeRun();
+            const boss = makeMonster({ id: 'boss', isBoss: true });
+            let bursts = 0;
+            w.effect = (kind) => { if (kind === 'fireball_burst') bursts++; };
+            const bossCap = Math.max(1, Math.round(TUNING.status.fire.maxStacks * TUNING.status.fire.bossStackFactor));
+            const bossThreshold = TUNING.status.fire.bossDetonateStacks;
+            assert.ok(bossCap >= bossThreshold, 'boss cap reaches detonate threshold');
+            const fire = [{ amount: 20, element: 'fire' }];
+            const bossHit = () => hit(w, r, boss, fire, { source: 'fireball', quiet: true });
+            // 前两次命中叠满 Boss 阈值 2，引爆一次并清层，进入冷却。
+            bossHit(); bossHit();
+            assert.equal(bursts, 1);
+            // 冷却内再命中：封层，不再连发引爆。
+            bossHit(); bossHit();
+            assert.equal(bursts, 1);
+            assert.ok(boss.burnStacks > 0, 'boss keeps stacks while in cooldown');
+        });
+
+        check('B1a refreshing burn keeps dot tick progress instead of resetting it', () => {
+            const w = makeWorld(); const r = makeRun();
+            const m = makeMonster({ burn: { dps: 10, until: 3000, element: 'fire' }, burnTick: 400, burnStacks: 0 });
+            hit(w, r, m, [{ amount: 20, element: 'fire' }], { source: 'fireball', quiet: true });
+            assert.equal(m.burnTick, 400);
+        });
+
+        check('B1a holy mark stacks to threshold, bursts once and resets', () => {
+            const w = makeWorld(); const r = makeRun(); const m = makeMonster();
+            const before = m.hp;
+            for (let i = 0; i < TUNING.status.holyMark.burstStacks; i++) {
+                hit(w, r, m, [{ amount: 10, element: 'holy' }], { source: 'holy_bolt', quiet: true });
+            }
+            assert.equal(m.holyMark, null);
+            assert.ok(m.hp < before, 'holy mark burst dealt damage');
+        });
+
+        check('B1a holy mark bursts on boss at reduced boss threshold', () => {
+            const w = makeWorld(); const r = makeRun();
+            const boss = makeMonster({ id: 'boss', isBoss: true });
+            const before = boss.hp;
+            const threshold = TUNING.status.holyMark.bossBurstStacks;
+            // Boss 折算叠层上限必须不低于爆发阈值，否则永远叠不满、不会触发圣光爆发。
+            const bossCap = Math.max(threshold, Math.round(TUNING.status.holyMark.maxStacks * TUNING.status.holyMark.bossStackFactor));
+            assert.ok(bossCap >= threshold, 'boss mark cap reaches burst threshold');
+            for (let i = 0; i < threshold; i++) {
+                hit(w, r, boss, [{ amount: 10, element: 'holy' }], { source: 'holy_bolt', quiet: true });
+            }
+            assert.equal(boss.holyMark, null);
+            assert.ok(boss.hp < before, 'boss holy mark burst dealt damage');
+        });
+
+        check('B1a holy mark raises holy/physical vulnerability', () => {
+            const w = makeWorld(); const r = makeRun();
+            const a = makeMonster({ id: 'a' });
+            const b = makeMonster({ id: 'b' });
+            // 先给 b 挂 1 层标记（本一击不吃自身易伤）。
+            hit(w, r, b, [{ amount: 10, element: 'holy' }], { source: 'holy_bolt', quiet: true });
+            assert.equal(b.holyMark.stacks, 1);
+            const hpA = a.hp, hpB = b.hp;
+            hit(w, r, a, [{ amount: 50, element: 'holy' }], { source: 'basic', quiet: true });
+            hit(w, r, b, [{ amount: 50, element: 'holy' }], { source: 'basic', quiet: true });
+            assert.ok((hpB - b.hp) > (hpA - a.hp), 'marked target takes more holy damage');
+        });
+
+        check('B1a detonate burns other monsters, spares primary, no reburn', () => {
+            const w = makeWorld(); const r = makeRun();
+            const main = makeMonster({ id: 'main', x: 0, y: 0, burn: { dps: 10, until: 2000, element: 'fire' }, burnStacks: 3 });
+            const other = makeMonster({ id: 'other', x: 30, y: 0 });
+            r.monsters = [main, other];
+            w.detonateBurn(r, main);
+            assert.ok(other.hp < other.maxHp, 'other monster took detonate damage');
+            assert.equal(main.hp, main.maxHp, 'primary monster spared from detonate');
+            assert.equal(other.burn, null, 'detonate does not reattach burn');
+        });
+    } finally {
+        console.log = origLog;
+    }
+}
+
+// --- B1b 狂战血怒层 / 德鲁伊狼群协同（2026-12-25） ---
+{
+    const makeRageWorld = (classId) => ({
+        time: 1000,
+        world: { profile: { classId, level: 1, skills: {} }, view: { shake: 0 } },
+        tutorial: { active: false },
+        sfx: null,
+        addFloating() {}, effect() {},
+        activeBranchForSkill: () => ({ id: 'original' }),
+        vulnResist: () => 0,
+        berserkerLowHp: WorldSystem.prototype.berserkerLowHp,
+        rageDamageBonus: WorldSystem.prototype.rageDamageBonus,
+        addRage: WorldSystem.prototype.addRage,
+        controlFactor: WorldSystem.prototype.controlFactor,
+    });
+    const makeRageRun = () => ({
+        player: { hp: 100, dead: false, buffs: [], x: 0, y: 0 },
+        stats: { maxLife: 100, maxMana: 30, critChance: 0, critDamage: 0, bossDamage: 0, elemPen: 0, lifesteal: 0, damageVsUndead: 0, damagePercent: 0 },
+        blessings: null,
+        rageStacks: 0,
+        rageUntil: 0,
+    });
+    const origLog = console.log;
+    console.log = () => {};
+    try {
+        check('B1b tuning defaults: rage and wolf synergy constants', () => {
+            assert.equal(TUNING.passive.berserkerRageMaxStacks, 5);
+            assert.equal(TUNING.passive.berserkerRageDurationMs, 6000);
+            assert.equal(TUNING.passive.berserkerRageDamagePerStack, 3);
+            assert.equal(TUNING.passive.berserkerRageKillHealRatio, 1);
+            assert.equal(TUNING.passive.berserkerRageCritStack, true);
+            assert.equal(TUNING.passive.druidWolfInheritLifeRatio, 0.25);
+            assert.equal(TUNING.passive.druidWolfSynergyRegen, 0.08);
+            assert.equal(TUNING.passive.druidWolfFleeRatio, 0.35);
+        });
+
+        check('B1b rage stacks cap and scale bonus for berserker only', () => {
+            const w = makeRageWorld('berserker');
+            const r = makeRageRun();
+            w.addRage(r, 1);
+            assert.equal(r.rageStacks, 1);
+            w.addRage(r, 5);
+            assert.equal(r.rageStacks, TUNING.passive.berserkerRageMaxStacks);
+            assert.equal(w.rageDamageBonus(r), TUNING.passive.berserkerRageMaxStacks * TUNING.passive.berserkerRageDamagePerStack);
+            // 非狂战不叠层、无加成。
+            const w2 = makeRageWorld('sorceress');
+            const r2 = makeRageRun();
+            w2.addRage(r2, 3);
+            assert.equal(r2.rageStacks, 0);
+            assert.equal(w2.rageDamageBonus(r2), 0);
+        });
+
+        check('B1b rage bonus expires after combat window', () => {
+            const w = makeRageWorld('berserker');
+            const r = makeRageRun();
+            w.addRage(r, 3);
+            assert.ok(w.rageDamageBonus(r) > 0);
+            w.time = r.rageUntil + 1;
+            assert.equal(w.rageDamageBonus(r), 0);
+        });
+    } finally {
+        console.log = origLog;
+    }
+}
+
+// --- B2 代表技能第三符文方向（2026-12-25） ---
+{
+    const origLog = console.log;
+    console.log = () => {};
+    try {
+        const skillOf = (clsId, skillId) => getClass(clsId).skills.find((s) => s.id === skillId);
+
+        check('B2 tuning defaults: holy judge dot and wolf pack ratios', () => {
+            assert.equal(TUNING.status.holyJudge.dpsBase, 5);
+            assert.equal(TUNING.status.holyJudge.dpsPerRank, 2);
+            assert.equal(TUNING.status.holyJudge.durationMs, 2500);
+            assert.equal(TUNING.passive.druidWolfPackLifeRatio, 0.25);
+            assert.equal(TUNING.passive.druidWolfPackDamageRatio, 0.20);
+        });
+
+        check('B2 four third branches exist with direction and resolve/sanitize', () => {
+            const cases = [
+                ['sorceress', 'fireball', 'flame_core', 'numeric'],
+                ['paladin', 'holy_bolt', 'holy_judge', 'mechanic'],
+                ['berserker', 'bloodlust', 'blood_bargain', 'conversion'],
+                ['druid', 'summon_wolves', 'wolf_pack', 'mechanic'],
+            ];
+            for (const [clsId, skillId, branchId, direction] of cases) {
+                const skill = skillOf(clsId, skillId);
+                const def = getBranchDef(skill, branchId);
+                assert.equal(def.id, branchId, `${skillId} branch resolves`);
+                assert.equal(def.direction, direction, `${skillId} direction label`);
+                // 档案清洗保留合法新分支，丢弃未知 ID。
+                const kept = sanitizeSkillBranches({ [skillId]: branchId }, clsId);
+                assert.equal(kept[skillId], branchId);
+                const dropped = sanitizeSkillBranches({ [skillId]: 'no_such_branch' }, clsId);
+                assert.equal(dropped[skillId], undefined);
+            }
+        });
+
+        check('B2 flame_core applies numeric damage/radius multipliers only', () => {
+            const skill = skillOf('sorceress', 'fireball');
+            const eff = WorldSystem.prototype.effectiveCastSkill.call(null, skill, getBranchDef(skill, 'flame_core'));
+            assert.equal(eff.branchDamageMult, 1.2);
+            assert.equal(eff.branchRadiusMult, 1.15);
+            const orig = WorldSystem.prototype.effectiveCastSkill.call(null, skill, getBranchDef(skill, 'original'));
+            assert.equal(orig.branchDamageMult, undefined);
+            assert.equal(orig.branchRadiusMult, undefined);
+        });
+
+        check('B2 blood_bargain converts half crit to lifesteal, keeps damage bonus', () => {
+            const skill = skillOf('berserker', 'bloodlust');
+            const conv = WorldSystem.prototype.buffMods.call(null, skill, 5, getBranchDef(skill, 'blood_bargain'));
+            const crit = conv.find((m) => m.stat === 'critChance').value;
+            const ls = conv.find((m) => m.stat === 'lifesteal').value;
+            // 5 级原始暴击 = 14 + 5×2 = 24，转化后暴击/吸血各半 = 12。
+            assert.equal(crit, 12);
+            assert.equal(ls, 12);
+            assert.ok(conv.some((m) => m.stat === 'damagePercent'));
+            const orig = WorldSystem.prototype.buffMods.call(null, skill, 5, getBranchDef(skill, 'original'));
+            assert.ok(!orig.some((m) => m.stat === 'lifesteal'));
+        });
+
+        check('B2 third branches render detail rows without throwing', () => {
+            const cases = [
+                ['sorceress', 'fireball', 'flame_core'],
+                ['paladin', 'holy_bolt', 'holy_judge'],
+                ['berserker', 'bloodlust', 'blood_bargain'],
+                ['druid', 'summon_wolves', 'wolf_pack'],
+            ];
+            for (const [clsId, skillId, branchId] of cases) {
+                const skill = skillOf(clsId, skillId);
+                const rows = describeSkillDetail(skill, getBranchDef(skill, branchId), 5, {}, 20);
+                assert.ok(Array.isArray(rows) && rows.length >= 0, `${skillId} detail rows`);
+            }
+        });
+    } finally {
+        console.log = origLog;
+    }
+}
+
+// --- B3a 法师 + 圣骑机制暗金（2026-12-25） ---
+{
+    const effects = await import('../src/game/itemEffects.js');
+    const { UNIQUE_BY_KEY } = await import('../src/game/data/items.js');
+    const origLog = console.log;
+    const origRandom = Math.random;
+    console.log = () => {};
+    try {
+        const B3A = [
+            ['ember_reaper', 'onAttack', 'fire'],
+            ['chain_relic', 'onKill', 'light'],
+            ['ash_veil', 'onHurt', 'physical'],
+            ['judge_circlet', 'onAttack', 'holy'],
+            ['retort_grip', 'onHurt', 'holy'],
+            ['sanctuary_signet', 'onCast', 'holy'],
+        ];
+        const makeWorld = () => ({
+            time: 1000,
+            world: { profile: { level: 5, skills: {} } },
+            rng: { chance: () => true, next: () => 0 },
+            addFloating() {}, effect() {}, toast() {}, refreshStats() {},
+            addBuff: WorldSystem.prototype.addBuff,
+            applyAoE: WorldSystem.prototype.applyAoE,
+            applyBurnStack: WorldSystem.prototype.applyBurnStack,
+            applyHolyMark: WorldSystem.prototype.applyHolyMark,
+            holyMarkBurst: WorldSystem.prototype.holyMarkBurst,
+            damageMonster: WorldSystem.prototype.damageMonster,
+            fxEmberReaper: WorldSystem.prototype.fxEmberReaper,
+            fxJudgeCirclet: WorldSystem.prototype.fxJudgeCirclet,
+        });
+        const makeRun = () => ({
+            depth: 0, player: { hp: 100, level: 5, buffs: [], x: 0, y: 0, mana: 30 },
+            stats: { maxLife: 100, maxMana: 30, critChance: 0, damagePercent: 0, allRes: 0, moveSpeed: 0 },
+            blessings: null, monsters: [],
+        });
+        const makeMonster = (over = {}) => ({
+            id: 'm1', x: 10, y: 0, radius: 10, level: 1, hp: 1000, maxHp: 1000,
+            defense: 0, resist: { fire: 0, holy: 0, physical: 0 }, tags: [], dead: false,
+            burn: null, burnStacks: 0, holyMark: null, ...over,
+        });
+
+        check('B3a tuning defaults: six item-effect blocks', () => {
+            assert.equal(TUNING.itemEffect.emberReaper.cooldownMs, 400);
+            assert.equal(TUNING.itemEffect.chainRelic.chance, 25);
+            assert.equal(TUNING.itemEffect.ashVeil.duration, 3000);
+            assert.equal(TUNING.itemEffect.judgeCirclet.chance, 30);
+            assert.equal(TUNING.itemEffect.retortGrip.radius, 80);
+            assert.equal(TUNING.itemEffect.sanctuarySignet.damagePercent, 12);
+        });
+
+        check('B3a descriptors registered with id/bucket/element/cooldown', () => {
+            for (const [id, bucket, element] of B3A) {
+                const desc = effects.getItemEffect(id);
+                assert.ok(desc, `${id} registered`);
+                assert.equal(desc.id, id, `${id} descriptor keeps id`);
+                assert.equal(desc.bucket, bucket, `${id} bucket`);
+                assert.equal(desc.element, element, `${id} element`);
+                assert.ok(desc.cooldownMs > 0, `${id} cooldown`);
+                assert.ok(Number.isFinite(desc.chance) && desc.chance >= 0 && desc.chance <= 100, `${id} chance normalized`);
+            }
+        });
+
+        check('B3a six uniques carry stable uniqueEffectId and survive sanitize', () => {
+            for (const [id] of B3A) {
+                const tpl = UNIQUE_BY_KEY[id];
+                assert.ok(tpl, `${id} template exists`);
+                assert.equal(tpl.uniqueEffectId, id, `${id} effect id`);
+                const clean = sanitizeItem({
+                    id: `s_${id}`, kind: 'weapon', baseKey: tpl.baseKey, rarity: 'unique',
+                    ilvl: 26, req: 1, name: tpl.name, affixes: [], mods: [], sockets: [],
+                    durability: 40, uniqueKey: id, uniqueEffectId: id,
+                });
+                assert.equal(clean.uniqueEffectId, id);
+            }
+        });
+
+        check('B3a ember_reaper stacks a burn on hit', () => {
+            const w = makeWorld(); const r = makeRun(); const m = makeMonster();
+            WorldSystem.prototype.fxEmberReaper.call(w, r, { monster: m });
+            assert.equal(m.burnStacks, 1);
+            assert.ok(m.burn && m.burn.dps >= 1, 'burn dot attached');
+        });
+
+        check('B3a chain_relic procs light AoE on kill, excludes corpse, no status', () => {
+            const w = makeWorld(); const r = makeRun(); const m = makeMonster();
+            const aoe = [];
+            w.applyAoE = (run, parts, x, y, radius, opts) => aoe.push({ parts, x, y, radius, opts });
+            Math.random = () => 0; // roll 0 < 概率，强制过检
+            WorldSystem.prototype.fxChainRelic.call(w, r, { monster: m });
+            assert.equal(aoe.length, 1);
+            assert.equal(aoe[0].parts[0].element, 'light');
+            assert.equal(aoe[0].opts.exclude, m.id);
+            assert.equal(aoe[0].opts.noStatus, true);
+        });
+
+        check('B3a ash_veil grants all-resist + move speed buff on hurt', () => {
+            const w = makeWorld(); const r = makeRun();
+            WorldSystem.prototype.fxAshVeil.call(w, r);
+            const buff = r.player.buffs.find((b) => b.id === 'ash_veil');
+            assert.ok(buff, 'ash veil buff present');
+            assert.ok(buff.mods.some((x) => x.stat === 'allRes' && x.value > 0));
+            assert.ok(buff.mods.some((x) => x.stat === 'moveSpeed' && x.value > 0));
+        });
+
+        check('B3a judge_circlet stacks holy mark on proc', () => {
+            const w = makeWorld(); const r = makeRun(); const m = makeMonster();
+            const marks = [];
+            w.applyHolyMark = (run, mm) => marks.push(mm);
+            Math.random = () => 0;
+            WorldSystem.prototype.fxJudgeCirclet.call(w, r, { monster: m });
+            assert.equal(marks.length, 1);
+            assert.equal(marks[0], m);
+        });
+
+        check('B3a retort_grip reflects holy AoE around player on hurt', () => {
+            const w = makeWorld(); const r = makeRun();
+            const aoe = [];
+            w.applyAoE = (run, parts, x, y, radius, opts) => aoe.push({ parts, x, y, radius, opts });
+            WorldSystem.prototype.fxRetortGrip.call(w, r);
+            assert.equal(aoe.length, 1);
+            assert.equal(aoe[0].parts[0].element, 'holy');
+            assert.equal(aoe[0].opts.source, 'retort_grip');
+            assert.equal(aoe[0].opts.noStatus, true);
+        });
+
+        check('B3a sanctuary_signet grants damage buff on cast', () => {
+            const w = makeWorld(); const r = makeRun();
+            WorldSystem.prototype.fxSanctuarySignet.call(w, r);
+            const buff = r.player.buffs.find((b) => b.id === 'sanctuary_signet');
+            assert.ok(buff, 'sanctuary buff present');
+            assert.ok(buff.mods.some((x) => x.stat === 'damagePercent' && x.value > 0));
+        });
+
+        check('B3a routing matches bucket through registry collection', () => {
+            const profile = createProfile('sorceress');
+            profile.equipment.weapon = sanitizeItem({
+                id: 'r_ember', kind: 'weapon', baseKey: 'staff2', rarity: 'unique', ilvl: 26,
+                req: 1, name: '烬镰杖', affixes: [], mods: [], sockets: [], durability: 40,
+                uniqueKey: 'ember_reaper', uniqueEffectId: 'ember_reaper',
+            });
+            const run = {};
+            assert.equal(effects.collectItemEffects(run, profile, 'onAttack', 0).length, 1);
+            assert.equal(effects.collectItemEffects(run, profile, 'onKill', 0).length, 0);
+        });
+
+        check('B3a onAttack effects only proc on matching element', () => {
+            // 生产环境 HANDLERS 在 WorldSystem 构造时注册；本测试不构造实例，这里补登记一次复刻生产状态。
+            WorldSystem.prototype.registerItemEffectHandlers();
+            const emberTpl = UNIQUE_BY_KEY.ember_reaper;
+            const emberProfile = createProfile('sorceress');
+            emberProfile.equipment.weapon = sanitizeItem({
+                id: 'r_ember', kind: 'weapon', baseKey: emberTpl.baseKey, rarity: 'unique', ilvl: 26,
+                req: 1, name: emberTpl.name, affixes: [], mods: [], sockets: [], durability: 40,
+                uniqueKey: 'ember_reaper', uniqueEffectId: 'ember_reaper',
+            });
+            const judgeTpl = UNIQUE_BY_KEY.judge_circlet;
+            const judgeProfile = createProfile('paladin');
+            judgeProfile.equipment.helm = sanitizeItem({
+                id: 'r_judge', kind: 'helm', baseKey: judgeTpl.baseKey, rarity: 'unique', ilvl: 26,
+                req: 1, name: judgeTpl.name, affixes: [], mods: [], sockets: [], durability: 40,
+                uniqueKey: 'judge_circlet', uniqueEffectId: 'judge_circlet',
+            });
+            const w = makeWorld(); const run = {};
+            // 烬镰杖：物理命中不叠燃烧，火焰命中才叠。
+            let m = makeMonster();
+            effects.dispatchItemEffects(w, run, emberProfile, 'onAttack', { monster: m, elements: ['physical'] }, 0);
+            assert.equal(m.burnStacks, 0, 'ember reaper does not proc on physical hit');
+            m = makeMonster();
+            effects.dispatchItemEffects(w, run, emberProfile, 'onAttack', { monster: m, elements: ['fire'] }, 0);
+            assert.equal(m.burnStacks, 1, 'ember reaper procs on fire hit');
+            // 裁断盔：物理命中不叠审判，神圣命中才叠（概率掷 0 必过）。
+            Math.random = () => 0;
+            let j = makeMonster();
+            effects.dispatchItemEffects(w, run, judgeProfile, 'onAttack', { monster: j, elements: ['physical'] }, 0);
+            assert.equal(j.holyMark, null, 'judge circlet does not proc on physical hit');
+            j = makeMonster();
+            effects.dispatchItemEffects(w, run, judgeProfile, 'onAttack', { monster: j, elements: ['holy'] }, 0);
+            assert.ok(j.holyMark, 'judge circlet procs on holy hit');
+        });
+    } finally {
+        Math.random = origRandom;
+        console.log = origLog;
+    }
+}
+
+// --- B3b 狂战 + 德鲁伊 + 通用机制暗金（2026-12-25） ---
+{
+    const effects = await import('../src/game/itemEffects.js');
+    const { UNIQUE_BY_KEY } = await import('../src/game/data/items.js');
+    const origLog = console.log;
+    console.log = () => {};
+    try {
+        const B3B = [
+            ['blood_ring', 'onKill', 'physical'],
+            ['skull_splitter', 'onAttack', 'physical'],
+            ['giant_bane', 'onAttack', 'physical'],
+            ['pack_call', 'onKill', 'nature'],
+            ['moss_carapace', 'onHurt', 'nature'],
+            ['spring_root', 'onKill', 'nature'],
+            ['grab_line', 'onKill', 'physical'],
+        ];
+        const makeWorld = () => ({
+            time: 1000,
+            world: { profile: { level: 5, skills: {}, classId: 'berserker' } },
+            addFloating() {}, effect() {}, toast() {}, refreshStats() {}, queueHealFloat() {},
+            addBuff: WorldSystem.prototype.addBuff,
+            addRage(run, n) { this._rage = (this._rage || 0) + n; },
+            damageMonster() {},
+        });
+        const makeRun = () => ({
+            depth: 0, player: { hp: 80, level: 5, mana: 30, buffs: [], x: 0, y: 0 },
+            stats: { maxLife: 100, maxMana: 60, critChance: 0, damagePercent: 0, magicFind: 0, goldFind: 0 },
+            blessings: null, allies: [], monsters: [],
+        });
+        const makeMonster = (over = {}) => ({
+            id: 'm1', x: 10, y: 0, radius: 10, level: 1, hp: 1000, maxHp: 1000,
+            defense: 0, resist: { fire: 0, holy: 0, physical: 0 }, tags: [], dead: false,
+            burn: null, burnStacks: 0, holyMark: null, ...over,
+        });
+
+        check('B3b tuning defaults: seven item-effect blocks', () => {
+            assert.equal(TUNING.itemEffect.bloodRing.cooldownMs, 1000);
+            assert.equal(TUNING.itemEffect.skullSplitter.damageRatio, 0.25);
+            assert.equal(TUNING.itemEffect.giantBane.maxStacks, 5);
+            assert.equal(TUNING.itemEffect.packCall.boostRatio, 0.20);
+            assert.equal(TUNING.itemEffect.mossCarapace.healPerWolfRatio, 0.04);
+            assert.equal(TUNING.itemEffect.springRoot.manaAmount, 8);
+            assert.equal(TUNING.itemEffect.grabLine.goldFind, 25);
+        });
+
+        check('B3b descriptors registered with bucket/element/cooldown', () => {
+            for (const [id, bucket, element] of B3B) {
+                const desc = effects.getItemEffect(id);
+                assert.ok(desc, `${id} registered`);
+                assert.equal(desc.bucket, bucket, `${id} bucket`);
+                assert.equal(desc.element, element, `${id} element`);
+                assert.ok(desc.cooldownMs > 0, `${id} cooldown`);
+            }
+        });
+
+        check('B3b seven uniques carry stable uniqueEffectId and survive sanitize', () => {
+            for (const [id] of B3B) {
+                const tpl = UNIQUE_BY_KEY[id];
+                assert.ok(tpl, `${id} template exists`);
+                assert.equal(tpl.uniqueEffectId, id, `${id} effect id`);
+                const clean = sanitizeItem({
+                    id: `s_${id}`, kind: 'weapon', baseKey: tpl.baseKey, rarity: 'unique', ilvl: 26,
+                    req: 1, name: tpl.name, affixes: [], mods: [], sockets: [], durability: 40,
+                    uniqueKey: id, uniqueEffectId: id,
+                });
+                assert.equal(clean.uniqueEffectId, id);
+            }
+        });
+
+        check('B3b blood_ring stacks rage on kill', () => {
+            const w = makeWorld(); const r = makeRun();
+            WorldSystem.prototype.fxBloodRing.call(w, r);
+            assert.equal(w._rage, TUNING.itemEffect.bloodRing.stacks);
+        });
+
+        check('B3b skull_splitter only hits on crit, physical extra with no recursion guard', () => {
+            const w = makeWorld(); const r = makeRun(); const m = makeMonster();
+            const hits = [];
+            w.damageMonster = (run, mm, parts, opts) => hits.push({ parts, opts });
+            WorldSystem.prototype.fxSkullSplitter.call(w, r, { monster: m, damage: 100, crit: false });
+            assert.equal(hits.length, 0);
+            WorldSystem.prototype.fxSkullSplitter.call(w, r, { monster: m, damage: 100, crit: true });
+            assert.equal(hits.length, 1);
+            assert.equal(hits[0].parts[0].element, 'physical');
+            assert.equal(hits[0].opts.noItemEffect, true);
+            assert.ok(hits[0].parts[0].amount >= 1);
+        });
+
+        check('B3b giant_bane stacks on boss/elite, spares normal monster', () => {
+            const w = makeWorld(); const r = makeRun();
+            const boss = makeMonster({ id: 'boss', isBoss: true });
+            WorldSystem.prototype.fxGiantBane.call(w, r, { monster: boss });
+            assert.ok(boss.armorBreak && boss.armorBreak.stacks === 1);
+            const normal = makeMonster({ id: 'normal' });
+            WorldSystem.prototype.fxGiantBane.call(w, r, { monster: normal });
+            assert.equal(normal.armorBreak, undefined);
+        });
+
+        check('B3b pack_call boosts and heals living wolves, noop without wolves', () => {
+            const w = makeWorld(); const r = makeRun();
+            const w1 = { type: 'wolf', hp: 50, maxHp: 100, damage: 20 };
+            const w2 = { type: 'wolf', hp: 80, maxHp: 100, damage: 20 };
+            r.allies = [w1, w2];
+            WorldSystem.prototype.fxPackCall.call(w, r);
+            for (const wolf of [w1, w2]) {
+                assert.ok(wolf.packBoostUntil > 1000);
+                assert.equal(wolf.packBoostMult, 1 + TUNING.itemEffect.packCall.boostRatio);
+                assert.ok(wolf.hp > (wolf === w1 ? 50 : 80));
+            }
+            const empty = makeRun();
+            WorldSystem.prototype.fxPackCall.call(w, empty);
+            assert.equal(empty.allies.length, 0);
+        });
+
+        check('B3b moss_carapace heals by wolf count, noop without wolves', () => {
+            const w = makeWorld(); const r = makeRun();
+            r.allies = [{ type: 'wolf', hp: 1 }, { type: 'wolf', hp: 1 }];
+            WorldSystem.prototype.fxMossCarapace.call(w, r);
+            assert.ok(r.player.hp > 80, 'healed by two wolves');
+            const lonely = makeRun();
+            const before = lonely.player.hp;
+            WorldSystem.prototype.fxMossCarapace.call(w, lonely);
+            assert.equal(lonely.player.hp, before);
+        });
+
+        check('B3b spring_root restores hp and mana on kill', () => {
+            const w = makeWorld(); const r = makeRun();
+            WorldSystem.prototype.fxSpringRoot.call(w, r);
+            assert.equal(r.player.hp, 80 + TUNING.itemEffect.springRoot.healAmount);
+            assert.equal(r.player.mana, 30 + TUNING.itemEffect.springRoot.manaAmount);
+        });
+
+        check('B3b grab_line grants magic/gold find buff on kill', () => {
+            const w = makeWorld(); const r = makeRun();
+            WorldSystem.prototype.fxGrabLine.call(w, r);
+            const buff = r.player.buffs.find((b) => b.id === 'grab_line');
+            assert.ok(buff, 'grab line buff present');
+            assert.ok(buff.mods.some((x) => x.stat === 'magicFind' && x.value > 0));
+            assert.ok(buff.mods.some((x) => x.stat === 'goldFind' && x.value > 0));
+        });
+
+        check('B3b routing matches bucket through registry collection', () => {
+            const profile = createProfile('berserker');
+            profile.equipment.weapon = sanitizeItem({
+                id: 'r_blood', kind: 'ring', baseKey: 'ring0', rarity: 'unique', ilvl: 20,
+                req: 1, name: '嗜血战戒', affixes: [], mods: [], sockets: [], durability: 40,
+                uniqueKey: 'blood_ring', uniqueEffectId: 'blood_ring',
+            });
+            const run = {};
+            assert.equal(effects.collectItemEffects(run, profile, 'onKill', 0).length, 1);
+            assert.equal(effects.collectItemEffects(run, profile, 'onAttack', 0).length, 0);
+        });
+    } finally {
+        console.log = origLog;
+    }
+}
+
+// --- B4 套装断点 2/4 与狂战血掠者雏形（2026-12-25） ---
+{
+    const items = await import('../src/game/itemFactory.js');
+    const { SETS, SET_BY_KEY, BASE_BY_KEY, baseCompatibleWithClass } = await import('../src/game/data/items.js');
+    const { activeSetBonuses, countSetPieces } = await import('../src/game/player.js');
+    const { createRng } = await import('../src/game/rng.js');
+
+    const slotFor = (item) => (item.slot === 'ring' ? 'ring1' : item.slot);
+    const equipN = (profile, setKey, n) => {
+        for (const k of Object.keys(profile.equipment)) profile.equipment[k] = null;
+        const set = SET_BY_KEY[setKey];
+        const rng = createRng(20261225);
+        set.pieces.slice(0, n).forEach((piece) => {
+            const item = items.createSetItem(rng, set, piece, 30);
+            profile.equipment[slotFor(item)] = item;
+        });
+    };
+    const bonusesOf = (profile, setKey) =>
+        activeSetBonuses(profile).active.filter((a) => a.set.key === setKey).map((a) => a.pieces);
+
+    check('B4 six sets use 2/4 breakpoints, max breakpoint equals piece count', () => {
+        assert.equal(SETS.length, 6);
+        for (const s of SETS) {
+            const bps = s.bonuses.map((b) => b.pieces);
+            assert.deepEqual(bps, [2, 4], `${s.key} breakpoints`);
+            assert.equal(Math.max(...bps), s.pieces.length, `${s.key} breakpoint vs pieces`);
+        }
+    });
+
+    check('B4 blood_reaver berserker set activates 2/4 and drops 4 when a piece leaves', () => {
+        const p = createProfile('berserker');
+        equipN(p, 'blood_reaver', 2);
+        assert.deepEqual(bonusesOf(p, 'blood_reaver'), [2]);
+        equipN(p, 'blood_reaver', 4);
+        assert.deepEqual(bonusesOf(p, 'blood_reaver'), [2, 4]);
+        equipN(p, 'blood_reaver', 3);
+        assert.deepEqual(bonusesOf(p, 'blood_reaver'), [2]);
+        assert.equal(countSetPieces(p)['blood_reaver'], 3);
+    });
+
+    check('B4 emberwalker reaches 4-piece bonus only with all four', () => {
+        const p = createProfile('sorceress');
+        equipN(p, 'emberwalker', 3);
+        assert.deepEqual(bonusesOf(p, 'emberwalker'), [2]);
+        equipN(p, 'emberwalker', 4);
+        assert.deepEqual(bonusesOf(p, 'emberwalker'), [2, 4]);
+    });
+
+    check('B4 berserker set weapon base is berserker-only, armor pieces neutral', () => {
+        const set = SET_BY_KEY['blood_reaver'];
+        const axe = set.pieces.find((p) => p.baseKey === 'axe2');
+        assert.ok(axe, 'berserker axe piece exists');
+        assert.ok(baseCompatibleWithClass(BASE_BY_KEY[axe.baseKey], 'berserker'));
+        assert.ok(!baseCompatibleWithClass(BASE_BY_KEY[axe.baseKey], 'paladin'));
+        for (const piece of set.pieces.filter((p) => p.baseKey !== 'axe2')) {
+            assert.ok(!BASE_BY_KEY[piece.baseKey].classes || BASE_BY_KEY[piece.baseKey].classes.length === 0
+                || BASE_BY_KEY[piece.baseKey].classes.includes('berserker'), piece.key);
+        }
+    });
+}
+
+// --- B5-a 装备词条净增减纯函数（2026-12-25） ---
+{
+    const mk = (mods) => ({ affixes: [], mods: mods.map(([stat, value]) => ({ stat, value })), sockets: [], runeword: null });
+    const byStat = (list) => Object.fromEntries(list.map((d) => [d.stat, d]));
+
+    check('B5-a diff: 涨 / 跌 / 持平 / 单边分别标记', () => {
+        const cand = mk([['life', 20], ['critChance', 8], ['mana', 30], ['critDamage', 30]]);
+        const cur = mk([['life', 10], ['critChance', 8], ['mana', 30], ['fireRes', 12]]);
+        const diff = byStat(diffItemStats(cand, cur));
+        assert.equal(diff.life.value, 10);
+        assert.equal(diff.life.flat, false);
+        assert.equal(diff.critChance.value, 0);
+        assert.equal(diff.critChance.flat, true);
+        assert.equal(diff.mana.flat, true);
+        assert.equal(diff.critDamage.value, 30);
+        assert.equal(diff.fireRes.value, -12);
+    });
+
+    check('B5-a diff: 空当前件时全部按候选正向计算', () => {
+        const cand = mk([['life', 25], ['lifesteal', 4]]);
+        const diff = byStat(diffItemStats(cand, {}));
+        assert.equal(diff.life.value, 25);
+        assert.equal(diff.lifesteal.value, 4);
+        assert.equal(Object.keys(diff).length, 2);
+    });
+
+    check('B5-a diff: reqReduction 不计入面板汇总', () => {
+        const cand = mk([['life', 20], ['reqReduction', 8]]);
+        const cur = mk([['life', 10]]);
+        const diff = byStat(diffItemStats(cand, cur));
+        assert.ok(!diff.reqReduction);
+        assert.equal(diff.life.value, 10);
+    });
+}
+
+// --- B5-b 失败结算回顾纯函数（2026-12-25） ---
+{
+    check('B5-b 时长格式化：0 / 分秒 / 小数 / 负数降级', () => {
+        assert.equal(formatDeathDuration(0), '0:00');
+        assert.equal(formatDeathDuration(75), '1:15');
+        assert.equal(formatDeathDuration(0.5), '0:01');
+        assert.equal(formatDeathDuration(-9), '0:00');
+        assert.equal(formatDeathDuration(undefined), '0:00');
+    });
+    check('B5-b 原因文案：来源 · 动作标签 · 元素，physical 不重复元素', () => {
+        const text = describeDeathCause({ source: '烈焰骷髅', action: 'explosion', element: 'fire' });
+        assert.ok(text.includes('烈焰骷髅'));
+        assert.ok(text.includes('爆炸'));
+        assert.ok(text.includes('火焰'));
+        assert.ok(!text.includes('explosion'));
+        const phys = describeDeathCause({ source: '蛮族战士', element: 'physical' });
+        assert.equal(phys, '蛮族战士');
+        const empty = describeDeathCause(null);
+        assert.equal(empty, '');
+    });
+    check('B5-b 原因文案：未知动作代码不外露，trap: 前缀归为陷阱', () => {
+        const unknown = describeDeathCause({ source: '幽魂', action: 'mystery_skill', element: 'cold' });
+        assert.ok(!unknown.includes('mystery_skill'));
+        assert.ok(unknown.includes('幽魂'));
+        const trap = describeDeathCause({ source: '地刺', action: 'trap:poison', element: 'poison' });
+        assert.ok(trap.includes('陷阱'));
+    });
+    check('B5-b 原因文案：缺字段安全降级', () => {
+        assert.equal(describeDeathCause({ source: '', element: '', action: '' }), '');
+        assert.equal(describeDeathCause({ source: '毒蛛', element: 'poison' }), '毒蛛 · 毒素');
+    });
+}
+
+// --- 首领冲锋：前摇读取 ability.distance/telegraph/speed，结束后按距离/速度提交突进 ---
+{
+    const w = Object.create(WorldSystem.prototype);
+    w.time = 1000;
+    w.world = { view: { shake: 0 }, profile: { level: 1 } };
+    w.tutorial = { active: false };
+    w.effect = () => {};
+    w.sfx = { play() {} };
+    w.damagePlayer = () => {};
+    const run = {
+        depth: 5, player: { x: 535, y: 500, radius: 14, hp: 100, buffs: [] },
+        monsters: [], telegraphs: [], bossZones: [], map: {},
+    };
+    const m = {
+        id: 'b1', key: 'charon', x: 500, y: 500, radius: 27, level: 5, hp: 1000, maxHp: 1000,
+        defense: 0, resist: {}, tags: [], damage: 20, dead: false,
+        abilities: [], chargeWindup: 0, chargeDir: null, chargeMeta: null, dash: null,
+        facingDir: { x: 1, y: 0 }, attackTimer: 0, attackCd: 1.5, attackSeq: 0,
+        disableUntil: 0, phase: 1, accent: '#ff7a3c',
+    };
+    check('charge enters telegraph windup from config, does not dash immediately', () => {
+        const ability = { id: 'charge', cooldown: 8000, distance: 260, damage: 2.2, telegraph: 700 };
+        w.triggerBossAbility(run, m, ability);
+        assert.equal(m.chargeWindup, 700, 'windup reads ability.telegraph');
+        assert.equal(m.chargeMeta.distance, 260, 'distance reads ability.distance');
+        assert.equal(m.chargeMeta.speed, 500, 'speed defaults to 500');
+        assert.ok(m.chargeMeta.damage > 0, 'charge damage stored');
+        assert.equal(m.dash, null, 'no dash during windup');
+    });
+    check('charge commits dash after windup, remaining = distance / speed', () => {
+        w.updateBoss(run, m, 700, 0.7, 35);
+        assert.equal(m.chargeWindup, 0);
+        assert.ok(m.dash, 'dash committed after windup');
+        assert.equal(m.dash.speed, 500);
+        assert.ok(Math.abs(m.dash.remaining - 260 / 500) < 1e-9, 'remaining derived from distance/speed');
+        assert.equal(m.chargeMeta, null);
     });
 }
 

@@ -5,6 +5,7 @@
 import { loadJson, saveJson, registerSaveLabels } from '../core/save.js';
 import { DEFAULT_FACTION_ID, getFaction, factionExists, heroIdsOf, unitIdsOf, FACTION_REGISTRY } from '../config/factions/registry.js';
 import { normalizeMeta } from '../config/campaignExpansion.js';
+import { ensureMetaContainers, touchWeeklyWeek } from './metaContainers.js';
 
 const GLOBAL_KEY = 'metaGlobal';
 const FACTION_KEY_PREFIX = 'faction:';
@@ -70,6 +71,14 @@ function sanitizeGlobal(raw) {
     g.gacha = normalized.gacha;
     g.collection = normalized.collection;
     g.tutorialDone = raw.tutorialDone === true;
+    ensureMetaContainers(g);
+    if (raw.codex && typeof raw.codex === 'object') {
+        g.codex = ensureMetaContainers({ codex: raw.codex }).codex;
+    }
+    if (raw.weekly && typeof raw.weekly === 'object') {
+        g.weekly = Object.assign({}, ensureMetaContainers({}).weekly, raw.weekly);
+    }
+    touchWeeklyWeek(g);
     return g;
 }
 

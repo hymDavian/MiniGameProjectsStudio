@@ -1,6 +1,6 @@
 // 战役系统：把战役世界接进唯一主循环，处理开局、指标指令、暂停与结算。
 import { updateHeroCombat, startHeroRecall, attackHeroObstacle, heroInteract } from './heroCombat.js';
-import { createCampaignWorld, updateCampaign, setQuota, setPointQuota, setPointGuardMode, setPointBuild, recallPointQuota, recruitLocal, setPriority, setMix, setPlan, rushDevelop, cancelDevelop, cancelTraining, useKingOrder, buildTower, settleCampaign, surrenderCampaign, setCampaignCommand, skipTutorial, setTechPriority, rebuildSettlement, marketBuy, useConsumable, hireMercenary } from './campaign.js';
+import { createCampaignWorld, updateCampaign, setQuota, setPointQuota, setPointGuardMode, setPointBuild, recallPointQuota, recruitLocal, setPriority, setMix, setPlan, rushDevelop, cancelDevelop, cancelTraining, useKingOrder, buildTower, settleCampaign, surrenderCampaign, setCampaignCommand, skipTutorial, setTechPriority, rebuildSettlement, marketBuy, useConsumable, hireMercenary, mobilizeMilitia } from './campaign.js';
 
 import { rosterAction } from './campaignRoster.js';
 import { campaignEnemyVisible } from './campaignOrders.js';
@@ -9,6 +9,8 @@ import { inspectTargetAt, showTargetInfo, markTarget, clearTargetMark } from './
 import { getSharedProgress, selectedFactionId } from './progress.js';
 import { battleTreasureById } from '../config/battleTreasures.js';
 import { applyTestFixture, TEST_FIXTURE_LEVEL_ID } from './testFixture.js';
+import { placeTotemAtHero } from './factionTotems.js';
+import { toggleWoodlandRoot } from './factionRoot.js';
 
 export class CampaignSystem {
     constructor(config, controls, loadMap, progress) {
@@ -111,6 +113,11 @@ export class CampaignSystem {
             const world = ctx.store.get();
             if (world.mode !== 'campaign') return;
             ctx.store.mutate(item => setMix(item, payload && payload.kind, payload && payload.level));
+        }));
+        this.disposers.push(ctx.events.on('campaign:mobilize', () => {
+            const world = ctx.store.get();
+            if (world.mode !== 'campaign' || world.outcome) return;
+            ctx.store.mutate(item => mobilizeMilitia(item));
         }));
         // 发展纲领：玩家只选方向，城主自己排科技、建筑与主城升级。
         this.disposers.push(ctx.events.on('campaign:plan', payload => {
@@ -252,6 +259,16 @@ export class CampaignSystem {
             const world = ctx.store.get();
             if (world.mode !== 'campaign' || !ctx.state.is('playing')) return;
             ctx.store.mutate(item => { const message = startHeroRecall(item, item.combatConfig || this.config); if (message) item.feedback = message; });
+        }));
+        this.disposers.push(ctx.events.on('hero:place-totem', () => {
+            const world = ctx.store.get();
+            if (world.mode !== 'campaign' || !ctx.state.is('playing') || world.outcome) return;
+            ctx.store.mutate(item => { const message = placeTotemAtHero(item); if (message) item.feedback = message; });
+        }));
+        this.disposers.push(ctx.events.on('hero:toggle-root', () => {
+            const world = ctx.store.get();
+            if (world.mode !== 'campaign' || !ctx.state.is('playing') || world.outcome) return;
+            ctx.store.mutate(item => { const message = toggleWoodlandRoot(item); if (message) item.feedback = message; });
         }));
         // 交互攻击挡路岩石/路障：UI 只发 {id}，这里统一校验并写 feedback（成功=开始一次攻击，失败=原因）。
         this.disposers.push(ctx.events.on('hero:attack-obstacle', payload => {

@@ -259,7 +259,7 @@ async function runHudStaticTests() {
     await test('campaignLayout：HERO_STATUS 元素（role=status hidden）紧跟英雄卡；CSS 样式/隐藏', () => {
         const layout = readSource('src/ui/game/campaignLayout.js');
         assert(/const HERO_STATUS = '<div class="cc-hero-status" id="campaign-hero-status" role="status" hidden><\/div>'/.test(layout), 'HERO_STATUS 元素定义');
-        assert(/LEVEL_HUD \+ HERO_STATUS \+ VITALS \+ CONSUMABLES/.test(layout), 'HERO_STATUS 位于英雄卡/等级节点之后、守备/指挥与消耗品之前');
+        assert(/LEVEL_HUD \+ HERO_STATUS/.test(layout) && /cc-sketch-panel[\s\S]{0,80}VITALS[\s\S]{0,120}CONSUMABLES/.test(layout), 'HERO_STATUS 位于英雄卡/等级节点之后、守备/指挥与消耗品之前');
         const css = readSource('src/ui/game/campaign.css');
         assert(/\.cc-hero-status\s*\{/.test(css), 'CSS 有 .cc-hero-status');
         assert(/\.cc-hero-status\[hidden\]\s*\{\s*display:\s*none\s*!important/.test(css), 'CSS 有 [hidden] 隐藏规则');

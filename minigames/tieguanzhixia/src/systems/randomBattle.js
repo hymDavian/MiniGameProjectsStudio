@@ -6,18 +6,40 @@ import { moveCampaignUnit, campaignCanWalk, campaignDeepWaterAt } from '../world
 import { prepareCampaignCrowd } from '../world/campaignCrowd.js';
 import { heroEffectiveConfig, pointGuardLimit, updateNeutralFacilities, spawnNeutralZone, tickNeutralZones, tickCombatStatusEffects, applyEnemySkillStatus, ensureCombatStatusFields } from './campaign.js';
 import { canStrikeFlying, FOG_RULES, POINT_GUARD_RULES, PASS_RULES, RUINS_RULES, POINT_BUILD_RULES, MERCENARY_RULES } from '../config/campaign.js';
-import { combatMultiplier, formationOf, behaviorOf } from '../config/shared/combat.js';
-import { DEFAULT_FACTION_ID, getFaction, resolveHero, unitsOf, randomBattleUnitsOf, randomBattleInitialOf } from '../config/factions/registry.js';
+import { combatMultiplier, formationOf, behaviorOf, isKitingRanged, KITING_GAP_RATIO } from '../config/shared/combat.js';
+import { approachStopRange, kiteRetreatPoint, marchTowardTarget, prefersSiegeTarget, holdLineKeepsTarget, behaviorEngageRadius } from './formationAi.js';
+import { DEFAULT_FACTION_ID, getFaction, resolveHero, heroIdsOf, unitsOf, randomBattleUnitsOf, randomBattleInitialOf } from '../config/factions/registry.js';
 import { AURA_RADIUS, resetAuraFields, applyAuraToUnit } from './heroAura.js';
 import { officerOf, isOfficer } from './officerUnit.js';
 import { isFieldCombatant, isSquadCombatant, friendlyUnits, enemyTargetUnits } from './battleRules.js';
 import { stepOfficerAssault, tickOfficerCooldown } from './officerControl.js';
 import { resolveBattleOutcome } from './battleOutcome.js';
+import {
+    RESOURCE_LEAD_VICTORY, SURVIVE_WAVES_VICTORY, BOSS_KILL_VICTORY, CONTROL_HOLD_VICTORY, LAST_STANDING_VICTORY, bossKillConfigOf,
+    initRandomObjective, syncRandomObjectiveText, stepAlternateVictoryProgress,
+    evaluateRandomBattleOutcome, randomVictoryFeedback, applyEnemyCampVictoryGate,
+} from './randomBattleVictory.js';
+import {
+    initRandomDiplomacy, stepRandomDiplomacy, shouldUseTrioDiplomacy,
+    areHostile, noteDiplomacyDamage, diplomacyFactionId,
+} from './randomBattleDiplomacy.js';
 import { runBattleLoop, stepAllyUnits as stepAllyUnitsShared, stepEnemyUnits as stepEnemyUnitsShared } from './battleLoop.js';
 import { initVault } from './vaultCore.js';
 import { initReserve } from './reserveCore.js';
 import { healNearby } from './healing.js';
-import { antiMountedOf, applyMountedSlow, stepSupportAbilities, splashAround } from './unitAbilities.js';
+import { antiMountedOf, applyMountedSlow, stepSupportAbilities, splashAround, stepEngineerRepair, stepStealthDetection, tryPyromancerBlaze, tickAllyBlazeZones, applyWarlockCurse, warlockCurseSplash } from './unitAbilities.js';
+import { stepEngineerTrapWork, tickFieldTraps } from './campaignFieldTraps.js';
+import { tickBloodrage } from './factionBloodrage.js';
+import { tickTotems, stepShamanTotemWork } from './factionTotems.js';
+import { applyHuntOnKill } from './factionHunt.js';
+import { initCorpseState, tickCorpseHarvest, noteBattleCorpse, corpseTrainAffordable, corpseTrainShortage, payCorpseTrain, resolveCorpseTrainCost, seedBoneEconomy, dropBoneWorkerCargo } from './factionCorpses.js';
+import { loadGlobalMeta, saveGlobalMeta } from './progressService.js';
+import { computeWeeklyScore, recordWeeklyScore } from './metaContainers.js';
+import { applyBonePlague, bonePlagueSplash } from './factionPlague.js';
+import { applyWoodlandHeroTraits, applyWoodlandUnitFields, revealWoodlandUnit, tickWoodlandStealth } from './factionStealth.js';
+import { tickWoodlandRoot, tickWoodlandBark } from './factionRoot.js';
+import { applyFactionStructureScaling, applyFactionTowerHp, scaledTowerDamage, scaledTowerInterval, scaledTowerCost, siegeStructureAttackMul, mountedSpeedMulOf, allyHeavyDamageTakenMul } from './factionSpecialization.js';
+import { siegeCrewAttackMul } from './factionSiege.js';
 import { stepPointCapture } from './captureCore.js';
 import { stepRuinsProgress } from './ruinsCore.js';
 import { campaignLineOfSight } from '../world/campaignSight.js';
@@ -28,6 +50,11 @@ import { initBattleOrders, pickProductionKind, rewardSupply, battleUnitPost, bat
 import { createBattleEconomy, updateBattleEconomy, recordBattleWorkerLoss } from './randomBattleEconomy.js';
 import { createBattleDevelop, updateBattleDevelop } from './randomBattleDevelop.js';
 import { createBattleHeroes, updateBattleHeroes, noteBattleKill, officerDown, heroSummary } from './randomBattleHeroes.js';
+import {
+    assignEnemyPersonalities, enemyAiForFaction, enemySpawnOrderForFaction, enemyProductionInterval,
+    averageEnemyWaveInterval, waveSizeForEnemyPersonality, formatEnemyPersonalities,
+} from './randomBattleAiPersonality.js';
+import { createRng } from '../world/randomBattleMap.js';
 
 const STEP = 0.05;
 const MAX_ENEMIES = 40;
@@ -106,6 +133,8 @@ export function createRandomBattleWorld(config, progress, options, map) {
     world.heroName = combatConfig.heroName;
     world.bonus = bonus;
     world.combatConfig = combatConfig;
+    const heroDef = resolveHero(factionId, progress.hero) || resolveHero(factionId, heroIdsOf(factionId)[0]);
+    applyWoodlandHeroTraits(world.hero, heroDef);
     world.trees = [];
     // 阶段 4：地图上的岩石带真实储量，是工人采石的真实来源（采一趟扣一趟）；采空就废。
     world.rocks = (map.rocks || []).map(rock => ({
@@ -116,6 +145,8 @@ export function createRandomBattleWorld(config, progress, options, map) {
     world.fog = createBattleFog(world);
     world.waves = { index: 0, nextAt: RANDOM_BATTLE.waves.first, spawned: 0 };
     world.serial = 0;
+    world.fieldTraps = [];
+    initCorpseState(world);
     // 远程攻击的可见投射物：与世界同一份数组，只做表现。
     world.shots = [];
     world.outcome = null;
@@ -124,7 +155,18 @@ export function createRandomBattleWorld(config, progress, options, map) {
     world.stats = { kills: 0, vaults: 0, buildingsDestroyed: 0, unitsLost: 0, orders: 0, commandChanges: 0 };
     // 军需、编制、守备、兵种配比与军令开局一次备齐，之后只由玩家指令与子步推进改变。
     initBattleOrders(world, bonus);
-    world.options = { seed: map.seed, enemies: map.enemies, allies: map.allies };
+    world.mapMeta = map.mapMeta || (options && options.mapMeta) || {};
+    world.options = {
+        seed: map.seed,
+        enemies: map.enemies,
+        allies: map.allies,
+        mapArchetype: (options && options.mapArchetype) || (world.mapMeta.archetypeId) || 'standard',
+        biome: (options && options.biome) || (world.mapMeta.biomeId) || 'grassland',
+        enemyPersonality: (options && options.enemyPersonality) || 'balanced',
+        pace: (options && options.pace) || (world.mapMeta.paceId) || 'medium',
+        victoryRule: (options && options.victoryRule) || (world.mapMeta && world.mapMeta.lobbyVictoryChoice) || 'map-default',
+    };
+    world.weeklyChallenge = Boolean(options && options.weeklyChallenge);
     // 随机战不再读取战役局外成长快照（meta/天赋/圣物/槽位强化一律不生效）；留空对象给旧读取方安全兜底。
     world.metaSnapshot = {};
     world.structures = map.structures.map(definition => Object.assign({}, definition, {
@@ -140,12 +182,25 @@ export function createRandomBattleWorld(config, progress, options, map) {
         cap: base.team === 'player' ? world.cap : base.team === 'ally' ? RANDOM_BATTLE.production.allyCap : RANDOM_BATTLE.production.enemyCap,
         timer: RANDOM_BATTLE.production.firstDelay,
     }));
+    applyEnemyCampVictoryGate(world.mapMeta, world.factions.filter(item => item.team === 'enemy').length);
     const enemyBuildings = world.structures.filter(item => item.team === 'enemy');
-    world.objective = {
-        type: 'destroy-all', total: enemyBuildings.length, left: enemyBuildings.length, done: false,
-        text: '目标：摧毁敌方全部建筑（剩余 ' + enemyBuildings.length + '/' + enemyBuildings.length + ' 座）',
-    };
-    world.feedback = '随机对战开始：带部队推掉敌方全部建筑，王城被攻破就输。';
+    initRandomObjective(world, enemyBuildings.length);
+    const meta = world.mapMeta || {};
+    const mapLine = meta.archetypeName
+        ? '地图「' + meta.archetypeName + '」·' + (meta.biomeName || '草原') + '·' + (meta.timeOfDay || '白昼') + (meta.weather || '晴')
+        : '';
+    const winHint = meta.victoryRule === RESOURCE_LEAD_VICTORY
+        ? '占多数野外分矿、工人运回资源领先可计时取胜；亦可推掉敌方全部建筑。王城被攻破就输。'
+        : meta.victoryRule === SURVIVE_WAVES_VICTORY
+            ? '守住王城并击退全部反扑波次即胜；亦可推掉敌方全部建筑。王城被攻破就输。'
+            : meta.victoryRule === BOSS_KILL_VICTORY
+                ? '击败地图中央野怪首领即胜；亦可推掉敌方全部建筑。王城被攻破就输。'
+                : meta.victoryRule === CONTROL_HOLD_VICTORY
+                    ? '占多数野外分点并守满计时即胜；亦可推掉敌方全部建筑。王城被攻破就输。'
+                    : meta.victoryRule === LAST_STANDING_VICTORY
+                        ? '三方混战：两敌营可临时结盟，主寨最后存活即胜；亦可拆光敌营。王城被攻破就输。'
+                        : '带部队推掉敌方全部建筑，王城被攻破就输。';
+    world.feedback = '随机对战开始：' + winHint + (mapLine ? ' ' + mapLine + '。' : '');
     world.hooks = {
         canDamageEnemy: (source, enemy) => Boolean(enemy && enemy.alive),
         enemyDamageScale: (source, enemy) => damageScale(world, source.x, source.y, enemy.x, enemy.y),
@@ -158,6 +213,7 @@ export function createRandomBattleWorld(config, progress, options, map) {
         },
         onEnemyDefeated: (enemy, source) => {
             world.stats.kills++; noteBattleKill(world, enemy); rewardSupply(world, 'kill'); logEvent(world, 'kill', '击败' + (enemy.factionName || '敌兵'));
+            applyHuntOnKill(world, enemy, source);
             // 召唤者战死：麾下召唤物脱战回营地，不再跟随。
             if (enemy.summon) {
                 for (const m of world.enemies) {
@@ -171,7 +227,10 @@ export function createRandomBattleWorld(config, progress, options, map) {
         // 通用伤害入口：地面区/DoT 对英雄走 damageHero，对友军/带队官走 damageAlly。
         damageHero: amount => applyDamageToHero(world, amount, combatConfig),
         // 地面区/DoT 是范围/持续效果：对飞行友军同样生效（与战役 enemy skills 口径一致），不套用“近战打不到飞行”的单次攻击过滤。
-        damageAlly: (unit, amount) => hitAllyUnit(world, unit, amount, null, true),
+        damageAlly: (unit, amount) => {
+            if (isWorldEnemyUnit(world, unit)) hitEnemyUnit(world, unit, amount, null);
+            else hitAllyUnit(world, unit, amount, null, true);
+        },
         // 交互障碍：随机战只有落石路障（barricade）；英雄本人不自动攻击，改 UI 点击一次（普通部队跟随拆的既有玩法保持不变）。
         findHeroObstacle: (x, y, range, obstacleId) => findBattleHeroObstacle(world, x, y, range, obstacleId),
         damageHeroObstacle: (id, amount) => heroHitBattleObstacle(world, id, amount),
@@ -191,12 +250,16 @@ export function createRandomBattleWorld(config, progress, options, map) {
             for (let i = 0; i < initial.ally[kind]; i++) spawnAllyUnit(world, faction, kind);
         });
     });
+    assignEnemyPersonalities(world, options || world.options);
     world.factions.filter(item => item.team === 'enemy').forEach(faction => {
-        // 开局就分好工：先留够守备，剩下的才是进攻部队。
-        for (let i = 0; i < RANDOM_BATTLE.initial.enemy; i++) spawnEnemyUnit(world, faction, i < RANDOM_BATTLE.enemyAI.guardPerBase ? 'guard' : 'assault');
+        const guardsNeeded = enemyAiForFaction(world, faction.id).guardPerBase;
+        for (let i = 0; i < RANDOM_BATTLE.initial.enemy; i++) {
+            spawnEnemyUnit(world, faction, i < guardsNeeded ? 'guard' : 'assault');
+        }
     });
     // 采运经济：开局给王城派几名工人，之后金木石粮都靠他们背回王城入库。
     createBattleEconomy(world);
+    seedBoneEconomy(world);
     // 英雄金库：工人运回金默认 20% 划入（独立于公共库存；城主自动发展只能花公共金）；每局重置、不写存档。
     initVault(world);
     // 城主储备线：局内公共库存底部水位 + 暂停城主自动花费；每局重置、不写存档。
@@ -210,8 +273,11 @@ export function createRandomBattleWorld(config, progress, options, map) {
     if (randomOfficer) ensureCombatStatusFields(randomOfficer);
     // 中立野怪营地：随机战场中部落一批，接敌贴身士兵与英雄。
     spawnRandomNeutralCamps(world);
+    initRandomDiplomacy(world);
+    if (meta.victoryRule === BOSS_KILL_VICTORY || meta.victoryRule === LAST_STANDING_VICTORY) syncRandomObjectiveText(world);
     refreshBattleFog(world, true);
     refreshSummary(world);
+    applyFactionStructureScaling(world);
     return world;
 }
 
@@ -249,7 +315,8 @@ function spawnAllyUnit(world, faction, kind, forcedRole) {
         faction: faction.id, team: faction.team,
         x: spot.x, y: spot.y, spawnX: spot.x, spawnY: spot.y, hp: type.hp, maxHp: type.hp, alive: true,
         facing: { x: 1, y: 0 }, moving: false, hurtTime: 0, radius: type.radius,
-        speed: type.speed * developMul(world, 'unitSpeedMul'), attack: type.attack * developMul(world, 'unitAttackMul'), range: type.range, interval: type.interval,
+        speed: type.speed * developMul(world, 'unitSpeedMul') * mountedSpeedMulOf(world, { mounted: type.mounted === true }),
+        attack: type.attack * developMul(world, 'unitAttackMul'), range: type.range, interval: type.interval,
         cooldown: 0, state: 'march', targetId: '', navigationRoute: null, stallTime: 0,
         // 涉水佣兵带 swim：随机地形里的湖泊可以泅渡，其余兵种只能绕浅滩。
         swim: type.swim === true, swimming: false,
@@ -268,16 +335,32 @@ function spawnAllyUnit(world, faction, kind, forcedRole) {
         mounted: type.mounted === true, antiMounted: type.antiMounted || null,
         support: type.support || null, supportTimer: 0, splash: type.splash || null,
         blessAttackMul: 0, blessTimer: 0,
+        visionBonus: Number(type.visionBonus) || 0, detectStealth: type.detectStealth === true,
+        preferStructures: type.preferStructures === true,
+        siegeCrew: type.siegeCrew === true,
+        repair: type.repair ? Object.assign({}, type.repair) : null,
+        mineLayer: type.mineLayer && typeof type.mineLayer === 'object' ? Object.assign({}, type.mineLayer) : null,
+        trapDisarm: type.trapDisarm && typeof type.trapDisarm === 'object' ? Object.assign({}, type.trapDisarm) : null,
+        totemLayer: type.totemLayer && typeof type.totemLayer === 'object' ? Object.assign({}, type.totemLayer) : null,
+        bloodrage: type.bloodrage ? Object.assign({}, type.bloodrage) : null,
+        layTimer: 0, layCooldown: 0, disarmTarget: null, disarmRemaining: 0,
+        totemLayTimer: 0, totemLayCooldown: 0,
+        blaze: type.blaze ? Object.assign({}, type.blaze) : null,
+        blazeCooldown: 0,
+        curse: type.curse ? Object.assign({}, type.curse) : null,
+        plague: type.plague && typeof type.plague === 'object' ? Object.assign({}, type.plague) : null,
+        corpseHarvest: type.corpseHarvest && typeof type.corpseHarvest === 'object' ? Object.assign({}, type.corpseHarvest) : null,
     };
+    applyWoodlandUnitFields(unit, type);
     world.allies.push(unit);
     return unit;
 }
 
-function spawnEnemyUnit(world, faction, role) {
-    // 敌方按兵种轮转出兵：步卒顶线、弓手远程、重卒攻坚，三种数值与外观都不同。
-    const order = RANDOM_BATTLE.enemyOrder || ['grunt'];
-    world.enemySpawnCursor = (world.enemySpawnCursor || 0) + 1;
-    const kind = order[(world.enemySpawnCursor - 1) % order.length];
+function spawnEnemyUnit(world, faction, role, waveNo) {
+    // 敌方按兵种轮转出兵；性格会改写轮转表（侦察偏飞行/弓、莽推偏重卒等）。
+    const order = enemySpawnOrderForFaction(world, faction.id);
+    faction.spawnCursor = (faction.spawnCursor || 0) + 1;
+    const kind = order[(faction.spawnCursor - 1) % order.length];
     const type = (RANDOM_BATTLE.enemyKinds && RANDOM_BATTLE.enemyKinds[kind]) || RANDOM_BATTLE.enemyKinds.grunt;
     const spot = spawnSpot(world, faction.spawn);
     const enemy = {
@@ -288,6 +371,7 @@ function spawnEnemyUnit(world, faction, role) {
         facing: { x: -1, y: 0 }, mode: 'idle', stunRemaining: 0, hurtTime: 0, attack: null, attackCooldown: 0,
         // 阶段 6：守备只在自己营寨附近出手，进攻部队按波次目标推进。
         role: role === 'guard' ? 'guard' : 'assault',
+        waveId: Number.isFinite(Number(waveNo)) && Number(waveNo) > 0 ? Math.floor(Number(waveNo)) : 0,
         returnTrail: [{ x: spot.x, y: spot.y }],
         speed: type.speed, attackPower: type.attack, range: type.range, interval: type.interval,
         cooldown: 0, targetId: '', navigationRoute: null, stallTime: 0,
@@ -327,30 +411,115 @@ function spawnRandomNeutral(world, def, x, y, camp) {
     return enemy;
 }
 
+function spawnBossRaidCamp(world, cx, cy, roster, unitsPer, rng) {
+    const camp = { x: cx, y: cy };
+    const bosses = roster.filter(def => def.boss);
+    const bossDef = bosses[Math.floor(rng() * bosses.length)] || roster.find(def => def.leader) || roster[0];
+    if (!bossDef) return;
+    const hpMul = bossKillConfigOf(world).bossHpMul;
+    const spot = spawnSpot(world, camp);
+    const boss = spawnRandomNeutral(world, bossDef, spot.x, spot.y, camp);
+    if (boss) {
+        boss.raidBoss = true;
+        world.raidBossId = boss.id;
+        world.raidBossName = boss.kindName || bossDef.name;
+        boss.health = Math.round(boss.health * hpMul);
+        boss.maxHealth = boss.health;
+    }
+    const escortPool = roster.filter(def => def.id !== bossDef.id);
+    const escortCount = Math.max(0, Math.min(unitsPer - 1, escortPool.length));
+    for (let i = 0; i < escortCount; i++) {
+        const def = escortPool[i % escortPool.length];
+        const a = rng() * Math.PI * 2;
+        const r = 36 + rng() * 64;
+        const guardSpot = spawnSpot(world, { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
+        spawnRandomNeutral(world, def, guardSpot.x, guardSpot.y, camp);
+    }
+    world.neutralCamps.push({
+        anchor: camp,
+        types: roster.map(def => def.id),
+        count: escortCount + 1,
+        respawnAt: Infinity,
+        alive: escortCount + 1,
+        respawned: true,
+        raidCamp: true,
+    });
+}
+
 function spawnRandomNeutralCamps(world) {
     const player = world.factions.find(f => f.team === 'player');
     const enemies = world.factions.filter(f => f.team === 'enemy');
     if (!player || !enemies.length) return;
     const nearest = enemies.reduce((a, b) => Math.hypot(a.x - player.x, a.y - player.y) < Math.hypot(b.x - player.x, b.y - player.y) ? a : b);
-    const cx = (player.x + nearest.x) / 2, cy = (player.y + nearest.y) / 2;
-    // 按种子轮换五族群，随机战场落 3 只野怪；族群随地图种子走。
-    const factions = Object.keys(NEUTRAL_FACTIONS);
+    const midX = (player.x + nearest.x) / 2;
+    const midY = (player.y + nearest.y) / 2;
+    const meta = world.mapMeta || {};
+    const campCount = Math.max(1, Math.min(3, Number(meta.neutralCampCount) || 1));
+    const unitsPer = Math.max(2, Math.min(6, Number(meta.neutralCampUnits) || 3));
     const seed = world.options && world.options.seed ? Number(world.options.seed) : 1;
-    const factionId = factions[seed % factions.length];
-    const roster = Object.values(NEUTRAL_ROSTER).filter(def => def.faction === factionId);
-    const camp = { x: cx, y: cy };
-    world.neutralCamps = [{ anchor: camp, types: roster.map(def => def.id), count: Math.min(3, roster.length), respawnAt: 45, alive: 0, respawned: false }];
-    for (let i = 0; i < world.neutralCamps[0].count; i++) {
-        const def = roster[i % roster.length];
-        const a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 54;
-        const spot = spawnSpot(world, { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
-        spawnRandomNeutral(world, def, spot.x, spot.y, camp);
+    const rng = createRng((seed >>> 0) + 77);
+    const neutralFactionIds = Object.keys(NEUTRAL_FACTIONS);
+    world.neutralCamps = [];
+    for (let c = 0; c < campCount; c++) {
+        const factionId = neutralFactionIds[(seed + c) % neutralFactionIds.length];
+        const roster = Object.values(NEUTRAL_ROSTER).filter(def => def.faction === factionId);
+        if (!roster.length) continue;
+        const angle = (c / campCount) * Math.PI * 2 + rng() * 0.4;
+        const orbit = campCount > 1 ? 220 + rng() * 80 : 0;
+        const cx = midX + Math.cos(angle) * orbit;
+        const cy = midY + Math.sin(angle) * orbit;
+        if (meta.bossRaid && c === 0) {
+            spawnBossRaidCamp(world, cx, cy, roster, unitsPer, rng);
+            continue;
+        }
+        const camp = { x: cx, y: cy };
+        const count = Math.min(unitsPer, roster.length);
+        world.neutralCamps.push({
+            anchor: camp, types: roster.map(def => def.id), count, respawnAt: 45, alive: 0, respawned: false,
+        });
+        for (let i = 0; i < count; i++) {
+            const def = roster[i % roster.length];
+            const a = rng() * Math.PI * 2;
+            const r = 30 + rng() * 54;
+            const spot = spawnSpot(world, { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
+            spawnRandomNeutral(world, def, spot.x, spot.y, camp);
+        }
     }
 }
 
 // 随机战场营地补员：清空后按间隔补一波，整局只补一次；顺带结算范围地面区。
+function tickRandomTrioEnemyZones(world) {
+    if (!shouldUseTrioDiplomacy(world) || !world.effects) return;
+    for (let i = 0; i < world.effects.length; i++) {
+        const z = world.effects[i];
+        if (!z || z.kind !== 'neutral-zone') continue;
+        if (!z.appliedTo) z.appliedTo = new Set();
+        const sourceFaction = z.sourceFaction || '';
+        for (const foe of world.enemies || []) {
+            if (!foe || !foe.alive || foe.neutral) continue;
+            if (sourceFaction && foe.faction === sourceFaction) continue;
+            if (sourceFaction && !areHostile(world, sourceFaction, foe.faction)) continue;
+            if (!(foe.health > 0)) continue;
+            if (Math.hypot(foe.x - z.x, foe.y - z.y) > z.radius) continue;
+            if (z.zone === 'slow') {
+                ensureCombatStatusFields(foe);
+                foe.slowTimer = z.life;
+                foe.slowMul = Math.min(Number(foe.slowMul) || 1, z.slowMul);
+            } else if (z.zone === 'knockback' || z.zone === 'aoe') {
+                if (z.appliedTo.has(foe)) continue;
+                z.appliedTo.add(foe);
+                if (z.zone === 'aoe') hitEnemyUnit(world, foe, z.damage, { faction: sourceFaction, attackType: 'magic' });
+            }
+        }
+    }
+}
+
 function stepNeutralCamps(world, step) {
+    tickRandomTrioEnemyZones(world);
     tickNeutralZones(world, step);
+    tickAllyBlazeZones(world, step, {
+        damageEnemy: (enemy, amount) => hitEnemyUnit(world, enemy, amount, { attackType: 'magic' }),
+    });
     // 敌方技能/DoT 的统一计时与伤害：英雄、非工人友军、带队官都覆盖（工人/建筑排除）。
     tickCombatStatusEffects(world, step);
     // 首领/精英周期召唤：场上召唤物低于上限就补，与战役口径一致。
@@ -439,6 +608,24 @@ function heroHitBattleStructure(world, id, amount) {
     return true;
 }
 
+function isWorldEnemyUnit(world, unit) {
+    if (!unit || !world) return false;
+    const list = world.enemies || [];
+    for (let i = 0; i < list.length; i++) if (list[i] === unit) return true;
+    return false;
+}
+function hitRandomUnitTarget(world, target, amount, source, ignoreFlying = false) {
+    if (!target) return;
+    if (target === world.hero) {
+        applyDamageToHero(world, amount, world.combatConfig);
+        return;
+    }
+    if (isWorldEnemyUnit(world, target) || (Number.isFinite(target.health) && !Number.isFinite(target.hp))) {
+        hitEnemyUnit(world, target, amount, source);
+        return;
+    }
+    hitAllyUnit(world, target, amount, source, ignoreFlying);
+}
 function hitEnemyUnit(world, enemy, amount, source) {
     if (!enemy || !enemy.alive || amount <= 0) return;
     // 飞行兵只有远程兵、英雄与箭塔等工事火力打得到：近战兵白打。
@@ -450,7 +637,14 @@ function hitEnemyUnit(world, enemy, amount, source) {
     enemy.health = Math.max(0, enemy.health - damage);
     enemy.hurtTime = 0.22;
     spawnEffect(world, 'attack', { x: enemy.x, y: enemy.y }, 0.22, damage);
+    if (source && source.faction && enemy.faction) noteDiplomacyDamage(world, source.faction, enemy.faction);
     if (enemy.health > 0) return;
+    noteBattleCorpse(world, enemy);
+    if (enemy.raidBoss) {
+        world.raidBossDefeated = true;
+        world.feedback = (enemy.kindName || '中央首领') + ' 已被击败！';
+        logEvent(world, 'boss', world.feedback);
+    }
     enemy.alive = false;
     enemy.mode = 'dead';
     enemy.attack = null;
@@ -464,6 +658,10 @@ function hitEnemyUnit(world, enemy, amount, source) {
 }
 function hitAllyUnit(world, unit, amount, source, ignoreFlying = false) {
     if (!unit || !unit.alive || amount <= 0) return;
+    if (isWorldEnemyUnit(world, unit) || (Number.isFinite(unit.health) && !Number.isFinite(unit.hp))) {
+        hitEnemyUnit(world, unit, amount, source);
+        return;
+    }
     // 我方飞行兵同样只吃远程兵、英雄与箭塔等工事火力的伤害；敌方近战兵打不到。
     // 地面区/DoT 走 ignoreFlying=true（伤害调用方已确定目标可被该效果命中）。
     if (!ignoreFlying && unit.flying && !canStrikeFlying(source, world.hero)) return;
@@ -473,15 +671,17 @@ function hitAllyUnit(world, unit, amount, source, ignoreFlying = false) {
         if (unit === officer) officerMul = Math.max(0.1, 1 - (officer.stanceReduce || 0));
         else if ((Number(unit.range) || 0) < 100 && dist(unit, officer) <= (officer.stanceRadius || 190)) officerMul = 1 - Math.min(0.8, officer.stanceAllyReduce || 0);
     }
-    const damage = Math.min(unit.hp, amount * (source ? damageScale(world, source.x, source.y, unit.x, unit.y) : 1) * combatMultiplier(source, unit) * heroStanceAllyMul(world, unit) * officerMul * (unit.auraTaken || 1));
+    const damage = Math.min(unit.hp, amount * (source ? damageScale(world, source.x, source.y, unit.x, unit.y) : 1) * combatMultiplier(source, unit) * heroStanceAllyMul(world, unit) * officerMul * (unit.auraTaken || 1) * allyHeavyDamageTakenMul(world, unit));
     if (damage <= 0) return;
     unit.hp = Math.max(0, unit.hp - damage);
+    revealWoodlandUnit(world, unit);
     unit.hurtTime = 0.22;
     if (source && source.hitFx) spawnEffect(world, 'neutral-hit', unit, 0.22, 0, { vfx: source.hitFx, size: 40 });
     spawnEffect(world, 'enemy-attack', unit, 0.22, damage);
     if (unit.hp > 0) return;
     // 带队官不算战斗损失：倒下后读秒，到点自己回城归队（用共享 isOfficer，不依赖 officer 在 allies 里）。
     if (isOfficer(unit)) { officerDown(world, unit); return; }
+    noteBattleCorpse(world, unit);
     unit.alive = false;
     unit.moving = false;
     world.stats.unitsLost++;
@@ -489,7 +689,10 @@ function hitAllyUnit(world, unit, amount, source, ignoreFlying = false) {
     const type = pool[unit.kind] || MERCENARY_RULES.types.find(item => item.kind === unit.kind);
     logEvent(world, 'loss', '我方损失一名' + (type ? type.name : (unit.merc ? '雇佣兵' : '士兵')));
     // 工人倒下：背上的货丢了，记进采运台账（来源那边的储量不动）。
-    if (unit.kind === 'worker') recordBattleWorkerLoss(world, unit);
+    if (unit.kind === 'worker') {
+        dropBoneWorkerCargo(world, unit);
+        recordBattleWorkerLoss(world, unit);
+    }
 }
 function releaseCollider(world, structure) {
     const colliders = world.map && world.map.colliders;
@@ -504,10 +707,14 @@ function hitStructure(world, structure, amount, source) {
     if (!structure || !structure.alive || amount <= 0) return;
     // 野外点位与中立功能建筑不是能拆的建筑：只能靠部队站在点内占领，不打耐久也不被拆。
     if (isProtectedStructure(structure)) return;
-    const damage = amount * (source ? damageScale(world, source.x, source.y, structure.x, structure.y) : 1) * combatMultiplier(source, { armorType: 'building' });
+    const siegeMul = source
+        ? siegeStructureAttackMul(world, source) * (source.preferStructures || source.siegeCrew ? siegeCrewAttackMul(world, source) : 1)
+        : 1;
+    const damage = amount * siegeMul * (source ? damageScale(world, source.x, source.y, structure.x, structure.y) : 1) * combatMultiplier(source, { armorType: 'building' });
     structure.hp = Math.max(0, structure.hp - damage);
     structure.hurtTime = 0.25;
     spawnEffect(world, 'structure-hit', structure, 0.25, damage);
+    if (source && source.faction && structure.faction) noteDiplomacyDamage(world, source.faction, structure.faction);
     if (structure.hp > 0) return;
     structure.alive = false;
     releaseCollider(world, structure);
@@ -543,17 +750,40 @@ function hitStructure(world, structure, amount, source) {
 // 每个单位先按军令与守备定岗，再在锚点附近找能打的目标；守备与驻守不打建筑。
 function pickSquadTarget(world, unit, post) {
     const anchor = post.anchor;
-    const reach = post.engageRadius;
-    let bestUnit = null, bestUnitDist = Infinity;
-    for (const enemy of world.enemies) {
-        if (!enemy.alive) continue;
-        // 近战兵不追飞行兵，省得白跑一趟；远程兵照常打。
-        if (enemy.flying && !canStrikeFlying(unit, world.hero)) continue;
-        if (Math.hypot(enemy.x - anchor.x, enemy.y - anchor.y) > reach && dist(unit, enemy) > reach) continue;
-        const gap = dist(unit, enemy);
-        if (gap < bestUnitDist) { bestUnitDist = gap; bestUnit = enemy; }
+    const reach = behaviorEngageRadius(unit, post.engageRadius);
+    const siegeFirst = prefersSiegeTarget(unit);
+    const pickStructure = () => {
+        if (post.focus && post.focus.alive) return { kind: 'structure', ref: post.focus };
+        if (!post.structureReach && !siegeFirst) return null;
+        let bestStructure = null, bestStructureDist = Infinity;
+        for (const structure of world.structures) {
+            if (!structure.alive) continue;
+            const barricade = structure.kind === 'barricade';
+            if (structure.team !== 'enemy' && !(barricade && post.follow)) continue;
+            if (post.follow && Math.hypot(structure.x - world.hero.x, structure.y - world.hero.y) > (post.structureReach || reach)) continue;
+            const gap = dist(unit, structure);
+            if (gap < bestStructureDist) { bestStructureDist = gap; bestStructure = structure; }
+        }
+        return bestStructure ? { kind: 'structure', ref: bestStructure } : null;
+    };
+    if (siegeFirst) {
+        const siege = pickStructure();
+        if (siege) return siege;
     }
-    if (bestUnit) return { kind: 'unit', ref: bestUnit };
+    if (!siegeFirst) {
+        let bestUnit = null, bestUnitDist = Infinity;
+        for (const enemy of world.enemies) {
+            if (!enemy.alive) continue;
+            if (enemy.flying && !canStrikeFlying(unit, world.hero)) continue;
+            if (Math.hypot(enemy.x - anchor.x, enemy.y - anchor.y) > reach && dist(unit, enemy) > reach) continue;
+            const gap = dist(unit, enemy);
+            if (gap < bestUnitDist) { bestUnitDist = gap; bestUnit = enemy; }
+        }
+        if (bestUnit) {
+            const station = battleStation(world, unit, anchor);
+            if (holdLineKeepsTarget(unit, station, bestUnit, reach)) return { kind: 'unit', ref: bestUnit };
+        }
+    }
     if (post.focus && post.focus.alive) return { kind: 'structure', ref: post.focus };
     if (!post.structureReach) return null;
     let bestStructure = null, bestStructureDist = Infinity;
@@ -618,7 +848,7 @@ export function stepRandomOfficer(world, dt) {
         return result;
     }
     // 没有目标：像旧 stepAllyUnits 一样先回岗位锚点站好（跟随=英雄身旁，守城=王城周围）。
-    const station = battleStation(officer, post.anchor);
+    const station = battleStation(world, officer, post.anchor);
     if (Math.hypot(station.x - officer.x, station.y - officer.y) > 40) {
         const moved = moveCampaignUnit(world, officer, station.x, station.y, officer.speed * (officer.auraMove || 1), dt, 30);
         officer.moving = moved > 0.2;
@@ -637,6 +867,14 @@ function stepRandomAllyUnit(world, unit, dt) {
     // 工人只干采运，不接敌、不听军令；他们的行动在 updateBattleEconomy 里。
     if (unit.kind === 'worker') return;
     unit.hurtTime = Math.max(0, unit.hurtTime - dt);
+    if (unit.rooted) {
+        unit.speed = 0;
+        unit.moving = false;
+        unit.state = 'guard';
+        if (unit.heal) stepMedicHeal(world, unit, dt, 'ally');
+        return;
+    }
+    if (unit.blazeCooldown > 0) unit.blazeCooldown = Math.max(0, unit.blazeCooldown - dt);
     // 医疗兵先给附近受伤的同伴与英雄回血，教士再驱散减益与祝福加攻，之后照常跟着军令走。
     if (unit.heal) stepMedicHeal(world, unit, dt, 'ally');
     if (unit.support) stepSupportAbilities(world, dt);
@@ -653,34 +891,60 @@ function stepRandomAllyUnit(world, unit, dt) {
         const gap = dist(unit, target.ref);
         faceUnit(unit, target.ref.x - unit.x, target.ref.y - unit.y);
         if (gap > reach) {
-            // 光环移速：英雄/带队官 auraMove 对玩家友军生效（worker 无光环，默认 1）。
-            const moved = moveCampaignUnit(world, unit, target.ref.x, target.ref.y, unit.speed * (unit.auraMove || 1), dt, reach);
+            const dest = target.kind === 'unit'
+                ? marchTowardTarget(world, unit, target.ref, false, reach)
+                : { x: target.ref.x, y: target.ref.y };
+            const moved = moveCampaignUnit(world, unit, dest.x, dest.y, unit.speed * (unit.auraMove || 1), dt, approachStopRange(target.ref, dest, reach));
             unit.moving = moved > 0.2;
             unit.state = 'march';
             markAdvanced(world, unit);
         } else {
-            unit.moving = false;
-            unit.state = 'attack';
-            unit.cooldown -= dt;
-            if (unit.cooldown <= 0) {
-                unit.cooldown = unit.interval * (unit.auraInterval || 1);
-                // 弓手放箭、飞行兵投掷；近战兵 shotStyle 为空，不产生投射物。
-                fireShot(world, unit, target.ref);
-                const baseAttack = unit.attack * (1 + (Number(unit.blessAttackMul) || 0));
-                if (target.kind === 'unit') {
-                    // 光环暴击：与战役同口径，只有对敌方单位生效（建筑不吃暴击）。
-                    const crit = unit.auraCrit > 0 && Math.random() < unit.auraCrit ? 1.5 : 1;
-                    hitEnemyUnit(world, target.ref, baseAttack * crit, unit);
-                } else hitStructure(world, target.ref, baseAttack, unit);
-                splashAround(world, unit, target.ref, baseAttack, {
-                    hitEnemy: (enemy, amount) => hitEnemyUnit(world, enemy, amount, unit),
-                    hitStructure: (structure, amount) => hitStructure(world, structure, amount, unit),
-                });
+            let retreated = false;
+            if (target.kind === 'unit' && isKitingRanged(unit) && gap < reach * KITING_GAP_RATIO) {
+                const retreat = kiteRetreatPoint(world, unit, target.ref, reach, (w, x, y, u) => campaignCanWalk(w, x, y, u));
+                if (retreat) {
+                    unit.moving = true;
+                    unit.state = 'march';
+                    moveCampaignUnit(world, unit, retreat.x, retreat.y, unit.speed * (unit.auraMove || 1), dt, 18);
+                    markAdvanced(world, unit);
+                    retreated = true;
+                }
+            }
+            if (!retreated) {
+                unit.moving = false;
+                unit.state = 'attack';
+                unit.cooldown -= dt;
+                if (unit.cooldown <= 0) {
+                    unit.cooldown = unit.interval * (unit.auraInterval || 1);
+                    revealWoodlandUnit(world, unit);
+                    // 弓手放箭、飞行兵投掷；近战兵 shotStyle 为空，不产生投射物。
+                    fireShot(world, unit, target.ref);
+                    const baseAttack = unit.attack * (1 + (Number(unit.blessAttackMul) || 0));
+                    if (target.kind === 'unit') {
+                        // 光环暴击：与战役同口径，只有对敌方单位生效（建筑不吃暴击）。
+                        const crit = unit.auraCrit > 0 && Math.random() < unit.auraCrit ? 1.5 : 1;
+                        const strike = baseAttack * crit;
+                        hitEnemyUnit(world, target.ref, strike, unit);
+                        if (unit.curse) {
+                            applyWarlockCurse(target.ref, strike, unit.curse);
+                            warlockCurseSplash(world, unit, target.ref, strike);
+                        }
+                        if (unit.plague) {
+                            applyBonePlague(target.ref, strike, unit.plague);
+                            bonePlagueSplash(world, unit, target.ref, strike, unit.plague);
+                        }
+                        tryPyromancerBlaze(world, unit, target.ref, strike);
+                    } else hitStructure(world, target.ref, baseAttack, unit);
+                    splashAround(world, unit, target.ref, baseAttack, {
+                        hitEnemy: (enemy, amount) => hitEnemyUnit(world, enemy, amount, unit),
+                        hitStructure: (structure, amount) => hitStructure(world, structure, amount, unit),
+                    });
+                }
             }
         }
         return;
     }
-    const station = battleStation(unit, post.anchor);
+    const station = battleStation(world, unit, post.anchor);
     if (Math.hypot(station.x - unit.x, station.y - unit.y) > 40) {
         const moved = moveCampaignUnit(world, unit, station.x, station.y, unit.speed * (unit.auraMove || 1), dt, 30);
         unit.moving = moved > 0.2;
@@ -703,28 +967,64 @@ function stepAllyUnits(world, dt) {
 function enemyHome(world, enemy) {
     return world.structures.find(item => item.id === (enemy.faction + '-keep')) || null;
 }
-function nearestIntruder(world, enemy, cx, cy, radius) {
-    let best = null, bestGap = Infinity;
-    // Phase 3A：用共享 enemyTargetUnits（英雄 + 非工人友军含雇佣兵 + 带队官；工人/倒地/死亡排除），
-    // officer 即使不在 allies 也能被普通敌兵与中立怪锁定；飞行过滤与半径规则逐条保留。
-    for (const unit of enemyTargetUnits(world)) {
-        // 近战兵打不到飞行兵，不会白跑一趟；远程兵照常打。
-        if (unit.flying && !canStrikeFlying(enemy, world.hero)) continue;
-        const gap = Math.hypot(unit.x - cx, unit.y - cy);
-        if (gap > radius) continue;
-        const isHero = unit === world.hero;
-        // 保持旧口径（enemyTargetUnits 把英雄放在首位，旧实现先扫 allies 再单独补英雄）：
-        // 同距离时友军优先于英雄，友军之间先到者优先。
-        if (best) {
-            if (gap > bestGap) continue;
-            if (gap === bestGap && (isHero || best.ref !== world.hero)) continue;
-        }
-        bestGap = gap; best = { kind: isHero ? 'hero' : 'unit', ref: unit };
+function unitFactionId(world, unit) {
+    if (!unit) return '';
+    if (unit === world.hero) return 'player';
+    if (unit.team === 'player') return 'player';
+    if (unit.faction) return diplomacyFactionId(world, unit.faction) || unit.faction;
+    if (unit.team === 'ally') return 'player';
+    if (unit.neutral) return 'neutral';
+    return '';
+}
+
+function considerHostileUnit(world, attackerFaction, striker, unit, cx, cy, radius, bestState) {
+    if (!unit || !unit.alive) return;
+    const uf = unitFactionId(world, unit);
+    if (shouldUseTrioDiplomacy(world)) {
+        if (!uf || !areHostile(world, attackerFaction, uf)) return;
+    } else if (!uf) return;
+    if (unit.flying && !canStrikeFlying(striker, world.hero)) return;
+    const gap = Math.hypot(unit.x - cx, unit.y - cy);
+    if (gap > radius) return;
+    const isHero = unit === world.hero;
+    if (bestState.best) {
+        if (gap > bestState.bestGap) return;
+        if (gap === bestState.bestGap && (isHero || bestState.best.ref !== world.hero)) return;
     }
-    return best;
+    bestState.bestGap = gap;
+    bestState.best = { kind: isHero ? 'hero' : 'unit', ref: unit };
+}
+
+function nearestIntruder(world, enemy, cx, cy, radius) {
+    const attacker = enemy.neutral ? 'neutral' : diplomacyFactionId(world, enemy.faction || 'enemy1');
+    const state = { best: null, bestGap: Infinity };
+    for (const unit of enemyTargetUnits(world)) {
+        considerHostileUnit(world, attacker, enemy, unit, cx, cy, radius, state);
+    }
+    if (shouldUseTrioDiplomacy(world) && !enemy.neutral) {
+        for (const foe of world.enemies) {
+            if (!foe.alive || foe === enemy || foe.neutral) continue;
+            considerHostileUnit(world, attacker, enemy, foe, cx, cy, radius, state);
+        }
+    }
+    return state.best;
+}
+
+function isAssaultStructureTarget(world, attackerFaction, structure) {
+    if (!structure || !structure.alive) return false;
+    if (isProtectedStructure(structure)) return false;
+    if (!shouldUseTrioDiplomacy(world)) {
+        return structure.team === 'player' || structure.team === 'ally';
+    }
+    if (structure.team === 'player' || structure.team === 'ally') return true;
+    if (structure.team === 'enemy') {
+        const sf = diplomacyFactionId(world, structure.faction || structure.team);
+        return areHostile(world, diplomacyFactionId(world, attackerFaction), sf);
+    }
+    return false;
 }
 function pickEnemyTarget(world, enemy) {
-    const rule = RANDOM_BATTLE.enemyAI;
+    const rule = enemyAiForFaction(world, enemy.faction);
     // 中立野怪：接敌贴身士兵与英雄（nearestIntruder 已含 hero 与 officer），不出巢穴追人、不拆建筑。
     if (enemy.neutral) {
         return nearestIntruder(world, enemy, enemy.x, enemy.y, 220);
@@ -760,9 +1060,7 @@ function pickEnemyTarget(world, enemy) {
     if (order) return { kind: 'structure', ref: order };
     let bestStructure = null, structureDist = Infinity;
     for (const structure of world.structures) {
-        if (!structure.alive || (structure.team !== 'player' && structure.team !== 'ally')) continue;
-        // 点位与中立功能建筑不属于“拆的建筑”，敌军压到点上靠在场僵持来抢，不会拆掉它。
-        if (isProtectedStructure(structure)) continue;
+        if (!isAssaultStructureTarget(world, diplomacyFactionId(world, enemy.faction || 'enemy1'), structure)) continue;
         const gap = dist(enemy, structure);
         if (gap < structureDist) { structureDist = gap; bestStructure = structure; }
     }
@@ -782,10 +1080,10 @@ function stepProduction(world, dt) {
         if (alive + queued >= faction.cap) { faction.timer = Math.max(faction.timer, 2); continue; }
         faction.timer -= dt;
         if (faction.timer > 0) continue;
-        faction.timer = RANDOM_BATTLE.production.interval;
+        faction.timer = enemyProductionInterval(world, faction.id);
         if (faction.team === 'enemy') {
             // 每个营寨先留够守备，再往外交进攻部队。
-            const ai = RANDOM_BATTLE.enemyAI;
+            const ai = enemyAiForFaction(world, faction.id);
             const guards = world.enemies.filter(item => item.alive && item.faction === faction.id && item.role === 'guard').length;
             spawnEnemyUnit(world, faction, guards < ai.guardPerBase ? 'guard' : 'assault');
         }
@@ -805,7 +1103,7 @@ function stepWaves(world, dt) {
     if (world.outcome) return;
     waves.nextAt -= dt;
     if (waves.nextAt > 0) return;
-    waves.nextAt = rule.interval;
+    waves.nextAt = averageEnemyWaveInterval(world);
     if (world.enemies.filter(item => item.alive).length >= rule.maxAlive) return;
     const bases = world.factions.filter(faction => {
         if (faction.team !== 'enemy') return false;
@@ -815,9 +1113,11 @@ function stepWaves(world, dt) {
     if (!bases.length) return;
     waves.index++;
     const span = rule.size[1] - rule.size[0] + 1;
-    const count = rule.size[0] + ((waves.index - 1) % span);
+    const leadFaction = bases[(waves.index - 1) % bases.length];
+    let count = rule.size[0] + ((waves.index - 1) % span);
+    count = waveSizeForEnemyPersonality(world, leadFaction.id, count);
     // 波次协同：这一波统一打一个目标——要么我主王城，要么我们占下的野外点位。
-    const modes = RANDOM_BATTLE.enemyAI.waveTargets || ['keep'];
+    const modes = enemyAiForFaction(world, leadFaction.id).waveTargets || RANDOM_BATTLE.enemyAI.waveTargets || ['keep'];
     const mode = modes[(waves.index - 1) % modes.length];
     const owned = world.structures.filter(item => item.alive && isCapturePoint(item) && item.team === 'player');
     let target = mode === 'point' && owned.length ? owned[(waves.index - 1) % owned.length] : null;
@@ -827,7 +1127,7 @@ function stepWaves(world, dt) {
     let spawned = 0;
     for (let i = 0; i < count; i++) {
         const faction = bases[(waves.index + i) % bases.length];
-        if (spawnEnemyUnit(world, faction, 'assault')) spawned++;
+        if (spawnEnemyUnit(world, faction, 'assault', waves.index)) spawned++;
     }
     if (!spawned) return;
     waves.spawned += spawned;
@@ -916,7 +1216,7 @@ function stepRandomEnemyUnit(world, enemy, dt, config) {
             if (enemy.hitFx) spawnEffect(world, 'neutral-hit', directTarget, 0.22, 0, { vfx: enemy.hitFx, size: 44 });
             spawnEffect(world, 'enemy-attack', directTarget, 0.22, amount);
         } else {
-            hitAllyUnit(world, directTarget, enemy.attackPower, enemy);
+            hitRandomUnitTarget(world, directTarget, enemy.attackPower, enemy);
         }
     } else hitStructure(world, target.ref, enemy.attackPower, enemy);
 }
@@ -946,9 +1246,22 @@ function stepStructureDefense(world, dt, config) {
         const range = pointTower ? POINT_BUILD_RULES.towerRange : defense.range + (structure.radius || 90);
         // Phase 3A：敌方工事目标用共享 friendlyUnits（英雄 + 全部存活友军含工人/雇佣兵/AI 盟友 + 带队官）；
         // 己方箭塔仍只打敌兵。保留旧口径：同距离时友军优先于英雄、友军之间先到者优先；飞行过滤照旧。
-        const hostile = structure.team === 'enemy'
-            ? friendlyUnits(world)
-            : world.enemies.filter(item => item.alive);
+        const attackerFaction = diplomacyFactionId(world, structure.faction || structure.team);
+        const hostile = [];
+        if (structure.team === 'enemy') {
+            for (const unit of friendlyUnits(world)) hostile.push(unit);
+            if (shouldUseTrioDiplomacy(world)) {
+                for (const foe of world.enemies) {
+                    if (foe.alive && !foe.neutral && areHostile(world, attackerFaction, foe.faction)) hostile.push(foe);
+                }
+            }
+        } else {
+            for (const foe of world.enemies) {
+                if (!foe.alive) continue;
+                if (shouldUseTrioDiplomacy(world) && !areHostile(world, attackerFaction, foe.faction)) continue;
+                hostile.push(foe);
+            }
+        }
         let target = null, bestDist = Infinity;
         for (const candidate of hostile) {
             const gap = dist(structure, candidate);
@@ -962,12 +1275,16 @@ function stepStructureDefense(world, dt, config) {
             if (candidate.flying && !canStrikeFlying(structure, world.hero)) continue;
             target = candidate; bestDist = gap;
         }
-        const interval = pointTower ? POINT_BUILD_RULES.towerInterval : defense.interval;
-        const damage = pointTower ? POINT_BUILD_RULES.towerDamage : defense.damage;
+        let interval = pointTower ? POINT_BUILD_RULES.towerInterval : defense.interval;
+        let damage = pointTower ? POINT_BUILD_RULES.towerDamage : defense.damage;
+        if (structure.team === 'player' && (structure.kind === 'tower' || pointTower)) {
+            interval = scaledTowerInterval(world, interval);
+            damage = scaledTowerDamage(world, damage);
+        }
         structure.defenseTimer = target ? interval : 0.5;
         if (!target) continue;
         const foeTower = structure.team === 'enemy';
-        // 敌方营寨与箭塔的火力也打英雄：英雄仍走 applyDamageToHero（health/maxHealth），其余走 hitAllyUnit。
+        // 敌方营寨与箭塔：英雄走 applyDamageToHero；另一敌营单位走 hitEnemyUnit；友军/带队官走 hitAllyUnit。
         if (target === world.hero) {
             fireShot(world, structure, target, { style: 'bolt', foe: foeTower });
             const amount = damage * damageScale(world, structure.x, structure.y, target.x, target.y);
@@ -976,8 +1293,7 @@ function stepStructureDefense(world, dt, config) {
             continue;
         }
         fireShot(world, structure, target, { style: 'bolt', foe: foeTower });
-        if (structure.team === 'enemy') hitAllyUnit(world, target, damage, structure);
-        else hitEnemyUnit(world, target, damage, structure);
+        hitRandomUnitTarget(world, target, damage, structure);
     }
 }
 
@@ -1028,7 +1344,9 @@ function refreshBattleFog(world, initial) {
     // 友军 + 带队官显式纳入视野源（Phase 3A 方案 A：officer 不在 allies，用共享 friendlyUnits 补回；
     // 随机 officer 保持 2B 前给视野的行为，英雄另按 heroRadius 单独计算）。死亡/倒地不作为视野源。
     for (const ally of friendlyUnits(world, { hero: false })) {
-        markFogCells(world, ally.x, ally.y, fog.allyRadius + (onHighGround(world, ally.x, ally.y) ? FOG_RULES.highAllyBonus : 0), blocked);
+        const scoutBonus = (ally.behavior === 'scout' || ally.unitRole === 'scout') ? (Number(world.bonus && world.bonus.scoutVisionBonus) || 0) : 0;
+        const vision = fog.allyRadius + (Number(ally.visionBonus) || 0) + scoutBonus + (onHighGround(world, ally.x, ally.y) ? FOG_RULES.highAllyBonus : 0);
+        markFogCells(world, ally.x, ally.y, vision, blocked);
     }
     for (const item of world.structures || []) {
         if (!item.alive || item.team !== 'player') continue;
@@ -1075,15 +1393,7 @@ function compactUnits(list) {
 // evaluate 即使不结算也照旧刷新 objective.total/left；finish 仍是 finishBattle（报告字段不变）。
 function checkOutcome(world) {
     resolveBattleOutcome(world, {
-        evaluate: w => {
-            const enemyBuildings = w.structures.filter(item => item.team === 'enemy');
-            const left = enemyBuildings.filter(item => item.alive).length;
-            w.objective.total = enemyBuildings.length;
-            w.objective.left = left;
-            if (enemyBuildings.length > 0 && left === 0) return 'victory';
-            const keep = w.structures.find(item => item.team === 'player' && item.kind === 'keep');
-            return keep && !keep.alive ? 'defeat' : '';
-        },
+        evaluate: evaluateRandomBattleOutcome,
         finish: finishBattle,
     });
 }
@@ -1107,8 +1417,34 @@ function finishBattle(world, result) {
         enemies: world.options.enemies,
         allies: world.options.allies,
         seed: world.options.seed,
+        mapArchetype: (world.mapMeta && world.mapMeta.archetypeName) || world.options.mapArchetype,
+        biome: (world.mapMeta && world.mapMeta.biomeName) || world.options.biome,
+        enemyPersonalities: formatEnemyPersonalities(world),
+        victoryMode: (world.objective && world.objective.victoryCause) || (result === 'victory' ? 'destroy-all' : ''),
+        pace: (world.mapMeta && world.mapMeta.paceName) || world.options.pace,
+        waveTarget: world.objective && world.objective.waveTarget,
+        wavesCleared: world.objective && world.objective.wavesCleared,
+        wavesSpawned: (world.waves && world.waves.index) || 0,
+        raidBossName: world.raidBossName || (world.objective && world.objective.raidBossName) || '',
+        holdSeconds: world.objective && Math.floor(Number(world.objective.heldSeconds) || world.objective.holdTarget || 0),
+        pointsOwned: world.objective && world.objective.pointsOwned,
+        pointsTotal: world.objective && world.objective.pointsTotal,
+        victoryRuleLobby: (world.mapMeta && world.mapMeta.lobbyVictoryChoice) || world.options.victoryRule,
+        victoryRuleEffective: (world.mapMeta && world.mapMeta.victoryRule) || '',
+        diplomacyEnabled: Boolean(world.diplomacy && world.diplomacy.enabled),
+        weeklyChallenge: Boolean(world.weeklyChallenge),
     };
-    world.feedback = result === 'victory' ? '敌方建筑全部被摧毁，随机对战胜利！' : '我方王城被攻破，随机对战失败。';
+    if (world.weeklyChallenge) {
+        try {
+            const globalMeta = loadGlobalMeta();
+            const score = computeWeeklyScore(world.report);
+            recordWeeklyScore(globalMeta, score);
+            world.report.weeklyScore = score;
+            world.report.weeklyBest = Number(globalMeta.weekly && globalMeta.weekly.bestScore) || score;
+            saveGlobalMeta(globalMeta);
+        } catch (_) { /* 无存储环境（单测）跳过周常写分 */ }
+    }
+    world.feedback = randomVictoryFeedback(world, result);
     logEvent(world, 'end', world.feedback);
 }
 
@@ -1144,6 +1480,7 @@ function finishTowerBuild(world, job) {
         alive: true, hurtTime: 0, defenseTimer: RANDOM_BATTLE.defense.interval * 0.5,
         colliderId: 'collider:' + id, built: true,
     };
+    applyFactionTowerHp(world, structure);
     world.structures.push(structure);
     world.map.colliders.push({
         id: structure.colliderId,
@@ -1210,6 +1547,7 @@ function finishPointTower(world, job) {
         x: spot.x, y: spot.y, w: spec.w, h: spec.h, hp: spec.hp, maxHp: spec.hp, radius: spec.radius,
         alive: true, hurtTime: 0, defenseTimer: 1.2, cooldown: 0,
     };
+    applyFactionTowerHp(world, structure);
     world.structures.push(structure);
     if (world.terrain) world.terrain.structureRevision = (world.terrain.structureRevision || 0) + 1;
     world.stats.built++;
@@ -1362,15 +1700,17 @@ function stepDevelopEffects(world, dt) {
 function refreshSummary(world) {
     // 遗迹与岩石路障的读数每帧按真实状态重算一次，界面、小地图与总结读同一份。
     updateBattleFeatureInfo(world);
+    syncRandomObjectiveText(world);
     const enemyBuildings = world.structures.filter(item => item.team === 'enemy');
     const left = enemyBuildings.filter(item => item.alive).length;
-    world.objective.total = enemyBuildings.length;
-    world.objective.left = left;
-    world.objective.text = '目标：摧毁敌方全部建筑（剩余 ' + left + '/' + enemyBuildings.length + ' 座）';
     const keep = world.structures.find(item => item.team === 'player' && item.kind === 'keep');
     const terrain = world.terrain || {};
     const zoneCount = list => Array.isArray(list) ? list.length : 0;
-    const terrainText = '地形：湖泊 ' + zoneCount(terrain.water) + ' · 浅滩 ' + zoneCount(terrain.ford)
+    const mapMeta = world.mapMeta || {};
+    const mapLabel = mapMeta.archetypeName
+        ? '图池：' + mapMeta.archetypeName + ' · ' + (mapMeta.biomeName || '') + ' · ' + (mapMeta.timeOfDay || '') + (mapMeta.weather || '')
+        : '';
+    const terrainText = (mapLabel ? mapLabel + ' · ' : '') + '地形：湖泊 ' + zoneCount(terrain.water) + ' · 浅滩 ' + zoneCount(terrain.ford)
         + ' · 崖壁 ' + zoneCount(terrain.cliff) + ' · 斜坡 ' + zoneCount(terrain.ramp)
         + ' · 高地 ' + zoneCount(terrain.high) + ' · 泥沼 ' + zoneCount(terrain.mud)
         + ' · 急流 ' + zoneCount(terrain.rush) + ' · 树 ' + (world.map && world.map.decorCount || 0);
@@ -1510,6 +1850,7 @@ export function updateRandomBattle(world, config, dt) {
         prepareCampaignCrowd(world);
         stepBattleOrders(world, step, { spawnUnit: (item, faction, kind) => spawnAllyUnit(item, faction, kind), completeBuild: finishTowerBuild });
         stepProduction(world, step);
+        stepRandomDiplomacy(world, step);
         stepWaves(world, step);
         // 光环要在本 tick 的移动/攻击/受击/DoT/建筑火力之前生效；放在新兵生成之后、所有战斗结算之前。
         applyRandomAuras(world, step);
@@ -1519,11 +1860,23 @@ export function updateRandomBattle(world, config, dt) {
         stepRuins(world, step);
         updateBattleHeroes(world, step);
         updateBattleEconomy(world, step);
+        stepAlternateVictoryProgress(world, step);
         updateBattleDevelop(world, step);
         stepDevelopEffects(world, step);
         // Phase 3A：带队官独立更新，必须在 updateBattleHeroes（复活/自动技能计时）之后、stepAllyUnits 之前；
         // 旧实现靠 officer 混在 allies 队尾跟着 stepAllyUnits 更新，现在由 stepRandomOfficer 单独驱动。
         stepRandomOfficer(world, step);
+        stepEngineerRepair(world, step);
+        stepEngineerTrapWork(world, step);
+        stepShamanTotemWork(world, step);
+        tickFieldTraps(world, step);
+        tickBloodrage(world, step);
+        tickTotems(world, step);
+        tickCorpseHarvest(world, step);
+        tickWoodlandStealth(world, step);
+        tickWoodlandRoot(world, step);
+        tickWoodlandBark(world, step);
+        stepStealthDetection(world, step);
         stepAllyUnits(world, step);
         stepEnemyUnits(world, config, step);
         stepStructureDefense(world, step, config);

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 390" width="844" height="390">
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#62755A"/>
+      <stop offset=".5" stop-color="#566A51"/>
+      <stop offset="1" stop-color="#45574A"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5C8B96"/>
+      <stop offset="1" stop-color="#3F6574"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B9BCB0"/>
+      <stop offset="1" stop-color="#7A8078"/>
+    </linearGradient>
+    <linearGradient id="steelWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7E9DBB"/>
+      <stop offset=".45" stop-color="#4A6B8C"/>
+      <stop offset="1" stop-color="#2D455F"/>
+    </linearGradient>
+    <linearGradient id="copperWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B06B55"/>
+      <stop offset="1" stop-color="#62352D"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r="1" fill="#8AA07C" opacity=".24"/>
+      <circle cx="18" cy="19" r=".8" fill="#354536" opacity=".22"/>
+      <path d="M10 13l4-2" stroke="#7E9574" stroke-width=".7" opacity=".22"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <g id="pine">
+      <ellipse cx="0" cy="2" rx="9" ry="3" fill="#243128" opacity=".28"/>
+      <path d="M0-22 L-8-8 L-4-8 L-10 2 L10 2 L4-8 L8-8 Z" fill="#2E4A38"/>
+      <path d="M0-22 L-8-8 L-3-8 L0-15 Z" fill="#456849"/>
+      <rect x="-1.2" y="1" width="2.4" height="4" fill="#4B3C2C"/>
+    </g>
+    <g id="rock">
+      <ellipse cx="0" cy="3" rx="13" ry="4" fill="#243128" opacity=".28"/>
+      <path d="M-12 2 L-7-9 L2-12 L11-5 L13 2 Z" fill="url(#stone)"/>
+      <path d="M-7-9 L2-12 L1-2 L-12 2 Z" fill="#D2D4C8" opacity=".55"/>
+      <path d="M1-2 L11-5 L13 2 Z" fill="#59615C" opacity=".6"/>
+    </g>
+    <g id="unit">
+      <ellipse cx="0" cy="2" rx="5" ry="2" fill="#0B1410" opacity=".35"/>
+      <path d="M-3 1 L-3-6 L3-6 L3 1 Z" fill="#3D6C8E"/>
+      <path d="M-4-7 L0-10 L4-7 L4-3 L-4-3 Z" fill="#5C8FB5"/>
+      <path d="M-5-5 L-5 0 L-2 0 L-2-5 Z" fill="#B7CFE2"/>
+      <circle cx="0" cy="-12" r="2.6" fill="#E8D3AE"/>
+      <path d="M-3-13 L3-13 L2-16 L-2-16 Z" fill="#2A3F56"/>
+    </g>
+    <g id="foe">
+      <ellipse cx="0" cy="2" rx="5" ry="2" fill="#0B1410" opacity=".35"/>
+      <path d="M-3 1 L-3-6 L3-6 L3 1 Z" fill="#7A332B"/>
+      <path d="M-4-7 L0-11 L4-7 L4-3 L-4-3 Z" fill="#A84B3C"/>
+      <path d="M-4-9 L-6-13 M4-9 L6-13" stroke="#D88C75" stroke-width="1"/>
+      <circle cx="0" cy="-12" r="2.6" fill="#D9B79A"/>
+    </g>
+  </defs>
+
+  <!-- 地形基底 -->
+  <rect width="844" height="390" fill="url(#ground)"/>
+  <rect width="844" height="390" fill="url(#dots)"/>
+  <path d="M0 0 H300 Q260 70 180 96 Q90 118 0 90 Z" fill="#6C7D5E" opacity=".48"/>
+  <path d="M430 0 H844 V150 Q730 168 650 140 Q540 100 430 0 Z" fill="#4B5C4C" opacity=".5"/>
+  <path d="M0 265 Q160 230 280 275 Q410 325 560 290 Q700 255 844 300 V390 H0 Z" fill="#4D614C" opacity=".42"/>
+
+  <!-- 河流（右上） -->
+  <path d="M660-10 Q700 60 748 92 Q790 120 854 132 L854 198 Q780 184 725 150 Q672 118 632 40 Z"
+        fill="url(#river)" opacity=".9"/>
+  <path d="M683 4 Q715 62 758 96 Q800 124 850 138" fill="none" stroke="#9EC6CE" stroke-width="1.2" opacity=".45"/>
+  <path d="M666 30 Q690 70 720 100" fill="none" stroke="#9EC6CE" stroke-width=".8" opacity=".3"/>
+  <!-- 浅滩 -->
+  <path d="M624 104 L668 128 L656 144 L612 120 Z" fill="#9B9E84" opacity=".55"/>
+
+  <!-- 土路 -->
+  <path d="M158 190 Q250 218 340 208 Q420 198 470 180 Q540 148 616 118" fill="none" stroke="#9A8665" stroke-width="17" opacity=".42" stroke-linecap="round"/>
+  <path d="M158 190 Q250 218 340 208 Q420 198 470 180 Q540 148 616 118" fill="none" stroke="#C2AB84" stroke-width="7" opacity=".5" stroke-linecap="round" stroke-dasharray="14 9"/>
+  <path d="M420 198 Q410 270 352 300 Q280 330 204 316" fill="none" stroke="#9A8665" stroke-width="11" opacity=".34" stroke-linecap="round"/>
+
+  <!-- 地形装饰 -->
+  <g opacity=".92">
+    <use href="#pine" x="44" y="88"/><use href="#pine" x="66" y="104" transform="translate(22 16) scale(.85)"/>
+    <use href="#pine" x="92" y="72"/><use href="#pine" x="258" y="72" transform="scale(.9)"/>
+    <use href="#pine" x="282" y="90"/><use href="#pine" x="510" y="66"/>
+    <use href="#pine" x="536" y="80" transform="scale(.8)"/><use href="#pine" x="574" y="58"/>
+    <use href="#pine" x="732" y="248"/><use href="#pine" x="756" y="268" transform="scale(.85)"/>
+    <use href="#pine" x="792" y="238"/><use href="#pine" x="806" y="290"/>
+    <use href="#pine" x="68" y="330"/><use href="#pine" x="95" y="344" transform="scale(.85)"/>
+    <use href="#pine" x="498" y="330"/><use href="#pine" x="522" y="344" transform="scale(.9)"/>
+    <use href="#rock" x="256" y="126"/><use href="#rock" x="532" y="240"/>
+    <use href="#rock" x="688" y="200" transform="scale(.85)"/><use href="#rock" x="342" y="358" transform="scale(.75)"/>
+  </g>
+
+  <!-- 我方王城 -->
+  <g transform="translate(156 158)">
+    <ellipse cx="0" cy="34" rx="62" ry="18" fill="#1B2A22" opacity=".35"/>
+    <path d="M-56 24 L-56-8 L-40-8 L-40-20 L-24-20 L-24-8 L24-8 L24-20 L40-20 L40-8 L56-8 L56 24 Z"
+          fill="url(#steelWall)" stroke="#243B52" stroke-width="1.5"/>
+    <rect x="-30" y="-46" width="60" height="48" fill="#5D7FA2" stroke="#27405A" stroke-width="1.5"/>
+    <path d="M-36-46 L0-70 L36-46 Z" fill="#3A5C80" stroke="#243B52" stroke-width="1.5"/>
+    <rect x="-10" y="-62" width="20" height="26" rx="2" fill="#6F92B5"/>
+    <path d="M-8-62 L0-72 L8-62 Z" fill="#C29A4E"/>
+    <!-- 金旗 -->
+    <path d="M0-72 V-92" stroke="#E0BE78" stroke-width="1.5"/>
+    <path d="M0-92 L20-87 L0-80 Z" fill="#C29A4E" stroke="#F4E3B8" stroke-width=".6"/>
+    <path d="M-22-24 L22-24" stroke="#C29A4E" stroke-width="1" opacity=".8"/>
+    <rect x="-8" y="8" width="16" height="16" fill="#1C3249" stroke="#C29A4E" stroke-width="1"/>
+  </g>
+
+  <!-- 中央争夺点：河湾矿场 -->
+  <g transform="translate(430 206)">
+    <ellipse cx="0" cy="16" rx="42" ry="12" fill="#203026" opacity=".32"/>
+    <circle cx="0" cy="2" r="40" fill="#7CC49A" opacity=".09" stroke="#7CC49A" stroke-width="1" stroke-dasharray="5 4"/>
+    <!-- 木架 -->
+    <path d="M-20 12 L-14-18 M20 12 L14-18 M-16-18 H16" stroke="#6E5239" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0-18 V10" stroke="#9A7852" stroke-width="2"/>
+    <path d="M-16-8 L16 2 M16-8 L-16 2" stroke="#8B6C4A" stroke-width="1" opacity=".7"/>
+    <rect x="-24" y="10" width="48" height="8" fill="#8C7354" stroke="#4F4030" stroke-width="1"/>
+    <!-- 占领旗 -->
+    <path d="M26 10 V-26" stroke="#E0BE78" stroke-width="1.5"/>
+    <path d="M26-26 L44-21 L26-15 Z" fill="#4E9A71" stroke="#C5ECD5" stroke-width=".6"/>
+    <g transform="translate(-22 18)"><use href="#unit" transform="scale(.8)"/></g>
+    <g transform="translate(18 22)"><use href="#unit" transform="scale(.8)"/></g>
+  </g>
+
+  <!-- 敌方前哨 -->
+  <g transform="translate(622 104)">
+    <ellipse cx="0" cy="30" rx="48" ry="14" fill="#261912" opacity=".4"/>
+    <path d="M-40 22 L-40-10 L-28-10 L-28-18 L-16-18 L-16-10 L16-10 L16-18 L28-18 L28-10 L40-10 L40 22 Z"
+          fill="url(#copperWall)" stroke="#4B211B" stroke-width="1.5"/>
+    <rect x="-18" y="-40" width="36" height="38" fill="#8E4538" stroke="#4B211B" stroke-width="1.5"/>
+    <path d="M-22-40 L0-56 L22-40 Z" fill="#663028" stroke="#4B211B" stroke-width="1.2"/>
+    <path d="M0-56 V-76" stroke="#E8836C" stroke-width="1.5"/>
+    <path d="M0-76 L18-71 L0-65 Z" fill="#B34C3A" stroke="#F5B4A4" stroke-width=".6"/>
+    <g transform="translate(-46 22)"><use href="#foe" transform="scale(.85)"/></g>
+    <g transform="translate(44 22)"><use href="#foe" transform="scale(.85)"/></g>
+    <g transform="translate(-22 30)"><use href="#foe" transform="scale(.75)"/></g>
+  </g>
+
+  <!-- 行军中的我方部队 -->
+  <g transform="translate(330 178)"><use href="#unit"/><use href="#unit" x="14" y="5"/><use href="#unit" x="-13" y="6"/></g>
+  <g transform="translate(486 152)"><use href="#unit" transform="scale(.9)"/><use href="#unit" x="12" y="4" transform="scale(.9)"/></g>
+  <!-- 敌方游骑 -->
+  <g transform="translate(560 214)"><use href="#foe"/><use href="#foe" x="14" y="4"/></g>
+
+  <!-- 工人背料 -->
+  <g transform="translate(266 226)">
+    <use href="#unit" transform="scale(.78)"/>
+    <rect x="-4" y="-18" width="8" height="6" fill="#C29A4E" stroke="#F4E3B8" stroke-width=".5"/>
+  </g>
+  <g transform="translate(214 194)">
+    <use href="#unit" transform="scale(.78)"/>
+    <rect x="-4" y="-18" width="8" height="6" fill="#C8A075" stroke="#F4E3B8" stroke-width=".5"/>
+  </g>
+
+  <!-- 英雄（全场最亮最大） -->
+  <g transform="translate(344 268)">
+    <ellipse cx="0" cy="5" rx="16" ry="6" fill="#C29A4E" opacity=".3"/>
+    <ellipse cx="0" cy="4" rx="13" ry="4.5" fill="none" stroke="#F4E3B8" stroke-width="1.2" opacity=".9"/>
+    <path d="M-7 3 L-6-13 L6-13 L7 3 Z" fill="#4E7FA8" stroke="#F4E3B8" stroke-width="1.1"/>
+    <path d="M-9-15 L0-25 L9-15 L8-6 L-8-6 Z" fill="#749FC4" stroke="#F4E3B8" stroke-width="1.1"/>
+    <path d="M-11-13 L-15-4 L-10-3 L-7-11 Z" fill="#C29A4E" stroke="#F4E3B8" stroke-width=".8"/>
+    <circle cx="0" cy="-20" r="5" fill="#F2D9B8" stroke="#7D5F2C" stroke-width=".7"/>
+    <path d="M-5-23 L0-28 L5-23 Z" fill="#2A3F56" stroke="#C29A4E" stroke-width=".7"/>
+  </g>
+
+  <!-- 迷雾与边缘暗角 -->
+  <path d="M0 0 H130 Q100 48 40 62 Q15 70 0 100 Z" fill="#1A2A26" opacity=".32" filter="url(#soft)"/>
+  <path d="M844 390 H700 Q740 340 800 320 Q830 310 844 280 Z" fill="#1A2A26" opacity=".34" filter="url(#soft)"/>
+</svg>

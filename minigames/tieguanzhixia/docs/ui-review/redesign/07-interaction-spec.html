@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · 交互状态、组件行为与验收标准 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · BATTLEFIELD COMMAND DESK · 07 / 07</div>
+      <h1 class="sheet-title">交互状态 · 组件行为 · 验收标准</h1>
+      <p class="sheet-sub">给程序开发用的「施工说明书」：每个状态的触发、反馈、事件落点与可量化验收线，全部对齐现行事件契约，不另起第三套封装。</p>
+    </div>
+    <div class="sheet-meta">
+      面向 <b>前端 / QA / 美术验收</b><br>
+      原则 <b>视觉重做 · 玩法与事件零改</b>
+    </div>
+  </header>
+
+  <!-- A 全局规则 -->
+  <section class="note-card" style="padding:16px 18px">
+    <h3>A · 全局交互规则</h3>
+    <table class="spec-table">
+      <tr><th>规则</th><th>行为定义</th><th>边界与护栏</th></tr>
+      <tr><td><b>输入优先级</b></td><td>技能瞄准 / 摇杆 &gt; 交互大钮 &gt; 世界点选 &gt; HUD 按钮 &gt; 画布拖动镜头</td><td>按下技能只建预览，抬起恰好施放一次；<code>pointercancel</code> / 失焦 / Esc 只清预览</td></tr>
+      <tr><td><b>专注战斗态</b></td><td>英雄移动或施法 → <code>hud.focus=true</code>：左列军令快条、顶栏次要资源降至 0.35 且不可点；停止 1.5s 恢复</td><td>英雄血条、经验、技能环、交互大钮始终保持 100%；手动点「指标」可常驻展开</td></tr>
+      <tr><td><b>Esc 与关闭链</b></td><td>按从顶到底关闭：确认弹窗 → 弹窗 → 抽屉 → 瞄准预览 → 暂停菜单</td><td>一次 Esc 只关一层；关闭动画 180–220ms，不残留遮罩或 <code>pointer-events</code></td></tr>
+      <tr><td><b>层叠 z-index</b></td><td>世界 &lt; HUD 20 &lt; 点位工事条 22 &lt; 抽屉 24 &lt; 弹窗 30 &lt; 确认 40 &lt; 引导 50 &lt; 结算 60 &lt; 暂停 70</td><td>抽屉展开时点位工事条自动收起，两个底栏不得同屏</td></tr>
+      <tr><td><b>禁用态说明</b></td><td>所有 disabled 按钮保留原位与原尺寸，附 <code>title</code> / <code>aria-disabled</code> / 面板内联原因</td><td>禁止「点了没反应」；原因须可执行（如「机动兵力 4 &lt; 6，点此调整」）</td></tr>
+      <tr><td><b>回执去重</b></td><td>同一目标 1s 内重复下令：只重播钤印，不重复建执行链；回执 6s 后收为顶栏状态灯</td><td>城主执行状态 ≤ 1s 刷新一次；命令变化立即刷新，不等轮询</td></tr>
+      <tr><td><b>平台能力缺失</b></td><td><code>capability_unavailable</code> 时隐藏对应按钮，不展示灰按钮或降级自制流程</td><td>激励视频仅 <code>ok/success === true</code> 发奖；冷却与并发由公共接口拒绝</td></tr>
+      <tr><td><b>键盘可达</b></td><td>WASD / 方向键走位，J/K/U/L 技能与交互，Esc 关闭/取消，Tab 焦点循环</td><td>焦点描边 2px <code>#E0BE78</code>；弹窗打开时焦点锁在弹层内</td></tr>
+    </table>
+  </section>
+
+  <!-- B 组件行为 -->
+  <section class="note-card" style="padding:16px 18px">
+    <h3>B · 组件行为矩阵（与现行事件对齐）</h3>
+    <table class="spec-table">
+      <tr><th>组件</th><th>状态集合</th><th>触发 → 反馈</th><th>事件 / 数据落点</th></tr>
+      <tr><td><b>顶栏指挥轨</b></td><td>常驻 / 专注半透 / 指标展开</td><td>点「指标 ▾」→ 展开 4×2 全资源浮层（编制、工人、王城、金库），再点收起</td><td>只读 <code>world</code> / 进度；<code>#campaign-vault</code> 沿用</td></tr>
+      <tr><td><b>英雄状态卡</b></td><td>正常 / 低血 / 增益 / 减益</td><td>生命 &lt; 30% 血条转赤铜红脉冲；点击 → <code>map:follow</code></td><td><code>#drill-heading</code>、<code>#campaign-level-xp</code></td></tr>
+      <tr><td><b>军令快条</b></td><td>可用 / 专注退让 / 禁用（带原因）</td><td>滑条改变守备/机动额度 → 城主下一拍补兵/转编；跟随/集合/回城点按即确认</td><td>沿用 <code>campaign:*</code> / <code>campaign:extension</code></td></tr>
+      <tr><td><b>城主执行链</b></td><td>隐藏 / 接令 / 调度 / 执行 / 完成 / 受阻</td><td>下令 → 0.3s 钤印回执 → 三段步骤点推进 → 完成/受阻写日报</td><td>复用 <code>world.log</code> 与 <code>world.command</code>，不新增存档字段</td></tr>
+      <tr><td><b>城主日报</b></td><td>静默 / 有新条目脉冲 / 展开</td><td>新条目 → 右上角金点脉冲；点击 → 情报·台账「命令-执行-结果」三联卡</td><td><code>world.log</code> 同源</td></tr>
+      <tr><td><b>战况投影</b></td><td>展开 / 折叠为 22px 标题条</td><td>点「▾ 收起」→ 只留标题与目标进度；点小地图坐标跳镜头</td><td>小地图点位挂五状态徽章</td></tr>
+      <tr><td><b>底部 3-Dock</b></td><td>默认 / 激活 / 抽屉打开</td><td>点同一键关闭抽屉；切换 tab 只淡入内容不重播抽屉</td><td><code>data-hud-tab</code>：order / military / intel</td></tr>
+      <tr><td><b>指挥·军令台</b></td><td>选目标 / 预览预案 / 已下达 / 目标非法</td><td>选目标 → 实时显示「城主执行预案 + 风险」；「钤印下达」→ 回执 + 执行链</td><td>进攻需敌方、驻守需非敌方；禁用原因挂 <code>title</code></td></tr>
+      <tr><td><b>城务 Hub</b></td><td>总览 / 子页 / 执行中 / 受阻</td><td>卡片直接显示 AI 实时状态；进子页保留返回键；子页内容变动不重建抽屉壳</td><td>保留 <code>data-hub-card</code> 契约与旧页 ID</td></tr>
+      <tr><td><b>分点工事条</b></td><td>隐藏 / 显示 / 成本不足 / 施工中</td><td>英雄进入己方已占点 ≤220 且按交互 → 底部固定条；点工事卡 → 成本校验 + 城主施工</td><td><code>#cc-point-menu</code>，禁用态同步不重建整条</td></tr>
+      <tr><td><b>目标信息卡</b></td><td>显示 / 进攻 / 集火 / 绕开</td><td>点可见敌方单位或建筑 → 右下信息卡；战术标记写入 AI 机动逻辑</td><td><code>#campaign-target-card</code></td></tr>
+      <tr><td><b>胜负结算</b></td><td>仪式播放 / 终态 / 跳过 / 分页切换</td><td>0–3.6s 仪式；任意点击直达终态且不吞点击；战报/城主复盘/数据三页切换</td><td><code>#campaign-result</code> / <code>#random-result</code></td></tr>
+    </table>
+  </section>
+
+  <!-- C 验收标准 -->
+  <section class="note-card" style="padding:16px 18px">
+    <h3>C · 验收标准（可量化 / 可测）</h3>
+    <table class="spec-table">
+      <tr><th>维度</th><th>验收线</th><th>测量方法</th></tr>
+      <tr><td><b>英雄操作优先</b></td><td>常驻 HUD 遮挡 ≤ <b>22%</b>；中央 444×250 视窗零遮挡；左下摇杆区与右下技能区 <b>0 个</b>常驻 HUD 元素</td><td>844×390 截屏像素分区统计 + 元素矩形检测</td></tr>
+      <tr><td><b>触控与可读</b></td><td>核心热区 ≥ <b>40×40px</b>；关键操作字号 ≥ <b>10px</b>；正文对比度 ≥ <b>7:1</b>，标签 ≥ 4.5:1</td><td>DOM 盒模型检查 + WCAG 对比度计算</td></tr>
+      <tr><td><b>AI 城主反馈</b></td><td>下令到回执 ≤ <b>300ms</b>；执行链三态可见；世界内调度线与集结点同步；受阻必有原因 + 一键修复</td><td>发令计时 + 固定种子回放对比日报</td></tr>
+      <tr><td><b>战场动态反馈</b></td><td>占领 ≤ 1.2s、建造 ≤ 1.4s、回运 ≤ 1.0s、指令 ≤ 1.1s；特效只走合成层；同屏世界粒子 ≤ 24</td><td>逐帧录屏 + 性能面板；30fps 下无明显掉帧</td></tr>
+      <tr><td><b>胜负仪式</b></td><td>完整仪式 ≤ <b>3.6s</b>；首次点击跳过不吞操作；胜利含徽章/评级/奖励/复盘，失败含 3 条转折与采纳建议</td><td>胜利与失败夹具各跑一遍，计时 + 交互录屏</td></tr>
+      <tr><td><b>转场与抽屉</b></td><td>弹窗 ≤ 280ms、抽屉 ≤ 280ms、页面转场 ≤ 320ms；Esc 逐层关闭无残留遮罩</td><td>动效计时 + Esc 连按状态断言</td></tr>
+      <tr><td><b>兼容与降级</b></td><td><code>prefers-reduced-motion</code> 下无位移缩放；横屏 844×390 与 720p 均无文本截断或按钮重叠</td><td>系统偏好模拟 + 双分辨率截图巡检</td></tr>
+      <tr><td><b>玩法零回归</b></td><td>不改玩法数值/经济口径/存档字段；既有 <code>uiId</code>、<code>#campaign-*</code> 与事件契约保持有效；<code>npm test</code> 全通过</td><td>运行现有 <code>npm test</code> 与自测契约</td></tr>
+    </table>
+  </section>
+
+  <!-- D 用例 -->
+  <section class="note-card" style="padding:16px 18px">
+    <h3>D · 关键验收用例</h3>
+    <table class="spec-table">
+      <tr><th>编号</th><th>操作步骤</th><th>预期结果</th></tr>
+      <tr><td>UC-01</td><td>进入第 6 关，按住摇杆移动并释放主技能</td><td>左列快条与顶栏次要资源 120ms 内退至 35% 不可点；英雄血条与技能环保持 100%；松手 1.5s 后恢复</td></tr>
+      <tr><td>UC-02</td><td>打开指挥台，选「敌军前哨」→ 钤印下达</td><td>先显示执行预案与兵力风险；下达后 300ms 内出钤印回执，世界出现虚线调度与集结点，三段步骤点推进</td></tr>
+      <tr><td>UC-03</td><td>机动额度 4 时下达需要 6 人的进攻令</td><td>执行链在「调度」段转赤铜红「卡住了 ?」，日报生成三联卡并给出「一键调至 8」</td></tr>
+      <tr><td>UC-04</td><td>工人背金回到王城，且金库比例 20%</td><td>金币弧线飞向顶栏、数字滚动 +增量、绿字上浮；金库胶囊金边闪动，数值按 20% 分流，与台账一致</td></tr>
+      <tr><td>UC-05</td><td>同时打开军务抽屉与靠近己方占点</td><td>点位工事条自动收起；关闭抽屉后若仍在 220 内则恢复，不出现双底栏重叠</td></tr>
+      <tr><td>UC-06</td><td>胜利结算弹出后立刻点击屏幕一次</td><td>直接跳到终态（奖励、复盘、按钮全可见），该次点击不被吞、不误触「下一关」</td></tr>
+      <tr><td>UC-07</td><td>在结算页连按 Esc 与在弹窗中按 Esc</td><td>每次只关一层；遮罩、焦点锁、<code>pointer-events</code> 完全释放</td></tr>
+      <tr><td>UC-08</td><td>开启系统「减少动态效果」后重开一局</td><td>所有位移/缩放动效变为 120ms 淡入，光柱与冲击波不播，功能与数值不受影响</td></tr>
+    </table>
+  </section>
+
+  <div class="note-card">
+    <h3>范围护栏 · 本设计不做什么</h3>
+    <p>不修改玩法规则、数值、经济口径、存档结构、平台/广告/云存档链路与既有事件契约；不新增第三套 UI 封装；不触碰其他子游戏、总策划文档与公共库。本文与所有设计稿仅作为视觉与交互验收依据。</p>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》UI 优化设计 · 交互与验收 · 仅设计稿，不含运行时代码修改</span>
+    <span><a href="00-cover.html">返回总览</a> · <a href="spec/UI设计规范.md">阅读 Markdown 规范 →</a></span>
+  </footer>
+</div>
+</body>
+</html>

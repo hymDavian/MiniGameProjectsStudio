@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《铁冠之下》UI 重设计 V2 · 总览</title>
+<link rel="stylesheet" href="../assets/v2.css">
+<style>
+  .cover-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+  .cover-card { display: block; text-decoration: none; color: var(--text); padding: 0; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--glass-soft); transition: transform .16s var(--ease-out), border-color .16s; }
+  .cover-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+  .thumb { height: 150px; position: relative; overflow: hidden; }
+  .thumb .mini { position: absolute; border-radius: var(--r-sm); background: var(--glass); border: 1px solid var(--line); }
+  .cover-body { padding: 12px 14px; }
+  .cover-body .c-title { font-size: 13px; font-weight: 800; }
+  .cover-body .c-sub { font-size: 10px; color: var(--text-3); margin-top: 3px; }
+  .t-hud { background: linear-gradient(160deg,#1B2E33,#0E181C); }
+  .t-menu { background: url('../assets/menu-keyart.webp') center/cover; }
+  .t-hall { background: linear-gradient(160deg,#1A2A30,#0E181C); }
+  .t-drawer { background: linear-gradient(160deg,#18262B,#0C1518); }
+  .t-over { background: linear-gradient(160deg,#1C2C30,#0E171A); }
+  .t-result { background: linear-gradient(160deg,#22303A,#0C1418); }
+  /* 缩略示意 */
+  .mini-avatar { left:12px; top:12px; width:34px; height:34px; border-radius:50%; }
+  .mini-res { left:56px; top:16px; height:18px; width:90px; }
+  .mini-obj { right:12px; top:16px; height:18px; width:86px; }
+  .mini-map { right:12px; top:42px; width:74px; height:46px; }
+  .mini-skill { right:12px; bottom:12px; width:30px; height:30px; border-radius:50%; }
+  .mini-dock { left:50%; bottom:12px; transform:translateX(-50%); height:30px; width:150px; border-radius:999px; }
+  .mini-tile { width:44px; height:44px; border-radius:10px; }
+  .mini-line { height:10px; border-radius:6px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · UI REDESIGN V2 · 2026-12-25</div>
+      <h1 class="sheet-title">铁冠之下 · 游戏感优先的 HUD 与界面重设计</h1>
+      <p class="sheet-sub">在保留现有全部功能可达性与信息量的前提下，参考热门 MOBA/RTS 手游的圆形技能团、悬浮指令与卡片网格，替换旧版工事钢板与表格布局；补齐分层、动效与转场设计。</p>
+    </div>
+    <div class="sheet-meta">基准 <b>844 × 390 横屏</b><br>对照 <b>../redesign/（V1 工事表格版）</b><br>性质 <b>设计稿 · 不改代码</b></div>
+  </div>
+
+  <div class="doc-grid" style="margin-bottom:18px">
+    <div class="doc-card"><b>① 主视口 HUD 常驻</b><p>头像弧条、资源胶囊、目标条、小地图、技能团、底部 Dock、摇杆区——高频一眼可见、单手可达。</p></div>
+    <div class="doc-card"><b>② 收拢进子界面</b><p>军令、军务、情报、配比、金库、科技、补给等低频/批量操作，从抽屉与弹窗进入，不占战场。</p></div>
+    <div class="doc-card"><b>③ 触发式提醒</b><p>遇袭告警、军令回执、受阻提示、掉落获取、大招就绪、波次逼近——事件驱动，限时自动收起。</p></div>
+    <div class="doc-card"><b>④ 长按悬浮提示</b><p>资源/技能/兵种/宝物/科技的释义与数值，长按或点按展开小字 tooltip，平时不占位。</p></div>
+  </div>
+
+  <div class="cover-grid">
+    <a class="cover-card" href="01-battle-hud.html">
+      <div class="thumb t-hud">
+        <div class="mini mini-avatar"></div><div class="mini mini-res"></div><div class="mini mini-obj"></div>
+        <div class="mini mini-map"></div><div class="mini mini-skill"></div><div class="mini mini-dock"></div>
+      </div>
+      <div class="cover-body"><div class="c-title">01 · 战斗 HUD</div><div class="c-sub">圆形技能团 · 头像弧条 · 左缘指令轨 · 专注退让态</div></div>
+    </a>
+    <a class="cover-card" href="02-main-menu.html">
+      <div class="thumb t-menu"></div>
+      <div class="cover-body"><div class="c-title">02 · 主菜单</div><div class="c-sub">主视觉铺底 · 阵营横排卡 · 主磁贴 + 副磁贴</div></div>
+    </a>
+    <a class="cover-card" href="03-hall-prepare.html">
+      <div class="thumb t-hall">
+        <div class="mini" style="left:12px;top:12px;width:120px;height:18px"></div>
+        <div class="mini" style="left:12px;top:40px;width:120px;height:30px"></div>
+        <div class="mini" style="left:148px;top:40px;width:150px;height:64px"></div>
+        <div class="mini" style="right:12px;top:40px;width:80px;height:64px"></div>
+      </div>
+      <div class="cover-body"><div class="c-title">03 · 战役大厅</div><div class="c-sub">选关 / 英雄 / 圣物天赋 · 卡片网格 · 横向 Tab</div></div>
+    </a>
+    <a class="cover-card" href="04-random-setup.html">
+      <div class="thumb t-hall">
+        <div class="mini" style="left:12px;top:14px;width:120px;height:48px"></div>
+        <div class="mini" style="left:142px;top:14px;width:120px;height:48px"></div>
+        <div class="mini" style="left:12px;top:72px;width:120px;height:48px"></div>
+        <div class="mini" style="right:12px;top:14px;width:90px;height:106px"></div>
+      </div>
+      <div class="cover-body"><div class="c-title">04 · 随机遭遇战配置</div><div class="c-sub">配置成组磁贴 · 右侧摘要与种子 · 唯一主钮</div></div>
+    </a>
+    <a class="cover-card" href="05-drawers.html">
+      <div class="thumb t-drawer">
+        <div class="mini" style="left:12px;right:12px;bottom:12px;height:96px"></div>
+      </div>
+      <div class="cover-body"><div class="c-title">05 · 局内抽屉</div><div class="c-sub">底部浮起面板 · Hub 卡片导航 · 金库 / 科技 / 情报</div></div>
+    </a>
+    <a class="cover-card" href="06-overlays.html">
+      <div class="thumb t-over">
+        <div class="mini" style="right:12px;top:14px;width:110px;height:56px"></div>
+        <div class="mini" style="left:12px;top:14px;width:110px;height:56px"></div>
+        <div class="mini" style="left:50%;bottom:12px;transform:translateX(-50%);width:170px;height:28px"></div>
+      </div>
+      <div class="cover-body"><div class="c-title">06 · 触发式浮层</div><div class="c-sub">目标卡 · 点位条 · 兵种板 · 装备确认 · 引导 · tooltip</div></div>
+    </a>
+    <a class="cover-card" href="07-result.html">
+      <div class="thumb t-result">
+        <div class="mini" style="left:50%;top:18px;transform:translateX(-50%);width:56px;height:56px;border-radius:50%"></div>
+        <div class="mini" style="left:12px;right:12px;bottom:16px;height:24px"></div>
+      </div>
+      <div class="cover-body"><div class="c-title">07 · 结算仪式</div><div class="c-sub">徽章评级 · 奖励错峰 · 数据/战报/复盘分页 · 胜负双态</div></div>
+    </a>
+    <a class="cover-card" href="../spec/01-信息分层与可达性.md">
+      <div class="thumb t-hall" style="display:flex;align-items:center;justify-content:center;font-size:30px">📋</div>
+      <div class="cover-body"><div class="c-title">设计规范文档</div><div class="c-sub">信息分层 · 可达性映射 · 视觉组件 · 动效转场</div></div>
+    </a>
+  </div>
+</div>
+<script src="../assets/v2.js"></script>
+</body>
+</html>

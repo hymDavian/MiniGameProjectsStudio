@@ -37,6 +37,35 @@ const STRUCTURE_ART = {
     mercenaryCamp: 'public/images/structures/building_merc_camp.webp',
     mercenaryCampLocked: 'public/images/structures/building_merc_camp.webp',
     spring: 'public/images/structures/building_spring.webp',
+    'wild-clan:keep': 'public/images/structures/building_wild-clan_keep.webp',
+    'wild-clan:barracks': 'public/images/structures/building_wild-clan_barracks.webp',
+    'wild-clan:stable': 'public/images/structures/building_wild-clan_stable.webp',
+    'wild-clan:abbey': 'public/images/structures/building_wild-clan_abbey.webp',
+    'wild-clan:siegeWorkshop': 'public/images/structures/building_wild-clan_siegeWorkshop.webp',
+    'wild-clan:granary': 'public/images/structures/building_wild-clan_granary.webp',
+    'wild-clan:tower': 'public/images/structures/building_wild-clan_tower.webp',
+    'wild-clan:wall': 'public/images/structures/building_wild-clan_wall.webp',
+    'bone-legion:keep': 'public/images/structures/building_bone-legion_keep.webp',
+    'bone-legion:barracks': 'public/images/structures/building_bone-legion_barracks.webp',
+    'bone-legion:taxOffice': 'public/images/structures/building_bone-legion_taxOffice.webp',
+    'bone-legion:abbey': 'public/images/structures/building_bone-legion_abbey.webp',
+    'bone-legion:tower': 'public/images/structures/building_bone-legion_tower.webp',
+    'bone-legion:granary': 'public/images/structures/building_bone-legion_granary.webp',
+    'bone-legion:wall': 'public/images/structures/building_bone-legion_wall.webp',
+    'wildwood:keep': 'public/images/structures/building_wildwood_keep.webp',
+    'wildwood:barracks': 'public/images/structures/building_wildwood_barracks.webp',
+    'wildwood:stable': 'public/images/structures/building_wildwood_stable.webp',
+    'wildwood:abbey': 'public/images/structures/building_wildwood_abbey.webp',
+    'wildwood:spring': 'public/images/structures/building_wildwood_spring.webp',
+    'wildwood:tower': 'public/images/structures/building_wildwood_tower.webp',
+    'wildwood:wall': 'public/images/structures/building_wildwood_wall.webp',
+    'magma-empire:keep': 'public/images/structures/building_magma-empire_keep.webp',
+    'magma-empire:barracks': 'public/images/structures/building_magma-empire_barracks.webp',
+    'magma-empire:siegeWorkshop': 'public/images/structures/building_magma-empire_siegeWorkshop.webp',
+    'magma-empire:pyromancerAcademy': 'public/images/structures/building_magma-empire_pyromancerAcademy.webp',
+    'magma-empire:abbey': 'public/images/structures/building_magma-empire_abbey.webp',
+    'magma-empire:tower': 'public/images/structures/building_magma-empire_tower.webp',
+    'magma-empire:wall': 'public/images/structures/building_magma-empire_wall.webp',
 };
 
 // 摆放参数：宽度按建筑自身的 w 乘系数，底边落在锚点下方 ground 像素处，与原来的地面接触线一致。
@@ -72,6 +101,9 @@ const FIT = {
     mercenaryCamp: { width: 1.05, ground: 22 },
     mercenaryCampLocked: { width: 1.05, ground: 22 },
     spring: { width: 1.0, ground: 16 },
+    siegeWorkshop: { width: 1.05, ground: 8 },
+    abbey: { width: 1.0, ground: 8 },
+    pyromancerAcademy: { width: 1.0, ground: 8 },
 };
 
 const images = {};
@@ -101,7 +133,7 @@ export function ensureStructureArt() {
 }
 
 // 建筑状态决定用哪张图：矿点按归属分亮/暗两版，其余建筑按种类取图。
-export function structureArtKey(structure) {
+export function structureArtKey(structure, factionId) {
     if (!structure) return '';
     if (structure.kind === 'mine' || structure.kind === 'homeMine') {
         return structure.kind === 'homeMine' || structure.team === 'player' ? 'mine' : 'mineLocked';
@@ -116,7 +148,16 @@ export function structureArtKey(structure) {
     if (structure.kind === 'market' || structure.kind === 'mercenaryCamp') {
         return structure.team === 'player' ? structure.kind : structure.kind + 'Locked';
     }
-    return STRUCTURE_ART[structure.kind] ? structure.kind : '';
+    const base = STRUCTURE_ART[structure.kind] ? structure.kind : '';
+    const faction = factionId ? String(factionId) : '';
+    if (!faction || faction === 'iron-crown') return base;
+    const playerOwned = structure.team === 'player';
+    const wildwoodSpring = faction === 'wildwood' && structure.kind === 'spring' && structure.team !== 'enemy';
+    if (playerOwned || wildwoodSpring) {
+        const key = faction + ':' + structure.kind;
+        if (STRUCTURE_ART[key]) return key;
+    }
+    return base;
 }
 
 const dimmedCache = {};
@@ -142,13 +183,14 @@ function dimmedSprite(key, image) {
     }
 }
 
-export function structureSprite(structure) {
-    const key = structureArtKey(structure);
+export function structureSprite(structure, factionId) {
+    const key = structureArtKey(structure, factionId);
     const image = key ? images[key] : null;
     if (!image) return null;
     const drawImage = key === 'marketLocked' || key === 'mercenaryCampLocked' ? dimmedSprite(key, image) : image;
     if (!drawImage) return null;
-    const fit = FIT[key] || { width: 1.0, ground: 10 };
+    const kind = structure && structure.kind;
+    const fit = FIT[key] || FIT[kind] || { width: 1.0, ground: 10 };
     const w = (structure.w || 200) * fit.width;
     const naturalWidth = drawImage.naturalWidth || drawImage.width || 1;
     const naturalHeight = drawImage.naturalHeight || drawImage.height || 1;

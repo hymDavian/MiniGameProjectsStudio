@@ -25,6 +25,9 @@ import { uiArtUrl } from './uiArt.js';
 import { setVaultRatio, playerGoldAvailable, playerAffordable, playerShortageText } from '../../systems/vaultCore.js';
 import { RESERVE_KINDS, reserveOf, setReserve, setReservePaused, citySpendPaused, aiAffordable, reserveBlocks } from '../../systems/reserveCore.js';
 import { pickContextTip, markContextTipSeen, contextTipStillValid } from '../../systems/contextTips.js';
+import { installV2Tooltips } from './v2Tooltip.js';
+
+const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // 强引导：只教六个真实动作；目标都是当前可见的具体控件。采运/台账/建造等改为情境提示，不再占强制主线。
 const GUIDE_VIEW = {
@@ -32,7 +35,7 @@ const GUIDE_VIEW = {
     camera: { target: '#campaign-camera-follow', title: '镜头回英雄', tip: '拖画面/点小地图看远处后，点这里回到英雄（不是部队跟随）' },
     quota: { target: '#cc-force-slider', title: '调整守备', tip: '拖左上角兵力条改守备与出战人数' },
     order: { target: '[data-hud-page="order"]', title: '下达军令', drawer: 'order', tip: '先把目标选成「敌军前哨」，再点进攻' },
-    follow: { target: '#cc-follow-btn', title: '部队跟随', tip: '点左上「部队跟随」；它不会自己推图' },
+    follow: { target: '#cc-follow-btn', title: '部队跟随', tip: '点左上「跟随」；它不会自己推图' },
     fight: { target: '#drill-shield', title: '施放主技能', tip: '靠近野怪，按住主技能预览、松开释放，或按 J' },
 };
 // 抽屉标题与归属：军务/情报是两个图标棋盘；旧页面保留为子页，返回键回到所属棋盘。
@@ -51,8 +54,14 @@ const POINT_ART = {
     market: 'icons/sy-ui-bag.svg',
     mercenaryCamp: 'characters/tgx/buildings/barracks.webp',
 };
-// 兵种面板左侧图标：优先用项目内完整兵种立绘（public/images/units），新阵营没有对应图时退回通用队伍图标。
-const UNIT_ART_IDS = ['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow'];
+// 兵种面板左侧图标：优先用项目内完整兵种立绘（public/images/units），缺图时退回通用队伍图标。
+const UNIT_ART_IDS = ['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow', 'spearman', 'priest', 'catapult', 'knight', 'militia', 'scout', 'ram', 'engineer', 'pyromancer', 'warlock'];
+const FACTION_UNIT_ART = {
+    'wild-clan': ['worker', 'axeman', 'thrower', 'wolf-rider', 'headhunter', 'shaman', 'beast'],
+    'bone-legion': ['worker', 'skeleton', 'bone-archer', 'ghoul', 'death-knight', 'crypt-witch', 'bone-golem'],
+    wildwood: ['worker', 'thorn-guard', 'stalker', 'treant', 'hawk-rider', 'druid', 'ancient-guardian'],
+    'magma-empire': ['worker', 'hammer-infantry', 'musketeer', 'mortar', 'siege-tank', 'sapper', 'fire-bomber', 'magma-beast'],
+};
 // 分点工事三选一：右侧图像按钮。箭塔/兵营/拒马都用项目已复制的 tgx 建筑图。
 const POINT_BUILD_ART = {
     tower: 'characters/tgx/buildings/point-tower.webp',
@@ -67,6 +76,34 @@ const HERO_PORTRAIT = {
         guard: 'images/heroes/hero_guard.webp',
         ranger: 'images/heroes/hero_ranger.webp',
         mage: 'images/heroes/hero_mage.webp',
+        cleric: 'images/heroes/hero_iron-crown_cleric.webp',
+        lancer: 'images/heroes/hero_iron-crown_lancer.webp',
+        gunner: 'images/heroes/hero_iron-crown_gunner.webp',
+        commander: 'images/heroes/hero_iron-crown_commander.webp',
+    },
+    'wild-clan': {
+        'blood-chief': 'images/heroes/hero_wild-clan_blood-chief.webp',
+        'wolf-mother': 'images/heroes/hero_wild-clan_wolf-mother.webp',
+        'prophet-shaman': 'images/heroes/hero_wild-clan_prophet-shaman.webp',
+        beastlord: 'images/heroes/hero_wild-clan_beastlord.webp',
+    },
+    'bone-legion': {
+        'bone-lord': 'images/heroes/hero_bone-legion_bone-lord.webp',
+        lich: 'images/heroes/hero_bone-legion_lich.webp',
+        'banshee-queen': 'images/heroes/hero_bone-legion_banshee-queen.webp',
+        'death-prince': 'images/heroes/hero_bone-legion_death-prince.webp',
+    },
+    wildwood: {
+        'wood-warden': 'images/heroes/hero_wildwood_wood-warden.webp',
+        'wind-runner': 'images/heroes/hero_wildwood_wind-runner.webp',
+        'arch-druid': 'images/heroes/hero_wildwood_arch-druid.webp',
+        'ancient-one': 'images/heroes/hero_wildwood_ancient-one.webp',
+    },
+    'magma-empire': {
+        'forge-prince': 'images/heroes/hero_magma-empire_forge-prince.webp',
+        'musket-captain': 'images/heroes/hero_magma-empire_musket-captain.webp',
+        'flame-priest': 'images/heroes/hero_magma-empire_flame-priest.webp',
+        'siege-lord': 'images/heroes/hero_magma-empire_siege-lord.webp',
     },
 };
 const HERO_FALLBACK_ICON = 'images/icon/generated_20261215_171841_ab0253.webp';
@@ -100,7 +137,6 @@ export class CampaignUi extends UiComponent {
         this.pointInteractable = null;
         // 金库弹窗当前页签（英雄金库 / 城主储备）；情境提示只存在本局 UI 状态。
         this.vaultOpen = false;
-        this.vaultTab = 'gold';
         this.contextTip = null;
         this.contextTipWorld = null;
         this.contextTipAt = 0;
@@ -133,7 +169,6 @@ export class CampaignUi extends UiComponent {
             vaultPop: q('campaign-vault-pop'), vaultBackdrop: q('campaign-vault-backdrop'), vaultClose: q('campaign-vault-close'),
             vaultPublic: q('campaign-vault-public'), vaultGoldBig: q('campaign-vault-gold-big'), vaultRatioLabel: q('campaign-vault-ratio-label'),
             vaultSlider: q('campaign-vault-slider'), vaultFoot: q('campaign-vault-foot'),
-            vaultTabs: Array.prototype.slice.call(this.el.querySelectorAll('[data-vault-tab]')),
             vaultPanes: Array.prototype.slice.call(this.el.querySelectorAll('[data-vault-pane]')),
             reservePause: q('campaign-reserve-pause'), reserveFoot: q('campaign-reserve-foot'),
             reserveRows: RESERVE_KINDS.reduce((rows, kind) => {
@@ -190,7 +225,8 @@ export class CampaignUi extends UiComponent {
             // 随机对战招兵按钮容器：按钮按当前阵营 randomBattle.units 动态生成，不再写死六个铁冠兵种。
             recruitButtons: q('campaign-recruit-buttons'),
             recruitNote: q('campaign-recruit-note'),
-            commandTarget: q('campaign-command-target'), commandState: q('campaign-command-state'),
+            commandTarget: q('campaign-command-target'), commandTargets: q('campaign-command-targets'),
+            commandState: q('campaign-command-state'),
             commandHint: q('campaign-command-hint'),
             commandFollow: q('campaign-command-follow'), commandAttack: q('campaign-command-attack'),
             commandDefend: q('campaign-command-defend'), commandRegroup: q('campaign-command-regroup'),
@@ -222,7 +258,7 @@ export class CampaignUi extends UiComponent {
             treasureCount: this.el.querySelector('[data-treasure-count]'),
             treasurePanel: q('cc-treasure-panel'),
             treasureRow: q('cc-treasure-row'),
-            pointMenu: q('cc-point-menu'), pointTitle: q('cc-point-title'), pointSub: q('cc-point-sub'), pointArt: q('cc-point-art'), pointActions: q('cc-point-actions'), pointBuilds: q('cc-point-builds'),
+            pointMenu: q('cc-point-menu'), pointClose: q('cc-point-close'), pointTitle: q('cc-point-title'), pointSub: q('cc-point-sub'), pointArt: q('cc-point-art'), pointActions: q('cc-point-actions'), pointBuilds: q('cc-point-builds'),
             accelerate: q('campaign-accelerate'), accelerateNote: q('campaign-accelerate-note'),
         };
         // 左上等级/经验徽章子元素（静默更新，避免每帧重建）。
@@ -263,6 +299,7 @@ export class CampaignUi extends UiComponent {
         this.buildTechTree();
         this.buildPlans();
         this.buildRecruitButtons();
+        this.refreshFactionHubArt();
         const relicPager = createPager(this.els.relics, { size: 12, label: '圣物' });
         if (this.els.relicPager && relicPager.nav) this.els.relicPager.appendChild(relicPager.nav);
         this.pagers = {
@@ -275,6 +312,7 @@ export class CampaignUi extends UiComponent {
         this.bindShell();
         this.showHallTab('levels');
         this.bind();
+        this.disposers.push(installV2Tooltips(parent && parent.nodeType === 1 ? parent : document.body));
         this.disposers.push(this.app.store.subscribe(() => this.renderHud()));
         this.disposers.push(this.app.state.subscribe(() => this.render()));
         this.disposers.push(this.app.events.on('campaign:settled', report => this.showResult(report)));
@@ -301,12 +339,27 @@ export class CampaignUi extends UiComponent {
             if (tab) this.showHallTab(tab.dataset.hallTab);
         });
         // 非 playing（暂停/结算/菜单）时 HUD 只作展示：不响应点击与键盘激活，避免在暂停面板下误开抽屉/金库。
-        this.on(this.els.dock, 'click', event => {
-            if (this.app.state.state !== 'playing') return;
-            const tab = event.target.closest('[data-hud-tab]');
-            if (tab) this.openDrawer(tab.dataset.hudTab);
-        });
-        if (this.els.more) this.on(this.els.more, 'click', () => { if (this.app.state.state === 'playing') this.openDrawer('more'); });
+        if (this.els.dock) {
+            const onDockClick = event => {
+                if (this.app.state.state !== 'playing') return;
+                const tab = event.target.closest('[data-hud-tab]');
+                if (!tab) return;
+                event.stopPropagation();
+                this.openDrawer(tab.dataset.hudTab);
+            };
+            this.els.dock.addEventListener('click', onDockClick, true);
+            this.disposers.push(() => this.els.dock.removeEventListener('click', onDockClick, true));
+        }
+        if (this.els.more) {
+            // 捕获阶段拦住冒泡：抽屉打开时点「补给」会先 openDrawer，若再冒泡到遮罩关闭逻辑，刚打开的补给页会被同一轮点击关掉。
+            const onMoreClick = event => {
+                if (this.app.state.state !== 'playing') return;
+                event.stopPropagation();
+                this.openDrawer('more');
+            };
+            this.els.more.addEventListener('click', onMoreClick, true);
+            this.disposers.push(() => this.els.more.removeEventListener('click', onMoreClick, true));
+        }
         if (this.els.drawerBack) this.on(this.els.drawerBack, 'click', () => {
             if (this.drawerParent) this.openDrawer(this.drawerParent);
             else this.closeDrawer();
@@ -368,8 +421,6 @@ export class CampaignUi extends UiComponent {
         if (this.els.vaultSlider) this.on(this.els.vaultSlider, 'input', event => this.applyVaultRatio(Number(event.target.value)));
         if (this.els.vaultPop) this.on(this.els.vaultPop, 'click', event => {
             // 只认弹窗内的按钮：.cc-layer 自身也带 data-vault-ratio 调试读数，不能用裸 [data-vault-ratio] 匹配祖先。
-            const tab = event.target.closest('button[data-vault-tab]');
-            if (tab) { this.showVaultTab(tab.dataset.vaultTab); return; }
             const preset = event.target.closest('button[data-vault-ratio]');
             if (preset) { this.applyVaultRatio(Number(preset.dataset.vaultRatio)); return; }
             const step = event.target.closest('button[data-reserve-step]');
@@ -377,6 +428,17 @@ export class CampaignUi extends UiComponent {
         });
         if (this.els.reservePause) this.on(this.els.reservePause, 'change', () => this.applyReservePause(this.els.reservePause.checked));
         if (this.els.contextClose) this.on(this.els.contextClose, 'click', () => this.hideContextTip());
+        this.on(this.el, 'click', event => {
+            if (this.app.state.state !== 'playing' || !this.el.classList.contains('cc-drawer-open')) return;
+            if (this.els.drawer && this.els.drawer.hidden) {
+                this.el.classList.remove('cc-drawer-open');
+                return;
+            }
+            // 点 HUD 控件是操作该控件：补给/金库/左列/小地图/资源条等不走遮罩关闭，避免刚打开的面板被同一轮点击收起。
+            if (event.target.closest('.cc-drawer, .cc-sketch-foot, #campaign-vault-pop, #cc-point-menu, #campaign-more, #campaign-vault, .cc-left-stack, .cc-minimap-rail, .cc-res, .cc-target-card, .cc-mix-modal, .cc-more-btn')) return;
+            this.closeDrawer();
+        });
+        this.on(window, 'keydown', event => this.onHudEscape(event));
     }
     toggleVault() {
         if (!this.els.vaultPop) return;
@@ -388,25 +450,12 @@ export class CampaignUi extends UiComponent {
             this.hideContextTip();
             this.els.vaultPop.hidden = false;
             this.vaultOpen = true;
-            this.showVaultTab(this.vaultTab || 'gold');
             this.renderVault(this.app.store.get());
         }
     }
     closeVault() {
         if (this.els.vaultPop) this.els.vaultPop.hidden = true;
         this.vaultOpen = false;
-    }
-    // 金库弹窗两页签：英雄金库（只读比例/工人金）与城主储备（四项储备线 + 暂停花费）。
-    showVaultTab(name) {
-        const tab = name === 'reserve' ? 'reserve' : 'gold';
-        this.vaultTab = tab;
-        (this.els.vaultTabs || []).forEach(button => {
-            const active = button.dataset.vaultTab === tab;
-            button.classList.toggle('is-active', active);
-            button.setAttribute('aria-selected', String(active));
-        });
-        (this.els.vaultPanes || []).forEach(pane => { pane.hidden = pane.dataset.vaultPane !== tab; });
-        if (this.els.vaultPop && !this.els.vaultPop.hidden) this.renderVault(this.app.store.get());
     }
     applyReserveStep(kind, delta) {
         if (RESERVE_KINDS.indexOf(kind) === -1 || !Number.isFinite(delta)) return;
@@ -475,6 +524,30 @@ export class CampaignUi extends UiComponent {
         const parent = group.querySelector('[data-nav-parent]');
         if (parent) parent.setAttribute('aria-expanded', String(open));
     }
+    syncCommandTargetChips() {
+        const select = this.els.commandTarget;
+        const box = this.els.commandTargets;
+        if (!select || !box) return;
+        const playing = !select.disabled;
+        const options = Array.from(select.options);
+        const key = options.map(option => option.value + '\u0001' + option.textContent).join('\u0002');
+        if (box.dataset.chipKey !== key) {
+            box.dataset.chipKey = key;
+            box.innerHTML = options.map(option => {
+                const value = option.value;
+                const disabled = !playing || !value;
+                const active = value && value === select.value;
+                return '<button type="button" class="cc-chip cc-command-chip' + (active ? ' is-active' : '') + '" data-command-target="' + esc(value) + '"'
+                    + (disabled ? ' disabled' : '') + '>' + esc(option.textContent) + '</button>';
+            }).join('');
+            return;
+        }
+        box.querySelectorAll('.cc-command-chip').forEach(chip => {
+            const value = chip.dataset.commandTarget;
+            chip.classList.toggle('is-active', Boolean(value && value === select.value));
+            chip.disabled = !playing || !value;
+        });
+    }
     openDrawer(name, parent) {
         if (!this.els.drawer) return;
         if (this.hudTab === name && !parent) { this.closeDrawer(); return; }
@@ -497,7 +570,7 @@ export class CampaignUi extends UiComponent {
         this.hudTab = '';
         this.drawerParent = '';
         if (this.els.drawer) this.els.drawer.hidden = true;
-        this.el.classList.remove('cc-drawer-open');
+        if (this.el) this.el.classList.remove('cc-drawer-open');
         if (this.els.dock) this.els.dock.querySelectorAll('[data-hud-tab]').forEach(tab => tab.classList.remove('is-active'));
         if (this.els.more) this.els.more.classList.remove('is-active');
     }
@@ -656,8 +729,20 @@ export class CampaignUi extends UiComponent {
             // 目标只是本地选择，点击命令按钮后才交给战役系统验证并发令。
             this.selectedCommandTarget = event.target.value;
             this.commandTargetManual = true;
+            this.syncCommandTargetChips();
             this.renderHud();
         });
+        if (this.els.commandTargets) {
+            this.on(this.els.commandTargets, 'click', event => {
+                if (this.app.state.state !== 'playing') return;
+                const chip = event.target.closest('[data-command-target]');
+                if (!chip || chip.disabled) return;
+                const select = this.els.commandTarget;
+                if (!select || select.value === chip.dataset.commandTarget) return;
+                select.value = chip.dataset.commandTarget;
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+        }
         const commands = {
             follow: this.els.commandFollow, attack: this.els.commandAttack,
             defend: this.els.commandDefend, regroup: this.els.commandRegroup,
@@ -708,6 +793,7 @@ export class CampaignUi extends UiComponent {
             if (!button || button.disabled) return;
             emit('campaign:extension', { action: 'discard', slot: button.dataset.gearDrop });
         });
+        if (this.els.pointClose) this.on(this.els.pointClose, 'click', () => this.closePointMenu());
         if (this.els.pointMenu) this.on(this.els.pointMenu, 'click', event => {
             const button = event.target.closest('[data-point-action]');
             if (!button || button.disabled) return;
@@ -771,6 +857,7 @@ export class CampaignUi extends UiComponent {
         this.on(this.els.result, 'click', event => {
             const button = event.target.closest('button');
             if (!button) return;
+            if (button.id === 'campaign-result-skip') { this.skipResultRitual(); return; }
             if (button.id === 'campaign-result-next') {
                 const world = this.app.store.get();
                 this.progress = this.app.progress || getSharedProgress();
@@ -841,7 +928,31 @@ export class CampaignUi extends UiComponent {
         this.buildTechTree();
         this.buildPlans();
         this.buildRecruitButtons();
+        this.refreshFactionHubArt();
         if (this.pagers && this.pagers.relics && this.pagers.relics.first) this.pagers.relics.first();
+    }
+    refreshFactionHubArt() {
+        if (!this.el) return;
+        const faction = this.contentFactionId || activeFactionId(this.progress);
+        const fallback = {
+            tower: 'characters/tgx/buildings/tower.webp',
+            barracks: 'characters/tgx/buildings/barracks.webp',
+            keep: 'characters/tgx/buildings/keep.webp',
+        };
+        this.el.querySelectorAll('[data-hub-building]').forEach(img => {
+            const kind = img.getAttribute('data-hub-building');
+            let url = '';
+            if (faction && faction !== 'iron-crown') {
+                url = uiArtUrl('characters/tgx/buildings/' + faction + '-' + kind + '.webp');
+            }
+            if (!url) url = uiArtUrl(fallback[kind] || '');
+            if (url) img.src = url;
+        });
+        const heroImg = this.el.querySelector('img[data-hub-hero]');
+        if (heroImg) {
+            const heroId = (this.progress && this.progress.hero) || '';
+            heroImg.src = heroPortrait(faction, heroId);
+        }
     }
     buildLevels() {
         this.els.levels.innerHTML = this.content.levels.map(level => `
@@ -943,7 +1054,6 @@ export class CampaignUi extends UiComponent {
         if (!box) return;
         const factionId = activeFactionId(this.progress);
         const kinds = randomBattleUnitsOf(factionId);
-        const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         box.innerHTML = kinds.map(kind => `<button class="cc-order" id="campaign-recruit-${esc(kind)}" data-recruit-kind="${esc(kind)}" type="button" hidden></button>`).join('');
         this.recruitRefs = kinds.map(kind => ({ kind, button: box.querySelector('[data-recruit-kind="' + esc(kind) + '"]') }));
     }
@@ -965,9 +1075,18 @@ export class CampaignUi extends UiComponent {
         const pool = unitsOf(activeFactionId(this.progress));
         const kindsAll = this.content.mixKinds.map(kind => Object.assign({}, kind, { type: pool[kind.id] || {} }));
         const worker = { id: 'worker', name: '工人', type: pool.worker || {}, workerOnly: true };
-        const unitArt = id => (activeFactionId(this.progress) === 'iron-crown' && UNIT_ART_IDS.indexOf(id) !== -1)
-            ? publicAsset('images/units/unit_ally_' + id + '.webp')
-            : uiArtUrl('icons/sy-ui-party.svg');
+        const unitArt = id => {
+            const faction = activeFactionId(this.progress);
+            if (faction === 'iron-crown') {
+                return UNIT_ART_IDS.indexOf(id) !== -1
+                    ? publicAsset('images/units/unit_ally_' + id + '.webp')
+                    : uiArtUrl('icons/sy-ui-party.svg');
+            }
+            const known = FACTION_UNIT_ART[faction] || [];
+            return known.indexOf(id) !== -1
+                ? publicAsset('images/units/unit_ally_' + faction + '_' + id + '.webp')
+                : uiArtUrl('icons/sy-ui-party.svg');
+        };
         const card = (kind, locked) => `<button class="cc-unit-card${kind.workerOnly ? ' is-worker' : ''}" type="button" data-unit-card="${kind.id}" id="cc-unit-card-${kind.id}"${locked ? ' disabled' : ''} title="${kind.name}">`
             + `<img class="cc-unit-art" src="${unitArt(kind.id)}" alt="" loading="lazy" draggable="false">`
             + `<b>${kind.name}</b><small class="cc-unit-level" id="cc-unit-level-${kind.id}">${kind.workerOnly ? '工' : '停'}</small>`
@@ -1470,6 +1589,7 @@ export class CampaignUi extends UiComponent {
             if (this.els.contextArt) this.els.contextArt.innerHTML = images.map(src => '<img class="cc-context-img" src="' + src + '" alt="">').join('');
         }
         el.dataset.tip = tip.id || '';
+        el.classList.remove('is-alert');
         el.hidden = false;
     }
     renderContextTip(world, state) {
@@ -2569,6 +2689,7 @@ export class CampaignUi extends UiComponent {
         set(this.els.commandState, '当前命令：' + (command.label || '—'));
         set(this.els.commandHint, (selected ? '当前目标：' + selected.name + (selected.team === 'enemy' ? '（敌方，只能进攻）' : '（可驻守）') + '。' : '')
             + '进攻只打所选敌方建筑，驻守只守所选己方、盟友或野外点位；选中野外点位再点驻守，机动部队会开进去占领。守备额度内的兵始终留守王城。');
+        this.syncCommandTargetChips();
     }
     paintRandomMinimap(world) {
         const canvas = this.els.minimap;
@@ -2892,6 +3013,7 @@ export class CampaignUi extends UiComponent {
         }
         const hint = hints.join(' ');
         if (this.els.commandHint.textContent !== hint) this.els.commandHint.textContent = hint;
+        this.syncCommandTargetChips();
         return selected;
     }
     // 兵种配比弹窗：原来压在「部队」抽屉里的配比表，改成点左上角「兵种」才展开的浮层。
@@ -3059,6 +3181,36 @@ export class CampaignUi extends UiComponent {
     togglePointMenu() {
         // 只有站在已占领点位旁时，交互按钮才能开合这个操作面板。
         if (this.pointInteractable) this.pointMenuOpen = !this.pointMenuOpen;
+    }
+    closePointMenu() {
+        this.pointMenuOpen = false;
+        if (this.els.pointMenu) this.els.pointMenu.hidden = true;
+    }
+    // V2 关闭链：Esc / 点抽屉遮罩 一次只收一层（金库 → 兵种板 → 情境提示 → 目标卡 → 点位条 → 抽屉子页 → 抽屉）。
+    onHudEscape(event) {
+        if (!event || event.key !== 'Escape') return;
+        if (this.handleHudEscape()) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    }
+    handleHudEscape() {
+        if (this.hallOpen || !this.els.hud || this.els.hud.hidden) return false;
+        const world = this.app.store.get();
+        if (!world || (world.mode !== 'campaign' && world.mode !== 'random')) return false;
+        if (this.els.result && !this.els.result.hidden) return false;
+        if (this.app.state.state !== 'playing') return false;
+        if (this.els.vaultPop && !this.els.vaultPop.hidden) { this.closeVault(); return true; }
+        if (this.els.mixModal && !this.els.mixModal.hidden) { this.toggleMixModal(false); return true; }
+        if (this.els.contextTip && !this.els.contextTip.hidden) { this.hideContextTip(); return true; }
+        if (this.els.targetCard && !this.els.targetCard.hidden) {
+            this.app.events.emit('target:mark', { action: 'clear' });
+            return true;
+        }
+        if (this.pointMenuOpen && this.els.pointMenu && !this.els.pointMenu.hidden) { this.closePointMenu(); return true; }
+        if (this.hudTab && this.drawerParent) { this.openDrawer(this.drawerParent); return true; }
+        if (this.hudTab) { this.closeDrawer(); return true; }
+        return false;
     }
     renderPointMenu(world, state) {
         const box = this.els.pointMenu;
@@ -3293,6 +3445,11 @@ export class CampaignUi extends UiComponent {
         this.renderHall();
         this.els.result.hidden = false;
         document.documentElement.classList.add('ic-result-open');
+        this.els.result.classList.remove('is-reveal', 'is-ritual-skip');
+        void this.els.result.offsetWidth;
+        this.els.result.classList.add('is-reveal');
+        this.els.result.classList.toggle('is-win', report.result === 'victory');
+        this.els.result.classList.toggle('is-loss', report.result !== 'victory');
         this.els.resultTitle.textContent = report.result === 'victory' ? '战役胜利' : '战役失败';
         this.els.resultCause.textContent = report.cause;
         const world = this.app.store.get();
@@ -3306,7 +3463,7 @@ export class CampaignUi extends UiComponent {
             // 结算报告里摊开本局成长去向；report.growth / report.mastery 由 settleRoster 生成，不能只存在存档里。
             report.growth || '',
             report.mastery || '',
-        ].filter(Boolean).map(text => `<li>${text}</li>`);
+        ].filter(Boolean).map((text, index) => '<li class="' + (index < 3 ? 'cc-result-card' : '') + '">' + text + '</li>');
         this.els.resultList.innerHTML = rows.join('');
         // 日报不猜因果：本局真实事件进战报分页，一屏三条翻页看全，不再滚动。
         this.els.resultLedger.innerHTML = (report.ledger || []).map(item => `<p class="cc-ledger-row"><b>${item.t} 秒</b><span>${item.text}</span></p>`).join('') || '<p class="cc-hint">本局没有额外记录。</p>';
@@ -3316,8 +3473,14 @@ export class CampaignUi extends UiComponent {
         nextButton.textContent = nextOpen ? '回大厅选下一关' : currentLevel >= this.content.levels.length ? '已是最后一关' : '先完成本关';
     }
     hideResult() {
-        if (this.els && this.els.result) this.els.result.hidden = true;
+        if (this.els && this.els.result) {
+            this.els.result.hidden = true;
+            this.els.result.classList.remove('is-reveal', 'is-ritual-skip', 'is-win', 'is-loss');
+        }
         document.documentElement.classList.remove('ic-result-open');
+    }
+    skipResultRitual() {
+        if (this.els && this.els.result) this.els.result.classList.add('is-ritual-skip');
     }
     updateFrame() {
         // HUD 由 store 订阅统一刷新（每帧一次）；这里不再重复 renderHud，避免重绘两份 DOM。

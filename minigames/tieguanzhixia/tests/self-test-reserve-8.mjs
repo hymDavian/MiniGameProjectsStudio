@@ -74,7 +74,8 @@ const vaultCore = await import('../src/systems/vaultCore.js');
 const { readBattleConfig } = await import('../src/config/ironCrown.js');
 const { generateRandomBattleMap } = await import('../src/world/randomBattleMap.js');
 const { deriveSceneMap } = await import('../src/world/sceneMap.js');
-const { pointBuildChoice } = await import('../src/config/campaign.js');
+const { pointBuildChoice, KEEP_TOWER_RULES } = await import('../src/config/campaign.js');
+const { scaledTowerCost } = await import('../src/systems/factionSpecialization.js');
 
 const BATTLE_CONFIG = readBattleConfig();
 const WL = reg.metaWhitelistOf('iron-crown');
@@ -266,8 +267,10 @@ async function runCampaignTests() {
         const buildMsg = campaign.buildTower(w);
         eq(buildMsg, '', '暂停中玩家仍可修箭塔');
         assert(w.structures.some(item => item.kind === 'tower' && item.alive), '王城箭塔已落成');
+        const towerCost = scaledTowerCost(w, KEEP_TOWER_RULES.cost);
+        const publicGold = Math.max(0, towerCost.gold - 30);
         eq(w.vault.gold, 0, '玩家修塔先用金库 30');
-        eq(w.resources.gold, 70, '剩余 30 金走公共库存（100-30=70）');
+        eq(w.resources.gold, 100 - publicGold, '剩余造价走公共库存（含铁冠箭塔折扣）');
         assert(Number(w.economy.spentGold || 0) > beforeBuild, '玩家修塔扣费记台账');
         // 恢复后继续花钱：给足资源让 AI 能重新开工（玩家刚修塔消耗后的库存本来就不够训练/发展）。
         w.resources = { gold: 999, wood: 999, stone: 999, food: 999 };
@@ -420,12 +423,13 @@ async function runUiTests() {
     const ui = readSource('src/ui/game/CampaignUi.js');
     const css = readSource('src/ui/game/campaign.css');
     const contract = readSource('src/self-test/projectSelfTestContract.js');
-    await test('D1 布局：保留 hero vault 全部旧 ID；新增 tab 两页签 + 四项储备行 + 暂停开关；0 = 不设文案', () => {
+    await test('D1 布局：保留 hero vault 全部旧 ID；双栏同屏 + 四项储备行 + 暂停开关；0 = 不设文案', () => {
         assert(/id="campaign-vault"/.test(layout) && /id="campaign-vault-pop"/.test(layout), '保留金库 chip/pop');
         assert(/id="campaign-vault-slider"/.test(layout) && /id="campaign-vault-ratio"/.test(layout), '保留金库滑条/标签');
         assert(/data-vault-ratio="0"/.test(layout) && /data-vault-ratio="100"/.test(layout), '保留比例预设');
-        assert(/data-vault-tab="gold"/.test(layout) && /data-vault-tab="reserve"/.test(layout), '两页签');
-        assert(/data-vault-pane="gold"/.test(layout) && /data-vault-pane="reserve" hidden/.test(layout), '两个 pane，储备默认隐藏');
+        assert(!/data-vault-tab=/.test(layout), '已移除顶部页签');
+        assert(/cc-vault-bodies/.test(layout), '金库双栏容器');
+        assert(/data-vault-pane="gold"/.test(layout) && /data-vault-pane="reserve"/.test(layout) && !/data-vault-pane="reserve" hidden/.test(layout), '两 pane 同屏可见');
         assert(/data-reserve-row="' \+ item\[0\] \+ '"/.test(layout), '储备行由 item[0] 生成');
         assert(/id="campaign-reserve-value-' \+ item\[0\] \+ '"/.test(layout), '储备值由 item[0] 生成');
         assert(/id="campaign-reserve-stock-' \+ item\[0\] \+ '"/.test(layout), '公共库存由 item[0] 生成');
@@ -436,9 +440,9 @@ async function runUiTests() {
         assert(/0 = 不设/.test(layout), '文案写 0=不设');
         assert(/城主只花储备线以上的公共库存/.test(layout), '文案写城主线语义');
     });
-    await test('D2 接线：CampaignUi import reserveCore；tab/step/pause 绑定；renderVault 实时回填；store.mutate 改局内状态', () => {
+    await test('D2 接线：CampaignUi import reserveCore；step/pause 绑定；renderVault 实时回填；store.mutate 改局内状态', () => {
         assert(/from '\.\.\/\.\.\/systems\/reserveCore\.js'/.test(ui), 'import reserveCore');
-        assert(/data-vault-tab/.test(ui) && /showVaultTab/.test(ui), 'tab 绑定');
+        assert(!/showVaultTab/.test(ui) && !/data-vault-tab/.test(ui), '无页签切换逻辑');
         assert(/data-reserve-step/.test(ui) && /applyReserveStep/.test(ui), '储备步进绑定');
         assert(/applyReservePause/.test(ui) && /campaign-reserve-pause/.test(ui), '暂停绑定');
         assert(/setReserve\(world, kind, current \+ delta\)/.test(ui), '步进写入 setReserve');
@@ -447,12 +451,12 @@ async function runUiTests() {
         assert(/aiAffordable/.test(ui) && /reserveBlocks/.test(ui) && /const paused = citySpendPaused\(world\);/.test(ui) && /blockedReason\(node\.cost\)/.test(ui), '科技树/读数使用城主线/暂停判断');
         // 回归：.cc-layer 自身也带 data-vault-ratio 调试读数，点击弹窗内任意位置不能被误当成比例预设。
         assert(/closest\('button\[data-vault-ratio\]'\)/.test(ui) && !/closest\('\[data-vault-ratio\]'\)/.test(ui), '比例预设只匹配弹窗按钮，不匹配 .cc-layer 祖先');
-        assert(/closest\('button\[data-vault-tab\]'\)/.test(ui) && /closest\('button\[data-reserve-step\]'\)/.test(ui), '页签/步进只匹配按钮');
+        assert(/closest\('button\[data-reserve-step\]'\)/.test(ui), '储备步进只匹配按钮');
         assert(/campaign-reserve-foot|reserveFoot/.test(ui), '储备状态脚注');
         assert(!/saveJson|loadJson/.test(ui), 'UI 不写新存档');
     });
-    await test('D3 CSS/契约：页签/储备网格/暂停/步进/390 短屏紧凑；contract 新目标；无新存档键', () => {
-        assert(/\.cc-vault-tabs \{/.test(css) && /\.cc-vault-tab\.is-active/.test(css), '页签样式');
+    await test('D3 CSS/契约：双栏/储备网格/暂停/步进/390 短屏紧凑；contract 新目标；无新存档键', () => {
+        assert(/\.cc-vault-bodies \{/.test(css), '金库双栏布局');
         assert(/\.cc-reserve-grid \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/.test(css), '2x2 储备网格');
         assert(/\.cc-reserve-pause \{/.test(css) && /\.cc-reserve-stepper button \{/.test(css), '暂停/步进样式');
         assert(/@media \(max-height: 560px\) \{[\s\S]{0,500}\.cc-reserve-grid/.test(css), '短屏紧凑');

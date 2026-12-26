@@ -6,6 +6,7 @@ import { pushLog } from './randomBattleOrders.js';
 import { recordSpending, recordWorkerCargoLoss } from './economyCore.js';
 import { stepWorkerCargo } from './workerAI.js';
 import { vaultAfterDeposit } from './vaultCore.js';
+import { isBoneLegionPlayer, updateBoneWorker } from './factionCorpses.js';
 
 const ARRIVE = 34;
 const WORK_STATE = { gold: 'gatherGold', wood: 'chop', stone: 'quarry', food: 'harvest' };
@@ -320,11 +321,20 @@ export function updateBattleEconomy(world, dt) {
         e.deliveries = e.deliveries.filter(event => event.life > 0);
     }
     stepHiring(world, dt);
-    stepDispatch(world, dt);
-    for (let i = 0; i < world.allies.length; i++) {
-        const unit = world.allies[i];
-        if (!unit.alive || unit.kind !== 'worker') continue;
-        stepWorker(world, unit, dt);
+    if (isBoneLegionPlayer(world)) {
+        if (world.dispatch) world.dispatch.note = '掘墓工只收战场尸体，运回王城换成金木石粮；墓场会持续产出尸体。';
+        for (let i = 0; i < world.allies.length; i++) {
+            const unit = world.allies[i];
+            if (!unit.alive || unit.kind !== 'worker') continue;
+            updateBoneWorker(world, unit, dt);
+        }
+    } else {
+        stepDispatch(world, dt);
+        for (let i = 0; i < world.allies.length; i++) {
+            const unit = world.allies[i];
+            if (!unit.alive || unit.kind !== 'worker') continue;
+            stepWorker(world, unit, dt);
+        }
     }
     // 只报真实卸货算出来的平均速度，界面与结算都认这一份。
     if (world.income) {

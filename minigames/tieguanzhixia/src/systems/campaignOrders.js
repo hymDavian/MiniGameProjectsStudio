@@ -1,5 +1,6 @@
 // 目标指挥只影响机动部队；守备与城主生产不被玩家接管。
 import { pointGuardPostByRole, FOG_RULES } from '../config/campaign.js';
+import { supportAdjustedStation, scoutPatrolStation } from './formationAi.js';
 import { campaignLineOfSight } from '../world/campaignSight.js';
 const names = { keep: '王城', mine: '银脉矿点', outpost: '敌军前哨', nest: '敌方主寨', lumberCamp: '河湾林场', pass: '商路关隘' };
 export function campaignTargetVisible(world, target) {
@@ -54,6 +55,9 @@ export function campaignEnemyVisible(world, target) {
 // 本关胜利目标不等于部队当前攻击点：默认先选仍存活的前哨，不直接跳主寨。
 export function defaultCampaignCommandTarget(world) {
     if (world.objective.type === 'capture') return 'mine';
+    if (world.objective.type === 'fortify') return 'pass';
+    if (world.objective.type === 'multihold') return 'mine';
+    if (world.objective.type === 'ambush') return 'outpost';
     if (world.objective.type === 'survive') return 'keep';
     const outpost = world.structures.find(item => item.kind === 'outpost' && item.alive && item.team === 'enemy');
     if (outpost) return 'outpost';
@@ -105,27 +109,34 @@ export function setCampaignCommand(world, type, targetId) {
 
 export function campaignOrderAnchor(world, unit) {
     const keep = world.structures.find(item => item.kind === 'keep');
+    const command = world.command;
     // R5-3 分点守备：分点驻军只站自己的分点——玩家给机动部队下的命令也不动它们，
     // 只有玩家点「回归机动部队」才会改回机动；分点丢了就先回王城。
     const post = pointGuardPostByRole(unit.role);
     if (post) return world.structures.find(item => item.kind === post.kind && item.alive) || keep;
-    if (unit.role === 'guard' || world.ai.defend) return keep;
-    const command = world.command;
+    if (unit.role === 'guard' || world.ai.defend) {
+        if (world.trial && command.type === 'follow' && unit.kind !== 'worker') return world.hero.down ? keep : world.hero;
+        return keep;
+    }
     if (command.type === 'follow') return world.hero.down ? keep : world.hero;
     return world.structures.find(item => item.kind === command.targetId) || keep;
 }
 
-export function campaignStation(world, unit) {
-    const anchor = campaignOrderAnchor(world, unit);
+function campaignStationBase(world, unit, anchor) {
     if (!anchor) return { x: unit.x, y: unit.y };
     const index = Number(unit.id.split(':')[1]) || 0;
     const angle = (index % 12) / 12 * Math.PI * 2;
     if (anchor.kind === 'keep') return { x: anchor.x + 245 + Math.cos(angle) * 95, y: anchor.y + 140 + Math.sin(angle) * 75 };
     if (anchor === world.hero) return { x: anchor.x + Math.cos(angle) * 100, y: anchor.y + Math.sin(angle) * 85 };
-    // 矿点的场景碰撞体在中心上方；守卫站在南侧弧内，仍处于占领半径中。
     if (anchor.kind === 'mine') {
         const arc = Math.PI * 0.12 + (index % 12) / 11 * Math.PI * 0.76;
         return { x: anchor.x + Math.cos(arc) * 145, y: anchor.y + Math.sin(arc) * 125 };
     }
     return { x: anchor.x + Math.cos(angle) * ((anchor.radius || 100) + 70), y: anchor.y + Math.sin(angle) * ((anchor.radius || 100) + 70) };
+}
+
+export function campaignStation(world, unit) {
+    const anchor = campaignOrderAnchor(world, unit);
+    const base = campaignStationBase(world, unit, anchor);
+    return scoutPatrolStation(world, unit, supportAdjustedStation(world, anchor, base, unit));
 }

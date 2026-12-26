@@ -4,9 +4,13 @@
 // 注意：本文件不 import config/campaign.js 之外的系统代码；config/campaign.js 也不能 import 本文件（避免 registry↔campaign 新环）。
 
 import ironCrown from './ironCrown/index.js';
+import wildClan from './wildClan/index.js';
+import boneLegion from './boneLegion/index.js';
+import wildwood from './wildwood/index.js';
+import magmaEmpire from './magmaEmpire/index.js';
 import { ATTACK_TYPES, ARMOR_TYPES, UNIT_ROLES, FORMATIONS, BEHAVIORS } from '../shared/combat.js';
 
-export const FACTION_REGISTRY = [ironCrown].map(def => ({
+export const FACTION_REGISTRY = [ironCrown, wildClan, boneLegion, wildwood, magmaEmpire].map(def => ({
     id: def.factionId,
     name: def.name,
     title: def.title,

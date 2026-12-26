@@ -10,7 +10,7 @@
 
 - `data/classes.js` 的 `CLASSES` 与基线一致：`sorceress` 法师、`paladin` 圣骑士、`berserker` 狂战士、`druid` 德鲁伊。每职业 4 槽，每槽 `original` 加一条分支；“4 个主动技能”指原路线，狂战士可把其中两槽换成被动。普攻 `basic` 和职业被动 `passive` 没有独立技能键，不计入 16 个技能。
 - `player.js` 的 `createProfile` / `sanitizeProfile` 均产出版本 7；`worldSaveCore.js` 本地和云端槽负载版本均为 3。`src/config/game.json` 经 `tuning.js` 读取，层数上限 99。
-- `data/items.js` 的 20 件暗金、5 套装备与基线一致。坚誓壁垒 4 件，其余每套 3 件，无狂战士独立主题套。主题不是硬性职业限制；例如狼主契约的杖允许法师和德鲁伊使用。
+- `data/items.js` 的 33 件暗金、6 套装备共 24 部件。现有套装断点统一为 2/4：四套 3 件雏形各补到 4 件，坚誓壁垒维持 4 件，狂战「血掠者」为 4 件雏形；6 件完整奖励预留未发。主题不是硬性职业限制；例如狼主契约的杖允许法师和德鲁伊使用。
 - `data/blessings.js` 注册普通、稀有、史诗、传说、诅咒五档，配方数依次为 17、16、9、3、**0**。诅咒宝箱不是诅咒祝福。目录中零引用的原子是预留项，不是缺失引用。
 - `data/monsters.js` 与 `data/quests.js`、`world.js` 联查：1～9 层先查章节固定首领，不能直接用 `pickBoss` 推主线。10～99 层轮换全部 7 位；`ethelin`、`sevil` 仅进无尽。`data/bossLoot.js` 只绑定 5 位主线首领的专属暗金，另外两位未配专属，不代表没有普通掉落。
 
@@ -55,19 +55,20 @@
 
 ## 自动核对结果
 
-档案版本 7，本地/云端槽负载 3/3，层数上限 99。职业 4，技能 16 / 分支 32 / 图标 16，底材 48，暗金 20，套装 5 / 部件 16，符文之语 13，符文 33，宝石 6×5，怪物 18，首领 7 / 能力 23 条 7 种，祝福 45 / 原子 42 种被引用、目录 56 种。
+档案版本 7，本地/云端槽负载 3/3，层数上限 99。职业 4，技能 16 / 分支 36 / 图标 16，底材 48，暗金 33，套装 6 / 部件 24，符文之语 13，符文 33，宝石 6×5，怪物 18，首领 7 / 能力 23 条 7 种，祝福 45 / 原子 42 种被引用、目录 56 种。
 
-- druid/oak_sage/nature_spirit 的 nature 不在 ELEMENTS 元素目录；当前为治疗/移速召唤标签。
 - 非物理伤害动态查询 element.magic，无对应原子，按 0 加成处理。
 - 非物理伤害动态查询 element.holy，无对应原子，按 0 加成处理。
-- 药引 potion_guide：满血上限 1000、初始生命 1，未选/选 1 级分别回复 350/350。派生 potionPower=12，查询 vital.potionPower=0；药水未吃到加成。
+- 非物理伤害动态查询 element.nature，无对应原子，按 0 加成处理。
+- 药引 potion_guide：满血上限 1000、初始生命 1，未选/选 1 级分别回复 350/392；属性汇总 potionPower=12，单路加算生效。
 
-### 技能分支（32）
+### 技能分支（36）
 
 | 职业 | skillId | 分支 | 名称 | 类型 | 起手蓝 | 配置冷却 ms | 元素 | 标签 | 解锁 | 特殊规则 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | sorceress | fireball | original | 炎爆术 | projectile | 12 | 900 | fire | — | 1 | — |
 | sorceress | fireball | inferno | 地狱火 | channel_cone | 12 | 900 | fire | — | 1 | 每秒 9% 蓝，结束冷却 300 |
+| sorceress | fireball | flame_core | 炽炎核心 | projectile | 12 | 900 | fire | — | 1 | — |
 | sorceress | frost_nova | original | 霜环 | nova | 20 | 3200 | cold | — | 3 | — |
 | sorceress | frost_nova | blizzard | 暴风雪 | ground | 20 | 3200 | cold | — | 3 | — |
 | sorceress | chain_lightning | original | 雷链 | beam | 18 | 2300 | light | — | 6 | — |
@@ -76,6 +77,7 @@
 | sorceress | teleport | arcane_shockwave | 奥能冲击 | nova | 15 | 5200 | magic | — | 10 | — |
 | paladin | holy_bolt | original | 曜光矢 | projectile | 8 | 760 | holy | — | 1 | — |
 | paladin | holy_bolt | holy_ward | 圣光护卫 | summon | 8 | 760 | holy | — | 1 | — |
+| paladin | holy_bolt | holy_judge | 圣光裁断 | projectile | 8 | 760 | holy | — | 1 | — |
 | paladin | aura | original | 灵光切换 | aura | 0 | 350 | physical | — | 1 | — |
 | paladin | aura | elemental_aura | 元素光环 | aura | 0 | 350 | fire | — | 1 | — |
 | paladin | charge | original | 破阵冲 | charge | 14 | 4200 | physical | — | 6 | — |
@@ -90,8 +92,10 @@
 | berserker | battle_cry | damage_convert | 伤害转化 | shout | 15 | 8000 | physical | — | 6 | 开关，命中 4% 蓝 |
 | berserker | bloodlust | original | 饮血 | buff | 10 | 14000 | physical | — | 10 | — |
 | berserker | bloodlust | weapon_mastery | 武器掌握 | passive | 10 | 14000 | physical | — | 10 | 被动，见说明 |
+| berserker | bloodlust | blood_bargain | 嗜血转化 | buff | 10 | 14000 | physical | — | 10 | — |
 | druid | summon_wolves | original | 唤灵狼群 | summon | 20 | 15000 | physical | — | 1 | — |
 | druid | summon_wolves | summon_bear | 召唤巨熊 | summon | 20 | 15000 | physical | — | 1 | 另有死亡冷却 30000 |
+| druid | summon_wolves | wolf_pack | 群居凶牙 | summon | 20 | 15000 | physical | — | 1 | — |
 | druid | lava_burst | original | 熔火喷发 | ground | 16 | 2500 | fire | — | 3 | — |
 | druid | lava_burst | feral_rage | 野性狂暴 | buff | 16 | 12000 | physical | — | 3 | — |
 | druid | thorn_bind | original | 棘缚 | ground | 15 | 6000 | physical | — | 6 | — |
@@ -173,7 +177,7 @@
 | ring0 | 戒指 | ring | 0 | 法师、圣骑士、狂战士、德鲁伊 |
 | ring1 | 格律戒指 | ring | 0 | 法师、圣骑士、狂战士、德鲁伊 |
 
-### 暗金（20）
+### 暗金（33）
 
 | key | 名称 | baseKey | 初始孔 | 底材上限 | 可用职业 |
 | --- | --- | --- | --- | --- | --- |
@@ -197,27 +201,48 @@
 | den_grip | 窝爪护腕 | gloves3 | 0 | 2 | 法师、圣骑士、狂战士、德鲁伊 |
 | storm_heart | 雷暴核心 | staff3 | 0 | 4 | 法师、德鲁伊 |
 | death_roar | 殁吼巨斧 | axe3 | 0 | 3 | 狂战士 |
+| ember_reaper | 烬镰杖 | staff2 | 0 | 4 | 法师、德鲁伊 |
+| chain_relic | 索魂法典 | staff1 | 0 | 3 | 法师、德鲁伊 |
+| ash_veil | 灰幕甲 | armor1 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
+| judge_circlet | 裁断盔 | helm2 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
+| retort_grip | 反伤护手 | gloves2 | 0 | 2 | 法师、圣骑士、狂战士、德鲁伊 |
+| sanctuary_signet | 圣域戒 | ring0 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
+| blood_ring | 嗜血战戒 | ring0 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
+| skull_splitter | 碎颅巨斧 | axe2 | 0 | 3 | 狂战士 |
+| giant_bane | 诛将战镰 | polearm2 | 0 | 4 | 圣骑士、狂战士 |
+| pack_call | 群嚎鹿角杖 | staff2 | 0 | 4 | 法师、德鲁伊 |
+| moss_carapace | 苔甲 | armor2 | 0 | 4 | 法师、圣骑士、狂战士、德鲁伊 |
+| spring_root | 春根靴 | boots2 | 0 | 2 | 法师、圣骑士、狂战士、德鲁伊 |
+| grab_line | 拾攫腰带 | belt1 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
 
-### 套装部件（16）
+### 套装部件（24）
 
 | 套装 key | 套名 | 断点 | key | 名称 | baseKey | 初始孔 | 底材上限 | 可用职业 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| emberwalker | 灰烬行者 | 2/3 | ember_helm | 灰烬行者头冠 | helm1 | 0 | 2 | 法师、圣骑士、狂战士、德鲁伊 |
-| emberwalker | 灰烬行者 | 2/3 | ember_robe | 灰烬行者长袍 | armor1 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
-| emberwalker | 灰烬行者 | 2/3 | ember_staff | 灰烬行者法杖 | staff1 | 0 | 3 | 法师、德鲁伊 |
-| deathjudge | 亡灵审判 | 2/3 | judge_shield | 审判者壁垒 | shield1 | 0 | 3 | 圣骑士 |
-| deathjudge | 亡灵审判 | 2/3 | judge_mace | 审判者钉锤 | mace1 | 0 | 3 | 圣骑士、德鲁伊 |
-| deathjudge | 亡灵审判 | 2/3 | judge_belt | 审判者腰带 | belt1 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
-| wolf_pact | 狼主契约 | 2/3 | wolf_pact_helm | 狼主契约头冠 | helm3 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
-| wolf_pact | 狼主契约 | 2/3 | wolf_pact_robe | 狼主契约皮衣 | armor3 | 0 | 4 | 法师、圣骑士、狂战士、德鲁伊 |
-| wolf_pact | 狼主契约 | 2/3 | wolf_pact_staff | 狼主契约角杖 | staff3 | 0 | 4 | 法师、德鲁伊 |
-| flame_code | 烈焰法典 | 2/3 | flame_code_helm | 烈焰法典兜帽 | helm3 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
-| flame_code | 烈焰法典 | 2/3 | flame_code_staff | 烈焰法典卷杖 | staff3 | 0 | 4 | 法师、德鲁伊 |
-| flame_code | 烈焰法典 | 2/3 | flame_code_amulet | 烈焰法典护符 | amulet1 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
-| oath_wall | 坚誓壁垒 | 2/3/4 | oath_wall_shield | 坚誓壁垒塔盾 | shield3 | 0 | 4 | 圣骑士 |
-| oath_wall | 坚誓壁垒 | 2/3/4 | oath_wall_armor | 坚誓壁垒甲 | armor3 | 0 | 4 | 法师、圣骑士、狂战士、德鲁伊 |
-| oath_wall | 坚誓壁垒 | 2/3/4 | oath_wall_helm | 坚誓壁垒盔 | helm3 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
-| oath_wall | 坚誓壁垒 | 2/3/4 | oath_wall_belt | 坚誓壁垒腰带 | belt3 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
+| emberwalker | 灰烬行者 | 2/4 | ember_helm | 灰烬行者头冠 | helm1 | 0 | 2 | 法师、圣骑士、狂战士、德鲁伊 |
+| emberwalker | 灰烬行者 | 2/4 | ember_robe | 灰烬行者长袍 | armor1 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
+| emberwalker | 灰烬行者 | 2/4 | ember_staff | 灰烬行者法杖 | staff1 | 0 | 3 | 法师、德鲁伊 |
+| emberwalker | 灰烬行者 | 2/4 | ember_gloves | 烬行手套 | gloves1 | 0 | 1 | 法师、圣骑士、狂战士、德鲁伊 |
+| deathjudge | 亡灵审判 | 2/4 | judge_shield | 审判者壁垒 | shield1 | 0 | 3 | 圣骑士 |
+| deathjudge | 亡灵审判 | 2/4 | judge_mace | 审判者钉锤 | mace1 | 0 | 3 | 圣骑士、德鲁伊 |
+| deathjudge | 亡灵审判 | 2/4 | judge_belt | 审判者腰带 | belt1 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
+| deathjudge | 亡灵审判 | 2/4 | judge_boots | 审判者靴 | boots1 | 0 | 1 | 法师、圣骑士、狂战士、德鲁伊 |
+| wolf_pact | 狼主契约 | 2/4 | wolf_pact_helm | 狼主契约头冠 | helm3 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
+| wolf_pact | 狼主契约 | 2/4 | wolf_pact_robe | 狼主契约皮衣 | armor3 | 0 | 4 | 法师、圣骑士、狂战士、德鲁伊 |
+| wolf_pact | 狼主契约 | 2/4 | wolf_pact_staff | 狼主契约角杖 | staff3 | 0 | 4 | 法师、德鲁伊 |
+| wolf_pact | 狼主契约 | 2/4 | wolf_pact_gloves | 狼主爪套 | gloves3 | 0 | 2 | 法师、圣骑士、狂战士、德鲁伊 |
+| flame_code | 烈焰法典 | 2/4 | flame_code_helm | 烈焰法典兜帽 | helm3 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
+| flame_code | 烈焰法典 | 2/4 | flame_code_staff | 烈焰法典卷杖 | staff3 | 0 | 4 | 法师、德鲁伊 |
+| flame_code | 烈焰法典 | 2/4 | flame_code_amulet | 烈焰法典护符 | amulet1 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
+| flame_code | 烈焰法典 | 2/4 | flame_code_ring | 法典戒 | ring1 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
+| oath_wall | 坚誓壁垒 | 2/4 | oath_wall_shield | 坚誓壁垒塔盾 | shield3 | 0 | 4 | 圣骑士 |
+| oath_wall | 坚誓壁垒 | 2/4 | oath_wall_armor | 坚誓壁垒甲 | armor3 | 0 | 4 | 法师、圣骑士、狂战士、德鲁伊 |
+| oath_wall | 坚誓壁垒 | 2/4 | oath_wall_helm | 坚誓壁垒盔 | helm3 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
+| oath_wall | 坚誓壁垒 | 2/4 | oath_wall_belt | 坚誓壁垒腰带 | belt3 | 0 | 0 | 法师、圣骑士、狂战士、德鲁伊 |
+| blood_reaver | 血掠者 | 2/4 | reaver_axe | 血掠者战斧 | axe2 | 0 | 3 | 狂战士 |
+| blood_reaver | 血掠者 | 2/4 | reaver_helm | 血掠者盔 | helm2 | 0 | 3 | 法师、圣骑士、狂战士、德鲁伊 |
+| blood_reaver | 血掠者 | 2/4 | reaver_armor | 血掠者甲 | armor2 | 0 | 4 | 法师、圣骑士、狂战士、德鲁伊 |
+| blood_reaver | 血掠者 | 2/4 | reaver_gloves | 血掠者护手 | gloves2 | 0 | 2 | 法师、圣骑士、狂战士、德鲁伊 |
 
 ### 符文（33）
 

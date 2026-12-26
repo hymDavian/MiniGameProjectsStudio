@@ -1,6 +1,8 @@
 # 阶段 A 浏览器抽检（2026-12-24）
 
-在 `minigames/anheihuixiang` 目录运行 `node scripts/selftest-20261218.mjs` 和 `node scripts/stage-a-browser.mjs`。后者需本机 Edge（浏览器）和 Playwright（浏览器自动化库），未安装到项目时可把 `PLAYWRIGHT_PATH` 设为已有模块的绝对路径；`BROWSER_CHANNEL=chrome` 可切换浏览器。可追加 `sorceress paladin berserker druid fallback touch retry` 中的任意用例名。脚本自启并关闭 `127.0.0.1:5186`，各用例使用独立临时上下文，只放行本地页面请求，不连接平台或读取用户档。
+在 `minigames/anheihuixiang` 目录运行 `node scripts/selftest-20261218.mjs` 和 `node scripts/stage-a-browser.mjs`。后者需本机 Edge（浏览器）和 Playwright（浏览器自动化库），未安装到项目时可把 `PLAYWRIGHT_PATH` 设为已有 `playwright` / `playwright-core` 模块的绝对路径；`BROWSER_CHANNEL=chrome` 可切换浏览器。可追加 `sorceress paladin berserker druid fallback touch retry` 中的任意用例名。脚本自启并关闭 `127.0.0.1:5186`，各用例使用独立临时上下文，只放行本地页面请求，不连接平台或读取用户档。
+
+**2026-12-25 二次复测**：七用例 `errors:[]` 全通过（Edge 159.0.4402.78 无头）。早先首例页面卡住定位为本地代理导致无头 Edge 首导航挂起（游戏 JS 执行之前）；脚本启动参数已补 `--no-proxy-server`，并加一次性空白页预热与初始导航一次重试。细节与未测项口径见 [`stage-a-report.md`](./stage-a-report.md) 第 4 节。下方为首轮历史记录。
 
 ## 首轮缺陷
 - **阻断**：四职业进地牢后每帧报 `ReferenceError: wolves is not defined`。`world.js` 的 `updateAllies` 在末尾传递未声明的 `wolves`，后续投射物、预警、机关、拾取提示等更新被打断；即使按 F 能拾取，也不能判主流程正常。游戏循环捕获了异常，脚本额外核查控制台。

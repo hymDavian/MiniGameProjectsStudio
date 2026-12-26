@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 · 清爽化规则与空白治理 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+<link rel="stylesheet" href="assets/clean-ui.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · CLEAN SHELL · 11 / 11</div>
+      <h1 class="sheet-title">清爽化规则 · 空白治理与操作简化</h1>
+      <p class="sheet-sub">给程序与 QA 的硬约束：不是「把东西缩小」，而是「让每块像素都承担信息」。一屏能看完就不分两屏，一行能排完就不堆一列。<b>例外：主界面是主视觉舞台，留白即背景，不铺面板填满。</b></p>
+    </div>
+    <div class="sheet-meta">
+      适用 <b>主界面 / 大厅 / 功能抽屉 / 设置</b><br>
+      基准 <b>844 × 390 · 8px 栅格</b>
+    </div>
+  </header>
+
+  <div class="note-card">
+    <h3>三消原则</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px">
+      <div class="light-steel" style="padding:10px 12px"><div style="font-size:15px;color:#E8836C">✕</div><b style="font-size:11px;color:#F4E3B8">消空块</b><p style="margin:4px 0 0;font-size:10px;color:#C3CBD1;line-height:1.6">禁止固定 <span class="inline-code">min-height: 60vh</span> 的抽屉；高度 = 头 + 内容 + 20px。锁住的条目只留一行提示，不铺大块半透明空卡。</p></div>
+      <div class="light-steel" style="padding:10px 12px"><div style="font-size:15px;color:#E0BE78">⇄</div><b style="font-size:11px;color:#F4E3B8">消重复入口</b><p style="margin:4px 0 0;font-size:10px;color:#C3CBD1;line-height:1.6">大厅右侧 8 个等高按钮压成顶栏 25px Tab；补给站与计策合并一屏，不必「开抽屉 → 再开抽屉」。</p></div>
+      <div class="light-steel" style="padding:10px 12px"><div style="font-size:15px;color:#7CC49A">✓</div><b style="font-size:11px;color:#F4E3B8">消二次滚动</b><p style="margin:4px 0 0;font-size:10px;color:#C3CBD1;line-height:1.6">随机配置 8 行 × 30px 全可见；每卡至少 2 项有效信息；主界面、选关、配置页默认 <strong>0 滚动</strong>。</p></div>
+    </div>
+  </div>
+
+  <div class="sheet-kicker" style="margin:18px 0 10px">空白治理 · Before / After 线框对照</div>
+  <div class="compare-pair">
+    <div class="compare-box">
+      <div class="cb-t"><span>旧 · 战役大厅 / 补给抽屉</span><span class="ratio">44–62% 空白</span></div>
+      <div class="wire">
+        <div class="w-blk" style="left:6px;top:6px;width:28%;height:84%">6 关卡行</div>
+        <div class="w-blk" style="left:38%;top:6px;width:34%;height:52%">长段说明</div>
+        <div class="w-empty" style="left:38%;top:62%;width:34%;height:28%">无信息空底</div>
+        <div class="w-blk" style="left:76%;top:6px;width:18%;height:84%">8×40px 竖排钮</div>
+      </div>
+    </div>
+    <div class="compare-box after">
+      <div class="cb-t"><span>新 · 一行 Tab + 三栏满铺</span><span class="ratio">9–11% 空白</span></div>
+      <div class="wire">
+        <div class="w-blk green" style="left:6px;top:6px;width:88%;height:12%">25px Tab 轨</div>
+        <div class="w-blk solid" style="left:6px;top:22px;width:25%;height:56%">6×42 行</div>
+        <div class="w-blk solid" style="left:34%;top:22px;width:38%;height:56%">示意 + 3 要点 + 奖励</div>
+        <div class="w-blk solid" style="left:75%;top:22px;width:19%;height:56%">出战整备</div>
+        <div class="w-blk green" style="left:6px;top:82px;width:88%;height:12%">40px 出征条</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-kicker" style="margin:18px 0 10px">量化对照表</div>
+  <table class="spec-table" style="margin-bottom:16px">
+    <thead><tr><th style="width:20%">界面</th><th style="width:14%">空白率 / 背景可见</th><th style="width:22%">主要手术</th><th>可感知变化</th></tr></thead>
+    <tbody>
+      <tr><td><b>主界面</b></td><td>满屏面板 → <strong style="color:#7CC49A">背景可见 ≥72%</strong></td><td>撤双列满铺卡与满宽钢轨；只留标题 + 右侧 6 入口</td><td>主视觉完整露出；面板遮挡 ≈10%，唯一主金 CTA，1 步入战役</td></tr>
+      <tr><td><b>战役大厅 · 选关</b></td><td>44% → <strong style="color:#7CC49A">9%</strong></td><td>8 个竖排按钮 → 25px Tab 轨</td><td>右侧改为出战整备；长段说明压成 3 条要点</td></tr>
+      <tr><td><b>英雄整备</b></td><td>41% → <strong style="color:#7CC49A">8%</strong></td><td>2×3 卡片满高；右侧直读详情</td><td>不再点进第三层看技能与属性</td></tr>
+      <tr><td><b>随机配置</b></td><td>31% → <strong style="color:#7CC49A">6%</strong></td><td>行高 30px，8 行全可见</td><td>起手资源 / 胜负规则 / AI 性格不再被开始条截断</td></tr>
+      <tr><td><b>补给 / 计策</b></td><td>62% / 55% → <strong style="color:#7CC49A">8%</strong></td><td>两抽屉合并 + 2×3 卡网格</td><td>一屏看全 5 项计策与补给入口</td></tr>
+      <tr><td><b>金库储备</b></td><td>48% → <strong style="color:#7CC49A">9%</strong></td><td>420×250 自适应；余额并列</td><td>遮罩面积减少约 60%，战场仍可见</td></tr>
+      <tr><td><b>科技树</b></td><td>49% → <strong style="color:#7CC49A">10%</strong></td><td>3×3 等高节点网格</td><td>状态点与花费同卡可读</td></tr>
+      <tr><td><b>系统设置</b></td><td>45% → <strong style="color:#7CC49A">9%</strong></td><td>236+236 双栏；原生文件控件收进按钮</td><td>音量、存档、按键速查一屏排完</td></tr>
+    </tbody>
+  </table>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div class="note-card">
+      <h3>紧凑尺寸表（局外 / 功能层）</h3>
+      <table class="kv-table">
+        <tr><th>栅格 / 卡间距</th><td>8px 基准 · 10–12px 组件间距</td></tr>
+        <tr><th>轻钢轨 / Tab 轨</th><td>28–30px / 25px</td></tr>
+        <tr><th>主 CTA / 次级按钮</th><td>38px / 24–30px（触点 ≥ 24px，主操作 ≥ 36px）</td></tr>
+        <tr><th>Chip / 关卡行 / 配置行</th><td>21px / 42px / 30px</td></tr>
+        <tr><th>功能卡高度</th><td>50–72px（至少 2 项有效信息）</td></tr>
+        <tr><th>抽屉高度</th><td><span class="inline-code">auto = head + tabs + content + 20px</span>，≤ 80% 视口高</td></tr>
+        <tr><th>抽屉最大宽</th><td>540px（左右各留 ≥ 150px 战场）</td></tr>
+      </table>
+    </div>
+    <div class="note-card">
+      <h3>操作简单 · 交互规则</h3>
+      <ul>
+        <li><b>主 CTA 唯一</b>：同一屏只允许一枚旧金实底主按钮，全屏其余为细边次级。</li>
+        <li><b>点击深度 ≤ 2</b>：主菜单 → 模式 → 开局；局内 → 功能抽屉 → 执行，不设第三层入口抽屉。</li>
+        <li><b>Tab 一行扫读</b>：不超过 8 个，选中态为旧金下划线 + 微光背景。</li>
+        <li><b>抽屉随内容呼吸</b>：切 Tab 时高度以 <span class="inline-code">180ms var(--ease-drawer)</span> 补间，不产生大块空底。</li>
+        <li><b>底部固定条不遮内容</b>：40px 出征条与主区保留 ≥ 6px 间隙，主区 itself 可滚动但不默认滚动。</li>
+        <li><b>禁用态克制</b>：锁内容用 56–72% 不透明度 + 单行解锁条件，禁止整块大卡片占位。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note-card" style="margin-top:14px">
+    <h3>验收标准（QA 逐条核对）</h3>
+    <table class="spec-table">
+      <thead><tr><th style="width:8%">编号</th><th style="width:52%">判据</th><th>检查方式</th></tr></thead>
+      <tbody>
+        <tr><td><b>C-01</b></td><td>主界面 / 大厅 / 随机配置 / 功能抽屉 <strong>默认 0 滚动</strong>，关键按钮全部可见</td><td>844×390 实机截图</td></tr>
+        <tr><td><b>C-02</b></td><td>任意连续无信息空白区域 <strong>≤ 48×32px</strong>；抽屉内容底部余白 ≤ 16px</td><td>截图栅格测量</td></tr>
+        <tr><td><b>C-03</b></td><td>各屏空白率 ≤ 12%（按非背景控件面积估算），对照表逐屏复核</td><td>设计评审 / 像素统计</td></tr>
+        <tr><td><b>C-04</b></td><td>每屏仅 1 枚主金 CTA；从主菜单进入任意模式 ≤ 2 次点击</td><td>点击路径录屏</td></tr>
+        <tr><td><b>C-05</b></td><td>大厅 Tab 8 项一行排完，无换行、无右侧竖排重复入口</td><td>视觉走查</td></tr>
+        <tr><td><b>C-06</b></td><td>底部出征条与上方主区间距 ≥ 6px，不存在选项被遮挡</td><td>视觉走查 + 命中测试</td></tr>
+        <tr><td><b>C-07</b></td><td>抽屉打开时至少保留 <strong>150px</strong> 宽战场可见；切换 Tab 高度补间 ≤ 200ms</td><td>录屏 + 帧检</td></tr>
+        <tr><td><b>C-08</b></td><td>锁定内容不产生 &gt; 48×32px 的半透明空块，只显示一行解锁条件</td><td>视觉走查</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》清爽化设计 · 空白治理与验收 · 仅设计稿，不含运行时代码修改</span>
+    <span>相关：<a href="08-main-menu.html">08 主界面</a> · <a href="09-hall-and-setup.html">09 大厅</a> · <a href="10-function-drawers.html">10 功能抽屉</a> · <a href="00-cover.html">总览</a></span>
+  </footer>
+</div>
+</body>
+</html>

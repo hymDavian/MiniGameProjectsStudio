@@ -1,5 +1,6 @@
 import { UiComponent } from '../componentBase.js';
 import { CharacterSampleViewer } from './CharacterSampleViewer.js';
+import { PartAtlasEditor } from './PartAtlasEditor.js';
 import { applyUiId } from '../uiId.js';
 import { selectedFactionId } from '../../systems/progressService.js';
 import { activeFactionId, factionDef, factionList, factionLockLabel, isFactionSelectable } from './factionData.js';
@@ -78,13 +79,17 @@ export class DrillUi extends UiComponent {
                     </div>
                     <button class="ic-menu-settings" id="campaign-settings" data-command="settings" type="button" aria-label="设置" title="设置">⚙</button>
                 </div>
-                <div class="ic-menu-actions">
+                <div class="ic-menu-faction-row">
                     <div class="ic-menu-factions" id="menu-factions" role="group" aria-label="选择阵营"></div>
+                </div>
+                <div class="ic-menu-actions">
                     <button class="ic-primary ic-menu-campaign" id="campaign-open" data-command="campaign" type="button">战役模式 <span>›</span></button>
                     <div class="ic-menu-subs">
                         <button class="ic-secondary" id="random-open" data-command="random" type="button">随机遭遇战 <span>›</span></button>
                         <button class="ic-secondary" id="drill-start" data-command="start" type="button">练习</button>
+                        <button class="ic-secondary" id="meta-open" data-command="meta" type="button">图鉴 · 周常</button>
                         <button class="ic-secondary" id="test-fixture-open" data-command="test-fixture" type="button">功能验证</button>
+                        <button class="ic-secondary" id="part-atlas-open" type="button">部位图集</button>
                     </div>
                 </div>
                 <p class="ic-device">摇杆 / WASD 移动 · 倒地10秒后回城复活</p>
@@ -104,6 +109,7 @@ export class DrillUi extends UiComponent {
                             </div>
                             <h2 id="hero-name">英雄</h2>
                             <span class="ic-phase" id="map-location">地图与镜头演练</span>
+                            <span class="ic-phase" id="corpse-stock" hidden></span>
                             <!-- 战役等级/经验在 CampaignUi 挂载时搬到这里，与英雄状态合成一张卡；演练/随机战保持为空。 -->
                             <div class="ic-level-slot" id="hero-level-slot"></div>
                         </div>
@@ -121,7 +127,7 @@ export class DrillUi extends UiComponent {
                 <section class="ic-objective ic-panel" aria-label="演练目标">
                     <p class="ic-eyebrow" id="drill-progress">清野 0/0</p>
                     <p id="drill-objective">向右靠近野怪，近战范围内会自动普攻。</p>
-                    <span class="ic-combat-counter" id="combat-counter">盾击命中 0 · 突进 0 · 补给 0</span>
+                    <span class="ic-combat-counter" id="combat-counter">主技能命中 0 · 副技能 0 · 专属技能 0 · 回城 0</span>
                 </section>
                 <div class="ic-complete ic-panel" id="drill-complete-box" hidden>
                     <strong id="drill-complete">清野演练完成</strong>
@@ -139,6 +145,8 @@ export class DrillUi extends UiComponent {
                     </div>
                     <div class="ic-funcs">
                         <button id="drill-recall" class="ic-func-btn" type="button" aria-label="回城补给"><span class="ic-skill-icon" id="recall-skill-icon">⌂</span><span>回城</span><small id="cooldown-recall">可用 · L</small></button>
+                        <button id="drill-place-totem" class="ic-func-btn" type="button" hidden aria-label="插图腾"><span class="ic-skill-icon">⛯</span><span>图腾</span><small id="cooldown-totem">可用</small></button>
+                        <button id="drill-toggle-root" class="ic-func-btn" type="button" hidden aria-label="扎根"><span class="ic-skill-icon">🌿</span><span>扎根</span><small id="cooldown-root">可用</small></button>
                     </div>
                     <div class="ic-skills" aria-label="英雄技能">
                         <button id="drill-shield" class="ic-skill ic-arc-1" aria-label="盾击"><span class="ic-skill-icon" id="primary-skill-icon">◇</span><span id="primary-skill-name">盾击</span><small id="cooldown-shield">可用 · J</small></button>
@@ -186,6 +194,7 @@ export class DrillUi extends UiComponent {
         const menuBg = this.el.querySelector('.ic-menu-bg');
         if (menuBg) menuBg.style.backgroundImage = 'url("' + publicAsset('images/bg/generated_20261220_112024_c7b601.webp') + '")';
         this.sampleViewer = new CharacterSampleViewer(() => this.render()).mount(this.el);
+        this.partAtlasEditor = new PartAtlasEditor(() => this.render()).mount(this.el);
         const sampleButton = this.el.querySelector('#sample-open');
         // 主界面已去掉「动作检视」入口：按钮不存在时不绑事件，检视面板仍可正常销毁。
         if (sampleButton) {
@@ -194,6 +203,13 @@ export class DrillUi extends UiComponent {
             this.disposers.push(() => sampleButton.removeEventListener('click', openSample));
         }
         this.disposers.push(() => this.sampleViewer.destroy());
+        const partAtlasButton = this.el.querySelector('#part-atlas-open');
+        if (partAtlasButton) {
+            const openPartAtlas = () => { if (this.app.state.is('menu')) this.partAtlasEditor.open(); };
+            partAtlasButton.addEventListener('click', openPartAtlas);
+            this.disposers.push(() => partAtlasButton.removeEventListener('click', openPartAtlas));
+        }
+        this.disposers.push(() => this.partAtlasEditor.destroy());
         const targets = { 'drill.start':'drill-start', 'drill.pause':'drill-pause', 'drill.resume':'drill-resume', 'drill.restart':'drill-restart', 'drill.return':'drill-return', 'drill.finish':'drill-finish', 'drill.stick':'drill-stick', 'drill.shield':'drill-shield', 'drill.skill2':'drill-skill2', 'drill.skill3':'drill-skill3', 'drill.recall':'drill-recall', 'map.zoom':'map-zoom', 'map.follow':'drill-heading', 'map.mini':'map-mini', 'map.load_return':'map-load-return' };
         Object.keys(targets).forEach(id => applyUiId(this.el.querySelector('#' + targets[id]), id));
         const factionBox = this.el.querySelector('#menu-factions');
@@ -231,6 +247,7 @@ export class DrillUi extends UiComponent {
             if (command === 'settings') { this.app.events.emit('campaign:open-hall', { tab: 'system' }); return; }
             if (command === 'campaign') { this.app.events.emit('campaign:open-hall'); return; }
             if (command === 'random') { this.app.events.emit('random:open-hall'); return; }
+            if (command === 'meta') { this.app.events.emit('meta:open'); return; }
             if (command === 'test-fixture') { this.app.events.emit('campaign:test-fixture'); return; }
             if (mode === 'campaign' && command === 'start') { this.app.events.emit('campaign:retry'); return; }
             if (mode === 'campaign' && command === 'menu') { this.app.events.emit('campaign:menu'); return; }
@@ -267,6 +284,18 @@ export class DrillUi extends UiComponent {
             const recall = () => { if (this.app.state.is('playing')) this.app.events.emit('hero:recall'); };
             recallButton.addEventListener('click', recall);
             this.disposers.push(() => recallButton.removeEventListener('click', recall));
+        }
+        const totemButton = this.el.querySelector('#drill-place-totem');
+        if (totemButton) {
+            const placeTotem = () => { if (this.app.state.is('playing')) this.app.events.emit('hero:place-totem'); };
+            totemButton.addEventListener('click', placeTotem);
+            this.disposers.push(() => totemButton.removeEventListener('click', placeTotem));
+        }
+        const rootButton = this.el.querySelector('#drill-toggle-root');
+        if (rootButton) {
+            const toggleRoot = () => { if (this.app.state.is('playing')) this.app.events.emit('hero:toggle-root'); };
+            rootButton.addEventListener('click', toggleRoot);
+            this.disposers.push(() => rootButton.removeEventListener('click', toggleRoot));
         }
         this.disposers.push(this.app.store.subscribe(() => this.render()));
         this.disposers.push(this.app.state.subscribe(() => this.render()));
@@ -596,7 +625,7 @@ export class DrillUi extends UiComponent {
         const factions = factionList();
         box.innerHTML = factions.map(f => {
             const active = f.id === this.factionId;
-            const locked = f.locked || f.playable === false;
+            const locked = !isFactionSelectable(f.id);
             const lockLabel = factionLockLabel(f);
             const brief = [f.brief, lockLabel].filter(Boolean).join(' · ');
             return `<button type="button" class="ic-menu-faction ${active ? 'active' : ''} ${locked ? 'locked' : ''}" data-faction="${esc(f.id)}"${locked ? ' disabled aria-disabled="true"' : ''} title="${esc(brief)}">
@@ -622,10 +651,12 @@ export class DrillUi extends UiComponent {
         const find = id => this.el.querySelector('#' + id);
         const state = this.app.state.state;
         if (state !== 'menu' && this.sampleViewer && this.sampleViewer.isOpen) this.sampleViewer.close(false, false);
+        if (state !== 'menu' && this.partAtlasEditor && this.partAtlasEditor.isOpen) this.partAtlasEditor.close();
         const world = this.app.store.get();
         const pauseTitle = find('drill-pause-menu').querySelector('h2');
         if (pauseTitle) pauseTitle.textContent = '游戏已暂停';
-        find('drill-menu').hidden = state !== 'menu' || Boolean(this.sampleViewer && this.sampleViewer.isOpen);
+        const editorOpen = Boolean(this.partAtlasEditor && this.partAtlasEditor.isOpen);
+        find('drill-menu').hidden = state !== 'menu' || Boolean(this.sampleViewer && this.sampleViewer.isOpen) || editorOpen;
         // 阵营菜单只在菜单页/阵营变化时重建 innerHTML；对局中每次 store mutate 不再重排隐藏菜单。
         if (state === 'menu') {
             if (this.factionsDirty !== false || this.factionsBuilt !== true) {
@@ -675,7 +706,7 @@ export class DrillUi extends UiComponent {
         const skill3 = hero.skill3 || null;
         const skill3Locked = skill3 ? !isUltimateUnlocked(world, hero) : false;
         const skill3Charged = skill3 && !skill3Locked ? isUltimateCharged(world) : false;
-        const skill3Name = !skill3 ? '专属技能未解锁' : (skill3Locked ? '大招未解锁' : (skill3Charged ? skill3.name : '大招充能中'));
+        const skill3Name = !skill3 ? '专属技能未解锁' : (skill3Locked ? '专属技能未解锁' : (skill3Charged ? skill3.name : '专属技能充能中'));
         text('skill3-skill-name', skill3Name);
         const skill3Key = skill3 ? skill3.kind : 'iron-quake';
         const skill3Button = find('drill-skill3');
@@ -705,19 +736,19 @@ export class DrillUi extends UiComponent {
         }
         if (skill3) {
             if (skill3Locked) {
-                skill3Button.title = `大招未解锁：队伍达到 ${ultimateUnlockLevel(hero)} 级后可用`;
-                skill3Button.setAttribute('aria-label', '大招未解锁');
+                skill3Button.title = `专属技能未解锁：队伍达到 ${ultimateUnlockLevel(hero)} 级后可用`;
+                skill3Button.setAttribute('aria-label', '专属技能未解锁');
             } else if (!skill3Charged) {
-                skill3Button.title = `大招充能中（${ultimateCharge(world)}/${ULTIMATE_CHARGE_MAX}）`;
-                skill3Button.setAttribute('aria-label', '大招充能中');
+                skill3Button.title = `专属技能充能中（${ultimateCharge(world)}/${ULTIMATE_CHARGE_MAX}）`;
+                skill3Button.setAttribute('aria-label', '专属技能充能中');
             } else {
-                skill3Button.title = '大招 · ' + (skill3.brief || skill3Name) + ' · 按住拖动瞄准，松开释放 · U';
-                skill3Button.setAttribute('aria-label', '大招 · ' + skill3Name);
+                skill3Button.title = '专属技能 · ' + (skill3.brief || skill3Name) + ' · 按住拖动瞄准，松开释放 · U';
+                skill3Button.setAttribute('aria-label', '专属技能 · ' + skill3Name);
             }
         }
         text('drill-progress', '清野 ' + combat.kills + '/' + combat.goalKills);
         text('drill-objective', world.feedback);
-        text('combat-counter', skillName + '命中 ' + (skillHits || 0) + ' · ' + skill2Name + ' ' + ((combat.skill2Hits || 0) + (world.casts[1] || 0)) + (skill3 ? ' · ' + skill3Name + ' ' + ((combat.skill3Hits || 0) + (world.casts[2] || 0)) : '') + ' · 补给 ' + combat.recalls);
+        text('combat-counter', skillName + '命中 ' + (skillHits || 0) + ' · ' + skill2Name + ' ' + ((combat.skill2Hits || 0) + (world.casts[1] || 0)) + (skill3 ? ' · ' + skill3Name + ' ' + ((combat.skill3Hits || 0) + (world.casts[2] || 0)) : '') + ' · 回城 ' + combat.recalls);
         const stateText = hero.down ? '倒地 · ' + Math.ceil(hero.respawnRemaining) + '秒后回城复活' : hero.recallRemaining > 0 ? '回城引导 · ' + hero.recallRemaining.toFixed(1) + '秒 · 移动可打断' : '';
         text('hero-state', stateText);
         find('hero-state').hidden = !stateText;
@@ -828,6 +859,34 @@ export class DrillUi extends UiComponent {
             else if (recallCooling > 0) text('cooldown-recall', recallCooling + ' 秒');
             else if (hero.disengageRemaining > 0) text('cooldown-recall', '脱战 ' + Math.ceil(hero.disengageRemaining) + '秒');
             else text('cooldown-recall', '可用 · L');
+        }
+        const totemButton = find('drill-place-totem');
+        const inBattle = this.app.state.is('playing') && (world.mode === 'campaign' || world.mode === 'random') && !world.outcome;
+        const boneLegion = world.faction && world.faction.id === 'bone-legion';
+        const corpseEl = find('corpse-stock');
+        if (corpseEl) {
+            corpseEl.hidden = !(boneLegion && inBattle);
+            if (boneLegion && inBattle) text('corpse-stock', '尸体储备 ' + Math.floor(Number(world.corpseStock) || 0));
+        }
+        const wildClan = world.faction && world.faction.id === 'wild-clan';
+        if (totemButton) {
+            totemButton.hidden = !(wildClan && inBattle);
+            if (wildClan && inBattle) {
+                const totemCd = Math.ceil(Number(world.totemPlaceCooldown) || 0);
+                totemButton.classList.toggle('is-cooling', totemCd > 0);
+                totemButton.disabled = Boolean(hero.down) || totemCd > 0;
+                text('cooldown-totem', totemCd > 0 ? totemCd + ' 秒' : '可用');
+            }
+        }
+        const rootButton = find('drill-toggle-root');
+        const wildwood = world.faction && world.faction.id === 'wildwood';
+        if (rootButton) {
+            rootButton.hidden = !(wildwood && inBattle);
+            if (wildwood && inBattle) {
+                rootButton.disabled = Boolean(hero.down);
+                const rooted = Boolean(hero.rooted);
+                text('cooldown-root', rooted ? '拔根' : '可用');
+            }
         }
     }
 }

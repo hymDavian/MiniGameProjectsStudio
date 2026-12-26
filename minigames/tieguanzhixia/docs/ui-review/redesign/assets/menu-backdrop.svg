@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 390" width="844" height="390">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#0B1624"/>
+      <stop offset=".55" stop-color="#13263A"/>
+      <stop offset="1" stop-color="#0A141F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".66" cy=".32" r=".55">
+      <stop offset="0" stop-color="#C29A4E" stop-opacity=".28"/>
+      <stop offset=".45" stop-color="#7D5F2C" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#0C1420" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1D3448"/>
+      <stop offset="1" stop-color="#0D1928"/>
+    </linearGradient>
+    <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#142637"/>
+      <stop offset="1" stop-color="#08111C"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#E0BE78" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="844" height="390" fill="url(#sky)"/>
+  <rect width="844" height="390" fill="url(#glow)"/>
+  <rect width="844" height="390" fill="url(#grid)"/>
+
+  <!-- 远山 -->
+  <path d="M0 258 L62 214 L118 236 L186 186 L252 224 L318 196 L392 238 L468 190 L534 218 L610 174 L686 216 L758 184 L844 226 L844 390 L0 390Z" fill="url(#ridge1)" opacity=".72"/>
+  <path d="M0 296 L78 258 L146 276 L224 238 L296 272 L372 244 L448 280 L528 242 L604 268 L686 232 L764 264 L844 238 L844 390 L0 390Z" fill="url(#ridge2)" opacity=".9"/>
+
+  <!-- 城墙与塔楼剪影（右下，低对比） -->
+  <g fill="#0A1522" opacity=".88">
+    <path d="M540 390 V290 H844 V390Z"/>
+    <path d="M540 290 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h12 v-12 h12 v12 h32 v100Z"/>
+    <path d="M614 292 V240 h50 v52Z"/>
+    <path d="M610 240 h12 v-10 h10 v10 h10 v-10 h10 v10 h10 v-10 h10 v10 h12 v10Z"/>
+    <path d="M736 292 V222 h56 v70Z"/>
+    <path d="M732 222 h12 v-12 h10 v12 h10 v-12 h10 v12 h10 v-12 h10 v12 h12 v10Z"/>
+  </g>
+  <!-- 城垛暖光窗 -->
+  <g fill="#E0BE78" opacity=".28">
+    <rect x="635" y="256" width="5" height="12" rx="2"/>
+    <rect x="758" y="240" width="5" height="12" rx="2"/>
+    <rect x="774" y="240" width="5" height="12" rx="2"/>
+    <rect x="758" y="266" width="5" height="12" rx="2"/>
+  </g>
+
+  <!-- 铁冠暗纹（背景中部水印） -->
+  <g opacity=".1" stroke="#E0BE78" fill="none" stroke-width="2" stroke-linejoin="round">
+    <path d="M330 150 l22 -30 26 20 30 -38 30 38 26 -20 22 30z"/>
+    <path d="M330 158 h156"/>
+    <path d="M366 150 v8 M438 150 v8"/>
+  </g>
+
+  <!-- 军旗剪影 -->
+  <g opacity=".34">
+    <path d="M486 390 V232" stroke="#C29A4E" stroke-width="2"/>
+    <path d="M486 236 q32 -10 56 0 q-16 14 0 26 q-30 -8 -56 2Z" fill="#7D5F2C"/>
+    <path d="M512 390 V260" stroke="#8B9AA8" stroke-width="1.5"/>
+    <path d="M512 264 q22 -7 38 0 q-12 10 0 20 q-20 -6 -38 1Z" fill="#26384E"/>
+  </g>
+
+  <!-- 底部渐暗 -->
+  <rect y="290" width="844" height="100" fill="#070C14" opacity=".42"/>
+  <!-- 细压线装饰 -->
+  <path d="M0 30 H844" stroke="#E0BE78" stroke-opacity=".14" stroke-width="1"/>
+</svg>

@@ -330,6 +330,88 @@ export const UNIQUES = [
         mods: [R('enhancedDamage', 150, 200), R('critDamage', 80, 120), R('lifePercent', 6, 9), R('lifesteal', 5, 8), R('bossDamage', 10, 16), R('attackSpeed', 8, 14)],
         flavor: '斧背的脊刺竖起时，吼声已经先一步到了。',
     },
+
+    // —— B3a 机制型暗金 · 法师 / 圣骑（2026-12-25） ——
+    {
+        key: 'ember_reaper', name: '烬镰杖', baseKey: 'staff2', ilvl: 26,
+        uniqueEffectId: 'ember_reaper',
+        mods: [R('fireDamage', 25, 38), R('castSpeed', 12, 18), R('critChance', 5, 8), R('mana', 40, 60)],
+        flavor: '镰刃扫过之处，余烬会记住每一道伤口。',
+    },
+    {
+        key: 'chain_relic', name: '索魂法典', baseKey: 'staff1', ilvl: 20,
+        uniqueEffectId: 'chain_relic',
+        mods: [R('lightDamage', 18, 28), R('castSpeed', 10, 16), R('manaOnKill', 2, 4), R('mana', 30, 50)],
+        flavor: '翻到最后一页时，亡魂会顺着电光找到下一个目标。',
+    },
+    {
+        key: 'ash_veil', name: '灰幕甲', baseKey: 'armor1', ilvl: 22,
+        uniqueEffectId: 'ash_veil',
+        mods: [R('allRes', 12, 18), R('enhancedDefense', 40, 60), R('life', 25, 40), R('coldRes', 12, 20)],
+        flavor: '火光乍熄的灰雾里，你比灰烬更难被看清。',
+    },
+    {
+        key: 'judge_circlet', name: '裁断盔', baseKey: 'helm2', ilvl: 26,
+        uniqueEffectId: 'judge_circlet',
+        mods: [R('blockChance', 10, 15), R('allRes', 10, 16), R('life', 30, 45), R('damageVsUndead', 25, 40)],
+        flavor: '盔沿的金环垂落，像一道道落向罪人头顶的判词。',
+    },
+    {
+        key: 'retort_grip', name: '反伤护手', baseKey: 'gloves2', ilvl: 24,
+        uniqueEffectId: 'retort_grip',
+        mods: [R('thorns', 12, 20), R('allRes', 8, 14), R('attackSpeed', 8, 12), R('life', 20, 35)],
+        flavor: '你挡住的每一击，掌间都替你记下了仇。',
+    },
+    {
+        key: 'sanctuary_signet', name: '圣域戒', baseKey: 'ring0', ilvl: 22,
+        uniqueEffectId: 'sanctuary_signet',
+        mods: [R('critChance', 5, 8), R('life', 25, 40), R('allRes', 8, 14)],
+        flavor: '戒指内侧温热，像始终有一处圣所为你敞开。',
+    },
+
+    // —— B3b 机制型暗金 · 狂战 / 德鲁伊 / 通用（2026-12-25） ——
+    {
+        key: 'blood_ring', name: '嗜血战戒', baseKey: 'ring0', ilvl: 20,
+        uniqueEffectId: 'blood_ring',
+        mods: [R('lifesteal', 3, 5), R('life', 25, 40), R('critChance', 4, 7)],
+        flavor: '每一颗倒下的头颅，都给指环添一分热度。',
+    },
+    {
+        key: 'skull_splitter', name: '碎颅巨斧', baseKey: 'axe2', ilvl: 26,
+        uniqueEffectId: 'skull_splitter',
+        mods: [R('enhancedDamage', 80, 110), R('critChance', 8, 12), R('critDamage', 50, 80), R('attackSpeed', 8, 12)],
+        flavor: '斧缝里卡着的碎片，记得每一次砸开颅骨的声响。',
+    },
+    {
+        key: 'giant_bane', name: '诛将战镰', baseKey: 'polearm2', ilvl: 28,
+        uniqueEffectId: 'giant_bane',
+        mods: [R('bossDamage', 12, 18), R('enhancedDamage', 70, 100), R('attackSpeed', 8, 12), R('life', 25, 40)],
+        flavor: '长镰专为高大的目标而磨，巨人也有低头的一刻。',
+    },
+    {
+        key: 'pack_call', name: '群嚎鹿角杖', baseKey: 'staff2', ilvl: 26,
+        uniqueEffectId: 'pack_call',
+        mods: [V('classSkills', 1), R('summonPower', 1, 1), R('lifeRegen', 3, 5), R('mana', 35, 55)],
+        flavor: '鹿角上的风一吹，远处的狼群便齐声回应。',
+    },
+    {
+        key: 'moss_carapace', name: '苔甲', baseKey: 'armor2', ilvl: 24,
+        uniqueEffectId: 'moss_carapace',
+        mods: [R('allRes', 10, 16), R('enhancedDefense', 50, 80), R('lifeRegen', 3, 5), R('life', 30, 45)],
+        flavor: '甲片上青苔愈浓，像林间万物替你挡住了风雨。',
+    },
+    {
+        key: 'spring_root', name: '春根靴', baseKey: 'boots2', ilvl: 22,
+        uniqueEffectId: 'spring_root',
+        mods: [R('lifeRegen', 3, 5), R('manaRegen', 2, 4), R('moveSpeed', 15, 22), R('poisonRes', 15, 25)],
+        flavor: '靴底缠满嫩根，踏过之处便有新的生机。',
+    },
+    {
+        key: 'grab_line', name: '拾攫腰带', baseKey: 'belt1', ilvl: 18,
+        uniqueEffectId: 'grab_line',
+        mods: [R('magicFind', 18, 28), R('goldFind', 30, 50), R('life', 15, 25)],
+        flavor: '腰带上的钩子，总比手先够向散落的财宝。',
+    },
 ];
 
 export const UNIQUE_BY_KEY = Object.fromEntries(UNIQUES.map((u) => [u.key, u]));
@@ -354,10 +436,14 @@ export const SETS = [
                 key: 'ember_staff', name: '灰烬行者法杖', baseKey: 'staff1', ilvl: 22,
                 mods: [R('fireDamage', 15, 25), R('castSpeed', 8, 12), V('classSkills', 1)],
             },
+            {
+                key: 'ember_gloves', name: '烬行手套', baseKey: 'gloves1', ilvl: 18,
+                mods: [R('fireRes', 15, 25), R('attackSpeed', 8, 12), R('mana', 15, 25)],
+            },
         ],
         bonuses: [
             { pieces: 2, mods: [R('fireRes', 15, 25), R('castSpeed', 8, 12)] },
-            { pieces: 3, mods: [V('allSkills', 1), R('fireDamage', 20, 30), R('manaRegen', 2, 4)] },
+            { pieces: 4, mods: [V('allSkills', 1), R('fireDamage', 20, 30), R('manaRegen', 2, 4)] },
         ],
     },
     {
@@ -375,10 +461,14 @@ export const SETS = [
                 key: 'judge_belt', name: '审判者腰带', baseKey: 'belt1', ilvl: 18,
                 mods: [R('defense', 25, 40), R('allRes', 8, 14), R('life', 25, 40)],
             },
+            {
+                key: 'judge_boots', name: '审判者靴', baseKey: 'boots1', ilvl: 18,
+                mods: [R('defense', 25, 40), R('life', 20, 35), R('allRes', 8, 14)],
+            },
         ],
         bonuses: [
             { pieces: 2, mods: [R('enhancedDefense', 50, 70), R('damageVsUndead', 30, 50)] },
-            { pieces: 3, mods: [V('allSkills', 1), R('allRes', 15, 25), R('enhancedDamage', 30, 50)] },
+            { pieces: 4, mods: [V('allSkills', 1), R('allRes', 15, 25), R('enhancedDamage', 30, 50)] },
         ],
     },
 
@@ -398,10 +488,14 @@ export const SETS = [
                 key: 'wolf_pact_staff', name: '狼主契约角杖', baseKey: 'staff3', ilvl: 35,
                 mods: [V('classSkills', 1), R('summonPower', 1, 1), R('mana', 30, 50)],
             },
+            {
+                key: 'wolf_pact_gloves', name: '狼主爪套', baseKey: 'gloves3', ilvl: 35,
+                mods: [R('attackSpeed', 10, 14), R('lifeRegen', 2, 4), R('poisonRes', 18, 26)],
+            },
         ],
         bonuses: [
             { pieces: 2, mods: [R('summonPower', 1, 1), R('life', 30, 45)] },
-            { pieces: 3, mods: [V('classSkills', 1), R('summonPower', 1, 1), R('lifeRegen', 3, 5)] },
+            { pieces: 4, mods: [V('classSkills', 1), R('summonPower', 1, 1), R('lifeRegen', 3, 5)] },
         ],
     },
 
@@ -421,10 +515,14 @@ export const SETS = [
                 key: 'flame_code_amulet', name: '烈焰法典护符', baseKey: 'amulet1', ilvl: 35,
                 mods: [R('allRes', 12, 18), R('mana', 35, 50), R('fireDamage', 15, 25)],
             },
+            {
+                key: 'flame_code_ring', name: '法典戒', baseKey: 'ring1', ilvl: 35,
+                mods: [R('allRes', 12, 18), R('fireDamage', 15, 25), R('mana', 30, 45)],
+            },
         ],
         bonuses: [
             { pieces: 2, mods: [R('castSpeed', 10, 14), R('fireDamage', 20, 30)] },
-            { pieces: 3, mods: [V('allSkills', 1), R('elemPen', 6, 10), R('allRes', 12, 18)] },
+            { pieces: 4, mods: [V('allSkills', 1), R('elemPen', 6, 10), R('allRes', 12, 18)] },
         ],
     },
 
@@ -451,8 +549,34 @@ export const SETS = [
         ],
         bonuses: [
             { pieces: 2, mods: [R('blockChance', 10, 14), R('allRes', 12, 18)] },
-            { pieces: 3, mods: [R('reduceDamage', 6, 9), R('enhancedDefense', 50, 70)] },
             { pieces: 4, mods: [V('allSkills', 1), R('damageVsUndead', 30, 45), R('lifePercent', 4, 6)] },
+        ],
+    },
+
+    // —— B4 新套装 · 血掠者（狂战低血/暴击/吸血，4 件雏形；6 件预留） ——
+    {
+        key: 'blood_reaver', name: '血掠者',
+        pieces: [
+            {
+                key: 'reaver_axe', name: '血掠者战斧', baseKey: 'axe2', ilvl: 26,
+                mods: [R('enhancedDamage', 40, 60), R('critChance', 6, 10), R('lifesteal', 3, 5)],
+            },
+            {
+                key: 'reaver_helm', name: '血掠者盔', baseKey: 'helm2', ilvl: 26,
+                mods: [R('life', 30, 45), R('lifeRegen', 2, 4), R('critDamage', 20, 35)],
+            },
+            {
+                key: 'reaver_armor', name: '血掠者甲', baseKey: 'armor2', ilvl: 26,
+                mods: [R('enhancedDefense', 40, 60), R('life', 35, 50), R('lifesteal', 2, 4)],
+            },
+            {
+                key: 'reaver_gloves', name: '血掠者护手', baseKey: 'gloves2', ilvl: 26,
+                mods: [R('attackSpeed', 10, 14), R('critChance', 5, 9), R('thorns', 15, 25)],
+            },
+        ],
+        bonuses: [
+            { pieces: 2, mods: [R('damagePercent', 6, 10), R('lifesteal', 3, 5)] },
+            { pieces: 4, mods: [V('allSkills', 1), R('critDamage', 25, 40), R('lifePercent', 4, 6)] },
         ],
     },
 ];

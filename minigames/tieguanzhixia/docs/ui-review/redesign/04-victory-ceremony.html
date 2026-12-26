@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · 胜负仪式 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+</head>
+<body data-state="victory">
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · BATTLEFIELD COMMAND DESK · 04 / 07</div>
+      <h1 class="sheet-title">胜负仪式 · 徽章 / 奖励揭示 / 战报复盘</h1>
+      <p class="sheet-sub">胜利要像锻打一顶铁冠，失败要像一份冷静的军议纪要：先仪式，再奖励，最后把「城主替你做了什么」讲清楚。</p>
+    </div>
+    <div class="sheet-meta">
+      完整仪式 <b>≤ 3.6s</b> · 任意点击可跳过<br>
+      <div class="pill-tabs" style="margin:6px 0 0;justify-content:flex-end">
+        <button data-state-btn="victory" class="active">胜利态</button>
+        <button data-state-btn="defeat">失败态</button>
+      </div>
+      <button class="btn sm ghost" data-annot-toggle style="margin-top:6px">切换尺寸标注</button>
+    </div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="frame-col">
+      <div class="frame-label"><span id="frame-cap">主视觉稿 · 战役胜利 · 城主复盘分页</span><b id="frame-tag">VICTORY / 520×354</b></div>
+
+      <!-- ============ 胜利态 ============ -->
+      <div class="game-frame" data-state-view="victory">
+        <img class="scene" src="assets/battlefield.svg" alt="战场场景">
+        <div class="vignette"></div>
+        <div class="screen-dim" style="background:radial-gradient(ellipse at 50% 42%,rgba(194,154,78,.12),rgba(7,12,20,.82) 72%)"></div>
+        <!-- 金色光柱 -->
+        <svg style="position:absolute;inset:0;width:844px;height:390px;pointer-events:none" viewBox="0 0 844 390">
+          <defs><linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E3B8" stop-opacity=".22"/><stop offset="1" stop-color="#F4E3B8" stop-opacity="0"/></linearGradient></defs>
+          <path d="M380 0 L464 0 L560 390 L284 390 Z" fill="url(#ray)"/>
+          <path d="M412 0 L432 0 L470 390 L374 390 Z" fill="url(#ray)" opacity=".8"/>
+        </svg>
+
+        <div class="steel rivets" style="position:absolute;left:162px;top:16px;width:520px;height:358px;z-index:30;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(224,190,120,.35),0 0 50px rgba(194,154,78,.18),0 26px 70px rgba(0,0,0,.8)">
+
+          <!-- 铁冠徽章 + 评级 -->
+          <div style="position:relative;height:88px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(194,154,78,.24);background:linear-gradient(180deg,rgba(194,154,78,.14),transparent)">
+            <svg width="130" height="78" viewBox="0 0 130 78">
+              <defs>
+                <linearGradient id="crownSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB1CE"/><stop offset=".55" stop-color="#456A8C"/><stop offset="1" stop-color="#253E58"/></linearGradient>
+                <linearGradient id="crownGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4E3B8"/><stop offset=".5" stop-color="#C29A4E"/><stop offset="1" stop-color="#7D5F2C"/></linearGradient>
+              </defs>
+              <circle cx="65" cy="38" r="35" fill="none" stroke="#C29A4E" stroke-width=".8" opacity=".5"/>
+              <circle cx="65" cy="38" r="30" fill="none" stroke="#E0BE78" stroke-width="1.2" stroke-dasharray="3 4" opacity=".65"/>
+              <!-- 月桂 -->
+              <path d="M28 62 Q12 42 24 22 M102 62 Q118 42 106 22" fill="none" stroke="#4E9A71" stroke-width="2"/>
+              <g fill="#7CC49A"><ellipse cx="19" cy="48" rx="4" ry="2" transform="rotate(-35 19 48)"/><ellipse cx="18" cy="38" rx="4" ry="2" transform="rotate(-15 18 38)"/><ellipse cx="22" cy="28" rx="4" ry="2" transform="rotate(15 22 28)"/><ellipse cx="111" cy="48" rx="4" ry="2" transform="rotate(35 111 48)"/><ellipse cx="112" cy="38" rx="4" ry="2" transform="rotate(15 112 38)"/><ellipse cx="108" cy="28" rx="4" ry="2" transform="rotate(-15 108 28)"/></g>
+              <!-- 冠体 -->
+              <path d="M36 54 L36 30 L48 40 L58 20 L65 34 L72 20 L82 40 L94 30 L94 54 Z" fill="url(#crownSteel)" stroke="url(#crownGold)" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="34" y="52" width="62" height="10" rx="2" fill="url(#crownGold)" stroke="#F4E3B8" stroke-width=".8"/>
+              <circle cx="65" cy="44" r="4" fill="#B34C3A" stroke="#F4E3B8" stroke-width="1"/>
+              <circle cx="48" cy="56" r="1.6" fill="#0C1420"/><circle cx="65" cy="57" r="1.6" fill="#0C1420"/><circle cx="82" cy="56" r="1.6" fill="#0C1420"/>
+              <path d="M65 8 V14 M52 12 L55 17 M78 12 L75 17" stroke="#F4E3B8" stroke-width="1.2" opacity=".8"/>
+            </svg>
+            <div style="text-align:center;margin-left:14px">
+              <div style="font-size:10px;letter-spacing:.34em;color:#C29A4E;font-weight:700">IRON CROWN · VICTORY</div>
+              <div style="font-size:25px;font-weight:900;letter-spacing:.1em;color:#F4E3B8;margin-top:2px;text-shadow:0 2px 10px rgba(194,154,78,.35)">战 役 胜 利</div>
+              <div style="font-size:10px;color:#C3CBD1;margin-top:2px">敌方主寨已摧毁 · 第 6 关「双线」· 用时 02:44</div>
+            </div>
+            <!-- 评级印章 -->
+            <div style="position:absolute;right:18px;top:12px;width:52px;height:52px;border:2px solid #E0BE78;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);background:rgba(125,95,44,.22);box-shadow:0 0 18px rgba(224,190,120,.25)">
+              <span style="font-size:9px;color:#E0BE78;letter-spacing:.1em">评定</span>
+              <span style="font-family:var(--font-num);font-size:26px;font-weight:900;line-height:1;color:#F4E3B8">S</span>
+            </div>
+          </div>
+
+          <!-- 奖励揭示三卡 -->
+          <div style="padding:10px 16px 6px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            <div class="steel" style="padding:7px 9px;border-color:rgba(224,190,120,.65);background:linear-gradient(160deg,rgba(194,154,78,.22),rgba(12,20,32,.9))">
+              <div style="font-size:9px;color:#E0BE78;letter-spacing:.06em">战勋授予</div>
+              <div style="font-family:var(--font-num);font-size:20px;font-weight:800;color:#F4E3B8;margin-top:2px">+320</div>
+              <div style="font-size:8px;color:#C3CBD1">熟练度 +1 · 铁卫·赫兰</div>
+            </div>
+            <div class="steel" style="padding:7px 9px;border-color:rgba(124,196,154,.6);background:linear-gradient(160deg,rgba(40,86,62,.3),rgba(12,20,32,.9))">
+              <div style="font-size:9px;color:#7CC49A;letter-spacing:.06em">关卡解锁</div>
+              <div style="font-size:13px;font-weight:800;color:#E5F3EA;margin-top:5px">第 7 关 · 高地</div>
+              <div style="font-size:8px;color:#C3CBD1">已通关 1 / 9 · 可继续推进</div>
+            </div>
+            <div class="steel" style="padding:7px 9px;border-color:rgba(224,190,120,.5);background:linear-gradient(160deg,rgba(24,38,58,.95),rgba(12,20,32,.95))">
+              <div style="font-size:9px;color:#E0BE78;letter-spacing:.06em">战利品 · 已入持久背包</div>
+              <div style="font-size:13px;font-weight:800;color:#F2ECE0;margin-top:5px">铁式碎片 ×2</div>
+              <div style="font-size:8px;color:#C3CBD1">装备与背包跨局保留</div>
+            </div>
+          </div>
+
+          <!-- 战报 / 复盘分页 -->
+          <div style="display:flex;gap:4px;padding:6px 16px 0">
+            <button class="btn sm ghost" style="height:24px">战报</button>
+            <button class="btn sm primary" style="height:24px">城主复盘</button>
+            <button class="btn sm ghost" style="height:24px">数据</button>
+            <span style="margin-left:auto;font-size:10px;color:#E0BE78;align-self:center">城主评分 <b style="font-family:var(--font-num);font-size:14px;color:#F4E3B8">A</b></span>
+          </div>
+          <div style="margin:6px 16px 0;padding:8px 10px;flex:1;border:1px solid rgba(194,154,78,.26);border-radius:4px;background:rgba(7,12,20,.5)">
+            <div style="display:flex;gap:8px;font-size:10px;color:#C3CBD1;margin-bottom:5px">
+              <span>用时 <b style="color:#F4E3B8">02:44</b></span><span>击退 <b style="color:#F4E3B8">4 波</b></span><span>训练 <b style="color:#F4E3B8">18 名</b></span><span>改指标 <b style="color:#F4E3B8">3 次</b></span><span>国王令 <b style="color:#F4E3B8">2 次</b></span><span>王城剩余 <b style="color:#7CC49A">100%</b></span>
+            </div>
+            <div style="font-size:10px;line-height:1.75;color:#E5F3EA">
+              <div><span style="font-family:var(--font-num);color:#E0BE78">00:12</span> <span class="tag green">接令</span> 进攻敌军前哨 → 城主抽调机动队 6 人</div>
+              <div><span style="font-family:var(--font-num);color:#E0BE78">00:31</span> <span class="tag gold">指标</span> 机动额度 4→16 → 城主 4s 内补兵 6 名并转编</div>
+              <div><span style="font-family:var(--font-num);color:#E0BE78">00:52</span> <span class="tag green">建造</span> 北路口箭塔落成 → 阻断敌方反扑路线</div>
+              <div><span style="font-family:var(--font-num);color:#E0BE78">02:44</span> <span class="tag gold">回报</span> 敌方主寨摧毁 → 军令闭环，战勋结算</div>
+            </div>
+          </div>
+
+          <!-- 动作栏 -->
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px 12px">
+            <button class="btn primary lg" style="min-width:150px">下一关 · 第 7 关 ▸</button>
+            <button class="btn lg" style="min-width:92px">再来一次</button>
+            <button class="btn ghost lg" style="min-width:92px">返回大厅</button>
+          </div>
+        </div>
+
+        <div class="callout annot-only" style="left:352px;top:2px">① 铁冠锻打 0.9s</div>
+        <div class="callout green annot-only" style="left:182px;top:106px">② 奖励逐张翻出 1.2s</div>
+        <div class="callout annot-only" style="left:644px;top:214px">③ 城主执行复盘</div>
+      </div>
+
+      <!-- ============ 失败态 ============ -->
+      <div class="game-frame" data-state-view="defeat" hidden>
+        <img class="scene" src="assets/battlefield.svg" alt="战场场景" style="filter:grayscale(.65) brightness(.62)">
+        <div class="vignette"></div>
+        <div class="screen-dim" style="background:radial-gradient(ellipse at 50% 42%,rgba(94,36,28,.2),rgba(7,12,20,.88) 72%)"></div>
+
+        <div class="steel rivets" style="position:absolute;left:162px;top:16px;width:520px;height:358px;z-index:30;display:flex;flex-direction:column;border-color:rgba(232,131,108,.5);box-shadow:0 0 0 1px rgba(179,76,58,.25),0 26px 70px rgba(0,0,0,.8)">
+          <div style="position:relative;height:88px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(194,154,78,.2);background:linear-gradient(180deg,rgba(179,76,58,.14),transparent)">
+            <!-- 裂冠 -->
+            <svg width="110" height="72" viewBox="0 0 110 72">
+              <circle cx="55" cy="36" r="30" fill="none" stroke="#B34C3A" stroke-width="1" stroke-dasharray="4 4" opacity=".65"/>
+              <path d="M28 50 L28 28 L40 36 L49 18 L55 30 L62 16 L70 36 L82 28 L82 50 Z" fill="#3A4F66" stroke="#B34C3A" stroke-width="2"/>
+              <rect x="26" y="48" width="58" height="9" rx="2" fill="#7D5F2C" stroke="#E8836C" stroke-width=".8"/>
+              <path d="M55 16 L51 28 L58 33 L53 48" fill="none" stroke="#0C1420" stroke-width="2.2"/>
+              <path d="M55 16 L51 28 L58 33 L53 48" fill="none" stroke="#E8836C" stroke-width=".7"/>
+            </svg>
+            <div style="text-align:center;margin-left:12px">
+              <div style="font-size:10px;letter-spacing:.34em;color:#E8836C;font-weight:700">IRON CROWN · DEFEAT</div>
+              <div style="font-size:25px;font-weight:900;letter-spacing:.1em;color:#FBE0D8;margin-top:2px">战 线 失 守</div>
+              <div style="font-size:10px;color:#C3CBD1;margin-top:2px">第 6 关「双线」· 王城被攻破 · 用时 04:12</div>
+            </div>
+            <div style="position:absolute;right:18px;top:14px;width:52px;height:52px;border:2px solid #E8836C;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg);background:rgba(94,36,28,.3)">
+              <span style="font-size:9px;color:#E8836C">复盘</span><span style="font-family:var(--font-num);font-size:22px;font-weight:900;color:#FBE0D8">B</span>
+            </div>
+          </div>
+
+          <div style="padding:10px 16px 6px">
+            <div style="font-size:11px;font-weight:700;color:#E8836C;margin-bottom:6px">城主复盘 · 三处关键转折（不追责，只找下一次的打法）</div>
+            <div style="display:grid;gap:6px">
+              <div style="padding:6px 9px;border-left:2px solid #E8836C;background:rgba(94,36,28,.26);border-radius:2px;font-size:10px;color:#F2ECE0">
+                <b style="color:#E8836C;font-family:var(--font-num)">01:18</b> 机动额度停留在 4，城主无法抽调足够兵力驰援北矿 → <span style="color:#E0BE78">矿点失守，木料断供 40s</span>
+              </div>
+              <div style="padding:6px 9px;border-left:2px solid #E0BE78;background:rgba(194,154,78,.12);border-radius:2px;font-size:10px;color:#F2ECE0">
+                <b style="color:#E0BE78;font-family:var(--font-num)">02:40</b> 军令「进攻敌军前哨」因兵力不足受阻，日报已提示 2 次 → <span style="color:#C3CBD1">未及时调整指标</span>
+              </div>
+              <div style="padding:6px 9px;border-left:2px solid #8B9AA8;background:rgba(24,38,58,.5);border-radius:2px;font-size:10px;color:#F2ECE0">
+                <b style="color:#C3CBD1;font-family:var(--font-num)">03:55</b> 敌方两路夹击王城，守备 4 不足抵挡 → <span style="color:#C3CBD1">王城剩余 0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin:4px 16px 0;padding:7px 10px;border:1px solid rgba(124,196,154,.45);background:rgba(40,86,62,.22);border-radius:4px;display:flex;align-items:center;gap:8px">
+            <span class="tag green">下次建议</span>
+            <span style="font-size:10px;color:#E5F3EA;flex:1">开局把机动额度提到 8，并优先修北路口箭塔；城主会自动按此纲领补兵与施工。</span>
+            <button class="btn sm legion" style="height:24px">采纳并再来</button>
+          </div>
+
+          <div style="margin:6px 16px 0;padding:6px 10px;border:1px solid rgba(194,154,78,.2);border-radius:3px;background:rgba(7,12,20,.5);font-size:9px;color:#8B9AA8;display:flex;gap:12px">
+            <span>用时 <b style="color:#C3CBD1">04:12</b></span><span>击退 <b style="color:#C3CBD1">3 波</b></span><span>训练 <b style="color:#C3CBD1">11 名</b></span><span>改指标 <b style="color:#C3CBD1">1 次</b></span><span>战勋 <b style="color:#C3CBD1">+40</b>（保底）</span>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px 14px;margin-top:auto">
+            <button class="btn primary lg" style="min-width:150px">采纳建议 · 再来一次</button>
+            <button class="btn ghost lg" style="min-width:110px">返回大厅</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="board-notes">
+      <div class="note-card">
+        <h3>胜利仪式时间轴（总 3.6s，可跳过）</h3>
+        <table class="kv-table">
+          <tr><th>t = 0.0–0.4s</th><td>战场定格 + 暗角聚焦 + 光柱降下</td></tr>
+          <tr><th>0.4–1.3s</th><td>铁冠自下锻打升起、月桂展开、光扫（ease-seal）</td></tr>
+          <tr><th>1.3–1.7s</th><td>「战役胜利」压印 + S 级朱红铜印落章</td></tr>
+          <tr><th>1.7–2.9s</th><td>三张奖励卡依次 120ms 错峰翻出</td></tr>
+          <tr><th>2.9–3.6s</th><td>复盘分页淡入，动作栏上滑</td></tr>
+          <tr><th>任意点击</th><td>立即跳到终态，不吞掉第一次点击</td></tr>
+        </table>
+      </div>
+
+      <div class="note-card">
+        <h3>失败态设计原则</h3>
+        <ul>
+          <li><b>不羞辱玩家</b>：标题用「战线失守」，不用大红叉与失败音效轰炸</li>
+          <li><b>只给可行动复盘</b>：3 条关键转折 + 1 个「采纳建议」直达重开</li>
+          <li>保留保底战勋，明确告知成长与背包是否结算</li>
+          <li>战报 / 城主复盘 / 数据三页与胜利态共用结构</li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <h3>版式与视觉标注</h3>
+        <table class="kv-table">
+          <tr><th>模态框</th><td>520 × 358px，居中 x=162, y=16</td></tr>
+          <tr><th>徽章区 / 奖励区</th><td>88px / 3 卡等宽 gap 8px</td></tr>
+          <tr><th>主按钮</th><td>高 36px，最小宽 150px</td></tr>
+          <tr><th>评级印章</th><td>52 × 52px，旋转 ±10°</td></tr>
+          <tr><th>标题字阶</th><td>25px / 900，字距 .1em</td></tr>
+        </table>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》UI 优化设计 · 胜负仪式 · 仅设计稿，不含运行时代码修改</span>
+    <span><a href="00-cover.html">返回总览</a> · <a href="05-design-system.html">下一页：设计系统 →</a></span>
+  </footer>
+</div>
+<script src="assets/board-tools.js"></script>
+</body>
+</html>

@@ -136,8 +136,9 @@ await test('A2 军备精研线 gateKeep 3、三项科技与三座聚落建筑齐
     const line = TECH_LINES.find(item => item.id === 'arms-advanced');
     assert(line, '有军备精研线');
     eq(line.gateKeep, 3, '主城 3 级开放');
-    eq(line.nodes.length, 3, '三项新科技');
-    eq(line.nodes.map(node => node.id).join(','), Object.values(UNLOCKS).join(','), '科技 id 与兵种解锁一致');
+    assert(line.nodes.length >= 3, '军备精研至少含第一批三项科技');
+    eq(line.nodes.slice(0, 3).map(node => node.id).join(','), Object.values(UNLOCKS).join(','), '第一批三科技 id 与兵种解锁一致');
+    assert(line.nodes.length >= 6, '军备精研含第二批骑士/斥候/破城锤节点');
     for (const id of Object.values(UNLOCKS)) {
         const spec = SETTLEMENT_BUILDINGS[id];
         assert(spec && spec.name && spec.hp > 0, id + ' 有实体建筑');
@@ -328,14 +329,11 @@ await test('D2 随机战主循环接入反骑/溅射/祝福共享内核', () => 
 });
 
 section('E. UI / 美术 / 接线静态');
-await test('E1 兵种图标白名单仍为 8 张素材，新兵种走通用回退', () => {
+await test('E1 兵种图标白名单含扩编兵种，缺图时回退通用图标', () => {
     const ui = readSource('src/ui/game/CampaignUi.js');
-    assert(/const UNIT_ART_IDS = \['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow'\]/.test(ui), '图标白名单 8 个');
-    for (const id of ['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow']) {
+    assert(/const UNIT_ART_IDS = \['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow', 'spearman', 'priest', 'catapult', 'knight', 'militia', 'scout', 'ram', 'engineer', 'pyromancer', 'warlock'\]/.test(ui), '图标白名单含扩编兵种');
+    for (const id of ['worker', 'shield', 'archer', 'rider', 'wader', 'medic', 'flyer', 'crossbow', 'spearman', 'priest', 'catapult']) {
         assert(existsSync(join(ROOT, 'public/images/units/unit_ally_' + id + '.webp')), '缺素材 unit_ally_' + id + '.webp');
-    }
-    for (const id of NEW_UNITS) {
-        assert(!existsSync(join(ROOT, 'public/images/units/unit_ally_' + id + '.webp')) || true, '新兵种无专属素材');
     }
     assert(ui.includes("uiArtUrl('icons/sy-ui-party.svg')"), '无专属素材时回退通用图标');
     assert(ui.includes('gateLocked') && ui.includes("'需主城 ' + line.gateKeep + ' 级'"), '科技树显示主城门槛');

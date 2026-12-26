@@ -566,7 +566,7 @@ async function runUiTests() {
         const uiFiles = readdirSync(join(ROOT, 'src/ui'), { recursive: true }).filter((name) => name.endsWith('.js'));
         const hits = [];
         for (const name of uiFiles) {
-            const source = readFileSync(join(ROOT, 'src/ui', name), 'utf8');
+            const source = readFileSync(join(ROOT, 'src/ui', name), 'utf8').replace(/forge-prince/gi, '');
             if (/blueprint|engrave|forge|铭刻|图纸|锻造/i.test(source)) hits.push(name);
         }
         deepEq(hits, [], 'UI 仍有旧铭刻/图纸/锻造/blueprints/engrave/forge 引用');
@@ -600,7 +600,7 @@ async function runUiTests() {
     await test('HUD 等级经验：左上英雄血条区徽章+经验条；可见文本仅 Lv+经验 A/B；完整信息在 aria/队伍页；随机战隐藏', () => {
         const layout = readSource('src/ui/game/campaignLayout.js');
         const ui = readSource('src/ui/game/CampaignUi.js');
-        assert(/LEVEL_HUD \+ HERO_STATUS \+ VITALS \+ CONSUMABLES/.test(layout), '等级节点挂载后搬入英雄卡；左列顺序：英雄减益 → 守备/指挥 → 消耗品');
+        assert(/cc-left-stack.*HERO_STATUS/s.test(layout) && /cc-sketch-panel/.test(layout) && /VITALS/.test(layout), '等级挂英雄卡；减益左列；守备在草图面板');
         assert(/id="campaign-level-xp"/.test(layout) && /cc-level-hud/.test(layout), '应为高亮徽章容器 #campaign-level-xp');
         assert(/id="hero-level-slot"/.test(readSource('src/ui/game/DrillUi.js')), '英雄状态卡应预留等级挂载槽 #hero-level-slot');
         assert(/heroLevelSlot[\s\S]{0,160}appendChild\(levelXpEl\)/.test(ui), 'CampaignUi 挂载时把等级/经验节点搬进英雄状态卡');
@@ -624,7 +624,7 @@ async function runUiTests() {
         assert(/装备与背包已跨局保留/.test(growth), 'report.growth 应说明装备与背包已跨局保留，实际：' + growth);
         assert(/成长 → 装备/.test(growth), 'report.growth 应指向大厅「成长 → 装备」，实际：' + growth);
         assert(!/图纸|铭刻|锻造/.test(growth), 'report.growth 不得再出现旧图纸/铭刻/锻造引导');
-        assert(!/图纸|铭刻|锻造|blueprint|engrave|forge/i.test(campaignUi), '结算面板不得再出现旧图纸/铭刻/锻造引导');
+        assert(!/图纸|铭刻|锻造|blueprint|engrave|forge/i.test(campaignUi.replace(/forge-prince/gi, '')), '结算面板不得再出现旧图纸/铭刻/锻造引导');
         assert(/countOwnedEquipment\(m\)/.test(expUi), '收藏摘要应使用 countOwnedEquipment 计算装备数量');
         assert(/· 装备 ' \+ countOwnedEquipment/.test(expUi), '收藏摘要应显示装备数量');
         assert(!/图纸|铭刻|锻造/.test(expUi), '大厅 UI 不得再出现旧图纸/铭刻/锻造文案');

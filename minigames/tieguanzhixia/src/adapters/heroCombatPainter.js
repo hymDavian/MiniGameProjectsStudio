@@ -4,9 +4,10 @@ import { drawUnitRig, unitRigReady } from '../world/unitRig.js';
 import { heroSprite, heroArtKey, heroRigKey, heroUsesIronCrownArt } from '../world/heroArt.js';
 import { combatVfx } from '../world/combatVfx.js';
 import { unitUpgradeTier } from '../config/shared/combat.js';
+import { heroVisualCenter } from '../world/heroAnchor.js';
 
 // 我方兵种在战场上的名字标签（工人不标，避免和运货读数叠在一起）。
-const ALLY_KIND_LABEL={shield:'盾兵',archer:'弓手',rider:'游骑',wader:'涉水佣兵',medic:'医疗兵',flyer:'飞行兵',worker:'工人',bandit:'强盗步兵',crossbow:'弩手',boar:'野猪骑',spearman:'长枪兵',priest:'教士',catapult:'投石车'};
+const ALLY_KIND_LABEL={shield:'盾兵',archer:'弓手',rider:'游骑',wader:'涉水佣兵',medic:'医疗兵',flyer:'飞行兵',worker:'工人',bandit:'强盗步兵',crossbow:'弩手',boar:'野猪骑',spearman:'长枪兵',priest:'教士',catapult:'投石车',knight:'骑士',militia:'民兵',scout:'斥候',ram:'破城锤',engineer:'工程师'};
 // 体型档位（仅美术缩放，碰撞半径/索敌/弹道不变）：普通兵种与野怪整体放大，精英再大一档，
 // 设计稿五首领（leader）明显放大到比英雄还高一档。
 const TROOP_ART_SCALE = 1.18;
@@ -25,6 +26,32 @@ function poly(ctx, points, fill, stroke='#314e61') {
 function oval(ctx,x,y,rx,ry,fill) {
     ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
 }
+/** 名称底板兼血条：黑底 + 按剩余生命从左染色（友军绿→黄→红）。 */
+function drawUnitNamePlate(ctx, cx, top, text, ratio, options = {}) {
+    const font = options.font || '600 10px sans-serif';
+    const plateH = options.plateH || 15;
+    const textColor = options.textColor || '#f4f8f4';
+    const hostile = Boolean(options.hostile);
+    ctx.font = font;
+    const tw = ctx.measureText(text).width;
+    const plateW = Math.max(30, tw + 8);
+    const left = cx - plateW / 2;
+    const r = Math.max(0, Math.min(1, ratio));
+    ctx.fillStyle = 'rgba(0,0,0,.86)';
+    ctx.fillRect(left, top, plateW, plateH);
+    if (hostile) {
+        ctx.fillStyle = r > 0.5 ? '#a8463c' : r > 0.25 ? '#c0863c' : '#d2664c';
+    } else {
+        ctx.fillStyle = r > 0.5 ? '#5fb87c' : r > 0.25 ? '#d9b64f' : '#cc5f52';
+    }
+    ctx.fillRect(left, top, plateW * r, plateH);
+    ctx.strokeStyle = 'rgba(0,0,0,.55)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(left + 0.5, top + 0.5, plateW - 1, plateH - 1);
+    ctx.fillStyle = textColor;
+    ctx.fillText(text, cx, top + (plateH > 16 ? 12 : 11));
+}
+
 function arm(ctx,x,y,angle,shield,white) {
     ctx.save();ctx.translate(x,y);ctx.rotate(angle);
     poly(ctx,[[-4,0],[4,0],[5,14],[-3,15]],white?'#fff5e0':'#86adc5');
@@ -96,12 +123,16 @@ function drawHeroSprite(ctx, hero, elapsed) {
     const heroId = hero && hero.id ? String(hero.id) : 'guard';
     const sprite = heroSprite(heroArtKey(hero));
     const dir = hero.facing && hero.facing.x < 0 ? -1 : 1;
-    // 骨骼键按阵营归属：新族没有 hero_<id> 骨骼时返回空，回退程序化造型。
+    // 骨骼键按阵营归属：装配清单到位时画分件动作，否则继续贴静态单图。
     const rigKey = heroRigKey(hero);
     const rig = rigKey && !hero.down && unitRigReady(rigKey) ? heroRigState(hero, heroId, elapsed, dir) : null;
+    if (rig && sprite) rig.foot = sprite.foot;
     if (!sprite && !rig) return false;
     const white = hero.hurtTime > 0;
-    ctx.save(); ctx.translate(hero.x, hero.y);
+    const stealthOn = hero.stealthActive && !hero.stealthRevealed;
+    ctx.save();
+    if (stealthOn) ctx.globalAlpha = 0.42;
+    ctx.translate(hero.x, hero.y);
     oval(ctx, 2, 3, 23, 8, 'rgba(26,45,51,.3)');
     const drewRig = Boolean(rig) && drawUnitRig(ctx, rigKey, rig);
     if (!drewRig) {
@@ -122,6 +153,13 @@ function drawHeroSprite(ctx, hero, elapsed) {
     if (hero.recallRemaining > 0) {
         ctx.strokeStyle = '#a8e2d8'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.ellipse(0, 2, 27, 10, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    if (hero.rooted) {
+        ctx.strokeStyle = 'rgba(88,168,96,.85)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 22, 12, 0, 0, Math.PI * 2);
+        ctx.stroke();
     }
     ctx.restore();
     return true;
@@ -580,17 +618,25 @@ export function drawCombatLabels(ctx,world,camera,width,height) {
         const p=project(enemy.x,enemy.y);
         if(p.x<0||p.x>width||p.y<0||p.y>height)return;
         const who=world.mode==='random'?((enemy.factionName||'敌兵')+(enemy.kindName||'')):(enemy.kindName||'野兽');
-        // 敌人也只显示名字，血量不写数字：名称底板黑色，按剩余生命染色（和小兵同一套做法）。
         const text=who+(enemy.stunRemaining>0?' · 眩晕':'');
-        const tw=ctx.measureText(text).width;
-        const plateW=tw+10,plateH=17,left=p.x-plateW/2,top=p.y-42;
-        const ratio=Math.max(0,Math.min(1,enemy.maxHealth>0?enemy.health/enemy.maxHealth:1));
-        ctx.fillStyle='rgba(0,0,0,.86)';ctx.fillRect(left,top,plateW,plateH);
-        ctx.fillStyle=ratio>0.5?'#a8463c':ratio>0.25?'#c0863c':'#d2664c';
-        ctx.fillRect(left,top,plateW*ratio,plateH);
-        ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=1;ctx.strokeRect(left+.5,top+.5,plateW-1,plateH-1);
-        ctx.fillStyle='#f7e6df';ctx.fillText(text,p.x,top+12);
+        const ratio=enemy.maxHealth>0?enemy.health/enemy.maxHealth:1;
+        drawUnitNamePlate(ctx, p.x, p.y - 42, text, ratio, { font: '600 11px sans-serif', plateH: 17, textColor: '#f7e6df', hostile: true });
     });
+    const hero=world.hero;
+    if(hero){
+        const anchor=heroVisualCenter(world);
+        const hp=project(anchor.x,anchor.y);
+        if(hp.x>=0&&hp.x<=width&&hp.y>=0&&hp.y<=height){
+            if(hero.down){
+                const downText=(hero.name||world.heroName||'英雄')+' · 倒地';
+                drawUnitNamePlate(ctx, hp.x, hp.y - 76, downText, 0, { font: '600 11px sans-serif', plateH: 17, textColor: '#d8d4c8' });
+            }else if(hero.health>0){
+                const heroText=hero.name||world.heroName||'英雄';
+                const ratio=hero.maxHealth>0?hero.health/hero.maxHealth:1;
+                drawUnitNamePlate(ctx, hp.x, hp.y - 76, heroText, ratio, { font: '600 11px sans-serif', plateH: 17, textColor: '#f4f8f4' });
+            }
+        }
+    }
     // 我方兵种标签：名称底板同时当血条用，黑色底板里按剩余生命从左往右染色，脚下不再另画血条。
     ctx.font='600 10px sans-serif';
     const upgrade=unitUpgradeTier(world);
@@ -602,15 +648,9 @@ export function drawCombatLabels(ctx,world,camera,width,height) {
         if(!name)return;
         const p=project(unit.x,unit.y);
         if(p.x<0||p.x>width||p.y<0||p.y>height)return;
-        const tw=ctx.measureText(name).width;
-        const plateW=Math.max(30,tw+8),plateH=15,left=p.x-plateW/2,top=p.y-58;
-        const ratio=Math.max(0,Math.min(1,unit.maxHp>0?unit.hp/unit.maxHp:1));
-        ctx.fillStyle='rgba(0,0,0,.86)';ctx.fillRect(left,top,plateW,plateH);
-        // 剩余生命的染色：过半绿、残血转黄再转红，一眼看出谁快撑不住。
-        ctx.fillStyle=ratio>0.5?'#5fb87c':ratio>0.25?'#d9b64f':'#cc5f52';
-        ctx.fillRect(left,top,plateW*ratio,plateH);
-        ctx.strokeStyle='rgba(0,0,0,.55)';ctx.lineWidth=1;ctx.strokeRect(left+.5,top+.5,plateW-1,plateH-1);
-        ctx.fillStyle='#f4f8f4';ctx.fillText(name,p.x,top+11);
+        const ratio=unit.maxHp>0?unit.hp/unit.maxHp:1;
+        const top=p.y-58;
+        drawUnitNamePlate(ctx, p.x, top, name, ratio);
         // 进阶阶位小签：老兵铜色、精锐金色；工人不挂。随机战无 develop，upgrade 为 0 不画。
         if(upgrade.label && unit.kind!=='worker'){
             ctx.font='700 9px sans-serif';

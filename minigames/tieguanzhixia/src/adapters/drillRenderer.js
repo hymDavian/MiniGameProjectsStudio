@@ -498,7 +498,7 @@ drawStructure(ctx, structure, world) {
             }
         }
         // 落地投影：先归零到脚底基准，树/石/建筑同一坐标与形状；轮廓剪影留到下一步。
-        const structureSpriteArt = structureSprite(structure);
+        const structureSpriteArt = structureSprite(structure, world && world.faction && world.faction.id);
         if (structureSpriteArt) {
             this.drawGroundShadow(ctx, structureSpriteArt, { rx: structureSpriteArt.w * 0.44, ry: Math.max(5, structureSpriteArt.h * 0.06), alpha: 0.22 });
             ctx.drawImage(structureSpriteArt.image, -structureSpriteArt.w / 2, structureSpriteArt.ground - structureSpriteArt.h, structureSpriteArt.w, structureSpriteArt.h);
@@ -734,6 +734,41 @@ drawStructure(ctx, structure, world) {
             ctx.beginPath(); ctx.moveTo(-w * 0.14, -h * 0.24); ctx.lineTo(w * 0.16, -h * 0.72); ctx.stroke();
             ctx.fillStyle = '#8b908c';
             ctx.beginPath(); ctx.arc(w * 0.18, -h * 0.72, Math.max(4, w * 0.08), 0, Math.PI * 2); ctx.fill();
+        } else if (structure.kind === 'knightHall') {
+            polygon(ctx, [[-w * 0.42, 0], [-w * 0.38, -h * 0.42], [w * 0.38, -h * 0.42], [w * 0.42, 0]], '#6a7a94', '#2e3a4c');
+            polygon(ctx, [[-w * 0.48, -h * 0.42], [0, -h * 0.68], [w * 0.48, -h * 0.42]], '#4a5a70', '#1e2834');
+            ctx.fillStyle = '#c4a060';
+            ctx.fillRect(-w * 0.06, -h * 0.56, w * 0.12, h * 0.16);
+        } else if (structure.kind === 'scoutPost') {
+            polygon(ctx, [[-w * 0.22, 0], [-w * 0.18, -h * 0.72], [w * 0.18, -h * 0.72], [w * 0.22, 0]], '#6a8a72', '#304838');
+            ctx.strokeStyle = '#a8d0b0'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, -h * 0.72); ctx.lineTo(0, -h * 0.96); ctx.stroke();
+            ctx.fillStyle = '#d8f0dc';
+            ctx.beginPath(); ctx.moveTo(0, -h * 0.96); ctx.lineTo(w * 0.22, -h * 0.78); ctx.lineTo(-w * 0.22, -h * 0.78); ctx.closePath(); ctx.fill();
+        } else if (structure.kind === 'pyromancerAcademy') {
+            polygon(ctx, [[-w * 0.4, 0], [-w * 0.38, -h * 0.44], [w * 0.38, -h * 0.44], [w * 0.4, 0]], '#4a3030', '#241818');
+            polygon(ctx, [[-w * 0.44, -h * 0.44], [0, -h * 0.78], [w * 0.44, -h * 0.44]], '#c85a32', '#6a2e18');
+            ctx.fillStyle = '#ffd080';
+            ctx.beginPath(); ctx.arc(0, -h * 0.52, Math.max(5, w * 0.1), 0, Math.PI * 2); ctx.fill();
+        } else if (structure.kind === 'warlockSpire') {
+            polygon(ctx, [[-w * 0.18, 0], [-w * 0.14, -h * 0.82], [w * 0.14, -h * 0.82], [w * 0.18, 0]], '#3a3450', '#1a1428');
+            polygon(ctx, [[-w * 0.22, -h * 0.82], [0, -h * 0.98], [w * 0.22, -h * 0.82]], '#7a5cb0', '#3d2858');
+            ctx.strokeStyle = '#b898e8'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(0, -h * 0.35); ctx.lineTo(0, -h * 0.68); ctx.stroke();
+        } else if (structure.kind === 'ramYard') {
+            polygon(ctx, [[-w * 0.45, 0], [-w * 0.4, -h * 0.36], [w * 0.4, -h * 0.36], [w * 0.45, 0]], '#8a6848', '#463220');
+            ctx.fillStyle = '#5a4030';
+            ctx.fillRect(-w * 0.32, -h * 0.12, w * 0.64, h * 0.1);
+            ctx.fillStyle = '#6a6a6a';
+            ctx.beginPath(); ctx.arc(w * 0.2, -h * 0.22, Math.max(5, w * 0.09), 0, Math.PI * 2); ctx.fill();
+        } else if (structure.kind === 'militiaHall') {
+            polygon(ctx, [[-w * 0.4, 0], [-w * 0.36, -h * 0.4], [w * 0.36, -h * 0.4], [w * 0.4, 0]], '#a08058', '#544030');
+            ctx.strokeStyle = '#c8a878'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(-w * 0.12, -h * 0.08); ctx.lineTo(w * 0.12, -h * 0.28); ctx.stroke();
+        } else if (structure.kind === 'engineerYard') {
+            polygon(ctx, [[-w * 0.38, 0], [-w * 0.34, -h * 0.38], [w * 0.34, -h * 0.38], [w * 0.38, 0]], '#b89868', '#5a4828');
+            ctx.fillStyle = '#8a7058';
+            ctx.fillRect(-w * 0.2, -h * 0.22, w * 0.12, h * 0.12); ctx.fillRect(w * 0.06, -h * 0.18, w * 0.1, h * 0.08);
         } else if (structure.kind === 'market') {
             // 中立商店：摊位帐篷；未占领时压暗。
             const lit = structure.team === 'player';
@@ -908,11 +943,41 @@ drawStructure(ctx, structure, world) {
             strength: gather ? gather.strength : 1,
         };
     }
+    drawEscort(ctx, wagon, world) {
+        if (!wagon || !wagon.alive || wagon.hp <= 0) return;
+        const hurt = (wagon.hurtTime || 0) > 0;
+        ctx.save();
+        ctx.translate(wagon.x, wagon.y);
+        ctx.fillStyle = hurt ? 'rgba(240,160,120,.35)' : 'rgba(20,38,44,.25)';
+        ctx.beginPath();
+        ctx.ellipse(0, 8, 38, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#6b4b2a';
+        ctx.fillRect(-34, -18, 68, 26);
+        ctx.fillStyle = '#8a6236';
+        ctx.fillRect(-28, -14, 56, 18);
+        ctx.fillStyle = '#3a2a18';
+        ctx.beginPath();
+        ctx.arc(-22, 12, 7, 0, Math.PI * 2);
+        ctx.arc(22, 12, 7, 0, Math.PI * 2);
+        ctx.fill();
+        const ratio = wagon.maxHp > 0 ? Math.max(0, wagon.hp / wagon.maxHp) : 0;
+        ctx.fillStyle = 'rgba(0,0,0,.35)';
+        ctx.fillRect(-30, -32, 60, 6);
+        ctx.fillStyle = ratio > 0.35 ? '#8fd9a4' : '#e38a7a';
+        ctx.fillRect(-30, -32, 60 * ratio, 6);
+        ctx.fillStyle = '#f0e2bc';
+        ctx.font = '11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('辎重', 0, -38);
+        ctx.restore();
+    }
     drawAlly(ctx, unit, world) {
         if (!unit || !unit.alive) return;
         const hurt = unit.hurtTime > 0;
         ctx.save();
         ctx.translate(unit.x, unit.y);
+        if (unit.stealthActive && !unit.stealthRevealed) ctx.globalAlpha = 0.42;
         ctx.scale(ALLY_ART_SCALE, ALLY_ART_SCALE);
         ellipse(ctx, 0, 3, 11, 4, 'rgba(20,38,44,.28)');
         // 美术键带当前阵营：新族兵种即使与人族重名，也不会误用铁冠贴图/骨骼。
@@ -1117,6 +1182,46 @@ drawStructure(ctx, structure, world) {
             ctx.beginPath(); ctx.moveTo(-2, -16); ctx.lineTo(13, -35); ctx.stroke();
             ctx.fillStyle = '#8f9694';
             ctx.beginPath(); ctx.arc(14, -37, 5, 0, Math.PI * 2); ctx.fill();
+        } else if (unit.kind === 'knight') {
+            polygon(ctx, [[-9, 0], [-8, -20], [8, -20], [9, 0]], '#4a5d78', '#1c2838');
+            ctx.fillStyle = '#c9d2dc';
+            ctx.beginPath(); ctx.arc(0, -24, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#8a9bb0';
+            polygon(ctx, [[-12, -8], [-18, -18], [-8, -14]], '#8a9bb0', '#3a4a5c');
+            ctx.strokeStyle = '#d4c08a'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(6, -10); ctx.lineTo(18, -6); ctx.stroke();
+        } else if (unit.kind === 'militia') {
+            polygon(ctx, [[-7, 0], [-6, -17], [6, -17], [7, 0]], '#8c7a5a', '#4a4030');
+            ctx.fillStyle = '#e8dcc8';
+            ctx.beginPath(); ctx.arc(0, -21, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#6a5a42'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(-6, -8); ctx.lineTo(-14, 2); ctx.stroke();
+            ctx.fillStyle = '#b89a72';
+            ctx.fillRect(-2, -14, 4, 10);
+        } else if (unit.kind === 'scout') {
+            polygon(ctx, [[-5, 0], [-4, -16], [4, -16], [5, 0]], '#5a8a6e', '#2a4435');
+            ctx.fillStyle = '#ead9b0';
+            ctx.beginPath(); ctx.arc(0, -19, 4.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#7ec89a';
+            ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(4, -18); ctx.lineTo(-4, -18); ctx.closePath(); ctx.fill();
+        } else if (unit.kind === 'ram') {
+            ctx.fillStyle = '#5c4030';
+            ctx.fillRect(-18, -8, 36, 14);
+            polygon(ctx, [[-16, -8], [16, -8], [12, -22], [-12, -22]], '#7a5640', '#3a2818');
+            ctx.strokeStyle = '#a89070'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(0, -32); ctx.stroke();
+            ctx.fillStyle = '#4a4a4a';
+            ctx.beginPath(); ctx.arc(0, -34, 6, 0, Math.PI * 2); ctx.fill();
+        } else if (unit.kind === 'engineer') {
+            polygon(ctx, [[-6, 0], [-5, -17], [5, -17], [6, 0]], '#c9a86c', '#6a5028');
+            ctx.fillStyle = '#f0e6d0';
+            ctx.beginPath(); ctx.arc(0, -21, 5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#8a7050';
+            ctx.fillRect(6, -12, 10, 4); ctx.fillRect(6, -8, 3, 8);
+            if (unit.repair) {
+                ctx.strokeStyle = 'rgba(120,200,160,.75)'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.ellipse(0, 2, 16, 7, 0, 0, Math.PI * 2); ctx.stroke();
+            }
         } else {
             polygon(ctx, [[-6, 0], [-5, -17], [5, -17], [6, 0]], '#8fae7c', '#3f5237');
             ctx.fillStyle = '#e6e0c8';
@@ -1129,6 +1234,13 @@ drawStructure(ctx, structure, world) {
             ctx.arc(-2, -12, 9, -1.1, 1.1);
             ctx.stroke();
         }
+        if (unit.rooted) {
+            ctx.strokeStyle = 'rgba(88,168,96,.85)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 18, 10, 0, 0, Math.PI * 2);
+            ctx.stroke();
+        }
         ctx.restore();
         if (hurt) {
             ctx.strokeStyle = 'rgba(255,140,120,.9)';
@@ -1139,6 +1251,29 @@ drawStructure(ctx, structure, world) {
         }
     }
     // 血条统一画在迷雾之后：建筑与单位一样贴在底部，不会被未探索格挡住或压暗。
+    drawHealParticles(ctx, world, camera) {
+        const list = world && world.healParticles;
+        if (!list || !list.length) return;
+        ctx.save();
+        for (let i = 0; i < list.length; i++) {
+            const p = list[i];
+            const t = p.life > 0 ? p.age / p.life : 1;
+            const alpha = Math.max(0, 1 - t);
+            if (alpha <= 0.02) continue;
+            const size = (p.size || 4) * (1 + t * 0.35);
+            ctx.globalAlpha = alpha * 0.85;
+            ctx.fillStyle = '#8fe8a8';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = alpha * 0.45;
+            ctx.fillStyle = '#d8ffe0';
+            ctx.beginPath();
+            ctx.arc(p.x - size * 0.35, p.y + size * 0.2, size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.restore();
+    }
     drawWorldBars(ctx, world) {
         const fog = world && world.fog;
         const seenAt = (x, y) => {
@@ -1373,9 +1508,9 @@ drawStructure(ctx, structure, world) {
         let entryCount = 0;
         const take = () => {
             let entry = pool[entryCount];
-            if (!entry) entry = pool[entryCount] = { node: null, enemy: null, structure: null, ally: null, officer: null, y: 0, order: 0 };
+            if (!entry) entry = pool[entryCount] = { node: null, enemy: null, structure: null, ally: null, officer: null, escort: null, y: 0, order: 0 };
             entryCount++;
-            entry.node = null; entry.enemy = null; entry.structure = null; entry.ally = null; entry.officer = null;
+            entry.node = null; entry.enemy = null; entry.structure = null; entry.ally = null; entry.officer = null; entry.escort = null;
             sorted.push(entry);
             return entry;
         };
@@ -1403,6 +1538,9 @@ drawStructure(ctx, structure, world) {
         }
         const officer = world.roster && world.roster.officer;
         if (officer) { const entry = take(); entry.officer = officer; entry.y = officer.y; entry.order = 56; }
+        if (world.escort && world.escort.alive && world.escort.hp > 0) {
+            const entry = take(); entry.escort = world.escort; entry.y = world.escort.y; entry.order = 54;
+        }
         sorted.sort((a,b)=>a.y-b.y || a.order-b.order);
         // 英雄脚底位置与美术体积：用来判断前景建筑、树石是否把主角挡住。
         const heroSortY = heroEntry.y;
@@ -1444,6 +1582,7 @@ drawStructure(ctx, structure, world) {
                 }
                 ctx.save(); ctx.globalAlpha *= dim; this.drawStructure(ctx, s, world); ctx.restore(); return;
             }
+            if(item.escort) { this.drawEscort(ctx, item.escort, world); return; }
             if(item.ally) { this.drawAlly(ctx,item.ally,world); return; }
             if(item.enemy) {
                 const enemy=item.enemy,r=enemy.radius*3;
@@ -1473,6 +1612,74 @@ drawStructure(ctx, structure, world) {
             effects = visibleEffects;
         }
         drawCombatEffects(ctx, effects);
+        const traps = world.fieldTraps;
+        if (traps && traps.length) {
+            for (let ti = 0; ti < traps.length; ti++) {
+                const trap = traps[ti];
+                if (!trap || !trap.alive) continue;
+                if (world.fog && !campaignEnemyVisible(world, trap)) continue;
+                ctx.save();
+                ctx.translate(trap.x, trap.y);
+                ctx.globalAlpha = trap.team === 'player' ? 0.55 : 0.7;
+                ctx.fillStyle = trap.team === 'player' ? '#c8a050' : '#c04848';
+                ctx.beginPath();
+                ctx.arc(0, 0, trap.radius || 24, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = trap.team === 'player' ? '#f0d890' : '#f08080';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+        const corpses = world.corpses;
+        if (corpses && corpses.length) {
+            for (let ci = 0; ci < corpses.length; ci++) {
+                const corpse = corpses[ci];
+                if (!corpse || !corpse.alive) continue;
+                if (world.fog && !campaignEnemyVisible(world, corpse)) continue;
+                ctx.save();
+                ctx.translate(corpse.x, corpse.y);
+                ctx.globalAlpha = 0.72;
+                ctx.fillStyle = '#6a5a7a';
+                ctx.beginPath();
+                ctx.ellipse(0, 4, 14, 8, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#d8d0e0';
+                ctx.fillRect(-5, -10, 10, 10);
+                ctx.restore();
+            }
+        }
+        const totems = world.totems;
+        if (totems && totems.length) {
+            for (let ti = 0; ti < totems.length; ti++) {
+                const totem = totems[ti];
+                if (!totem || !totem.alive || totem.hp <= 0) continue;
+                if (world.fog && !campaignEnemyVisible(world, totem)) continue;
+                const maxHp = totem.maxHp || totem.hp || 1;
+                const hpRatio = Math.max(0, totem.hp / maxHp);
+                ctx.save();
+                ctx.translate(totem.x, totem.y);
+                ctx.globalAlpha = 0.85;
+                ctx.fillStyle = '#4a7a4a';
+                ctx.fillRect(-6, -32, 12, 34);
+                ctx.fillStyle = '#c87838';
+                ctx.beginPath();
+                ctx.arc(0, -36, 14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#f0d8a0';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.fillStyle = 'rgba(120,200,120,0.25)';
+                ctx.beginPath();
+                ctx.arc(0, 0, totem.healRadius || 170, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#23373b';
+                ctx.fillRect(-18, 8, 36, 5);
+                ctx.fillStyle = hpRatio > 0.35 ? '#7dd36f' : '#e28b4d';
+                ctx.fillRect(-18, 8, 36 * hpRatio, 5);
+                ctx.restore();
+            }
+        }
         // 远程投射物（箭矢 / 弩矢 / 投掷物 / 治疗光点）：和伤害同一次出手发出，画在人物之上、迷雾之下。
         drawShots(ctx, world);
         this.drawDeliveries(ctx,world);
@@ -1499,6 +1706,7 @@ drawStructure(ctx, structure, world) {
             }
         }
         this.drawWorldBars(ctx, world);
+        this.drawHealParticles(ctx, world, c);
         ctx.restore();
         drawCombatLabels(ctx,world,c,w,h);
         ctx.font='600 12px sans-serif';ctx.textAlign='center';
@@ -1520,10 +1728,11 @@ drawStructure(ctx, structure, world) {
                 const built = structureAtPoint(world, t);
                 if (built && !built.alive) return;
             }
-            const x=w/2+((isPlayer?world.hero.x:t.x)-c.x)*c.scale;
-            const y=h/2+((isPlayer?world.hero.y:t.y)-c.y)*c.scale-t.height*c.scale-10;
+            if (isPlayer) return;
+            const x=w/2+((t.x)-c.x)*c.scale;
+            const y=h/2+((t.y)-c.y)*c.scale-t.height*c.scale-10;
             if(x<0 || x>w || y<0 || y>h)return;
-            const text=isPlayer?((world.hero.name||world.heroName||'英雄')+(world.hero.down?' · 倒地':'')):node.name;
+            const text=node.name;
             const mark=isPlayer?null:neutralPointState(world,node);
             const dim=Boolean(mark&&!mark.owned);
             const widths=this.labelWidths||(this.labelWidths=new Map());

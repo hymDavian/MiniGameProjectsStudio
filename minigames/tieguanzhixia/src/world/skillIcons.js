@@ -3,7 +3,6 @@ import { publicAsset } from '../ui/publicAsset.js';
 
 export const SKILL_ICON_PATHS = {
     shield: 'public/images/icons/skill_shield-2b0de8df8c.webp',
-    dash: 'public/images/icons/skill_dash-f76098f538.webp',
     recall: 'public/images/icons/skill_recall-19d9c8575b.webp',
     arrow: 'public/images/icons/skill_pierce-64b35b9080.webp',
     curse: 'public/images/icons/skill_curse-783573e0d0.webp',
@@ -16,6 +15,12 @@ export const SKILL_ICON_PATHS = {
     'flame-storm': 'public/images/icons/skill_flame-storm.webp',
     'lancer-charge': 'public/images/icons/skill_lancer-charge.webp',
     'lancer-sweep': 'public/images/icons/skill_lancer-sweep.webp',
+    totem: 'public/images/icons/skill_totem.webp',
+    corpse: 'public/images/icons/skill_corpse.webp',
+    stealth: 'public/images/icons/skill_stealth.webp',
+    root: 'public/images/icons/skill_root.webp',
+    'magma-breath': 'public/images/icons/skill_magma-breath.webp',
+    'moon-well': 'public/images/icons/skill_moon-well.webp',
 };
 
 export function skillIconUrl(key) {

@@ -14,6 +14,16 @@ const server = await createServer({
 const desktop = { width: 1366, height: 768 };
 const mobile = { width: 844, height: 390 };
 const action = name => `[data-action="${name}"]`;
+
+// 无头浏览器冷启动首导航可能挂起；放宽初始导航超时并允许一次重试，重试不作用于局内等待。
+async function navigate(page, url) {
+    let lastErr;
+    for (let attempt = 0; attempt < 2; attempt++) {
+        try { await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 }); return; }
+        catch (e) { lastErr = e; if (attempt === 0) await page.waitForTimeout(1000); }
+    }
+    throw lastErr;
+}
 const cases = [
     ['sorceress', desktop], ['paladin', mobile], ['berserker', desktop], ['druid', mobile],
     ['fallback', mobile], ['touch', mobile], ['retry', desktop],
@@ -229,7 +239,7 @@ async function play(page, id, report) {
     };
     if (id === 'retry') {
         await page.route('**/src/config/game.json*', route => route.fulfill({ status: 503, body: 'stage-a' }), { times: 1 });
-        await page.goto(origin, { waitUntil: 'domcontentloaded' });
+        await navigate(page, origin);
         await page.locator('#de-loading-details').waitFor();
         assert.ok(await page.evaluate(() => !window.__DARK_ECHO__ && window.__DE_LOADING__.snapshot().failed));
         await page.locator('[data-ui-id="startup.retry"]').click();
@@ -237,7 +247,7 @@ async function play(page, id, report) {
         report.retried = true;
         return;
     }
-    await page.goto(origin, { waitUntil: 'domcontentloaded' });
+    await navigate(page, origin);
     await boot();
     report.renderer = await page.evaluate(() => A.app.renderer.frameReadyResult(null).renderer);
     assert.equal(report.renderer, id === 'fallback' ? 'canvas2d' : 'webgl');
@@ -364,6 +374,15 @@ async function play(page, id, report) {
             A.world.damagePlayer(A.r, 100000, 'physical', '阶段 A 测试伤害');
         return A.p.dead && A.w.screen === 'dead' && A.w.ui.death?.blessings.count >= 1;
     }, null, 25000);
+    report.deathSnapshot = await page.evaluate(() => {
+        const d = A.w.ui.death || {};
+        return { durationSec: d.durationSec, cause: d.cause, drops: d.drops, loadout: d.loadout, source: d.source };
+    });
+    assert.equal(typeof report.deathSnapshot.durationSec, 'number');
+    assert.ok(report.deathSnapshot.durationSec >= 0);
+    assert.ok(report.deathSnapshot.cause && report.deathSnapshot.cause.source);
+    assert.ok(Array.isArray(report.deathSnapshot.drops));
+    assert.ok(Array.isArray(report.deathSnapshot.loadout) && report.deathSnapshot.loadout.length >= 1);
     await checkFrozen(page, 'death');
     await click('revive');
     await ready('camp');
@@ -385,9 +404,14 @@ try {
     await server.listen();
     browser = await chromium.launch({
         channel: process.env.BROWSER_CHANNEL || 'msedge', headless: true,
-        args: ['--disable-background-networking', '--enable-unsafe-swiftshader', '--mute-audio'],
+        args: ['--disable-background-networking', '--enable-unsafe-swiftshader', '--mute-audio', '--no-proxy-server'],
     });
     console.log('Browser', browser.version());
+    // 冷启动预热：先开空白页，避免首个用例的真实导航撞上浏览器初始化抖动。
+    const warm = await browser.newContext();
+    const warmPage = await warm.newPage();
+    await warmPage.goto('about:blank');
+    await warm.close();
     for (const [id, viewport] of cases) {
         if (requested.length && !requested.includes(id)) continue;
         const context = await browser.newContext({

@@ -4,12 +4,15 @@ import { MIX_LEVELS, POINT_GUARD_RULES, pointBuildChoice } from '../config/campa
 import { DEFAULT_FACTION_ID, unitsOf, randomBattleUnitsOf, randomBattleMixOf } from '../config/factions/registry.js';
 import { pointGuardLimit } from './campaign.js';
 import { playerAffordable, payPlayerResources, refundPlayerResources } from './vaultCore.js';
+import { corpseTrainAffordable, corpseTrainShortage, resolveCorpseTrainCost } from './factionCorpses.js';
+import { scaledTowerCost } from './factionSpecialization.js';
 import { advanceTrainingQueue, postGuardTotal } from './ordersCore.js';
 import { RANDOM_BATTLE } from '../config/randomBattle.js';
 import { campaignEnemyVisible } from './campaignOrders.js';
 import { isSquadCombatant, isOfficer, kingOrderUnits } from './battleRules.js';
+import { supportAdjustedStation, scoutPatrolStation } from './formationAi.js';
 
-// 随机对战可招募兵种按阵营配置动态枚举（人族六兵种：盾/弓/游骑/涉水/医疗/飞行，弩手不参战）；
+// 随机对战可招募兵种按阵营配置动态枚举（人族含弩手；默认配比弩手为 0）；
 // 随机战场没有科技建筑，所以带 unlock 的兵种也直接开放。不再写死人族兵种 id 与名称。
 const LOG_LIMIT = 8;
 function battleFactionId(world) {
@@ -71,7 +74,13 @@ export function initBattleOrders(world, bonus) {
     const extra = bonus || {};
     // 金木石粮只有一份账本：world.resources 与战役同名同义，world.supply 指向同一个对象，
     // 军需读写、工人入库与界面读数都认这一份。
-    world.resources = { gold: rules.supply.start.gold, wood: rules.supply.start.wood, stone: 0, food: rules.supply.start.food };
+    const resMul = world.mapMeta && Number.isFinite(Number(world.mapMeta.resourceStartMul)) ? Number(world.mapMeta.resourceStartMul) : 1;
+    world.resources = {
+        gold: Math.round(rules.supply.start.gold * resMul),
+        wood: Math.round(rules.supply.start.wood * resMul),
+        stone: 0,
+        food: Math.round(rules.supply.start.food * resMul),
+    };
     if (extra.startResource) world.resources.gold += extra.startResource;
     world.supply = world.resources;
     world.cap = rules.cap + (extra.capBonus || 0);
@@ -259,13 +268,16 @@ export function recruitRandom(world, kind) {
     if (!type || battleKinds(world).indexOf(kind) === -1) return '本族随机对战可招募：' + battleKinds(world).map(id => battleKindName(world, id)).join('、') + '。';
     const squad = squadOf(world, 'player').length;
     if (squad + world.training.length >= world.cap) return '编制已满：王城最多 ' + world.cap + ' 名，等腾出名额再招。';
-    const cost = recruitCost(world, type.cost);
-    if (!playerAffordable(world, cost)) return '军需不够：' + battleKindName(world, kind) + '要 ' + costText(cost) + '。';
+    if (!corpseTrainAffordable(world, type)) return '军需不够：' + corpseTrainShortage(world, type) + '。';
+    const resolved = resolveCorpseTrainCost(world, type);
+    const cost = recruitCost(world, resolved.cost);
+    const corpsesPaid = resolved.corpses || 0;
+    if (corpsesPaid > 0) world.corpseStock = Math.max(0, (Number(world.corpseStock) || 0) - corpsesPaid);
     // 玩家招募：金币金库优先→公共库存；订单记录 paidVault，退单时按原支付构成退回。
     const paidVault = payPlayerResources(world, cost);
     const seconds = recruitSeconds(world, type);
     // 订单存下当时真正付的价与金库支付构成，退单时按同一份退回。
-    world.training.push({ id: 'train:' + (++world.trainSerial), kind, cost, paidVault, remaining: seconds, total: seconds });
+    world.training.push({ id: 'train:' + (++world.trainSerial), kind, cost, paidVault, corpsesPaid, remaining: seconds, total: seconds });
     world.feedback = '开始训练' + battleKindName(world, kind) + '（' + seconds + ' 秒，' + costText(cost) + '），练成后在王城旁到岗。';
     pushLog(world, 'train', '招募' + battleKindName(world, kind));
     return '';
@@ -280,6 +292,7 @@ export function cancelRandomTraining(world) {
     const back = job.cost || (type ? type.cost : null);
     // 玩家训练退单按原支付构成退回（paidVault 回金库、其余回公共库存）；旧订单无 paidVault 时全回库存。
     if (back) refundPlayerResources(world, back, job.paidVault, { recordRefund: true });
+    if (job.corpsesPaid > 0) world.corpseStock = (Number(world.corpseStock) || 0) + job.corpsesPaid;
     world.feedback = '已退单，退回 ' + (back ? costText(back) : '军需') + '。';
     pushLog(world, 'train', '退回' + battleKindName(world, job.kind) + '训练');
     return '';
@@ -291,8 +304,9 @@ export function buildRandomTower(world) {
     if (world.builds.some(job => job.kind === 'tower')) return '箭塔正在施工，等它落成再动工。';
     if (world.structures.filter(item => item.alive && item.built && item.kind === 'tower').length >= rule.limit) return '王城周围最多 ' + rule.limit + ' 座箭塔。';
     if (!keepOf(world)) return '王城已被攻破，无法施工。';
-    if (!playerAffordable(world, rule.cost)) return '军需不够：箭塔要 ' + costText(rule.cost) + '。';
-    payPlayerResources(world, rule.cost);
+    const towerCost = scaledTowerCost(world, rule.cost);
+    if (!playerAffordable(world, towerCost)) return '军需不够：箭塔要 ' + costText(towerCost) + '。';
+    payPlayerResources(world, towerCost);
     world.builds.push({ id: 'build:' + (++world.buildSerial), kind: 'tower', remaining: rule.seconds, total: rule.seconds });
     world.feedback = '开工修建箭塔（' + rule.seconds + ' 秒），落成后会自动射击靠近王城的敌军，连飞行兵也打。';
     pushLog(world, 'build', '开工修建箭塔');
@@ -309,8 +323,9 @@ export function buildPointTower(world, pointId, pointKind) {
     if (point.team !== 'player') return point.name + '还没占下来：先派部队占下，才能在点旁修箭塔。';
     if (world.structures.some(item => item.alive && item.kind === 'pointTower' && item.postId === point.id)) return point.name + '已经有箭塔了。';
     if ((world.builds || []).some(job => job.kind === 'pointTower' && job.pointId === point.id)) return point.name + '的箭塔正在施工，等它落成再动工。';
-    if (!playerAffordable(world, choice.cost)) return '军需不够：' + point.name + '箭塔要 ' + costText(choice.cost) + '。';
-    payPlayerResources(world, choice.cost);
+    const towerCost = scaledTowerCost(world, choice.cost);
+    if (!playerAffordable(world, towerCost)) return '军需不够：' + point.name + '箭塔要 ' + costText(towerCost) + '。';
+    payPlayerResources(world, towerCost);
     world.builds.push({
         id: 'build:' + (++world.buildSerial), kind: 'pointTower', pointId: point.id, pointKind: point.kind,
         remaining: choice.seconds, total: choice.seconds,
@@ -427,12 +442,15 @@ export function battleUnitPost(world, unit) {
 }
 
 /** 站到锚点周围的一格；王城、建筑与英雄用不同半径，避免全部挤在同一个点。 */
-export function battleStation(unit, anchor) {
+export function battleStation(world, unit, anchor) {
     const index = (Number(String(unit.id).split(':')[1]) || 0) % 10;
     const angle = index / 10 * Math.PI * 2;
+    let base;
     if (anchor && anchor.kind) {
         const radius = (anchor.radius || 100) + 74;
-        return { x: anchor.x + Math.cos(angle) * radius, y: anchor.y + Math.sin(angle) * radius };
+        base = { x: anchor.x + Math.cos(angle) * radius, y: anchor.y + Math.sin(angle) * radius };
+    } else {
+        base = { x: anchor.x + Math.cos(angle) * 115, y: anchor.y + Math.sin(angle) * 92 };
     }
-    return { x: anchor.x + Math.cos(angle) * 115, y: anchor.y + Math.sin(angle) * 92 };
+    return scoutPatrolStation(world, unit, supportAdjustedStation(world, anchor, base, unit));
 }

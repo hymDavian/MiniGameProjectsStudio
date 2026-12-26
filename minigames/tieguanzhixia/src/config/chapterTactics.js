@@ -1,7 +1,7 @@
 // 仅战术、意图与阶段内容；波次时间、人数、基础属性仍只读原campaign配置。
 const lane = (squad = 'keep', route = '') => ({ squad, route });
 export const CHAPTER_TACTICS = [
- {id:1,opening:'商路整备',hint:'先带兵侦察前哨，英雄清兵，拆建筑交给部队；崖台只能走南坡，过泥沼会变慢。',waves:[
+ {id:1,opening:'商路整备',hint:'先带兵侦察前哨，英雄可清兵也可拆建筑；崖台只能走南坡，过泥沼会变慢。',waves:[
   {name:'试探商路',brief:'迟到援军沿商路向王城推进，别把守备全部抽空。',lanes:[lane()]},
   {name:'商路增援',brief:'第二批援军抵达，机动部队仍只执行你的点位命令。',lanes:[lane()]}]},
  {id:2,opening:'矿城分兵',hint:'部队占矿后才触发反扑；过河走浅滩，矿点和王城都要留兵。',waves:[
@@ -21,7 +21,7 @@ export const CHAPTER_TACTICS = [
   {name:'商路牵制',brief:'首波正面牵制王城。',lanes:[lane('keep','center')]},
   {name:'北矿反击',brief:'一路争夺已占矿点，另一路继续向王城施压。',lanes:[lane('keep','center'),lane('flank-mine','north')]},
   {name:'补给线夹击',brief:'来袭分指北矿、南林场与王城；未占或已失守的分点不会成为假目标。',lanes:[lane('flank-mine','north'),lane('flank-lumber','south'),lane('keep','center')]}]},
- {id:7,opening:'坡口争夺',hint:'主寨完整位于高地；部队走南坡，英雄仍可用原冲刺越崖；坡下浅滩在河正中。',waves:[
+ {id:7,opening:'坡口争夺',hint:'主寨完整位于高地；部队走南坡。枪骑、骑士统领可用冲锋翻过一道崖，其他英雄仍要走斜坡；坡下浅滩在河正中。',waves:[
   {name:'下坡试探',brief:'首波从主寨南坡下行。抢高地不等于王城安全。',lanes:[lane('keep','high')]},
   {name:'坡口反扑',brief:'敌军分兵攻击已占关隘与王城，保护坡口接应部队。',lanes:[lane('flank-pass','high'),lane('keep','high')]},
   {name:'高地反攻',brief:'最后援军仍要穿过坡口；可以依高打低，但别低地硬顶。',lanes:[lane('flank-pass','high'),lane('keep','high')]}]},
@@ -34,7 +34,35 @@ export const CHAPTER_TACTICS = [
   {name:'王庭前锋',brief:'前锋沿南坡向王城推进。',lanes:[lane('keep','center')]},
   {name:'侧翼争夺',brief:'分队攻击已占矿点与关隘，逼你兼顾推进和回防。',lanes:[lane('flank-mine','north'),lane('flank-pass','high'),lane('keep','center')]},
   {name:'三线压境',brief:'矿点、林场与王城分别受压；失守后敌军会转向王城。',lanes:[lane('flank-mine','north'),lane('flank-lumber','south'),lane('keep','center')]},
-  {name:'敌将出阵',brief:'末波敌将带队下坡。先拆主寨也不能跳过敌将。',lanes:[lane('keep','center'),lane('flank-pass','high'),lane('keep','center')]}]}
+  {name:'敌将出阵',brief:'末波敌将带队下坡。先拆主寨也不能跳过敌将。',lanes:[lane('keep','center'),lane('flank-pass','high'),lane('keep','center')]}]},
+ {id:10,opening:'商路护送',hint:'补给车只在英雄或士兵贴近时前进；敌军会优先扑车和绕后截击。',waves:[
+  {name:'桥头伏兵',brief:'首批伏兵从商路北侧压向车队。',lanes:[lane('flank-pass','center')]},
+  {name:'林缘夹击',brief:'两路来袭一并牵制护送队与关隘。',lanes:[lane('flank-lumber','south'),lane('keep','center')]},
+  {name:'截击车队',brief:'末波集中冲击车队行进线，守备留在王城防偷袭。',lanes:[lane('flank-pass','center'),lane('keep','center')]}]},
+ {id:11,opening:'河谷撤离',hint:'抱团往西撤到商路遗迹；王城陷落会倒计时，但拆寨不能代替撤离。',waves:[
+  {name:'后方压力',brief:'第一波追兵从王城方向压上。',lanes:[lane('keep','south')]},
+  {name:'侧翼截击',brief:'援军试图切断通往遗迹的浅滩。',lanes:[lane('flank-pass','center'),lane('keep','south')]},
+  {name:'遗迹前夜',brief:'末波在遗迹外围混战，不要恋战。',lanes:[lane('flank-lumber','south'),lane('keep','center')]}]},
+ {id:12,opening:'遗迹试炼',hint:'只有现有编制；教官在遗迹外，卫队会先压上。',waves:[
+  {name:'试炼开幕',brief:'教官与护卫列阵，拆前哨不能代替击败教官。',lanes:[lane('keep','center')]}]},
+ {id:13,opening:'关隘工事',hint:'占关隘、选分点工事并落成，反扑才开始计时；不必拆敌寨。',waves:[
+  {name:'关隘试探',brief:'占领关隘前敌军会牵制王城与商路。',lanes:[lane('keep','center')]},
+  {name:'反扑东路',brief:'工事建成后援军压向关隘，按额度补关隘守备。',lanes:[lane('flank-pass','center'),lane('keep','center')]},
+  {name:'死守关口',brief:'末波分指王城与关隘，保住计时与驻军。',lanes:[lane('flank-pass','center'),lane('keep','center'),lane('keep','center')]}]},
+ {id:14,opening:'双线守备',hint:'矿点+关隘同时驻军才计时。',waves:[
+  {name:'矿线施压',brief:'一路打矿一路牵制王城。',lanes:[lane('flank-mine','north'),lane('keep','center')]},
+  {name:'关隘争夺',brief:'关隘方向反扑。',lanes:[lane('flank-pass','center'),lane('keep','center')]},
+  {name:'合围',brief:'末波分路。',lanes:[lane('flank-mine','north'),lane('flank-pass','center'),lane('keep','center')]}]},
+ {id:15,opening:'首领战',hint:'击败统领，不必拆寨。',waves:[
+  {name:'遗迹警戒',brief:'护卫盯防遗迹。',lanes:[lane('keep','center')]},
+  {name:'增援',brief:'护法压上。',lanes:[lane('flank-pass','center'),lane('keep','center')]}]},
+ {id:16,opening:'战备',hint:'拉高经济并顶住反扑。',waves:[
+  {name:'试探',brief:'首波。',lanes:[lane('keep','center')]},
+  {name:'断粮',brief:'打外矿。',lanes:[lane('flank-mine','north'),lane('keep','center')]},
+  {name:'总攻',brief:'末波压城。',lanes:[lane('keep','center'),lane('keep','center')]}]},
+ {id:17,opening:'夜袭',hint:'控警报，快拆前哨。',waves:[
+  {name:'巡逻',brief:'林缘盯梢。',lanes:[lane('keep','center')]},
+  {name:'警报增援',brief:'东岸压迫。',lanes:[lane('flank-lumber','south'),lane('keep','center')]}]}
 ];
 export function chapterTactic(id) { return CHAPTER_TACTICS.find(item => item.id === id) || CHAPTER_TACTICS[0]; }
 export function waveTactic(id, index) { const rule=chapterTactic(id); return rule.waves[index] || rule.waves[rule.waves.length-1]; }

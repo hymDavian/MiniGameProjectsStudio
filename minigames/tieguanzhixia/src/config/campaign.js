@@ -78,6 +78,17 @@ export const TALENT_TREE = [
             { id: 'ledger-6', name: '国库', cost: 2, effect: { key: 'startResource', value: 150 }, brief: '开局金币 +150', needs: 'ledger-5' },
         ],
     },
+    {
+        id: 'doctrine', name: '兵法', brief: '列阵、工事与斥候',
+        nodes: [
+            { id: 'doctrine-1', name: '列阵', cost: 1, effect: { key: 'holdLineTakenCut', value: 0.08 }, brief: '挡线部队受伤 -8%' },
+            { id: 'doctrine-2', name: '破城', cost: 1, effect: { key: 'siegeDamageMul', value: 0.12 }, brief: '攻城对建筑伤害 +12%', needs: 'doctrine-1' },
+            { id: 'doctrine-3', name: '斥候', cost: 1, effect: { key: 'scoutVisionBonus', value: 1 }, brief: '斥候视野 +1 格', needs: 'doctrine-2' },
+            { id: 'doctrine-4', name: '急行', cost: 1, effect: { key: 'mobileMarch', value: 0.1 }, brief: '机动行军 +10%', needs: 'doctrine-3' },
+            { id: 'doctrine-5', name: '号令', cost: 1, effect: { key: 'kingOrderBonus', value: 1 }, brief: '国王令次数 +1', needs: 'doctrine-4' },
+            { id: 'doctrine-6', name: '合围', cost: 2, effect: { key: 'capBonus', value: 2 }, brief: '编制上限 +2', needs: 'doctrine-5' },
+        ],
+    },
 ];
 
 export const RELICS = [
@@ -186,7 +197,7 @@ export const LEVELS = [
         objective: { type: 'destroy', target: 'nest' },
         // 高地、崖壁、斜坡与泥沼都由本关 Scene 区域派生，主寨完整位于高地内。
         terrain: {},
-        tip: '主寨整块建在东北高地上，四周都是悬崖：部队必须从南侧斜坡进出，英雄可用原冲刺翻过一道崖。高地下方是一道护坡河，浅滩在正中，东侧是急流；河边还有泥沼。崖顶侦察台在高地里面，要带兵上去才作数。',
+        tip: '主寨整块建在东北高地上，四周都是悬崖：部队必须从南侧斜坡进出。枪骑、骑士统领可用冲锋技能翻过一道崖，其他英雄仍要走斜坡。高地下方是一道护坡河，浅滩在正中，东侧是急流；河边还有泥沼。崖顶侦察台在高地里面，要带兵上去才作数。',
         waves: { at: [45, 100, 155], sizes: [4, 6, 7] },
         enemy: { hpMul: 1.42, attackMul: 1.25, outpostHp: 1500, nestHp: 3100, outpostGuard: 3, nestGuard: 3 },
         heroUnlock: 'mage',
@@ -213,6 +224,93 @@ export const LEVELS = [
         reward: { medals: 2 },
         heroUnlock: 'cleric',
     }),
+    Object.assign({}, base, {
+        id: 10, name: '辎重护送', variant: '商路护送',
+        brief: '护送补给车抵达商路关隘，击退沿途伏兵；不必摧毁敌寨。',
+        objective: { type: 'escort', target: 'pass', hp: 760, speed: 60, guardRadius: 210 },
+        tip: '辎重车会沿商路向东往关隘慢移，英雄或士兵进入车队附近才会继续前进；关隘外圈有敌军地雷，带上工程师可拆除，也可自己布雷封路。前哨仍可拆以减负，但本关胜负只看车辆是否活着抵达关隘。',
+        fieldTraps: { anchor: 'pass', team: 'enemy', count: 5, ring: 200, damage: 40 },
+        waves: { at: [35, 88, 145], sizes: [4, 5, 5] },
+        enemy: { hpMul: 1.35, attackMul: 1.15, outpostHp: 1350, nestHp: 2600, outpostGuard: 2, nestGuard: 1 },
+        start: { gold: 270, wood: 130, workers: 3 },
+        reward: { medals: 1 },
+    }),
+    Object.assign({}, base, {
+        id: 11, name: '河谷突围', variant: '撤往遗迹',
+        brief: '带英雄与部队撤至商路遗迹；不必摧毁敌寨。',
+        objective: { type: 'evacuate', target: 'ruins', radius: 170, minPresence: 2, graceSeconds: 150 },
+        tip: '南面泥沼会拖慢追兵；沿商路往西撤到「商路遗迹」。英雄与至少一名战斗部队进入遗迹范围即胜利。王城若陷落，须在限时内完成撤离。袭扰波次会加压，但拆前哨不能替代本关目标。',
+        waves: { at: [40, 95, 155], sizes: [4, 5, 6] },
+        enemy: { hpMul: 1.4, attackMul: 1.18, outpostHp: 1400, nestHp: 2700, outpostGuard: 3, nestGuard: 1 },
+        start: { gold: 260, wood: 120, workers: 3 },
+        reward: { medals: 1 },
+    }),
+    Object.assign({}, base, {
+        id: 12, name: '遗迹试炼', variant: '英雄试炼',
+        brief: '率少量部队击败试炼教官；不可招兵扩编。',
+        objective: { type: 'trial', cap: 3, maxWorkers: 0, guards: 2, bossLabel: '试炼教官' },
+        tip: '开局只有盾兵与弓手各一名（编制上限 3）。商路遗迹附近有试炼教官与两名护卫，击败教官即胜。本关不可训练或征召新兵，城主也不会自动扩编；不必拆敌寨。英雄倒地且部队全灭则试炼失败。',
+        waves: { at: [], sizes: [] },
+        enemy: { hpMul: 1.28, attackMul: 1.15, outpostHp: 2200, nestHp: 3200, outpostGuard: 0, nestGuard: 0 },
+        start: { gold: 40, wood: 20, workers: 0 },
+        startUnits: ['shield', 'archer'],
+        reward: { medals: 1 },
+    }),
+    Object.assign({}, base, {
+        id: 13, name: '关隘扩建', variant: '占领扩建',
+        brief: '占下商路关隘并落成一座分点工事，驻军顶住反扑；不必摧毁敌寨。',
+        objective: { type: 'fortify', target: 'pass', seconds: 70 },
+        tip: '英雄或士兵站进京商路关隘圈内即可占领；占下后在「分点建筑」为关隘选定箭塔、兵营或拒马，城主会施工。工事建成即触发敌军反扑，点内留兵且不被打断时开始守备计时；拆前哨不能代替本关目标。',
+        waves: { at: [28, 82, 138], sizes: [4, 5, 6], raidKeep: 1, stage: 'outpost' },
+        enemy: { hpMul: 1.32, attackMul: 1.14, outpostHp: 1380, nestHp: 2650, outpostGuard: 2, nestGuard: 1 },
+        start: { gold: 280, wood: 140, workers: 3 },
+        reward: { medals: 1 },
+    }),
+    Object.assign({}, base, {
+        id: 14, name: '双线守备', variant: '多点坚守',
+        brief: '同时守住矿点与关隘驻军计时；不必摧毁敌寨。',
+        objective: { type: 'multihold', posts: ['mine', 'pass'], seconds: 72 },
+        tip: '矿点与关隘都要留兵：任一分点失守会重置守备计时。两线都占稳后才会开始反扑波次。',
+        waves: { at: [32, 86, 140], sizes: [4, 5, 5], raidKeep: 1, stage: 'outpost' },
+        enemy: { hpMul: 1.3, attackMul: 1.12, outpostHp: 1360, nestHp: 2620, outpostGuard: 2, nestGuard: 1 },
+        start: { gold: 270, wood: 130, workers: 3 },
+        reward: { medals: 1 },
+    }),
+    Object.assign({}, base, {
+        id: 15, name: '遗迹首领', variant: '首领 Raid',
+        brief: '击败商路遗迹的边防统领；不必摧毁敌寨。',
+        objective: { type: 'raid', bossLabel: '边防统领', guards: 3, bossHpMul: 1.3 },
+        tip: '统帅与护卫守在遗迹附近；拆掉前哨可减轻压力，但胜负只看首领是否被击败。',
+        waves: { at: [50, 110], sizes: [3, 4] },
+        enemy: { hpMul: 1.28, attackMul: 1.14, outpostHp: 1300, nestHp: 2550, outpostGuard: 2, nestGuard: 0 },
+        start: { gold: 260, wood: 120, workers: 3 },
+        reward: { medals: 1 },
+    }),
+    Object.assign({}, base, {
+        id: 16, name: '备战整肃', variant: '经济运营',
+        brief: '在反扑下把金币/木材/编制拉到战备档位。',
+        objective: {
+            type: 'economy',
+            thresholds: { gold: 380, wood: 220, cap: 18 },
+            seconds: 0,
+        },
+        tip: '工人持续采运；城主补兵与科技。达成金币与木材门槛且编制满 18 名战斗部队，并击退全部反扑后告捷。',
+        waves: { at: [35, 90, 150], sizes: [4, 5, 6] },
+        enemy: { hpMul: 1.25, attackMul: 1.1, outpostHp: 1280, nestHp: 2500, outpostGuard: 2, nestGuard: 1 },
+        start: { gold: 180, wood: 90, workers: 3 },
+        reward: { medals: 1 },
+    }),
+    Object.assign({}, base, {
+        id: 17, name: '夜袭奇袭', variant: '伏击',
+        brief: '低调拆掉前哨；警报拉满会遭大军反扑。',
+        objective: { type: 'ambush', target: 'outpost', alarmMax: 100 },
+        fog: 'dense',
+        tip: '浓雾利于接敌，但敌军一旦在视野内盯住你会抬高警报。趁警报未满先拆前哨；拆主寨不算胜利。',
+        waves: { at: [60, 120], sizes: [3, 4] },
+        enemy: { hpMul: 1.22, attackMul: 1.12, outpostHp: 1250, nestHp: 2480, outpostGuard: 3, nestGuard: 0 },
+        start: { gold: 240, wood: 110, workers: 2 },
+        reward: { medals: 1 },
+    }),
 ];
 
 // 九关附带的支线（章节）目标：与 LEVELS 同序，只属于铁冠默认战役的配置；
@@ -227,6 +325,14 @@ export const CHAPTER_SIDE_MISSIONS = [
     ['高地', '英雄与士兵共同到达崖顶侦察台。', 'high', { gold: 55 }],
     ['铁壁', '占领外矿，并让补给点持续有兵20秒。', 'mine-hold', { food: 40 }],
     ['王庭决战', '击败末波敌将；前哨与主寨分别指挥进攻。', 'commander', { gold: 60 }],
+    ['辎重护送', '车辆抵达关隘后，英雄带兵与车队会合一次。', 'visit', { wood: 45 }],
+    ['河谷突围', '英雄与士兵在遗迹完成会合（章节地标）。', 'visit', { gold: 50 }],
+    ['遗迹试炼', '试炼中英雄至少发动一次主技能（计策栏可见）。', 'scout', { wood: 36 }],
+    ['关隘扩建', '关隘工事建成后，英雄与士兵在关隘会合一次。', 'visit', { stone: 42 }],
+    ['双线守备', '矿点与关隘同时有兵驻守 15 秒。', 'mine-hold', { food: 44 }],
+    ['遗迹首领', '英雄参与击败边防统领。', 'commander', { gold: 55 }],
+    ['备战整肃', '达成战备门槛后保留至少 1 名士兵护矿 15 秒。', 'mine-hold', { wood: 48 }],
+    ['夜袭奇袭', '警报未拉满时拆前哨，并在遗迹会合。', 'visit', { gold: 52 }],
 ];
 
 export function levelById(id) {
@@ -406,6 +512,15 @@ export function pointBuildChoice(id) {
     return POINT_BUILD_RULES.choices.find(item => item.id === id) || null;
 }
 
+/** 地图地雷/陷阱：敌军布雷区由关卡 fieldTraps 配置；工程师可布己方雷并拆除敌雷。 */
+export const FIELD_TRAP_RULES = {
+    playerMine: {
+        radius: 26, triggerRadius: 22, damage: 52, maxPerEngineer: 3,
+        laySeconds: 2.6, interval: 9, cost: { gold: 10, wood: 6 },
+    },
+    enemyTrap: { radius: 28, triggerRadius: 24, damage: 42 },
+};
+
 // 王城箭塔：玩家在面板上点「修箭塔」立刻落成，城防科技第一格「箭塔」建成的也是同一座塔
 // （谁先落成都算数：手动建过之后科技那一格自动记为已完成，不重复扣费）。
 // 成本、耐久与射击数值只写在这里，系统与面板共用一份。
@@ -433,7 +548,7 @@ export const UNIT_UPGRADE_RULES = {
     // 15 号规划 §5.1：二阶进阶（老兵 → 精锐）。顶层字段保留为第一段兼容别名。
     steps: [
         { id: 'unit-upgrade-1', name: '兵种升级Ⅰ · 老兵', tier: '老兵', minKeepLevel: 3, cost: { gold: 60, wood: 160, stone: 40 }, seconds: 35, attackMul: 0.1, healthMul: 0.2, brief: '全部兵种晋升老兵：生命 +20%、攻击 +10%（已在场立刻生效，之后新练同档）' },
-        { id: 'unit-upgrade-2', name: '兵种升级Ⅱ · 精锐', tier: '精锐', minKeepLevel: 5, cost: { gold: 110, wood: 260, stone: 90 }, seconds: 50, attackMul: 0.15, healthMul: 0.25, brief: '全部兵种晋升精锐：生命再 +25%、攻击再 +15%（已在场立刻生效，之后新练同档）' },
+        { id: 'unit-upgrade-2', name: '兵种升级Ⅱ · 精锐', tier: '精锐', minKeepLevel: 3, cost: { gold: 110, wood: 260, stone: 90 }, seconds: 50, attackMul: 0.15, healthMul: 0.25, brief: '全部兵种晋升精锐：生命再 +25%、攻击再 +15%（已在场立刻生效，之后新练同档）' },
     ],
 };
 
@@ -474,12 +589,12 @@ export const NEUTRAL_RAID_RULES = { guardRadius: 150, leashRadius: 260, arriveRa
 // 脱离倒计时（秒）；锁定期内目标仍在视野则刷新。超出 home 游离半径时再按比例放宽。
 export const ENEMY_CHASE_LOCK = { holdSeconds: 1.2, leashMul: 1.35 };
 
-// R5-5 第二切片：悬崖与斜坡。悬崖是绝对阻挡——寻路、部队、工人、敌军和英雄都过不去；
+// R5-5 第二切片：悬崖与斜坡。悬崖是绝对阻挡——寻路、部队、工人、敌军走路都过不去；
+// 只有带位移的英雄技能（枪骑「铁骑破阵」、骑士统领「破军冲锋」）能翻过一道崖。
 // 崖台只有留出的斜坡口能上下，上坡慢两成。数值只放这里，系统、面板和寻路读同一份。
 export const CLIFF_RULES = {
     rampSpeed: 0.8,
     cliffNoticeInterval: 2,
-    // R5-5 越崖：英雄冲刺撞崖时能翻过一道崖，最远翻这么远；翻不过就不勉强。
     vaultRange: 96,
 };
 
@@ -520,8 +635,10 @@ export const TECH_LINES = [
         id: 'defense', name: '城防',
         nodes: [
             { id: 'defense-1', name: '箭塔', cost: { gold: 25, wood: 60, stone: 25 }, seconds: 15, brief: '王城旁落成箭塔，自动射击靠近的敌兵' },
+            { id: 'defense-militia', name: '义勇所', cost: { gold: 30, wood: 90, stone: 20 }, seconds: 20, brief: '解锁民兵：把待命工人紧急武装守城' },
             { id: 'defense-2', name: '寨墙', cost: { gold: 35, wood: 120, stone: 35 }, seconds: 30, brief: '王城生命 +25%' },
             { id: 'defense-3', name: '修补队', cost: { gold: 40, wood: 140, stone: 30 }, seconds: 30, brief: '王城附近没敌人时缓慢自修' },
+            { id: 'defense-engineer', name: '工兵队', cost: { gold: 45, wood: 120, stone: 35 }, seconds: 35, brief: '解锁工程师：靠近受损友方建筑时修理' },
         ],
     },
     {
@@ -539,6 +656,11 @@ export const TECH_LINES = [
             { id: 'arms-spear', name: '长枪架', cost: { gold: 55, wood: 130, stone: 30 }, seconds: 30, brief: '解锁长枪兵：反骑列阵，命中骑兵减速' },
             { id: 'arms-abbey', name: '修道院', cost: { gold: 70, wood: 140, stone: 35 }, seconds: 35, brief: '解锁教士：驱散减益并祝福身边友军加攻' },
             { id: 'arms-siege', name: '攻城坊', cost: { gold: 90, wood: 170, stone: 60 }, seconds: 45, brief: '解锁投石车：范围溅射拆建筑，不能对空' },
+            { id: 'arms-knight', name: '重装马场', cost: { gold: 75, wood: 160, stone: 40 }, seconds: 38, brief: '解锁骑士：重装骑兵冲锋，可被长枪反制' },
+            { id: 'arms-scout', name: '斥候哨', cost: { gold: 50, wood: 110, stone: 25 }, seconds: 28, brief: '解锁斥候：移速快、视野广，可探隐形（接口）' },
+            { id: 'arms-ram', name: '破城槌坊', cost: { gold: 85, wood: 150, stone: 55 }, seconds: 40, brief: '解锁破城锤：近战专拆建筑，几乎不打人' },
+            { id: 'arms-pyromancer', name: '烈焰学院', cost: { gold: 78, wood: 150, stone: 45 }, seconds: 38, brief: '解锁火法：魔法远程，命中留下灼烧火区' },
+            { id: 'arms-warlock', name: '咒术尖塔', cost: { gold: 82, wood: 140, stone: 50 }, seconds: 40, brief: '解锁术士：腐咒持续伤害并削弱受治疗' },
         ],
     },
 ];
@@ -583,9 +705,17 @@ export const SETTLEMENT_BUILDINGS = {
         kind: 'wall', name: '寨墙', ring: 'inner', angle: 45, count: 4, w: 96, h: 64, radius: 44, hp: 260,
         brief: '寨墙：王城生命 +25%，四段围墙落地可被拆',
     },
+    'defense-militia': {
+        kind: 'militiaHall', name: '义勇所', ring: 'mid', angle: -120, w: 100, h: 104, radius: 48, hp: 320,
+        brief: '义勇所：解锁民兵（工人紧急武装）',
+    },
     'defense-3': {
         kind: 'repairShop', name: '维修棚', ring: 'mid', angle: -82, w: 104, h: 100, radius: 48, hp: 300,
         brief: '维修棚：王城附近没敌人时缓慢自修',
+    },
+    'defense-engineer': {
+        kind: 'engineerYard', name: '工兵队', ring: 'mid', angle: -150, w: 108, h: 100, radius: 50, hp: 340,
+        brief: '工兵队：解锁工程师（修理友方建筑）',
     },
     'economy-1': {
         kind: 'house', name: '民居', ring: 'outer', angle: 126, w: 104, h: 108, radius: 50, hp: 300,
@@ -611,6 +741,26 @@ export const SETTLEMENT_BUILDINGS = {
     'arms-siege': {
         kind: 'siegeWorkshop', name: '攻城坊', ring: 'outer', angle: -160, w: 132, h: 118, radius: 58, hp: 420,
         brief: '攻城坊：解锁投石车（范围攻城）',
+    },
+    'arms-knight': {
+        kind: 'knightHall', name: '重装马场', ring: 'mid', angle: -10, w: 124, h: 118, radius: 54, hp: 380,
+        brief: '重装马场：解锁骑士',
+    },
+    'arms-scout': {
+        kind: 'scoutPost', name: '斥候哨', ring: 'outer', angle: 108, w: 92, h: 108, radius: 44, hp: 300,
+        brief: '斥候哨：解锁斥候',
+    },
+    'arms-ram': {
+        kind: 'ramYard', name: '破城槌坊', ring: 'outer', angle: -200, w: 128, h: 112, radius: 56, hp: 400,
+        brief: '破城槌坊：解锁破城锤',
+    },
+    'arms-pyromancer': {
+        kind: 'pyromancerAcademy', name: '烈焰学院', ring: 'outer', angle: -28, w: 118, h: 118, radius: 52, hp: 340,
+        brief: '烈焰学院：解锁火法（落地火区）',
+    },
+    'arms-warlock': {
+        kind: 'warlockSpire', name: '咒术尖塔', ring: 'mid', angle: 118, w: 96, h: 132, radius: 48, hp: 320,
+        brief: '咒术尖塔：解锁术士（腐咒 DoT）',
     },
 };
 

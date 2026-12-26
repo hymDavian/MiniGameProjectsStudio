@@ -56,11 +56,14 @@ export function injectRegistrySource(source, synthetics) {
   const expression = source.slice(eq + 1, end).trim();
   // 注册表把 [ironCrown] 映射成 { id, config, ... } 条目；合成阵营是完整 config 定义，
   // 必须插进 map 之前的数组，交给同一套映射逻辑，才能得到与产品阵营一致的注册条目。
-  const baseArray = /\[\s*ironCrown\s*\]/;
+  const baseArray = /\[[\s\S]*?\]\s*\.map\s*\(/;
   if (!baseArray.test(expression)) {
-    throw new Error('测试注入失败：FACTION_REGISTRY 表达式中未找到 `[ironCrown]` 基础数组（产品注册表形态变了，请同步 tests/faction-foundation-test-loader.mjs）');
+    throw new Error('测试注入失败：FACTION_REGISTRY 表达式中未找到阵营数组 `.map(...)` 形态（产品注册表变了，请同步 tests/faction-foundation-test-loader.mjs）');
   }
-  const injectedExpression = expression.replace(baseArray, `[ironCrown, ...${JSON.stringify(synthetics || [])}]`);
+  const injectedExpression = expression.replace(
+    /(\[[\s\S]*?)(\]\s*\.map\s*\()/,
+    (_, arrayBody, mapTail) => `${arrayBody}, ...${JSON.stringify(synthetics || [])}${mapTail}`,
+  );
   return source.slice(0, eq + 1) + ' ' + injectedExpression + source.slice(end);
 }
 

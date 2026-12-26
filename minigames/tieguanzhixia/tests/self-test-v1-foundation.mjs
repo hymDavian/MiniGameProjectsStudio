@@ -6,7 +6,7 @@
  *   A. shared/combat：攻防类型矩阵、兵种角色/队形/行为标签、旧 pierce 兼容、阵营覆写与提示文案。
  *   B. registry.validateRegistry：合法配置通过；非法 attackType/armorType/role/formation/behavior/英雄 attackType 报硬错误。
  *   C. 双模式运行时接线：真实战役/随机战世界的英雄与兵种带标签；伤害入口只乘一次克制矩阵，V0.5 既有组合不变。
- *   D. 二阶进阶：老兵 → 精锐两段配置、主城 3/5 级门槛、真实完工后加成与已有单位即时生效。
+ *   D. 二阶进阶：老兵 → 精锐两段配置、主城 3 级门槛、真实完工后加成与已有单位即时生效。
  *   E. 计策栏：五项效果、冷却、阵营换皮与失败保护。
  *   F. 目标信息卡：点选可见目标、血量与克制读数、进攻/集火/绕开三标记的真实战场效果与事件接线。
  * 只读产品源码 + 写内存 localStorage；不修改产品文件。
@@ -130,7 +130,7 @@ section('B. registry 配置校验');
 await test('B1 当前铁冠配置通过校验，且英雄/兵种标签齐全', () => {
     const report = reg.validateRegistry();
     assert(report.ok, 'registry 有硬错误：' + report.issues.join(' / '));
-    eq(report.factionCount, 1, '当前仅登记铁冠一族');
+    assert(report.factionCount >= 5, '已登记多族（含荒野氏族等）');
     const cfg = reg.getFaction('iron-crown').config;
     eq(combat.attackTypeOf(cfg.units.crossbow), 'antiArmor', '弩手破甲手归位');
     eq(cfg.units.crossbow.antiAir, false, '弩手显式不对空');
@@ -198,7 +198,7 @@ await test('D1 两段配置与主城门槛', () => {
     eq(UNIT_UPGRADE_RULES.steps[0].tier, '老兵', '第一段');
     eq(UNIT_UPGRADE_RULES.steps[1].tier, '精锐', '第二段');
     eq(UNIT_UPGRADE_RULES.steps[0].minKeepLevel, 3, '老兵主城 3 级');
-    eq(UNIT_UPGRADE_RULES.steps[1].minKeepLevel, 5, '精锐主城 5 级');
+    eq(UNIT_UPGRADE_RULES.steps[1].minKeepLevel, 3, '精锐主城 3 级');
     eq(UNIT_UPGRADE_RULES.steps[0].id, UNIT_UPGRADE_RULES.id, '第一段兼容旧 id');
 });
 await test('D2 真实战役世界完工：老兵 → 精锐逐阶加成并即时作用于在场单位', () => {
@@ -228,7 +228,7 @@ await test('D2 真实战役世界完工：老兵 → 精锐逐阶加成并即时
     let allyInfo = targetInfo.buildTargetInfo(w, ally);
     eq(allyInfo.upgradeTier, 1, '信息卡老兵阶位 1');
     eq(allyInfo.upgradeTierLabel, '老兵', '信息卡阶位签「老兵」');
-    w.develop.keepLevel = 5;
+    w.develop.keepLevel = 3;
     inject(UNIT_UPGRADE_RULES.steps[1]);
     campaign.updateCampaign(w, BATTLE_CONFIG, 0.05);
     eq(w.develop.unitUpgrade, 2, '精锐完工');
@@ -238,6 +238,16 @@ await test('D2 真实战役世界完工：老兵 → 精锐逐阶加成并即时
     eq(allyInfo.upgradeTier, 2, '信息卡精锐阶位 2');
     eq(allyInfo.upgradeTierLabel, '精锐', '信息卡阶位签「精锐」');
     assert(w.develop.note.includes('精锐'), '发展读数写精锐');
+});
+await test('D3 进阶标识接到兵牌、详情与战场名牌', () => {
+    const ui = readSource('src/ui/game/CampaignUi.js');
+    const painter = readSource('src/adapters/heroCombatPainter.js');
+    const css = readSource('src/ui/game/campaign.css');
+    assert(ui.includes('UNIT_UPGRADE_RULES'), '发展面板读取进阶规则');
+    assert(ui.includes('unitUpgrade'), '发展读数含进阶阶位');
+    assert(ui.includes('进阶'), '发展行写进阶状态');
+    assert(painter.includes('unitUpgradeTier(world)'), '战场名牌读取进阶阶位');
+    assert(css.includes('.cc-unit-card'), '兵种面板仍有兵牌样式');
 });
 
 section('E. 计策栏（共用国王令 + 阵营换皮 + 五项效果）');

@@ -19,6 +19,7 @@ import { CampaignAudio } from './audio/CampaignAudio.js';
 import { CampaignCommerce } from './ui/game/CampaignCommerce.js';
 import { RandomBattleSystem } from './systems/randomBattleSystem.js';
 import { RandomBattleUi } from './ui/game/RandomBattleUi.js';
+import { MetaContainersUi } from './ui/game/MetaContainersUi.js';
 import { initCloudSave, flushCloudSave } from './services/cloudSave.js';
 import { CloudSavePanel } from './ui/game/CloudSavePanel.js';
 
@@ -73,6 +74,7 @@ export async function startIronCrown() {
     const expansionUi = new CampaignExpansionUi(app, config).mount(root);
     app.commerce = new CampaignCommerce(app).mount(root);
     const randomUi = new RandomBattleUi(app).mount(root);
+    const metaUi = new MetaContainersUi(app).mount(root);
     // TapTap 云存档卡片：无桥渠道自动隐藏；本地存档始终兜底。手动恢复成功后同步刷新军需/广告/领取记录。
     const cloudPanel = new CloudSavePanel({ onChanged: () => { try { app.commerce?.refreshAfterCloudRestore(); } catch (_) { /* 军需刷新失败不影响已恢复的进度 */ } } }).mount(root);
     renderer.onFrame = () => ui.renderCamera();
@@ -281,7 +283,7 @@ export async function startIronCrown() {
     // 退出清理：逐个容错，某个界面没挂载或已销毁都不应拦住后面的清理，避免留下半死页面。
     const release = () => {
         try { if (expansionUi && typeof expansionUi.teardown === 'function') expansionUi.teardown(); } catch (_) { /* 单个组件清理失败不阻断其余 */ }
-        [app.audio, app.commerce, ui, campaignUi, randomUi, cloudPanel, camera, app].forEach(target => {
+        [app.audio, app.commerce, ui, campaignUi, randomUi, metaUi, cloudPanel, camera, app].forEach(target => {
             try { if (target && typeof target.destroy === 'function') target.destroy(); } catch (_) { /* 单个组件清理失败不阻断其余 */ }
         });
         try { unbindStatus(); } catch (_) { /* 状态绑定已释放 */ }
@@ -328,6 +330,15 @@ export async function startIronCrown() {
         window.removeEventListener('orientationchange', clearInput);
         release();
         throw error;
+    }
+    // 窄屏 UI 截屏脚本用：读世界、改坐标、发与 UI 相同的事件（不写跨局存档）。
+    if (typeof window !== 'undefined') {
+        window.__IC_UI_CAPTURE__ = {
+            getWorld: () => app.store.get(),
+            mutate: fn => app.store.mutate(fn),
+            emit: (name, payload) => app.events.emit(name, payload),
+            getState: () => app.state.state,
+        };
     }
     return app;
 }

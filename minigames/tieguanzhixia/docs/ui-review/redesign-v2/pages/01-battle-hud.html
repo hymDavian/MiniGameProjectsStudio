@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 · 战斗 HUD · 圆形技能团 + 边缘悬浮指令</title>
+<link rel="stylesheet" href="../assets/v2.css">
+<style>
+  /* 本页专属定位 */
+  .hud-top { position: absolute; top: 8px; left: 10px; right: 10px; display: flex; align-items: flex-start; gap: 10px; z-index: 20; }
+  .hero-card { display: flex; gap: 9px; align-items: center; padding: 9px 12px 10px 9px; border-radius: var(--r-md); }
+  .hero-card .meta { min-width: 118px; }
+  .hero-card .name { font-size: 11.5px; font-weight: 700; display: flex; gap: 6px; align-items: center; }
+  .hero-card .bars { margin-top: 4px; display: grid; gap: 4px; }
+  .res-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-top: 2px; }
+  .top-right { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .objective { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--r-pill); }
+  .objective .obj-name { font-size: 10px; color: var(--text-2); }
+  .objective .obj-goal { font-size: 11px; font-weight: 700; }
+  .minimap { width: 118px; height: 78px; border-radius: var(--r-md); overflow: hidden; position: relative; border: 1px solid var(--line); background: rgba(10,16,20,.6); }
+  .minimap canvas, .minimap .mm { position: absolute; inset: 0; }
+  .mm-dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; }
+  .tools { display: flex; gap: 6px; }
+  .tools .orb { width: 32px; height: 32px; }
+  .tools .orb .ico { font-size: 14px; }
+
+  /* 左缘兵力轨 */
+  .vital-rail { position: absolute; left: 10px; top: 92px; width: 132px; z-index: 18; display: grid; gap: 8px; }
+  .vital-panel { padding: 10px; }
+  .vital-panel .row-top { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-2); margin-bottom: 6px; }
+  .quick-orders { display: flex; gap: 6px; margin-top: 8px; }
+  .quick-orders .orb { width: 38px; height: 38px; }
+  .quick-orders .orb .cap { font-size: 8px; }
+
+  /* 军令回执条 */
+  .receipt { position: absolute; top: 86px; left: 50%; transform: translateX(-50%); z-index: 22; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: var(--r-pill); }
+  .receipt .stamp { width: 26px; height: 26px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+  .receipt .chain { display: flex; gap: 10px; font-size: 9.5px; color: var(--text-2); }
+  .receipt .chain b { color: var(--green); }
+
+  /* 告警横幅 */
+  .alarm { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); z-index: 23; display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: var(--r-pill); background: var(--red-soft); border: 1px solid rgba(232,116,92,.5); color: var(--red); font-size: 10.5px; font-weight: 700; }
+
+  /* 底部 Dock 悬浮串 */
+  .dock { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; gap: 6px; padding: 6px; border-radius: var(--r-pill); }
+  .dock .orb { width: 46px; height: 46px; background: var(--glass-soft); }
+  .dock .orb .cap { font-size: 8.5px; }
+
+  /* 技能团 */
+  .skill-cluster { position: absolute; right: 12px; bottom: 12px; z-index: 20; display: flex; align-items: flex-end; gap: 8px; }
+  .skill-cluster .orb { width: 46px; height: 46px; }
+  .skill-cluster .orb.interact { width: 62px; height: 62px; background: radial-gradient(circle at 32% 28%, #4A6B74, #1E3038); border-color: var(--line-strong); }
+  .skill-cluster .orb .cap { font-size: 8.5px; }
+  .gear-row { position: absolute; left: 132px; bottom: 12px; z-index: 20; display: flex; gap: 6px; }
+  .gear-row .slot { width: 32px; height: 38px; border-radius: var(--r-sm); background: var(--glass-soft); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; }
+  .gear-row .slot .gl { font-size: 8px; color: var(--text-3); }
+  .gear-row .slot.filled { border-color: var(--line-strong); background: var(--gold-soft); }
+  .consumables { position: absolute; right: 22px; bottom: 86px; z-index: 20; display: flex; gap: 7px; }
+  .consumables .slot { width: 34px; height: 40px; border-radius: var(--r-sm); background: var(--glass-soft); border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 13px; }
+  .consumables .slot .cnt { font-size: 8.5px; color: var(--gold); font-weight: 700; }
+  .consumables .slot.empty { opacity: .35; }
+
+  /* 摇杆区（装饰） */
+  .stick { position: absolute; left: 26px; bottom: 22px; width: 92px; height: 92px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); z-index: 15; }
+  .stick .thumb { position: absolute; left: 30px; top: 30px; width: 32px; height: 32px; border-radius: 50%; background: rgba(232,200,126,.35); }
+
+  /* 目标信息卡 */
+  .target-card { position: absolute; right: 12px; top: 172px; width: 218px; z-index: 24; padding: 12px; }
+  .target-card .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .target-card .hp { margin: 6px 0; }
+  .target-card .meta-line { font-size: 10px; color: var(--text-2); margin: 4px 0; display: flex; justify-content: space-between; }
+  .target-card .actions { display: flex; gap: 6px; margin-top: 10px; }
+
+  /* 点位工事条 */
+  .point-bar { position: absolute; bottom: 74px; left: 50%; transform: translateX(-50%); z-index: 24; width: 430px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; }
+  .point-bar .pt-title { font-size: 11px; font-weight: 700; }
+  .point-bar .pt-sub { font-size: 9px; color: var(--text-3); }
+  .point-bar .pt-actions { display: flex; gap: 6px; margin-left: auto; }
+
+  /* 专注退让态 */
+  body[data-state="focus"] .vital-panel, body[data-state="focus"] .res-row .fold,
+  body[data-state="focus"] .dock { opacity: .35; pointer-events: none; }
+  body[data-state="focus"] .target-card { opacity: .2; pointer-events: none; }
+
+  .annot-tag.t-hero { left: 12px; top: 66px; }
+  .annot-tag.t-res { left: 200px; top: 34px; }
+  .annot-tag.t-obj { right: 150px; top: 34px; }
+  .annot-tag.t-mini { right: 12px; top: 126px; }
+  .annot-tag.t-vital { left: 12px; top: 178px; }
+  .annot-tag.t-dock { left: 380px; bottom: 56px; }
+  .annot-tag.t-skill { right: 12px; bottom: 96px; }
+  .annot-tag.t-stick { left: 26px; bottom: 124px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head">
+    <div>
+      <div class="sheet-kicker">V2 · BATTLE HUD</div>
+      <h1 class="sheet-title">战斗 HUD · 边缘悬浮，战场留空</h1>
+      <p class="sheet-sub">参考 MOBA 手游圆形技能团与头像弧条：高频操作收成右下技能团与左缘指令轨；资源、目标、小地图贴边悬浮；次要面板在移动施法时自动退让。</p>
+    </div>
+    <div class="sheet-meta">基准 <b>844 × 390</b><br>状态 <b>默认 / 专注退让</b><br>设计稿 <b>不含代码改动</b></div>
+  </div>
+
+  <div class="state-switch">
+    <button class="chip is-active" data-state-btn="default">默认态</button>
+    <button class="chip" data-state-btn="focus">专注退让态</button>
+    <button class="chip" data-annot-toggle">尺寸标注</button>
+  </div>
+
+  <div class="stage">
+    <!-- 场景 -->
+    <div class="scene">
+      <div class="hill" style="left:300px;top:120px;width:180px;height:120px;background:#2C4440"></div>
+      <div class="hill" style="left:560px;top:180px;width:160px;height:100px;background:#263B38"></div>
+      <div class="road" style="left:120px;top:250px;width:560px;transform:rotate(-6deg)"></div>
+      <div class="unit" style="left:430px;top:230px;background:var(--green)"></div>
+      <div class="unit" style="left:470px;top:248px;background:var(--green)"></div>
+      <div class="unit" style="left:600px;top:170px;background:var(--red)"></div>
+      <div class="unit" style="left:630px;top:190px;background:var(--red)"></div>
+    </div>
+
+    <!-- 顶部：英雄卡 -->
+    <div class="hud-top">
+      <div class="hero-card panel">
+        <div class="avatar">🛡<span class="ring"></span></div>
+        <div class="meta">
+          <div class="name">铁卫·赫兰 <span class="badge gold">Lv.10</span></div>
+          <div class="bars">
+            <div class="bar bar-hp"><i style="width:88%"></i></div>
+            <div class="bar bar-xp"><i style="width:46%"></i></div>
+          </div>
+          <div class="t-note" style="margin-top:3px">812/812 · 经验 186/400</div>
+        </div>
+      </div>
+
+      <!-- 资源行 -->
+      <div class="res-row">
+        <span class="res-pill"><span class="ico">🪙</span><b>9,729</b></span>
+        <span class="res-pill"><span class="ico">🪵</span><b>974</b></span>
+        <span class="res-pill"><span class="ico">🪨</span><b>300</b></span>
+        <span class="res-pill"><span class="ico">🌾</span><b>183</b></span>
+        <span class="res-pill vault"><span class="ico">🏦</span>金库 <b>1,204</b> <span class="t-note">20%</span></span>
+        <span class="res-pill fold">编制 8/12 · 工 6 · 王城 100% ▾</span>
+      </div>
+
+      <div class="top-right">
+        <div class="objective glassbar">
+          <span class="obj-name">第 6 关 · 双线</span>
+          <span class="obj-goal">摧毁敌方主寨 2800/2800</span>
+        </div>
+        <div class="tools">
+          <button class="orb" title="回到英雄"><span class="ico">🎯</span></button>
+          <button class="orb" title="视野缩放"><span class="ico">🔍</span></button>
+          <button class="orb" title="暂停"><span class="ico">Ⅱ</span></button>
+        </div>
+        <div class="minimap">
+          <div class="mm">
+            <span class="mm-dot" style="left:18px;top:52px;background:var(--green)"></span>
+            <span class="mm-dot" style="left:70px;top:30px;background:var(--green)"></span>
+            <span class="mm-dot" style="right:16px;top:24px;background:var(--red)"></span>
+            <span class="mm-dot" style="right:24px;bottom:18px;background:var(--red)"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 告警横幅（触发式） -->
+    <div class="alarm"><span class="dot red"></span>王城遇袭 · 守备留守，机动队继续跟随英雄</div>
+
+    <!-- 军令回执（下令后短暂出现） -->
+    <div class="receipt glassbar">
+      <span class="stamp">令</span>
+      <div>
+        <div class="t-head">军令已下达 · 进攻敌军前哨</div>
+        <div class="chain"><span>接令 <b>✓</b></span><span>调度 ●</span><span>执行 ○</span><span class="t-note">机动队 6/8 集结中</span></div>
+      </div>
+    </div>
+
+    <!-- 左缘：兵力轨 -->
+    <div class="vital-rail">
+      <div class="vital-panel panel">
+        <div class="row-top"><span>守备 / 机动</span><b class="t-num">4 / 8</b></div>
+        <div class="slider"><input type="range" min="0" max="12" value="4"></div>
+        <div class="quick-orders">
+          <button class="orb orb-primary"><span class="ico">🤝</span><span class="cap">跟随</span></button>
+          <button class="orb"><span class="ico">🚩</span><span class="cap">集合</span></button>
+          <button class="orb"><span class="ico">⌂</span><span class="cap">回城</span></button>
+          <button class="orb"><span class="ico">⚔</span><span class="cap">兵种</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 目标信息卡（点选敌军后触发） -->
+    <div class="target-card panel">
+      <div class="head"><b class="t-head">敌军前哨</b><button class="btn btn-sm btn-ghost">✕</button></div>
+      <div class="bar bar-enemy hp"><i style="width:64%"></i></div>
+      <div class="meta-line"><span>类型</span><b>建筑 · 重甲</b></div>
+      <div class="meta-line"><span>克制</span><b style="color:var(--green)">穿刺 / 攻城</b></div>
+      <div class="meta-line"><span>掉落</span><b>木材 · 石料</b></div>
+      <div class="actions">
+        <button class="btn btn-sm btn-red">进攻</button>
+        <button class="btn btn-sm btn-primary">集火</button>
+        <button class="btn btn-sm btn-ghost">绕开</button>
+      </div>
+    </div>
+
+    <!-- 点位工事条（靠近己方点位触发） -->
+    <div class="point-bar panel">
+      <div>
+        <div class="pt-title">河湾林场</div>
+        <div class="pt-sub">已占领 · 驻防 2/5</div>
+      </div>
+      <div class="pt-actions">
+        <button class="btn btn-sm btn-ghost">本地招兵</button>
+        <button class="btn btn-sm btn-ghost">箭塔</button>
+        <button class="btn btn-sm btn-ghost">兵营</button>
+        <button class="btn btn-sm btn-ghost">拒马</button>
+      </div>
+    </div>
+
+    <!-- 摇杆 -->
+    <div class="stick"><div class="thumb"></div></div>
+
+    <!-- 底部 Dock -->
+    <nav class="dock glassbar">
+      <button class="orb"><span class="ico">📜</span><span class="cap">指挥</span></button>
+      <button class="orb"><span class="ico">🛡</span><span class="cap">军务</span></button>
+      <button class="orb"><span class="ico">📖</span><span class="cap">情报</span></button>
+      <button class="orb"><span class="ico">⋯</span><span class="cap">更多</span></button>
+    </nav>
+
+    <!-- 装备栏（武器/护甲/饰品，点格详情与丢弃） -->
+    <div class="gear-row">
+      <div class="slot filled">⚔<span class="gl">武器</span></div>
+      <div class="slot">🛡<span class="gl">护甲</span></div>
+      <div class="slot">💍<span class="gl">饰品</span></div>
+    </div>
+
+    <!-- 消耗品 -->
+    <div class="consumables">
+      <div class="slot">🧪<span class="cnt">2</span></div>
+      <div class="slot">🍖<span class="cnt">1</span></div>
+      <div class="slot empty">🧲</div>
+      <div class="slot empty">🛡</div>
+    </div>
+
+    <!-- 技能团 -->
+    <div class="skill-cluster">
+      <button class="orb off"><span class="ico">⌂</span><span class="cap">回城</span></button>
+      <button class="orb"><span class="ico">◆</span><span class="cap">副技能</span></button>
+      <button class="orb orb-primary"><span class="ico">◇</span><span class="cap">盾击</span></button>
+      <button class="orb orb-ultimate"><span class="ico">✦</span><span class="cap">大招</span></button>
+      <button class="orb interact"><span class="ico">✋</span><span class="cap">交互</span></button>
+    </div>
+
+    <!-- 标注 -->
+    <span class="annot-tag t-hero">头像弧条 · HP/经验/等级</span>
+    <span class="annot-tag t-res">资源胶囊 · 次要资源折叠 ▾</span>
+    <span class="annot-tag t-obj">目标条 · 关卡名+进度</span>
+    <span class="annot-tag t-mini">圆角小地图 · 敌情红点</span>
+    <span class="annot-tag t-vital">左缘指令轨 · 配比+快令</span>
+    <span class="annot-tag t-dock">底部悬浮 Dock · 三入口+更多</span>
+    <span class="annot-tag t-skill">右下技能团 · 交互大钮</span>
+    <span class="annot-tag t-stick">摇杆区 · 零常驻 HUD</span>
+  </div>
+
+  <div class="page-nav">
+    <a href="00-cover.html">← 总览画廊</a>
+    <a href="02-main-menu.html">下一页 · 主菜单 →</a>
+  </div>
+</div>
+<script src="../assets/v2.js"></script>
+</body>
+</html>

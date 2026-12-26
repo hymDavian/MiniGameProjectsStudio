@@ -10,10 +10,15 @@ import { stepPointCapture } from './captureCore.js';
 import { stepRuinsProgress } from './ruinsCore.js';
 import { fireShot, tickShots } from './projectiles.js';
 import { moveCampaignUnit, campaignCanWalk, campaignRampAt, campaignDeepWaterAt } from '../world/campaignNavigation.js';
+import { heroVisualCenter } from '../world/heroAnchor.js';
 import { prepareCampaignCrowd, resolveCampaignCrowd } from '../world/campaignCrowd.js';
 import { canStrikeFlying, PRIORITY_OPTIONS, MIX_LEVELS, DEVELOP_RULES, SUBBASE_RULES, SUBBASE_WORKS, subBaseWork, POINT_GUARD_RULES, pointGuardPost, pointGuardPostByRole, POINT_BUILD_RULES, pointBuildChoice, KEEP_TOWER_RULES, UNIT_UPGRADE_RULES, RUINS_RULES, LUMBER_RULES, PASS_RULES, ROCK_OBSTACLE_RULES, TREE_OBSTACLE_RULES, ENEMY_BASE, FOG_RULES, ENEMY_SIGHT_RULES, ENEMY_CHASE_LOCK, NEUTRAL_RAID_RULES, CLIFF_RULES, MUD_RULES, REBUILD_RULES, MARKET_RULES, MERCENARY_RULES, SPRING_RULES, marketItem, mercenaryType } from '../config/campaign.js';
 import { DEFAULT_FACTION_ID, getFaction, resolveHero, heroIdsOf, unitsOf, defaultMixOf, openingUnitsOf, resolveLevel } from '../config/factions/registry.js';
-import { combatMultiplier, formationOf, behaviorOf, isKitingRanged, KITING_GAP_RATIO, KITING_STEP_RATIO } from '../config/shared/combat.js';
+import { combatMultiplier, formationOf, behaviorOf, isKitingRanged, KITING_GAP_RATIO } from '../config/shared/combat.js';
+import {
+    approachStopRange, behaviorAnchorLeash, behaviorEngageRadius, kiteRetreatPoint, marchTowardTarget, unitFormationBehavior,
+    prefersSiegeTarget, holdLineKeepsTarget,
+} from './formationAi.js';
 import { progressBonus, recordClear, saveProgress } from './progress.js';
 import { createWorkerEconomy, initializeWorker, updateWorkerEconomy, tickWorkerEconomy, updateWorkerDispatch, recordWorkerLoss, subBasePayback } from './workerEconomy.js';
 import { RESOURCE_KINDS, RESOURCE_NAMES, costParts, refundResources } from './economyCore.js';
@@ -23,6 +28,23 @@ import { advanceDevelopProjects, orderTechLines } from './developCore.js';
 import { resolveBattleOutcome } from './battleOutcome.js';
 import { campaignOrderAnchor, campaignStation, campaignEnemyVisible, campaignTargetVisible, getFollowAttackTarget } from './campaignOrders.js';
 import { updateCampaignObjective, campaignVictoryCause } from './campaignObjectives.js';
+import { setupCampaignEscort, tickCampaignEscort } from './campaignEscort.js';
+import { noteFortifyBuildComplete, noteFortifyCaptured, noteFortifyLost, tickFortifyHold } from './campaignFortify.js';
+import { noteMultiholdProgress, resetMultiholdHold, tickMultiholdHold } from './campaignMultihold.js';
+import { applyRaidRules, noteRaidBossDefeated, raidBossHpMul, raidEnemyHomeLeash } from './campaignRaid.js';
+import { applyAmbushRules, tickAmbushAlarm } from './campaignAmbush.js';
+import { initializeEvacuate, tickEvacuatePressure } from './campaignEvacuate.js';
+import { applyTrialRules, noteTrialBossDefeated, reconcileTrialForces, tickTrialDefeat, trialBoss, trialEnemyHomeLeash } from './campaignTrial.js';
+import { tickBloodrage } from './factionBloodrage.js';
+import { tickTotems, stepShamanTotemWork } from './factionTotems.js';
+import { applyHuntOnKill } from './factionHunt.js';
+import { initCorpseState, tickCorpseHarvest, noteBattleCorpse, aiCorpseTrainBlocked, aiPayCorpseTrain, corpseTrainAffordable, corpseTrainShortage, payCorpseTrain, resolveCorpseTrainCost, seedBoneEconomy, updateBoneWorker, dropBoneWorkerCargo, isBoneLegionPlayer } from './factionCorpses.js';
+import { applyBonePlague, bonePlagueSplash } from './factionPlague.js';
+import { applyWoodlandHeroTraits, applyWoodlandUnitFields, revealWoodlandUnit, tickWoodlandStealth } from './factionStealth.js';
+import { tickWoodlandRoot, tickWoodlandBark } from './factionRoot.js';
+import { applyFactionStructureScaling, applyFactionTowerHp, scaledTowerDamage, scaledTowerInterval, scaledTowerCost, scaledRepairRate, siegeStructureAttackMul, mountedSpeedMulOf } from './factionSpecialization.js';
+import { siegeCrewAttackMul } from './factionSiege.js';
+import { initializeFieldTraps, stepEngineerTrapWork, tickFieldTraps } from './campaignFieldTraps.js';
 export { getCampaignTargets, canCampaignCommand, setCampaignCommand, defaultCampaignCommandTarget, getFollowAttackTarget } from './campaignOrders.js';
 
 import { campaignLineOfSight, nearbyCampaignColliders } from '../world/campaignSight.js';
@@ -31,7 +53,7 @@ import { deriveCampaignLayout } from '../world/campaignLayout.js';
 import { initializeTactics, announceTacticalWave, tacticalLane, tacticalRouteTarget, tickTactics } from './chapterTactics.js';
 import { initializeRoster, tickRoster, rosterKill, settleRoster } from './campaignRoster.js';
 import { sceneNodeActive, initializeChapter, tickChapter, chapterKill, chapterMissionTarget } from './campaignChapters.js';
-import { antiMountedOf, applyMountedSlow, stepSupportAbilities, splashAround } from './unitAbilities.js';
+import { antiMountedOf, applyMountedSlow, stepSupportAbilities, splashAround, stepEngineerRepair, stepStealthDetection, tryPyromancerBlaze, tickAllyBlazeZones, applyWarlockCurse, warlockCurseSplash } from './unitAbilities.js';
 import { neutralMonsterById, neutralFactionById, campsForLevel } from '../config/neutralMonsters.js';
 import { factionIdOf, factionConfigOf, techLinesFor, techNodeFor, keepUpgradesFor, settlementBuildingsFor, settlementKindsFor, settlementRingRadiiFor, developPlansFor, dist, clamp, compactAlive } from './campaignConfigAccess.js';
 import { logEvent, lastLogText } from './campaignLog.js';
@@ -51,6 +73,8 @@ const BLOCKED_LOG_GAP = 8;
 const FOG_INTERVAL = 0.20;
 const MAX_ALLIES = 40;
 const MAX_ENEMIES = 40;
+// 来袭波次在 MAX_ENEMIES 满编时仍可挤出守军占位并短时超限，避免 pending 卡死、后续波次永不触发（如第 4 关第三波）。
+const MAX_WAVE_ENEMIES = 64;
 const EPS = 0.000001;
 // 跟随兵原地卡住多久后先停下待命，不再反复侧身让路；与英雄拉开这个距离后重新跟上。
 const REST_STALL_SECONDS = 3.0;
@@ -195,6 +219,7 @@ export function createCampaignWorld(config, progress, levelId, map) {
     world.heroName = hero.name;
     world.bonus = bonus;
     world.combatConfig = combatConfig;
+    applyWoodlandHeroTraits(world.hero, hero);
     world.threat = progress.threat || 0;
 
     // 敌军基础数值与威胁等级加成统一读配置（ENEMY_BASE），不再写在本模块里。
@@ -406,6 +431,12 @@ export function createCampaignWorld(config, progress, levelId, map) {
         world.quotas[post.kind] = 0;
         world.pointGuard[post.kind] = POINT_GUARD_RULES.defaultMode;
     });
+    applyTrialRules(world, level);
+    applyRaidRules(world, level);
+    applyAmbushRules(world, level);
+    world.totems = world.totems || [];
+    initCorpseState(world);
+    world.factionUnits = factionUnits(world);
     world.priority = 'balanced';
     world.priorityIndex = 2;
     // 默认配比读本族 defaults.mix（人族为盾/弓各 2 档，与旧“盾弓均衡”预设等效）。
@@ -430,7 +461,10 @@ export function createCampaignWorld(config, progress, levelId, map) {
     world.outcome = null;
     world.outcomeAge = 0;
     world.report = null;
-    const objectiveSeconds = level.objective.type === 'capture' ? (level.objective.seconds || 90) : (level.objective.seconds || 0);
+    const needsHoldTimer = level.objective.type === 'capture' || level.objective.type === 'fortify' || level.objective.type === 'multihold';
+    const objectiveSeconds = needsHoldTimer
+        ? (level.objective.seconds || (level.objective.type === 'capture' ? 90 : 70))
+        : (level.objective.seconds || 0);
     world.objective = {
         type: level.objective.type,
         target: level.objective.target,
@@ -440,11 +474,15 @@ export function createCampaignWorld(config, progress, levelId, map) {
         done: false,
         text: '',
     };
-    const waitsForCapture = level.objective.type === 'capture';
+    const waitsForCapture = level.objective.type === 'capture' || level.objective.type === 'fortify' || level.objective.type === 'multihold';
     world.waves = { index: 0, nextAt: waitsForCapture ? Infinity : (level.waves.at[0] || 60), spawned: 0, cleared: 0, startedAt: waitsForCapture ? null : 0 };
     world.command = level.objective.type === 'survive'
         ? { type: 'defend', targetId: 'keep', label: '驻守王城', revision: 0 }
-        : { type: 'follow', targetId: '', label: '跟随英雄', revision: 0 };
+        : level.objective.type === 'evacuate'
+            ? { type: 'follow', targetId: '', label: '跟随英雄突围', revision: 0 }
+            : level.objective.type === 'trial'
+                ? { type: 'follow', targetId: '', label: '试炼出击', revision: 0 }
+                : { type: 'follow', targetId: '', label: '跟随英雄', revision: 0 };
     world.stats = { kills: 0, trained: 0, lost: 0, quotaChanges: 0, commandChanges: 0, blocked: 0, orders: 0, chopped: 0, built: 0, highBonus: 0, lowPenalty: 0, explored: 0, localRecruited: 0, localRefunded: 0, pointTowerShots: 0 };
     world.feedback = level.tip || '机动部队默认跟随；选择点位后下令，城主只负责按编制补兵。';
 
@@ -504,6 +542,16 @@ export function createCampaignWorld(config, progress, levelId, map) {
 
     world.hooks.onEnemyDefeated = (enemy, source) => {
         rosterKill(world, enemy, source); chapterKill(world, enemy);
+        applyHuntOnKill(world, enemy, source);
+        noteBattleCorpse(world, enemy);
+        if (enemy.trialBoss) {
+            noteTrialBossDefeated(world);
+            logEvent(world, 'trial', '击败' + (enemy.kindName || '试炼教官'));
+        }
+        if (enemy.raidBoss) {
+            noteRaidBossDefeated(world);
+            logEvent(world, 'raid', '击败' + (enemy.kindName || '首领'));
+        }
         // 中立野怪掉落资源：金/木/粮直接入库，记击杀数，不占波次战绩。
         if (enemy.neutral) {
             const d = enemy.drops || {};
@@ -533,11 +581,18 @@ export function createCampaignWorld(config, progress, levelId, map) {
     for (let i = 0; i < level.start.workers; i++) spawnUnit(world, 'worker', 'worker');
     const opening = Array.isArray(level.startUnits) && level.startUnits.length ? level.startUnits : openingUnitsOf(factionId);
     opening.forEach(kind => spawnUnit(world, kind, kind === 'worker' ? 'worker' : 'guard'));
+    seedBoneEconomy(world);
     // 常驻守军人数从关卡配置读（enemy.outpostGuard / enemy.nestGuard），不再是固定前哨 2 名、主寨一个不派。
     spawnGarrison(world, world.structures.find(item => item.kind === 'outpost'), level.enemy.outpostGuard, ENEMY_BASE.defaultOutpostGuard);
     spawnGarrison(world, world.structures.find(item => item.kind === 'nest'), level.enemy.nestGuard, ENEMY_BASE.defaultNestGuard);
     // 中立野怪营地：按关卡族群配置落在 wild_spawn 出生点，守在原位、不拆建筑、不追己方部队。
-    spawnNeutralCamps(world, level);
+    if (level.objective.type !== 'trial') spawnNeutralCamps(world, level);
+    setupCampaignEscort(world, level);
+    initializeEvacuate(world, level);
+    spawnTrialEncounter(world, level);
+    spawnRaidEncounter(world, level);
+    reconcileTrialForces(world);
+    initializeFieldTraps(world, level);
     if (world.roster.camp) {
         for (let i = 0; i < 2; i++) {
             const spot = walkableSpot(world, world.roster.camp.x - 90 + i * 120, world.roster.camp.y + 95);
@@ -555,6 +610,7 @@ export function createCampaignWorld(config, progress, levelId, map) {
     updateEnemyIntel(world);
     world.subbaseInfo = subBaseInfo(world);
     world.pointBuildInfo = pointBuildInfo(world);
+    applyFactionStructureScaling(world);
     return world;
 }
 
@@ -585,7 +641,7 @@ export function spawnUnit(world, kind, role, spawnAt) {
         hp: type.hp * (1 + (world.bonus.unitHealthMul || 0) + Math.min(0.15, Math.floor(((world.metaSnapshot || {}).unitMastery || {})[kind] / 20 || 0) * .03)),
         maxHp: type.hp * (1 + (world.bonus.unitHealthMul || 0) + Math.min(0.15, Math.floor(((world.metaSnapshot || {}).unitMastery || {})[kind] / 20 || 0) * .03)),
         attack: type.attack * (1 + (world.bonus.unitAttackMul || 0) + Math.min(0.15, Math.floor(((world.metaSnapshot || {}).unitMastery || {})[kind] / 20 || 0) * .03)),
-        speed: type.speed,
+        speed: type.speed * mountedSpeedMulOf(world, { mounted: type.mounted === true }),
         // 兵种专属射程加成走配置键（人族弓手 rangeBonusKey: 'archerRangeMul'，仍由旧箭袋圣物提供加成）。
         range: type.rangeBonusKey ? type.range * (1 + (world.bonus[type.rangeBonusKey] || 0)) : type.range,
         interval: type.interval,
@@ -618,11 +674,97 @@ export function spawnUnit(world, kind, role, spawnAt) {
         mounted: type.mounted === true, antiMounted: type.antiMounted || null,
         support: type.support || null, supportTimer: 0, splash: type.splash || null,
         blessAttackMul: 0, blessTimer: 0,
+        visionBonus: Number(type.visionBonus) || 0, detectStealth: type.detectStealth === true,
+        preferStructures: type.preferStructures === true,
+        siegeCrew: type.siegeCrew === true,
+        repair: type.repair ? Object.assign({}, type.repair) : null,
+        blaze: type.blaze ? Object.assign({}, type.blaze) : null,
+        blazeCooldown: 0,
+        curse: type.curse ? Object.assign({}, type.curse) : null,
+        mineLayer: type.mineLayer && typeof type.mineLayer === 'object' ? Object.assign({}, type.mineLayer) : null,
+        trapDisarm: type.trapDisarm && typeof type.trapDisarm === 'object' ? Object.assign({}, type.trapDisarm) : null,
+        totemLayer: type.totemLayer && typeof type.totemLayer === 'object' ? Object.assign({}, type.totemLayer) : null,
+        plague: type.plague && typeof type.plague === 'object' ? Object.assign({}, type.plague) : null,
+        corpseHarvest: type.corpseHarvest && typeof type.corpseHarvest === 'object' ? Object.assign({}, type.corpseHarvest) : null,
+        bloodrage: type.bloodrage ? Object.assign({}, type.bloodrage) : null,
+        layTimer: 0, layCooldown: 0, disarmTarget: null, disarmRemaining: 0,
+        totemLayTimer: 0, totemLayCooldown: 0,
     };
+    applyWoodlandUnitFields(unit, type);
     if (kind === 'worker') initializeWorker(world, unit);
     else unit.state = role === 'guard' || Boolean(pointGuardPostByRole(role)) ? 'guard' : 'march';
     world.allies.push(unit);
     return unit;
+}
+
+function spawnTrialEncounter(world, level) {
+    if (!world.trial) return;
+    const ruins = world.ruins;
+    const keep = world.structures.find(item => item.kind === 'keep');
+    const baseX = ruins ? ruins.x : (keep ? keep.x + 400 : world.hero.x + 300);
+    const baseY = ruins ? ruins.y : (keep ? keep.y : world.hero.y);
+    const bossSpot = walkableSpot(world, baseX + 80, baseY - 40);
+    const boss = spawnEnemy(world, bossSpot.x, bossSpot.y, 'commander', 0, 'keep');
+    if (!boss) return;
+    boss.id = 'trial-boss';
+    boss.trialBoss = true;
+    boss.kindName = world.trial.bossLabel;
+    boss.mission = 'assault';
+    const hpMul = level.enemy && Number(level.enemy.hpMul) ? Number(level.enemy.hpMul) : 1;
+    const atkMul = level.enemy && Number(level.enemy.attackMul) ? Number(level.enemy.attackMul) : 1;
+    boss.health = Math.round(boss.maxHealth * hpMul * 1.15);
+    boss.maxHealth = boss.health;
+    boss.attackDamage = Math.round(boss.attackDamage * atkMul);
+    world.trial.bossId = boss.id;
+    for (let i = 0; i < world.trial.guardCount; i++) {
+        const angle = (i / Math.max(1, world.trial.guardCount)) * Math.PI * 2;
+        const spot = walkableSpot(world, bossSpot.x + Math.cos(angle) * 90, bossSpot.y + Math.sin(angle) * 50);
+        const grunt = spawnEnemy(world, spot.x, spot.y, 'grunt', 0, '');
+        if (grunt) { grunt.trialGuard = true; grunt.mission = 'assault'; }
+    }
+    world.feedback = '试炼开始：击败「' + world.trial.bossLabel + '」。仅现有编制，不可招兵扩编。';
+    logEvent(world, 'trial', world.feedback);
+}
+
+function spawnRaidEncounter(world, level) {
+    if (!world.raid) return;
+    const ruins = world.ruins;
+    const keep = world.structures.find(item => item.kind === 'keep');
+    const baseX = ruins ? ruins.x : (keep ? keep.x + 420 : world.hero.x + 300);
+    const baseY = ruins ? ruins.y : (keep ? keep.y : world.hero.y);
+    const bossSpot = walkableSpot(world, baseX + 60, baseY - 20);
+    const boss = spawnEnemy(world, bossSpot.x, bossSpot.y, 'commander', 0, 'keep');
+    if (!boss) return;
+    boss.id = 'raid-boss';
+    boss.raidBoss = true;
+    boss.kindName = world.raid.bossLabel;
+    boss.mission = 'assault';
+    const hpMul = level.enemy && Number(level.enemy.hpMul) ? Number(level.enemy.hpMul) : 1;
+    const atkMul = level.enemy && Number(level.enemy.attackMul) ? Number(level.enemy.attackMul) : 1;
+    boss.health = Math.round(boss.maxHealth * hpMul * raidBossHpMul(level));
+    boss.maxHealth = boss.health;
+    boss.attackDamage = Math.round(boss.attackDamage * atkMul * 1.1);
+    world.raid.bossId = boss.id;
+    for (let i = 0; i < world.raid.guardCount; i++) {
+        const angle = (i / Math.max(1, world.raid.guardCount)) * Math.PI * 2;
+        const spot = walkableSpot(world, bossSpot.x + Math.cos(angle) * 85, bossSpot.y + Math.sin(angle) * 45);
+        const grunt = spawnEnemy(world, spot.x, spot.y, 'grunt', 0, '');
+        if (grunt) { grunt.raidGuard = true; grunt.mission = 'assault'; }
+    }
+    world.feedback = '首领战：击败「' + world.raid.bossLabel + '」，不必拆除敌寨。';
+    logEvent(world, 'raid', world.feedback);
+}
+
+function spawnAmbushReinforcements(world) {
+    const nest = world.structures.find(item => item.kind === 'nest' && item.alive);
+    if (!nest) return;
+    for (let i = 0; i < 4; i++) {
+        const angle = i / 4 * Math.PI * 2;
+        const spot = walkableSpot(world, nest.x + Math.cos(angle) * 200, nest.y + Math.sin(angle) * 120);
+        spawnEnemy(world, spot.x, spot.y, i % 2 === 0 ? 'grunt' : 'archer', 0, 'keep');
+    }
+    world.feedback = '警报拉满：敌军大军出寨增援！尽快拆掉前哨。';
+    logEvent(world, 'alarm', world.feedback);
 }
 
 /** 建筑常驻守军：人数来自关卡配置，落点必须是真实可站的空地，沿建筑南侧排开。 */
@@ -636,8 +778,22 @@ function spawnGarrison(world, structure, count, fallback) {
     }
 }
 
+function makeRoomForWaveSpawn(world) {
+    let alive = world.enemies.filter(enemy => enemy.alive).length;
+    while (alive >= MAX_ENEMIES && alive < MAX_WAVE_ENEMIES) {
+        const victim = world.enemies.find(enemy => enemy.alive && !enemy.waveId && !enemy.neutral && enemy.mission === 'guard' && !enemy.campGuard);
+        if (!victim) break;
+        victim.alive = false;
+        alive--;
+    }
+    return alive < MAX_WAVE_ENEMIES;
+}
+
 export function spawnEnemy(world, x, y, kind, waveId = 0, squad = '') {
-    if (world.enemies.filter(enemy => enemy.alive).length >= MAX_ENEMIES) return null;
+    const aliveBefore = world.enemies.filter(enemy => enemy.alive).length;
+    if (waveId > 0) {
+        if (aliveBefore >= MAX_ENEMIES && !makeRoomForWaveSpawn(world)) return null;
+    } else if (aliveBefore >= MAX_ENEMIES) return null;
     const stats = world.enemyStats;
     // 敌方也有医疗兵与飞行兵：医疗兵给周围敌兵回血，飞行兵只有我方远程兵、英雄与箭塔火力能打。
     const flyer = kind === 'flyer';
@@ -814,6 +970,7 @@ export function spawnNeutralZone(world, enemy, target, sk, effAttack) {
         knockback: sk.distance || 0,
         arc: sk.arc || Math.PI * 2,
         sourceX: enemy.x, sourceY: enemy.y,
+        sourceFaction: enemy.faction || '',
         facingX: enemy.facing ? enemy.facing.x : 1,
         facingY: enemy.facing ? enemy.facing.y : 0,
         // 每个目标只吃一次击退/一次落雷；旧的全局 applied 会让第一个目标吃掉整片区域的效果。
@@ -957,6 +1114,12 @@ function updateNeutralCamps(world, step) {
     }
     // 范围技能地面区：减速/击退/落雷逐帧结算（对英雄/友军/带队官一视同仁）。
     tickNeutralZones(world, step);
+    tickAllyBlazeZones(world, step, {
+        damageEnemy: (enemy, amount) => {
+            world.hooks.damageEnemy(enemy, amount * combatMultiplier({ attackType: 'magic' }, enemy), 'splash-hit');
+            if (enemy.alive === false) world.stats.kills++;
+        },
+    });
 }
 
 /** 按关卡配置在野怪出生点落中立营地；锚点按地形标签就近落到地标旁。 */
@@ -1259,6 +1422,10 @@ function allyNear(world, x, y, radius) {
 }
 
 function updateWorker(world, unit, dt) {
+    if (isBoneLegionPlayer(world)) {
+        updateBoneWorker(world, unit, dt);
+        return;
+    }
     updateWorkerEconomy(world, unit, dt);
 }
 
@@ -1281,6 +1448,7 @@ function allyAttack(world, unit, target, dt) {
         return;
     }
     unit.cooldown = unit.interval * (unit.auraInterval || 1);
+    revealWoodlandUnit(world, unit);
     // 弓手放箭、飞行兵投掷：近战兵 shotStyle 返回空串，这里自然什么都不画。
     fireShot(world, unit, target);
     const scale = damageScale(world, unit.x, unit.y, target.x, target.y, unit);
@@ -1293,8 +1461,22 @@ function allyAttack(world, unit, target, dt) {
         world.hooks.damageEnemy(target, baseAttack * critMul * mounted.mul, unit.hitFx || 'unit-hit', unit);
         applyMountedSlow(target, mounted);
         if (target.alive === false) { world.stats.kills++; }
+        const strikeDmg = baseAttack * critMul * mounted.mul;
+        if (unit.curse) {
+            applyWarlockCurse(target, strikeDmg, unit.curse);
+            warlockCurseSplash(world, unit, target, strikeDmg);
+        }
+        if (unit.plague) {
+            applyBonePlague(target, strikeDmg, unit.plague);
+            bonePlagueSplash(world, unit, target, strikeDmg, unit.plague);
+        }
+        tryPyromancerBlaze(world, unit, target, strikeDmg, {
+            onEffect: (ref, radius) => world.hooks.effect('flame-storm', ref, 0.65, 0, { radius }),
+            onDamageEnemy: () => {},
+        });
     } else if (target.hp !== undefined) {
-        damageStructure(world, target, baseAttack * critMul * scale * 1.4 * typeMul, 'unit');
+        const siegeMul = siegeStructureAttackMul(world, unit) * siegeCrewAttackMul(world, unit);
+        damageStructure(world, target, baseAttack * critMul * scale * 1.4 * typeMul * siegeMul, 'unit');
     }
     // 投石车溅射：主目标之外半径内的敌兵与敌建筑另走各自伤害入口，不递归触发溅射。
     splashAround(world, unit, target, baseAttack * scale, {
@@ -1302,9 +1484,26 @@ function allyAttack(world, unit, target, dt) {
             world.hooks.damageEnemy(enemy, amount * combatMultiplier(unit, enemy), unit.hitFx || 'unit-hit', unit);
             if (enemy.alive === false) world.stats.kills++;
         },
-        hitStructure: (structure, amount) => damageStructure(world, structure, amount * combatMultiplier(unit, structure), 'unit'),
+        hitStructure: (structure, amount) => {
+            const crewMul = unit.siegeCrew ? siegeCrewAttackMul(world, unit) : 1;
+            damageStructure(world, structure, amount * combatMultiplier(unit, structure) * crewMul, 'unit');
+        },
     });
     unit.state = 'attack';
+}
+
+function siegeStructureTarget(world, unit, anchor, leash) {
+    if (!prefersSiegeTarget(unit)) return null;
+    let best = null, bestGap = Infinity;
+    const maxReach = Math.max(leash || 320, 420);
+    for (const structure of world.structures || []) {
+        if (!isCampaignAttackableEnemyStructure(structure)) continue;
+        const toAnchor = anchor ? Math.hypot(structure.x - anchor.x, structure.y - anchor.y) : 0;
+        const toUnit = Math.hypot(structure.x - unit.x, structure.y - unit.y);
+        if (toAnchor > maxReach && toUnit > maxReach) continue;
+        if (toUnit < bestGap) { bestGap = toUnit; best = structure; }
+    }
+    return best;
 }
 
 function pickUnitTarget(world, unit) {
@@ -1312,8 +1511,9 @@ function pickUnitTarget(world, unit) {
     const post = Boolean(unitPostRule(unit));
     const postKind = post ? unitPostRule(unit).kind : '';
     // 队形/行为标签：默认由兵种 role 派生，兵种配置可覆写（前排挡线 / 机动绕侧 / 远程游走）。
-    const behavior = unit.behavior || behaviorOf({ role: unit.unitRole || unit.role });
-    const anchored = unit.role === 'guard' || post || world.ai.defend || command.type !== 'attack' || command.targetId === 'mine';
+    const behavior = unitFormationBehavior(unit).behavior;
+    const trialFollow = world.trial && command.type === 'follow' && !world.ai.defend;
+    const anchored = !trialFollow && (unit.role === 'guard' || post || world.ai.defend || command.type !== 'attack' || command.targetId === 'mine');
     if (behavior === 'flank' && command.type === 'regroup' && !world.ai.defend) return null;
     const anchor = anchored ? campaignOrderAnchor(world, unit) : unit;
     // 目标信息卡的绕开标记：只精确排除该目标，不掐断对其他敌人的自卫与交战。
@@ -1327,14 +1527,26 @@ function pickUnitTarget(world, unit) {
     // 守备贴身自卫：野怪贴到自己身边就先清掉，不被锚点 leash 与锚点扫描半径卡住。
     const selfDef = enemyNear(world, unit.x, unit.y, SELF_DEFENSE_RADIUS, true, unit, avoidId);
     if (selfDef) return selfDef.enemy;
-    if (!anchor || (anchored && dist(unit, anchor) > (anchor.kind === 'keep' ? 600 : 420))) return null;
+    const anchorLeash = behaviorAnchorLeash(unit, anchor.kind === 'keep' ? 600 : 420);
+    if (!anchor || (anchored && dist(unit, anchor) > anchorLeash)) return null;
     // R5-3：分点守备按本点的死守/就近支援换出手范围；就近支援还会去救分点附近被围的己方单位。
     const postMode = postKind ? pointGuardMode(world, postKind) : '';
-    const radius = post
+    const baseRadius = post
         ? (postMode === 'hold' ? POINT_GUARD_RULES.holdLeash : POINT_GUARD_RULES.supportLeash)
         : unit.role === 'guard' ? 340 : 240;
-    const found = enemyNear(world, anchor.x, anchor.y, radius, true, unit, avoidId);
-    if (found) return found.enemy;
+    const radius = behaviorEngageRadius(unit, baseRadius);
+    const siegeFirst = prefersSiegeTarget(unit);
+    if (siegeFirst) {
+        const siegeNow = siegeStructureTarget(world, unit, anchor, radius);
+        if (siegeNow) return siegeNow;
+    }
+    if (!siegeFirst) {
+        const found = enemyNear(world, anchor.x, anchor.y, radius, true, unit, avoidId);
+        if (found) {
+            const station = campaignStation(world, unit);
+            if (holdLineKeepsTarget(unit, station, found.enemy, radius)) return found.enemy;
+        }
+    }
     if (post && postMode === 'support') {
         const rescue = nearbyAllyThreat(world, anchor.x, anchor.y, POINT_GUARD_RULES.supportRadius, avoidId);
         if (rescue) return rescue;
@@ -1344,8 +1556,13 @@ function pickUnitTarget(world, unit) {
     if (command.type === 'follow' && !world.ai.defend) {
         const followStructure = heroFollowStructureTarget(world);
         if (followStructure) return followStructure;
-        const nearby = getFollowAttackTarget(world);
-        if (nearby) return nearby;
+        if (!siegeFirst) {
+            const nearby = getFollowAttackTarget(world);
+            if (nearby) {
+                const station = campaignStation(world, unit);
+                if (holdLineKeepsTarget(unit, station, nearby, radius)) return nearby;
+            }
+        }
     }
     // 进攻令直取军令目标建筑：除绕侧/攻城外，挡线与游走兵也能在建筑守军被清掉后转火拆建筑，
     // 否则主力（盾兵/弓手）会在前哨木栅外罚站。锚点范围内由上方 leash 判定兜底。
@@ -1353,6 +1570,8 @@ function pickUnitTarget(world, unit) {
         const target = findStructure(world, command.targetId);
         if (target && target.alive && target.team === 'enemy') return target;
     }
+    const siege = siegeStructureTarget(world, unit, anchor, radius);
+    if (siege) return siege;
     return null;
 }
 
@@ -1384,26 +1603,13 @@ function firingPosition(world, unit, target, range) {
     return best;
 }
 
-// 风筝退避落点：优先正后方，再试两个斜后方；全部不可走则返回 null，由调用方原地站住攻击。
-function kiteRetreatPoint(world, unit, target, range) {
-    const dx = unit.x - target.x, dy = unit.y - target.y;
-    const d = Math.hypot(dx, dy);
-    if (d < EPS) return null;
-    const nx = dx / d, ny = dy / d;
-    const step = Math.max(24, range * KITING_STEP_RATIO);
-    const candidates = [
-        { x: unit.x + nx * step, y: unit.y + ny * step },
-        { x: unit.x + nx * step - ny * step * 0.6, y: unit.y + ny * step + nx * step * 0.6 },
-        { x: unit.x + nx * step + ny * step * 0.6, y: unit.y + ny * step - nx * step * 0.6 },
-    ];
-    for (const p of candidates) {
-        if (unit.flying || campaignCanWalk(world, p.x, p.y, unit)) return p;
-    }
-    return null;
-}
-
 function updateSoldier(world, unit, dt) {
     if (!unit.alive) return;
+    if (unit.rooted) {
+        unit.speed = 0;
+        unit.state = 'guard';
+        return;
+    }
     // 飞行兵无视地形：不会因为停在墙面/水面上被判成非法站位而原地罚站。
     if (!unit.flying && !campaignCanWalk(world, unit.x, unit.y, unit)) {
         moveUnit(world, unit, unit.x, unit.y, unit.speed, dt, 0);
@@ -1420,7 +1626,8 @@ function updateSoldier(world, unit, dt) {
         const d = dist(unit, target);
         if (d > range) {
             unit.state = 'march';
-            moveUnit(world, unit, target.x, target.y, unit.speed, dt, range);
+            const dest = marchTowardTarget(world, unit, target, targetIsStructure, range);
+            moveUnit(world, unit, dest.x, dest.y, unit.speed, dt, approachStopRange(target, dest, range));
         } else if (!targetIsStructure && (!campaignEnemyVisible(world, target) || !campaignLineOfSight(world, unit.x, unit.y, target.x, target.y))) {
             const flank = firingPosition(world, unit, target, range);
             unit.state = 'march';
@@ -1431,7 +1638,7 @@ function updateSoldier(world, unit, dt) {
             if (flank) moveUnit(world, unit, flank.x, flank.y, unit.speed, dt, 3);
         } else if (isKitingRanged(unit) && !targetIsStructure && unit.role !== 'guard' && !unitPostRule(unit) && d < range * KITING_GAP_RATIO) {
             // 风筝最小步：远程游走兵被敌兵贴进内圈，沿反方向退一步；落点不可走则原地站住攻击。
-            const retreat = kiteRetreatPoint(world, unit, target, range);
+            const retreat = kiteRetreatPoint(world, unit, target, range, (w, x, y, u) => campaignCanWalk(w, x, y, u));
             unit.state = 'march';
             if (retreat) moveUnit(world, unit, retreat.x, retreat.y, unit.speed, dt, 4);
             else allyAttack(world, unit, target, dt);
@@ -1485,14 +1692,20 @@ function updateAlly(world, unit, dt) {
     if (!unit.alive) return;
     if (unit.hp <= 0) {
         // 工人倒下前先把背上的货记成损耗，未采出的储量不算交付。
-        if (unit.kind === 'worker') recordWorkerLoss(world, unit);
+        if (unit.kind === 'worker') {
+            dropBoneWorkerCargo(world, unit);
+            recordWorkerLoss(world, unit);
+        }
         else logEvent(world, 'loss', '我方损失一名' + allyLossLabel(world, unit));
+        noteBattleCorpse(world, unit);
+        if (unit.rooted) unit.rooted = false;
         unit.alive = false; unit.carry = 0; unit.carryKind = '';
         world.stats.lost++;
         return;
     }
     unit.cooldown = Math.max(0, unit.cooldown - dt);
     unit.hurtTime = Math.max(0, unit.hurtTime - dt);
+    if (unit.blazeCooldown > 0) unit.blazeCooldown = Math.max(0, unit.blazeCooldown - dt);
     if (unit.kind === 'worker') { updateWorker(world, unit, dt); return; }
     // 医疗兵先给附近受伤的同伴与英雄回血，教士再驱散减益与祝福加攻，之后照常跟着军令走。
     if (unit.heal) stepAllyHeal(world, unit, dt);
@@ -1508,6 +1721,8 @@ function updateAlly(world, unit, dt) {
     }
     if (unit.hp <= 0) {
         logEvent(world, 'loss', '我方损失一名' + allyLossLabel(world, unit));
+        noteBattleCorpse(world, unit);
+        if (unit.rooted) unit.rooted = false;
         unit.alive = false;
         world.stats.lost++;
     }
@@ -1554,13 +1769,15 @@ function enemyTarget(world, enemy, dt) {
         enemy.chasing = false; enemy.targetKind = ''; enemy.lockTarget = null; enemy.lockTimer = 0;
         return { kind: 'rally', ref: null, x: home.x, y: home.y };
     }
-    if (!enemy.waveId && dist(enemy, home) > 420) { enemy.chasing = false; enemy.targetKind = ''; return { kind: 'rally', ref: null, x: home.x, y: home.y }; }
+    const homeLeash = trialEnemyHomeLeash(enemy) || raidEnemyHomeLeash(enemy);
+    if (!enemy.waveId && dist(enemy, home) > homeLeash) { enemy.chasing = false; enemy.targetKind = ''; return { kind: 'rally', ref: null, x: home.x, y: home.y }; }
     // 意图锁：已锁目标且倒计时未到时，继续沿用记忆目标，即便暂时丢视线/略出界，避免边界拉扯。
     // 目标已死/倒地/越界太远才提前松手。
     const lock = ENEMY_CHASE_LOCK;
+    const lockLeashMul = (enemy.trialBoss || enemy.trialGuard || enemy.raidBoss || enemy.raidGuard) ? 2.6 : lock.leashMul;
     const refreshLock = ref => { enemy.lockTarget = ref; enemy.lockTimer = lock.holdSeconds; };
     const validLockRef = ref => ref && ref.alive !== false && !ref.down && (ref.health === undefined || ref.health > 0) && (ref.hp === undefined || ref.hp > 0)
-        && dist(enemy, ref) <= enemySightRadius(world, enemy) * lock.leashMul;
+        && dist(enemy, ref) <= enemySightRadius(world, enemy) * lockLeashMul;
     const fallBackToRally = () => {
         enemy.chasing = false; enemy.targetKind = ''; enemy.lockTarget = null; enemy.lockTimer = 0;
         return { kind: 'rally', ref: null, x: home.x, y: home.y };
@@ -1822,6 +2039,11 @@ function updateEnemyCampaign(world, enemy, dt) {
 function updateEconomy(world, config, dt) {
     // 不再凭工人数按秒发钱；这里只维护实际交付的只读统计与入库浮字。
     tickWorkerEconomy(world, dt);
+    // 亡骨掘墓工只收尸，不走采矿/伐木/收粮派工。
+    if (isBoneLegionPlayer(world)) {
+        if (world.dispatch) world.dispatch.note = '掘墓工只收战场尸体，运回王城换成金木石粮；墓场会持续产出尸体。';
+        return;
+    }
     // 城主每半秒重算一次派工：基础伐木、家矿容纳、外矿路线与收益。
     updateWorkerDispatch(world, dt);
 }
@@ -1881,7 +2103,7 @@ function trainingMix(world) {
 function trainableKinds(world) {
     const units = factionUnits(world);
     return Object.keys(units)
-        .filter(id => id !== 'worker' && unitUnlocked(world, id))
+        .filter(id => id !== 'worker' && !units[id].mobilizeFromWorker && unitUnlocked(world, id))
         .sort((a, b) => (Number(units[a].trainOrder) || 1000) - (Number(units[b].trainOrder) || 1000));
 }
 function firstTrainableKind(world) {
@@ -1942,9 +2164,67 @@ function estimateEta(world, blocked, kind) {
     return parts.join('，');
 }
 
+function findMobilizableWorker(world) {
+    return (world.allies || []).find(unit => unit.alive && unit.kind === 'worker' && !(unit.carry > 0)
+        && (unit.state === 'waitDispatch' || unit.state === 'idle' || unit.state === 'waitResource')
+        && !(unit.unloadRemaining > 0));
+}
+
+/** 把一名待命工人紧急转成民兵；不占训练队列，消耗 mobilizeCost，场上民兵有上限。 */
+export function mobilizeMilitia(world) {
+    if (!world || world.mode !== 'campaign') return '不在战役中';
+    if (world.outcome) return '战役已结束';
+    if (world.trial && world.trial.freezeTrain) return '英雄试炼关不可征召';
+    const type = factionUnits(world).militia;
+    if (!type || !type.mobilizeFromWorker) return '民兵未配置';
+    if (world.mode === 'campaign' && !unitUnlocked(world, 'militia')) {
+        const node = techNodeFor(world, type.unlock);
+        world.feedback = '民兵还没解锁：先排「' + (node ? node.name : '义勇所') + '」科技。';
+        return '';
+    }
+    const capField = Math.max(1, Math.floor(Number(type.maxMobilized) || 10));
+    const field = (world.allies || []).filter(unit => unit.alive && unit.kind === 'militia').length;
+    if (field >= capField) {
+        world.feedback = '场上民兵已达上限（' + capField + ' 名）。';
+        return '';
+    }
+    const roles = countRoles(world);
+    if (roles.total >= world.cap) {
+        world.feedback = '编制已满（' + world.cap + '）：无法征召更多民兵。';
+        return '';
+    }
+    const workersAlive = (world.allies || []).filter(unit => unit.alive && unit.kind === 'worker').length;
+    if (workersAlive <= 1) {
+        world.feedback = '至少保留 1 名工人维持采运，无法继续征召民兵。';
+        return '';
+    }
+    const worker = findMobilizableWorker(world);
+    if (!worker) {
+        world.feedback = '没有待命工人可征召：等工人卸货回城或暂停派工后再试。';
+        return '';
+    }
+    const cost = type.mobilizeCost || type.cost || {};
+    if (!playerAffordable(world, cost)) {
+        world.feedback = '征召民兵缺材料：' + playerShortageText(world, cost) + '。';
+        return '';
+    }
+    payPlayerResources(world, cost);
+    const idx = world.allies.indexOf(worker);
+    if (idx >= 0) world.allies.splice(idx, 1);
+    const role = roles.guard < world.quotas.guard ? 'guard' : 'mobile';
+    if (spawnUnit(world, 'militia', role)) {
+        world.feedback = '征召 1 名民兵上岗（场上 ' + (field + 1) + '/' + capField + '）。';
+        logEvent(world, 'train', '工人紧急武装为民兵');
+        world.stats.trained++;
+    }
+    return '';
+}
+
 function train(world, kind) {
+    if (world.trial && world.trial.freezeTrain) return '英雄试炼关不可招兵';
     const type = factionUnits(world)[kind];
     if (!type) return '未知兵种';
+    if (type.mobilizeFromWorker) return '民兵请用征召';
     const roles = countRoles(world);
     // 分点本地招兵也占编制，主城不能重复招到超编。
     const localQueue = world.localRecruit || [];
@@ -1956,9 +2236,19 @@ function train(world, kind) {
     if (kind === 'worker' && roles.worker + world.training.filter(item => item.kind === 'worker').length >= world.workerCap) {
         return '工人已满';
     }
-    if (!aiAffordable(world, type.cost)) return '缺资源';
-    aiPayResources(world, type.cost);
-    world.training.push({ kind, role: kind === 'worker' ? 'worker' : newUnitRole(world), remaining: type.train / (1 + (world.bonus.trainSpeed || 0)) * (world.bonus.medicRelic ? 1.08 : 1) * (world.bonus.starRelic ? 1.05 : 1) });
+    if (aiCorpseTrainBlocked(world, type)) return '缺尸体';
+    const resolved = resolveCorpseTrainCost(world, type);
+    const paidCost = Object.assign({}, resolved.cost);
+    const corpsesPaid = Math.max(0, Number(resolved.corpses) || 0);
+    if (!aiAffordable(world, paidCost)) return '缺资源';
+    aiPayCorpseTrain(world, type);
+    world.training.push({
+        kind,
+        role: kind === 'worker' ? 'worker' : newUnitRole(world),
+        remaining: type.train / (1 + (world.bonus.trainSpeed || 0)) * (world.bonus.medicRelic ? 1.08 : 1) * (world.bonus.starRelic ? 1.05 : 1),
+        paidCost,
+        corpsesPaid,
+    });
     return '';
 }
 
@@ -1995,6 +2285,7 @@ export function localRecruitSeconds(world, kind, postKind) {
 export function recruitLocal(world, kind) {
     if (!world || world.mode !== 'campaign') return '不在战役中';
     if (world.outcome) return '这一局已经结束';
+    if (world.trial && world.trial.freezeTrain) return '英雄试炼关不可招兵';
     const post = pointGuardPost(kind);
     if (!post) return '没有这个分点。';
     if (!pointPostOwned(world, kind)) {
@@ -2012,8 +2303,8 @@ export function recruitLocal(world, kind) {
     const troop = requested || firstTrainableKind(world) || Object.keys(units).find(id => id !== 'worker') || '';
     const type = units[troop];
     if (!type) return '没有可招的兵种';
-    if (!playerAffordable(world, type.cost)) {
-        world.feedback = post.short + '本地招兵缺材料：' + playerShortageText(world, type.cost) + '。';
+    if (!corpseTrainAffordable(world, type)) {
+        world.feedback = post.short + '本地招兵缺材料：' + corpseTrainShortage(world, type) + '。';
         return '';
     }
     const roles = countRoles(world);
@@ -2025,9 +2316,18 @@ export function recruitLocal(world, kind) {
         return '';
     }
     // 玩家发起的本地招兵：金库优先→公共库存；订单记录 paidVault，分点丢失/落编失败时按原支付构成退回。
-    const paidVault = payPlayerResources(world, type.cost);
+    const trainType = units[troop];
+    const payment = payCorpseTrain(world, trainType);
     const seconds = localRecruitSeconds(world, troop, kind);
-    list.push({ post: kind, kind: troop, remaining: seconds, seconds, paidVault });
+    list.push({
+        post: kind,
+        kind: troop,
+        remaining: seconds,
+        seconds,
+        paidVault: payment.paidVault,
+        paidCost: payment.paidCost,
+        corpsesPaid: payment.corpsesPaid,
+    });
     world.feedback = post.short + '本地招兵：付了 ' + costParts(type.cost) + '，约 ' + Math.ceil(seconds) + ' 秒后在' + post.short + '旁到岗，占编制 1 名。';
     logEvent(world, 'train', post.short + '本地招兵 ' + type.name);
     return '';
@@ -2044,9 +2344,11 @@ function updateLocalRecruit(world, dt) {
         if (!post || !pointPostOwned(world, post.kind) || !structure) {
             list.splice(i, 1);
             // 玩家订单退款：paidVault 那部分回金库，其余回公共库存（AI 订单仍用 refundResources）。
-            refundPlayerResources(world, type.cost || {}, item.paidVault);
+            const backCost = item.paidCost || type.cost || {};
+            refundPlayerResources(world, backCost, item.paidVault);
+            if (item.corpsesPaid > 0) world.corpseStock = (Number(world.corpseStock) || 0) + item.corpsesPaid;
             world.stats.localRefunded = (world.stats.localRefunded || 0) + 1;
-            world.feedback = (post ? post.short : '分点') + '不在手里，本地招兵取消，' + costParts(type.cost || {}) + ' 已退回。';
+            world.feedback = (post ? post.short : '分点') + '不在手里，本地招兵取消，' + costParts(backCost) + ' 已退回。';
             logEvent(world, 'train', (post ? post.name : '分点') + '不在手里，本地招兵取消并退款');
             continue;
         }
@@ -2057,9 +2359,11 @@ function updateLocalRecruit(world, dt) {
         const spot = walkableSpot(world, structure.x + 78, structure.y + 52);
         const unit = spawnUnit(world, item.kind, role, spot);
         if (!unit) {
-            refundPlayerResources(world, type.cost || {}, item.paidVault);
+            const backCost = item.paidCost || type.cost || {};
+            refundPlayerResources(world, backCost, item.paidVault);
+            if (item.corpsesPaid > 0) world.corpseStock = (Number(world.corpseStock) || 0) + item.corpsesPaid;
             world.stats.localRefunded = (world.stats.localRefunded || 0) + 1;
-            world.feedback = post.short + '本地招兵没能落编（编制被占满），' + costParts(type.cost || {}) + ' 已退回。';
+            world.feedback = post.short + '本地招兵没能落编（编制被占满），' + costParts(backCost) + ' 已退回。';
             logEvent(world, 'train', post.name + '本地招兵未能落编，已退款');
             continue;
         }
@@ -2234,9 +2538,10 @@ export function cancelTraining(world, index) {
     if (!(pick >= 0) || pick >= queue.length) pick = queue.length - 1;
     const item = queue.splice(pick, 1)[0];
     const type = factionUnits(world)[item.kind] || {};
-    const cost = type.cost || {};
+    const cost = item.paidCost || type.cost || {};
     const back = costParts(cost);
     refundResources(world, cost);
+    if (item.corpsesPaid > 0) world.corpseStock = (Number(world.corpseStock) || 0) + item.corpsesPaid;
     world.stats.cancelled = (world.stats.cancelled || 0) + 1;
     world.stats.cancelTraining = (world.stats.cancelTraining || 0) + 1;
     const refund = world.stats.refunded || (world.stats.refunded = {});
@@ -2331,6 +2636,7 @@ function placePointTower(world, kind) {
         id, kind: 'pointTower', postKind: kind, team: 'player', x: spot.x, y: spot.y,
         w: 74, h: 118, hp: 480, maxHp: 480, radius: 46, alive: true, hurtTime: 0, capture: 0, cooldown: 0,
     };
+    applyFactionTowerHp(world, tower);
     world.structures.push(tower);
     return tower;
 }
@@ -2369,7 +2675,7 @@ function pointBuildTargets(world) {
         const id = 'pointbuild-' + post.kind + '-' + choice.id;
         if (projects.some(item => item.id === id)) return;
         if ((dev.keepLevel || 1) < POINT_BUILD_RULES.minKeepLevel) return;
-        const cost = choice.cost;
+        const cost = choice.id === 'tower' ? scaledTowerCost(world, choice.cost) : choice.cost;
         const enough = RESOURCE_KINDS.every(kind => aiSpendable(world, kind) >= Math.ceil((cost[kind] || 0) * POINT_BUILD_RULES.surplus));
         if (!enough) return;
         list.push({ tier: 'P5', kind: 'pointbuild', postKind: post.kind, choice: choice.id, id, name: post.short + choice.name, cost, seconds: choice.seconds, brief: choice.brief });
@@ -2407,7 +2713,7 @@ function pointBuildInfo(world) {
         } else if (citySpendPaused(world)) {
             text = post.short + '已选「' + choice.name + '」 · 城主暂停花费中，恢复后按资源开工';
         } else {
-            const cost = choice.cost;
+            const cost = choice.id === 'tower' ? scaledTowerCost(world, choice.cost) : choice.cost;
             const required = {};
             RESOURCE_KINDS.forEach(kind => { required[kind] = Math.ceil((cost[kind] || 0) * POINT_BUILD_RULES.surplus); });
             const need = {};
@@ -2705,6 +3011,7 @@ function completeDevelop(world, project) {
         world.feedback = post.short + choice.name + '建成：' + pointBuildEffectText(post.kind, choice.id) + '。';
         logEvent(world, 'develop', post.short + choice.name + '建成');
         world.stats.built++;
+        noteFortifyBuildComplete(world, post.kind);
         return;
     }
     if (project.kind === 'subbase') {
@@ -2914,6 +3221,10 @@ function updateAI(world, config, dt) {
     if (world.ai.timer > 0) return;
     world.ai.timer = Math.max(config.aiEvaluationSeconds, AI_INTERVAL);
     if (world.outcome) return;
+    if (world.trial && world.trial.freezeEconomy) {
+        setLedger(world, '试炼交战', '本关不可招兵或扩编', '击败试炼教官即胜');
+        return;
+    }
     const roles = countRoles(world);
     const guardTarget = clamp(world.quotas.guard, 0, world.cap);
     // R5-3 分点守备：各分点守备也吃同一份总编制，机动 = 总编制 − 王城守备 − 各分点守备。
@@ -3170,7 +3481,14 @@ function refreshFog(world, initial) {
         // 侦察眼给的是像素半径，换算成旧 48px 口径格数后再由 markFog 统一换算，避免和常规半径两套口径。
         markFog(world, world.hero.x, world.hero.y, Math.ceil((world.scoutEye.radius || 900) / fog.baseCell), null);
     }
-    for (const ally of world.allies) if (ally.alive && ally.hp > 0) markFog(world, ally.x, ally.y, fog.allyRadius + (highGround(world, ally.x, ally.y) ? FOG_RULES.highAllyBonus : 0), blockedSet);
+    for (const ally of world.allies) if (ally.alive && ally.hp > 0) {
+        const scoutBonus = (ally.behavior === 'scout' || ally.unitRole === 'scout') ? (Number(world.bonus && world.bonus.scoutVisionBonus) || 0) : 0;
+        const vision = fog.allyRadius + (Number(ally.visionBonus) || 0) + scoutBonus + (highGround(world, ally.x, ally.y) ? FOG_RULES.highAllyBonus : 0);
+        markFog(world, ally.x, ally.y, vision, blockedSet);
+    }
+    if (world.escort && world.escort.alive && world.escort.hp > 0) {
+        markFog(world, world.escort.x, world.escort.y, fog.allyRadius, blockedSet);
+    }
     // 敌寨和中立点不是己方视野源，不能在夜袭开局把敌目标自动标成已探索。
     for (const item of world.structures) if (item.alive && item.team === 'player') markFog(world, item.x, item.y, fog.baseRadius + (highGround(world, item.x, item.y) ? FOG_RULES.highBaseBonus : 0), blockedSet);
     // 三态计数在这里一次算好，界面与小地图读数直接引用，不必每帧扫描整张迷雾表。
@@ -3202,6 +3520,7 @@ function updateCapture(world, dt) {
             },
             onLost: () => {
                 world.objective.heldSeconds = 0;
+                if (world.objective.type === 'multihold') resetMultiholdHold(world);
                 world.feedback = '矿点失守，守矿计时重置；工人已停止外矿采集并回撤，重新占领后会重新派工。矿点守备会先并回守备与机动，再占下矿点后按原额度自动回岗。';
                 logEvent(world, 'point', '银脉矿点失守');
             },
@@ -3211,6 +3530,7 @@ function updateCapture(world, dt) {
                     world.waves.startedAt = world.elapsed;
                     world.waves.nextAt = world.elapsed + world.level.waves.at[0];
                 }
+                noteMultiholdProgress(world);
                 world.feedback = '矿点已占领：留下驻军计时，争夺中暂停，击退反扑后才能完成本关；城主开始派工采金。守备滑块旁多了一行「矿点守备」，可以单独设额度并选死守或就近支援。';
                 logEvent(world, 'point', '占领银脉矿点');
             },
@@ -3241,9 +3561,36 @@ function updateNeutralCapture(world, kind, rule, dt) {
     });
 }
 
+function pushSpringHealParticle(world, x, y) {
+    if (!world.healParticles) world.healParticles = [];
+    const list = world.healParticles;
+    if (list.length >= 96) return;
+    const jitter = (world.serial || 0) * 0.37 + list.length * 0.19;
+    list.push({
+        x: x + Math.sin(jitter * 7.1) * 14,
+        y: y - 8 + Math.cos(jitter * 5.3) * 6,
+        vy: 22 + (jitter % 1) * 16,
+        life: 1.05 + (jitter % 0.55),
+        age: 0,
+        size: 3.2 + (jitter % 1.8),
+    });
+}
+
+function tickHealParticles(world, dt) {
+    const list = world.healParticles;
+    if (!list || !list.length) return;
+    for (let i = list.length - 1; i >= 0; i--) {
+        const p = list[i];
+        p.age += dt;
+        p.y -= p.vy * dt;
+        if (p.age >= p.life) list.splice(i, 1);
+    }
+}
+
 export function updateNeutralFacilities(world, dt) {
     updateNeutralCapture(world, MARKET_RULES.kind, MARKET_RULES, dt);
     updateNeutralCapture(world, MERCENARY_RULES.kind, MERCENARY_RULES, dt);
+    tickHealParticles(world, dt);
     const spring = findStructure(world, SPRING_RULES.kind);
     if (!spring || !spring.alive) return;
     const radius = spring.auraRadius || SPRING_RULES.auraRadius;
@@ -3253,14 +3600,21 @@ export function updateNeutralFacilities(world, dt) {
         const isHero = unit === world.hero;
         const current = isHero ? unit.health : unit.hp;
         const max = isHero ? unit.maxHealth : unit.maxHp;
-        if (!(max > 0) || !(current > 0) || current >= max) continue;
+        if (!(max > 0) || !(current > 0) || current >= max - 0.5) continue;
         if (dist(unit, spring) > radius) continue;
         const next = Math.min(max, current + max * rate * dt * (Number(unit.healReduce) || 1));
+        if (next > current + 0.001) {
+            const pos = isHero ? heroVisualCenter(world) : { x: unit.x, y: unit.y };
+            pushSpringHealParticle(world, pos.x, pos.y);
+        }
         if (isHero) unit.health = next; else unit.hp = next;
     }
     (world.enemies || []).forEach(enemy => {
-        if (!enemy.alive || !(enemy.health > 0) || enemy.health >= enemy.maxHealth) return;
-        if (dist(enemy, spring) <= radius) enemy.health = Math.min(enemy.maxHealth, enemy.health + enemy.maxHealth * rate * dt * (Number(enemy.healReduce) || 1));
+        if (!enemy.alive || !(enemy.health > 0) || enemy.health >= enemy.maxHealth - 0.5) return;
+        if (dist(enemy, spring) > radius) return;
+        const before = enemy.health;
+        enemy.health = Math.min(enemy.maxHealth, enemy.health + enemy.maxHealth * rate * dt * (Number(enemy.healReduce) || 1));
+        if (enemy.health > before + 0.001) pushSpringHealParticle(world, enemy.x, enemy.y);
     });
     spring.pulse = (spring.pulse || 0) + dt;
 }
@@ -3520,9 +3874,22 @@ function updatePass(world, dt) {
         radius: cfg.captureRadius, captureRate: cfg.captureRate, decayRate: cfg.captureRate, lossTeam: 'neutral',
         ownedDecay: false, neutralDecay: false, track: false, enemyInclusive: true,
         hooks: {
+            onLost: () => {
+                if (world.objective.type === 'fortify') noteFortifyLost(world);
+                if (world.objective.type === 'multihold') resetMultiholdHold(world);
+            },
             onCaptured: () => {
-                world.feedback = '商路关隘已占领：之后出动的敌军行军速度 -' + Math.round((1 - cfg.enemySpeedMul) * 100) + '%，守城更从容。';
-                logEvent(world, 'point', '占领商路关隘');
+                if (world.objective.type === 'multihold') noteMultiholdProgress(world);
+                if (world.objective.type === 'fortify') {
+                    noteFortifyCaptured(world);
+                    logEvent(world, 'point', '占领商路关隘');
+                } else if (world.objective.type === 'multihold') {
+                    logEvent(world, 'point', '占领商路关隘');
+                    world.feedback = '关隘已占领：矿点+关隘须同时驻军才会累加守备计时。';
+                } else {
+                    world.feedback = '商路关隘已占领：之后出动的敌军行军速度 -' + Math.round((1 - cfg.enemySpeedMul) * 100) + '%，守城更从容。';
+                    logEvent(world, 'point', '占领商路关隘');
+                }
             },
         },
     });
@@ -3721,10 +4088,12 @@ function updateTower(world, dt) {
             ? { enemy: focus }
             : enemyNear(world, tower.x, tower.y, range, true, tower, avoidId);
         if (!found) continue;
-        tower.cooldown = isPoint ? POINT_BUILD_RULES.towerInterval : KEEP_TOWER_RULES.interval;
+        const intervalBase = isPoint ? POINT_BUILD_RULES.towerInterval : KEEP_TOWER_RULES.interval;
+        tower.cooldown = scaledTowerInterval(world, intervalBase);
         if (!campaignLineOfSight(world, tower.x, tower.y, found.enemy.x, found.enemy.y)) continue;
         fireShot(world, tower, found.enemy, { style: 'bolt' });
-        world.hooks.damageEnemy(found.enemy, isPoint ? POINT_BUILD_RULES.towerDamage : KEEP_TOWER_RULES.damage, 'tower-hit', tower);
+        const dmgBase = isPoint ? POINT_BUILD_RULES.towerDamage : KEEP_TOWER_RULES.damage;
+        world.hooks.damageEnemy(found.enemy, scaledTowerDamage(world, dmgBase), 'tower-hit', tower);
         if (isPoint) world.stats.pointTowerShots = (world.stats.pointTowerShots || 0) + 1;
     }
 }
@@ -3742,11 +4111,13 @@ function placeTower(world) {
         world.stats.built++;
         return true;
     }
-    world.structures.push({
+    const tower = {
         id: 'tower', kind: 'tower', name: '箭塔', team: 'player', settlement: true,
         x: keep.x + rule.offset.x, y: keep.y + rule.offset.y,
         w: 90, h: 140, hp: rule.hp, maxHp: rule.hp, radius: rule.radius, alive: true, hurtTime: 0, capture: 0, cooldown: 0,
-    });
+    };
+    applyFactionTowerHp(world, tower);
+    world.structures.push(tower);
     world.stats.built++;
     return true;
 }
@@ -3755,10 +4126,11 @@ function maybeBuild(world) {
     const tower = findStructure(world, 'tower');
     if (tower && tower.alive) return false;
     // 玩家手动修王城箭塔：金币按（金库+公共库存）判断，金库优先；AI 的发展/训练仍只看公共库存。
-    if (!playerAffordable(world, KEEP_TOWER_RULES.cost)) return false;
+    const towerCost = scaledTowerCost(world, KEEP_TOWER_RULES.cost);
+    if (!playerAffordable(world, towerCost)) return false;
     const keep = findStructure(world, 'keep');
     if (!keep) return false;
-    payPlayerResources(world, KEEP_TOWER_RULES.cost);
+    payPlayerResources(world, towerCost);
     placeTower(world);
     setLedger(world, '正在修箭塔', '主城防线要人守', '塔成后守备压力小些');
     return true;
@@ -3817,6 +4189,24 @@ export function updateCampaign(world, config, dt) {
     runBattleLoop(world, dt, { stepSeconds: 1 / 30, maxTicks: 120, incrementElapsed: true }, step => {
         tickRoster(world, step);
         tickChapter(world, step);
+        const escortFail = tickCampaignEscort(world, step);
+        if (escortFail === 'defeat' && !world.outcome) {
+            logEvent(world, 'loss', '辎重车被毁');
+            world.feedback = '辎重车被毁，护送失败。';
+            finish(world, 'defeat');
+        }
+        const evacFail = tickEvacuatePressure(world);
+        if (evacFail === 'defeat' && !world.outcome) {
+            logEvent(world, 'loss', '突围超时');
+            world.feedback = '王城陷落后未能及时撤出，突围失败。';
+            finish(world, 'defeat');
+        }
+        const trialFail = tickTrialDefeat(world);
+        if (trialFail === 'defeat' && !world.outcome) {
+            logEvent(world, 'loss', '试炼失败');
+            world.feedback = '英雄倒地且试炼部队全灭，试炼失败。';
+            finish(world, 'defeat');
+        }
         updateEconomy(world, config, step);
         updateTraining(world, step);
         updateLocalRecruit(world, step);
@@ -3826,6 +4216,11 @@ export function updateCampaign(world, config, dt) {
         updateBridge(world, step);
         prepareCampaignCrowd(world);
         // 友军/敌方阶段遍历统一走共享 stepAllyUnits/stepEnemyUnits（战役只打 external 敌兵）；末尾 compact 仍由本函数收尾。
+        stepEngineerRepair(world, step);
+        stepEngineerTrapWork(world, step);
+        stepShamanTotemWork(world, step);
+        tickFieldTraps(world, step);
+        stepStealthDetection(world, step);
         stepAllyUnits(world, step, { stepUnit: updateAlly });
         stepEnemyUnits(world, step, { stepUnit: updateEnemyCampaign, include: enemy => enemy.external });
         updateNeutralCamps(world, step);
@@ -3855,6 +4250,16 @@ export function updateCampaign(world, config, dt) {
     updateRuins(world);
     updateLumber(world, dt);
     updatePass(world, dt);
+    tickFortifyHold(world, dt);
+    tickMultiholdHold(world, dt);
+    tickBloodrage(world, dt);
+    tickTotems(world, dt);
+    tickCorpseHarvest(world, dt);
+    tickWoodlandStealth(world, dt);
+    tickWoodlandRoot(world, dt);
+    tickWoodlandBark(world, dt);
+    const ambushAlarm = tickAmbushAlarm(world, dt);
+    if (ambushAlarm === 'alarm') spawnAmbushReinforcements(world);
     // 分基地投资读数每帧重算：城主忙着招工/转编时不会跳回排程那一步，面板与读数不再滞后。
     world.subbaseInfo = subBaseInfo(world);
     world.pointBuildInfo = pointBuildInfo(world);
@@ -4086,8 +4491,9 @@ export function buildTower(world) {
     if (world.outcome) return '这一局已经结束';
     const towerNow = findStructure(world, 'tower');
     if (towerNow && towerNow.alive) return '王城箭塔已经建好了。';
-    if (!playerAffordable(world, KEEP_TOWER_RULES.cost)) {
-        return '修箭塔还' + playerShortageText(world, KEEP_TOWER_RULES.cost) + '（需要 ' + costParts(KEEP_TOWER_RULES.cost) + '）。';
+    const towerCost = scaledTowerCost(world, KEEP_TOWER_RULES.cost);
+    if (!playerAffordable(world, towerCost)) {
+        return '修箭塔还' + playerShortageText(world, towerCost) + '（需要 ' + costParts(towerCost) + '）。';
     }
     if (!maybeBuild(world)) return '修箭塔没开工：王城已经不在了。';
     // 成功也要给一句回话：以前这里什么都不写，玩家点完看不到任何反馈。

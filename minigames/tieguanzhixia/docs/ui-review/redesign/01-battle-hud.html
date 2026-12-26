@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 · 战斗 HUD ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+</head>
+<body data-state="default">
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · BATTLEFIELD COMMAND DESK · 01 / 07</div>
+      <h1 class="sheet-title">战斗 HUD · 英雄操作优先</h1>
+      <p class="sheet-sub">把「你操控英雄」放在画面中心：顶栏压成一条钢制指挥轨，常驻信息按战斗态自动退让，留出完整的走位与技能视窗。</p>
+    </div>
+    <div class="sheet-meta">
+      逻辑画布 <b>844 × 390</b> · 导出 <b>2532 × 1170 (3×)</b><br>
+      遮挡率 <b>41% → 21%</b> · 核心热区 <b>≥ 40px</b><br>
+      <button class="btn sm ghost" data-annot-toggle style="margin-top:6px">切换尺寸标注</button>
+    </div>
+  </header>
+
+  <div class="sheet-body">
+    <div class="frame-col">
+      <div class="frame-label"><span>主视觉稿 · 战役第 6 关「双线」默认战斗态</span><b>DEFAULT / 844×390</b></div>
+
+      <div class="game-frame" id="hud-frame">
+        <img class="scene" src="assets/battlefield.svg" alt="战场场景">
+        <div class="vignette"></div>
+
+        <!-- 世界内动态反馈层 -->
+        <svg style="position:absolute;inset:0;width:844px;height:390px;pointer-events:none" viewBox="0 0 844 390">
+          <defs>
+            <linearGradient id="cmdline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7CC49A" stop-opacity=".2"/><stop offset="1" stop-color="#7CC49A" stop-opacity=".9"/></linearGradient>
+          </defs>
+          <!-- 城主调度虚线 -->
+          <path d="M180 166 Q330 140 460 138 Q540 132 596 116" fill="none" stroke="url(#cmdline)" stroke-width="1.6" stroke-dasharray="6 5"/>
+          <circle cx="180" cy="166" r="3" fill="#7CC49A"/><circle cx="460" cy="138" r="3" fill="#E0BE78"/><circle cx="596" cy="116" r="4" fill="#E8836C"/>
+          <!-- 占领进度环 68% -->
+          <circle cx="430" cy="206" r="44" fill="none" stroke="#0C1420" stroke-width="3" opacity=".6"/>
+          <circle cx="430" cy="206" r="44" fill="none" stroke="#7CC49A" stroke-width="3" stroke-dasharray="188 276" transform="rotate(-90 430 206)"/>
+          <!-- 目标锁定准星 -->
+          <g transform="translate(622 104)" stroke="#E8836C" fill="none" stroke-width="1.4">
+            <path d="M-54-40 h12 M-54-40 v12 M54-40 h-12 M54-40 v12 M-54 40 h12 M-54 40 v-12 M54 40 h-12 M54 40 v-12"/>
+          </g>
+          <!-- 工人回运金币轨迹 -->
+          <path d="M266 205 Q240 182 214 174" fill="none" stroke="#E0BE78" stroke-width="1" stroke-dasharray="2 3" opacity=".8"/>
+          <circle cx="244" cy="188" r="3" fill="#F4E3B8"/><circle cx="228" cy="180" r="2" fill="#E0BE78"/>
+          <!-- 视野外威胁箭头 -->
+          <g transform="translate(828 208)"><path d="M0 0 L-14-8 L-10 0 L-14 8 Z" fill="#E8836C" stroke="#F5B4A4" stroke-width=".7"/></g>
+        </svg>
+
+        <!-- ① 顶部指挥轨 26px -->
+        <div class="steel" style="position:absolute;left:8px;top:6px;width:828px;height:28px;display:flex;align-items:center;gap:6px;padding:0 6px;border-radius:4px;z-index:20">
+          <!-- 英雄生命压缩块 -->
+          <div style="display:flex;align-items:center;gap:5px;width:154px;flex:0 0 154px">
+            <div style="width:20px;height:20px;border-radius:3px;background:linear-gradient(160deg,#4E7FA8,#26384E);border:1px solid #E0BE78;display:grid;place-items:center;font-size:10px;color:#F4E3B8">⚔</div>
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;font-size:8px;color:#C3CBD1;line-height:1.1"><span>铁卫·赫兰</span><b style="font-family:var(--font-num);color:#F4E3B8">812/812</b></div>
+              <div class="bar hp" style="height:4px;margin-top:2px"><i style="width:100%"></i></div>
+            </div>
+            <span class="tag gold" style="font-family:var(--font-num)">Lv10</span>
+          </div>
+          <div style="width:1px;height:16px;background:rgba(194,154,78,.28)"></div>
+          <!-- 4 核心资源 -->
+          <div style="display:flex;gap:4px;flex:0 0 auto">
+            <span class="pill gold-edge"><i class="ic" style="border-radius:50%;background:radial-gradient(circle at 35% 30%,#F4E3B8,#C29A4E)"></i><span class="val">99,729</span></span>
+            <span class="pill"><i class="ic" style="background:linear-gradient(135deg,#C2A176,#6E5239);border-radius:1px"></i><span class="val">9,974</span></span>
+            <span class="pill"><i class="ic" style="background:linear-gradient(135deg,#C6CCC2,#7A8078);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)"></i><span class="val">300</span></span>
+            <span class="pill"><i class="ic" style="background:#E0BE78;clip-path:polygon(0 20%,60% 20%,60% 0,100% 50%,60% 100%,60% 80%,0 80%)"></i><span class="val">183</span></span>
+          </div>
+          <div style="width:1px;height:16px;background:rgba(194,154,78,.28)"></div>
+          <!-- 城主状态灯 + 展开指标 -->
+          <div style="display:flex;align-items:center;gap:5px;flex:1;min-width:0">
+            <span class="dot green pulse"></span>
+            <span style="font-size:10px;color:#E0BE78;font-weight:700;white-space:nowrap">城主执行中</span>
+            <span style="font-size:9px;color:#8B9AA8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">进攻敌军前哨 · 42s</span>
+          </div>
+          <button class="btn sm ghost" style="height:22px;font-size:9px;padding:0 6px">指标 ▾</button>
+          <!-- 右上工具 -->
+          <div style="display:flex;gap:3px;flex:0 0 auto">
+            <button class="btn sm ghost" style="width:48px;height:22px;font-size:9px;padding:0">回英雄</button>
+            <button class="btn sm ghost" style="width:46px;height:22px;font-size:9px;padding:0">视野 1.0</button>
+            <button class="btn sm ghost" style="width:38px;height:22px;font-size:9px;padding:0">补给</button>
+            <button class="btn sm ghost" style="width:24px;height:22px;font-size:10px;padding:0">Ⅱ</button>
+          </div>
+        </div>
+
+        <!-- ② 左上英雄卡 + 军令快条（压缩列 112px） -->
+        <div style="position:absolute;left:8px;top:40px;width:112px;z-index:15">
+          <div class="steel rivets" style="padding:6px 7px">
+            <div style="display:flex;gap:6px;align-items:center">
+              <div style="width:34px;height:34px;flex:0 0 34px;border:1px solid #E0BE78;border-radius:3px;background:linear-gradient(150deg,#6D98BE,#253E58);display:grid;place-items:center;font-size:16px;color:#F4E3B8;box-shadow:inset 0 0 0 2px rgba(12,20,32,.6)">🛡</div>
+              <div style="min-width:0">
+                <div style="font-size:11px;font-weight:800;color:#F4E3B8;white-space:nowrap">铁卫·赫兰</div>
+                <div style="font-size:8px;color:#8B9AA8;margin:2px 0 3px">生命 812 / 812</div>
+                <div style="display:flex;gap:3px">
+                  <span style="font-size:8px;font-family:var(--font-num);color:#7CC49A">J</span>
+                  <span style="font-size:8px;font-family:var(--font-num);color:#C3CBD1">K</span>
+                  <span style="font-size:8px;font-family:var(--font-num);color:#8B9AA8">U</span>
+                </div>
+              </div>
+            </div>
+            <div class="bar hp" style="height:5px;margin-top:5px"><i style="width:100%"></i></div>
+            <div class="bar gold" style="height:3px;margin-top:3px"><i style="width:64%"></i></div>
+          </div>
+
+          <div class="steel" style="margin-top:4px;padding:5px 6px">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#C3CBD1;margin-bottom:3px">
+              <span>守备 / 机动</span><b style="font-family:var(--font-num);color:#F4E3B8">4 / 16</b>
+            </div>
+            <div style="height:6px;background:#070C14;border:1px solid rgba(194,154,78,.35);border-radius:2px;position:relative">
+              <i style="position:absolute;left:0;top:0;bottom:0;width:20%;background:linear-gradient(90deg,#28563E,#4E9A71)"></i>
+              <i style="position:absolute;left:20%;top:-2px;width:8px;height:8px;border-radius:2px;background:#E0BE78;border:1px solid #0C1420"></i>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:5px">
+              <button class="btn sm legion" style="height:26px;padding:0;font-size:9px">跟随</button>
+              <button class="btn sm ghost" style="height:26px;padding:0;font-size:9px">集合</button>
+              <button class="btn sm ghost" style="height:26px;padding:0;font-size:9px">回城</button>
+            </div>
+          </div>
+
+          <!-- 消耗品：4×24，独立无底板 -->
+          <div style="display:flex;gap:4px;margin-top:6px;justify-content:center">
+            <div style="width:24px;height:24px;border:1px solid rgba(194,154,78,.45);border-radius:3px;background:rgba(12,20,32,.85);display:grid;place-items:center;font-size:11px;color:#E8836C">✚</div>
+            <div style="width:24px;height:24px;border:1px solid rgba(194,154,78,.45);border-radius:3px;background:rgba(12,20,32,.85);display:grid;place-items:center;font-size:11px;color:#E0BE78">⚡</div>
+            <div style="width:24px;height:24px;border:1px solid rgba(194,154,78,.35);border-radius:3px;background:rgba(12,20,32,.6);display:grid;place-items:center;font-size:10px;color:#8B9AA8;opacity:.55">◎</div>
+            <div style="width:24px;height:24px;border:1px solid rgba(194,154,78,.35);border-radius:3px;background:rgba(12,20,32,.6);display:grid;place-items:center;font-size:10px;color:#8B9AA8;opacity:.55">◈</div>
+          </div>
+          <div style="text-align:center;font-size:8px;color:#8B9AA8;margin-top:3px">▴ 战斗时自动半透明收起</div>
+        </div>
+
+        <!-- ③ 城主执行链（仅在下达军令或执行中显示） -->
+        <div class="steel annot-target" style="position:absolute;left:176px;top:40px;width:372px;height:30px;z-index:16;display:flex;align-items:center;gap:8px;padding:0 8px;border-color:rgba(224,190,120,.65)">
+          <div style="width:22px;height:22px;border:1px solid #E0BE78;border-radius:2px;background:linear-gradient(150deg,#4E9A71,#28563E);display:grid;place-items:center;font-size:10px;color:#F4E3B8;flex:0 0 22px">城</div>
+          <div style="min-width:0;flex:1">
+            <div style="font-size:9px;color:#E0BE78;font-weight:700;line-height:1.1">城主 · 赫兰 <span style="color:#8B9AA8;font-weight:400">执行军令</span></div>
+            <div style="font-size:10px;color:#F2ECE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">进攻敌军前哨 · 机动队 6/8 集结中</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;font-size:8px;font-family:var(--font-num)">
+            <span class="tag green">接令 ✓</span>
+            <span class="tag gold">调度 ●</span>
+            <span class="tag steel">执行 ○</span>
+          </div>
+        </div>
+
+        <!-- ④ 右上战况投影（小地图+目标合并） -->
+        <div class="steel rivets" style="position:absolute;right:8px;top:40px;width:122px;z-index:15;padding:5px 6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span style="font-size:9px;color:#E0BE78;font-weight:700;letter-spacing:.06em">战况投影</span>
+            <span style="font-size:8px;color:#8B9AA8">▾ 收起</span>
+          </div>
+          <div style="height:74px;background:linear-gradient(160deg,#3C4E3E,#26352F);border:1px solid rgba(194,154,78,.35);border-radius:3px;position:relative">
+            <svg viewBox="0 0 110 72" width="110" height="72" style="display:block">
+              <path d="M0 0 H110 V72 H0 Z" fill="#344639"/>
+              <path d="M66-4 Q76 26 110 40" fill="none" stroke="#4D7A86" stroke-width="9"/>
+              <path d="M20 40 Q52 48 86 22" fill="none" stroke="#A48D68" stroke-width="3" opacity=".7"/>
+              <rect x="12" y="30" width="9" height="9" fill="#6F92B5" stroke="#E0BE78" stroke-width=".8"/>
+              <rect x="52" y="36" width="7" height="7" fill="#7CC49A" stroke="#F4E3B8" stroke-width=".7"/>
+              <rect x="80" y="14" width="8" height="8" fill="#B34C3A" stroke="#E8836C" stroke-width=".7"/>
+              <circle cx="42" cy="50" r="2.5" fill="#F4E3B8" stroke="#C29A4E"/>
+              <path d="M21 35 Q50 32 84 19" fill="none" stroke="#7CC49A" stroke-width="1" stroke-dasharray="3 2"/>
+            </svg>
+            <div style="position:absolute;left:3px;bottom:2px;font-size:7px;color:#C3CBD1;background:rgba(7,12,20,.7);padding:0 3px">已揭明 100% · 可见 19%</div>
+          </div>
+          <div style="margin-top:5px;font-size:9px;color:#C3CBD1;line-height:1.35">
+            <b style="color:#F4E3B8">第 6 关 · 双线</b><br>
+            摧毁敌方主寨 <span style="font-family:var(--font-num);color:#E8836C">2800/2800</span>
+            <div class="bar copper" style="height:3px;margin-top:3px"><i style="width:0%"></i></div>
+          </div>
+        </div>
+
+        <!-- ⑤ 底部功能坞 3×40 -->
+        <div style="position:absolute;left:362px;bottom:6px;display:flex;gap:6px;z-index:20">
+          <div style="width:40px;height:40px;border:1px solid rgba(194,154,78,.6);border-radius:4px;background:linear-gradient(180deg,rgba(24,38,58,.96),rgba(12,20,32,.97));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:inset 0 1px 0 rgba(244,227,184,.15)">
+            <span style="font-size:15px;color:#E0BE78">⚑</span><span style="font-size:8px;color:#F4E3B8">指挥</span>
+          </div>
+          <div style="width:40px;height:40px;border:1px solid rgba(194,154,78,.4);border-radius:4px;background:linear-gradient(180deg,rgba(24,38,58,.9),rgba(12,20,32,.95));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">
+            <span style="font-size:15px;color:#C3CBD1">⚙</span><span style="font-size:8px;color:#C3CBD1">军务</span>
+          </div>
+          <div style="width:40px;height:40px;border:1px solid rgba(194,154,78,.4);border-radius:4px;background:linear-gradient(180deg,rgba(24,38,58,.9),rgba(12,20,32,.95));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">
+            <span style="font-size:15px;color:#C3CBD1">▤</span><span style="font-size:8px;color:#C3CBD1">情报</span>
+          </div>
+        </div>
+
+        <!-- ⑥ 英雄操作区：技能 + 交互大钮（无 HUD 遮挡） -->
+        <div style="position:absolute;right:8px;bottom:8px;z-index:20;display:flex;align-items:flex-end;gap:8px">
+          <div style="display:flex;gap:6px;align-items:flex-end">
+            <div style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(194,154,78,.55);background:radial-gradient(circle at 40% 30%,#2C425A,#111C2B);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.5)">
+              <span style="font-size:15px;color:#E0BE78">⛨</span><span style="font-size:7px;color:#C3CBD1">盾击</span>
+              <span style="position:absolute;font-size:7px;color:#8B9AA8">J</span>
+            </div>
+            <div style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(124,196,154,.55);background:radial-gradient(circle at 40% 30%,#2E5845,#111C2B);display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <span style="font-size:15px;color:#7CC49A">✦</span><span style="font-size:7px;color:#C3CBD1">坚壁</span>
+            </div>
+            <div style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(139,154,168,.4);background:radial-gradient(circle at 40% 30%,#26384E,#111C2B);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.65">
+              <span style="font-size:15px;color:#8B9AA8">⚔</span><span style="font-size:7px;color:#8B9AA8">充能中</span>
+            </div>
+          </div>
+          <div style="width:62px;height:62px;border-radius:50%;border:2px solid #E0BE78;background:radial-gradient(circle at 38% 30%,#4E7FA8,#18263A 65%,#0C1420);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(194,154,78,.18),0 4px 16px rgba(0,0,0,.6)">
+            <span style="font-size:20px;color:#F4E3B8">⚒</span>
+            <span style="font-size:9px;font-weight:800;color:#F4E3B8">交互</span>
+            <span style="font-size:7px;color:#7CC49A">操作林场</span>
+          </div>
+        </div>
+
+        <!-- 世界内标签（少量、克制） -->
+        <div style="position:absolute;left:414px;top:160px;font-size:9px;font-weight:700;color:#0C1420;background:#7CC49A;padding:1px 5px;border-radius:2px;border:1px solid #C5ECD5">河湾林场 · 占领 68%</div>
+        <div style="position:absolute;left:582px;top:62px;font-size:9px;font-weight:700;color:#FBE0D8;background:rgba(94,36,28,.9);padding:1px 5px;border-radius:2px;border:1px solid #E8836C">敌军前哨 · 集火</div>
+
+        <!-- 标注层 -->
+        <div class="safe-zone annot-only" style="left:8px;top:220px;width:152px;height:164px"><span>摇杆区 · 零遮挡</span></div>
+        <div class="safe-zone annot-only" style="left:604px;top:220px;width:232px;height:164px"><span>英雄技能 / 交互区 · 零遮挡</span></div>
+        <div class="measure annot-only" style="left:8px;top:6px;width:828px;height:28px"><span style="top:29px;left:2px">① 顶栏 828 × 28（原 2 行 56px）</span></div>
+        <div class="measure annot-only" style="left:8px;top:40px;width:112px;height:166px"><span style="top:167px;left:2px">② 左列 112px（原 166px）</span></div>
+        <div class="measure annot-only" style="left:176px;top:40px;width:372px;height:30px"><span style="top:31px;left:2px">③ 城主执行链 · 条件显示</span></div>
+        <div class="measure annot-only" style="right:8px;top:40px;width:122px;height:126px"><span style="top:127px;left:0">④ 战况投影合并</span></div>
+        <div class="callout annot-only" style="left:340px;bottom:50px">⑤ 3×40 功能坞</div>
+        <div class="callout green annot-only" style="left:646px;bottom:96px">⑥ 英雄操作优先区</div>
+        <div class="callout copper annot-only" style="left:760px;top:202px">威胁边缘指示</div>
+      </div>
+    </div>
+
+    <aside class="board-notes">
+      <div class="note-card">
+        <h3>核心改动 · 让战场呼吸</h3>
+        <div class="callout-list">
+          <div class="callout-row"><b>1</b><div><b>顶栏压成一条 28px 钢轨</b>：只留生命、4 种主资源、城主状态灯与 4 个工具；编制/工人/金库/目标收进「指标 ▾」浮层，按需展开。</div></div>
+          <div class="callout-row"><b>2</b><div><b>左列从 166px 收窄到 112px</b>：英雄卡 + 守备/机动滑条 + 跟随/集合/回城 3 个高频军令；消耗品缩为 4×24 无底板图标。</div></div>
+          <div class="callout-row green"><b>3</b><div><strong>专注战斗态</strong>：英雄移动或施法时，左列快条与顶栏次要资源自动降至 35% 不透明度，释放走位视野；停止 1.5s 后恢复。</div></div>
+          <div class="callout-row"><b>4</b><div><b>右上两模块合一</b>：小地图 + 关卡目标合为「战况投影」122×126，可一键折叠为 22px 标题条。</div></div>
+          <div class="callout-row copper"><b>5</b><div><b>世界标签限流</b>：同屏最多 2 个世界内文字标签（当前占领点 + 集火目标），其余信息交给图标与颜色编码。</div></div>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <h3>布局标注 · 尺寸与遮挡</h3>
+        <table class="kv-table">
+          <tr><th>逻辑画布 / 安全区</th><td>844 × 390 / 左右 8px，上下 6px</td></tr>
+          <tr><th>顶栏高度</th><td>28px（现 56px，−50%）</td></tr>
+          <tr><th>左列宽度</th><td>112px（现 166px，−33%）</td></tr>
+          <tr><th>底坞按钮</th><td>3 × 40 × 40px，间距 6px</td></tr>
+          <tr><th>交互大钮 / 技能</th><td>62px / 3 × 44px</td></tr>
+          <tr><th>核心操作热区</th><td>≥ 40 × 40px</td></tr>
+          <tr><th>HUD 遮挡率</th><td>21%（现 41%，−20pp）</td></tr>
+          <tr><th>英雄可视窗口</th><td>中央 444 × 250px 无遮挡</td></tr>
+        </table>
+      </div>
+
+      <div class="note-card">
+        <h3>专注态退让规则</h3>
+        <p>玩家按下移动摇杆 / 技能 → <span class="inline-code">hud.focus = true</span>：</p>
+        <ul>
+          <li>顶栏次要资源 + 左列军令快条：<b>opacity 0.35</b>，<b>pointer-events none</b>（120ms 缓出）</li>
+          <li>城主执行链：收为顶栏状态灯，不占独立行</li>
+          <li>英雄血条与技能环：<b>保持 100% 不透明</b></li>
+          <li>停止操作 1.5s 或点击「指标」→ 恢复常驻态</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》UI 优化设计 · 战场指挥台 · 仅设计稿，不含运行时代码修改</span>
+    <span><a href="00-cover.html">返回总览</a> · <a href="02-castellan-command.html">下一页：AI 城主指挥 →</a></span>
+  </footer>
+</div>
+<script src="assets/board-tools.js"></script>
+</body>
+</html>

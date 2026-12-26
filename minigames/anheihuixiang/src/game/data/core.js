@@ -25,6 +25,7 @@ export const ELEMENTS = {
     poison: { key: 'poison', name: '毒素', color: '#7fe06e' },
     magic: { key: 'magic', name: '魔法', color: '#b68cff' },
     holy: { key: 'holy', name: '圣光', color: '#ffe9a8' },
+    nature: { key: 'nature', name: '自然', color: '#8ad86a' },
 };
 
 export const EQUIP_SLOTS = ['helm', 'amulet', 'armor', 'weapon', 'shield', 'gloves', 'belt', 'boots', 'ring1', 'ring2'];

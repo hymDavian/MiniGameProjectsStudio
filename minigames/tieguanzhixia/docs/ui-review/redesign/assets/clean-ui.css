@@ -1,0 +1,231 @@
+/* ==========================================================================
+   《铁冠之下》局外 / 功能界面 · 清爽化补充规范（08–11 专用）
+   继承 ironcrown.css 令牌；不改动 01–07 已有页面呈现。
+   核心原则：8px 栅格、内容自适应高度、单屏满信息、零无意义空白块。
+   ========================================================================== */
+
+.clean-frame {
+  background: #0A121D;
+}
+.clean-frame .clean-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.clean-frame .clean-veil {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(7, 12, 20, .74) 0%, rgba(7, 12, 20, .48) 52%, rgba(7, 12, 20, .66) 100%),
+    radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(7, 12, 20, .45) 100%);
+}
+
+/* 轻钢面板：细旧金边、低对比、无铆钉，用于局外与功能层 */
+.light-steel {
+  position: relative;
+  background: linear-gradient(155deg, rgba(20, 32, 48, .96) 0%, rgba(11, 19, 30, .97) 100%);
+  border: 1px solid rgba(194, 154, 78, .34);
+  border-radius: 5px;
+  box-shadow: inset 0 1px 0 rgba(244, 227, 184, .07), 0 8px 24px rgba(4, 8, 14, .42);
+  color: var(--ink-100);
+}
+.light-steel.accent {
+  border-color: rgba(224, 190, 120, .72);
+  background: linear-gradient(155deg, rgba(38, 52, 68, .96) 0%, rgba(17, 28, 43, .98) 100%);
+  box-shadow: inset 0 1px 0 rgba(244, 227, 184, .16), 0 0 0 1px rgba(224, 190, 120, .14), 0 10px 28px rgba(4, 8, 14, .5);
+}
+.light-steel.green-edge { border-color: rgba(124, 196, 154, .5); }
+
+/* 30px 轻钢轨 */
+.rail {
+  display: flex; align-items: center; gap: 10px;
+  height: 30px; padding: 0 12px;
+  background: rgba(7, 12, 20, .9);
+  border-bottom: 1px solid rgba(194, 154, 78, .3);
+}
+.rail .brand { display: flex; align-items: center; gap: 7px; }
+.rail .crest {
+  width: 20px; height: 20px; display: grid; place-items: center;
+  border: 1px solid rgba(224, 190, 120, .72); border-radius: 3px;
+  background: linear-gradient(160deg, #2C3F54, #142132);
+  color: var(--gold-300); font-size: 11px;
+}
+.rail .brand b { font-size: 13px; letter-spacing: .08em; color: var(--gold-100); }
+.rail .brand span { font-size: 9px; color: var(--ink-500); }
+.rail .rail-mid { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.rail .rail-end { display: flex; align-items: center; gap: 5px; }
+.icon-btn {
+  width: 22px; height: 22px; display: grid; place-items: center; padding: 0;
+  background: rgba(24, 38, 58, .85); border: 1px solid rgba(194, 154, 78, .3);
+  border-radius: 3px; color: var(--ink-300); font-size: 10px; cursor: pointer;
+}
+.icon-btn.x { width: 26px; height: 26px; font-size: 13px; }
+
+/* 24px 横向 Tab 轨：替代右侧竖排巨型按钮 */
+.tab-rail {
+  display: flex; align-items: stretch; gap: 2px; height: 25px;
+  padding: 0 10px; background: rgba(12, 20, 32, .88);
+  border-bottom: 1px solid rgba(194, 154, 78, .22);
+}
+.tab-rail .tab {
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 0 11px; font-size: 10px; color: var(--ink-500); letter-spacing: .04em;
+  border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.tab-rail .tab.on {
+  color: var(--gold-100); font-weight: 700; border-bottom-color: var(--gold-300);
+  background: linear-gradient(180deg, rgba(194, 154, 78, .14), transparent);
+}
+.tab-rail .tab .num {
+  font-family: var(--font-num); font-size: 8px; color: var(--legion-300);
+}
+.tab-rail .spacer { flex: 1; }
+.tab-rail .hint { display: flex; align-items: center; font-size: 9px; color: var(--ink-500); }
+
+/* 紧凑 Chips */
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  height: 21px; padding: 0 8px; font-size: 9.5px; white-space: nowrap;
+  color: var(--ink-300); background: rgba(24, 38, 58, .78);
+  border: 1px solid rgba(139, 154, 168, .26); border-radius: 3px;
+}
+.chip.on {
+  color: #111C2B; font-weight: 700; background: linear-gradient(180deg, #E5C887, #C29A4E);
+  border-color: #F4E3B8;
+}
+.chip.green-on {
+  color: #DDF4E5; font-weight: 700; background: rgba(40, 86, 62, .72);
+  border-color: rgba(124, 196, 154, .78);
+}
+.chip.off { opacity: .42; }
+
+/* 区块小标题 */
+.sec-title {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 9px; font-weight: 700; letter-spacing: .1em; color: var(--gold-300);
+}
+.sec-title::before { content: ""; width: 2px; height: 10px; background: var(--gold-500); }
+.sec-title .tail { margin-left: auto; font-weight: 400; color: var(--ink-500); letter-spacing: 0; }
+
+/* 头像徽章 */
+.avatar {
+  display: grid; place-items: center; flex: 0 0 auto;
+  border: 1px solid rgba(224, 190, 120, .55); border-radius: 4px;
+  background: linear-gradient(155deg, #2B4056, #132132);
+  color: var(--gold-300); font-size: 20px;
+}
+.avatar.locked { border-color: rgba(139, 154, 168, .25); color: var(--ink-500); filter: grayscale(.7); }
+
+/* 底部出征条 */
+.launch-bar {
+  display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px;
+  background: linear-gradient(180deg, rgba(17, 28, 43, .96), rgba(9, 16, 26, .98));
+  border: 1px solid rgba(194, 154, 78, .42); border-radius: 5px;
+}
+.launch-bar .desc { font-size: 10px; color: var(--ink-300); line-height: 1.4; }
+.launch-bar .desc b { color: var(--gold-100); }
+.launch-bar .grow { flex: 1; }
+
+/* 自适应功能抽屉：高度永远贴合内容，底不留白 */
+.drawer {
+  position: absolute; z-index: 30;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: linear-gradient(158deg, rgba(20, 32, 48, .985) 0%, rgba(10, 17, 27, .99) 100%);
+  border: 1px solid rgba(194, 154, 78, .58); border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(7, 12, 20, .8), 0 18px 46px rgba(0, 0, 0, .68);
+}
+.drawer .d-head {
+  display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 10px;
+  border-bottom: 1px solid rgba(194, 154, 78, .22);
+  background: linear-gradient(180deg, rgba(194, 154, 78, .1), transparent);
+}
+.drawer .d-head .t { font-size: 12px; font-weight: 700; color: var(--gold-100); letter-spacing: .05em; }
+.drawer .d-head .s { font-size: 9px; color: var(--ink-500); }
+.drawer .d-body { padding: 9px 10px 10px; flex: 1; }
+
+/* 功能卡：每张至少 2 项有效信息，禁止纯装饰空卡 */
+.fn-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(28, 43, 62, .85), rgba(14, 24, 38, .9));
+  border: 1px solid rgba(194, 154, 78, .24); border-radius: 4px;
+  padding: 7px 8px;
+}
+.fn-card.hot { border-color: rgba(224, 190, 120, .62); }
+.fn-card.ok { border-color: rgba(124, 196, 154, .48); }
+.fn-card b { display: block; font-size: 10.5px; color: var(--gold-100); }
+.fn-card p { margin: 3px 0 0; font-size: 9px; color: var(--ink-300); line-height: 1.42; }
+
+/* 数据行 */
+.kv-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 7px; border-radius: 3px;
+  background: rgba(24, 38, 58, .55); border: 1px solid rgba(194, 154, 78, .14);
+  font-size: 9.5px; color: var(--ink-300);
+}
+.kv-row b { font-family: var(--font-num); font-size: 11px; color: var(--gold-100); }
+
+/* 紧凑滑块轨 */
+.slider {
+  position: relative; height: 14px; display: flex; align-items: center;
+}
+.slider::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 4px; border-radius: 2px;
+  background: rgba(7, 12, 20, .9); border: 1px solid rgba(194, 154, 78, .26);
+}
+.slider i {
+  position: absolute; left: 0; height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, #A87E3A, #E0BE78);
+}
+.slider em {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold-100); border: 2px solid #7D5F2C; box-shadow: 0 1px 4px rgba(0,0,0,.6);
+}
+
+/* 状态切换按钮组（设计稿页头） */
+.state-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 7px; }
+.state-tabs button {
+  padding: 4px 9px; font-size: 10px; font-family: var(--font-ui);
+  color: var(--ink-300); background: rgba(17, 28, 43, .85);
+  border: 1px solid rgba(194, 154, 78, .3); border-radius: 3px; cursor: pointer;
+}
+.state-tabs button.active {
+  color: #111C2B; background: var(--gold-300); border-color: var(--gold-100); font-weight: 700;
+}
+[data-state-view][hidden] { display: none !important; }
+
+/* 清爽化规则页：前后对照双栏 */
+.compare-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;
+}
+.compare-box {
+  padding: 10px 12px; border-radius: 5px; border: 1px solid rgba(194, 154, 78, .24);
+  background: rgba(12, 20, 32, .88);
+}
+.compare-box.after { border-color: rgba(124, 196, 154, .55); background: rgba(18, 34, 34, .62); }
+.compare-box .cb-t {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; font-weight: 700; color: var(--gold-100); margin-bottom: 8px;
+}
+.compare-box .ratio {
+  font-family: var(--font-num); font-size: 15px; font-weight: 800; color: var(--copper-300);
+}
+.compare-box.after .ratio { color: var(--legion-300); }
+.wire {
+  position: relative; height: 124px; border: 1px solid rgba(139, 154, 168, .28);
+  border-radius: 3px; background: rgba(7, 12, 20, .6); overflow: hidden;
+}
+.wire .w-blk {
+  position: absolute; border: 1px dashed rgba(232, 131, 108, .65);
+  background: rgba(232, 131, 108, .1); border-radius: 2px;
+}
+.wire .w-blk.solid {
+  border-style: solid; border-color: rgba(194, 154, 78, .55);
+  background: rgba(194, 154, 78, .16);
+}
+.wire .w-blk.green {
+  border-style: solid; border-color: rgba(124, 196, 154, .6);
+  background: rgba(124, 196, 154, .16);
+}
+.wire .w-empty {
+  position: absolute; border: 1px dashed rgba(232, 131, 108, .5);
+  background: repeating-linear-gradient(45deg, rgba(232,131,108,.05) 0 4px, transparent 4px 8px);
+  font-size: 8px; color: #E8836C; display: grid; place-items: center;
+}

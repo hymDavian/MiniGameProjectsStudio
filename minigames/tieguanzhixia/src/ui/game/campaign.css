@@ -20,11 +20,11 @@ html.ic-campaign-mode #drill-pause { position: absolute; top: 2px; right: 0; wid
 html.ic-campaign-mode .ic-equip { left: 50%; right: auto; bottom: 200px; transform: translateX(-50%); z-index: 60; }
 /* 战役里不需要演练场的横屏提示。 */
 html.ic-campaign-mode .ic-portrait { display: none !important; }
-/* 战役模式回城按钮在左上兵力条（功能按钮区），演练场的单独回城按钮藏起来。 */
+/* 战役模式回城按钮在小地图左侧横排，演练场的单独回城按钮藏起来。 */
 html.ic-campaign-mode .ic-funcs { display: none !important; }
-/* 竖屏底部一排放不下摇杆、四键与技能：常用四键改到摇杆上方靠左，避开右下技能区。 */
+/* 竖屏：指挥坞仍贴右下，与横屏草图一致，仅抬高避开技能区。 */
 @media (orientation: portrait) {
-    html.ic-campaign-mode .cc-dock { left: 0; transform: none; }
+    html.ic-campaign-mode .cc-dock.cc-sketch-dock { left: auto; right: 8px; transform: none; }
 }
 
 .cc-layer {
@@ -274,7 +274,7 @@ html.ic-campaign-mode .ic-funcs { display: none !important; }
    战场只留三处：左上（英雄头像＋血条、资源胶囊）、右上竖列（小地图、镜头按钮、目标、更多与暂停）、
    底部（摇杆、常用四键、技能）。其余功能进「更多」二级页与右侧抽屉，不铺满屏幕。 */
 .cc-hud { pointer-events: none; position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
-.cc-top { position: absolute; left: 0; right: 0; top: 0; }
+.cc-top { position: absolute; left: 0; right: 0; top: 0; z-index: 5; }
 /* 顶部资源：左 2×2 为金币/木材/石料/口粮；右侧 2×2 为编制/工人、王城/金库。
    宽度收紧到 max-content，靠左列宽定位，避免长条横跨到右上「回英雄/视野/补给」。 */
 .cc-res {
@@ -644,7 +644,7 @@ html.ic-campaign-mode .ic-funcs { display: none !important; }
     .cc-mix-row { margin-bottom: 3px; }
     .cc-mix-btn { min-height: 26px; padding: 2px 6px; }
     .cc-coach { width: 224px; }
-    .cc-dock { bottom: 104px; gap: 5px; }
+    .cc-dock:not(.cc-sketch-dock) { bottom: 104px; gap: 5px; }
     .cc-dock-btn { width: 44px; height: 44px; font-size: 8px; }
     .cc-feedback { bottom: 156px; max-width: 80%; }
     .cc-pill { padding: 2px 4px; }
@@ -671,7 +671,7 @@ html.ic-campaign-mode .ic-funcs { display: none !important; }
 
 /* ── 主界面常驻块：左上兵力条、兵种配比弹窗、底部装备栏、点位浮动菜单 ── */
 .cc-left-stack {
-    pointer-events: none; position: absolute; left: 0; top: 58px;
+    pointer-events: none; position: absolute; left: 0; top: 58px; z-index: 8;
     display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
 }
 .cc-vitals {
@@ -684,6 +684,12 @@ html.ic-campaign-mode .ic-funcs { display: none !important; }
 .cc-force-text b { color: #f3e7c8; font-variant-numeric: tabular-nums; }
 .cc-force input[type="range"] { display: block; width: 100%; height: 16px; margin: 0; accent-color: #e2ca83; pointer-events: auto; }
 .cc-vitals-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+html.ic-campaign-mode .cc-vitals-actions.cc-quick-row {
+    display: flex; flex-direction: row; flex-wrap: nowrap; gap: 4px;
+}
+html.ic-campaign-mode .cc-vitals-actions.cc-quick-row .cc-vital-btn {
+    flex: 1 1 0; min-width: 0; padding: 2px 2px; font-size: 9px;
+}
 .cc-vital-btn { min-height: 24px; padding: 2px 3px; font-size: 9.5px; border-radius: 7px; white-space: nowrap; }
 .cc-vital-btn.is-active { background: rgba(226,202,131,.26); border-color: #e2ca83; color: #fff6dd; }
 .cc-vital-btn.is-cooling { opacity: .6; }
@@ -725,8 +731,8 @@ html.ic-campaign-mode .ic-funcs { display: none !important; }
 /* 计策栏：五张一次性指令卡，共用国王令次数与独立冷却 */
 .cc-stratagem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-top: 6px; }
 .cc-stratagem {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 48px;
-    padding: 5px 7px; border-radius: 8px; text-align: left;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 40px;
+    padding: 4px 6px; border-radius: 8px; text-align: left;
     background: rgba(226,202,131,.12); border: 1px solid rgba(226,202,131,.34); color: #f4e9cb;
 }
 .cc-stratagem b { font-size: 11px; color: #f4e6b9; }
@@ -1006,10 +1012,11 @@ html.ic-campaign-mode #campaign-gear-actions { display: none !important; }
     --cc-muted: #a9bcb7;
 }
 .cc-art { display: block; max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
-.cc-res { right: 166px; }
-.cc-pill { pointer-events: none; }
+.cc-res { right: 166px; pointer-events: auto; }
+.cc-pill { pointer-events: auto; touch-action: manipulation; }
+.cc-pill:not(.cc-pill-vault) { cursor: default; }
 .cc-pill-vault {
-    pointer-events: auto; cursor: pointer; font: inherit; white-space: nowrap;
+    cursor: pointer; font: inherit; white-space: nowrap;
     padding: 2px 7px; background: linear-gradient(180deg, rgba(58, 51, 29, .92), rgba(23, 30, 30, .94));
     border-color: rgba(240, 212, 138, .48);
     transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
@@ -1129,6 +1136,23 @@ html.ic-campaign-mode #campaign-gear-actions { display: none !important; }
 .cc-vault-presets button { min-height: 34px; padding: 3px 2px; border-radius: 8px; border: 1px solid rgba(226, 202, 131, .28); background: rgba(226, 202, 131, .08); color: #e8e2d1; font: inherit; font-size: 10px; cursor: pointer; transition: background .14s ease, border-color .14s ease; }
 .cc-vault-presets button:hover, .cc-vault-presets button.is-active { border-color: var(--cc-gold); background: rgba(226, 202, 131, .22); color: #fff5dd; }
 .cc-vault-foot { margin: 8px 0 0; font-size: 10px; line-height: 1.45; color: #a9bcb7; }
+.cc-vault-pane-title { display: block; margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--v2-gold, #e8c87e); }
+.cc-vault-bodies {
+    display: flex; flex-direction: column; gap: 10px; align-items: stretch;
+}
+.cc-vault-bodies .cc-vault-pane {
+    min-width: 0; padding: 8px 9px; border-radius: var(--v2-r-sm, 10px);
+    background: rgba(0, 0, 0, .14); border: 1px solid rgba(226, 202, 131, .14);
+}
+.cc-vault-bodies .cc-vault-note { margin-top: 0; font-size: 10px; }
+@media (min-width: 560px) {
+    .cc-vault-card { width: min(640px, 100%); }
+    .cc-vault-bodies {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: start;
+    }
+    .cc-vault-presets { grid-template-columns: repeat(2, 1fr); }
+    .cc-reserve-grid { grid-template-columns: 1fr; }
+}
 @media (prefers-reduced-motion: reduce) { .cc-vault-card, .cc-hub-card, .cc-hub-action, .cc-point-menu, .cc-facility-buy { animation: none !important; transition: none !important; } }
 @keyframes cc-pop-in { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes cc-sheet-in { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -1137,12 +1161,17 @@ html.ic-campaign-mode #campaign-gear-actions { display: none !important; }
 .cc-point-menu {
     position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%);
     width: min(560px, calc(100vw - 28px)); max-width: none; max-height: min(46vh, 360px); overflow-y: auto;
-    padding: 10px 12px; gap: 7px; box-sizing: border-box; z-index: 9;
+    padding: 10px 38px 12px 12px; gap: 7px; box-sizing: border-box; z-index: 9;
     border-radius: 16px; background: linear-gradient(165deg, rgba(35, 56, 52, .985), rgba(10, 22, 27, .985));
     border: 1px solid rgba(240, 212, 138, .5); box-shadow: 0 18px 46px rgba(0, 0, 0, .5);
     animation: cc-sheet-in .18s ease-out;
 }
-.cc-point-head { display: flex; align-items: center; gap: 9px; }
+.cc-point-head { display: flex; align-items: flex-start; gap: 9px; padding-right: 2px; }
+.cc-point-row { display: flex; flex-direction: row; align-items: stretch; gap: 10px; }
+.cc-point-close {
+    position: absolute; top: 6px; right: 6px; z-index: 2;
+    min-width: 32px; min-height: 32px; touch-action: manipulation; pointer-events: auto;
+}
 .cc-point-art { width: 46px; height: 46px; flex: 0 0 46px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .36)); }
 .cc-point-art[hidden] { display: none !important; }
 .cc-point-heading { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
@@ -1163,7 +1192,7 @@ html.ic-campaign-mode #campaign-gear-actions { display: none !important; }
 .cc-guide-mask { pointer-events: none !important; background: rgba(6, 14, 18, .42); }
 .cc-guide-ring { box-shadow: 0 0 0 2px rgba(232, 200, 123, .22), 0 0 18px rgba(232, 200, 123, .48); }
 .cc-coach { border-color: rgba(240, 212, 138, .7); }
-html.ic-campaign-mode .cc-more-btn { top: 2px; }
+html.ic-campaign-mode .cc-more-btn { top: 2px; z-index: 8; }
 
 @media (max-width: 720px) {
     .cc-drawer { width: min(88vw, 360px); max-width: 88vw; }
@@ -1269,6 +1298,74 @@ html.ic-campaign-mode .ic-heading #hero-health { flex: 0 0 auto; white-space: no
     html.ic-campaign-mode { --cc-left-w: 166px; }
 }
 
+/* 草图版式（V2 战斗 HUD）：左列守备+消耗品；底中装备+指挥坞；回城在小地图右侧横排。 */
+html.ic-campaign-mode {
+    --cc-minimap-col-w: 150px;
+    --cc-foot-rise: 10px;
+    --cc-foot-pad-x: 132px;
+}
+@media (max-height: 420px) and (orientation: landscape), (max-width: 900px) {
+    html.ic-campaign-mode { --cc-minimap-col-w: 122px; --cc-foot-pad-x: 118px; }
+}
+html.ic-campaign-mode .cc-minimap-rail {
+    pointer-events: none; position: absolute; right: 0; top: 32px; z-index: 8;
+    display: flex; flex-direction: row; align-items: flex-start; gap: 4px;
+}
+html.ic-campaign-mode .cc-minimap-rail .cc-minimap {
+    position: relative; right: auto; top: auto; flex: 0 0 var(--cc-minimap-col-w, 150px);
+    width: var(--cc-minimap-col-w, 150px);
+}
+html.ic-campaign-mode .cc-minimap-rail .cc-recall-top {
+    pointer-events: auto; position: relative; flex: 0 0 auto; width: auto; min-width: 52px;
+    min-height: 26px; margin-top: 2px; padding: 2px 8px; font-size: 10px; border-radius: 8px;
+    background: rgba(12, 24, 30, .78); border: 1px solid rgba(226, 202, 131, .3); color: #f0e9d6;
+    white-space: nowrap;
+}
+html.ic-campaign-mode .cc-minimap-rail .cc-recall-top.is-cooling { opacity: .6; }
+@media (max-height: 420px) and (orientation: landscape) {
+    html.ic-campaign-mode .cc-minimap-rail { top: 30px; }
+}
+html.ic-campaign-mode .cc-sketch-column { width: var(--cc-left-w, 184px); }
+html.ic-campaign-mode .cc-sketch-panel {
+    pointer-events: auto; width: 100%; display: flex; flex-direction: column; gap: 3px;
+    padding: 0; box-sizing: border-box; background: none; border: 0; box-shadow: none;
+}
+html.ic-campaign-mode .cc-sketch-panel .cc-vitals {
+    width: 100%; padding: 3px 6px; box-sizing: border-box; border-radius: 9px;
+    background: rgba(12, 24, 30, .58); border: 1px solid rgba(226, 202, 131, .18);
+}
+html.ic-campaign-mode .cc-sketch-section { padding: 0; background: none; border: 0; }
+html.ic-campaign-mode .cc-sketch-section .cc-consumables,
+html.ic-campaign-mode .cc-sketch-section .cc-treasure-drawer,
+html.ic-campaign-mode .cc-sketch-section .cc-treasure-toggle { background: none; border: 0; box-shadow: none; }
+html.ic-campaign-mode .cc-sketch-section { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+html.ic-campaign-mode .cc-sketch-label {
+    font-size: 9px; font-weight: 700; letter-spacing: .08em; color: #9fb0ad;
+}
+html.ic-campaign-mode .cc-sketch-foot {
+    /* 高于抽屉遮罩(4)与抽屉(6)，保证指挥坞在抽屉打开时仍可点。 */
+    pointer-events: none; position: absolute; z-index: 10;
+    left: 50%; bottom: calc(var(--cc-foot-rise, 10px) + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-end; justify-content: center;
+    gap: 8px; max-width: calc(100% - 2 * var(--cc-foot-pad-x, 132px)); box-sizing: border-box;
+}
+html.ic-campaign-mode .cc-sketch-foot .cc-sketch-gear-inline,
+html.ic-campaign-mode .cc-sketch-foot .cc-dock.cc-sketch-dock {
+    pointer-events: auto; position: relative; left: auto; right: auto; bottom: auto; transform: none;
+}
+html.ic-campaign-mode .cc-sketch-foot .cc-gear { margin-right: 0; }
+html.ic-campaign-mode .cc-sketch-foot .cc-dock.cc-sketch-dock { padding: 0; gap: 6px; max-width: none; }
+@media (max-height: 420px) and (orientation: landscape) {
+    html.ic-campaign-mode { --cc-foot-rise: 8px; }
+    html.ic-campaign-mode .cc-sketch-foot .cc-gear-item,
+    html.ic-campaign-mode .cc-sketch-foot .cc-gear-slot { width: 46px; }
+    html.ic-campaign-mode .cc-sketch-foot .cc-gear-slot { height: 46px; }
+}
+@media (max-width: 720px) {
+    html.ic-campaign-mode .cc-sketch-foot { gap: 5px; }
+}
+
 /* 分点操作条：左边信息/驻守/招兵，右边三张工事图像按钮占满，选中态/施工/已建成一眼可见。 */
 .cc-point-menu { width: min(480px, calc(100vw - 28px)); flex-direction: row; align-items: stretch; gap: 10px; }
 .cc-point-menu.is-plain { width: min(440px, calc(100vw - 28px)); }
@@ -1312,22 +1409,15 @@ html.ic-campaign-mode .ic-heading #hero-health { flex: 0 0 auto; white-space: no
 .cc-point-build-card.is-selected.is-done small { color: #bff0c9; }
 .cc-point-menu .cc-point-recall { flex: 0 0 auto; }
 @media (max-width: 520px) {
+    .cc-point-row { flex-direction: column; }
     .cc-point-menu { flex-direction: column; width: min(520px, calc(100vw - 28px)); max-height: 56vh; overflow-y: auto; }
     .cc-point-builds { flex: 0 0 auto; width: 100%; }
     .cc-point-build-card { min-height: 78px; padding: 4px 3px; }
     .cc-point-build-art { width: 38px; height: 38px; }
 }
 
-/* Phase 8：金库弹窗新增「城主储备」页签；四项储备线 + 暂停城主花费。 */
+/* Phase 8：金库与城主储备同屏；四项储备线 + 暂停城主花费。 */
 .cc-vault-card { max-height: calc(100vh - 20px); overflow-y: auto; }
-.cc-vault-tabs { display: flex; gap: 4px; margin: -2px 0 8px; padding: 2px; border-radius: 9px; background: rgba(0, 0, 0, .22); }
-.cc-vault-tab {
-    flex: 1 1 0; min-height: 30px; padding: 3px 6px; border-radius: 7px; border: 1px solid transparent;
-    background: transparent; color: #b9c9c3; font: inherit; font-size: 11px; cursor: pointer;
-}
-.cc-vault-tab:hover { color: #fff3d4; }
-.cc-vault-tab.is-active { color: #fff3d4; border-color: rgba(240, 212, 138, .55); background: rgba(226, 202, 131, .18); }
-.cc-vault-pane[hidden] { display: none !important; }
 .cc-reserve-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0 8px; }
 .cc-reserve-row {
     display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 6px 7px;
@@ -1356,7 +1446,6 @@ html.ic-campaign-mode .ic-heading #hero-health { flex: 0 0 auto; white-space: no
 @media (max-height: 560px) {
     .cc-vault-card { padding: 10px 12px 9px; }
     .cc-vault-head { margin-bottom: 6px; }
-    .cc-vault-tabs { margin-bottom: 6px; }
     .cc-vault-note { margin: 6px 0 5px; font-size: 10px; line-height: 1.4; }
     .cc-reserve-grid { gap: 4px; margin: 4px 0 5px; }
     .cc-reserve-row { padding: 4px 6px; }
@@ -1409,11 +1498,15 @@ html.ic-campaign-mode .ic-heading #hero-health { flex: 0 0 auto; white-space: no
     .cc-mix-modal { left: 8px; right: 8px; width: auto; max-width: none; }
 }
 
-/* 手机/窄平板：资源改到英雄条下方，避免和右上「回英雄/视野/补给」挤在同一行；
-   左列同步压窄到 166（≤900 生效），资源块 2×2 自身高度约 46–50px，左列从 92 开始不重叠。 */
-@media (max-width: 800px) {
+/* 手机/窄平板与 844 横屏：资源改到英雄条下方，避免金币/木材压住英雄名与血条；
+   左列同步压窄到 166（≤900 生效），资源块自身高度约 46–50px，左列从 108 开始不重叠。 */
+@media (max-width: 900px) {
     .cc-res { left: 0; top: 56px; right: auto; }
     .cc-left-stack { top: 108px; }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+    html.ic-campaign-mode .cc-res { left: 0; top: 54px; right: auto; }
+    html.ic-campaign-mode .cc-left-stack { top: 108px; }
 }
 
 /* 很窄时背包左右排布改为上下，详情不再挤压棋盘。 */
@@ -1424,4 +1517,327 @@ html.ic-campaign-mode .ic-heading #hero-health { flex: 0 0 auto; white-space: no
     /* 战斗抽屉宽度固定，仍保持左右；避免详情被压到棋盘下方。 */
     .ce-bag-layout--battle { flex-direction: row; }
     .ce-bag-layout--battle .ce-bag-side { flex-basis: 150px; width: auto; }
+}
+
+/* ── V2 第 4 期：局内抽屉底浮、指挥胶囊、浮层与结算材质 ── */
+.cc-sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.cc-command-target-label { margin: 0 0 3px; font-size: 9px; font-weight: 700; letter-spacing: .08em; color: var(--v2-text-3, #9fb0ad); }
+.cc-command-targets { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 4px; align-items: center; }
+.cc-command-targets .cc-command-chip {
+    flex: 0 1 auto; min-height: 0; min-width: 0; padding: 3px 8px; font-size: 10px; line-height: 1.2;
+    border-radius: 7px; text-align: center; white-space: nowrap;
+}
+.cc-command-cards { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.cc-command-cards .cc-order {
+    flex: 1 1 calc(50% - 4px); min-height: 0; min-width: calc(50% - 4px);
+    padding: 4px 6px; font-size: 10px; line-height: 1.25; border-radius: 7px;
+}
+.cc-panel[data-hud-page="order"] .cc-state { margin: 2px 0 4px; font-size: 10px; line-height: 1.3; }
+.cc-panel[data-hud-page="order"] .cc-hint { margin: 4px 0 0; font-size: 9px; line-height: 1.35; }
+
+html.ic-campaign-mode .cc-layer.cc-drawer-open:has(#campaign-drawer:not([hidden]))::before {
+    content: ""; position: fixed; inset: 0; z-index: 4; pointer-events: auto;
+    background: rgba(5, 12, 16, .48);
+    animation: cc-drawer-dim .2s var(--v2-ease-out, ease) both;
+}
+html.ic-campaign-mode .cc-layer.cc-drawer-open .cc-drawer {
+    position: fixed; left: 50%; right: auto; top: 50%; bottom: auto; z-index: 6;
+    width: min(380px, calc(100vw - 16px)); max-width: min(380px, calc(100vw - 16px));
+    max-height: min(62vh, 400px); transform: translate(-50%, -50%);
+    border-radius: var(--v2-r-md, 14px);
+    background: linear-gradient(180deg, var(--v2-glass-soft, rgba(26, 38, 44, .92)), var(--v2-ink-900, #101a20));
+    border-color: var(--v2-line-strong, rgba(232, 200, 126, .45));
+    box-shadow: var(--v2-shadow, 0 10px 30px rgba(0, 0, 0, .45));
+    backdrop-filter: blur(10px);
+    animation: cc-drawer-pop .22s var(--v2-ease-out, ease) both;
+}
+html.ic-campaign-mode .cc-layer.cc-drawer-open .cc-drawer-head {
+    min-height: 28px; padding: 3px 6px 3px 8px;
+}
+html.ic-campaign-mode .cc-layer.cc-drawer-open .cc-drawer-head > b { font-size: 12px; letter-spacing: .06em; }
+html.ic-campaign-mode .cc-layer.cc-drawer-open .cc-drawer-body { padding: 4px 8px 8px; }
+@keyframes cc-drawer-dim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cc-drawer-pop {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 10px)) scale(.98); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+html.ic-campaign-mode .cc-vault-card,
+html.ic-campaign-mode .cc-target-card,
+html.ic-campaign-mode .cc-point-menu,
+html.ic-campaign-mode .cc-context-tip {
+    border-color: var(--v2-line-strong, rgba(232, 200, 126, .45));
+    box-shadow: var(--v2-shadow-sm, 0 4px 14px rgba(0, 0, 0, .35));
+    backdrop-filter: blur(8px);
+}
+
+/* V2 第 4 期：关卡/目标卡、点位条、科技树与战斗背包材质；tooltip 浮层。 */
+.cc-v2-tooltip {
+    position: fixed; z-index: 50; max-width: min(260px, calc(100vw - 16px)); padding: 6px 9px;
+    border-radius: var(--v2-r-sm, 10px); pointer-events: none;
+    font-size: 10px; line-height: 1.4; color: var(--v2-text, #f3ede0); text-align: center;
+    background: rgba(10, 18, 22, .94); border: 1px solid var(--v2-line-strong, rgba(232, 200, 126, .45));
+    box-shadow: var(--v2-shadow-sm, 0 4px 14px rgba(0, 0, 0, .35));
+}
+html.ic-campaign-mode .cc-mission {
+    border-radius: var(--v2-r-sm, 10px);
+    background: linear-gradient(165deg, var(--v2-glass-soft, rgba(26, 38, 44, .72)), rgba(10, 20, 26, .88));
+    border-color: var(--v2-line, rgba(232, 200, 126, .22));
+}
+html.ic-campaign-mode .cc-target-card {
+    border-radius: var(--v2-r-md, 14px);
+    padding: 9px 10px;
+    background: linear-gradient(180deg, rgba(22, 36, 42, .96), rgba(10, 20, 26, .98));
+}
+html.ic-campaign-mode .cc-target-actions button {
+    min-height: 34px; border-radius: var(--v2-r-sm, 10px);
+    background: rgba(255, 255, 255, .06); border: 1px solid var(--v2-line, rgba(232, 200, 126, .22));
+    color: var(--v2-text-2, #c4cfd3);
+}
+html.ic-campaign-mode .cc-target-actions button[data-target-action="attack"] {
+    color: #ffe6df; border-color: rgba(232, 116, 92, .45); background: var(--v2-red-soft, rgba(232, 116, 92, .16));
+}
+html.ic-campaign-mode .cc-target-actions button[data-target-action="focus"] {
+    color: #fff3d4; border-color: var(--v2-line-strong); background: var(--v2-gold-soft, rgba(232, 200, 126, .14));
+}
+html.ic-campaign-mode .cc-point-menu {
+    bottom: calc(var(--cc-foot-rise, 10px) + 62px + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--v2-r-lg, 18px);
+    /* 右侧留出关闭钮宽度，避免压住「未指定」和工事卡。 */
+    padding: 10px 42px 11px 12px;
+    overflow: visible;
+    background: linear-gradient(165deg, rgba(28, 44, 48, .97), rgba(8, 18, 24, .98));
+}
+html.ic-campaign-mode #cc-point-close {
+    top: 8px; right: 8px; z-index: 3;
+}
+html.ic-campaign-mode .cc-layer.cc-drawer-open .cc-drawer-head .cc-close {
+    flex: 0 0 auto; min-width: 32px; min-height: 32px;
+}
+html.ic-campaign-mode .cc-point-menu .cc-point-builds { border-radius: var(--v2-r-sm, 10px); }
+html.ic-campaign-mode .cc-drawer .cc-tech-node {
+    min-height: 42px; padding: 3px 5px; border-radius: var(--v2-r-sm, 10px);
+    border-color: var(--v2-line, rgba(232, 200, 126, .22));
+    background: var(--v2-glass-soft, rgba(26, 38, 44, .58));
+}
+html.ic-campaign-mode .cc-drawer .cc-tech-detail {
+    border-radius: var(--v2-r-sm, 10px); background: rgba(8, 16, 20, .72); border-color: var(--v2-line, rgba(232, 200, 126, .22));
+}
+html.ic-campaign-mode .ce-bag-layout--battle .ce-bag-tile {
+    border-radius: var(--v2-r-sm, 10px);
+    background: var(--v2-glass-soft, rgba(26, 38, 44, .58));
+    border-color: var(--v2-line, rgba(232, 200, 126, .22));
+}
+html.ic-campaign-mode .ce-bag-layout--battle .ce-bag-tile.is-selected {
+    border-color: var(--v2-gold, #e8c87e);
+    background: var(--v2-gold-soft, rgba(232, 200, 126, .14));
+}
+@media (max-width: 720px) {
+    html.ic-campaign-mode .cc-point-menu {
+        bottom: calc(var(--cc-foot-rise, 8px) + 56px + env(safe-area-inset-bottom, 0px));
+    }
+}
+html.ic-campaign-mode .cc-result {
+    border-radius: var(--v2-r-lg, 18px);
+    background: linear-gradient(180deg, rgba(22, 36, 42, .97), rgba(12, 22, 28, .99));
+    border-color: var(--v2-line-strong, rgba(232, 200, 126, .45));
+    box-shadow: var(--v2-shadow, 0 10px 30px rgba(0, 0, 0, .45));
+}
+html.ic-campaign-mode .cc-result.is-win h2 { color: var(--v2-green, #6fcf97); }
+html.ic-campaign-mode .cc-result.is-loss h2 { color: var(--v2-red, #e8745c); }
+
+/* V2 第 5 期：战局 → 结算 压暗 + 面板浮起；胜利/失败标题色由 .is-win / .is-loss 区分。 */
+html.ic-result-open .cc-layer::after {
+    content: ""; position: fixed; inset: 0; z-index: 4; pointer-events: auto;
+    background: rgba(5, 12, 16, .58);
+    animation: cc-result-dim .26s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1)) both;
+}
+html.ic-result-open .cc-result { z-index: 6; }
+@keyframes cc-result-reveal {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 14px)) scale(.97); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes cc-result-dim { from { opacity: 0; } to { opacity: 1; } }
+html.ic-campaign-mode .cc-result.is-reveal {
+    animation: cc-result-reveal .28s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1)) both;
+}
+html.ic-campaign-mode .cc-result.is-loss.is-reveal {
+    animation: cc-result-reveal .28s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1)) both;
+}
+
+.cc-result-skip {
+    position: absolute; top: 6px; right: 8px; z-index: 2; min-height: 26px; padding: 2px 8px;
+    font-size: 10px; border-radius: 7px; opacity: .88;
+}
+.cc-result-crest {
+    display: block; margin: 0 auto 4px; font-size: 28px; line-height: 1; color: var(--v2-gold, #e8c87e);
+    text-shadow: 0 2px 10px rgba(232, 200, 126, .35);
+    animation: cc-result-badge .42s var(--v2-ease-spring, cubic-bezier(.34, 1.4, .64, 1)) .18s both;
+}
+.cc-result.is-loss .cc-result-crest { color: var(--v2-red, #e8745c); filter: saturate(.75); text-shadow: 0 2px 8px rgba(232, 116, 92, .25); }
+.cc-result.is-reveal h2 { animation: cc-result-stamp .26s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1)) .32s both; }
+.cc-result.is-reveal .cc-result-cause { animation: cc-result-fade-in .24s ease .44s both; }
+.cc-result-list { justify-content: center; }
+.cc-result-list .cc-result-card {
+    flex: 1 1 calc(33.333% - 6px); min-width: 0; padding: 6px 5px; border-radius: var(--v2-r-sm, 10px);
+    background: var(--v2-glass-soft, rgba(26, 38, 44, .58)); border: 1px solid var(--v2-line, rgba(232, 200, 126, .22));
+    text-align: center; font-size: 9.5px; line-height: 1.35;
+    animation: cc-result-card-in .26s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1)) both;
+}
+.cc-result-list .cc-result-card:nth-child(1) { animation-delay: .56s; }
+.cc-result-list .cc-result-card:nth-child(2) { animation-delay: .68s; }
+.cc-result-list .cc-result-card:nth-child(3) { animation-delay: .8s; }
+.cc-result.is-reveal .cc-result-list li:not(.cc-result-card) { animation: cc-result-fade-in .24s ease .88s both; }
+.cc-result.is-reveal .cc-result-ledger { animation: cc-result-fade-in .26s ease .96s both; }
+.cc-result.is-reveal .cc-result-actions { animation: cc-result-rise .28s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1)) 1.04s both; }
+@keyframes cc-result-badge {
+    from { opacity: 0; transform: translateY(14px) scale(.82); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cc-result-stamp {
+    from { opacity: 0; transform: scale(1.08); letter-spacing: .2em; }
+    to { opacity: 1; transform: scale(1); letter-spacing: 2px; }
+}
+@keyframes cc-result-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cc-result-card-in {
+    from { opacity: 0; transform: translateY(10px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cc-result-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.cc-result.is-ritual-skip .cc-result-crest,
+.cc-result.is-ritual-skip h2,
+.cc-result.is-ritual-skip .cc-result-cause,
+.cc-result.is-ritual-skip .cc-result-list li,
+.cc-result.is-ritual-skip .cc-result-ledger,
+.cc-result.is-ritual-skip .cc-result-actions {
+    animation: none !important; opacity: 1 !important; transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.ic-campaign-mode .cc-layer.cc-drawer-open::before,
+    html.ic-campaign-mode .cc-layer.cc-drawer-open .cc-drawer { animation: none !important; }
+    html.ic-result-open .cc-layer::after,
+    html.ic-campaign-mode .cc-result.is-reveal,
+    .cc-result.is-reveal .cc-result-crest,
+    .cc-result.is-reveal h2,
+    .cc-result.is-reveal .cc-result-cause,
+    .cc-result.is-reveal .cc-result-list .cc-result-card,
+    .cc-result.is-reveal .cc-result-actions { animation: none !important; }
+}
+
+@media (max-width: 720px) {
+    html.ic-campaign-mode .cc-layer.cc-drawer-open .cc-drawer {
+        width: min(360px, calc(100vw - 12px)); max-width: min(360px, calc(100vw - 12px));
+        max-height: min(68vh, 420px);
+    }
+}
+
+/* V2 第 6 期：遇袭横幅、教程教练卡、情境提示换皮；技能瞄准时 HUD 专注退让。 */
+html.ic-campaign-mode .cc-alarm-banner {
+    top: max(10px, env(safe-area-inset-top, 0px));
+    max-width: min(92%, 520px);
+    padding: 6px 16px;
+    border-radius: var(--v2-r-pill, 999px);
+    background: linear-gradient(180deg, rgba(150, 32, 32, .94), rgba(96, 18, 18, .96));
+    border: 1px solid rgba(232, 116, 92, .55);
+    box-shadow: var(--v2-shadow-sm, 0 4px 14px rgba(0, 0, 0, .35));
+    font-size: 11px; letter-spacing: .04em;
+}
+html.ic-campaign-mode .cc-alarm-edge {
+    border-width: 2px;
+    box-shadow: inset 0 0 28px rgba(210, 50, 50, .22);
+}
+html.ic-campaign-mode .cc-coach {
+    width: min(268px, calc(100vw - 24px));
+    border-radius: var(--v2-r-md, 14px);
+    border-color: var(--v2-line-strong, rgba(232, 200, 126, .45));
+    background: linear-gradient(180deg, rgba(28, 44, 50, .98), rgba(12, 22, 28, .98));
+    box-shadow: var(--v2-shadow, 0 10px 30px rgba(0, 0, 0, .45));
+    backdrop-filter: blur(8px);
+}
+html.ic-campaign-mode .cc-guide-ring { border-color: var(--v2-gold, #e8c87e); }
+html.ic-campaign-mode .cc-guide-arrow { background: var(--v2-gold, #e8c87e); }
+html.ic-campaign-mode .cc-coach-skip {
+    border-color: var(--v2-line, rgba(232, 200, 126, .22));
+    background: var(--v2-gold-soft, rgba(232, 200, 126, .14));
+    color: var(--v2-text, #f3ede0);
+}
+html.ic-campaign-mode .cc-context-tip {
+    bottom: calc(var(--cc-foot-rise, 10px) + 118px + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--v2-r-md, 14px);
+    border-color: var(--v2-line-strong, rgba(232, 200, 126, .45));
+    background: linear-gradient(165deg, rgba(28, 44, 48, .97), rgba(10, 20, 26, .98));
+    backdrop-filter: blur(8px);
+    box-shadow: var(--v2-shadow-sm, 0 4px 14px rgba(0, 0, 0, .35));
+}
+html.ic-campaign-mode .cc-context-tip.is-alert {
+    border-color: rgba(232, 116, 92, .5);
+    background: linear-gradient(165deg, rgba(56, 28, 28, .97), rgba(20, 12, 12, .98));
+}
+html.ic-campaign-mode .cc-context-tip.is-alert .cc-context-copy b { color: #ffc9bd; }
+
+/* 专注退让：技能按住瞄准时弱化次要 HUD，不挡右下角技能与摇杆。 */
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .ic-heading,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-left-stack,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-top .cc-mission,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-minimap-rail,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-more-btn,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-target-card,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-sketch-foot,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-res {
+    opacity: .36;
+    pointer-events: none;
+    transition: opacity .16s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1));
+}
+/* 子节点原先各自 pointer-events:auto，只关父节点挡不住指挥坞、胶囊和小地图画布。 */
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .ic-heading *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-left-stack *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-top .cc-mission *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-minimap-rail *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-more-btn *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-target-card *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-sketch-foot *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-res *,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-sketch-panel,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-dock,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-pill,
+html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-minimap canvas {
+    pointer-events: none;
+}
+html.ic-campaign-mode .ic-heading,
+html.ic-campaign-mode .cc-hud .cc-left-stack,
+html.ic-campaign-mode .cc-hud .cc-top .cc-mission,
+html.ic-campaign-mode .cc-hud .cc-minimap-rail,
+html.ic-campaign-mode .cc-hud .cc-more-btn,
+html.ic-campaign-mode .cc-hud .cc-target-card,
+html.ic-campaign-mode .cc-hud .cc-sketch-foot,
+html.ic-campaign-mode .cc-hud .cc-res {
+    transition: opacity .16s var(--v2-ease-out, cubic-bezier(.22, .61, .36, 1));
+}
+@media (prefers-reduced-motion: reduce) {
+    html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .ic-heading,
+    html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-left-stack,
+    html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-sketch-foot,
+    html.ic-campaign-mode:has(.ic-safe .ic-skill.is-aiming) .cc-hud .cc-res { transition: none; }
+}
+
+/* 兵种面板：局内居中浮层，与指挥抽屉一致，避免贴在左缘挡视野。 */
+html.ic-campaign-mode .cc-mix-modal {
+    position: fixed; left: 50%; top: 50%; right: auto; transform: translate(-50%, -50%);
+    width: min(400px, calc(100vw - 16px)); max-width: min(400px, calc(100vw - 16px));
+    max-height: min(66vh, 400px); z-index: 8; overflow-y: auto;
+    border-radius: var(--v2-r-md, 14px);
+    background: linear-gradient(180deg, var(--v2-glass-soft, rgba(26, 38, 44, .94)), rgba(12, 24, 30, .98));
+    backdrop-filter: blur(10px);
+}
+html.ic-campaign-mode .cc-mix-modal .cc-unit-card { min-height: 40px; padding: 2px 3px; }
+html.ic-campaign-mode .cc-mix-board { flex-basis: 140px; }
+@media (orientation: portrait) and (max-width: 720px) {
+    html.ic-campaign-mode .cc-mix-modal { left: 50%; right: auto; width: min(400px, calc(100vw - 16px)); max-width: min(400px, calc(100vw - 16px)); transform: translate(-50%, -50%); }
 }

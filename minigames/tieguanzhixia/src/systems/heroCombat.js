@@ -10,6 +10,10 @@ import {
     clearPath, canHitEnemy, skillRayRange, volleyRange, pickVolleyTarget, pickZoneTarget, pickAshTarget,
     skillForSlot, beginSkillAim, refreshSkillAim,
 } from './skillAim.js';
+import { revealWoodlandUnit } from './factionStealth.js';
+import { uprootWoodlandUnit } from './factionRoot.js';
+import { STEALTH_RULES } from '../config/factions/wildwood/mechanics.js';
+import { allyHeavyDamageTakenMul } from './factionSpecialization.js';
 
 // 仅限制数值积分、碰撞采样和视觉队列的工作量，不提供第二套玩法数值。
 const TICK_SECONDS = 1 / 60;
@@ -369,6 +373,7 @@ function dropHero(world, config) {
     hero.attack = null;
     hero.volley = null;
     hero.aim = null;
+    uprootWoodlandUnit(hero);
     endStance(world, hero);
     clearHeroZone(world);
     world.combat.deaths++;
@@ -384,10 +389,11 @@ function damageHero(world, amount, config) {
     if (!(hero.health > 0)) { dropHero(world, config); return; }
     if (amount <= 0) return;
     const stanceMul = hero.stanceRemaining > EPSILON ? Math.max(0.1, 1 - (hero.stanceReduce || 0)) : 1;
-    const damage = Math.min(hero.health, amount * stanceMul);
+    const damage = Math.min(hero.health, amount * stanceMul * allyHeavyDamageTakenMul(world, hero));
     if (damage <= 0) return;
     cancelRecall(world, config, '受到攻击，回城补给已中断。');
     hero.health = Math.max(0, hero.health - damage);
+    revealWoodlandUnit(world, hero, STEALTH_RULES.revealOnHitSeconds);
     hero.hurtTime = config.beastAttackDuration;
     hero.disengageRemaining = config.recallDisengageSeconds;
     world.combat.damageTaken += damage;
@@ -538,6 +544,7 @@ function castRapidVolley(world, config, skill, targetOverride) {
     const interval = Math.max(0.04, Number(skill.interval) || 0.14);
     const damage = config.heroAttack * (Number(skill.damageMul) || 0.75) * mul;
     hero.volley = { targetId: target.id, remaining: shots, timer: 0, interval, damage, range };
+    revealWoodlandUnit(world, hero);
     world.feedback = '疾风连射：锁定最近敌人连射 ' + shots + ' 箭，期间可走位。';
 }
 
@@ -652,6 +659,36 @@ function castFlameStorm(world, config, skill, pointOverride) {
     world.feedback = `烈焰风暴：召来持续 ${seconds.toFixed(1)} 秒的火场，每 ${interval.toFixed(2)} 秒灼烧范围内敌人。`;
 }
 
+// 只有带位移的英雄技能可以越崖：正面撞上一道崖时，翻到对面最近能站的地方。
+// 一次最远 CLIFF_RULES.vaultRange，只翻一道崖；走路、无位移技能都不能翻。
+function tryCliffVault(world, hero, dx, dy) {
+    if (!world || !hero || (world.mode !== 'campaign' && world.mode !== 'random') || !world.terrain) return 0;
+    const length = Math.hypot(dx, dy);
+    if (length <= EPSILON) return 0;
+    const ux = dx / length, uy = dy / length;
+    const range = Math.max(16, Number(CLIFF_RULES.vaultRange) || 96);
+    let seenCliff = false;
+    let leftCliff = false;
+    for (let dist = 4; dist <= range; dist += 4) {
+        const x = hero.x + ux * dist, y = hero.y + uy * dist;
+        if (campaignCliffAt(world, x, y)) {
+            if (leftCliff) return 0;
+            seenCliff = true;
+            continue;
+        }
+        if (!seenCliff) {
+            if (!campaignCanWalk(world, x, y, hero)) return 0;
+            continue;
+        }
+        leftCliff = true;
+        if (!campaignCanWalk(world, x, y, hero)) continue;
+        hero.x = x;
+        hero.y = y;
+        return dist;
+    }
+    return 0;
+}
+
 function castLancerCharge(world, config, skill) {
     const hero = world.hero;
     hero.attack = null;
@@ -665,14 +702,23 @@ function castLancerCharge(world, config, skill) {
     const step = 16;
     const steps = Math.max(1, Math.ceil(requested / step));
     let travelled = 0;
+    let vaulted = false;
     for (let i = 0; i < steps; i++) {
         const moved = heroMove(world, hero, dx * step, dy * step);
         travelled += moved;
-        if (moved < step * 0.45) break;
+        if (moved < step * 0.45) {
+            const vaultedDist = tryCliffVault(world, hero, dx, dy);
+            if (vaultedDist > 0) {
+                travelled += vaultedDist;
+                vaulted = true;
+                continue;
+            }
+            break;
+        }
     }
     if (travelled < 4) {
         effect(world, 'lancer-fizzle', hero, config.heroAttackDuration);
-        world.feedback = '铁骑破阵未能冲出：前方受阻。';
+        world.feedback = ((skill && skill.name) || '冲锋') + '未能冲出：前方受阻。';
         return;
     }
     const endX = hero.x, endY = hero.y;
@@ -690,9 +736,11 @@ function castLancerCharge(world, config, skill) {
         knockbackEnemy(world, enemy, dx, dy, knockback, dx, dy);
     }
     world.combat.skill2Hits = (world.combat.skill2Hits || 0) + hits;
+    const chargeName = (skill && skill.name) || '冲锋';
     world.feedback = hits > 0
-        ? `铁骑破阵：冲出 ${Math.round(travelled)} 距离，撞开 ${hits} 名敌人并眩晕、击退。`
-        : `铁骑破阵：冲出 ${Math.round(travelled)} 距离，未撞到敌人。`;
+        ? `${chargeName}：冲出 ${Math.round(travelled)} 距离，撞开 ${hits} 名敌人并眩晕、击退。`
+        : `${chargeName}：冲出 ${Math.round(travelled)} 距离，未撞到敌人。`;
+    if (vaulted) world.feedback = (hero.name || '英雄') + '借冲锋翻过悬崖。' + world.feedback;
 }
 
 function castLancerSweep(world, config, skill) {
@@ -791,11 +839,11 @@ export function castHeroSkillNow(world, config, id) {
         return true;
     }
     if (id === 'skill3' && !isUltimateUnlocked(world, hero)) {
-        world.feedback = `大招未解锁：队伍达到 ${ultimateUnlockLevel(hero)} 级后可用。`;
+        world.feedback = `专属技能未解锁：队伍达到 ${ultimateUnlockLevel(hero)} 级后可用。`;
         return false;
     }
     if (id === 'skill3' && !isUltimateCharged(world)) {
-        world.feedback = `大招充能中（${ultimateCharge(world)}/${ULTIMATE_CHARGE_MAX}）。`;
+        world.feedback = `专属技能充能中（${ultimateCharge(world)}/${ULTIMATE_CHARGE_MAX}）。`;
         return false;
     }
     const name = skillNameFor(hero, id, skill);
@@ -809,6 +857,7 @@ export function castHeroSkillNow(world, config, id) {
     else if (id === 'skill2') ok = castSkill2(world, config);
     else ok = castSkill3(world, config);
     if (!ok) return false;
+    revealWoodlandUnit(world, hero);
     world.casts[index] = (world.casts[index] || 0) + 1;
     world.cooldowns[index] = config.skillCooldowns[index] || (skill && skill.cooldown) || 16;
     if (id === 'skill3') resetUltimateCharge(world);
@@ -826,12 +875,12 @@ function releaseHeroSkillAim(world, config, aim, drag) {
     if (index < 0 || !skill) { clearHeroAim(world); return false; }
     if (aim.id === 'skill3' && !isUltimateUnlocked(world, hero)) {
         clearHeroAim(world);
-        world.feedback = `大招未解锁：队伍达到 ${ultimateUnlockLevel(hero)} 级后可用。`;
+        world.feedback = `专属技能未解锁：队伍达到 ${ultimateUnlockLevel(hero)} 级后可用。`;
         return false;
     }
     if (aim.id === 'skill3' && !isUltimateCharged(world)) {
         clearHeroAim(world);
-        world.feedback = `大招充能中（${ultimateCharge(world)}/${ULTIMATE_CHARGE_MAX}）。`;
+        world.feedback = `专属技能充能中（${ultimateCharge(world)}/${ULTIMATE_CHARGE_MAX}）。`;
         return false;
     }
     const name = skillNameFor(hero, aim.id, skill);
@@ -846,6 +895,7 @@ function releaseHeroSkillAim(world, config, aim, drag) {
     else if (aim.id === 'skill2') ok = castSkill2(world, config, aim);
     else ok = castSkill3(world, config, aim);
     if (!ok) { clearHeroAim(world); return false; }
+    revealWoodlandUnit(world, hero);
     // 冷却/计数只在真正施放（抬手）这一刻变化；按下/拖动/取消都不扣。
     world.casts[index] = (world.casts[index] || 0) + 1;
     world.cooldowns[index] = config.skillCooldowns[index] || (skill && skill.cooldown) || 16;
@@ -956,7 +1006,7 @@ function pickHeroAttackEnemy(world, config) {
 
 function updateHeroAttack(world, config, dt) {
     const hero = world.hero;
-    if (hero.down || hero.recallRemaining > 0 || hero.volley) return;
+    if (hero.down || hero.recallRemaining > 0 || hero.volley || hero.rooted) return;
     const attackInterval = config.heroAttackInterval / (1 + (hero.hasteRemaining > EPSILON ? (hero.hasteAdd || 0) : 0));
     if (!hero.attack && hero.attackCooldown <= EPSILON) {
         const nearest = pickHeroAttackEnemy(world, config);
@@ -989,7 +1039,7 @@ function updateHeroAttack(world, config, dt) {
         const targetId = attack.targetId == null ? '' : String(attack.targetId);
         const enemy = world.enemies.find(item => item.id === targetId);
         if (enemy && enemy.alive && distance(hero, enemy) <= (world.hooks && world.hooks.attackRange ? world.hooks.attackRange(hero, enemy, config.heroAttackRange) : config.heroAttackRange) && clearPath(world.map, hero, enemy)) {
-            damageEnemy(world, enemy, config.heroAttack, 'normal-hit', config);
+            if (damageEnemy(world, enemy, config.heroAttack, 'normal-hit', config)) revealWoodlandUnit(world, hero);
         } else if (targetId.indexOf('structure:') === 0 && world.hooks && typeof world.hooks.damageEnemyStructure === 'function' && typeof world.hooks.findEnemyStructure === 'function') {
             // 敌方建筑：结算前再确认仍在攻击距离内且可见/通视。
             const structureId = targetId.slice(10);
@@ -1005,7 +1055,7 @@ function updateHeroAttack(world, config, dt) {
             const forwardEnemy = pickHeroAttackEnemy(world, config);
             if (forwardEnemy) {
                 face(hero, forwardEnemy.x - hero.x, forwardEnemy.y - hero.y);
-                damageEnemy(world, forwardEnemy, config.heroAttack, 'normal-hit', config);
+                if (damageEnemy(world, forwardEnemy, config.heroAttack, 'normal-hit', config)) revealWoodlandUnit(world, hero);
             }
         }
     }
@@ -1411,7 +1461,7 @@ export function updateHeroCombat(world, frame, config, deltaSeconds) {
             continue;
         }
         if (!teleported) {
-            travelled += heroMove(world, hero, velocity.x * dt, velocity.y * dt);
+            if (!hero.rooted) travelled += heroMove(world, hero, velocity.x * dt, velocity.y * dt);
             tickVolley(world, config, dt);
             updateHeroAttack(world, config, dt);
         }

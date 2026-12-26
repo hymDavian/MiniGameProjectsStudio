@@ -7,6 +7,7 @@
 
 import { createRng, hashString, makeSeed } from './rng.js';
 import { TUNING } from '../config/tuning.js';
+import { CLASSES } from './data/classes.js';
 import {
     BLESSINGS, BLESSING_BY_ID, BLESSING_ATOMS, BLESSING_DEFAULTS, BLESSING_TAGS,
     BLESSING_RARITIES, BLESSING_RARITY_WEIGHTS, BLESSING_RARITY_ORDER,
@@ -47,16 +48,17 @@ export function blessingConfig() {
 }
 
 function newStats() {
-    return { acquired: 0, upgraded: 0, rerolls: 0, adRerolls: 0, extraAd: 0, extraEmber: 0, shrines: 0 };
+    return { acquired: 0, upgraded: 0, rerolls: 0, adRerolls: 0, extraAd: 0, extraEmber: 0, shrines: 0, staleDraws: 0 };
 }
 
-export function createBlessingRuntime({ seed, depth = 1 } = {}) {
+export function createBlessingRuntime({ seed, depth = 1, classId = '' } = {}) {
     const safeSeed = (Number(seed) >>> 0) || hashString(`blessing|${makeSeed()}|${depth}`);
     return {
         version: 1,
         seed: safeSeed,
         rng: createRng(safeSeed),
         depth: Math.max(1, Math.round(Number(depth) || 1)),
+        classId: String(classId || ''),
         clockMs: 0,
         drawSeq: 0,
         instances: [],
@@ -305,23 +307,47 @@ export function blessingEligibleForClass(def, classId) {
     return !!classId && def.classes.includes(classId);
 }
 
+function classCoreTags(classId) {
+    const cls = CLASSES.find((c) => c.id === classId);
+    return Array.isArray(cls?.tags) ? cls.tags : [];
+}
+
+/** 祝福是否与当前职业相关：职业专属池天然相关；通用池按标签与职业核心标签取交集。 */
+export function blessingMatchesClass(def, classId) {
+    if (!def) return false;
+    if (!classId) return true;
+    if (Array.isArray(def.classes) && def.classes.length) return def.classes.includes(classId);
+    const core = classCoreTags(classId);
+    if (!core.length) return true;
+    return (def.tags || []).some((t) => core.includes(t));
+}
+
+/** 连续未出核心标签时的提权：每多缺一轮，相关候选权重多抬一档，封顶 staleBoostMax。 */
+function matchBoost(stale) {
+    const step = finite(TUNING?.blessing?.tagMatchBoostPerMiss, 0.25);
+    const max = finite(TUNING?.blessing?.tagMatchBoostMax, 3);
+    return 1 + step * Math.min(Math.max(0, Number(stale) || 0), max);
+}
+
 function poolForClass(classId) {
     if (!classId) return BLESSINGS;
     return BLESSINGS.filter((def) => blessingEligibleForClass(def, classId));
 }
 
-function pickNewDef(rng, depth, used, owned, maxRank, classId) {
+function pickNewDef(rng, depth, used, owned, maxRank, classId, stale = 0) {
     const weights = rarityWeights(depth);
     const poolAll = poolForClass(classId);
+    const boost = matchBoost(stale);
+    const weightOf = (def) => (blessingMatchesClass(def, classId) ? boost : 1);
     for (let attempt = 0; attempt < 24; attempt++) {
         const rarity = pickRarity(rng, depth);
         if (!(weights[rarity] > 0)) continue;
         const pool = poolAll.filter((def) => def.rarity === rarity
             && !used.has(def.id) && !owned.has(def.id));
-        if (pool.length) return rng.pick(pool);
+        if (pool.length) return rng.weighted(pool, weightOf);
     }
     const any = poolAll.filter((def) => !used.has(def.id) && !owned.has(def.id) && def.rarity !== 'curse');
-    return any.length ? rng.pick(any) : null;
+    return any.length ? rng.weighted(any, weightOf) : null;
 }
 
 /**
@@ -345,6 +371,7 @@ export function drawBlessingOptions(runtime, options = {}) {
     }
     const instances = runtime?.instances || [];
     const owned = new Map(instances.map((inst) => [inst.id, inst]));
+    const stale = Math.max(0, Number(runtime?.stats?.staleDraws) || 0);
     const used = new Set();
     const excluded = new Set(Array.isArray(options.excludeIds) ? options.excludeIds : []);
     for (const id of excluded) used.add(id);
@@ -372,7 +399,7 @@ export function drawBlessingOptions(runtime, options = {}) {
             if (!pushUpgrade()) break;
             continue;
         }
-        const def = pickNewDef(rng, depth, used, owned, cfg.maxRank, classId);
+        const def = pickNewDef(rng, depth, used, owned, cfg.maxRank, classId, stale);
         if (!def || excluded.has(def.id)) {
             if (!pushUpgrade()) break;
             continue;
@@ -412,6 +439,19 @@ export function drawBlessingOptions(runtime, options = {}) {
                 const index = replaceIndex >= 0 ? replaceIndex : (optionsOut.length > 1 ? 1 : 0);
                 optionsOut[index] = makeOption(def, 1, 'new', 0, rng);
             }
+        }
+    }
+    // 保底：候选至少一张与当前职业标签相关；连续未出时已在权重上提权，这里再兜底替换。
+    const relatedDef = (def) => blessingMatchesClass(def, classId);
+    const hasRelated = optionsOut.some((opt) => opt.kind === 'new' && relatedDef(BLESSING_BY_ID[opt.id]));
+    if (!hasRelated) {
+        const relatedPool = classPool.filter((def) => def.rarity !== 'curse'
+            && !used.has(def.id) && !owned.has(def.id) && relatedDef(def));
+        if (relatedPool.length) {
+            const def = rng.pick(relatedPool);
+            const replaceIndex = optionsOut.findIndex((opt) => opt.kind !== 'new' || !relatedDef(BLESSING_BY_ID[opt.id]));
+            const index = replaceIndex >= 0 ? replaceIndex : (optionsOut.length > 1 ? 1 : 0);
+            optionsOut[index] = makeOption(def, 1, 'new', 0, rng);
         }
     }
     return optionsOut.slice(0, count);
@@ -470,6 +510,9 @@ export function acquireBlessing(runtime, option, opts = {}) {
         timers: {},
     });
     runtime.stats.acquired++;
+    // 核心标签匹配则清零连续未出计数，否则累加供后续抽卡提权。
+    const match = blessingMatchesClass(def, runtime.classId || opts.classId || '');
+    runtime.stats.staleDraws = match ? 0 : Math.min(99, (runtime.stats.staleDraws || 0) + 1);
     recomputeBlessings(runtime);
     return {
         ok: true,
@@ -518,7 +561,8 @@ export function collectBlessingProcs(runtime, event, now = 0) {
     for (const proc of bucket) {
         const inst = runtime.instances[proc.instanceIndex];
         if (!inst) continue;
-        const key = `t${proc.atomIndex}`;
+        // 冷却键用稳定原子键，不依赖 atoms 数组顺序，避免数据调整顺序后串档。
+        const key = `t${proc.key}`;
         const nextAt = Number(inst.timers?.[key] || 0);
         if (now < nextAt) continue;
         out.push({ ...proc, timerKey: key });
@@ -544,7 +588,7 @@ export function tickBlessings(runtime, dtMs, now = 0) {
     for (const proc of runtime.snapshot.procs.onTick || []) {
         const inst = runtime.instances[proc.instanceIndex];
         if (!inst) continue;
-        const key = `t${proc.atomIndex}`;
+        const key = `t${proc.key}`;
         if (!inst.timers) inst.timers = {};
         const nextAt = Number(inst.timers[key] || 0);
         if (now < nextAt) continue;
@@ -592,6 +636,7 @@ export function serializeBlessingRuntime(runtime) {
         version: 1,
         seed: Number(runtime.seed) >>> 0,
         depth: Math.max(1, Math.round(Number(runtime.depth) || 1)),
+        classId: String(runtime.classId || ''),
         clockMs: Math.max(0, Math.round(Number(runtime.clockMs) || 0)),
         stats,
         instances: (runtime.instances || []).map((inst) => ({
@@ -615,6 +660,7 @@ export function restoreBlessingRuntime(raw) {
     const seed = Number(raw.seed) >>> 0;
     const runtime = createBlessingRuntime({ seed: seed || undefined, depth });
     runtime.seed = seed || runtime.seed;
+    runtime.classId = String(raw.classId || '');
     runtime.clockMs = Math.max(0, Math.round(Number(raw.clockMs) || 0));
     const stats = newStats();
     for (const key of Object.keys(stats)) {

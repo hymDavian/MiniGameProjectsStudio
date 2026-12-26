@@ -31,7 +31,7 @@ function anyInside(zones, x, y) {
 function rawWater(world, x, y) {
     return anyInside(world.terrain.water, x, y);
 }
-// R5-5：悬崖是绝对阻挡，除了斜坡口谁都上不去、下不来；英雄与部队读同一份。
+// R5-5：悬崖是绝对阻挡，走路只能走斜坡口；只有带位移的英雄冲锋技能可以翻过一道崖。英雄与部队走路读同一份。
 export function campaignCliffAt(world, x, y) {
     if (!world || !world.terrain || !world.terrain.cliff) return false;
     return anyInside(world.terrain.cliff, x, y);

@@ -97,7 +97,6 @@
       "path": "minigames/tieguanzhixia",
       "engine": "h5",
       "platforms": [
-        "233",
         "taptap"
       ],
       "platformLink": "vendor/platform",

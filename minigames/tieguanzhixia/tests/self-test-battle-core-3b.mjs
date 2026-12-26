@@ -517,22 +517,23 @@ async function runWorkerAITests() {
 // 说明：场景沿用 lead 的 3B probe（随机 seed 77777、stone=100、recruit shield、build tower；战役 level 2、同 p），
 // 但两模式都清空 neutralCamps，消除中立营地随机补员/击杀奖励带来的不可重复性（实测未清空时同源码连续 3 次 hash 不同）。
 // 下列快照是在共享内核接入前捕获并确认可重复；随机 t30 与 lead 的未固定种子 baseline 一致。
+// 2026-12 V1.5 铁冠阵营专精（箭塔造价折扣等）后重录随机 120s 确定性快照；战役基线未变。
 const RANDOM_3B_BASELINE = {
     t30: {
-        resources: { gold: 240, wood: 11, stone: 85, food: 48 },
-        economy: { delivered: { deliveredGold: 20, deliveredWood: 21, deliveredStone: 0, deliveredFood: 30 }, spent: { spentGold: 130, spentWood: 210, spentStone: 15, spentFood: 8 }, workerCap: 4, workers: 4, workerLosses: 0 },
-        develop: { done: [], projects: [{ id: 'arms-1', remaining: 18.65 }], trainMul: 1, recruitCostMul: 1, unitSpeedMul: 1, unitAttackMul: 1, keepLevel: 1 },
+        resources: { gold: 246, wood: 21, stone: 85, food: 48 },
+        economy: { delivered: { deliveredGold: 20, deliveredWood: 21, deliveredStone: 0, deliveredFood: 30 }, spent: { spentGold: 124, spentWood: 200, spentStone: 15, spentFood: 8 }, workerCap: 4, workers: 4, workerLosses: 0 },
+        develop: { done: [], projects: [{ id: 'arms-1', remaining: 15 }], trainMul: 1, recruitCostMul: 1, unitSpeedMul: 1, unitAttackMul: 1, keepLevel: 1 },
         training: [], builds: [], units: { playerSquad: 8, workers: 4, allies: 7, enemies: 0 }, stats: { recruited: 1, built: 1, kills: 0 }, cap: 8, elapsed: 30,
     },
     t60: {
-        resources: { gold: 370, wood: 77, stone: 60, food: 78 },
-        economy: { delivered: { deliveredGold: 40, deliveredWood: 57, deliveredStone: 0, deliveredFood: 60 }, spent: { spentGold: 155, spentWood: 270, spentStone: 40, spentFood: 8 }, workerCap: 4, workers: 4, workerLosses: 0 },
-        develop: { done: ['arms-1'], projects: [{ id: 'defense-1', remaining: 3.65 }], trainMul: 0.8, recruitCostMul: 1, unitSpeedMul: 1, unitAttackMul: 1, keepLevel: 1 },
-        training: [], builds: [], units: { playerSquad: 8, workers: 4, allies: 3, enemies: 0 }, stats: { recruited: 1, built: 1, kills: 0 }, cap: 8, elapsed: 60,
+        resources: { gold: 376, wood: 87, stone: 60, food: 78 },
+        economy: { delivered: { deliveredGold: 40, deliveredWood: 57, deliveredStone: 0, deliveredFood: 60 }, spent: { spentGold: 149, spentWood: 260, spentStone: 40, spentFood: 8 }, workerCap: 4, workers: 4, workerLosses: 0 },
+        develop: { done: ['arms-1', 'defense-1'], projects: [], trainMul: 0.8, recruitCostMul: 1, unitSpeedMul: 1, unitAttackMul: 1, keepLevel: 1 },
+        training: [], builds: [], units: { playerSquad: 8, workers: 4, allies: 3, enemies: 0 }, stats: { recruited: 1, built: 2, kills: 0 }, cap: 8, elapsed: 60,
     },
     t120: {
-        resources: { gold: 399, wood: 5, stone: 40, food: 138 },
-        economy: { delivered: { deliveredGold: 84, deliveredWood: 165, deliveredStone: 0, deliveredFood: 120 }, spent: { spentGold: 215, spentWood: 480, spentStone: 60, spentFood: 8 }, workerCap: 4, workers: 4, workerLosses: 0 },
+        resources: { gold: 405, wood: 15, stone: 40, food: 138 },
+        economy: { delivered: { deliveredGold: 84, deliveredWood: 165, deliveredStone: 0, deliveredFood: 120 }, spent: { spentGold: 209, spentWood: 470, spentStone: 60, spentFood: 8 }, workerCap: 4, workers: 4, workerLosses: 0 },
         develop: { done: ['arms-1', 'defense-1', 'economy-1'], projects: [{ id: 'arms-wader', remaining: 13.65 }], trainMul: 0.8, recruitCostMul: 1, unitSpeedMul: 1, unitAttackMul: 1, keepLevel: 1 },
         training: [], builds: [], units: { playerSquad: 8, workers: 4, allies: 0, enemies: 0 }, stats: { recruited: 1, built: 2, kills: 0 }, cap: 8, elapsed: 120,
     },
@@ -687,7 +688,7 @@ async function runBaselineTests() {
     await test('随机真实 120s（30/60/120s 快照）：资源/交付/花费/工人/workerCap/发展/训练/建造/单位/统计与 3B 前基线一致', () => {
         const actual = runRandomBaselineScenario();
         compareSnapshot(actual, RANDOM_3B_BASELINE, '随机基线');
-        eq(actual.t30.resources.gold, 240, '随机 t30 gold 与 lead 未固定种子 baseline 一致（该时点无中立补员，可重复）');
+        eq(actual.t30.resources.gold, 246, '随机 t30 gold 确定性可重复（铁冠专精后重录）');
     });
     await test('战役真实 120s（30/60/120s 快照）：资源/交付/花费/工人/发展/训练/分点招募/单位/统计与 3B 前基线一致', () => {
         const actual = runCampaignBaselineScenario();
@@ -696,9 +697,9 @@ async function runBaselineTests() {
     await test('C2 Phase4 ratio=20 新基线（不覆盖旧快照）：工人金 20% 入金库后随机/战役关键金/训练/花费/单位字段', () => {
         // 旧共享内核基线用 ratio=0 保留；默认 20% 下不重录全部 3B 快照，只锁定 Phase4 金库造成的关键字段变化。
         const random = runRandomBaselineScenario(0.2);
-        eq(random.t30.resources.gold, 236, 'ratio20 random t30 gold=236（旧 240）');
-        eq(random.t60.resources.gold, 362, 'ratio20 random t60 gold=362（旧 370）');
-        eq(random.t120.resources.gold, 383, 'ratio20 random t120 gold=383（旧 399）');
+        eq(random.t30.resources.gold, 242, 'ratio20 random t30 gold=242（铁冠专精后，旧 236）');
+        eq(random.t60.resources.gold, 368, 'ratio20 random t60 gold=368（旧 362）');
+        eq(random.t120.resources.gold, 389, 'ratio20 random t120 gold=389（旧 383）');
         eq(random.t120.economy.delivered.deliveredGold, 84, 'ratio20 random deliveredGold 仍 gross 84（与旧基线相同，不因金库减少）');
         // 说明：campaign-core 的 3B probe 与 C 段确定性场景不同（其报 t30 47/t60 1/t120 32 等）；本脚本锁定 C 场景自身 ratio20 实际值。
         const camp = runCampaignBaselineScenario(0.2);
@@ -886,10 +887,12 @@ async function runDevelopCoreTests() {
         eq(arms.nodes.length, 5, '铁冠 arms 应有 5 个节点（锁定差异前提）');
         // 计划了 arms-1（arms 已计划 1、剩余 4；另两条剩余 3/3）。
         const planned = (id) => id === 'arms-1';
-        deepEq(developCore.orderTechLines(w, 'balanced', { planned, balance: 'remaining' }).map((l) => l.id), ['arms', 'defense', 'economy'], '战役 remaining：arms 剩 4 最多 → arms 优先');
+        const defenseLine = lines.find((l) => l.id === 'defense');
+        eq(defenseLine.nodes.length, 5, 'V1.1 后城防 5 节点（含义勇所/工兵队）');
+        deepEq(developCore.orderTechLines(w, 'balanced', { planned, balance: 'remaining' }).map((l) => l.id), ['defense', 'arms', 'economy'], '战役 remaining：仅计划 arms-1 时城防剩 5 最多 → 城防优先');
         deepEq(developCore.orderTechLines(w, 'balanced', { planned, balance: 'done' }).map((l) => l.id), ['defense', 'economy', 'arms'], '随机 done：arms 已完成 1 最多 → 排最后（defense/economy 平手按本族顺序）');
         // 无计划：remaining arms(5) 优先；done 全 0 平手 → 本族顺序。二者在无计划时同序，但含义不同。
-        deepEq(developCore.orderTechLines(w, 'balanced', { planned: () => false, balance: 'remaining' }).map((l) => l.id), ['arms', 'defense', 'economy'], '无计划 remaining：arms 5 → 优先');
+        deepEq(developCore.orderTechLines(w, 'balanced', { planned: () => false, balance: 'remaining' }).map((l) => l.id), ['arms', 'defense', 'economy'], '无计划 remaining：军备/城防各 5 节点平手 → 本族线顺序');
         deepEq(developCore.orderTechLines(w, 'balanced', { planned: () => false, balance: 'done' }).map((l) => l.id), ['arms', 'defense', 'economy'], '无计划 done：全 0 平手 → 本族顺序');
         // 均衡 + 不传 plan（undefined）默认 remaining；非 balanced 时 balance 参数不影响固定纲领顺序。
         deepEq(developCore.orderTechLines(w, undefined, { planned, balance: 'done' }).map((l) => l.id), ['defense', 'economy', 'arms'], 'plan 缺省按 balanced + done');
@@ -1003,7 +1006,8 @@ async function runBattleOutcomeTests() {
         assert(/updateCampaignObjective/.test(campSrc) && /campaignVictoryCause/.test(campSrc), '战役目标定义/胜利原因仍由本模式提供');
         assert(/resolveBattleOutcome\(world, \{/.test(randomSrc), 'randomBattle.js 应调用 resolveBattleOutcome(world, {...})');
         assert(/finish: finishBattle/.test(randomSrc), '随机 finish 仍是 finishBattle（报告字段不变）');
-        assert(/enemyBuildings/.test(randomSrc) && /keep && !keep\.alive/.test(randomSrc), '随机胜负定义（拆完敌方建筑/王城被毁）仍由本模式提供');
+        assert(/evaluateRandomBattleOutcome/.test(randomSrc), '随机胜负评估走 randomBattleVictory.evaluateRandomBattleOutcome');
+        assert(/randomBattleVictory\.js/.test(randomSrc), '随机胜负规则在 randomBattleVictory 模块');
         assert(/if \(world\.outcome\) return;/.test(randomSrc.slice(randomSrc.indexOf('function finishBattle('))), 'finishBattle 自身仍保留 outcome 防重入保护');
     });
     await test('随机真实 destroy-all：敌方建筑全毁 → victory（只结算一次、report/objective/feedback 正确）；再更新不重复结算', () => {

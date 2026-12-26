@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05 · 设计系统 ·《铁冠之下》UI 优化设计</title>
+<link rel="stylesheet" href="assets/ironcrown.css">
+</head>
+<body>
+<div class="sheet">
+
+  <header class="sheet-head">
+    <div>
+      <div class="sheet-kicker">IRON CROWN · BATTLEFIELD COMMAND DESK · 05 / 07</div>
+      <h1 class="sheet-title">UI 组件库与设计规范</h1>
+      <p class="sheet-sub">深蓝黑钢为骨、旧金为令、军团绿为执行、赤铜红为警戒。一套令牌覆盖全部战斗与城务界面。</p>
+    </div>
+    <div class="sheet-meta">
+      基准画布 <b>844 × 390 (横屏)</b><br>
+      栅格 <b>4px 基础 / 8pt 节奏</b><br>
+      对比度 <b>正文 ≥ 7:1 · 标签 ≥ 4.5:1</b>
+    </div>
+  </header>
+
+  <nav class="pill-tabs">
+    <a href="#color">01 色彩</a><a href="#type">02 字体</a><a href="#layout">03 尺寸与安全区</a>
+    <a href="#button">04 按钮</a><a href="#surface">05 面板与容器</a><a href="#atom">06 原子组件</a><a href="#icon">07 图标</a>
+  </nav>
+
+  <!-- 01 色彩 -->
+  <section id="color" class="note-card" style="padding:16px 18px">
+    <h3>01 · 色彩令牌 · 战场指挥台四主色</h3>
+    <p>底色不着纯黑（手机强光下发脏），用带蓝调的黑钢；信息层永远比场景亮 1–2 档；敌我用色温（冷钢蓝 / 暗赤铜）而非纯红对纯绿。</p>
+    <div class="swatches" style="margin:12px 0">
+      <div class="swatch"><div class="chip" data-hex="#070C14" style="background:#070C14"></div><div class="info"><b>深钢 · 950</b><span>--steel-950 / 遮罩、最深底</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#0C1420" style="background:#0C1420"></div><div class="info"><b>深钢 · 900</b><span>--steel-900 / 主面板底</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#111C2B" style="background:#111C2B"></div><div class="info"><b>深钢 · 850</b><span>--steel-850 / 次级面板</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#18263A" style="background:#18263A"></div><div class="info"><b>深钢 · 800</b><span>--steel-800 / 卡片、按钮</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#26384E" style="background:#26384E"></div><div class="info"><b>钢边 · 700</b><span>--steel-700 / 内描边</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#3A4F66" style="background:#3A4F66"></div><div class="info"><b>钢光 · 600</b><span>--steel-600 / 铆钉、高光</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#F4E3B8" style="background:#F4E3B8;color:#111C2B"></div><div class="info"><b>旧金 · 100</b><span>--gold-100 / 徽章、主标题</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#E0BE78" style="background:#E0BE78;color:#111C2B"></div><div class="info"><b>旧金 · 300</b><span>--gold-300 / 激活、强调</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#C29A4E" style="background:#C29A4E;color:#111C2B"></div><div class="info"><b>旧金 · 500</b><span>--gold-500 / 主线、描边</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#7D5F2C" style="background:#7D5F2C"></div><div class="info"><b>旧金 · 700</b><span>--gold-700 / 暗金、禁用边</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#7CC49A" style="background:#7CC49A;color:#111C2B"></div><div class="info"><b>军团绿 · 300</b><span>--legion-300 / 我方、成功</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#4E9A71" style="background:#4E9A71;color:#111C2B"></div><div class="info"><b>军团绿 · 500</b><span>--legion-500 / 执行中</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#28563E" style="background:#28563E"></div><div class="info"><b>军团绿 · 700</b><span>--legion-700 / 绿底</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#E8836C" style="background:#E8836C;color:#111C2B"></div><div class="info"><b>赤铜红 · 300</b><span>--copper-300 / 警示、敌方</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#B34C3A" style="background:#B34C3A"></div><div class="info"><b>赤铜红 · 500</b><span>--copper-500 / 阻断、危险</span></div></div>
+      <div class="swatch"><div class="chip" data-hex="#5E241C" style="background:#5E241C"></div><div class="info"><b>赤铜红 · 700</b><span>--copper-700 / 红底</span></div></div>
+    </div>
+    <table class="spec-table">
+      <tr><th>语义</th><th>前景 / 背景</th><th>对比度</th><th>使用场景</th></tr>
+      <tr><td>正文主</td><td><code>#F2ECE0</code> / <code>#0C1420</code></td><td>14.6 : 1</td><td>卡牌正文、台账、战报</td></tr>
+      <tr><td>旧金强调</td><td><code>#E0BE78</code> / <code>#0C1420</code></td><td>9.7 : 1</td><td>标题、按钮、军令回执</td></tr>
+      <tr><td>军团绿</td><td><code>#7CC49A</code> / <code>#0C1420</code></td><td>8.4 : 1</td><td>占领、城主执行中、成功</td></tr>
+      <tr><td>赤铜红</td><td><code>#E8836C</code> / <code>#0C1420</code></td><td>6.6 : 1</td><td>敌方、受阻、危险操作</td></tr>
+      <tr><td>次要说明</td><td><code>#8B9AA8</code> / <code>#0C1420</code></td><td>5.3 : 1</td><td>提示、冷却、禁用原因</td></tr>
+    </table>
+    <p style="margin:10px 0 0;font-size:10px;color:#8B9AA8">护栏：信息层饱和度 85–100% &gt; 单位 60–75% &gt; 背景 30–45%；纯色大色块不得覆盖战场中央。</p>
+  </section>
+
+  <!-- 02 字体 -->
+  <section id="type" class="note-card" style="padding:16px 18px">
+    <h3>02 · 字体与字阶</h3>
+    <p>中文：<span class="inline-code">PingFang SC / Microsoft YaHei / Noto Sans CJK SC</span>；数字与军事编号：<span class="inline-code">DIN Alternate / Barlow Condensed</span>（等宽数字 <span class="inline-code">tabular-nums</span>，资源跳动不抖）。</p>
+    <table class="spec-table" style="margin-top:10px">
+      <tr><th>层级</th><th>字号 / 字重 / 行高</th><th>字距</th><th>用途</th><th>现状对照</th></tr>
+      <tr><td>仪式主标题</td><td><b>25px / 900 / 1.2</b></td><td>.10em</td><td>「战役胜利」「战线失守」</td><td>现 20px / 700</td></tr>
+      <tr><td>页面标题</td><td><b>13px / 800 / 1.3</b></td><td>.06em</td><td>抽屉标题、大厅标题</td><td>现 12px / 700</td></tr>
+      <tr><td>核心数值</td><td><b>14–20px / 800 / 1.1</b></td><td>.02em</td><td>战勋、评级、资源</td><td>现 12px</td></tr>
+      <tr><td>按钮 / 标签</td><td><b>11px / 600–700 / 1.3</b></td><td>.03em</td><td>军令按钮、Tab、胶囊</td><td>现 9–10px</td></tr>
+      <tr><td>正文</td><td><b>10–11px / 400 / 1.55</b></td><td>0</td><td>执行预案、战报、台账</td><td>现 10px / 1.4</td></tr>
+      <tr><td>辅助 / 说明</td><td><b>9px / 400 / 1.35</b></td><td>.02em</td><td>冷却、状态脚注（<b>非关键操作不低于 10px</b>）</td><td>现 8–9px</td></tr>
+    </table>
+  </section>
+
+  <!-- 03 尺寸与安全区 -->
+  <section id="layout" class="note-card" style="padding:16px 18px">
+    <h3>03 · 尺寸、间距与安全区</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start">
+      <div>
+        <table class="spec-table">
+          <tr><th>基准画布</th><td>844 × 390 逻辑 px（@2x 1688×780，@3x 2532×1170）</td></tr>
+          <tr><th>安全区</th><td>左右 8px，上下 6px（避让圆角与摄像头）</td></tr>
+          <tr><th>基础单位</th><td>4px；间距阶梯 <span class="inline-code">4 / 8 / 12 / 16 / 24</span></td></tr>
+          <tr><th>圆角</th><td>面板 6px · 按钮 4px · 胶囊 3px · 徽章 2px</td></tr>
+          <tr><th>边框</th><td>外 1px 旧金 52% + 内 1px 钢色 + 顶部 1px 金压线</td></tr>
+          <tr><th>触控热区</th><td>核心 ≥ 40×40px，次级 ≥ 32×28px，间距 ≥ 4px</td></tr>
+          <tr><th>顶栏 / 左列 / 底坞</th><td>28px / 112px / 3×40px</td></tr>
+          <tr><th>抽屉上限</th><td>宽 452–472px，高 ≤ 70% 视口（273px）</td></tr>
+        </table>
+      </div>
+      <div>
+        <div style="font-size:10px;color:#E0BE78;font-weight:700;margin-bottom:6px">操作区避让图（1:2 缩略）</div>
+        <div style="width:422px;height:195px;position:relative;border:1px solid rgba(194,154,78,.5);background:#36483B;overflow:hidden">
+          <img src="assets/battlefield.svg" style="width:422px;height:195px;opacity:.55">
+          <div style="position:absolute;left:4px;top:3px;width:414px;height:14px;background:rgba(194,154,78,.22);border:1px dashed #E0BE78;font-size:8px;color:#F4E3B8;display:grid;place-items:center">顶栏 28px</div>
+          <div style="position:absolute;left:4px;top:20px;width:56px;height:83px;background:rgba(194,154,78,.16);border:1px dashed #E0BE78;font-size:8px;color:#F4E3B8;display:grid;place-items:center;text-align:center">左列<br>112px</div>
+          <div style="position:absolute;left:4px;top:110px;width:76px;height:82px;background:rgba(124,196,154,.24);border:1px dashed #7CC49A;font-size:8px;color:#E5F3EA;display:grid;place-items:center">摇杆区<br>零遮挡</div>
+          <div style="position:absolute;right:4px;top:110px;width:116px;height:82px;background:rgba(124,196,154,.24);border:1px dashed #7CC49A;font-size:8px;color:#E5F3EA;display:grid;place-items:center">技能 / 交互区<br>零遮挡</div>
+          <div style="position:absolute;left:181px;top:171px;width:60px;height:20px;background:rgba(224,190,120,.3);border:1px dashed #F4E3B8;font-size:8px;color:#F4E3B8;display:grid;place-items:center">3×40</div>
+          <div style="position:absolute;left:88px;top:40px;width:222px;height:125px;border:1px solid rgba(124,196,154,.7);font-size:9px;color:#E5F3EA;display:grid;place-items:center">英雄主视窗 444 × 250<br>始终无遮挡</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 按钮 -->
+  <section id="button" class="note-card" style="padding:16px 18px">
+    <h3>04 · 按钮层级与状态矩阵</h3>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
+      <div class="steel" style="padding:10px"><div style="font-size:9px;color:#8B9AA8;margin-bottom:6px">PRIMARY · 主行动</div><button class="btn primary">钤印下达</button></div>
+      <div class="steel" style="padding:10px"><div style="font-size:9px;color:#8B9AA8;margin-bottom:6px">SECONDARY · 次行动</div><button class="btn">再来一次</button></div>
+      <div class="steel" style="padding:10px"><div style="font-size:9px;color:#8B9AA8;margin-bottom:6px">LEGION · 战术/执行</div><button class="btn legion">跟随英雄</button></div>
+      <div class="steel" style="padding:10px"><div style="font-size:9px;color:#8B9AA8;margin-bottom:6px">DANGER · 危险/受阻</div><button class="btn danger">撤军结算</button></div>
+    </div>
+    <table class="spec-table">
+      <tr><th>状态</th><th>视觉处理</th><th>反馈时长</th><th>附加规则</th></tr>
+      <tr><td><b>Default</b></td><td>对应层级底色 + 1px 旧金描边</td><td>—</td><td>主按钮每屏最多 1 个</td></tr>
+      <tr><td><b>Hover / Focus</b></td><td>亮度 +8%，外阴影 0 0 10px 金 25%</td><td>80ms</td><td>键盘焦点 2px <code>#E0BE78</code> 描边</td></tr>
+      <tr><td><b>Pressed</b></td><td><code>scale(.965)</code> + 内阴影加深 + 轻微金属点击音</td><td>60ms</td><td>pointerdown 即响应，不等抬手</td></tr>
+      <tr><td><b>Active / 选中</b></td><td>旧金实底或军团绿描边 + 左上 2px 金三角</td><td>120ms</td><td>同组互斥</td></tr>
+      <tr><td><b>Disabled</b></td><td><code>opacity .42</code>、去饱和，<b>不隐藏</b></td><td>—</td><td>必须给 <code>title</code> / 悬停原因（如「机动兵力不足」）</td></tr>
+      <tr><td><b>Cooldown</b></td><td>扇形遮罩 + 剩余秒数等宽数字</td><td>每 0.1s</td><td>保留图标与尺寸，不重排</td></tr>
+      <tr><td><b>Loading</b></td><td>旋转钢齿 + 「执行中」</td><td>—</td><td>禁用重复点击，超时 3s 给出提示</td></tr>
+    </table>
+  </section>
+
+  <!-- 05 容器 -->
+  <section id="surface" class="note-card" style="padding:16px 18px">
+    <h3>05 · 面板、弹窗、抽屉、Toast 与印章</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div style="padding:10px;background:rgba(7,12,20,.4);border-radius:4px">
+        <div style="font-size:9px;color:#8B9AA8;margin-bottom:8px">钢制面板 · 铆钉版</div>
+        <div class="steel rivets" style="padding:10px"><div style="font-size:11px;color:#F4E3B8;font-weight:700">河湾林场 · 已占领</div><div style="font-size:9px;color:#C3CBD1;margin-top:3px">城主派工中 · 驻守 0/5</div></div>
+      </div>
+      <div style="padding:10px;background:rgba(7,12,20,.4);border-radius:4px">
+        <div style="font-size:9px;color:#8B9AA8;margin-bottom:8px">军令回执 Toast</div>
+        <div class="steel" style="padding:8px;display:flex;gap:8px;align-items:center;border-color:#E0BE78">
+          <div style="width:22px;height:22px;border:1.5px solid #E8836C;display:grid;place-items:center;color:#E8836C;font-weight:900;transform:rotate(-8deg)">令</div>
+          <div style="font-size:10px;color:#F4E3B8">军令已下达 · 进攻敌军前哨<br><span style="font-size:8px;color:#8B9AA8">城主 0.2s 接令</span></div>
+        </div>
+      </div>
+      <div style="padding:10px;background:rgba(7,12,20,.4);border-radius:4px">
+        <div style="font-size:9px;color:#8B9AA8;margin-bottom:8px">评级印章 / 徽章</div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:44px;height:44px;border:2px solid #E0BE78;border-radius:50%;display:grid;place-items:center;transform:rotate(10deg);background:rgba(125,95,44,.25);font-family:var(--font-num);font-size:22px;font-weight:900;color:#F4E3B8">S</div>
+          <span class="tag green">执行中</span><span class="tag gold">待转编</span><span class="tag copper">卡住了</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 原子组件 -->
+  <section id="atom" class="note-card" style="padding:16px 18px">
+    <h3>06 · 原子组件</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <div>
+        <div style="font-size:10px;color:#E0BE78;font-weight:700;margin-bottom:8px">资源胶囊 / 状态灯</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+          <span class="pill gold-edge"><span class="val">99,729</span><span class="delta">+45</span></span>
+          <span class="pill"><span class="val">9,974</span></span>
+          <span class="pill"><span class="val">4 / 16</span></span>
+        </div>
+        <div style="display:flex;gap:8px;font-size:10px;color:#C3CBD1;align-items:center">
+          <span><i class="dot green pulse"></i> 执行中</span><span><i class="dot gold"></i> 待处理</span><span><i class="dot copper"></i> 受阻</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;color:#E0BE78;font-weight:700;margin-bottom:8px">进度条 / 编制滑块</div>
+        <div class="bar hp" style="margin-bottom:6px"><i style="width:82%"></i></div>
+        <div class="bar gold" style="margin-bottom:6px"><i style="width:68%"></i></div>
+        <div class="bar copper" style="margin-bottom:8px"><i style="width:34%"></i></div>
+        <div style="height:8px;background:#070C14;border:1px solid rgba(194,154,78,.4);border-radius:2px;position:relative">
+          <i style="position:absolute;left:0;top:0;bottom:0;width:25%;background:linear-gradient(90deg,#28563E,#4E9A71)"></i>
+          <i style="position:absolute;left:25%;top:-3px;width:10px;height:12px;border-radius:2px;background:#E0BE78;border:1px solid #0C1420"></i>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;color:#E0BE78;font-weight:700;margin-bottom:8px">Tab / 分页器 / 开关</div>
+        <div style="display:flex;gap:4px;margin-bottom:8px"><button class="btn sm primary">总览</button><button class="btn sm ghost">部队</button><button class="btn sm ghost">发展</button></div>
+        <div style="display:flex;gap:6px;align-items:center;font-size:10px;color:#C3CBD1">
+          <button class="btn sm ghost" style="width:24px;padding:0">‹</button><span style="font-family:var(--font-num);color:#E0BE78">战报 1 / 3</span><button class="btn sm ghost" style="width:24px;padding:0">›</button>
+          <span style="margin-left:auto;width:32px;height:16px;border-radius:8px;background:#4E9A71;border:1px solid #7CC49A;position:relative"><i style="position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#F4E3B8"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 图标 -->
+  <section id="icon" class="note-card" style="padding:16px 18px">
+    <h3>07 · 图标规范 · 2px 剪影风，最小 24px</h3>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:10px">
+      <div class="steel" style="padding:8px;text-align:center"><div style="font-size:18px;color:#7CC49A">➤</div><div style="font-size:10px;color:#F4E3B8">行军</div><div style="font-size:8px;color:#8B9AA8">箭头 · 绿</div></div>
+      <div class="steel" style="padding:8px;text-align:center"><div style="font-size:18px;color:#E8836C">⚔</div><div style="font-size:10px;color:#F4E3B8">交战</div><div style="font-size:8px;color:#8B9AA8">双剑 · 赤铜</div></div>
+      <div class="steel" style="padding:8px;text-align:center"><div style="font-size:18px;color:#E0BE78">▣</div><div style="font-size:10px;color:#F4E3B8">补给</div><div style="font-size:8px;color:#8B9AA8">货箱 · 金</div></div>
+      <div class="steel" style="padding:8px;text-align:center"><div style="font-size:18px;color:#C3CBD1">⟳</div><div style="font-size:10px;color:#F4E3B8">待转编</div><div style="font-size:8px;color:#8B9AA8">循环 · 钢</div></div>
+      <div class="steel" style="padding:8px;text-align:center"><div style="font-size:18px;color:#E8836C">?</div><div style="font-size:10px;color:#F4E3B8">卡住了</div><div style="font-size:8px;color:#8B9AA8">问号 · 闪烁</div></div>
+    </div>
+    <p style="font-size:10px;color:#8B9AA8;margin:0">守备/机动用<b style="color:#E0BE78">盾形章 / 旗形章</b>叠在单位头顶，不占用兵种颜色；兵种靠剪影识别（方盾 / 弧弓 / 斜枪），缩到 40px 仍可读。</p>
+  </section>
+
+  <footer class="sheet-foot">
+    <span>《铁冠之下》UI 优化设计 · 设计系统 · 仅设计稿，不含运行时代码修改</span>
+    <span><a href="00-cover.html">返回总览</a> · <a href="06-motion-storyboard.html">下一页：动画分镜 →</a></span>
+  </footer>
+</div>
+</body>
+</html>

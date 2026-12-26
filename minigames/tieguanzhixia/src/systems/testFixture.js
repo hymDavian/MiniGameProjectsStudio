@@ -20,9 +20,9 @@ export const TEST_FIXTURE_LEVEL_ID = 6;
 const PRESET = {
     gold: 99999, wood: 9999, stone: 300, food: 200,
     kingOrders: 9,
-    cap: 40, workerCap: 12,
+    cap: 52, workerCap: 12,
     consumableEach: 3,
-    allyPerKind: 2,
+    allyPerKind: 1,
     workers: 4,
 };
 
