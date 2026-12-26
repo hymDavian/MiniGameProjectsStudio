@@ -74,7 +74,7 @@ const version = createProfile('sorceress').version;
 const classList = [...classes.keys()].join('、');
 check(classList === 'sorceress、paladin、berserker、druid', `A1 职业基线变动：${classList}`);
 check(version === 7 && slot.version === 3 && cloud.version === 3, 'A1 档案/槽负载版本变动');
-check(uniques.size === 20 && sets.size === 5 && pieces.size === 16, 'A1 暗金/套装/部件数量变动');
+check(uniques.size === 33 && sets.size === 6 && pieces.size === 24, 'A1 暗金/套装/部件数量变动');
 check(runes.size === 33 && gems.size === 6 && GEM_TIER_NAMES.length === 5, 'A1 材料基线变动');
 check(TUNING.monster.maxDepth === 99, 'A1 层数上限变动');
 
@@ -107,7 +107,7 @@ for (const cls of CLASSES) {
     for (const skill of cls.skills) {
         const owner = `${cls.id}/${skill.id}`;
         const branches = index(`${owner} 分支`, skill.branches, 'id');
-        check(branches.size === 2 && branches.has('original'), `${owner} 缺原路线或双分支不符`);
+        check(branches.size >= 2 && branches.has('original'), `${owner} 缺原路线或分支数不符`);
         const key = skillIconKey(cls.id, skill.id);
         const path = artPath(key);
         const asset = path ? statSync(file(path), { throwIfNoEntry: false }) : null;
@@ -258,13 +258,27 @@ function probeAbility(def, a) {
     for (const entry of m.abilities) entry.timer = 0;
     ctx.updateBoss(run, m, 1, 0.001, 35);
     switch (a.id) {
-        case 'fan': return shots.length === a.count && shots.every(p => p.owner === 'monster' && p.parts[0].amount > 0);
+        case 'fan': {
+            // 扇形弹幕先进入前摇预警；推到前摇结束后再校验弹幕数量。
+            if (!m.fanWindup) return false;
+            const tele = a.telegraph || 600;
+            ctx.time += tele;
+            ctx.updateBoss(run, m, tele, tele / 1000, 35);
+            return shots.length === a.count && shots.every(p => p.owner === 'monster' && p.parts[0].amount > 0);
+        }
         case 'summon': return monsters.has(a.monster) && run.monsters.length === a.count
             && run.monsters.every(add => add.key === a.monster && add.summonedBy === m.id);
-        case 'charge':
+        case 'charge': {
+            // 前摇阶段：先进入 chargeWindup 锁定朝向与距离，尚未突进；过完前摇才提交 dash。
+            if (!m.chargeWindup || m.dash) return false;
+            const tele = m.chargeWindup;
+            ctx.time += tele;
+            ctx.updateBoss(run, m, tele, tele / 1000, 35);
             if (!m.dash) return false;
-            ctx.updateBoss(run, m, 16, 0.016, 35);
+            // 推进突进帧直到命中玩家。
+            ctx.updateBoss(run, m, 16, 0.05, 35);
             return m.dash.hitPlayer && hits[0] > 0;
+        }
         case 'water_prison':
             ctx.updateBossZones(run, 16);
             return run.slowed && hits[0] > 0 && run.bossZones[0]?.radius === a.radius;
@@ -302,7 +316,7 @@ if (world.damageMonster.toString().includes('`element.${element}`')) {
     for (const element of Object.keys(ELEMENTS)) {
         const key = `element.${element}`;
         if (element === 'physical' || Object.hasOwn(BLESSING_ATOMS, key)) continue;
-        if (['magic', 'holy'].includes(element)) notes.push(`非物理伤害动态查询 ${key}，无对应原子，按 0 加成处理。`);
+        if (['magic', 'holy', 'nature'].includes(element)) notes.push(`非物理伤害动态查询 ${key}，无对应原子，按 0 加成处理。`);
         else errors.push(`伤害查询未知祝福原子 ${key}`);
     }
 }
@@ -341,6 +355,8 @@ table('祝福原子', ['key', '名称', '属性字段', '配方与共鸣引用�
 }));
 
 // 属性型原子和查询型原子分开汇总。用未满血的相同面板对比真实药水入口。
+// 药引走属性汇总链路（stats.potionPower），单路加算：回复量 = 基础 × (1 + potionPower/100)，
+// 不再从祝福查询表取值，避免双读叠加。
 function potionGain(withBlessing) {
     const profile = createProfile('sorceress');
     const runtime = blessings.createBlessingRuntime({ seed: 42 });
@@ -353,7 +369,10 @@ function potionGain(withBlessing) {
 }
 const control = potionGain(false);
 const guided = potionGain(true);
-if (guided.gain === control.gain) notes.push(`药引 potion_guide：满血上限 1000、初始生命 1，未选/选 1 级分别回复 ${control.gain}/${guided.gain}。派生 potionPower=${guided.power}，查询 vital.potionPower=${guided.query}；药水未吃到加成。`);
+check(guided.gain > control.gain, `药引 potion_guide 未提高药水回复：未选/选 1 级回复 ${control.gain}/${guided.gain}`);
+const expectedGuided = Math.round(control.gain * (1 + guided.power / 100));
+check(guided.gain === expectedGuided, `药引 potion_guide 回复量与属性汇总不一致：实际 ${guided.gain}，预期 ${expectedGuided}（potionPower=${guided.power}，查询表=${guided.query}）`);
+if (guided.gain !== control.gain) notes.push(`药引 potion_guide：满血上限 1000、初始生命 1，未选/选 1 级分别回复 ${control.gain}/${guided.gain}；属性汇总 potionPower=${guided.power}，单路加算生效。`);
 
 const counts = `职业 ${classes.size}，技能 ${skills.size} / 分支 ${skillRows.length} / 图标 ${icons.size}，底材 ${bases.size}，暗金 ${uniques.size}，套装 ${sets.size} / 部件 ${pieces.size}，符文之语 ${words.size}，符文 ${runes.size}，宝石 ${gems.size}×${GEM_TIER_NAMES.length}，怪物 ${monsters.size}，首领 ${bosses.size} / 能力 ${BOSSES.flatMap(b => b.abilities).length} 条 ${abilityIds.size} 种，祝福 ${BLESSINGS.length} / 原子 ${atomUses.size} 种被引用、目录 ${Object.keys(BLESSING_ATOMS).length} 种。`;
 console.log(counts);

@@ -1735,6 +1735,24 @@ function drawEffects(ctx, run) {
                 ctx.fill();
             }
             ctx.globalCompositeOperation = 'source-over';
+        } else if (e.type === 'charge_telegraph') {
+            // 首领冲锋车道：前摇内沿锁定朝向展开窄锥形危险区，半径 = 突进距离。
+            const half = e.coneHalf || (20 * Math.PI / 180);
+            const r = e.radius;
+            ctx.translate(e.x, e.y);
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.arc(0, 0, r, e.angle - half, e.angle + half);
+            ctx.closePath();
+            ctx.fillStyle = rgba(e.color, t * 0.12);
+            ctx.fill();
+            ctx.setLineDash([8, 6]);
+            ctx.strokeStyle = rgba(e.color, 0.35 + t * 0.45);
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.globalCompositeOperation = 'source-over';
         } else if (e.type === 'nova') {
             const radius = e.radius * (1.15 - t * 0.7);
             ctx.strokeStyle = rgba(e.color, t * 0.8);

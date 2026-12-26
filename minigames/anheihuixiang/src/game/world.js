@@ -92,6 +92,7 @@ import {
     noteBlessingExtra, noteBlessingReroll, releaseBlessings, tickBlessings,
     restoreBlessingRuntime,
 } from './blessings.js';
+import { dispatchItemEffects, registerItemEffectHandler } from './itemEffects.js';
 import {
     clearAllRunCheckpoints, clearRunCheckpoint, loadRunCheckpoint, loadRunCheckpointSummary,
     saveRunCheckpoint,
@@ -172,6 +173,8 @@ function combatLog(...args) {
 // 伤害回血飘字：同批（短窗口内多次命中）合并一条；合并后实际回血超过该值才显示。
 const HEAL_FLOAT_MERGE_MS = 160;
 const HEAL_FLOAT_MIN_POINTS = 10;
+// B1a：叠审判标记的代表神圣技能来源。
+const HOLY_MARK_SOURCES = ['holy_bolt', 'smite_charge'];
 
 export class WorldSystem {
     constructor() {
@@ -232,6 +235,25 @@ export class WorldSystem {
         this.demoActive = false;
         // 挑战榜提交串行化：避免同一局多次结算时状态互相覆盖。
         this.challengeSubmitChain = Promise.resolve();
+        // B3 机制暗金执行器绑定（注册表描述在 itemEffects.js，执行器在本层）。
+        this.registerItemEffectHandlers();
+    }
+
+    /** 绑定机制暗金执行器；handler 首参为 WorldSystem 实例，委托到原型方法。 */
+    registerItemEffectHandlers() {
+        registerItemEffectHandler('ember_reaper', (w, run, ctx) => w.fxEmberReaper(run, ctx));
+        registerItemEffectHandler('chain_relic', (w, run, ctx) => w.fxChainRelic(run, ctx));
+        registerItemEffectHandler('ash_veil', (w, run) => w.fxAshVeil(run));
+        registerItemEffectHandler('judge_circlet', (w, run, ctx) => w.fxJudgeCirclet(run, ctx));
+        registerItemEffectHandler('retort_grip', (w, run) => w.fxRetortGrip(run));
+        registerItemEffectHandler('sanctuary_signet', (w, run) => w.fxSanctuarySignet(run));
+        registerItemEffectHandler('blood_ring', (w, run) => w.fxBloodRing(run));
+        registerItemEffectHandler('skull_splitter', (w, run, ctx) => w.fxSkullSplitter(run, ctx));
+        registerItemEffectHandler('giant_bane', (w, run, ctx) => w.fxGiantBane(run, ctx));
+        registerItemEffectHandler('pack_call', (w, run) => w.fxPackCall(run));
+        registerItemEffectHandler('moss_carapace', (w, run) => w.fxMossCarapace(run));
+        registerItemEffectHandler('spring_root', (w, run) => w.fxSpringRoot(run));
+        registerItemEffectHandler('grab_line', (w, run) => w.fxGrabLine(run));
     }
 
     /** 兼容热重载或旧内存状态：缺少排行榜字段时补齐，不回写角色存档。 */
@@ -3600,7 +3622,7 @@ export class WorldSystem {
         // 祝福运行时独立于地图随机流；跨层时复用同一个对象，其余新远征重新生成。
         const runtime = options.carry?.blessings && typeof options.carry.blessings === 'object'
             ? options.carry.blessings
-            : createBlessingRuntime({ seed: hashString(`${seed}|blessing|v1`), depth: d });
+            : createBlessingRuntime({ seed: hashString(`${seed}|blessing|v1`), depth: d, classId: profile.classId });
         runtime.depth = d;
         let initialGold = 0;
         let newDiscoveries = 0;
@@ -3709,12 +3731,18 @@ export class WorldSystem {
             elapsed: 0,
             startTime: Date.now(),
             lastDamageSource: '',
+            lastDamageElement: 'physical',
+            lastDamageAction: '',
+            runDrops: [],
             blessings: runtime,
             blessingNewDiscoveries: newDiscoveries,
             blessingDeathPreventUsed: false,
             blessingShrines: 0,
             // 狂战击杀成长：本 run 内生命上限累计百分比点，回营/死亡归零。
             bloodbathHpPct: 0,
+            // B1b 狂战血怒层：本 run 内叠层与到期时间，不进角色档案。
+            rageStacks: 0,
+            rageUntil: 0,
             // 圣骑自动祝福：记录上一次已发放祭坛的层，避免同层重复弹出。
             paladinBlessingDepth: options.carry?.paladinBlessingDepth || 0,
             // 余烬复燃：每局只允许一次，状态只随 run 存在，不写角色档案。
@@ -4454,6 +4482,9 @@ export class WorldSystem {
             elapsed: 0,
             startTime: 0,
             lastDamageSource: '',
+            lastDamageElement: 'physical',
+            lastDamageAction: '',
+            runDrops: [],
         };
         this.spawnDungeon(run);
         this.quests.beginRun(run);
@@ -4550,7 +4581,7 @@ export class WorldSystem {
     }
 
     /** 在指定普通房间生成一支小怪；写入可重刷标记，供空房延迟重刷复用。 */
-    spawnRoomPack(run, room, roomIndex) {
+    spawnRoomPack(run, room, roomIndex, opts = {}) {
         const cfg = TUNING.monster;
         const { rng, depth, map } = run;
         const pool = MONSTERS.filter((m) => m.minDepth <= depth);
@@ -4561,6 +4592,7 @@ export class WorldSystem {
             cfg.eliteChanceMax,
             cfg.eliteChanceBase + depth * cfg.eliteChancePerDepth,
         );
+        let spawned = 0;
         for (let i = 0; i < count; i++) {
             const template = rng.weighted(pool, (m) => m.weight);
             const pos = this.randomPointInRoom(rng, room);
@@ -4571,7 +4603,10 @@ export class WorldSystem {
             m.roomIndex = roomIndex;
             m.respawnable = true;
             run.monsters.push(m);
+            spawned++;
         }
+        // 自动重刷属于后台行为，给出一次低调提示，让玩家知道空房已重新聚集怪物。
+        if (opts.respawned && spawned > 0) this.toast('怪物重新聚集在附近房间', 'info');
     }
 
     /** 可重刷小怪判定：排除 Boss、召唤物、任务怪与训练木桩。 */
@@ -4589,6 +4624,18 @@ export class WorldSystem {
         ));
     }
 
+    /** 自动重刷需要避开的可交互目标：随机事件、神殿、各类宝箱。 */
+    static RESPAWN_LOCKED_KINDS = ['random_event', 'blessing_shrine', 'hidden_chest', 'cursed_chest', 'chest'];
+
+    /** 房间内是否还有未领取的事件 / 神殿 / 宝箱；这类房间不自动重刷小怪，避免刷怪抢占交互。 */
+    roomHasPendingInterest(run, roomIndex) {
+        return (run.interactables || []).some((entry) => {
+            if (entry.available === false || entry.state === 'done') return false;
+            if (!WorldSystem.RESPAWN_LOCKED_KINDS.includes(entry.kind)) return false;
+            return this.roomIndexAt(run.map, entry.x, entry.y) === roomIndex;
+        });
+    }
+
     /** 已清空的普通房间：玩家离开且不在该房间，延迟一段时间后重新刷新小怪。 */
     updateRoomRespawn(run) {
         const cfg = TUNING.monster;
@@ -4600,6 +4647,8 @@ export class WorldSystem {
         for (let idx = 0; idx < map.rooms.length; idx++) {
             const room = map.rooms[idx];
             if (room === map.startRoom || room === map.bossRoom || room.secret) continue;
+            // 事件 / 神殿 / 宝藏房保留在原样，不重刷小怪。
+            if (this.roomHasPendingInterest(run, idx)) { delete respawn[idx]; continue; }
             const occupied = run.monsters.some((m) => this.isRespawnMonster(m) && m.roomIndex === idx);
             if (occupied) { delete respawn[idx]; continue; }
             if (idx === playerRoom) {
@@ -4610,7 +4659,7 @@ export class WorldSystem {
             const state = respawn[idx] || { leftAt: this.time };
             if (!state.leftAt) state.leftAt = this.time;
             if (this.time - state.leftAt >= cfg.roomRespawnDelayMs) {
-                this.spawnRoomPack(run, room, idx);
+                this.spawnRoomPack(run, room, idx, { respawned: true });
                 delete respawn[idx];
             } else {
                 respawn[idx] = state;
@@ -4718,12 +4767,19 @@ export class WorldSystem {
             castWindup: 0,
             hookWindup: 0,
             blinkWindup: 0,
+            chargeWindup: 0,
+            chargeDir: null,
+            chargeMeta: null,
+            fanWindup: null,
             flayerCd: 2200,
             attackFacing: null,
             burn: null,
             burnTick: 0,
             burnAccum: 0,
             burnFloatTimer: 0,
+            burnStacks: 0,
+            burnDetonateUntil: 0,
+            holyMark: null,
             hitFlash: 0,
             kbX: 0, kbY: 0, kbUntil: 0,
             dead: false,
@@ -4791,12 +4847,19 @@ export class WorldSystem {
             castWindup: 0,
             hookWindup: 0,
             blinkWindup: 0,
+            chargeWindup: 0,
+            chargeDir: null,
+            chargeMeta: null,
+            fanWindup: null,
             flayerCd: 2200,
             attackFacing: null,
             burn: null,
             burnTick: 0,
             burnAccum: 0,
             burnFloatTimer: 0,
+            burnStacks: 0,
+            burnDetonateUntil: 0,
+            holyMark: null,
             hitFlash: 0,
             kbX: 0, kbY: 0, kbUntil: 0,
             dead: false,
@@ -4880,6 +4943,8 @@ export class WorldSystem {
         this.tryAutoHpPotion(run);
         this.tryAutoMpPotion(run);
         this.updateRegen(run, dtSec);
+        // B1b：血怒窗口过期即归零（仅本 run 临时态）。
+        if (run.rageStacks && this.time >= (run.rageUntil || 0)) run.rageStacks = 0;
         this.updateMonsters(run, worldDt, worldDtSec);
         this.updateRoomRespawn(run);
         this.updateAllies(run, worldDt);
@@ -5313,6 +5378,13 @@ export class WorldSystem {
             const radius = Number(branch.radius) > 0 ? Number(branch.radius) : (skill.radius || 165);
             return { ...skill, type: 'ground', range, radius };
         }
+        if (skill?.id === 'fireball' && branch?.id === 'flame_core') {
+            return {
+                ...skill,
+                branchDamageMult: Number(branch.damageMult) > 0 ? Number(branch.damageMult) : 1,
+                branchRadiusMult: Number(branch.radiusMult) > 0 ? Number(branch.radiusMult) : 1,
+            };
+        }
         return skill;
     }
 
@@ -5472,6 +5544,8 @@ export class WorldSystem {
             markBlessingProc(run.blessings, proc, this.time);
             break;
         }
+        // 装备机制效果：施法事件（骨架阶段注册表为空，不改变既有行为）。
+        dispatchItemEffects(this, run, this.world.profile, 'onCast', { skill }, this.time);
         // 触摸松手/UI 点击可在帧外施法，给本次释放保留短暂朝向优先权。
         p.autoAttackResumeAt = this.time + 180;
         p.facingLockUntil = this.time + 260;
@@ -5573,7 +5647,15 @@ export class WorldSystem {
         }
 
         if (skill.type === 'projectile') {
-            const parts = this.skillDamageParts(skill, effRank);
+            const baseParts = this.skillDamageParts(skill, effRank);
+            const dmgMult = Number(castSkillDef.branchDamageMult) > 0 ? Number(castSkillDef.branchDamageMult) : 1;
+            const radiusMult = Number(castSkillDef.branchRadiusMult) > 0 ? Number(castSkillDef.branchRadiusMult) : 1;
+            const parts = baseParts.map((part) => ({ ...part, amount: Math.max(1, Math.round(part.amount * dmgMult)) }));
+            // B2 圣光裁断：命中后留下圣光残焰 DoT（复用怪物 burn 字段，holy 元素，不叠审判标记层）。
+            const judge = skill.id === 'holy_bolt' && branch.id === 'holy_judge';
+            const judgeDot = judge
+                ? TUNING.status.holyJudge.dpsBase + effRank * TUNING.status.holyJudge.dpsPerRank : 0;
+            const judgeDotDuration = judge ? TUNING.status.holyJudge.durationMs : 0;
             const shots = 1 + Math.floor(clamp(blessingQuery(run.blessings, 'projectile.count', { depth: run.depth }), 0, 3));
             const pierceBonus = Math.floor(clamp(blessingQuery(run.blessings, 'projectile.pierce', { depth: run.depth }), 0, 5));
             const baseAngle = Math.atan2(dir.y, dir.x);
@@ -5587,16 +5669,18 @@ export class WorldSystem {
                     y: p.y + sy * 20,
                     vx: sx * speed,
                     vy: sy * speed,
-                    radius: skill.radius || 8,
+                    radius: (skill.radius || 8) * radiusMult,
                     parts: parts.map((part) => ({ ...part, amount: part.amount / shots })),
                     owner: 'player',
                     color: skill.color || '#ff7a3c',
                     ttl: 1.8,
                     pierce: (skill.pierce || 0) + pierceBonus,
-                    splash: skill.splash || 0,
+                    splash: (skill.splash || 0) * radiusMult,
                     slow: skill.slow || 0,
                     slowDuration: skill.slowDuration || 0,
                     undeadMultiplier: skill.undeadMultiplier || 0,
+                    dot: judgeDot,
+                    dotDuration: judgeDotDuration,
                     sourceSkill: skill.id,
                 });
             }
@@ -5717,7 +5801,7 @@ export class WorldSystem {
             const auraRadius = Math.min(auraMax, auraSkill.holyFire.radius + (auraMax - auraSkill.holyFire.radius) * auraGrowth);
             this.effect('holy_fire', p.x, p.y, result.aura.color, 0.85, auraRadius);
         } else if (skill.type === 'buff') {
-            const mods = this.buffMods(skill, effRank);
+            const mods = this.buffMods(skill, effRank, branch);
             this.addBuff(run, {
                 id: skill.buff.id,
                 name: skill.buff.name,
@@ -5733,7 +5817,7 @@ export class WorldSystem {
                 this.effect('aura', p.x, p.y, skill.color || '#ffe9a8', 0.6, 55);
             }
         } else if (skill.type === 'summon') {
-            this.summon(run, skill, effRank);
+            this.summon(run, skill, effRank, branch);
         } else if (skill.type === 'whirlwind') {
             const parts = this.skillDamageParts(skill, effRank);
             p.whirlwind = {
@@ -5779,7 +5863,7 @@ export class WorldSystem {
         this.notify();
     }
 
-    buffMods(skill, rank) {
+    buffMods(skill, rank, branch) {
         const id = skill.buff.id;
         if (id === 'frenzy') {
             return [
@@ -5789,9 +5873,20 @@ export class WorldSystem {
             ];
         }
         if (id === 'bloodlust') {
+            const crit = 14 + rank * 2;
+            const dmg = 22 + rank * 2;
+            // B2 嗜血转化：一半暴击几率转为生命偷取，伤害加成与时长不变。
+            if (branch?.id === 'blood_bargain') {
+                const half = Math.round(crit / 2);
+                return [
+                    { stat: 'critChance', value: half },
+                    { stat: 'lifesteal', value: half },
+                    { stat: 'damagePercent', value: dmg },
+                ];
+            }
             return [
-                { stat: 'critChance', value: 14 + rank * 2 },
-                { stat: 'damagePercent', value: 22 + rank * 2 },
+                { stat: 'critChance', value: crit },
+                { stat: 'damagePercent', value: dmg },
             ];
         }
         if (id === 'holy_shield') {
@@ -6501,11 +6596,15 @@ export class WorldSystem {
         this.effect('summon', p.x, p.y, '#c9ffb8', 0.7, 60);
     }
 
-    summon(run, skill, rank) {
+    summon(run, skill, rank, branch) {
         const p = run.player;
         const summonCtx = { depth: run.depth, hpRatio: p.hp / Math.max(1, run.stats.maxLife) };
         const summonDamage = 1 + blessingQuery(run.blessings, 'summon.damage', summonCtx) / 100;
         const summonDuration = 1 + blessingQuery(run.blessings, 'summon.duration', summonCtx) / 100;
+        // B2 群居凶牙：狼额外继承生命/伤害，不增加召唤数量。
+        const pack = skill.summonType === 'wolf' && branch?.id === 'wolf_pack';
+        const packLifeRatio = pack ? TUNING.passive.druidWolfPackLifeRatio : 0;
+        const packDamageRatio = pack ? TUNING.passive.druidWolfPackDamageRatio : 0;
         if (skill.summonType === 'wolf') {
             const count = Math.min(3, 2 + Math.floor(rank / 5));
             // 成功施法才到达这里：整队换新，不再补狼或给旧狼续时。
@@ -6532,10 +6631,10 @@ export class WorldSystem {
                     x: spawn.x,
                     y: spawn.y,
                     radius: 12,
-                    hp: 80 + rank * 20 + this.world.profile.level * 12,
-                    maxHp: 80 + rank * 20 + this.world.profile.level * 12,
+                    hp: Math.round((80 + rank * 20 + this.world.profile.level * 12) * (1 + TUNING.passive.druidWolfInheritLifeRatio + packLifeRatio)),
+                    maxHp: Math.round((80 + rank * 20 + this.world.profile.level * 12) * (1 + TUNING.passive.druidWolfInheritLifeRatio + packLifeRatio)),
                     damage: (8 + rank * 4 + this.world.profile.level * 1.6 + (run.stats.summonPower || 0) * 30)
-                        * summonDamage * (1 + (run.stats.damagePercent || 0) / 100),
+                        * summonDamage * (1 + (run.stats.damagePercent || 0) / 100) * (1 + packDamageRatio),
                     speed: 190,
                     attackCd: 720,
                     attackTimer: 0,
@@ -6656,6 +6755,204 @@ export class WorldSystem {
         }
     }
 
+    // B1a：燃烧到期引爆。主目标不二次结算；noStatus 防止引爆火雨再次附着燃烧形成连锁。
+    detonateBurn(run, m) {
+        const bossK = m.isBoss ? TUNING.status.fire.bossStackFactor : 1;
+        const base = Math.max(1, Math.round(m.burn.dps * TUNING.status.fire.detonateRatio * (m.burnStacks || 1)));
+        const amount = Math.max(1, Math.round(base * bossK));
+        this.effect('fireball_burst', m.x, m.y, '#ff7a3c', 0.8, TUNING.status.fire.detonateRadius);
+        this.applyAoE(run, [{ amount, element: 'fire' }], m.x, m.y, TUNING.status.fire.detonateRadius, {
+            source: 'burn_detonate', exclude: m.id, noStatus: true,
+        });
+    }
+
+    // B1a：叠审判标记；叠满触发一次圣光爆发并清层。
+    applyHolyMark(run, m) {
+        const boss = !!m.isBoss;
+        const threshold = boss ? TUNING.status.holyMark.bossBurstStacks : TUNING.status.holyMark.burstStacks;
+        const cap = Math.max(threshold, Math.round(TUNING.status.holyMark.maxStacks * (boss ? TUNING.status.holyMark.bossStackFactor : 1)));
+        const stacks = Math.min(cap, (m.holyMark?.stacks || 0) + 1);
+        m.holyMark = { stacks, until: this.time + TUNING.status.holyMark.duration };
+        if (stacks >= threshold) {
+            this.holyMarkBurst(run, m);
+            m.holyMark = null;
+        }
+    }
+
+    holyMarkBurst(run, m) {
+        const lv = this.world?.profile?.level || run.player?.level || 1;
+        const amount = Math.max(1, Math.round((8 + lv * 1.5) * TUNING.status.holyMark.burstRatio));
+        this.effect('crit', m.x, m.y - 4, '#ffe9a8', 0.5, 20);
+        this.damageMonster(run, m, [{ amount, element: 'holy' }], {
+            source: 'holy_mark_burst', noStatus: true,
+        });
+    }
+
+    // B3a：统一叠燃烧层（火焰命中与机制暗金复用），Boss 层数折算走既有规则。
+    applyBurnStack(run, m, fireAmount) {
+        const resist = clamp(m.resist?.fire || 0, -50, 90);
+        const k = 1 - (resist / 100) * TUNING.status.resistMitigationWeight;
+        const dps = Math.max(1, fireAmount * TUNING.status.fire.dotRatio);
+        const boss = !!m.isBoss;
+        const stackCap = Math.max(1, Math.round(TUNING.status.fire.maxStacks * (boss ? TUNING.status.fire.bossStackFactor : 1)));
+        const threshold = boss ? TUNING.status.fire.bossDetonateStacks : TUNING.status.fire.detonateStacks;
+        m.burnStacks = Math.min(stackCap, (m.burnStacks || 0) + 1);
+        m.burn = { dps, until: this.time + TUNING.status.fire.dotDuration * k, element: 'fire' };
+        // 刷新燃烧只续时长，保留 DoT tick 进度与伤害字聚合，持续火攻下 DoT 仍按既定节奏跳。
+        if (m.burnTick == null) m.burnTick = 0;
+        // B1a：叠满阈值且引爆冷却结束才引爆；冷却内叠满只封层，不炸、不清层。
+        const detonateReady = this.time >= (m.burnDetonateUntil || 0);
+        if (m.burnStacks >= threshold && detonateReady) {
+            this.detonateBurn(run, m);
+            m.burnDetonateUntil = this.time + TUNING.status.fire.detonateCooldownMs;
+            m.burn = null;
+            m.burnTick = 0;
+            m.burnAccum = 0;
+            m.burnFloatTimer = 0;
+            m.burnStacks = 0;
+        }
+    }
+
+    // B3a 法师 · 烬镰杖：普攻命中叠一层燃烧。
+    fxEmberReaper(run, ctx) {
+        const m = ctx?.monster;
+        if (!m || m.dead) return;
+        this.applyBurnStack(run, m, TUNING.itemEffect.emberReaper.fireAmount);
+    }
+
+    // B3a 法师 · 索魂法典：击杀触发范围闪电 AoE，不串击杀链、不附加缴械；概率在分发层判定。
+    fxChainRelic(run, ctx) {
+        const m = ctx?.monster;
+        if (!m) return;
+        const lv = this.world?.profile?.level || run.player?.level || 1;
+        const amount = Math.max(1, Math.round(TUNING.itemEffect.chainRelic.amountBase + lv * TUNING.itemEffect.chainRelic.amountPerLevel));
+        this.applyAoE(run, [{ amount, element: 'light' }], m.x, m.y, TUNING.itemEffect.chainRelic.radius, {
+            source: 'chain_relic', exclude: m.id, noStatus: true,
+        });
+        this.effect('nova', m.x, m.y, '#9fd0ff', 0.6, TUNING.itemEffect.chainRelic.radius);
+    }
+
+    // B3a 法师 · 灰幕甲：受伤后短时全抗 + 移速 Buff。
+    fxAshVeil(run) {
+        const p = run.player;
+        if (!p || p.hp <= 0) return;
+        this.addBuff(run, {
+            id: 'ash_veil', name: '灰幕', duration: TUNING.itemEffect.ashVeil.duration,
+            mods: [
+                { stat: 'allRes', value: TUNING.itemEffect.ashVeil.allRes },
+                { stat: 'moveSpeed', value: TUNING.itemEffect.ashVeil.moveSpeed },
+            ],
+            color: '#c9b8a8', silent: true,
+        });
+    }
+
+    // B3a 圣骑 · 裁断盔：神圣命中额外叠审判标记；概率在分发层判定。
+    fxJudgeCirclet(run, ctx) {
+        const m = ctx?.monster;
+        if (!m || m.dead) return;
+        this.applyHolyMark(run, m);
+    }
+
+    // B3a 圣骑 · 反伤护手：受击反弹神圣 AoE，不触发反伤击杀链。
+    fxRetortGrip(run) {
+        const p = run.player;
+        if (!p) return;
+        const lv = this.world?.profile?.level || p.level || 1;
+        const amount = Math.max(1, Math.round(TUNING.itemEffect.retortGrip.amountBase + lv * TUNING.itemEffect.retortGrip.amountPerLevel));
+        this.applyAoE(run, [{ amount, element: 'holy' }], p.x, p.y, TUNING.itemEffect.retortGrip.radius, {
+            source: 'retort_grip', noStatus: true,
+        });
+        this.effect('nova', p.x, p.y, '#ffe9a8', 0.5, TUNING.itemEffect.retortGrip.radius);
+    }
+
+    // B3a 圣骑 · 圣域戒：施法后短时增伤 Buff。
+    fxSanctuarySignet(run) {
+        const p = run.player;
+        if (!p || p.hp <= 0) return;
+        this.addBuff(run, {
+            id: 'sanctuary_signet', name: '圣域', duration: TUNING.itemEffect.sanctuarySignet.duration,
+            mods: [{ stat: 'damagePercent', value: TUNING.itemEffect.sanctuarySignet.damagePercent }],
+            color: '#ffe9a8', silent: true,
+        });
+    }
+
+    // B3b 狂战 · 嗜血战戒：击杀叠血怒（addRage 内部已限定仅狂战）。
+    fxBloodRing(run) {
+        this.addRage(run, TUNING.itemEffect.bloodRing.stacks);
+    }
+
+    // B3b 狂战 · 碎颅巨斧：暴击追加按本次伤害比例的物理小伤；noItemEffect 防递归。
+    fxSkullSplitter(run, ctx) {
+        const m = ctx?.monster;
+        if (!m || m.dead || !ctx?.crit) return;
+        const amount = Math.max(1, Math.round((ctx.damage || 0) * TUNING.itemEffect.skullSplitter.damageRatio));
+        this.damageMonster(run, m, [{ amount, element: 'physical' }], {
+            source: 'skull_splitter', noStatus: true, noItemEffect: true,
+        });
+    }
+
+    // B3b 狂战 · 诛将战镰：仅对 Boss / 精英 / 冠军叠破甲层，普通怪不叠。
+    fxGiantBane(run, ctx) {
+        const m = ctx?.monster;
+        if (!m || m.dead) return;
+        if (!(m.isBoss || m.isElite || m.isChampion)) return;
+        const cap = TUNING.itemEffect.giantBane.maxStacks;
+        const cur = m.armorBreak && this.time < m.armorBreak.until ? m.armorBreak.stacks : 0;
+        m.armorBreak = {
+            stacks: Math.min(cap, cur + 1),
+            until: this.time + TUNING.itemEffect.giantBane.durationMs,
+        };
+    }
+
+    // B3b 德鲁伊 · 群嚎鹿角杖：存活狼获得临时攻击/生命强化。
+    fxPackCall(run) {
+        const wolves = (run.allies || []).filter((a) => a.type === 'wolf' && a.hp > 0);
+        if (!wolves.length) return;
+        const until = this.time + TUNING.itemEffect.packCall.durationMs;
+        for (const w of wolves) {
+            w.packBoostUntil = until;
+            w.packBoostMult = 1 + TUNING.itemEffect.packCall.boostRatio;
+            const heal = Math.round(w.maxHp * TUNING.itemEffect.packCall.healRatio);
+            w.hp = Math.min(w.maxHp, w.hp + heal);
+        }
+    }
+
+    // B3b 德鲁伊 · 苔甲：受伤时按存活狼数回复主人生命。
+    fxMossCarapace(run) {
+        const p = run.player;
+        if (!p || p.hp <= 0) return;
+        const wolves = (run.allies || []).filter((a) => a.type === 'wolf' && a.hp > 0).length;
+        if (wolves <= 0) return;
+        const heal = Math.max(1, Math.round(run.stats.maxLife * TUNING.itemEffect.mossCarapace.healPerWolfRatio * wolves));
+        const before = p.hp;
+        p.hp = Math.min(run.stats.maxLife, before + heal);
+        this.queueHealFloat(run, p.hp - before);
+    }
+
+    // B3b 德鲁伊 · 春根靴：击杀回复少量生命与法力。
+    fxSpringRoot(run) {
+        const p = run.player;
+        if (!p || p.hp <= 0) return;
+        const beforeHp = p.hp;
+        p.hp = Math.min(run.stats.maxLife, p.hp + TUNING.itemEffect.springRoot.healAmount);
+        this.queueHealFloat(run, p.hp - beforeHp);
+        p.mana = Math.min(run.stats.maxMana, (p.mana || 0) + TUNING.itemEffect.springRoot.manaAmount);
+    }
+
+    // B3b 通用 · 拾攫腰带：击杀短时提升寻宝 / 金币。
+    fxGrabLine(run) {
+        const p = run.player;
+        if (!p || p.hp <= 0) return;
+        this.addBuff(run, {
+            id: 'grab_line', name: '拾攫', duration: TUNING.itemEffect.grabLine.durationMs,
+            mods: [
+                { stat: 'magicFind', value: TUNING.itemEffect.grabLine.magicFind },
+                { stat: 'goldFind', value: TUNING.itemEffect.grabLine.goldFind },
+            ],
+            color: '#f2d45c', silent: true,
+        });
+    }
+
     /* ------------------------------------------------------------------ */
     /* 战斗结算                                                           */
     /* ------------------------------------------------------------------ */
@@ -6692,6 +6989,20 @@ export class WorldSystem {
             damage: TUNING.passive.berserkerLowHpDamage * t,
             lifesteal: TUNING.passive.berserkerLowHpLifesteal * t,
         };
+    }
+
+    // B1b：狂战血怒叠层（仅狂战）；刷新持续窗口，封顶上限。
+    addRage(run, n = 1) {
+        if (this.world.profile?.classId !== 'berserker') return;
+        run.rageStacks = Math.min(TUNING.passive.berserkerRageMaxStacks, (run.rageStacks || 0) + n);
+        run.rageUntil = this.time + TUNING.passive.berserkerRageDurationMs;
+    }
+
+    // B1b：血怒独立增伤比例（%）；窗口过期由主循环归零。
+    rageDamageBonus(run) {
+        if (this.world.profile?.classId !== 'berserker') return 0;
+        if (!run.rageStacks || this.time >= (run.rageUntil || 0)) return 0;
+        return run.rageStacks * TUNING.passive.berserkerRageDamagePerStack;
     }
 
     /** 伤害转化：按穿透/易伤后的有效留存率选元素（留存越高=减伤越少）；各系留存接近时保留物理。 */
@@ -6765,7 +7076,8 @@ export class WorldSystem {
         const critMult = crit ? (1 + stats.critDamage / 100) * (masterySecondRoll ? 2 : 1) : 1;
         // 祝福只在这一个最终伤害入口修正，避免漏掉投射物/DoT/召唤物等路径。
         const low = this.berserkerLowHp(run);
-        const damageMult = 1 + blessingQuery(run.blessings, 'offense.damage', ctx) / 100 + low.damage / 100;
+        const rageBonus = this.rageDamageBonus(run);
+        const damageMult = 1 + blessingQuery(run.blessings, 'offense.damage', ctx) / 100 + low.damage / 100 + rageBonus / 100;
         const eliteMult = (m.isBoss || m.isElite || m.isChampion)
             ? 1 + (blessingQuery(run.blessings, 'offense.bossDamage', ctx) + (stats.bossDamage || 0)) / 100 : 1;
         const armorPen = clamp(blessingQuery(run.blessings, 'offense.armorPen', ctx) + low.pen, 0, 60);
@@ -6789,8 +7101,12 @@ export class WorldSystem {
         let color = '#e9e2d2';
         const elemHit = { fire: 0, cold: 0, light: 0 };
         const breakdown = diagnostics ? [] : null;
+        // B3b 诛将战镰：破甲层在持续时间内每层提高目标受到的伤害。
+        const breakBonus = m.armorBreak && this.time < m.armorBreak.until
+            ? m.armorBreak.stacks * TUNING.itemEffect.giantBane.perStackDamage : 0;
         for (const part of sourceParts) {
             let amount = part.amount * critMult * damageMult * eliteMult;
+            if (breakBonus > 0) amount *= 1 + breakBonus / 100;
             const element = part.element || 'physical';
             // 闪电伤害在区间内随机浮动（下限 1 由最终 total 保底）。
             if (element === 'light') {
@@ -6817,6 +7133,11 @@ export class WorldSystem {
                 amount *= 1 + (stats.damageVsUndead || 0) / 100;
                 if (opts.undeadMultiplier) amount *= opts.undeadMultiplier;
             }
+            // B1a：审判标记期间，受到的神圣/物理伤害提高（独立乘区，按层数封顶）。
+            if (m.holyMark && (element === 'holy' || element === 'physical')) {
+                const vuln = Math.min(TUNING.status.holyMark.maxVuln, m.holyMark.stacks * TUNING.status.holyMark.vulnPerStack);
+                amount *= 1 + vuln / 100;
+            }
             if (elemHit[element] !== undefined) elemHit[element] += amount;
             breakdown?.push({ element, base: part.amount, scaled, mitigated, resolved: amount });
             total += amount;
@@ -6836,6 +7157,13 @@ export class WorldSystem {
         if (!quiet) m.hitFlash = 85;
         m.aggroed = true;
         run.damageDealt += total;
+        // B1a：代表神圣技能命中叠审判标记；目标已死亡则不再挂标记。
+        if (!m.dead && HOLY_MARK_SOURCES.includes(opts.source)) this.applyHolyMark(run, m);
+        // B1b：狂战暴击叠血怒层；排除召唤物、DoT、反伤等非玩家主动来源。
+        if (crit && TUNING.passive.berserkerRageCritStack && this.world.profile?.classId === 'berserker'
+            && !['dot', 'wolf', 'bear', 'thorns', 'reflected', 'holy_mark_burst', 'burn_detonate'].includes(opts.source)) {
+            this.addRage(run, 1);
+        }
         if (!quiet) {
             this.addFloating(m.x, m.y - m.radius - 12, `${total}`, color, crit ? 1.05 : 0.82, crit, { category: crit ? 'critDamage' : 'normalDamage' });
             this.effect(crit ? 'crit' : 'hit', m.x, m.y - 4, color, 0.22, crit ? 20 : 12);
@@ -6887,12 +7215,7 @@ export class WorldSystem {
                 this.sfx?.playFx?.('cold');
             }
             if (elemHit.fire > 0) {
-                const k = statusResistFactor('fire');
-                const dps = Math.max(1, elemHit.fire * TUNING.status.fire.dotRatio);
-                m.burn = { dps, until: this.time + TUNING.status.fire.dotDuration * k, element: 'fire' };
-                m.burnTick = 0;
-                m.burnAccum = 0;
-                m.burnFloatTimer = 0;
+                this.applyBurnStack(run, m, elemHit.fire);
                 this.sfx?.playFx?.('fire');
             }
             if (elemHit.light > 0) {
@@ -6932,6 +7255,14 @@ export class WorldSystem {
                 m.shieldUp = true;
                 this.addFloating(m.x, m.y - 26, '镜壳', '#b68cff', 0.6, true, { category: 'status' });
             }
+        }
+        // 装备机制效果：普攻/技能命中事件；noItemEffect 供机制追加伤害回调自身时避免递归。
+        // elements 为本击结算后的实际元素，供机制暗金按元素命中条件过滤。
+        if (!opts.noItemEffect) {
+            dispatchItemEffects(this, run, this.world.profile, 'onAttack', {
+                monster: m, damage: total, crit,
+                elements: sourceParts.map((part) => part.element || 'physical'),
+            }, this.time);
         }
         if (!quiet) this.sfx?.play(crit ? 'crit' : 'hit');
         // 处决：普通怪低于阈值且未被这一击打死时直接清空。
@@ -7057,6 +7388,8 @@ export class WorldSystem {
             }
             run.damageTaken += Math.max(0, dmg);
             run.lastDamageSource = sourceName || '';
+            run.lastDamageElement = element || 'physical';
+            run.lastDamageAction = opts.action || '';
             return dmg;
         }
         // 狂战灰血：每 run 一次，致死强制存活 5 秒，期间仅可吸血回血、锁 ≥1 血。
@@ -7074,6 +7407,8 @@ export class WorldSystem {
             this.sfx?.playFx?.('grayblood');
             run.damageTaken += Math.max(0, dmg);
             run.lastDamageSource = sourceName || '';
+            run.lastDamageElement = element || 'physical';
+            run.lastDamageAction = opts.action || '';
             return dmg;
         }
         const floorHp = p.deathSave?.active ? 1 : 0;
@@ -7083,6 +7418,8 @@ export class WorldSystem {
         this.quests.cancelChannels(run, 'hurt');
         run.damageTaken += dmg;
         run.lastDamageSource = sourceName || '';
+        run.lastDamageElement = element || 'physical';
+        run.lastDamageAction = opts.action || '';
         if (dmg > 0) {
             this.world.view.damageFlash = Math.min(1, this.world.view.damageFlash + 0.28);
             this.world.view.shake = Math.min(9, this.world.view.shake + 3);
@@ -7116,6 +7453,8 @@ export class WorldSystem {
                 markBlessingProc(run.blessings, proc, this.time);
             }
         }
+        // 装备机制效果：受伤事件（骨架阶段注册表为空，不改变既有行为）。
+        dispatchItemEffects(this, run, this.world.profile, 'onHurt', { damage: dmg }, this.time);
         // 装备荆棘反伤：固定点数反伤周围近身怪物，不触发击杀链。
         const thorns = Math.round(stats.thorns || 0);
         if (thorns > 0 && dmg > 0) {
@@ -7144,6 +7483,12 @@ export class WorldSystem {
             this.refreshStats(run, true);
             this.addFloating(run.player.x, run.player.y - 44, `生命上限 +${TUNING.passive.berserkerKillHpPerKill}%`, '#ff6b5a', 0.7, false, { category: 'healResource' });
             this.sfx?.playFx?.('boss_growth');
+        }
+        // B1b：狂战击杀叠一层血怒，并按当前层数回复少量生命（封顶最大生命）。
+        if (this.world.profile?.classId === 'berserker' && !run.player.dead) {
+            this.addRage(run, 1);
+            const heal = Math.max(1, Math.round(run.stats.maxLife * TUNING.passive.berserkerRageKillHealRatio * run.rageStacks / 100));
+            run.player.hp = Math.min(run.stats.maxLife, run.player.hp + heal);
         }
         // 击杀回蓝：装备词条按点恢复法力，Boss/小怪统一结算。
         const manaOnKill = Math.round(run.stats.manaOnKill || 0);
@@ -7185,6 +7530,8 @@ export class WorldSystem {
                 markBlessingProc(run.blessings, proc, this.time);
             }
         }
+        // 装备机制效果：击杀事件（骨架阶段注册表为空，不改变既有行为）。
+        dispatchItemEffects(this, run, this.world.profile, 'onKill', { monster: m }, this.time);
         if (m.isBoss) {
             // 回响手册：守门者首杀与挑战层首通都只在真实击杀入口记账。
             this.awardEchoSource('guardian', m.key || m.template?.key || m.name, ECHO_RULES.guardian);
@@ -7368,10 +7715,20 @@ export class WorldSystem {
                     const dotColor = { physical: '#e9e2d2', fire: '#ff7a3c', poison: '#5c8f3e' }[m.burn.element] || '#ff7a3c';
                     this.addFloating(m.x, m.y - m.radius - 12, `${m.burnAccum}`, dotColor, 0.6, false, { quiet: false, category: 'dotDamage' });
                 }
+                // B1a：燃烧到期且叠层达标、引爆冷却结束，引爆为范围火伤（不对主目标二次结算，不再附着新燃烧）。
+                const expireThreshold = m.isBoss ? TUNING.status.fire.bossDetonateStacks : TUNING.status.fire.detonateStacks;
+                if ((m.burnStacks || 0) >= expireThreshold && this.time >= (m.burnDetonateUntil || 0)) {
+                    this.detonateBurn(run, m);
+                    m.burnDetonateUntil = this.time + TUNING.status.fire.detonateCooldownMs;
+                }
                 m.burn = null;
+                m.burnTick = 0;
                 m.burnAccum = 0;
                 m.burnFloatTimer = 0;
+                m.burnStacks = 0;
             }
+            // B1a：审判标记到期清除。
+            if (m.holyMark && m.holyMark.until <= this.time) m.holyMark = null;
             if (m.stunUntil > this.time) continue;
             // 击退硬直只锁普通怪追击；Boss 保留自身出招节奏。
             if (!m.isBoss && this.time < (m.kbUntil || 0)) continue;
@@ -7776,9 +8133,46 @@ export class WorldSystem {
         }
     }
 
+    // 冲锋前摇结束：按配置距离/速度结算突进时长，方向沿用前摇锁定值。
+    commitBossCharge(run, m) {
+        const meta = m.chargeMeta || {};
+        const dir = m.chargeDir || norm(run.player.x - m.x, run.player.y - m.y);
+        const speed = meta.speed || 500;
+        const distance = meta.distance || 260;
+        m.dash = {
+            dx: dir.x, dy: dir.y,
+            remaining: Math.max(0.05, distance / speed),
+            speed,
+            hitPlayer: false,
+            damage: meta.damage || m.damage * 2,
+        };
+        m.chargeDir = null;
+        m.chargeMeta = null;
+        this.effect('dash', m.x, m.y, m.accent || '#ff7a3c', 0.3, 24);
+        this.sfx?.play('charge');
+    }
+
     updateBoss(run, m, dt, dtSec, d) {
         const p = run.player;
         this.updateBossPhase(run, m, dt);
+        // 冲锋前摇：锁定朝向与突进距离，前摇结束后再突进；期间不走追击/普攻 AI。
+        if ((m.chargeWindup || 0) > 0) {
+            m.chargeWindup -= dt;
+            if (m.chargeWindup <= 0) {
+                m.chargeWindup = 0;
+                this.commitBossCharge(run, m);
+            }
+            return;
+        }
+        // 扇形弹幕等技能前摇：预警结束后提交弹幕，期间不走追击/普攻/其他能力。
+        if (m.fanWindup) {
+            if (this.time >= m.fanWindup.until) {
+                const windup = m.fanWindup;
+                m.fanWindup = null;
+                this.commitBossFan(run, m, windup.ability);
+            }
+            return;
+        }
         if (m.dash) {
             m.dash.remaining -= dtSec;
             const step = m.dash.speed * dtSec;
@@ -7830,24 +8224,20 @@ export class WorldSystem {
         const p = run.player;
         m.attackSeq = (m.attackSeq || 0) + 1;
         if (ability.id === 'fan') {
+            // 扇形弹幕前摇：先锁定方向并铺锥形预警，前摇结束后再发射弹幕（对齐冲锋预警口径）。
+            const telegraphMs = ability.telegraph || 500;
             const baseAngle = Math.atan2(p.y - m.y, p.x - m.x);
-            const count = ability.count || 5;
-            for (let i = 0; i < count; i++) {
-                const a = baseAngle + (i - (count - 1) / 2) * (ability.spread || 0.7) / count;
-                this.spawnProjectile({
-                    x: m.x + Math.cos(a) * 26,
-                    y: m.y + Math.sin(a) * 26,
-                    vx: Math.cos(a) * (ability.speed || 320),
-                    vy: Math.sin(a) * (ability.speed || 320),
-                    radius: 8,
-                    parts: [{ amount: m.damage * (ability.damage || 0.9), element: ability.element || m.element || 'fire' }],
-                    owner: 'monster',
-                    color: m.accent || '#ff7a3c',
-                    ttl: 2.4,
-                    sourceName: m.name,
-                });
+            m.facingDir = norm(p.x - m.x, p.y - m.y);
+            m.facing = m.facingDir.x >= 0 ? 1 : -1;
+            const range = ability.range || ability.speed * 2.4;
+            this.effect('charge_telegraph', m.x, m.y, m.accent || '#ff7a3c', telegraphMs / 1000, range,
+                baseAngle, { coneHalf: (ability.spread || 1) / 2 });
+            if (telegraphMs > 0) {
+                m.fanWindup = { ability, until: this.time + telegraphMs };
+                this.sfx?.play('enemyCast');
+                return;
             }
-            this.sfx?.play('enemyCast');
+            this.commitBossFan(run, m, ability);
         } else if (ability.id === 'summon') {
             this.summonMinions(run, m, ability.count || 3, ability.monster);
             // S07.1 SID13：每次真实援军召唤都推进一次；危险目标在控制器里判定失败。
@@ -7862,14 +8252,17 @@ export class WorldSystem {
             this.sfx?.play('summon');
         } else if (ability.id === 'charge') {
             const dir = norm(p.x - m.x, p.y - m.y);
-            m.dash = {
-                dx: dir.x, dy: dir.y,
-                remaining: 0.5,
-                speed: 500,
-                hitPlayer: false,
-                damage: m.damage * (ability.damage || 2),
-            };
-            this.sfx?.play('charge');
+            const distance = ability.distance || 260;
+            const telegraphMs = ability.telegraph || 700;
+            const speed = ability.speed || 500;
+            m.chargeDir = dir;
+            m.chargeMeta = { distance, speed, damage: m.damage * (ability.damage || 2) };
+            m.chargeWindup = telegraphMs;
+            m.facingDir = dir;
+            // 冲锋车道预警：前摇内显示朝向锥形危险区，射程取 ability.distance。
+            this.effect('charge_telegraph', m.x, m.y, m.accent || '#ff7a3c', telegraphMs / 1000, distance,
+                Math.atan2(dir.y, dir.x), { coneHalf: 20 * Math.PI / 180 });
+            this.sfx?.play('enemyCast');
         } else if (ability.id === 'water_prison') {
             // 水牢：持续 3s 区域，每秒 0.35 倍冰伤并减速 40%；二阶段半径 +20%。
             const radius = (ability.radius || 90) * (m.phase === 2 ? 1.2 : 1);
@@ -7898,6 +8291,29 @@ export class WorldSystem {
             });
             this.effect('telegraph', p.x, p.y, m.accent || '#ff7a3c', (ability.telegraph || 800) / 1000, radius);
         }
+    }
+
+    // 扇形弹幕前摇结束后真正发射弹幕；方向以触发时锁定的朝向为准。
+    commitBossFan(run, m, ability) {
+        const p = run.player;
+        const baseAngle = Math.atan2(p.y - m.y, p.x - m.x);
+        const count = ability.count || 5;
+        for (let i = 0; i < count; i++) {
+            const a = baseAngle + (i - (count - 1) / 2) * (ability.spread || 0.7) / count;
+            this.spawnProjectile({
+                x: m.x + Math.cos(a) * 26,
+                y: m.y + Math.sin(a) * 26,
+                vx: Math.cos(a) * (ability.speed || 320),
+                vy: Math.sin(a) * (ability.speed || 320),
+                radius: 8,
+                parts: [{ amount: m.damage * (ability.damage || 0.9), element: ability.element || m.element || 'fire' }],
+                owner: 'monster',
+                color: m.accent || '#ff7a3c',
+                ttl: 2.4,
+                sourceName: m.name,
+            });
+        }
+        this.sfx?.play('enemyCast');
     }
 
     summonMinions(run, m, count, monsterKey) {
@@ -8207,6 +8623,12 @@ export class WorldSystem {
             }
         }
         run.allies.length = allyWrite;
+        // B1b：存活狼协同：每只给玩家小幅生命回复（按存活数封顶）。
+        const aliveWolves = run.allies.filter((x) => x.type === 'wolf' && x.hp > 0).length;
+        run.wolfCount = aliveWolves;
+        if (aliveWolves > 0 && !p.dead && p.hp < run.stats.maxLife) {
+            p.hp = Math.min(run.stats.maxLife, p.hp + run.stats.maxLife * TUNING.passive.druidWolfSynergyRegen * aliveWolves * dt / 1000);
+        }
         for (const a of run.allies) {
             a.moving = false;
             if (a.type === 'wolf') {
@@ -8222,11 +8644,14 @@ export class WorldSystem {
                     } else if (d < hiddenD) { hiddenD = d; hidden = m; }
                 }
                 const target = seen || hidden;
-                if (target) {
+                const wolfHpRatio = a.hp / Math.max(1, a.maxHp);
+                const nearPlayer = dist(a, p) <= TUNING.passive.druidBearGuardRadius;
+                if (target && (wolfHpRatio > TUNING.passive.druidWolfFleeRatio || nearPlayer)) {
                     const state = this.allyCombatTick(run, a, target, dt, (t) => {
                         a.attackSeq = (a.attackSeq || 0) + 1;
-                        const wolfHit = a.damage;
-                        this.damageMonster(run, t, [{ amount: wolfHit, element: 'physical' }], { source: 'wolf' });
+                        const packBoost = this.time < (a.packBoostUntil || 0) ? (a.packBoostMult || 1) : 1;
+                        const wolfHit = Math.round(a.damage * packBoost);
+                        this.damageMonster(run, t, [{ amount: wolfHit, element: 'physical' }], { source: 'wolf', noItemEffect: true });
                         // 狼咬住即嘲讽：该怪仇恨转向这只狼，狼在前分担承伤。
                         t.hateAllyId = a.id;
                         this.effect('claw', t.x, t.y, '#9ad88a', 0.18, 16);
@@ -9214,6 +9639,13 @@ export class WorldSystem {
         if (result.emberLeveled) this.announceEmberLevel(result.emberLevel, 'codex');
         if (result.codexNew) this.bumpWeeklyGoal('codex');
         trackBestItem(this.world.profile, g.item);
+        if (g.item.rarity === 'unique' || g.item.rarity === 'set') {
+            if (!Array.isArray(run.runDrops)) run.runDrops = [];
+            if (!run.runDrops.some((x) => x.id === g.item.id)) {
+                run.runDrops.push({ id: g.item.id, name: g.item.name, rarity: g.item.rarity });
+                if (run.runDrops.length > 12) run.runDrops.shift();
+            }
+        }
         this.toast(`拾取：${g.item.name}`, isValuableItem(g.item) ? 'legend' : 'good', isValuableItem(g.item));
         this.sfx?.play(g.item.kind === 'rune' || g.item.kind === 'gem' || g.item.kind === 'shard' ? 'rune' : 'pickup');
         this.queueSave();
@@ -9668,6 +10100,14 @@ export class WorldSystem {
                 classId: profile.classId,
             }, 'death');
         }
+        const deathLoadout = [];
+        for (const slot of Object.keys(profile.equipment || {})) {
+            const eq = profile.equipment[slot];
+            if (eq && eq.name) deathLoadout.push(eq.name);
+        }
+        const deathDrops = Array.isArray(run.runDrops)
+            ? run.runDrops.map((x) => ({ name: x.name, rarity: x.rarity }))
+            : [];
         this.world.screen = 'dead';
         this.world.ui.death = {
             depth: run.depth,
@@ -9681,6 +10121,14 @@ export class WorldSystem {
             level: profile.level,
             bestItem: profile.bestItem,
             source: run.lastDamageSource,
+            durationSec: Math.round(run.elapsed || 0),
+            cause: {
+                source: run.lastDamageSource || '',
+                element: run.lastDamageElement || 'physical',
+                action: run.lastDamageAction || '',
+            },
+            drops: deathDrops,
+            loadout: deathLoadout,
             blessings: blessingSnap ? {
                 count: blessingSnap.count,
                 list: blessingSnap.list,
@@ -9757,8 +10205,10 @@ export class WorldSystem {
         }
         profile.potions[key]--;
         p.potionCd = this.time + TUNING.economy.potionCooldownMs;
+        // 药水恢复量走属性汇总链路（装备/祝福 statMods → deriveStats → stats.potionPower），
+        // 单路加算，不再从祝福查询表重复取值；stats.potionPower 已在 player.js 钳制 -50~100。
         const potionPower = 1 + clamp(
-            blessingQuery(run.blessings, 'vital.potionPower', { depth: run.depth }), -50, 100,
+            (run.stats?.potionPower || 0), -50, 100,
         ) / 100;
         if (key === 'hp') {
             const heal = Math.max(1, Math.round(run.stats.maxLife * TUNING.economy.hpPotionRatio * potionPower));

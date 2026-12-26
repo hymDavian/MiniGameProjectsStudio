@@ -6,6 +6,41 @@
  * 主文件仍经本地导入复用，对外运行时解构路径不变。
  */
 
+import { ELEMENTS } from './data/core.js';
+
+/** 死亡局时长格式化：分:秒，非数值/负数按 0 处理。 */
+export function formatDeathDuration(sec) {
+    const n = Math.max(0, Math.round(Number(sec) || 0));
+    return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+}
+
+/** 死亡动作内部代码 → 可读标签；未登记代码不在玩家文案中出现（快照仍保留原值）。 */
+const DEATH_ACTION_LABELS = {
+    mirror: '镜像反击',
+    death_nova: '死亡新星',
+    explosion: '爆炸',
+    dash: '冲锋',
+    boss_magic: '首领秘法',
+    zone: '危险区域',
+    telegraph: '预警攻击',
+};
+
+/** 死亡原因文案：来源 · 动作类型 · 元素；缺字段安全降级。 */
+export function describeDeathCause(cause) {
+    const c = cause || {};
+    const source = String(c.source || '');
+    const element = String(c.element || 'physical');
+    const action = String(c.action || '');
+    const elName = ELEMENTS[element]?.name || '';
+    let actionLabel = DEATH_ACTION_LABELS[action] || '';
+    if (!actionLabel && action.startsWith('trap:')) actionLabel = '陷阱';
+    const parts = [];
+    if (source) parts.push(source);
+    if (actionLabel) parts.push(actionLabel);
+    if (elName && element !== 'physical') parts.push(elName);
+    return parts.join(' · ');
+}
+
 /** 角色槽：基础槽位与系统允许的最大槽位。 */
 export const BASE_SLOT_COUNT = 3;
 export const MAX_SLOT_COUNT = 6;

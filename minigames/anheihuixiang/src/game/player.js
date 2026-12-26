@@ -330,7 +330,7 @@ export function createProfile(classId) {
         itemsFound: 0,
         bestItem: null,
         benefits: { emberBlessingUntil: 0, stashExpanded: false },
-        settings: { sound: true, floating: defaultFloatingSettings(), sell: defaultSellSettings(), autoCloudUpload: true },
+        settings: { sound: true, volume: 80, vibration: true, fxQuality: 'auto', floating: defaultFloatingSettings(), sell: defaultSellSettings(), autoCloudUpload: true },
         tutorial: newTutorial(),
         quest: createQuestProfile(),
         blessingCodex: createBlessingCodex(),
@@ -407,6 +407,10 @@ export function sanitizeProfile(raw) {
         },
         settings: {
             sound: raw.settings?.sound !== false,
+            // 音量 0–100，老档缺省 80；震动默认开启；特效强度默认跟随设备自适应。
+            volume: Math.max(0, Math.min(100, Math.round(Number(raw.settings?.volume) || 80))),
+            vibration: raw.settings?.vibration !== false,
+            fxQuality: ['auto', 'high', 'low'].includes(raw.settings?.fxQuality) ? raw.settings.fxQuality : 'auto',
             floating: sanitizeFloatingSettings(raw.settings?.floating),
             sell: sanitizeSellSettings(raw.settings?.sell),
             // 自动上传默认开启（老存档无字段时保持原有保护力度）；关闭后仍可手动上传。

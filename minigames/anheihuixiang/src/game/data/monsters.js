@@ -178,7 +178,7 @@ export const BOSSES = [
         resist: { cold: 40, poison: 70 },
         abilities: [
             { id: 'slam', cooldown: 6200, radius: 145, damage: 2.1, telegraph: 850 },
-            { id: 'fan', cooldown: 4600, count: 5, spread: 0.95, damage: 0.85, speed: 300, element: 'cold' },
+            { id: 'fan', cooldown: 4600, count: 5, spread: 0.95, damage: 0.85, speed: 300, element: 'cold', telegraph: 600 },
             { id: 'summon', cooldown: 12000, monster: 'skeleton', count: 3 },
         ],
         quote: '骨头会记住每一个名字。',
@@ -201,7 +201,7 @@ export const BOSSES = [
         aggro: 720, exp: 300, gold: 210, color: '#4a1a1a', accent: '#ff5a3c',
         resist: { fire: 80, physical: 15 }, element: 'fire',
         abilities: [
-            { id: 'fan', cooldown: 4200, count: 7, spread: 1.15, damage: 0.9, speed: 330, element: 'fire' },
+            { id: 'fan', cooldown: 4200, count: 7, spread: 1.15, damage: 0.9, speed: 330, element: 'fire', telegraph: 600 },
             { id: 'charge', cooldown: 8000, distance: 260, damage: 2.2, telegraph: 700 },
             { id: 'summon', cooldown: 10000, monster: 'hellhound', count: 3 },
         ],
@@ -214,7 +214,7 @@ export const BOSSES = [
         resist: { cold: 55, physical: 25 }, element: 'cold',
         abilities: [
             { id: 'slam', cooldown: 5400, radius: 165, damage: 2.15, telegraph: 780 },
-            { id: 'fan', cooldown: 4400, count: 6, spread: 1.0, damage: 0.85, speed: 310, element: 'cold' },
+            { id: 'fan', cooldown: 4400, count: 6, spread: 1.0, damage: 0.85, speed: 310, element: 'cold', telegraph: 600 },
             { id: 'summon', cooldown: 12000, monster: 'wraith', count: 3 },
         ],
         quote: '三印归位之前，谁也不能离开回响。',
@@ -225,7 +225,7 @@ export const BOSSES = [
         aggro: 780, exp: 430, gold: 300, color: '#2a3a52', accent: '#83c7bb',
         resist: { cold: 80, physical: 20 }, element: 'cold',
         abilities: [
-            { id: 'fan', cooldown: 3800, count: 9, spread: 1.25, damage: 0.8, speed: 340, element: 'cold' },
+            { id: 'fan', cooldown: 3800, count: 9, spread: 1.25, damage: 0.8, speed: 340, element: 'cold', telegraph: 600 },
             { id: 'nova', cooldown: 6800, radius: 200, damage: 1.9, element: 'cold', telegraph: 850 },
             { id: 'charge', cooldown: 8200, distance: 280, damage: 2.3, telegraph: 650 },
             { id: 'summon', cooldown: 10500, monster: 'wraith', count: 3 },
@@ -240,7 +240,7 @@ export const BOSSES = [
         aggro: 720, exp: 300, gold: 220, color: '#4a6a72', accent: '#7cc8ff',
         resist: { cold: 75, poison: 50 }, element: 'cold',
         abilities: [
-            { id: 'fan', cooldown: 4300, count: 6, spread: 0.9, damage: 0.85, speed: 310, element: 'cold' },
+            { id: 'fan', cooldown: 4300, count: 6, spread: 0.9, damage: 0.85, speed: 310, element: 'cold', telegraph: 600 },
             { id: 'nova', cooldown: 6500, radius: 200, damage: 1.6, element: 'cold', telegraph: 900 },
             { id: 'water_prison', cooldown: 9000, radius: 90, damage: 0.35, element: 'cold' },
             { id: 'summon', cooldown: 12000, monster: 'drowned', count: 3 },
@@ -254,7 +254,7 @@ export const BOSSES = [
         aggro: 760, exp: 320, gold: 240, color: '#3a2a4a', accent: '#b68cff',
         resist: { light: 60, fire: 30 }, element: 'magic',
         abilities: [
-            { id: 'fan', cooldown: 4000, count: 8, spread: 1.0, damage: 0.75, speed: 360, element: 'magic' },
+            { id: 'fan', cooldown: 4000, count: 8, spread: 1.0, damage: 0.75, speed: 360, element: 'magic', telegraph: 600 },
             { id: 'nova', cooldown: 7000, radius: 120, damage: 1.9, element: 'magic', telegraph: 1100 },
             { id: 'summon', cooldown: 11000, monster: 'cultist', count: 3 },
         ],

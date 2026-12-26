@@ -14,7 +14,7 @@ const P = TUNING.passive;
 const S = TUNING.status;
 const ELEM_NAME = {
     physical: '物理', fire: '火焰', cold: '冰冷', light: '闪电',
-    poison: '毒素', magic: '魔法', holy: '圣光',
+    poison: '毒素', magic: '魔法', holy: '圣光', nature: '自然',
 };
 const PERCENT_STAT_KEYS = new Set([
     'attackSpeed', 'castSpeed', 'moveSpeed', 'damagePercent', 'critChance', 'critDamage',
@@ -199,6 +199,24 @@ export function describeSkillDetail(skill, branch, rank, stats, level) {
         case 'blessed_blade':
             out.push(row('普攻结算', `两次 × ${pct(P.blessedBladeStrikeDamageMult)} 武器伤害`));
             out.push(row('每次命中耗蓝', `${pct(P.blessedBladeManaPerHitRatio)} 最大法力`));
+            break;
+        case 'flame_core':
+            out.push(row('伤害加成', `+${pct(Number(branch?.damageMult) - 1)}`));
+            out.push(row('爆炸半径', `+${pct(Number(branch?.radiusMult) - 1)}`));
+            break;
+        case 'holy_judge':
+            out.push(row('圣光残焰', `${num(S.holyJudge.dpsBase + r * S.holyJudge.dpsPerRank)}/秒 · ${sec(S.holyJudge.durationMs)}`));
+            break;
+        case 'blood_bargain': {
+            const crit = 14 + r * 2;
+            out.push(row('暴击转化', `一半暴击 → 吸血（暴击 ${Math.round(crit / 2)}，吸血 ${Math.round(crit / 2)}）`));
+            out.push(row('伤害加成', `+${num(22 + r * 2)}%`));
+            break;
+        }
+        case 'wolf_pack':
+            out.push(row('生命继承', `+${pct(P.druidWolfPackLifeRatio)}`));
+            out.push(row('伤害继承', `+${pct(P.druidWolfPackDamageRatio)}`));
+            out.push(row('召唤数量', '不变'));
             break;
         case 'summon_bear':
             out.push(row('回撤阈值', `生命 ${pct(P.druidBearFleeRatio)}`));

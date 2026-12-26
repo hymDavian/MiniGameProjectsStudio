@@ -7,18 +7,20 @@ import { CLASSES, getClass } from './data/classes.js';
 import { DEFAULT_BRANCH_ID, getBranchDef, skillAimable, skillBranches, skillHasBranches } from './skillBranches.js';
 import { platformKicker, platformName, isLeyuanChannel } from './platformLabels.js';
 import {
-    EQUIP_SLOTS, RARITIES, SLOT_LABELS, SLOT_ICONS, formatStat, clamp,
+    EQUIP_SLOTS, PERCENT_STATS, RARITIES, SLOT_LABELS, SLOT_ICONS, STAT_NAMES, formatStat, clamp,
 } from './data/core.js';
-import { BASE_BY_KEY, GEM_BY_KEY, GEM_TIER_NAMES, RUNES, RUNE_BY_KEY, RUNE_INDEX, UNIQUES, SETS } from './data/items.js';
+import { BASE_BY_KEY, GEM_BY_KEY, GEM_TIER_NAMES, RUNES, RUNE_BY_KEY, RUNE_INDEX, UNIQUES, SETS, SET_BY_KEY } from './data/items.js';
 import {
-    activeSetBonuses, bearSlotForItem, currentAura, deriveStats, effectiveSkillRank, expToNext, setSummary,
+    activeSetBonuses, bearSlotForItem, countSetPieces, currentAura, deriveStats, effectiveSkillRank, expToNext, setSummary,
     stashCapacity, STASH_SIZE, itemCodexMods, itemCodexTotal, setAwakeNeed, SET_AWAKE_MAX_TIER,
 } from './player.js';
 import { BOSS_SPECIAL_DROPS } from './data/bossLoot.js';
 import {
-    canEquip, canRepairItem, durabilityStatus, isItemBroken, itemRarityColor, itemStats,
+    canEquip, canRepairItem, diffItemStats, durabilityStatus, isItemBroken, itemRarityColor, itemStats,
     repairCost, sellPrice, canRerollAffixes, affixRerollCost,
 } from './itemFactory.js';
+import { getItemEffect } from './itemEffects.js';
+import { formatDeathDuration, describeDeathCause } from './worldUtils.js';
 import { materialUnit, resolveCubeItems, stackEntries } from './stackInventory.js';
 import {
     hasWorldstoneInvestment, worldstoneCycleCount, worldstoneSkillBonus, worldstoneStatSuffix, WORLDSTONE_KEY,
@@ -724,6 +726,8 @@ export class GameUI {
     <div class="de-death__sub" id="de-death-sub"></div>
     <div class="de-death__stats" id="de-death-stats"></div>
     <div class="de-death__best" id="de-death-best"></div>
+    <div class="de-death__drops" id="de-death-drops"></div>
+    <div class="de-death__loadout" id="de-death-loadout"></div>
     <div class="de-death__blessings" id="de-death-blessings"></div>
     <div class="de-death__advice" id="de-death-advice" data-ui-id="death.advice"></div>
     <div class="de-death__revive" id="de-death-revive">
@@ -2656,8 +2660,52 @@ ${respecNote ? `<div class="de-attr-respec__note">${esc(respecNote)}</div>` : ''
             compareLine('格挡', a.block, b.block, '%'),
             compareLine('照亮范围', a.reveal, b.reveal, ' 格'),
         ].filter(Boolean).join('');
+
+        // 词条级净增减：剔除已在汇总行出现的主属性，避免重复占行。
+        const AGGREGATE = new Set(['life', 'mana', 'allRes', 'magicFind', 'attackSpeed', 'castSpeed', 'allSkills', 'classSkills', 'blockChance', 'revealBonus', 'lightRadius']);
+        const diffRows = diffItemStats(item, current)
+            .filter((d) => !AGGREGATE.has(d.stat))
+            .map((d) => {
+                const label = STAT_NAMES[d.stat] || d.stat;
+                if (d.flat) return `<div class="de-item-line de-item-line--muted">${esc(label)} 持平</div>`;
+                const arrow = d.value > 0 ? '↑' : '↓';
+                const cls = d.value > 0 ? 'de-item-line--good' : 'de-item-line--bad';
+                const rounded = Math.abs(Math.round(d.value * 10) / 10);
+                const suffix = PERCENT_STATS.has(d.stat) ? '%' : '';
+                return `<div class="de-item-line ${cls}">${arrow} ${rounded}${suffix} ${esc(label)}</div>`;
+            }).join('');
+
+        // 套装断点推演：穿上后件数（同套替换件数不变，否则 +1），并标注各档位能否解锁。
+        let setBlock = '';
+        if (item.setKey) {
+            const set = SET_BY_KEY[item.setKey];
+            if (set) {
+                const counts = countSetPieces(w.profile);
+                const cur = counts[item.setKey] || 0;
+                const projected = cur + (current && current.setKey === item.setKey ? 0 : 1);
+                const bonusLines = set.bonuses.map((bonus) => {
+                    const active = projected >= bonus.pieces;
+                    const gap = Math.max(0, bonus.pieces - projected);
+                    const note = active ? '已激活' : `未激活（差 ${gap} 件）`;
+                    const cls = active ? 'de-item-line--good' : 'de-item-line--muted';
+                    return `<div class="de-item-line ${cls}">${bonus.pieces} 件：${esc(note)}</div>`;
+                }).join('');
+                setBlock = `<div class="de-item-line de-item-line--good" style="margin-top:6px">套装：${esc(set.name)}（穿上后 ${projected}/${set.pieces.length}）</div>${bonusLines}`;
+            }
+        }
+
+        // 技能 / 专属机制联动提示。
+        const itemStatsView = itemStats(item);
+        const hints = [];
+        if ((itemStatsView.allSkills || 0) > 0 || (itemStatsView.classSkills || 0) > 0) {
+            hints.push('提升已学会技能等级（未学会不受加成）');
+        }
+        const eff = item.uniqueEffectId ? getItemEffect(item.uniqueEffectId) : null;
+        if (eff && eff.label) hints.push(`专属机制：${esc(eff.label)}`);
+        const hintBlock = hints.map((h) => `<div class="de-item-line de-item-line--gold">${h}</div>`).join('');
+
         return `<div class="de-compare">对比已装备：<b style="color:${itemRarityColor(current)}">${esc(current.name)}</b>
-${parts || '<div class="de-item-line de-item-line--muted">主要属性相近</div>'}</div>`;
+${parts || '<div class="de-item-line de-item-line--muted">主要属性相近</div>'}${diffRows}${setBlock}${hintBlock}</div>`;
     }
 
     /**
@@ -4078,17 +4126,33 @@ ${boardCards}
         const sig = JSON.stringify(d);
         if (sig === this.local.deathSig) return;
         this.local.deathSig = sig;
+        const causeText = describeDeathCause(d.cause || { source: d.source });
         this.el.querySelector('#de-death-sub').textContent = d.source
-            ? `第 ${d.depth} 层 · 被 ${d.source} 击倒。装备与仓库保留，损失 ${d.goldLost} 金币。`
+            ? `第 ${d.depth} 层 · 被 ${causeText} 击倒。装备与仓库保留，损失 ${d.goldLost} 金币。`
             : `第 ${d.depth} 层 · 你的远征在此结束。装备与仓库保留，损失 ${d.goldLost} 金币。`;
         this.el.querySelector('#de-death-stats').innerHTML = [
             ['职业', d.klass], ['等级', d.level], ['击杀', d.kills], ['拾取', d.itemsFound],
             ['造成伤害', d.damageDealt], ['承受伤害', d.damageTaken],
+            ['本局时长', formatDeathDuration(d.durationSec)],
         ].map((r) => `<div class="de-death__stat"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('');
         const best = d.bestItem;
         this.el.querySelector('#de-death-best').innerHTML = best
             ? `本次最佳掉落：<span style="color:${RARITIES[best.rarity]?.color || '#f2d45c'}">${esc(best.name)}</span>`
             : '';
+        const dropsEl = this.el.querySelector('#de-death-drops');
+        if (dropsEl) {
+            const drops = Array.isArray(d.drops) ? d.drops : [];
+            dropsEl.innerHTML = drops.length
+                ? `<div class="de-death__blessing-title">本局掉落</div><div class="de-death__blessing-chips">${drops.map((x) => `<span class="de-death__blessing-chip" style="color:${RARITIES[x.rarity]?.color || '#f2d45c'}">${esc(x.name)}</span>`).join('')}</div>`
+                : '';
+        }
+        const loadoutEl = this.el.querySelector('#de-death-loadout');
+        if (loadoutEl) {
+            const loadout = Array.isArray(d.loadout) ? d.loadout.filter(Boolean) : [];
+            loadoutEl.innerHTML = loadout.length
+                ? `<div class="de-death__blessing-title">本局装备</div><div class="de-death__blessing-line">${esc(loadout.join(' · '))}</div>`
+                : '';
+        }
         const blessingEl = this.el.querySelector('#de-death-blessings');
         if (blessingEl) {
             const rec = d.blessings;

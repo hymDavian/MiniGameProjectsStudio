@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T08:50:30.399Z",
+  "generatedAt": "2026-12-26T07:28:12.407Z",
   "quickStart": {
     "readme": "README.md",
     "htmlEntry": "index.html",
@@ -261,6 +261,7 @@
         "blessingQuery",
         "blessingHas",
         "blessingEligibleForClass",
+        "blessingMatchesClass",
         "drawBlessingOptions",
         "drawExtraBlessing",
         "acquireBlessing",
@@ -280,6 +281,7 @@
       "imports": [
         "./rng.js",
         "../config/tuning.js",
+        "./data/classes.js",
         "./data/blessings.js"
       ]
     },
@@ -725,6 +727,23 @@
       ]
     },
     {
+      "path": "src/game/itemEffects.js",
+      "purpose": "装备机制效果注册表（阶段 B 骨架）。",
+      "exports": [
+        "ITEM_EVENTS",
+        "registerItemEffect",
+        "registerItemEffectHandler",
+        "getItemEffect",
+        "allItemEffects",
+        "collectItemEffects",
+        "markItemEffectCooldown",
+        "dispatchItemEffects"
+      ],
+      "imports": [
+        "../config/tuning.js"
+      ]
+    },
+    {
       "path": "src/game/itemFactory.js",
       "purpose": "装备生成、词缀、镶嵌、符文之语与物品工具。",
       "exports": [
@@ -760,6 +779,7 @@
         "canEquip",
         "socketItem",
         "itemStats",
+        "diffItemStats",
         "computeValue",
         "canRerollAffixes",
         "affixRerollCost",
@@ -1382,6 +1402,8 @@
         "./player.js",
         "./data/bossLoot.js",
         "./itemFactory.js",
+        "./itemEffects.js",
+        "./worldUtils.js",
         "./stackInventory.js",
         "./worldstone.js",
         "./payments.js",
@@ -1498,6 +1520,7 @@
         "./paidServices.js",
         "./adRewards.js",
         "./blessings.js",
+        "./itemEffects.js",
         "./runCheckpoint.js",
         "../core/save.js",
         "./saveMigration.js",
@@ -1600,6 +1623,8 @@
       "path": "src/game/worldUtils.js",
       "purpose": "世界系统纯函数/纯常量集合。",
       "exports": [
+        "formatDeathDuration",
+        "describeDeathCause",
         "BASE_SLOT_COUNT",
         "MAX_SLOT_COUNT",
         "SAVE_KEY",
@@ -1616,7 +1641,9 @@
         "uid",
         "isValuableItem"
       ],
-      "imports": []
+      "imports": [
+        "./data/core.js"
+      ]
     },
     {
       "path": "src/main.js",

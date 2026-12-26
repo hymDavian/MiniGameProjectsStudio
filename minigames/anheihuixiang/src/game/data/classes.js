@@ -34,6 +34,7 @@ export const CLASSES = [
         accent: '#b68cff',
         glyph: '法',
         role: '远程元素爆发 · 控场 · 传送',
+        tags: ['fire', 'cold', 'storm', 'mana'],
         desc: '以炎爆、霜环与雷链撕裂敌群。身板脆弱，却拥有最高的元素伤害、范围清场与位移能力。',
         base: {
             life: 68, mana: 92, lifePerLevel: 5, manaPerLevel: 6,
@@ -58,6 +59,11 @@ export const CLASSES = [
                 {
                     id: 'inferno', name: '地狱火', icon: '火', type: 'channel_cone', element: 'fire',
                     desc: '持续施法的锥形火焰：施法期间提高全抗、大幅减速，松开/蓝尽/脱控结束。机制待 M2 落地。',
+                },
+                {
+                    id: 'flame_core', name: '炽炎核心', icon: '火', type: 'projectile', element: 'fire',
+                    direction: 'numeric', damageMult: 1.2, radiusMult: 1.15,
+                    desc: '数值强化：基础伤害 +20%、爆炸半径 +15%，弹道与灼烧行为不变。',
                 },
             ]),
             withBranches(skill({
@@ -103,6 +109,7 @@ export const CLASSES = [
         accent: '#fff1b8',
         glyph: '骑',
         role: '光环 · 防御 · 控制 · 克制亡灵',
+        tags: ['guard'],
         desc: '以灵光庇护自身，用盾牌与曜光压制亡灵。防御、格挡与对亡灵伤害都极为出色。',
         base: {
             life: 104, mana: 48, lifePerLevel: 8, manaPerLevel: 3,
@@ -127,6 +134,11 @@ export const CLASSES = [
                 {
                     id: 'holy_ward', name: '圣光护卫', icon: '光', type: 'summon', element: 'holy',
                     desc: '召唤环绕自身的圣光锤，触碰造成圣光伤害并叠加减伤，数量随等级提升。机制待 M3 落地。',
+                },
+                {
+                    id: 'holy_judge', name: '圣光裁断', icon: '光', type: 'projectile', element: 'holy',
+                    direction: 'mechanic',
+                    desc: '命中后在目标留下 2.5 秒圣光残焰，持续造成圣光伤害；不再额外叠加审判标记。',
                 },
             ]),
             withBranches(skill({
@@ -189,6 +201,7 @@ export const CLASSES = [
         accent: '#ffb08a',
         glyph: '狂',
         role: '物理爆发 · 回旋 · 威慑怒吼',
+        tags: ['blood', 'sharp', 'swift'],
         desc: '以肉体与怒火撕开敌阵。血怒、回旋斩与威慑怒吼带来最高的攻速、暴击与近战爆发。',
         base: {
             life: 124, mana: 34, lifePerLevel: 10, manaPerLevel: 2,
@@ -253,6 +266,11 @@ export const CLASSES = [
                     id: 'weapon_mastery', name: '武器掌握', icon: '血', type: 'passive', element: 'physical',
                     desc: '被动：提升武器攻击收益；暴击后 10% 二次判定，通过则全额税前吸血、暴伤再翻倍，并跳出「会心爆」大字。',
                 },
+                {
+                    id: 'blood_bargain', name: '嗜血转化', icon: '血', type: 'buff', element: 'physical',
+                    direction: 'conversion',
+                    desc: '一半暴击几率转化为生命偷取；持续时长与伤害加成不变。',
+                },
             ]),
         ],
     },
@@ -264,6 +282,7 @@ export const CLASSES = [
         accent: '#c9ffb8',
         glyph: '德',
         role: '法术物理混合 · 召唤物',
+        tags: ['summon', 'life'],
         desc: '以熔火、棘缚与自然之力作战，并唤灵狼群与古木守望。法术与物理各占一半。',
         base: {
             life: 92, mana: 64, lifePerLevel: 7, manaPerLevel: 4.5,
@@ -288,6 +307,11 @@ export const CLASSES = [
                 {
                     id: 'summon_bear', name: '召唤巨熊', icon: '狼', type: 'summon', element: 'physical',
                     desc: '召唤自主索敌的巨熊：残血回撤跟随，死亡 30 秒冷却，再次使用召回并回 30% 生命；可穿戴武器/护甲/靴子并持久化。机制待 M5 落地。',
+                },
+                {
+                    id: 'wolf_pack', name: '群居凶牙', icon: '狼', type: 'summon', element: 'physical',
+                    direction: 'mechanic',
+                    desc: '狼群额外继承更高生命与伤害；召唤数量不变，不突破盟友上限。',
                 },
             ]),
             withBranches(skill({

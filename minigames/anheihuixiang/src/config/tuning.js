@@ -246,6 +246,34 @@ export const TUNING = Object.freeze({
             dotTickMs: num('status', 'fireDotTickMs', 1000, 300, 3000),
             // 伤害字聚合展示周期（ms）：多个 DoT 跳在此周期内合并飘一次；0 表示每跳都飘。
             dotFloatIntervalMs: num('status', 'fireDotFloatIntervalMs', 1000, 0, 4000),
+            // B1a 燃烧叠层引爆：命中叠层上限、到期引爆所需层数、引爆半径/倍率、Boss 层数折算。
+            maxStacks: integer('status', 'fireMaxStacks', 3, 1, 8),
+            detonateStacks: integer('status', 'fireDetonateStacks', 2, 1, 8),
+            // Boss 引爆阈值随 bossStackFactor 同步下调，否则叠层上限被折算后永远叠不满阈值。
+            bossDetonateStacks: integer('status', 'fireBossDetonateStacks', 2, 1, 8),
+            detonateRadius: num('status', 'fireDetonateRadius', 90, 40, 200),
+            detonateRatio: num('status', 'fireDetonateRatio', 0.6, 0.1, 2),
+            bossStackFactor: num('status', 'fireBossStackFactor', 0.5, 0.1, 1),
+            // 引爆冷却（ms）：同一目标两次引爆之间的最小间隔；冷却内叠满只封层不炸，避免高频火攻变成每击小爆。
+            detonateCooldownMs: num('status', 'fireDetonateCooldownMs', 1500, 0, 5000),
+        }),
+        // B1a 圣骑审判标记：命中叠层易伤，叠满触发一次圣光爆发。
+        holyMark: Object.freeze({
+            maxStacks: integer('status', 'holyMarkMaxStacks', 3, 1, 8),
+            duration: num('status', 'holyMarkDuration', 4000, 1000, 8000),
+            burstStacks: integer('status', 'holyMarkBurstStacks', 3, 1, 8),
+            // Boss 叠层按 bossStackFactor 折算上限，爆发阈值需同步下调，否则永远叠不满、不会触发圣光爆发。
+            bossBurstStacks: integer('status', 'holyMarkBossBurstStacks', 2, 1, 8),
+            vulnPerStack: num('status', 'holyMarkVulnPerStack', 6, 0, 20),
+            maxVuln: num('status', 'holyMarkMaxVuln', 18, 0, 60),
+            burstRatio: num('status', 'holyMarkBurstRatio', 1.2, 0.2, 4),
+            bossStackFactor: num('status', 'holyMarkBossStackFactor', 0.5, 0.1, 1),
+        }),
+        // B2 圣骑圣光裁断：命中后留下的圣光残焰 DoT（基础 dps + 每级 dps、持续时长）。
+        holyJudge: Object.freeze({
+            dpsBase: num('status', 'holyJudgeDpsBase', 5, 1, 30),
+            dpsPerRank: num('status', 'holyJudgeDpsPerRank', 2, 0, 10),
+            durationMs: num('status', 'holyJudgeDurationMs', 2500, 800, 6000),
         }),
         light: Object.freeze({
             jitter: num('status', 'lightJitter', 0.20, 0, 0.5),
@@ -275,6 +303,20 @@ export const TUNING = Object.freeze({
         berserkerKillHpPerKill: num('passive', 'berserkerKillHpPerKill', 0.1, 0, 2),
         // 德鲁伊：狼命中按伤害百分比回血给主人；守望自动熔岩冷却倍率 / 等级扣减。
         druidWolfHealRatio: num('passive', 'druidWolfHealRatio', 0.10, 0, 0.5),
+        // B1b 狂战血怒层：叠层上限、脱战重置时长、每层增伤、击杀每层回血比例（最大生命%）、暴击是否叠层。
+        berserkerRageMaxStacks: integer('passive', 'berserkerRageMaxStacks', 5, 1, 12),
+        berserkerRageDurationMs: num('passive', 'berserkerRageDurationMs', 6000, 1000, 15000),
+        berserkerRageDamagePerStack: num('passive', 'berserkerRageDamagePerStack', 3, 0, 15),
+        berserkerRageKillHealRatio: num('passive', 'berserkerRageKillHealRatio', 1, 0, 8),
+        berserkerRageCritStack: bool('passive', 'berserkerRageCritStack', true),
+        // B1b 狼群协同：狼生命继承比例、每存活狼每秒回复（最大生命%）、残血回撤阈值、攻速协同（预留未挂派生）。
+        druidWolfInheritLifeRatio: num('passive', 'druidWolfInheritLifeRatio', 0.25, 0, 1),
+        druidWolfSynergyRegen: num('passive', 'druidWolfSynergyRegen', 0.08, 0, 0.5),
+        druidWolfFleeRatio: num('passive', 'druidWolfFleeRatio', 0.35, 0, 0.9),
+        druidWolfSynergyAttackSpeed: num('passive', 'druidWolfSynergyAttackSpeed', 2, 0, 10),
+        // B2 德鲁伊群居凶牙：狼额外继承的生命/伤害比例（相对基准，不增加数量）。
+        druidWolfPackLifeRatio: num('passive', 'druidWolfPackLifeRatio', 0.25, 0, 1),
+        druidWolfPackDamageRatio: num('passive', 'druidWolfPackDamageRatio', 0.20, 0, 1),
         druidWardenCdMult: num('passive', 'druidWardenCdMult', 2, 1, 5),
         druidWardenLevelOffset: num('passive', 'druidWardenLevelOffset', 1, 0, 3),
         // 巨熊死亡后重新召唤的冷却（毫秒）。
@@ -445,6 +487,89 @@ export const TUNING = Object.freeze({
         carryVitalsBetweenFloors: bool('blessing', 'carryVitalsBetweenFloors', true),
         adDailyLimit: integer('blessing', 'adDailyLimit', 10, 0, 30),
         extraEmberProduct: 'blessing_extra_draw',
+    }),
+    // B3 机制型暗金：触发冷却、概率、半径与数值上限集中在此，执行器只读不散落渲染逻辑。
+    itemEffect: Object.freeze({
+        // B3a 法师 · 烬镰杖：普攻命中叠燃烧层（复用 fire DoT）。
+        emberReaper: Object.freeze({
+            cooldownMs: num('itemEffect', 'emberReaperCooldownMs', 400, 0, 5000),
+            fireAmount: num('itemEffect', 'emberReaperFireAmount', 18, 1, 100),
+        }),
+        // B3a 法师 · 索魂法典：击杀概率触发范围闪电 AoE。
+        chainRelic: Object.freeze({
+            cooldownMs: num('itemEffect', 'chainRelicCooldownMs', 1500, 0, 6000),
+            chance: num('itemEffect', 'chainRelicChance', 25, 0, 100),
+            radius: num('itemEffect', 'chainRelicRadius', 90, 40, 200),
+            amountBase: num('itemEffect', 'chainRelicAmountBase', 12, 1, 100),
+            amountPerLevel: num('itemEffect', 'chainRelicAmountPerLevel', 1.5, 0, 10),
+        }),
+        // B3a 法师 · 灰幕甲：受伤后短时全抗 + 移速 Buff。
+        ashVeil: Object.freeze({
+            cooldownMs: num('itemEffect', 'ashVeilCooldownMs', 6000, 0, 15000),
+            duration: num('itemEffect', 'ashVeilDurationMs', 3000, 500, 8000),
+            allRes: num('itemEffect', 'ashVeilAllRes', 12, 0, 60),
+            moveSpeed: num('itemEffect', 'ashVeilMoveSpeed', 8, 0, 40),
+        }),
+        // B3a 圣骑 · 裁断盔：神圣命中概率叠审判标记。
+        judgeCirclet: Object.freeze({
+            cooldownMs: num('itemEffect', 'judgeCircletCooldownMs', 500, 0, 5000),
+            chance: num('itemEffect', 'judgeCircletChance', 30, 0, 100),
+        }),
+        // B3a 圣骑 · 反伤护手：受击反弹神圣 AoE。
+        retortGrip: Object.freeze({
+            cooldownMs: num('itemEffect', 'retortGripCooldownMs', 800, 0, 6000),
+            radius: num('itemEffect', 'retortGripRadius', 80, 40, 200),
+            amountBase: num('itemEffect', 'retortGripAmountBase', 10, 1, 100),
+            amountPerLevel: num('itemEffect', 'retortGripAmountPerLevel', 1.2, 0, 10),
+        }),
+        // B3a 圣骑 · 圣域戒：施法后短时增伤 Buff。
+        sanctuarySignet: Object.freeze({
+            cooldownMs: num('itemEffect', 'sanctuarySignetCooldownMs', 3000, 0, 10000),
+            duration: num('itemEffect', 'sanctuarySignetDurationMs', 2500, 500, 8000),
+            damagePercent: num('itemEffect', 'sanctuarySignetDamagePercent', 12, 0, 60),
+        }),
+        // B3b 狂战 · 嗜血战戒：击杀叠血怒（复用 addRage，仅狂战）。
+        bloodRing: Object.freeze({
+            cooldownMs: num('itemEffect', 'bloodRingCooldownMs', 1000, 0, 6000),
+            stacks: integer('itemEffect', 'bloodRingStacks', 1, 1, 3),
+        }),
+        // B3b 狂战 · 碎颅巨斧：暴击附加按本次伤害比例的物理小伤。
+        skullSplitter: Object.freeze({
+            cooldownMs: num('itemEffect', 'skullSplitterCooldownMs', 600, 0, 5000),
+            damageRatio: num('itemEffect', 'skullSplitterDamageRatio', 0.25, 0.05, 1),
+        }),
+        // B3b 狂战 · 诛将战镰：对 Boss/精英叠破甲层，每层提高受到的伤害。
+        giantBane: Object.freeze({
+            cooldownMs: num('itemEffect', 'giantBaneCooldownMs', 1000, 0, 6000),
+            maxStacks: integer('itemEffect', 'giantBaneMaxStacks', 5, 1, 12),
+            perStackDamage: num('itemEffect', 'giantBanePerStackDamage', 4, 0, 20),
+            durationMs: num('itemEffect', 'giantBaneDurationMs', 4000, 500, 10000),
+        }),
+        // B3b 德鲁伊 · 群嚎鹿角杖：存活狼获得临时攻击/生命强化。
+        packCall: Object.freeze({
+            cooldownMs: num('itemEffect', 'packCallCooldownMs', 2000, 0, 8000),
+            boostRatio: num('itemEffect', 'packCallBoostRatio', 0.20, 0, 1),
+            durationMs: num('itemEffect', 'packCallDurationMs', 4000, 500, 10000),
+            healRatio: num('itemEffect', 'packCallHealRatio', 0.10, 0, 0.5),
+        }),
+        // B3b 德鲁伊 · 苔甲：受伤时按存活狼数回复主人生命。
+        mossCarapace: Object.freeze({
+            cooldownMs: num('itemEffect', 'mossCarapaceCooldownMs', 4000, 0, 12000),
+            healPerWolfRatio: num('itemEffect', 'mossCarapaceHealPerWolfRatio', 0.04, 0, 0.2),
+        }),
+        // B3b 德鲁伊 · 春根靴：击杀回复少量生命与法力。
+        springRoot: Object.freeze({
+            cooldownMs: num('itemEffect', 'springRootCooldownMs', 2000, 0, 8000),
+            healAmount: num('itemEffect', 'springRootHealAmount', 20, 1, 200),
+            manaAmount: num('itemEffect', 'springRootManaAmount', 8, 1, 100),
+        }),
+        // B3b 通用 · 拾攫腰带：击杀短时提升寻宝/金币。
+        grabLine: Object.freeze({
+            cooldownMs: num('itemEffect', 'grabLineCooldownMs', 5000, 0, 15000),
+            durationMs: num('itemEffect', 'grabLineDurationMs', 6000, 1000, 12000),
+            magicFind: num('itemEffect', 'grabLineMagicFind', 15, 0, 60),
+            goldFind: num('itemEffect', 'grabLineGoldFind', 25, 0, 80),
+        }),
     }),
     worldstone: Object.freeze({
         dropMinDepth: integer('worldstone', 'dropMinDepth', 20, 1, 200),
